@@ -1,68 +1,109 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ytc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ztc b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ l91 d;
-    public final /* synthetic */ TLRPC.TL_error e;
+public final class ytc implements Spannable {
+    public boolean a = false;
+    public Spannable b;
 
-    public /* synthetic */ ytc(ztc ztcVar, TLObject tLObject, l91 l91Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = ztcVar;
-        this.c = tLObject;
-        this.d = l91Var;
-        this.e = tL_error;
+    public ytc(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        l91 l91Var = this.d;
-        ztc ztcVar = this.b;
-        switch (b) {
-            case 0:
-                auc aucVar = ztcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    aucVar.getClass();
-                    r1 = false;
-                }
-                l91Var.a(Boolean.valueOf(r1));
-                aucVar.getClass();
-                break;
-            case 1:
-                auc aucVar2 = ztcVar.i;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                if (z) {
-                    pq7.v1(aucVar2.a).d4((TLRPC.Updates) tLObject, false);
-                }
-                y61.a(aucVar2.a).b();
-                l91Var.a(Boolean.valueOf(z && tL_error == null));
-                break;
-            default:
-                auc aucVar3 = ztcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    aucVar3.getClass();
-                    r1 = false;
-                }
-                l91Var.a(Boolean.valueOf(r1));
-                aucVar3.getClass();
-                break;
+    public final void a() {
+        Spannable spannable = this.b;
+        if (!this.a) {
+            if ((Build.VERSION.SDK_INT < 28 ? new xr5() : new xtc()).k(spannable)) {
+                this.b = new SpannableString(spannable);
+            }
         }
+        this.a = true;
     }
 
-    public /* synthetic */ ytc(ztc ztcVar, l91 l91Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = ztcVar;
-        this.d = l91Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    @Override // java.lang.CharSequence
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override // java.lang.CharSequence
+    public final /* synthetic */ java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override // android.text.Spanned
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override // java.lang.CharSequence
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override // android.text.Spanned
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override // android.text.Spannable
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override // android.text.Spannable
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override // java.lang.CharSequence
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    @Override // java.lang.CharSequence
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.lang.CharSequence
+    public final j$.util.stream.IntStream chars() {
+        return gk0.b(this.b);
+    }
+
+    @Override // java.lang.CharSequence
+    public final j$.util.stream.IntStream codePoints() {
+        return gk0.c(this.b);
+    }
+
+    public ytc(Spannable spannable) {
+        this.b = spannable;
     }
 }

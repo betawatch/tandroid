@@ -1,70 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class fw3 extends x1 {
-    public final /* synthetic */ byte a;
-    public final in0 b;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-    public fw3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new u7c();
-                break;
-            default:
-                this.b = new ew3();
-                break;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class fw3 {
+    public static jzb a(int i) {
+        try {
+            jzb jzbVar = new jzb();
+            czb czbVar = new czb(256.0f, 256.0f, 204.8f);
+            jzbVar.a.add(czbVar);
+            jzbVar.b.put(czbVar, new Paint(1));
+            jzbVar.d = 512;
+            jzbVar.e = 512;
+            jzbVar.d(0.65f, i, null);
+            return jzbVar;
+        } catch (Exception e) {
+            rk4.g(e, true);
+            return null;
         }
     }
 
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
+    public static jzb b(int i) {
+        Path path = new Path();
+        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
+        path.close();
+        jzb jzbVar = new jzb();
+        jzbVar.a.add(path);
+        jzbVar.b.put(path, new Paint(1));
+        jzbVar.d = 512;
+        jzbVar.e = 512;
+        jzbVar.d(1.0f, i, null);
+        return jzbVar;
     }
 
-    @Override // x1
-    public final boolean b(in0 in0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(in0Var);
+    public static jzb c(float f, int i) {
+        jzb g = kzb.g(R.raw.map_placeholder, -65536);
+        if (g != null) {
+            g.d(f, i, null);
         }
+        return g;
     }
 
-    @Override // x1
-    public final in0 e() {
-        byte b = this.a;
-        in0 in0Var = this.b;
-        switch (b) {
-            case 0:
-                return (ew3) in0Var;
-            default:
-                return (u7c) in0Var;
+    public static jzb d(ArrayList arrayList, int i, float f, boolean z) {
+        int size = arrayList.size();
+        int i2 = 512;
+        TLRPC.TL_photoPathSize tL_photoPathSize = null;
+        int i3 = 512;
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
+            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
+                i2 = photoSize.w;
+                i3 = photoSize.h;
+            }
         }
-    }
-
-    @Override // x1
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
+        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
+            return null;
         }
-    }
-
-    @Override // x1
-    public final hp2 h(iw3 iw3Var) {
-        switch (this.a) {
-            case 0:
-                return hp2.a(iw3Var.b);
-            default:
-                return null;
+        jzb i5 = kzb.i(i2, i3, tL_photoPathSize.svgPath);
+        if (i5 != null) {
+            i5.d(f, i, null);
         }
+        return i5;
     }
 
-    private final void i(CharSequence charSequence) {
+    public static jzb e(TLRPC.Document document, int i, float f) {
+        return f(document, i, f, null);
+    }
+
+    public static jzb f(TLRPC.Document document, int i, float f, z6c z6cVar) {
+        int i2;
+        int i3;
+        if (document == null) {
+            return null;
+        }
+        int size = document.thumbs.size();
+        for (int i4 = 0; i4 < size; i4++) {
+            TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
+            if (photoSize instanceof TLRPC.TL_photoPathSize) {
+                int size2 = document.attributes.size();
+                for (int i5 = 0; i5 < size2; i5++) {
+                    TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        i2 = documentAttribute.w;
+                        i3 = documentAttribute.h;
+                        break;
+                    }
+                }
+                i2 = 512;
+                i3 = 512;
+                if (i2 == 0 || i3 == 0) {
+                    return null;
+                }
+                jzb i6 = kzb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
+                if (i6 != null) {
+                    i6.d(f, i, z6cVar);
+                }
+                return i6;
+            }
+        }
+        return null;
     }
 }

@@ -1,78 +1,146 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class np3 extends sfa {
-    public final id5 d1;
-    public final id5 e1;
-    public final /* synthetic */ gq3 f1;
+public final class np3 {
+    public final /* synthetic */ eq3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public np3(gq3 gq3Var, Activity activity, gq3 gq3Var2, int i, int i2, int i3, long j, ew6 ew6Var) {
-        super(activity, gq3Var2, i, i2, i3, j, ew6Var);
-        this.f1 = gq3Var;
-        this.d1 = new id5(2);
-        this.e1 = new id5(8);
+    public np3(eq3 eq3Var) {
+        this.a = eq3Var;
     }
 
-    public final void T() {
-        ka5 ka5Var;
-        ka5Var = ((e) this.f1).glassEngine;
-        ka5Var.g++;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        super.dispatchDraw(canvas);
-        gq3 gq3Var = this.f1;
-        if (gq3Var.e0 != null || gq3Var.d3 != 0) {
-            int M = cn.M(54.0f);
-            aVar = ((e) gq3Var).actionBar;
-            int M2 = ((cn.M(gq3Var.a) + aVar.getMeasuredHeight()) - cn.M(2.0f)) - (gq3Var.d3 != 0 ? M : 0);
-            jq3 jq3Var = gq3Var.O1;
-            int c = M2 + (jq3Var != null ? (int) jq3Var.c(cn.M(7.0f)) : 0);
-            int q1 = l8c.q1(0.7f, gq3Var.getThemedColor(l8c.X5));
-            id5 id5Var = this.d1;
-            id5Var.b(q1);
-            id5Var.c(c, 0);
-            id5Var.setBounds(0, 0, getMeasuredWidth(), c + M);
-            id5Var.draw(canvas);
+    public final long a() {
+        eq3 eq3Var = this.a;
+        wo3 wo3Var = eq3Var.K3;
+        if (wo3Var == null || !(wo3Var.getFragment() instanceof gjc)) {
+            return 0L;
         }
-        if (gq3Var.p4 > cn.M(32.0f)) {
-            int q12 = l8c.q1(0.9f, gq3Var.getThemedColor(l8c.X5));
-            id5 id5Var2 = this.e1;
-            id5Var2.b(q12);
-            id5Var2.setBounds(0, getMeasuredHeight() - gq3Var.p4, getMeasuredWidth(), getMeasuredHeight());
-            id5Var2.draw(canvas);
+        return -((gjc) eq3Var.K3.getFragment()).a;
+    }
+
+    public final void b() {
+        eq3 eq3Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eq3Var.getParentActivity());
+        lea leaVar = eq3Var.G0.h0;
+        boolean z = leaVar.R;
+        ef efVar = alertDialog$Builder.a;
+        if (z && leaVar.O()) {
+            efVar.V = uo6.M0(2131751982, null);
+            lea leaVar2 = eq3Var.G0.h0;
+            ArrayList arrayList = leaVar2.R ? leaVar2.z0 : leaVar2.y0;
+            final byte b = 0;
+            efVar.X = uo6.G(arrayList != null ? arrayList.size() : 0, "ClearSearchAlertPartial", new Object[0]);
+            alertDialog$Builder.j(uo6.M0(2131752024, null), new we(this) { // from class: mp3
+                public final /* synthetic */ np3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // we
+                public final void y(ef efVar2, int i) {
+                    byte b2 = b;
+                    np3 np3Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            np3Var.a.G0.h0.E();
+                            break;
+                        default:
+                            eq3 eq3Var2 = np3Var.a;
+                            boolean O = eq3Var2.G0.h0.O();
+                            lp3 lp3Var = eq3Var2.G0;
+                            if (!O) {
+                                lea leaVar3 = lp3Var.h0;
+                                leaVar3.n0.c();
+                                leaVar3.N.clear();
+                                leaVar3.f();
+                                break;
+                            } else {
+                                lp3Var.h0.E();
+                                break;
+                            }
+                    }
+                }
+            });
+        } else {
+            efVar.V = uo6.M0(2131751979, null);
+            efVar.X = uo6.M0(2131751984, null);
+            final byte b2 = 1;
+            alertDialog$Builder.j(uo6.M0(2131752022, null), new we(this) { // from class: mp3
+                public final /* synthetic */ np3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // we
+                public final void y(ef efVar2, int i) {
+                    byte b22 = b2;
+                    np3 np3Var = this.b;
+                    switch (b22) {
+                        case 0:
+                            np3Var.a.G0.h0.E();
+                            break;
+                        default:
+                            eq3 eq3Var2 = np3Var.a;
+                            boolean O = eq3Var2.G0.h0.O();
+                            lp3 lp3Var = eq3Var2.G0;
+                            if (!O) {
+                                lea leaVar3 = lp3Var.h0;
+                                leaVar3.n0.c();
+                                leaVar3.N.clear();
+                                leaVar3.f();
+                                break;
+                            } else {
+                                lp3Var.h0.E();
+                                break;
+                            }
+                    }
+                }
+            });
+        }
+        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+        eq3Var.showDialog(efVar);
+        TextView textView = (TextView) efVar.d(-1);
+        if (textView != null) {
+            f8c.X(textView, d7c.k7, eq3Var.getResourceProvider());
         }
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        ka5 ka5Var;
-        super.setAlpha(f);
-        ka5Var = ((e) this.f1).glassEngine;
-        ka5Var.g();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        kea keaVar = this.f1.d0;
-        if (keaVar != null) {
-            keaVar.setTranslationY(f);
+    public final void c() {
+        lp3 lp3Var = this.a.G0;
+        if (lp3Var != null) {
+            zm9 zm9Var = lp3Var.j0;
+            int i = lp3Var.X0;
+            zm9Var.b(i > 0 ? i + 1 : 0);
+            lp3Var.X0 = lp3Var.h0.b();
         }
     }
 
-    @Override // z5d
-    public final void y(int i) {
-        aq0 aq0Var = this.c0;
-        this.f1.I5(aq0Var != null && aq0Var.h(i) == 2);
+    public final void d(boolean z, boolean z2) {
+        eq3 eq3Var = this.a;
+        if (eq3Var.G0.f0.getVisibility() == 0) {
+            z2 = true;
+        }
+        if (eq3Var.o2 && eq3Var.p2) {
+            lp3 lp3Var = eq3Var.G0;
+            if (lp3Var.f0 != null) {
+                if (z || lp3Var.h0.b() != 0) {
+                    eq3Var.G0.f0.e(true, z2);
+                } else {
+                    eq3Var.G0.f0.e(false, z2);
+                }
+            }
+        }
+        if (z && eq3Var.G0.h0.b() == 0) {
+            lp3 lp3Var2 = eq3Var.G0;
+            lp3Var2.j0.a();
+            lp3Var2.e0.invalidate();
+            lp3Var2.X0 = 0;
+        }
     }
 }

@@ -1,61 +1,28 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class j04 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class j04 extends jp {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ r04 f0;
 
-    public /* synthetic */ j04(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j04(r04 r04Var, byte b) {
+        super(false, false, false);
+        this.e0 = b;
+        this.f0 = r04Var;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        r04 r04Var = this.f0;
         switch (b) {
             case 0:
-                k04 k04Var = (k04) callback;
-                k04Var.n = z;
-                if (k04Var.h) {
-                    k04Var.c();
-                    break;
-                }
-                break;
-            case 1:
-                v04 v04Var = (v04) callback;
-                v04Var.s = z;
-                if (v04Var.n) {
-                    v04Var.c();
-                }
-                v04Var.a(z);
-                break;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    break;
-                }
+                r04Var.invalidate();
                 break;
             default:
-                if (z) {
-                    cka ckaVar = (cka) callback;
-                    ckaVar.c2 = true;
-                    di6 di6Var = (di6) ckaVar.m1.getLayoutManager();
-                    fi6 fi6Var = new fi6(ckaVar.getContext(), 2);
-                    fi6Var.a = 1;
-                    fi6Var.p = (a.getCurrentActionBarHeight() + cn.m) - cn.M(1.0f);
-                    di6Var.v0(fi6Var);
-                    break;
-                }
+                r04Var.invalidate();
                 break;
         }
     }

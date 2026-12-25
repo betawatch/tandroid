@@ -1,221 +1,303 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.transition.ChangeBounds;
+import android.transition.Fade;
+import android.transition.TransitionManager;
+import android.transition.TransitionSet;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class sf6 {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public class sf6 extends FrameLayout {
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public Drawable L;
+    public k3a M;
+    public final z6c N;
+    public final x04 O;
+    public DecimalFormat P;
+    public boolean a;
+    public final LinearLayout b;
+    public fld[] c;
+    public final TextView d;
+    public final TextView e;
+    public final ImageView f;
+    public final RadialProgressView h;
+    public final SimpleDateFormat n;
+    public final SimpleDateFormat r;
+    public final SimpleDateFormat s;
+    public final SimpleDateFormat w;
+    public final SimpleDateFormat x;
+    public boolean y;
 
-    static {
-        n16.t("android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.DURATION", "android.media.metadata.ALBUM", "android.media.metadata.AUTHOR", "android.media.metadata.WRITER", "android.media.metadata.COMPOSER", "android.media.metadata.COMPILATION", "android.media.metadata.DATE", "android.media.metadata.YEAR", "android.media.metadata.GENRE", "android.media.metadata.TRACK_NUMBER", "android.media.metadata.NUM_TRACKS", "android.media.metadata.DISC_NUMBER", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.ART", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART", "android.media.metadata.ALBUM_ART_URI", "android.media.metadata.USER_RATING", "android.media.metadata.RATING", "android.media.metadata.DISPLAY_TITLE", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION", "android.media.metadata.DISPLAY_ICON", "android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.MEDIA_ID", "android.media.metadata.MEDIA_URI", "android.media.metadata.BT_FOLDER_TYPE", "android.media.metadata.ADVERTISEMENT", "android.media.metadata.DOWNLOAD_STATUS", "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+    public sf6(Context context, z6c z6cVar) {
+        super(context);
+        this.n = new SimpleDateFormat("E, ");
+        this.r = new SimpleDateFormat("MMM dd");
+        this.s = new SimpleDateFormat("d MMM yyyy");
+        this.w = new SimpleDateFormat("d MMM");
+        this.x = new SimpleDateFormat(" HH:mm");
+        this.K = true;
+        this.O = new x04(this, (byte) 22);
+        this.N = z6cVar;
+        setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(cn.o());
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTypeface(cn.o());
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        imageView.setImageResource(R.drawable.ic_chevron_right_black_18dp);
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.h = radialProgressView;
+        radialProgressView.setSize(cn.M(12.0f));
+        radialProgressView.setStrokeWidth(cn.M(0.5f));
+        radialProgressView.setVisibility(8);
+        addView(linearLayout, eff.d(-2, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
+        addView(textView, eff.d(-2, -2.0f, 8388611, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(textView2, eff.d(-2, -2.0f, 8388613, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView, eff.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
+        addView(radialProgressView, eff.d(18, 18.0f, 8388661, 0.0f, 2.0f, 0.0f, 0.0f));
+        b();
     }
 
-    public static long a(int i) {
-        switch (i) {
-            case 0:
-                return 0L;
-            case 1:
-                return 1L;
-            case 2:
-                return 2L;
-            case 3:
-                return 3L;
-            case 4:
-                return 4L;
-            case 5:
-                return 5L;
-            case 6:
-                return 6L;
-            default:
-                wo6.j(dg9.m(i, "Unrecognized FolderType: "));
-                return 0L;
+    public static String a(String str) {
+        if (str.length() <= 0) {
+            return str;
         }
+        return Character.toUpperCase(str.charAt(0)) + str.substring(1);
     }
 
-    public static b77 b(a77 a77Var, String str, Uri uri, long j, Bitmap bitmap) {
-        Long l;
-        oo4 oo4Var = new oo4((byte) 18);
-        oo4Var.A("android.media.metadata.MEDIA_ID", str);
-        CharSequence charSequence = a77Var.a;
-        Bundle bundle = a77Var.K;
-        Integer num = a77Var.q;
-        Uri uri2 = a77Var.n;
-        if (charSequence != null) {
-            oo4Var.F(charSequence, "android.media.metadata.TITLE");
+    public void b() {
+        int i = d7c.d5;
+        TextView textView = this.d;
+        z6c z6cVar = this.N;
+        f8c.X(textView, i, z6cVar);
+        f8c.X(this.e, i, z6cVar);
+        int i2 = d7c.Pj;
+        f8c.s(this.f, i2, z6cVar, PorterDuff.Mode.SRC_ATOP);
+        this.h.setProgressColor(d7c.u0(i2, z6cVar));
+        this.L = getContext().getResources().getDrawable(R.drawable.stats_tooltip).mutate();
+        int M = cn.M(4.0f);
+        this.M = d7c.h0(M, M, M, M, d7c.u0(d7c.b5, z6cVar), d7c.u0(d7c.c6, z6cVar), -16777216);
+        qr2 qr2Var = new qr2(this.L, this.M, cn.M(3.0f), cn.M(3.0f));
+        qr2Var.x = true;
+        setBackground(qr2Var);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i, long j, ArrayList arrayList, boolean z, int i2, float f) {
+        CharSequence charSequence;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int length = this.c.length;
+        int i7 = 2;
+        int i8 = 1;
+        int i9 = 0;
+        if (z) {
+            TransitionSet transitionSet = new TransitionSet();
+            transitionSet.addTransition(new Fade(2).setDuration(150L)).addTransition(new ChangeBounds().setDuration(150L)).addTransition(new Fade(1).setDuration(150L));
+            transitionSet.setOrdering(0);
+            TransitionManager.beginDelayedTransition(this, transitionSet);
         }
-        CharSequence charSequence2 = a77Var.e;
-        if (charSequence2 != null) {
-            oo4Var.F(charSequence2, "android.media.metadata.DISPLAY_TITLE");
-        }
-        CharSequence charSequence3 = a77Var.f;
-        if (charSequence3 != null) {
-            oo4Var.F(charSequence3, "android.media.metadata.DISPLAY_SUBTITLE");
-        }
-        CharSequence charSequence4 = a77Var.g;
-        if (charSequence4 != null) {
-            oo4Var.F(charSequence4, "android.media.metadata.DISPLAY_DESCRIPTION");
-        }
-        CharSequence charSequence5 = a77Var.b;
-        if (charSequence5 != null) {
-            oo4Var.F(charSequence5, "android.media.metadata.ARTIST");
-        }
-        CharSequence charSequence6 = a77Var.c;
-        if (charSequence6 != null) {
-            oo4Var.F(charSequence6, "android.media.metadata.ALBUM");
-        }
-        CharSequence charSequence7 = a77Var.d;
-        if (charSequence7 != null) {
-            oo4Var.F(charSequence7, "android.media.metadata.ALBUM_ARTIST");
-        }
-        if (a77Var.u != null) {
-            oo4Var.y(r7.intValue(), "android.media.metadata.YEAR");
-        }
-        CharSequence charSequence8 = a77Var.A;
-        if (charSequence8 != null) {
-            oo4Var.F(charSequence8, "android.media.metadata.WRITER");
-        }
-        CharSequence charSequence9 = a77Var.B;
-        if (charSequence9 != null) {
-            oo4Var.F(charSequence9, "android.media.metadata.COMPOSER");
-        }
-        if (uri != null) {
-            oo4Var.A("android.media.metadata.MEDIA_URI", uri.toString());
-        }
-        if (uri2 != null) {
-            oo4Var.A("android.media.metadata.DISPLAY_ICON_URI", uri2.toString());
-            oo4Var.A("android.media.metadata.ALBUM_ART_URI", uri2.toString());
-            oo4Var.A("android.media.metadata.ART_URI", uri2.toString());
-        }
-        if (bitmap != null) {
-            oo4Var.v("android.media.metadata.DISPLAY_ICON", bitmap);
-            oo4Var.v("android.media.metadata.ALBUM_ART", bitmap);
-        }
-        if (num != null && num.intValue() != -1) {
-            oo4Var.y(a(num.intValue()), "android.media.metadata.BT_FOLDER_TYPE");
-        }
-        if (j == -9223372036854775807L && (l = a77Var.h) != null) {
-            j = l.longValue();
-        }
-        if (j == -9223372036854775807L) {
-            j = -1;
-        }
-        oo4Var.y(j, "android.media.metadata.DURATION");
-        qk9 d = d(a77Var.i);
-        if (d != null) {
-            oo4Var.z("android.media.metadata.USER_RATING", d);
-        }
-        qk9 d2 = d(a77Var.j);
-        if (d2 != null) {
-            oo4Var.z("android.media.metadata.RATING", d2);
-        }
-        if (a77Var.J != null) {
-            oo4Var.y(r6.intValue(), "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
-        }
-        if (bundle != null) {
-            for (String str2 : bundle.keySet()) {
-                Object obj = bundle.get(str2);
-                if (obj == null || (obj instanceof CharSequence)) {
-                    oo4Var.F((CharSequence) obj, str2);
-                } else if ((obj instanceof Byte) || (obj instanceof Short) || (obj instanceof Integer) || (obj instanceof Long)) {
-                    oo4Var.y(((Number) obj).longValue(), str2);
-                }
+        boolean z2 = this.a;
+        TextView textView = this.d;
+        if (z2) {
+            textView.setText(String.format(Locale.ENGLISH, "%02d:00", Long.valueOf(j)));
+        } else {
+            if (this.y) {
+                textView.setText(this.w.format(new Date(j)) + " — " + this.s.format(new Date(604800000 + j)));
+            } else {
+                Date date = new Date(j);
+                boolean z3 = this.H;
+                SimpleDateFormat simpleDateFormat = this.r;
+                textView.setText(z3 ? a(simpleDateFormat.format(date)) : a(this.n.format(date)).concat(a(simpleDateFormat.format(date))));
+            }
+            if (this.H) {
+                this.e.setText(this.x.format(Long.valueOf(j)));
             }
         }
-        return new b77((Bundle) oo4Var.b);
-    }
-
-    public static ok9 c(qk9 qk9Var) {
-        if (qk9Var == null) {
-            return null;
-        }
-        float f = qk9Var.b;
-        int i = qk9Var.a;
-        switch (i) {
-            case 1:
-                if (qk9Var.b()) {
-                    return new gs5(i == 1 && f == 1.0f);
-                }
-                return new gs5();
-            case 2:
-                if (qk9Var.b()) {
-                    return new ccc(i == 2 && f == 1.0f);
-                }
-                return new ccc();
-            case 3:
-                return qk9Var.b() ? new ueb(3, qk9Var.a()) : new ueb(3);
-            case 4:
-                return qk9Var.b() ? new ueb(4, qk9Var.a()) : new ueb(4);
-            case 5:
-                return qk9Var.b() ? new ueb(5, qk9Var.a()) : new ueb(5);
-            case 6:
-                if (!qk9Var.b()) {
-                    return new pn8();
-                }
-                if (i != 6 || !qk9Var.b()) {
-                    f = -1.0f;
-                }
-                return new pn8(f);
-            default:
-                return null;
-        }
-    }
-
-    public static qk9 d(ok9 ok9Var) {
-        if (ok9Var != null) {
-            int e = e(ok9Var);
-            if (!ok9Var.b()) {
-                switch (e) {
-                    case 1:
-                    case 2:
-                    case 3:
-                    case 4:
-                    case 5:
-                    case 6:
-                        return new qk9(e, -1.0f);
-                    default:
-                        return null;
-                }
-            }
-            switch (e) {
-                case 1:
-                    return new qk9(1, ((gs5) ok9Var).c ? 1.0f : 0.0f);
-                case 2:
-                    return new qk9(2, ((ccc) ok9Var).c ? 1.0f : 0.0f);
-                case 3:
-                case 4:
-                case 5:
-                    return qk9.d(((ueb) ok9Var).c, e);
-                case 6:
-                    return qk9.c(((pn8) ok9Var).b);
+        long j2 = 0;
+        for (int i10 = 0; i10 < arrayList.size(); i10++) {
+            if (((sh6) arrayList.get(i10)).n) {
+                j2 += ((sh6) arrayList.get(i10)).a.a[i];
             }
         }
-        return null;
+        int i11 = 0;
+        while (i11 < length) {
+            fld fldVar = this.c[i11];
+            int i12 = i11 % 2;
+            sh6 sh6Var = (sh6) arrayList.get((i2 == i8 || i2 == i7) ? i11 / 2 : i11);
+            boolean z4 = sh6Var.n;
+            rn1 rn1Var = sh6Var.a;
+            if (z4) {
+                LinearLayout linearLayout = (LinearLayout) fldVar.e;
+                TextView textView2 = (TextView) fldVar.c;
+                TextView textView3 = (TextView) fldVar.d;
+                bo boVar = (bo) fldVar.b;
+                if (linearLayout.getMeasuredHeight() == 0) {
+                    linearLayout.requestLayout();
+                }
+                linearLayout.setVisibility(i9);
+                int i13 = i11;
+                long j3 = rn1Var.a[i];
+                if (i2 == i8) {
+                    if (i12 == 0) {
+                        if (this.P == null) {
+                            DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+                            decimalFormatSymbols.setDecimalSeparator('.');
+                            DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+                            this.P = decimalFormat;
+                            decimalFormat.setMinimumFractionDigits(2);
+                            i6 = 6;
+                            this.P.setMaximumFractionDigits(6);
+                            this.P.setGroupingUsed(false);
+                        } else {
+                            i6 = 6;
+                        }
+                        DecimalFormat decimalFormat2 = this.P;
+                        if (j3 > 1000000000) {
+                            i6 = 2;
+                        }
+                        decimalFormat2.setMaximumFractionDigits(i6);
+                        charSequence = nm1.L("TON " + this.P.format(j3 / 1.0E9d), boVar.getPaint(), 0.82f, 0.0f, false);
+                    } else {
+                        charSequence = "≈" + yk0.h().e((long) (j3 / f), "USD");
+                    }
+                } else if (i2 != 2) {
+                    float f2 = j3;
+                    if (j3 < 10000) {
+                        charSequence = String.format("%d", Long.valueOf(j3));
+                    } else {
+                        int i14 = 0;
+                        while (f2 >= 1000.0f && i14 < cn.h0.length - 1) {
+                            f2 /= 1000.0f;
+                            i14++;
+                        }
+                        charSequence = String.format("%.2f", Float.valueOf(f2)) + cn.h0[i14];
+                    }
+                } else if (i12 == 0) {
+                    charSequence = eib.j1(false, "XTR ".concat(uo6.E(j3, ' ')), 0.7f, null);
+                } else {
+                    charSequence = "≈" + yk0.h().e((long) (j3 / f), "USD");
+                }
+                boVar.setText(charSequence);
+                if (i2 == 1) {
+                    textView2.setText(uo6.a0(null, null, i12 == 0 ? 2131752175 : 2131752174, rn1Var.d));
+                } else if (i2 == 2) {
+                    textView2.setText(eib.j1(false, uo6.a0(null, null, i12 == 0 ? 2131752173 : 2131752174, rn1Var.d), 0.7f, null));
+                } else {
+                    textView2.setText(rn1Var.d);
+                }
+                int i15 = rn1Var.g;
+                z6c z6cVar = this.N;
+                if (i15 < 0 || !d7c.e1(i15)) {
+                    e8c e8cVar = f8c.a;
+                    boVar.setTag(R.id.theme_bind, null);
+                    boVar.setTextColor(d7c.B0().o() ? rn1Var.i : rn1Var.h);
+                } else {
+                    f8c.X(boVar, rn1Var.g, z6cVar);
+                }
+                int i16 = d7c.d5;
+                f8c.X(textView2, i16, z6cVar);
+                if (!this.I || textView3 == null) {
+                    i3 = i13;
+                    i4 = 2;
+                    i5 = 1;
+                } else {
+                    textView3.setVisibility(0);
+                    f8c.X(textView3, i16, z6cVar);
+                    i3 = i13;
+                    float f3 = ((sh6) arrayList.get(i3)).a.a[i] / j2;
+                    if (f3 >= 0.1f || f3 == 0.0f) {
+                        i4 = 2;
+                        i5 = 1;
+                        Locale locale = Locale.ENGLISH;
+                        textView3.setText(Math.round(f3 * 100.0f) + "%");
+                    } else {
+                        i4 = 2;
+                        i5 = 1;
+                        textView3.setText(String.format(Locale.ENGLISH, "%.1f%s", Float.valueOf(f3 * 100.0f), "%"));
+                    }
+                }
+            } else {
+                ((LinearLayout) fldVar.e).setVisibility(8);
+                i5 = i8;
+                i3 = i11;
+                i4 = i7;
+            }
+            int i17 = i3 + 1;
+            i7 = i4;
+            i8 = i5;
+            i9 = 0;
+            i11 = i17;
+        }
+        int i18 = i8;
+        boolean z5 = this.J;
+        ImageView imageView = this.f;
+        if (z5) {
+            this.K = j2 > 0 ? i18 : 0;
+            imageView.setVisibility(j2 > 0 ? 0 : 8);
+        } else {
+            this.K = false;
+            imageView.setVisibility(8);
+        }
     }
 
-    public static int e(ok9 ok9Var) {
-        if (ok9Var instanceof gs5) {
-            return 1;
+    public final void d(boolean z, boolean z2) {
+        x04 x04Var = this.O;
+        if (z) {
+            cn.h3(x04Var, 300L);
+            return;
         }
-        if (ok9Var instanceof ccc) {
-            return 2;
+        cn.r(x04Var);
+        RadialProgressView radialProgressView = this.h;
+        if (z2) {
+            radialProgressView.setVisibility(8);
+            return;
         }
-        if (!(ok9Var instanceof ueb)) {
-            return ok9Var instanceof pn8 ? 6 : 0;
+        this.f.animate().setDuration(80L).alpha(1.0f).start();
+        if (radialProgressView.getVisibility() == 0) {
+            radialProgressView.animate().setDuration(80L).alpha(0.0f).setListener(new qo4((Object) this, (byte) 20)).start();
         }
-        int i = ((ueb) ok9Var).b;
-        int i2 = 3;
-        if (i != 3) {
-            i2 = 4;
-            if (i != 4) {
-                i2 = 5;
-                if (i != 5) {
-                    return 0;
-                }
-            }
+    }
+
+    public void setSize(int i) {
+        LinearLayout linearLayout = this.b;
+        linearLayout.removeAllViews();
+        this.c = new fld[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            this.c[i2] = new fld(this);
+            linearLayout.addView((LinearLayout) this.c[i2].e);
         }
-        return i2;
+    }
+
+    public void setUseWeek(boolean z) {
+        this.y = z;
     }
 }

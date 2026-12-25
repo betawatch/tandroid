@@ -1,15 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class zud {
-    public final rvd a;
-    public final int b;
-    public final bc5 c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
 
-    public zud(rvd rvdVar, int i, bc5 bc5Var) {
-        this.a = rvdVar;
-        this.b = i;
-        this.c = bc5Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class zud implements mm8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ t7b b;
+
+    public zud(t7b t7bVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(t7bVar);
+        this.b = t7bVar;
+    }
+
+    @Override // mm8
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

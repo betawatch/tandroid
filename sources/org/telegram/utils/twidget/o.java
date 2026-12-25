@@ -15,7 +15,7 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class o extends Binder {
     public static final String[] b = {"/system/fonts", "/product/fonts", "/system_ext/fonts", "/vendor/fonts", "/odm/fonts", "/data/fonts/files"};
@@ -56,7 +56,7 @@ public final class o extends Binder {
                 try {
                     Iterator<Font> it = SystemFonts.getAvailableFonts().iterator();
                     while (it.hasNext()) {
-                        File file = ft7.f(it.next()).getFile();
+                        File file = rs7.f(it.next()).getFile();
                         if (file != null && file.getParent() != null) {
                             linkedHashSet.add(file.getParent());
                         }

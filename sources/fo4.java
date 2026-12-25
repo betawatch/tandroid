@@ -1,44 +1,79 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fo4 extends ReplacementSpan {
-    public final h8c a;
-    public final Paint b;
-    public final int c;
-    public final z4c d;
+public final /* synthetic */ class fo4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ io4 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public fo4(String str, int i, h8c h8cVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = h8cVar;
+    public /* synthetic */ fo4(io4 io4Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = io4Var;
         this.c = i;
-        this.d = new z4c(str, 9.33f, cn.o());
-        paint.setStyle(Paint.Style.FILL);
+        this.d = i2;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int u0 = l8c.u0(this.c, this.a);
-        int q1 = l8c.q1(0.15f, u0);
-        Paint paint2 = this.b;
-        paint2.setColor(q1);
-        float f2 = (i5 + i3) / 2.0f;
-        float M = cn.M(14.66f);
-        RectF rectF = cn.P;
-        float f3 = M / 2.0f;
-        rectF.set(f, f2 - f3, this.d.j() + f + cn.M(9.33f), f3 + f2);
-        canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), paint2);
-        this.d.c(f + cn.M(4.66f), f2, 1.0f, u0, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (this.d.j() + cn.M(9.33f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                io4 io4Var = this.b;
+                int i2 = this.c;
+                int i3 = this.d;
+                if (io4Var.a0 != i2 || io4Var.b0 != i3) {
+                    io4Var.a0 = i2;
+                    io4Var.b0 = i3;
+                    int o = xwa.o();
+                    int i4 = 1920;
+                    if (o != 1) {
+                        if (o != 2) {
+                            i4 = 720;
+                        } else {
+                            Point point = cn.q;
+                            i4 = Math.min(1920, Math.max(point.x, point.y));
+                        }
+                    }
+                    if (xwa.o() == 0 && ((i = io4Var.a0) > 1280 || io4Var.b0 > 1280)) {
+                        io4Var.a0 = i / 2;
+                        io4Var.b0 /= 2;
+                    }
+                    int i5 = io4Var.a0;
+                    if (i5 > i4 || io4Var.b0 > i4) {
+                        int i6 = io4Var.b0;
+                        if (i5 > i6) {
+                            io4Var.b0 = (int) (i6 / (i4 / i5));
+                            io4Var.a0 = i4;
+                        } else {
+                            io4Var.a0 = (int) (i5 / (i4 / i6));
+                            io4Var.b0 = i4;
+                        }
+                    }
+                    io4Var.d0 = false;
+                    io4Var.d();
+                    io4Var.h0.run();
+                    break;
+                }
+                break;
+            case 1:
+                io4 io4Var2 = this.b;
+                int i7 = this.c;
+                int i8 = this.d;
+                io4Var2.n = i7;
+                io4Var2.r = i8;
+                break;
+            default:
+                io4 io4Var3 = this.b;
+                int i9 = this.c;
+                int i10 = this.d;
+                xo0 xo0Var = io4Var3.M;
+                xo0Var.l = i9;
+                xo0Var.m = i10;
+                break;
+        }
     }
 }

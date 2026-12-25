@@ -1,32 +1,65 @@
 // default package
 
-import java.lang.reflect.Method;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cn2 {
-    public final byte a;
-    public final Method b;
+public final class cn2 extends FilterInputStream {
+    public int a;
+    public int b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cn2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
+    public cn2(InputStream inputStream) {
+        super(inputStream);
+        this.a = -1;
+        this.b = -1;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cn2)) {
-            return false;
-        }
-        cn2 cn2Var = (cn2) obj;
-        return this.a == cn2Var.a && this.b.getName().equals(cn2Var.b.getName());
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final boolean markSupported() {
+        return false;
     }
 
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        if (i < 0 || i2 < 0 || i2 > bArr.length - i) {
+            throw new IndexOutOfBoundsException();
+        }
+        if (i2 == 0) {
+            return 0;
+        }
+        int read = read();
+        if (read == -1) {
+            return -1;
+        }
+        bArr[i] = (byte) read;
+        int i3 = 1;
+        while (i3 < i2) {
+            try {
+                int read2 = read();
+                if (read2 == -1) {
+                    break;
+                }
+                bArr[i + i3] = (byte) read2;
+                i3++;
+            } catch (IOException unused) {
+            }
+        }
+        return i3;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        int read = super.read();
+        if (read == 3 && this.a == 0 && this.b == 0) {
+            this.a = -1;
+            this.b = -1;
+            read = super.read();
+        }
+        this.a = this.b;
+        this.b = read;
+        return read;
     }
 }

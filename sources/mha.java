@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class mha extends kf0 implements nha {
-    @Override // nha
-    public final long a() {
-        return -1L;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class mha extends tia {
+    public final /* synthetic */ View U;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique V;
+    public final /* synthetic */ nha W;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mha(nha nhaVar, Context context, nia niaVar, View view, gia giaVar, z6c z6cVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(nhaVar.e, context, niaVar, view, giaVar, z6cVar);
+        this.W = nhaVar;
+        this.U = view2;
+        this.V = tL_starGiftUnique;
     }
 
-    @Override // nha
-    public final long b() {
-        return 0L;
-    }
-
-    @Override // nha
-    public final long d(long j) {
-        return 0L;
-    }
-
-    @Override // nha
-    public final int g() {
-        return -2147483647;
+    @Override // tia, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        super.dismiss();
+        this.W.e.b1 = null;
     }
 }

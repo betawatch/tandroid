@@ -1,39 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vuf extends h7g {
-    private static final l7g zzb = new dwd();
-    private static final vuf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private k7g zzh = i7g.d;
-
-    static {
-        vuf vufVar = new vuf();
-        zzd = vufVar;
-        h7g.e(vuf.class, vufVar);
-    }
-
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
+public abstract class vuf {
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
         if (i2 == 0) {
-            return (byte) 1;
+            throw new ArithmeticException("/ by zero");
         }
-        if (i2 == 2) {
-            return new e9g(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", cyf.H});
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
         }
-        if (i2 == 3) {
-            return new vuf();
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (yye.a[roundingMode.ordinal()]) {
+            case 1:
+                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                bf5.i();
+                return 0;
         }
-        if (i2 == 4) {
-            return new j1f(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        return i3 + i5;
     }
 }

@@ -1,42 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class ltb extends ttb {
-    public final /* synthetic */ rtb Q;
+public final /* synthetic */ class ltb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uub b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ltb(rtb rtbVar, Context context, h8c h8cVar, itb itbVar) {
-        super(context, h8cVar, itbVar);
-        this.Q = rtbVar;
+    public /* synthetic */ ltb(uub uubVar, byte b) {
+        this.a = b;
+        this.b = uubVar;
     }
 
-    @Override // ttb
-    public final void setContainerHeight(float f) {
-        super.setContainerHeight(f);
-        rtb rtbVar = this.Q;
-        vh5 vh5Var = rtbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = rtbVar.e;
-        vh5Var.setTranslationY((Math.min(cn.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        rtb rtbVar = this.Q;
-        vh5 vh5Var = rtbVar.H;
-        float y = getY();
-        FrameLayout frameLayout = rtbVar.e;
-        vh5Var.setTranslationY((Math.min(cn.M(150.0f), this.N) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        uub uubVar = this.b;
+        switch (b) {
+            case 0:
+                uubVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                uubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                uubVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 3:
+                uubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 4:
+                uubVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                uubVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uubVar.m();
+                uubVar.r.invalidate();
+                uubVar.n.invalidate();
+                break;
         }
     }
 }

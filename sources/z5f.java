@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class z5f implements y68 {
-    public static final z5f a = new z5f();
+import java.util.Arrays;
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class z5f extends x6f {
+    public final long a;
+
+    public z5f(long j) {
+        this.a = j;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        x6f x6fVar = (x6f) obj;
+        if (zza() != x6fVar.zza()) {
+            return zza() - x6fVar.zza();
         }
-        throw null;
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((z5f) x6fVar).a);
+        if (abs < abs2) {
+            return -1;
+        }
+        return abs > abs2 ? 1 : 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && z5f.class == obj.getClass() && this.a == ((z5f) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // x6f
+    public final int zza() {
+        return x6f.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

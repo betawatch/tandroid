@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class b extends AsyncTask {
     public final int a;
@@ -23,7 +23,7 @@ public final class b extends AsyncTask {
         SparseArray<Drawable.ConstantState> sparseArray = MediaRouteButton.sRemoteIndicatorCache;
         int i = this.a;
         if (sparseArray.get(i) == null) {
-            return kfe.a(this.b, i);
+            return fee.a(this.b, i);
         }
         return null;
     }

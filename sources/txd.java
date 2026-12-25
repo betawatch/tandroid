@@ -1,27 +1,80 @@
 // default package
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class txd extends c4 {
-    public static final Parcelable.Creator<txd> CREATOR = new z8e((byte) 4);
-    public final PointF[] a;
+public final class txd extends wtc implements ListIterator {
     public final int b;
+    public int c;
+    public final myd d;
 
-    public txd(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public txd(myd mydVar, int i) {
+        super((byte) 5);
+        int size = mydVar.size();
+        if (i < 0 || i > size) {
+            fv3.g(oxf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = mydVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.o(parcel, 2, this.a, i);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        umf.s(parcel, r);
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            bf5.n();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            bf5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

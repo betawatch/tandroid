@@ -1,45 +1,14 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class msf extends yb5 {
-    @Override // dj0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        return queryLocalInterface instanceof fre ? (fre) queryLocalInterface : new fre(iBinder);
-    }
-
-    @Override // dj0
-    public final pg4[] f() {
-        return o7e.c;
-    }
-
-    @Override // dj0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // dj0
-    public final String l() {
-        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
-    }
-
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.gms.recaptchabase.service.START";
-    }
-
-    @Override // dj0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // dj0
-    public final boolean x() {
-        return false;
+public abstract class msf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                pod.j(bxb.i(i2, "at index "));
+                return;
+            }
+        }
     }
 }

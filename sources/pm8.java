@@ -1,49 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class pm8 implements am9 {
-    public final /* synthetic */ jn8 a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class pm8 extends nj9 {
+    public static final String c;
+    public final float b;
 
-    public pm8(jn8 jn8Var) {
-        this.a = jn8Var;
+    static {
+        String str = swc.a;
+        c = "1";
     }
 
-    @Override // am9
-    public final boolean A() {
-        ((cwb) this.a.u1).b(false);
-        return false;
+    public pm8(float f) {
+        tjf.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
+        this.b = f;
     }
 
-    @Override // am9
-    public final boolean Q() {
-        return false;
+    @Override // nj9
+    public final boolean b() {
+        return this.b != -1.0f;
     }
 
-    @Override // am9
-    public final void y(View view, pm9 pm9Var, boolean z, boolean z2) {
-        r98 r98Var = new r98(this, pm9Var, view, (byte) 10);
-        if (z) {
-            r98Var.run();
-        } else {
-            this.a.X(r98Var);
+    @Override // nj9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(nj9.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof pm8) {
+            return this.b == ((pm8) obj).b;
         }
+        return false;
     }
 
-    @Override // am9
-    public final boolean z() {
-        return true;
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
     }
 
-    @Override // am9
-    public final void M() {
-    }
-
-    @Override // am9
-    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public pm8() {
+        this.b = -1.0f;
     }
 }

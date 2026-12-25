@@ -1,95 +1,54 @@
 // default package
 
-import java.nio.charset.Charset;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.KeyEvent;
 import java.util.ArrayList;
-import java.util.Set;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class h19 extends h45 {
-    private static final h19 DEFAULT_INSTANCE;
-    private static volatile af8 PARSER = null;
-    public static final int STRINGS_FIELD_NUMBER = 1;
-    private k46 strings_ = he9.d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h19 implements sj6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
 
-    static {
-        h19 h19Var = new h19();
-        DEFAULT_INSTANCE = h19Var;
-        h45.j(h19.class, h19Var);
+    public /* synthetic */ h19(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
-    public static h19 m() {
-        return DEFAULT_INSTANCE;
-    }
-
-    public static g19 o() {
-        return (g19) ((f45) DEFAULT_INSTANCE.c(5));
-    }
-
-    @Override // h45
-    public final Object c(int i) {
-        af8 af8Var;
-        switch (j19.F(i)) {
+    @Override // sj6
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
             case 0:
-                return (byte) 1;
+                n19 n19Var = (n19) callback;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(n19Var.w2);
+                lx0 lx0Var = new lx0(n19Var, (byte) 10);
+                e eVar = n19Var.n2;
+                if (eVar != null) {
+                    lx0Var.setParentFragment(eVar);
+                }
+                new k19(n19Var, lx0Var, n19Var.getContext(), n19Var.K0, arrayList).show();
+                break;
             case 1:
-                return null;
-            case 2:
-                return new rk9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
-            case 3:
-                return new h19();
-            case 4:
-                return new g19(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                af8 af8Var2 = PARSER;
-                if (af8Var2 != null) {
-                    return af8Var2;
+                q3c q3cVar = (q3c) callback;
+                if (!(clickableSpan instanceof URLSpan)) {
+                    clickableSpan.onClick(q3cVar.a);
+                    break;
+                } else {
+                    k31.o(q3cVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
+                    break;
                 }
-                synchronized (h19.class) {
-                    af8Var = PARSER;
-                    if (af8Var == null) {
-                        af8Var = new g45();
-                        PARSER = af8Var;
-                    }
-                }
-                return af8Var;
             default:
-                uod.b();
-                return null;
-        }
-    }
-
-    public final void l(Set set) {
-        k46 k46Var = this.strings_;
-        boolean z = ((t3) k46Var).a;
-        k46 k46Var2 = k46Var;
-        if (!z) {
-            int size = k46Var.size();
-            he9 h = ((he9) k46Var).h(size == 0 ? 10 : size << 1);
-            this.strings_ = h;
-            k46Var2 = h;
-        }
-        Charset charset = l46.a;
-        if (k46Var2 instanceof ArrayList) {
-            ((ArrayList) k46Var2).ensureCapacity(set.size() + k46Var2.size());
-        }
-        int size2 = k46Var2.size();
-        for (Object obj : set) {
-            if (obj == null) {
-                String str = "Element at index " + (k46Var2.size() - size2) + " is null.";
-                for (int size3 = k46Var2.size() - 1; size3 >= size2; size3--) {
-                    k46Var2.remove(size3);
+                ync yncVar = (ync) callback;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(yncVar.b);
+                    break;
                 }
-                uod.j(str);
-                return;
-            }
-            k46Var2.add(obj);
+                break;
         }
-    }
-
-    public final k46 n() {
-        return this.strings_;
     }
 }

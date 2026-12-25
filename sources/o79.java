@@ -1,48 +1,43 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class o79 implements ai2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ di2 b;
-    public final /* synthetic */ ProfileActivity c;
+public final /* synthetic */ class o79 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p79 b;
 
-    public o79(ProfileActivity profileActivity, TLRPC.Chat chat, di2 di2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = di2Var;
+    public /* synthetic */ o79(p79 p79Var, byte b) {
+        this.a = b;
+        this.b = p79Var;
     }
 
-    @Override // ai2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.P.m(-profileActivity.i1, user, profileActivity.I2.megagroup ? 10 : 9);
-    }
-
-    @Override // ai2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User a2 = profileActivity.getMessagesController().a2(Long.valueOf(profileActivity.h1));
-        if (a2 == null || (chat = this.a) == null || profileActivity.h1 == 0) {
-            return;
-        }
-        di2 di2Var = this.b;
-        if (!di2Var.U || di2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : di2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof aj1) {
-                aj1 aj1Var = (aj1) eVar;
-                aj1Var.h1();
-                cn.g3(new r98(aj1Var, a2, chat, (byte) 26));
-                return;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p79 p79Var = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = p79Var.h0;
+                c79 c79Var = profileActivity.f6;
+                if (c79Var != null) {
+                    c79Var.dismiss();
+                    profileActivity.f6 = null;
+                    break;
+                }
+                break;
+            default:
+                try {
+                    un9 currentListView = p79Var.b0.R.getCurrentListView();
+                    if (currentListView != null && currentListView.getAdapter() != null) {
+                        currentListView.getAdapter().f();
+                        break;
+                    }
+                } catch (Throwable unused) {
+                    return;
+                }
+                break;
         }
     }
 }

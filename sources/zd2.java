@@ -1,42 +1,60 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zd2 extends ic2 {
-    @Override // ic2, jc2, fo1
-    public ImageReceiver getAvatarImage() {
-        return null;
+public final class zd2 extends TextView {
+    public tdb a;
+    private final Path b;
+
+    public zd2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
-    @Override // ic2, jc2, fo1, ax5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
+        }
+        super.onDraw(canvas);
     }
 
-    @Override // ic2, jc2, fo1
-    public xh7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // fo1
-    public fe2 getItemType() {
-        return fe2.H;
-    }
-
-    @Override // ic2, jc2, fo1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // ic2, jc2, fo1, ax5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // ic2
-    public final y71 k0() {
-        return new o55(this, getCurrentAccount(), getResourcesProvider());
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        tdb tdbVar = new tdb(10);
+        this.a = tdbVar;
+        tdbVar.N = 100;
+        tdbVar.I = false;
+        tdbVar.L = true;
+        tdbVar.G = false;
+        tdbVar.J = true;
+        tdbVar.H = true;
+        tdbVar.r = (byte) 1;
+        tdbVar.w = 0.98f;
+        tdbVar.v = 0.98f;
+        tdbVar.u = 0.98f;
+        tdbVar.g = false;
+        tdbVar.o = 0.0f;
+        tdbVar.x = (short) 750;
+        tdbVar.y = (short) 750;
+        tdbVar.c();
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

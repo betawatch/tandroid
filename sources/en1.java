@@ -1,23 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class en1 extends ln1 {
-    public final ln1 a;
-    public final ln1 b;
+import java.util.Arrays;
 
-    public en1(ln1 ln1Var, ln1 ln1Var2) {
-        this.a = ln1Var;
-        ln1Var2.getClass();
-        this.b = ln1Var2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public class en1 extends jn1 {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+
+    public en1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
     }
 
-    @Override // ln1
+    @Override // jn1
     public final boolean b(char c) {
-        return this.a.b(c) && this.b.b(c);
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return Arrays.binarySearch((char[]) obj, c) >= 0;
+            default:
+                return !((jn1) obj).b(c);
+        }
+    }
+
+    @Override // jn1
+    public final jn1 c() {
+        switch (this.a) {
+            case 1:
+                return (jn1) this.b;
+            default:
+                return super.c();
+        }
     }
 
     public final String toString() {
-        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(jn1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((jn1) obj) + ".negate()";
+        }
+    }
+
+    public en1(jn1 jn1Var) {
+        this.b = jn1Var;
     }
 }

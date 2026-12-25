@@ -1,19 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fdc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ idc b;
-
-    public /* synthetic */ fdc(idc idcVar, byte b) {
-        this.a = b;
-        this.b = idcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.c();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class fdc extends gdc {
+    @Override // gdc, g76
+    public final String toString() {
+        return y50.k(new StringBuilder("<![CDATA["), this.e, "]]>");
     }
 }

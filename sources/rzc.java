@@ -1,11 +1,17 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public interface rzc {
+    void W();
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class rzc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+    void c(jzc jzcVar);
+
+    void e0();
+
+    void g(int i, int i2);
+
+    void i(long j, boolean z);
+
+    void k(float f);
 }

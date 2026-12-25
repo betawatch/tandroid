@@ -1,109 +1,32 @@
 // default package
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_stories_getPeerMaxIDs;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class hvc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class hvc implements Runnable {
+    public final /* synthetic */ ivc a;
 
-    public hvc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public hvc(ivc ivcVar) {
+        this.a = ivcVar;
     }
 
-    public final void a() {
-        Spannable spannable = this.b;
-        if (!this.a) {
-            if ((Build.VERSION.SDK_INT < 28 ? new bs5() : new gvc()).k(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        ivc ivcVar = this.a;
+        int i = ivcVar.a;
+        ArrayList arrayList = ivcVar.d;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        this.a = true;
-    }
-
-    @Override // java.lang.CharSequence
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override // java.lang.CharSequence
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override // android.text.Spannable
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override // android.text.Spannable
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override // java.lang.CharSequence
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override // java.lang.CharSequence
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream chars() {
-        return gk0.b(this.b);
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream codePoints() {
-        return gk0.c(this.b);
-    }
-
-    public hvc(Spannable spannable) {
-        this.b = spannable;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        arrayList.clear();
+        TLMethod_stories_getPeerMaxIDs tLMethod_stories_getPeerMaxIDs = new TLMethod_stories_getPeerMaxIDs();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            tLMethod_stories_getPeerMaxIDs.id.add(cq7.w1(i).n1(((Long) arrayList2.get(i2)).longValue()));
+        }
+        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_stories_getPeerMaxIDs, new oc((byte) 0), new ym7(this, arrayList2, (byte) 20));
     }
 }

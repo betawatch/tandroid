@@ -1,56 +1,137 @@
 // default package
 
-import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class hp8 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public jp8 c;
-    public AnimatorSet d;
-    public kk7 e;
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final /* synthetic */ Object f;
 
-    public final void a(String str, int i, float f) {
-        TextView textView = this.a;
-        TextView textView2 = this.b;
-        AnimatorSet animatorSet = this.d;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.d = null;
-        }
-        cn.r(this.e);
-        textView2.setTag(null);
-        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        if (f > 0.0f) {
-            textView2.setText("+" + ((int) f));
-        } else {
-            textView2.setText(String.valueOf((int) f));
-        }
-        textView2.setAlpha(0.0f);
-        textView.setAlpha(1.0f);
-        jp8 jp8Var = this.c;
-        jp8Var.h = i;
-        jp8Var.n = (byte) 100;
-        jp8Var.a((int) f, false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hp8(jp8 jp8Var, Context context) {
+        super(context);
+        this.f = jp8Var;
+        View yg0Var = new yg0(context);
+        this.b = yg0Var;
+        addView(yg0Var, eff.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setBackgroundResource(R.drawable.album_shadow);
+        addView(linearLayout, eff.e(-1, 60, 83));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setTextColor(-1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setMaxLines(1);
+        textView.setGravity(80);
+        TextView l = hd9.l(linearLayout, textView, eff.m(1.0f, 0, -1, 8, 0, 5), context);
+        this.d = l;
+        l.setTextSize(1, 13.0f);
+        l.setTextColor(-1);
+        l.setSingleLine(true);
+        l.setEllipsize(truncateAt);
+        l.setMaxLines(1);
+        l.setGravity(80);
+        linearLayout.addView(l, eff.k(4.0f, 0.0f, 7.0f, 5.0f, -2, -1));
+        View view = new View(context);
+        this.e = view;
+        view.setBackgroundDrawable(d7c.L0(false));
+        addView(view, eff.c(-1.0f, -1));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30));
-    }
-
-    public void setSeekBarDelegate(ip8 ip8Var) {
-        this.c.setDelegate(new ol8((Object) this, (Object) ip8Var, (byte) 4));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                Paint paint = (Paint) this.e;
+                Paint paint2 = (Paint) this.d;
+                RectF rectF = cn.P;
+                rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+                float M = cn.M(8.0f);
+                Paint paint3 = (Paint) this.c;
+                paint3.setColor(0);
+                float O = cn.O(1.0f);
+                float O2 = cn.O(0.33f);
+                y9c y9cVar = (y9c) this.f;
+                paint3.setShadowLayer(O, 0.0f, O2, mr2.p(-16777216, (int) (y9cVar.W1.getAlpha() * 27.0f)));
+                canvas.drawRoundRect(rectF, M, M, paint3);
+                o9c o9cVar = y9cVar.C0;
+                oqa oqaVar = (oqa) this.b;
+                d7c.H1(this, o9cVar, oqaVar);
+                canvas.drawRoundRect(rectF, M, M, oqaVar.b(y9cVar.W1.getAlpha(), 1));
+                if (y9cVar.R1) {
+                    float f = y9cVar.s1;
+                    if (f > 0.0f) {
+                        paint.setColor(mr2.p(-16777216, (int) (f * 255.0f * y9cVar.t1)));
+                        canvas.drawRoundRect(rectF, M, M, paint);
+                    }
+                }
+                paint2.setColor(520093695);
+                paint2.setAlpha((int) (y9cVar.W1.getAlpha() * 30.0f));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
     @Override // android.view.View
-    public void setTag(Object obj) {
-        super.setTag(obj);
-        this.c.setTag(obj);
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Paint paint = ((jp8) this.f).e;
+                yg0 yg0Var = (yg0) this.b;
+                if (!yg0Var.getImageReceiver().D() || yg0Var.getImageReceiver().l1 != 1.0f) {
+                    paint.setColor(d7c.v0(null, d7c.R9, false));
+                    canvas.drawRect(0.0f, 0.0f, yg0Var.getMeasuredWidth(), yg0Var.getMeasuredHeight(), paint);
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((View) this.e).drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hp8(y9c y9cVar, Activity activity) {
+        super(activity);
+        this.f = y9cVar;
+        this.b = new oqa(y9cVar.a);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Paint(1);
     }
 }

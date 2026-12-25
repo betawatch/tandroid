@@ -7,7 +7,7 @@ import android.os.IInterface;
 import android.os.Parcel;
 import androidx.car.app.IOnDoneCallback;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface ISurfaceCallback extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$ISurfaceCallback".replace('$', '.');
@@ -22,13 +22,13 @@ public interface ISurfaceCallback extends IInterface {
 
     void onStableAreaChanged(Rect rect, IOnDoneCallback iOnDoneCallback);
 
-    void onSurfaceAvailable(h61 h61Var, IOnDoneCallback iOnDoneCallback);
+    void onSurfaceAvailable(f61 f61Var, IOnDoneCallback iOnDoneCallback);
 
-    void onSurfaceDestroyed(h61 h61Var, IOnDoneCallback iOnDoneCallback);
+    void onSurfaceDestroyed(f61 f61Var, IOnDoneCallback iOnDoneCallback);
 
     void onVisibleAreaChanged(Rect rect, IOnDoneCallback iOnDoneCallback);
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static abstract class Stub extends Binder implements ISurfaceCallback {
         static final int TRANSACTION_onClick = 9;
         static final int TRANSACTION_onFling = 7;
@@ -39,7 +39,7 @@ public interface ISurfaceCallback extends IInterface {
         static final int TRANSACTION_onSurfaceDestroyed = 5;
         static final int TRANSACTION_onVisibleAreaChanged = 3;
 
-        /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+        /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
         private static class Proxy implements ISurfaceCallback {
             private IBinder mRemote;
 
@@ -114,7 +114,7 @@ public interface ISurfaceCallback extends IInterface {
                 Parcel obtain = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ISurfaceCallback.DESCRIPTOR);
-                    wdf.a(obtain, rect);
+                    ocf.a(obtain, rect);
                     obtain.writeStrongInterface(iOnDoneCallback);
                     this.mRemote.transact(4, obtain, null, 1);
                 } finally {
@@ -123,11 +123,11 @@ public interface ISurfaceCallback extends IInterface {
             }
 
             @Override // androidx.car.app.ISurfaceCallback
-            public void onSurfaceAvailable(h61 h61Var, IOnDoneCallback iOnDoneCallback) {
+            public void onSurfaceAvailable(f61 f61Var, IOnDoneCallback iOnDoneCallback) {
                 Parcel obtain = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ISurfaceCallback.DESCRIPTOR);
-                    wdf.a(obtain, h61Var);
+                    ocf.a(obtain, f61Var);
                     obtain.writeStrongInterface(iOnDoneCallback);
                     this.mRemote.transact(2, obtain, null, 1);
                 } finally {
@@ -136,11 +136,11 @@ public interface ISurfaceCallback extends IInterface {
             }
 
             @Override // androidx.car.app.ISurfaceCallback
-            public void onSurfaceDestroyed(h61 h61Var, IOnDoneCallback iOnDoneCallback) {
+            public void onSurfaceDestroyed(f61 f61Var, IOnDoneCallback iOnDoneCallback) {
                 Parcel obtain = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ISurfaceCallback.DESCRIPTOR);
-                    wdf.a(obtain, h61Var);
+                    ocf.a(obtain, f61Var);
                     obtain.writeStrongInterface(iOnDoneCallback);
                     this.mRemote.transact(5, obtain, null, 1);
                 } finally {
@@ -153,7 +153,7 @@ public interface ISurfaceCallback extends IInterface {
                 Parcel obtain = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ISurfaceCallback.DESCRIPTOR);
-                    wdf.a(obtain, rect);
+                    ocf.a(obtain, rect);
                     obtain.writeStrongInterface(iOnDoneCallback);
                     this.mRemote.transact(3, obtain, null, 1);
                 } finally {
@@ -186,7 +186,7 @@ public interface ISurfaceCallback extends IInterface {
             }
             switch (i) {
                 case 2:
-                    onSurfaceAvailable((h61) (parcel.readInt() != 0 ? h61.CREATOR.createFromParcel(parcel) : null), IOnDoneCallback.Stub.asInterface(parcel.readStrongBinder()));
+                    onSurfaceAvailable((f61) (parcel.readInt() != 0 ? f61.CREATOR.createFromParcel(parcel) : null), IOnDoneCallback.Stub.asInterface(parcel.readStrongBinder()));
                     return true;
                 case 3:
                     onVisibleAreaChanged((Rect) (parcel.readInt() != 0 ? Rect.CREATOR.createFromParcel(parcel) : null), IOnDoneCallback.Stub.asInterface(parcel.readStrongBinder()));
@@ -195,7 +195,7 @@ public interface ISurfaceCallback extends IInterface {
                     onStableAreaChanged((Rect) (parcel.readInt() != 0 ? Rect.CREATOR.createFromParcel(parcel) : null), IOnDoneCallback.Stub.asInterface(parcel.readStrongBinder()));
                     return true;
                 case 5:
-                    onSurfaceDestroyed((h61) (parcel.readInt() != 0 ? h61.CREATOR.createFromParcel(parcel) : null), IOnDoneCallback.Stub.asInterface(parcel.readStrongBinder()));
+                    onSurfaceDestroyed((f61) (parcel.readInt() != 0 ? f61.CREATOR.createFromParcel(parcel) : null), IOnDoneCallback.Stub.asInterface(parcel.readStrongBinder()));
                     return true;
                 case 6:
                     onScroll(parcel.readFloat(), parcel.readFloat());
@@ -220,7 +220,7 @@ public interface ISurfaceCallback extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Default implements ISurfaceCallback {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -244,11 +244,11 @@ public interface ISurfaceCallback extends IInterface {
         }
 
         @Override // androidx.car.app.ISurfaceCallback
-        public void onSurfaceAvailable(h61 h61Var, IOnDoneCallback iOnDoneCallback) {
+        public void onSurfaceAvailable(f61 f61Var, IOnDoneCallback iOnDoneCallback) {
         }
 
         @Override // androidx.car.app.ISurfaceCallback
-        public void onSurfaceDestroyed(h61 h61Var, IOnDoneCallback iOnDoneCallback) {
+        public void onSurfaceDestroyed(f61 f61Var, IOnDoneCallback iOnDoneCallback) {
         }
 
         @Override // androidx.car.app.ISurfaceCallback

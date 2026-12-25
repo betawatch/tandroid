@@ -4,14 +4,14 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import androidx.appcompat.widget.ContentFrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ar extends ContentFrameLayout {
     public final /* synthetic */ cr r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ar(cr crVar, w13 w13Var) {
-        super(w13Var);
+    public ar(cr crVar, u13 u13Var) {
+        super(u13Var);
         this.r = crVar;
     }
 
@@ -36,6 +36,6 @@ public final class ar extends ContentFrameLayout {
 
     @Override // android.view.View
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(kfe.a(getContext(), i));
+        setBackgroundDrawable(fee.a(getContext(), i));
     }
 }

@@ -1,66 +1,89 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class y67 {
-    public CharSequence A;
-    public CharSequence B;
-    public CharSequence C;
-    public Integer D;
-    public Integer E;
-    public CharSequence F;
-    public CharSequence G;
-    public CharSequence H;
-    public Integer I;
-    public Bundle J;
-    public b16 K;
-    public CharSequence a;
-    public CharSequence b;
-    public CharSequence c;
-    public CharSequence d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public Long h;
-    public ok9 i;
-    public ok9 j;
-    public byte[] k;
-    public l61 l;
-    public Integer m;
-    public Uri n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Boolean r;
-    public Boolean s;
-    public Integer t;
-    public Integer u;
-    public Integer v;
-    public Integer w;
-    public Integer x;
-    public Integer y;
-    public CharSequence z;
+public final class y67 extends c4 {
+    public static final Parcelable.Creator<y67> CREATOR = new q7e((byte) 12);
+    public int a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public double e;
 
-    public y67() {
-        bw4 bw4Var = b16.b;
-        this.K = zq9.e;
-    }
-
-    public final void a(int i, byte[] bArr) {
-        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
-            this.k = (byte[]) bArr.clone();
-            this.l = null;
-            this.m = Integer.valueOf(i);
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            int i = this.a;
+            if (i == 0) {
+                jSONObject.put("containerType", "GENERIC_CONTAINER");
+            } else if (i == 1) {
+                jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
+            }
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("title", this.b);
+            }
+            ArrayList arrayList = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.c;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    jSONArray.put(((k67) obj).e());
+                }
+                jSONObject.put("sections", jSONArray);
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                jSONObject.put("containerImages", qwd.b(this.d));
+            }
+            jSONObject.put("containerDuration", this.e);
+        } catch (JSONException unused) {
         }
+        return jSONObject;
     }
 
-    public final void b(byte[] bArr, Integer num) {
-        this.k = bArr == null ? null : (byte[]) bArr.clone();
-        this.l = null;
-        this.m = num;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof y67)) {
+            return false;
+        }
+        y67 y67Var = (y67) obj;
+        return this.a == y67Var.a && TextUtils.equals(this.b, y67Var.b) && lif.a(this.c, y67Var.c) && lif.a(this.d, y67Var.d) && this.e == y67Var.e;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        int i2 = this.a;
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        nlf.l(parcel, 3, this.b);
+        ArrayList arrayList = this.c;
+        nlf.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        ArrayList arrayList2 = this.d;
+        nlf.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
+        double d = this.e;
+        nlf.q(parcel, 6, 8);
+        parcel.writeDouble(d);
+        nlf.s(parcel, r);
     }
 }

@@ -1,26 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
 public abstract class t6f {
-    public static final Object a(long j, x13 x13Var) {
-        if (j > 0) {
-            zd1 zd1Var = new zd1(1, jef.a(x13Var));
-            zd1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(zd1Var.e).b(j, zd1Var);
-            }
-            Object q = zd1Var.q();
-            if (q == t23.a) {
-                return q;
+    public static float[] a;
+
+    public static int a(int i, boolean z) {
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f = fArr3[1];
+        if (f > 0.1f && f <= 0.95f) {
+            if (f <= 0.5f) {
+                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
+            } else if (f > 0.8f) {
+                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
             }
         }
-        return nuc.a;
+        return Color.HSVToColor(a);
     }
 
-    public static final kk3 b(k23 k23Var) {
-        i23 i23Var = k23Var.get(bs5.a);
-        kk3 kk3Var = i23Var instanceof kk3 ? (kk3) i23Var : null;
-        return kk3Var == null ? vg3.a : kk3Var;
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

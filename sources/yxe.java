@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class yxe extends kwe {
-    public static final yxe w = new yxe(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class yxe implements k68 {
+    public static final yxe a = new yxe();
 
-    public yxe(int i, Object[] objArr) {
-        super((byte) 5);
-        this.r = objArr;
-        this.s = i;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xuf.a(i, this.s);
-        Object obj = this.r[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // kwe, esd
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // esd
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // esd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // esd
-    public final Object[] x() {
-        return this.r;
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

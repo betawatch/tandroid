@@ -1,23 +1,45 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
+import android.content.Context;
+import android.graphics.Matrix;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ni3 {
-    public static final Logger f = Logger.getLogger(oqc.class.getName());
-    public final b73 a;
-    public final Executor b;
-    public final rt7 c;
-    public final daa d;
-    public final daa e;
+public final /* synthetic */ class ni3 implements cz6 {
+    @Override // cz6
+    public final Matrix a() {
+        Matrix matrix = new Matrix();
+        matrix.setScale(1.0f, -1.0f);
+        return matrix;
+    }
 
-    public ni3(Executor executor, rt7 rt7Var, b73 b73Var, daa daaVar, daa daaVar2) {
-        this.b = executor;
-        this.c = rt7Var;
-        this.a = b73Var;
-        this.d = daaVar;
-        this.e = daaVar2;
+    @Override // cz6
+    public final /* synthetic */ float[] b(long j) {
+        return pl4.a(this, j);
+    }
+
+    @Override // cz6
+    public final int c() {
+        return 9729;
+    }
+
+    @Override // k95
+    public final boolean d(int i, int i2) {
+        return false;
+    }
+
+    @Override // cz6
+    public final e5b e(int i, int i2) {
+        return new e5b(i, i2);
+    }
+
+    @Override // k95
+    public final /* synthetic */ r95 f(Context context, boolean z) {
+        return pl4.c(this, context, z);
+    }
+
+    @Override // u14
+    public final long g(long j) {
+        return j;
     }
 }

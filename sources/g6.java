@@ -6,34 +6,34 @@ import android.text.TextUtils;
 import android.widget.FrameLayout;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class g6 extends FrameLayout implements ns9 {
-    public final h8c a;
-    public final vq4 b;
-    public final os9 c;
+public abstract class g6 extends FrameLayout implements nr9 {
+    public final z6c a;
+    public final tq4 b;
+    public final or9 c;
 
-    public g6(Context context, h8c h8cVar, vq4 vq4Var) {
+    public g6(Context context, z6c z6cVar, tq4 tq4Var) {
         super(context);
-        this.c = new os9(this, m93.h, 350L);
-        this.a = h8cVar;
-        this.b = vq4Var;
+        this.c = new or9(this, k93.h, 350L);
+        this.a = z6cVar;
+        this.b = tq4Var;
     }
 
     public final void a(CharSequence charSequence, boolean z) {
         boolean z2;
         CharSequence charSequence2;
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        os9 os9Var = this.c;
+        or9 or9Var = this.c;
         if (isEmpty) {
-            os9Var.a.m(null, true);
+            or9Var.a.m(null, true);
             return;
         }
         int indexOf = TextUtils.indexOf(charSequence, "...");
-        vq4 vq4Var = this.b;
+        tq4 tq4Var = this.b;
         if (indexOf >= 0) {
             SpannableString valueOf = SpannableString.valueOf(charSequence);
-            vq4Var.K(valueOf, indexOf);
+            tq4Var.K(valueOf, indexOf);
             z2 = true;
             charSequence2 = valueOf;
         } else {
@@ -41,44 +41,44 @@ public abstract class g6 extends FrameLayout implements ns9 {
             charSequence2 = charSequence;
         }
         f6 f6Var = new f6(this, getContext());
-        int i = l8c.Pl;
-        h8c h8cVar = this.a;
-        n9c.X(f6Var, i, h8cVar);
-        n9c.G(f6Var, i, h8cVar);
+        int i = d7c.Pl;
+        z6c z6cVar = this.a;
+        f8c.X(f6Var, i, z6cVar);
+        f8c.G(f6Var, i, z6cVar);
         f6Var.setTextSize(1, 14.0f);
         f6Var.setAlpha(0.0f);
         f6Var.setText(charSequence2);
         if (z2) {
-            vq4Var.c(f6Var);
+            tq4Var.c(f6Var);
         }
-        addView(f6Var, mgf.c(-2.0f, -2));
-        os9Var.c(f6Var, true);
+        addView(f6Var, eff.c(-2.0f, -2));
+        or9Var.c(f6Var, true);
     }
 
     public final void b() {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            ek6 ek6Var = (ek6) it.next();
-            f6 f6Var = (f6) ek6Var.a;
-            int i = l8c.Pl;
-            h8c h8cVar = this.a;
-            f6Var.setTextColor(l8c.u0(i, h8cVar));
-            ((f6) ek6Var.a).setLinkTextColor(l8c.u0(i, h8cVar));
+            ck6 ck6Var = (ck6) it.next();
+            f6 f6Var = (f6) ck6Var.a;
+            int i = d7c.Pl;
+            z6c z6cVar = this.a;
+            f6Var.setTextColor(d7c.u0(i, z6cVar));
+            ((f6) ck6Var.a).setLinkTextColor(d7c.u0(i, z6cVar));
         }
     }
 
-    public void e(os9 os9Var) {
+    public void e(or9 or9Var) {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
-            ek6 ek6Var = (ek6) it.next();
-            float c = ek6Var.c();
-            Object obj = ek6Var.a;
+            ck6 ck6Var = (ck6) it.next();
+            float c = ck6Var.c();
+            Object obj = ck6Var.a;
             float V1 = cn.V1(0.85f, 1.0f, c);
             f6 f6Var = (f6) obj;
             f6Var.setAlpha(c);
             f6Var.setScaleX(V1);
             f6Var.setScaleY(V1);
-            f6Var.setTranslationY(cn.Y1(c, cn.M(!ek6Var.h ? 9.0f : -9.0f), 0));
+            f6Var.setTranslationY(cn.Y1(c, cn.M(!ck6Var.h ? 9.0f : -9.0f), 0));
         }
     }
 
@@ -86,7 +86,7 @@ public abstract class g6 extends FrameLayout implements ns9 {
         return this.c.a.d.c.a;
     }
 
-    @Override // ns9
+    @Override // nr9
     public final void c() {
     }
 }

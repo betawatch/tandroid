@@ -1,148 +1,54 @@
 // default package
 
-import android.graphics.Typeface;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import j$.util.Comparator$-CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class bm3 {
-    public final cm3 a;
+    public int a;
     public int b;
-    public int c;
-    public boolean d;
+    public t3c c;
+    public int d;
     public boolean e;
-    public HashMap f;
-    public CharSequence g;
+    public int f;
+    public int g;
 
-    public bm3(cm3 cm3Var) {
-        this.a = cm3Var;
+    public static bm3 b(am3 am3Var, ip7 ip7Var) {
+        bm3 bm3Var = new bm3();
+        bm3Var.a = ip7Var.a;
+        bm3Var.b = ip7Var.m;
+        String str = ip7Var.b;
+        if (str == null) {
+            str = "";
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
+        t3c t3cVar = new t3c(spannableStringBuilder, 10.0f, cn.o());
+        t3cVar.q(am3Var);
+        bm3Var.c = t3cVar;
+        bm3Var.c.p(qh7.O5(s24.m(spannableStringBuilder, t3cVar.a.getFontMetricsInt(), false, null, 0), ip7Var.c, bm3Var.c.a.getFontMetricsInt(), false));
+        bm3Var.c.n(26);
+        int M = cn.M(9.32f);
+        t3c t3cVar2 = bm3Var.c;
+        bm3Var.g = M + ((int) t3cVar2.c);
+        t3cVar2.h();
+        int[] iArr = d7c.l8;
+        int i = iArr[ip7Var.m % iArr.length];
+        bm3Var.f = i;
+        bm3Var.e = true;
+        bm3Var.d = d7c.v0(null, i, false);
+        return bm3Var;
     }
 
-    public final void a(int i, fi7 fi7Var, TLRPC.Chat chat) {
-        int i2;
-        ArrayList arrayList;
-        long j;
-        boolean z;
-        int i3;
-        boolean z2;
-        int i1 = (fi7Var == null || chat == null) ? 0 : fi7Var.i1();
-        if (this.b != i1 || this.e) {
-            this.f = null;
-            this.c = 0;
-            this.d = false;
-            this.e = false;
-            this.b = i1;
-            TextPaint textPaint = l8c.C0[0];
-            if (chat != null) {
-                ArrayList m = pq7.v1(i).m4.m(chat.id);
-                if (m == null || m.isEmpty()) {
-                    if (pq7.v1(i).m4.f(chat.id)) {
-                        this.g = xo6.M0(hh2.p0(chat) ? 2131747756 : 2131747703, null);
-                        return;
-                    }
-                    pq7.v1(i).m4.o(0, chat.id, true);
-                    this.g = xo6.M0(2131748415, null);
-                    this.e = true;
-                    return;
-                }
-                ArrayList arrayList2 = new ArrayList(m);
-                Collections.sort(arrayList2, Comparator$-CC.comparingInt(new jo((byte) 4)));
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                if (fi7Var == null || hh2.p0(chat)) {
-                    i2 = 1;
-                    arrayList = arrayList2;
-                    j = 0;
-                    z = false;
-                    i3 = 0;
-                } else {
-                    j = fi7.i2(i, fi7Var.k, true, false);
-                    i2 = 1;
-                    arrayList = arrayList2;
-                    TLRPC.TL_forumTopic g = pq7.v1(i).m4.g(chat.id, j);
-                    if (g != null) {
-                        CharSequence j2 = px4.j(g, textPaint, null);
-                        spannableStringBuilder.append(j2);
-                        i3 = g.unread_count > 0 ? j2.length() : 0;
-                        this.c = j2.length();
-                        if (fi7Var.a4()) {
-                            this.d = false;
-                            z2 = false;
-                        } else {
-                            z2 = g.unread_count > 0;
-                            this.d = z2;
-                        }
-                    } else {
-                        this.d = false;
-                        z2 = false;
-                        i3 = 0;
-                    }
-                    if (z2) {
-                        spannableStringBuilder.append((CharSequence) " ");
-                        spannableStringBuilder.setSpan(new am3(cn.M(3.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                }
-                if (hh2.p0(chat)) {
-                    this.f = new HashMap();
-                    int i4 = 0;
-                    while (i4 < Math.min(4, arrayList.size())) {
-                        if (spannableStringBuilder.length() != 0) {
-                            spannableStringBuilder.append((CharSequence) "  ");
-                        }
-                        ArrayList arrayList3 = arrayList;
-                        long n = km3.n(((TLRPC.TL_forumTopic) arrayList3.get(i4)).from_id);
-                        af0 af0Var = new af0(i, this.a);
-                        af0Var.h = false;
-                        af0Var.c(n);
-                        this.f.put(Long.valueOf(n), af0Var);
-                        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(km3.k(hwc.w0, n));
-                        valueOf.insert(0, (CharSequence) "  ");
-                        valueOf.setSpan(af0Var, 0, i2, 33);
-                        spannableStringBuilder.append((CharSequence) valueOf);
-                        i4++;
-                        arrayList = arrayList3;
-                        i2 = 1;
-                    }
-                } else {
-                    ArrayList arrayList4 = arrayList;
-                    boolean z3 = true;
-                    for (int i5 = 0; i5 < Math.min(4, arrayList4.size()); i5++) {
-                        TextPaint textPaint2 = textPaint;
-                        if (((TLRPC.TL_forumTopic) arrayList4.get(i5)).id == j) {
-                            textPaint = textPaint2;
-                        } else {
-                            if (spannableStringBuilder.length() != 0) {
-                                if (z3 && z) {
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                } else {
-                                    spannableStringBuilder.append((CharSequence) ", ");
-                                }
-                            }
-                            textPaint = textPaint2;
-                            spannableStringBuilder.append(px4.j((TLRPC.ForumTopic) arrayList4.get(i5), textPaint, null));
-                            z3 = false;
-                        }
-                    }
-                }
-                if (i3 > 0) {
-                    Typeface o = cn.o();
-                    int i6 = l8c.R8;
-                    etc etcVar = new etc();
-                    etcVar.a = o;
-                    etcVar.c = i6;
-                    etcVar.b = l8c.v0(null, i6, false);
-                    spannableStringBuilder.setSpan(etcVar, 0, Math.min(spannableStringBuilder.length(), i3 + 2), 0);
-                }
-                this.g = spannableStringBuilder;
-            }
+    public final void a(Canvas canvas) {
+        if (this.e) {
+            this.d = d7c.v0(null, this.f, false);
         }
+        d7c.x0.setColor(d7c.q1(d7c.I.o() ? 0.2f : 0.1f, this.d));
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, this.g, cn.M(14.66f));
+        canvas.drawRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), d7c.x0);
+        this.c.c(cn.M(4.66f), cn.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
     }
 }

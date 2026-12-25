@@ -1,10 +1,6 @@
 // default package
 
-import android.R;
-
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class mj9 {
-    public static final int[] a = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
-    public static final int[] b = {R.attr.id, R.attr.drawable};
-    public static final int[] c = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
+public final class mj9 extends dg1 {
 }

@@ -1,115 +1,64 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.content.Context;
-import android.graphics.Point;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class tp2 extends zo9 {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ KeyEvent.Callback f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class tp2 extends FrameLayout {
+    public final hy a;
+    public pp2 b;
+    public cxc c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public /* synthetic */ tp2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
-        this.c = b;
-        this.f = callback;
-        this.d = context;
-        this.e = obj;
+    public tp2(Activity activity, lt4 lt4Var) {
+        super(activity);
+        hy hyVar = new hy(this, activity);
+        this.a = hyVar;
+        hyVar.setAdapter(new rp2(this, activity, lt4Var, (byte) 0));
+        hyVar.setLayoutManager(new bi6(0, false));
+        hyVar.setClipToPadding(false);
+        hyVar.setVisibility(8);
+        hyVar.setWillNotDraw(false);
+        hyVar.setOnItemClickListener(new t(this, (byte) 15));
+        addView(hyVar, eff.c(56.0f, -1));
     }
 
-    @Override // zo9
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                return rp2.a().size();
-            default:
-                return ((fk7) this.f).Q.size();
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        if (this.e == z) {
+            return;
+        }
+        this.e = z;
+        hy hyVar = this.a;
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            hyVar.invalidate();
+            hyVar.setVisibility(z ? 0 : 8);
+            return;
+        }
+        hyVar.setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new av1(this, (byte) 17));
+        this.f.addListener(new a8((byte) 20, (Object) this, z));
+        this.f.setInterpolator(k93.h);
+        this.f.setDuration(340L);
+        this.f.start();
     }
 
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        byte b = this.c;
-        KeyEvent.Callback callback = this.f;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                up2 up2Var = (up2) vp9Var.a;
-                rp2 rp2Var = (rp2) rp2.a().get(i);
-                boolean z = i == up2Var.s;
-                up2Var.setDrawable(new sp2(rp2Var, false));
-                up2Var.b(rp2Var.equals(((vp2) callback).b), z);
-                up2Var.s = i;
-                break;
-            default:
-                fk7 fk7Var = (fk7) callback;
-                ArrayList arrayList = fk7Var.Q;
-                fi7 fi7Var = (fi7) arrayList.get((b() - 1) - i);
-                eg2 eg2Var = (eg2) vp9Var.a;
-                ai7 j = fk7Var.j(fi7Var);
-                eg2Var.setInvalidatesParent(j != null);
-                eg2Var.L3(fi7Var, j, false, false, false);
-                if (!fk7Var.S.i() && arrayList.size() >= 10) {
-                    i2 = arrayList.size() % 10;
-                }
-                if (i == i2 && !fi7Var.B5()) {
-                    fk7Var.T = eg2Var;
-                    Point point = cn.q;
-                    eg2Var.O3(point.x, point.y);
-                    fk7Var.U = fi7Var.i1();
-                    break;
-                }
-                break;
-        }
+    public void setOnLayoutClick(cxc cxcVar) {
+        this.c = cxcVar;
     }
 
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                up2 up2Var = new up2((Activity) context);
-                up2Var.setLayoutParams(new hp9(cn.M(46.0f), cn.M(56.0f)));
-                up2Var.setBackground(l8c.d0(553648127, 1, -1));
-                return new eo9(up2Var);
-            default:
-                fk7 fk7Var = (fk7) this.f;
-                ek7 ek7Var = new ek7(fk7Var, context, fk7Var.c, (h8c) this.e);
-                ek7Var.setDelegate(new ho2((byte) 23));
-                return new eo9(ek7Var);
-        }
-    }
-
-    @Override // zo9
-    public final void y(vp9 vp9Var) {
-        switch (this.c) {
-            case 0:
-                up2 up2Var = (up2) vp9Var.a;
-                ((nt4) this.e).a(up2Var);
-                int i = up2Var.s;
-                if (i >= 0 && i < rp2.a().size()) {
-                    rp2 rp2Var = (rp2) rp2.a().get(up2Var.s);
-                    up2Var.setDrawable(new sp2(rp2Var, false));
-                    up2Var.b(rp2Var.equals(((vp2) this.f).b), false);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // zo9
-    public final void z(vp9 vp9Var) {
-        switch (this.c) {
-            case 0:
-                nt4 nt4Var = (nt4) this.e;
-                nt4Var.d.remove((up2) vp9Var.a);
-                break;
-        }
+    public void setSelected(pp2 pp2Var) {
+        this.b = pp2Var;
+        cn.Z3(this.a);
     }
 }

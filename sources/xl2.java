@@ -1,262 +1,324 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Looper;
+import android.util.SparseArray;
+import android.view.Choreographer;
+import android.view.View;
+import java.lang.reflect.Field;
+import java.util.Iterator;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xl2 extends slb {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public float e;
-    public int f;
-    public final Paint g;
-    public final Object h;
+public final class xl2 implements Choreographer.FrameCallback {
+    public static final long[] r;
+    public static xl2 s;
+    public final Choreographer a;
+    public final SparseArray b;
+    public final hp9 c;
+    public final hp9 d;
+    public final hp9 e;
+    public long f;
+    public long h;
+    public int n;
 
-    public xl2(boolean z) {
-        this.a = (byte) 1;
-        this.b = false;
-        this.c = 0L;
-        this.d = false;
-        this.h = new RectF();
-        this.f = j38.d4;
-        if (z) {
-            Paint paint = new Paint(1);
-            this.g = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(cn.M(2.0f));
-        }
-    }
-
-    @Override // slb
-    public final void b(int i) {
-        byte b = this.a;
-        Paint paint = this.g;
-        switch (b) {
-            case 0:
-                if (this.f != i) {
-                    ((Paint) this.h).setColor(i);
-                    paint.setColor(i);
+    static {
+        int i;
+        boolean z;
+        int i2 = 60;
+        long[] jArr = new long[60];
+        int i3 = 0;
+        while (i3 < i2) {
+            int i4 = i3 + 1;
+            int i5 = 2;
+            int i6 = 1;
+            for (int i7 = 2; i7 <= i2; i7++) {
+                if (i2 % i7 == 0 && Math.abs(i7 - i4) < Math.abs(i6 - i4)) {
+                    i6 = i7;
                 }
-                this.f = i;
-                break;
-            default:
-                if (paint != null) {
-                    paint.setColor(i);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // slb
-    public final void c(boolean z) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                this.b = z;
-                break;
-        }
-    }
-
-    @Override // slb
-    public final void d() {
-        switch (this.a) {
-            case 0:
-                this.c = System.currentTimeMillis();
-                this.b = true;
-                invalidateSelf();
-                break;
-            default:
-                this.c = System.currentTimeMillis();
-                this.d = true;
-                invalidateSelf();
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float M;
-        float O;
-        byte b = this.a;
-        Paint paint = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                float min = Math.min(this.e, 1.0f);
-                float interpolation = m93.i.getInterpolation(min < 0.3f ? min / 0.3f : 1.0f);
-                m93 m93Var = m93.g;
-                float interpolation2 = m93Var.getInterpolation(min < 0.3f ? 0.0f : (min - 0.3f) / 0.7f);
-                if (this.d) {
-                    M = rl4.z(1.0f, interpolation, cn.M(7.0f) - cn.M(2.1f), cn.M(2.1f) * interpolation);
-                    O = (1.0f - m93Var.getInterpolation(this.e / 2.0f)) * cn.O(1.5f);
-                } else {
-                    M = ((cn.M(7.0f) - cn.M(2.1f)) * interpolation) + ((1.0f - interpolation) * cn.M(2.1f));
-                    O = cn.O(1.5f) * m93.h.getInterpolation(this.e / 2.0f);
-                }
-                float M2 = cn.M(11.0f) / 2.0f;
-                float O2 = cn.O(2.0f);
-                float O3 = (cn.O(0.5f) * interpolation) - (cn.O(0.5f) * interpolation2);
-                if (paint == null) {
-                    paint = l8c.b2;
-                }
-                Paint paint2 = (Paint) obj;
-                if (paint2 == null) {
-                    paint2 = l8c.a2;
-                }
-                if (paint.getStrokeWidth() != cn.M(0.8f)) {
-                    paint.setStrokeWidth(cn.M(0.8f));
-                }
-                int i = 0;
-                for (int i2 = 2; i < i2; i2 = 2) {
-                    canvas.save();
-                    canvas.translate(cn.O(0.2f) + (paint.getStrokeWidth() / 2.0f) + O + (cn.M(9.0f) * i) + getBounds().left, cn.O(2.0f) + (paint.getStrokeWidth() / 2.0f) + getBounds().top);
-                    RectF rectF = cn.P;
-                    rectF.set(0.0f, O3, cn.M(7.0f), cn.M(11.0f) - O3);
-                    canvas.drawOval(rectF, paint);
-                    canvas.drawCircle(M, M2, O2, paint2);
-                    canvas.restore();
-                    i++;
-                }
-                if (this.b) {
-                    long currentTimeMillis = System.currentTimeMillis();
-                    long j = currentTimeMillis - this.c;
-                    this.c = currentTimeMillis;
-                    float f = ((j > 50 ? 50L : j) / 500.0f) + this.e;
-                    this.e = f;
-                    if (f >= 2.0f) {
-                        this.e = 0.0f;
-                        this.d = !this.d;
-                    }
-                    a();
-                    break;
-                }
-                break;
-            default:
-                RectF rectF2 = (RectF) obj;
-                if (paint == null) {
-                    paint = l8c.b2;
-                }
-                if (paint.getStrokeWidth() != cn.M(2.0f)) {
-                    paint.setStrokeWidth(cn.M(2.0f));
-                }
-                canvas.save();
-                canvas.translate(0.0f, cn.M(this.b ? 1.0f : 2.0f) + (cn.M(14.0f) / 2));
-                for (int i3 = 0; i3 < 4; i3++) {
-                    int i4 = this.f;
-                    if (i3 == 0) {
-                        paint.setAlpha((int) (i4 * this.e));
-                    } else if (i3 == 3) {
-                        paint.setAlpha((int) ((1.0f - this.e) * i4));
-                    } else {
-                        paint.setAlpha(i4);
-                    }
-                    float M3 = (cn.M(4.0f) * this.e) + (cn.M(4.0f) * i3);
-                    float f2 = -M3;
-                    rectF2.set(f2, f2, M3, M3);
-                    canvas.drawArc(rectF2, -15.0f, 30.0f, false, paint);
-                }
-                canvas.restore();
-                if (this.d) {
-                    long currentTimeMillis2 = System.currentTimeMillis();
-                    long j2 = currentTimeMillis2 - this.c;
-                    this.c = currentTimeMillis2;
-                    this.e = ((j2 <= 50 ? j2 : 50L) / 800.0f) + this.e;
-                    while (true) {
-                        float f3 = this.e;
-                        if (f3 <= 1.0f) {
-                            a();
-                            break;
-                        } else {
-                            this.e = f3 - 1.0f;
+            }
+            int i8 = i2 / i6;
+            long j = 0;
+            for (int i9 = 0; i9 < i2; i9 += i8) {
+                j |= 1 << i9;
+            }
+            int i10 = i4 - i6;
+            int abs = Math.abs(i10);
+            int i11 = 0;
+            while (i11 < abs) {
+                int i12 = (((i11 << 1) + 1) * 60) / (abs << 1);
+                int i13 = 0;
+                while (true) {
+                    i = i2;
+                    if (i13 < i2) {
+                        int i14 = 0;
+                        while (i14 < i5) {
+                            int i15 = ((i12 + (i14 == 0 ? i13 : -i13)) + 60) % 60;
+                            long j2 = 1 << i15;
+                            long j3 = j & j2;
+                            if (i10 > 0) {
+                                if (j3 == 0 && (i8 % 2 != 0 || i15 % 2 != 0)) {
+                                    j |= j2;
+                                    z = true;
+                                    break;
+                                }
+                                i14++;
+                                i5 = 2;
+                            } else if (j3 != 0) {
+                                j &= ~j2;
+                                z = true;
+                                break;
+                            } else {
+                                i14++;
+                                i5 = 2;
+                            }
+                        }
+                        z = false;
+                        if (!z) {
+                            i13++;
+                            i2 = i;
+                            i5 = 2;
                         }
                     }
                 }
-                break;
+                i11++;
+                i2 = i;
+                i5 = 2;
+            }
+            jArr[i3] = j;
+            i3 = i4;
         }
-    }
-
-    @Override // slb
-    public final void e() {
-        switch (this.a) {
-            case 0:
-                this.b = false;
-                break;
-            default:
-                this.d = false;
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return cn.M(18.0f);
-            default:
-                return cn.M(14.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return cn.M(20.0f);
-            default:
-                return cn.M(18.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                this.f = i;
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void f(int i) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(boolean z) {
+        r = jArr;
     }
 
     public xl2() {
-        this.a = (byte) 0;
-        this.c = 0L;
-        this.b = false;
-        this.d = true;
-        Paint paint = new Paint(1);
-        this.g = paint;
-        this.h = new Paint(1);
-        ds1.r(paint, Paint.Style.STROKE, 1.2f);
+        Choreographer choreographer = Choreographer.getInstance();
+        this.a = choreographer;
+        this.b = new SparseArray();
+        this.c = new hp9(0, false);
+        this.d = new hp9(0, false);
+        this.e = new hp9(0, false);
+        choreographer.postFrameCallback(this);
+    }
+
+    public static void d() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
+        }
+        qac.g("Choreographer60FpsContent must be used on the main thread");
+    }
+
+    public static xl2 e() {
+        d();
+        xl2 xl2Var = s;
+        if (xl2Var != null) {
+            return xl2Var;
+        }
+        xl2 xl2Var2 = new xl2();
+        s = xl2Var2;
+        return xl2Var2;
+    }
+
+    public final void a(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        h(runnable);
+        f(max).c.add(runnable);
+    }
+
+    public final void b(go goVar, int i) {
+        d();
+        int max = Math.max(1, Math.min(i, 60));
+        g(goVar);
+        f(max).b.add(goVar);
+    }
+
+    public final void c(int i, Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int max = Math.max(1, Math.min(i, 60));
+        i(runnable);
+        wl2 f = f(max);
+        hp9 hp9Var = f.d;
+        if (hp9Var == null) {
+            hp9Var = new hp9(0, false);
+            f.d = hp9Var;
+        }
+        hp9Var.add(runnable);
+    }
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        long j2 = this.h;
+        long j3 = 0;
+        if (j2 == 0) {
+            this.h = j;
+        } else {
+            long j4 = (j - j2) + this.f;
+            this.f = j4;
+            this.h = j;
+            if (j4 >= 16666666) {
+                this.f = j4 % 16666666;
+                hp9 hp9Var = this.d;
+                hp9 hp9Var2 = this.c;
+                hp9 hp9Var3 = this.e;
+                SparseArray sparseArray = this.b;
+                long j5 = 1 << this.n;
+                int i = 0;
+                while (i < sparseArray.size()) {
+                    wl2 wl2Var = (wl2) sparseArray.valueAt(i);
+                    if ((wl2Var.a & j5) != j3) {
+                        hp9 hp9Var4 = wl2Var.d;
+                        if (hp9Var4 != null) {
+                            wl2Var.d = null;
+                            Iterator it = hp9Var4.iterator();
+                            while (it.hasNext()) {
+                                ((Runnable) it.next()).run();
+                            }
+                        }
+                        Iterator it2 = wl2Var.b.iterator();
+                        while (it2.hasNext()) {
+                            go goVar = (go) it2.next();
+                            switch (goVar.a) {
+                                case 0:
+                                    ho hoVar = (ho) goVar.b;
+                                    int i2 = hoVar.T0 + 1;
+                                    hoVar.T0 = i2;
+                                    if (i2 > 10) {
+                                        hoVar.U0 = true;
+                                    }
+                                    hoVar.i();
+                                    if (!hoVar.X0) {
+                                        break;
+                                    } else {
+                                        hoVar.W0 = true;
+                                        hoVar.t();
+                                        break;
+                                    }
+                                case 1:
+                                    EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) goVar.b;
+                                    Field field = EditTextBoldCursor.I1;
+                                    editTextBoldCursor.invalidate();
+                                    break;
+                                default:
+                                    vi9 vi9Var = (vi9) goVar.b;
+                                    int i3 = vi9Var.M0 + 1;
+                                    vi9Var.M0 = i3;
+                                    if (i3 > 10) {
+                                        vi9Var.N0 = true;
+                                    }
+                                    vi9Var.h();
+                                    if (!vi9Var.Q0) {
+                                        break;
+                                    } else {
+                                        vi9Var.P0 = true;
+                                        vi9Var.t();
+                                        break;
+                                    }
+                            }
+                        }
+                        Iterator it3 = wl2Var.c.iterator();
+                        while (it3.hasNext()) {
+                            ((Runnable) it3.next()).run();
+                        }
+                    }
+                    i++;
+                    j3 = 0;
+                }
+                Iterator it4 = hp9Var3.iterator();
+                while (it4.hasNext()) {
+                    ((View) it4.next()).invalidate();
+                }
+                Iterator it5 = hp9Var2.iterator();
+                while (it5.hasNext()) {
+                    ((Drawable) it5.next()).invalidateSelf();
+                }
+                hp9Var3.clear();
+                hp9Var2.clear();
+                if (this.n % 2 == 0) {
+                    Iterator it6 = hp9Var.iterator();
+                    while (it6.hasNext()) {
+                        ((Drawable) it6.next()).invalidateSelf();
+                    }
+                    hp9Var.clear();
+                }
+                int i4 = this.n + 1;
+                this.n = i4;
+                if (i4 == 60) {
+                    this.n = 0;
+                }
+            }
+        }
+        this.a.postFrameCallback(this);
+    }
+
+    public final wl2 f(int i) {
+        int max = Math.max(1, Math.min(i, 60));
+        SparseArray sparseArray = this.b;
+        wl2 wl2Var = (wl2) sparseArray.get(max);
+        if (wl2Var != null) {
+            return wl2Var;
+        }
+        wl2 wl2Var2 = new wl2(r[max - 1]);
+        sparseArray.put(max, wl2Var2);
+        return wl2Var2;
+    }
+
+    public final void g(go goVar) {
+        d();
+        if (goVar == null) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size() || ((wl2) sparseArray.valueAt(i)).b.remove(goVar)) {
+                return;
+            } else {
+                i++;
+            }
+        }
+    }
+
+    public final void h(Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size() || ((wl2) sparseArray.valueAt(i)).c.remove(runnable)) {
+                return;
+            } else {
+                i++;
+            }
+        }
+    }
+
+    public final void i(Runnable runnable) {
+        d();
+        if (runnable == null) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.b;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            hp9 hp9Var = ((wl2) sparseArray.valueAt(i)).d;
+            if (hp9Var != null && hp9Var.remove(runnable)) {
+                return;
+            } else {
+                i++;
+            }
+        }
     }
 }

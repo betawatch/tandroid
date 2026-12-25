@@ -1,53 +1,23 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class laa implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public laa c;
-    public laa d;
+public abstract class laa {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-    public laa(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public final boolean a() {
+        return this.a || this.b;
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
+        } else {
+            this.a = true;
+            this.b = true;
         }
-        if (!(obj instanceof laa)) {
-            return false;
-        }
-        laa laaVar = (laa) obj;
-        return this.a.equals(laaVar.a) && this.b.equals(laaVar.b);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
     }
 }

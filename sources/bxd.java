@@ -1,162 +1,67 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class bxd extends esd implements List, RandomAccess, j$.util.List {
-    public static final ywd n = new ywd(dxd.w, 0);
+public final class bxd extends c4 {
+    public static final Parcelable.Creator<bxd> CREATOR = new jwd(10);
+    public double a;
+    public boolean b;
+    public int c;
+    public xt d;
+    public int e;
+    public m1e f;
+    public double h;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
     public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
         if (obj == this) {
             return true;
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                ywd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
+        if (!(obj instanceof bxd)) {
+            return false;
+        }
+        bxd bxdVar = (bxd) obj;
+        if (this.a == bxdVar.a && this.b == bxdVar.b && this.c == bxdVar.c && tg1.d(this.d, bxdVar.d) && this.e == bxdVar.e) {
+            m1e m1eVar = this.f;
+            if (tg1.d(m1eVar, m1eVar) && this.h == bxdVar.h) {
+                return true;
             }
         }
         return false;
     }
 
-    @Override // java.util.Collection, java.util.List
     public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
     }
 
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+    public final String toString() {
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // esd
-    public int l(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public bxd subList(int i, int i2) {
-        ysf.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? dxd.w : new axd(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final ywd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new ywd(this, i);
-        }
-        hv3.e(ysf.c(i, size, "index"));
-        return null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        double d = this.a;
+        nlf.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        nlf.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        nlf.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        nlf.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        nlf.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        nlf.s(parcel, r);
     }
 }

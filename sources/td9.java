@@ -1,28 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class td9 {
-    public final int a;
-    public final boolean b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-    public td9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class td9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ud9 b;
+
+    public /* synthetic */ td9(ud9 ud9Var, byte b) {
+        this.a = b;
+        this.b = ud9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ud9 ud9Var = this.b;
+        switch (b) {
+            case 1:
+                AnimatorSet animatorSet = ud9Var.s;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ud9Var.s = null;
+                    ud9Var.getClass();
+                    break;
+                }
+                break;
+            case 2:
+                AnimatorSet animatorSet2 = ud9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ud9Var.s = null;
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        if (obj == null || td9.class != obj.getClass()) {
-            return false;
-        }
-        td9 td9Var = (td9) obj;
-        return this.a == td9Var.a && this.b == td9Var.b;
     }
 
-    public final int hashCode() {
-        return (this.a * 31) + (this.b ? 1 : 0);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ud9 ud9Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = ud9Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    ud9Var.h = null;
+                }
+                v28.e().k(v28.m1, 512);
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = ud9Var.s;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    ud9Var.s = null;
+                    if (ud9Var.x) {
+                        ud9Var.setLayerType(0, null);
+                    }
+                }
+                v28.e().k(v28.m1, 512);
+                break;
+            default:
+                AnimatorSet animatorSet3 = ud9Var.s;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    ud9Var.s = null;
+                    cn.g3(new s69(this, (byte) 10));
+                }
+                v28.e().k(v28.m1, 512);
+                break;
+        }
     }
 }

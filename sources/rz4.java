@@ -1,161 +1,131 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Point;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class rz4 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public lp5 d;
-    public final ArrayList e;
-    public int f;
-    public int h;
-    public int n;
-    public final /* synthetic */ sz4 r;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class rz4 implements Parcelable {
+    public static final Parcelable.Creator<rz4> CREATOR = new e61((byte) 20);
+    public final int H;
+    public final boolean I;
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
+    public final int x;
+    public final String y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rz4(sz4 sz4Var, Context context) {
-        super(context);
-        this.r = sz4Var;
-        this.c = new ArrayList();
-        this.e = new ArrayList();
-        this.f = -1;
+    public rz4(Parcel parcel) {
+        this.a = parcel.readString();
+        this.b = parcel.readString();
+        this.c = parcel.readInt() != 0;
+        this.d = parcel.readInt() != 0;
+        this.e = parcel.readInt();
+        this.f = parcel.readInt();
+        this.h = parcel.readString();
+        this.n = parcel.readInt() != 0;
+        this.r = parcel.readInt() != 0;
+        this.s = parcel.readInt() != 0;
+        this.w = parcel.readInt() != 0;
+        this.x = parcel.readInt();
+        this.y = parcel.readString();
+        this.H = parcel.readInt();
+        this.I = parcel.readInt() != 0;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int E;
-        byte b;
-        byte b2;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - cn.M(26.0f);
-        int M2 = cn.M(10.0f);
-        int M3 = cn.M(10.0f);
-        byte b3 = 0;
-        if (!this.b) {
-            this.n = 0;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append("FragmentState{");
+        sb.append(this.a);
+        sb.append(" (");
+        sb.append(this.b);
+        sb.append(")}:");
+        if (this.c) {
+            sb.append(" fromLayout");
         }
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i3 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i3);
-            if (childAt instanceof lp5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(32.0f), TLObject.FLAG_30));
-                ArrayList arrayList2 = this.e;
-                boolean contains = arrayList2.contains(childAt);
-                if (contains) {
-                    b2 = b3;
-                } else {
-                    b2 = b3;
-                    if (childAt.getMeasuredWidth() + i4 > M) {
-                        M2 = dg9.w(8.0f, childAt.getMeasuredHeight(), M2);
-                        i4 = b2;
-                    }
-                }
-                if (childAt.getMeasuredWidth() + i5 > M) {
-                    M3 = dg9.w(8.0f, childAt.getMeasuredHeight(), M3);
-                    i5 = b2;
-                }
-                int M4 = cn.M(13.0f) + i4;
-                if (!this.b) {
-                    if (contains) {
-                        childAt.setTranslationX(cn.M(13.0f) + i5);
-                        childAt.setTranslationY(M3);
-                    } else if (arrayList2.isEmpty()) {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                        this.n = Math.max(this.n, M2);
-                    } else {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            float[] fArr = new float[1];
-                            fArr[b2] = f;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, fArr));
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr2 = new float[1];
-                            fArr2[b2] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr2));
-                        }
-                        this.n = Math.max(this.n, M2);
-                    }
-                }
-                if (!contains) {
-                    i4 = dg9.w(9.0f, childAt.getMeasuredWidth(), i4);
-                }
-                i5 = dg9.w(9.0f, childAt.getMeasuredWidth(), i5);
-            } else {
-                b2 = b3;
-            }
-            i3++;
-            b3 = b2;
+        if (this.d) {
+            sb.append(" dynamicContainer");
         }
-        byte b4 = b3;
-        if (cn.S1()) {
-            E = cn.M(372.0f) / 3;
-        } else {
-            Point point = cn.q;
-            E = j19.E(158.0f, Math.min(point.x, point.y), 3);
+        int i = this.f;
+        if (i != 0) {
+            sb.append(" id=0x");
+            sb.append(Integer.toHexString(i));
         }
-        if (M - i4 < E) {
-            M2 += cn.M(40.0f);
+        String str = this.h;
+        if (str != null && !str.isEmpty()) {
+            sb.append(" tag=");
+            sb.append(str);
         }
-        if (M - i5 < E) {
-            M3 += cn.M(40.0f);
+        if (this.n) {
+            sb.append(" retainInstance");
         }
-        boolean z = this.b;
-        sz4 sz4Var = this.r;
-        if (z) {
-            b = b4;
-        } else {
-            int M5 = cn.M(42.0f) + M3;
-            sz4Var.n = M2;
-            if (this.a != null) {
-                this.h = cn.M(42.0f) + M2;
-                this.a.playTogether(arrayList);
-                b = b4;
-                this.a.addListener(new qz4(this, b));
-                this.f = j38.f(sz4Var.a).p(null, this.f, true);
-                this.a.start();
-                this.b = true;
-            } else {
-                b = b4;
-                this.h = M5;
-            }
+        if (this.r) {
+            sb.append(" removing");
         }
-        int i6 = this.n;
-        sz4Var.e = i6 > 0 ? cn.M(40.0f) + i6 : b;
-        setMeasuredDimension(size, this.h);
-        pz4 pz4Var = sz4Var.f;
-        if (pz4Var != null) {
-            pz4Var.a(sz4Var.e);
+        if (this.s) {
+            sb.append(" detached");
         }
+        if (this.w) {
+            sb.append(" hidden");
+        }
+        String str2 = this.y;
+        if (str2 != null) {
+            k09.A(" targetWho=", str2, " targetRequestCode=", sb);
+            sb.append(this.H);
+        }
+        if (this.I) {
+            sb.append(" userVisibleHint");
+        }
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeString(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
+        parcel.writeInt(this.d ? 1 : 0);
+        parcel.writeInt(this.e);
+        parcel.writeInt(this.f);
+        parcel.writeString(this.h);
+        parcel.writeInt(this.n ? 1 : 0);
+        parcel.writeInt(this.r ? 1 : 0);
+        parcel.writeInt(this.s ? 1 : 0);
+        parcel.writeInt(this.w ? 1 : 0);
+        parcel.writeInt(this.x);
+        parcel.writeString(this.y);
+        parcel.writeInt(this.H);
+        parcel.writeInt(this.I ? 1 : 0);
+    }
+
+    public rz4(cy4 cy4Var) {
+        this.a = cy4Var.getClass().getName();
+        this.b = cy4Var.e;
+        this.c = cy4Var.H;
+        this.d = cy4Var.J;
+        this.e = cy4Var.R;
+        this.f = cy4Var.S;
+        this.h = cy4Var.T;
+        this.n = cy4Var.W;
+        this.r = cy4Var.x;
+        this.s = cy4Var.V;
+        this.w = cy4Var.U;
+        this.x = cy4Var.g0.ordinal();
+        this.y = cy4Var.n;
+        this.H = cy4Var.r;
+        this.I = cy4Var.b0;
     }
 }

@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class jee implements y68 {
-    public static final jee a = new jee();
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class jee extends vb5 {
+    @Override // dj0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+        return queryLocalInterface instanceof kke ? (kke) queryLocalInterface : new kke(iBinder);
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // dj0
+    public final ng4[] f() {
+        return zbe.b;
+    }
+
+    @Override // dj0
+    public final int i() {
+        return 261200000;
+    }
+
+    @Override // dj0
+    public final String l() {
+        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
+    }
+
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.cloudmessaging.service.START";
+    }
+
+    @Override // dj0
+    public final boolean x() {
+        return true;
     }
 }

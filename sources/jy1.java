@@ -1,27 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class jy1 extends LinearLayout {
-    public final ky1[] a;
+public abstract class jy1 extends FrameLayout {
+    public me a;
+    public hy1 b;
+    public boolean c;
 
-    public jy1(Context context) {
-        super(context);
-        this.a = new ky1[2];
-    }
-
-    public final void a(nu1 nu1Var, LinearLayout.LayoutParams layoutParams) {
-        int childCount = getChildCount();
-        if (childCount < 2) {
-            this.a[childCount] = nu1Var;
-            addView(nu1Var, layoutParams);
+    public final void a(hy1 hy1Var, FrameLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = hy1Var;
+            hy1Var.setVisibility(8);
+            addView(hy1Var, layoutParams);
         }
     }
 
-    public ky1[] getButtons() {
+    public final void b(me meVar, FrameLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = meVar;
+            addView(meVar, layoutParams);
+        }
+    }
+
+    public hy1 getEditView() {
+        return this.b;
+    }
+
+    public View getReplyView() {
         return this.a;
+    }
+
+    public void setEditMode(boolean z) {
+        this.c = z;
+        this.a.setVisibility(z ? 8 : 0);
+        this.b.setVisibility(z ? 0 : 8);
+    }
+
+    public void setEditSuggestionMode(boolean z) {
+        setEditMode(z);
+        if (z) {
+            this.a.setVisibility(0);
+        }
+        this.b.a[0].setOnlyIconMode(z);
+        this.b.a[1].setOnlyIconMode(z);
     }
 }

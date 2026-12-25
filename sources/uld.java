@@ -1,33 +1,43 @@
 // default package
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+import android.content.pm.PackageInfo;
+import android.os.Build;
+import java.lang.reflect.InvocationTargetException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uld implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+public final class uld extends fq {
+    public final Pattern d;
 
-    public uld(byte[] bArr) {
-        this.a = bArr;
+    public uld() {
+        super("ALGORITHMIC_DARKENING", "ALGORITHMIC_DARKENING");
+        this.d = Pattern.compile("\\A\\d+");
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final int getType() {
-        return 1;
+    @Override // fq
+    public final boolean b() {
+        int i;
+        PackageInfo packageInfo;
+        boolean b = super.b();
+        if (!b || (i = Build.VERSION.SDK_INT) >= 29) {
+            return b;
+        }
+        boolean z = tld.a;
+        if (i >= 26) {
+            packageInfo = b36.c();
+        } else {
+            try {
+                packageInfo = tld.b();
+            } catch (ClassNotFoundException | IllegalAccessException | NoSuchMethodException | InvocationTargetException unused) {
+                packageInfo = null;
+            }
+        }
+        if (packageInfo == null) {
+            return false;
+        }
+        Matcher matcher = this.d.matcher(packageInfo.versionName);
+        return matcher.find() && Integer.parseInt(packageInfo.versionName.substring(matcher.start(), matcher.end())) >= 105;
     }
 }

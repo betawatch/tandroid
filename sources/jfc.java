@@ -1,25 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum jfc extends rhc {
+public enum jfc extends hgc {
     public jfc() {
-        super("ScriptDataLessthanSign", 16);
+        super("CharacterReferenceInRcdata", 3);
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        char d = on1Var.d();
-        if (d == '!') {
-            bfcVar.h("<!");
-            bfcVar.c = rhc.M;
-        } else if (d == '/') {
-            bfcVar.e();
-            bfcVar.c = rhc.K;
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        int[] c = rdcVar.c(null, false);
+        if (c == null) {
+            rdcVar.f('&');
         } else {
-            bfcVar.h("<");
-            on1Var.q();
-            bfcVar.c = rhc.f;
+            rdcVar.h(new String(c, 0, c.length));
         }
+        rdcVar.c = hgc.c;
     }
 }

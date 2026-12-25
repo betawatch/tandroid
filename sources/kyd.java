@@ -1,67 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class kyd extends c4 {
-    public static final Parcelable.Creator<kyd> CREATOR = new sxd(10);
-    public double a;
-    public boolean b;
-    public int c;
-    public xt d;
-    public int e;
-    public v2e f;
-    public double h;
+public final class kyd {
+    public static final kyd a;
+    public static final /* synthetic */ kyd[] b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof kyd)) {
-            return false;
-        }
-        kyd kydVar = (kyd) obj;
-        if (this.a == kydVar.a && this.b == kydVar.b && this.c == kydVar.c && vg1.d(this.d, kydVar.d) && this.e == kydVar.e) {
-            v2e v2eVar = this.f;
-            if (vg1.d(v2eVar, v2eVar) && this.h == kydVar.h) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        kyd kydVar = new kyd("DEFAULT", 0);
+        a = kydVar;
+        b = new kyd[]{kydVar, new kyd("SIGNED", 1), new kyd("FIXED", 2)};
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
-    }
-
-    public final String toString() {
-        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        double d = this.a;
-        umf.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        boolean z = this.b;
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        int i2 = this.c;
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        umf.k(parcel, 5, this.d, i);
-        int i3 = this.e;
-        umf.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        umf.k(parcel, 7, this.f, i);
-        double d2 = this.h;
-        umf.q(parcel, 8, 8);
-        parcel.writeDouble(d2);
-        umf.s(parcel, r);
+    public static kyd[] values() {
+        return (kyd[]) b.clone();
     }
 }

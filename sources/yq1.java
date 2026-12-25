@@ -1,59 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yq1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g76 b;
+    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ TLRPC.User c;
 
-    public /* synthetic */ yq1(g76 g76Var, byte b) {
+    public /* synthetic */ yq1(wx1 wx1Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = g76Var;
+        this.b = wx1Var;
+        this.c = user;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        g76 g76Var = this.b;
+        TLRPC.User user = this.c;
+        wx1 wx1Var = this.b;
         switch (b) {
             case 0:
-                g76Var.s();
-                break;
-            case 1:
-                g76Var.s();
-                break;
-            case 2:
-                g76Var.s();
-                break;
-            case 3:
-                z66 z66Var = g76Var.m;
-                if (z66Var != null) {
-                    cn.x1(z66Var.getContentView());
-                    break;
-                }
-                break;
-            case 4:
-                z66 z66Var2 = g76Var.m;
-                if (z66Var2 != null) {
-                    cn.x1(z66Var2.getContentView());
-                    break;
-                }
-                break;
-            case 5:
-                z66 z66Var3 = g76Var.m;
-                if (z66Var3 != null) {
-                    cn.x1(z66Var3.getContentView());
-                    break;
-                }
-                break;
-            case 6:
-                g76Var.s();
-                break;
-            case 7:
-                g76Var.s();
+                wx1Var.presentFragment(wx1.oa(user.id));
                 break;
             default:
-                g76Var.v();
+                wx1Var.Ka(user);
                 break;
         }
     }

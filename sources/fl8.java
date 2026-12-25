@@ -1,48 +1,35 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fl8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ MediaStream c;
+public final class fl8 extends xe7 {
+    public final /* synthetic */ jm8 c0;
 
-    public /* synthetic */ fl8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl8(jm8 jm8Var, Context context, long j, e eVar, ab3 ab3Var) {
+        super(context, j, 0L, eVar, ab3Var);
+        this.c0 = jm8Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
-                break;
-            default:
-                peerConnection.lambda$dispose$47(mediaStream);
-                break;
+    @Override // xe7
+    public final void f(Canvas canvas, Rect rect, float f) {
+        jm8 jm8Var = this.c0;
+        fr frVar = jm8Var.t1;
+        frVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = cn.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) frVar.a);
+        canvas.drawRoundRect(rectF, f, f, jm8Var.R1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, jm8Var.f0.c("paintDivider"));
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
     }
 }

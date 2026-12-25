@@ -1,35 +1,52 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class p16 extends FrameLayout {
-    public View a;
-    public TextView b;
-    public yj9 c;
-    public LinearLayout d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class p16 implements jx7 {
+    public final fv7 a;
+    public final LinkedHashSet b = new LinkedHashSet();
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), TLObject.FLAG_30));
+    public p16(fv7 fv7Var) {
+        this.a = fv7Var;
     }
 
-    public void setGravity(int i) {
-        this.b.setGravity(i);
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        Iterator it = this.b.iterator();
+        while (true) {
+            boolean hasNext = it.hasNext();
+            fv7 fv7Var = this.a;
+            if (!hasNext) {
+                fv7Var.close();
+                return;
+            }
+            fv7Var.g((at7) it.next());
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // jx7
+    public final void g(at7 at7Var) {
+        if (qhf.a(at7Var)) {
+            this.b.add(at7Var);
+        }
     }
 
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        n9c.q(textView);
-        textView.setTextColor(i);
+    @Override // jx7
+    public final void h(int i, ByteBuffer byteBuffer, v31 v31Var) {
+        this.a.h(i, byteBuffer, v31Var);
+    }
+
+    @Override // jx7
+    public final int k(gx4 gx4Var) {
+        fv7 fv7Var = this.a;
+        int k = fv7Var.k(gx4Var);
+        if (lt7.m(gx4Var.t)) {
+            fv7Var.g(new gv7(gx4Var.G));
+        }
+        return k;
     }
 }

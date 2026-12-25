@@ -1,88 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class y0b extends FrameLayout implements e8c {
-    public final h8c a;
-    public final tc9 b;
-    public final View c;
+public final class y0b extends x0b {
+    public final /* synthetic */ z0b K;
 
-    public y0b(int i, Context context, boolean z, h8c h8cVar, fka fkaVar) {
-        super(context);
-        this.a = h8cVar;
-        tc9 tc9Var = new tc9(context, h8cVar);
-        tc9Var.I0 = true;
-        this.b = tc9Var;
-        int i2 = l8c.c6;
-        l4a d0 = l8c.d0(l8c.u0(i2, h8cVar), 2, -1);
-        j9c M = n9c.M(i2);
-        tc9Var.setBackground(d0);
-        n9c.j(tc9Var, d0, null, M, h8cVar);
-        addView(tc9Var, mgf.c(-2.0f, -1));
-        View view = new View(context);
-        this.c = view;
-        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
-        int i3 = l8c.X5;
-        view.setBackground(new GradientDrawable(orientation, new int[]{l8c.q1(0.4f, l8c.u0(i3, h8cVar)), l8c.u0(i3, h8cVar)}));
-        addView(view, mgf.c(60.0f, -1));
-        f81 f81Var = new f81(h8cVar, context, true);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) xo6.M0(z ? 2131747960 : 2131747958, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        SpannableString spannableString = new SpannableString("l");
-        spannableString.setSpan(new pr2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        f81Var.i(spannableStringBuilder, false, true);
-        addView(f81Var, mgf.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
-        f81Var.setOnClickListener(new rxa(fkaVar, (byte) 2));
-        vj6 vj6Var = new vj6(context, h8cVar);
-        vj6Var.setTextSize(1, 13.0f);
-        vj6Var.setTextAlignment(4);
-        vj6Var.setGravity(17);
-        n9c.X(vj6Var, l8c.A6, h8cVar);
-        n9c.G(vj6Var, l8c.h6, h8cVar);
-        vj6Var.setLineSpacing(cn.M(3.0f), 1.0f);
-        SpannableStringBuilder R2 = cn.R2(xo6.M0(z ? 2131747959 : 2131747957, null), -1, 2, new fka(fkaVar, (byte) 19), null);
-        SpannableString spannableString2 = new SpannableString(String.valueOf(pq7.v1(i).r4.g2.f()));
-        spannableString2.setSpan(new etc(cn.o()), 0, spannableString2.length(), 33);
-        vj6Var.setText(cn.K2(R2, spannableString2, "%s"));
-        addView(vj6Var, mgf.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y0b(z0b z0bVar, Context context, int i) {
+        super(z0bVar.d, context, i, false);
+        this.K = z0bVar;
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.X5));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(145.0f), TLObject.FLAG_30));
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        h8c h8cVar = this.a;
-        View view = this.c;
-        if (view != null) {
-            try {
-                if (view.getBackground() instanceof GradientDrawable) {
-                    GradientDrawable gradientDrawable = (GradientDrawable) view.getBackground();
-                    int i = l8c.X5;
-                    gradientDrawable.setColors(new int[]{l8c.q1(0.4f, l8c.u0(i, h8cVar)), l8c.u0(i, h8cVar)});
-                }
-            } catch (Exception e) {
-                tk4.g(e, true);
-            }
+    @Override // x0b, zn9
+    public final void f() {
+        super.f();
+        z0b z0bVar = this.K;
+        a1b a1bVar = z0bVar.d;
+        int i = z0bVar.a;
+        int[] iArr = a1b.i2;
+        wza Q = a1bVar.Q(i);
+        if (Q != null) {
+            uya uyaVar = Q.r;
+            nob nobVar = this.s;
+            uyaVar.e(nobVar != null && (nobVar.k() || (a1bVar.f0() && this.s.g() > 0)), true);
         }
     }
 }

@@ -1,71 +1,46 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class wm6 extends xm6 implements hg6 {
+    public final kg6 e;
+    public final /* synthetic */ bx7 f;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class wm6 {
-    public int a;
-    public long b;
-    public int c;
-    public long d;
-    public int e;
-    public ArrayList f;
-
-    public final float a() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = currentTime;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            vm6 vm6Var = (vm6) obj;
-            if (vm6Var.g > 0) {
-                i = Math.min(i, vm6Var.d);
-                i2 = Math.max(i2, ps5.b(this.a, (int) vm6Var.g, 0) + vm6Var.d);
-            }
-        }
-        Typeface typeface = cn.a;
-        return (currentTime - i2) / (i - i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wm6(bx7 bx7Var, kg6 kg6Var, n68 n68Var) {
+        super(bx7Var, n68Var);
+        this.f = bx7Var;
+        this.e = kg6Var;
     }
 
-    public final int b() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            vm6 vm6Var = (vm6) obj;
-            long j = vm6Var.g;
-            if (j > 0 && currentTime - vm6Var.d <= ps5.b(this.a, (int) j, 0)) {
-                i += (int) vm6Var.g;
-            }
+    @Override // hg6
+    public final void b(kg6 kg6Var, ag6 ag6Var) {
+        kg6 kg6Var2 = this.e;
+        bg6 bg6Var = kg6Var2.m().b;
+        if (bg6Var == bg6.a) {
+            this.f.h(this.a);
+            return;
         }
-        this.d = Math.max(this.d, i);
-        return i;
+        bg6 bg6Var2 = null;
+        while (bg6Var2 != bg6Var) {
+            a(e());
+            bg6Var2 = bg6Var;
+            bg6Var = kg6Var2.m().b;
+        }
     }
 
+    @Override // xm6
     public final void c() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            vm6 vm6Var = (vm6) obj;
-            if (vm6Var.g > 0) {
-                currentTime = Math.min(currentTime, vm6Var.d);
-            }
-        }
-        this.c = currentTime;
+        this.e.m().b(this);
+    }
+
+    @Override // xm6
+    public final boolean d(kg6 kg6Var) {
+        return this.e == kg6Var;
+    }
+
+    @Override // xm6
+    public final boolean e() {
+        return this.e.m().b.compareTo(bg6.d) >= 0;
     }
 }

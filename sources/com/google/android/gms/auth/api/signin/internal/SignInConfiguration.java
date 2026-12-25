@@ -5,15 +5,15 @@ import android.os.Parcelable;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class SignInConfiguration extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<SignInConfiguration> CREATOR = new vtd((byte) 23);
+    public static final Parcelable.Creator<SignInConfiguration> CREATOR = new msd((byte) 23);
     public final String a;
     public final GoogleSignInOptions b;
 
     public SignInConfiguration(String str, GoogleSignInOptions googleSignInOptions) {
-        zkf.f(str);
+        rjf.f(str);
         this.a = str;
         this.b = googleSignInOptions;
     }
@@ -47,9 +47,9 @@ public final class SignInConfiguration extends c4 implements ReflectedParcelable
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.k(parcel, 5, this.b, i);
-        umf.s(parcel, r);
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.k(parcel, 5, this.b, i);
+        nlf.s(parcel, r);
     }
 }

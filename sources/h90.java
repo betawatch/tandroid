@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class h90 implements y68 {
+public final class h90 implements k68 {
     public static final h90 a = new h90();
-    public static final jj4 b = jj4.c("rolloutVariant");
-    public static final jj4 c = jj4.c("parameterKey");
-    public static final jj4 d = jj4.c("parameterValue");
-    public static final jj4 e = jj4.c("templateVersion");
+    public static final hj4 b = hj4.c("rolloutVariant");
+    public static final hj4 c = hj4.c("parameterKey");
+    public static final hj4 d = hj4.c("parameterValue");
+    public static final hj4 e = hj4.c("templateVersion");
 
-    @Override // na4
+    @Override // la4
     public final void a(Object obj, Object obj2) {
-        u43 u43Var = (u43) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, ((cc0) u43Var).a);
-        cc0 cc0Var = (cc0) u43Var;
-        z68Var.a(c, cc0Var.b);
-        z68Var.a(d, cc0Var.c);
-        z68Var.g(e, cc0Var.d);
+        s43 s43Var = (s43) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, ((cc0) s43Var).a);
+        cc0 cc0Var = (cc0) s43Var;
+        l68Var.a(c, cc0Var.b);
+        l68Var.a(d, cc0Var.c);
+        l68Var.g(e, cc0Var.d);
     }
 }

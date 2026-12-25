@@ -1,6 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class e6c extends a6c {
+import org.telegram.messenger.voip.OrientationHelper;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class e6c extends OrientationHelper {
+    public final /* synthetic */ g6c a;
+
+    public e6c(g6c g6cVar) {
+        this.a = g6cVar;
+    }
+
+    @Override // org.telegram.messenger.voip.OrientationHelper
+    public final void onOrientationUpdate(int i) {
+        g6c g6cVar = this.a;
+        if (g6cVar.x) {
+            return;
+        }
+        g6cVar.f();
+    }
 }

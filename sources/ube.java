@@ -1,11 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public interface ube {
-    public static final /* synthetic */ int G = 0;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-    static {
-        hbe.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", rcf.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", rcf.d, "com.android.vending.billing.ALTERNATIVE_BILLING", rcf.e}, null);
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class ube {
+    public static final m6f a = new m6f("id");
+    public static final m6f b = new m6f(TeXSymbolParser.TYPE_ATTR);
 }

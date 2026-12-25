@@ -1,9 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Comparator;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class gu2 extends iu2 {
-    public static iu2 g(int i) {
-        return i < 0 ? iu2.b : i > 0 ? iu2.c : iu2.a;
+public abstract class gu2 {
+    public static final eu2 a = new eu2();
+    public static final fu2 b = new fu2(-1);
+    public static final fu2 c = new fu2(1);
+
+    public gu2 a(int i, int i2) {
+        return eu2.g(Integer.compare(i, i2));
+    }
+
+    public gu2 b(long j, long j2) {
+        return eu2.g(Long.compare(j, j2));
+    }
+
+    public gu2 c(Object obj, Object obj2, Comparator comparator) {
+        return eu2.g(comparator.compare(obj, obj2));
+    }
+
+    public gu2 d(boolean z, boolean z2) {
+        return eu2.g(Boolean.compare(z, z2));
+    }
+
+    public gu2 e(boolean z, boolean z2) {
+        return eu2.g(Boolean.compare(z2, z));
+    }
+
+    public int f() {
+        return 0;
     }
 }

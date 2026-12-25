@@ -1,29 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class tm6 extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final class tm6 {
+    public int a;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
 
-    static {
-        gtc.h(new tm6());
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            sm6 sm6Var = (sm6) obj;
+            if (sm6Var.g > 0) {
+                i = Math.min(i, sm6Var.d);
+                i2 = Math.max(i2, ls5.b(this.a, (int) sm6Var.g, 0) + sm6Var.d);
+            }
+        }
+        Typeface typeface = cn.a;
+        return (currentTime - i2) / (i - i2);
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((um6) view).set((wm6) htcVar.H);
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            sm6 sm6Var = (sm6) obj;
+            long j = sm6Var.g;
+            if (j > 0 && currentTime - sm6Var.d <= ls5.b(this.a, (int) j, 0)) {
+                i += (int) sm6Var.g;
+            }
+        }
+        this.d = Math.max(this.d, i);
+        return i;
     }
 
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new um6(context);
-    }
-
-    @Override // gtc
-    public final boolean e(htc htcVar, htc htcVar2) {
-        return htcVar.H == htcVar2.H;
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sm6 sm6Var = (sm6) obj;
+            if (sm6Var.g > 0) {
+                currentTime = Math.min(currentTime, sm6Var.d);
+            }
+        }
+        this.c = currentTime;
     }
 }

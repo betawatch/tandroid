@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class tke implements y68 {
-    public static final tke a = new tke();
+public final class tke extends d73 {
+    public final rt7 b;
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
+    public tke(rt7 rt7Var) {
+        super((byte) 4);
+        this.b = rt7Var;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // d73
+    public final Object a(Object obj) {
+        v5g b = d6g.b();
+        rt7 rt7Var = this.b;
+        return new aef(rt7Var, (gxb) obj, b, new t7b(rt7Var.b()));
     }
 }

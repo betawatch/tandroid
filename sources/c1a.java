@@ -1,161 +1,490 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
 import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e1a b;
+public final class c1a extends o0a {
+    public OverScroller A0;
+    public final vj7 B0;
+    public final r1a c0;
+    public final r1a[] d0;
+    public final int e0;
+    public final int f0;
+    public final int g0;
+    public int h0;
+    public float i0;
+    public int j0;
+    public boolean k0;
+    public boolean l0;
+    public int m0;
+    public final Paint n0;
+    private final Path o0;
+    public final t3c p0;
+    public Drawable q0;
+    public int r0;
+    public boolean s0;
+    public final String t0;
+    public final SpannableString u0;
+    public final String v0;
+    public final int w0;
+    public int x0;
+    public int y0;
+    public VelocityTracker z0;
 
-    public /* synthetic */ c1a(e1a e1aVar, byte b) {
-        this.a = b;
-        this.b = e1aVar;
+    public c1a(s1a s1aVar, Rect rect, int i, TL_iv.pageBlockPreformatted pageblockpreformatted, c1a c1aVar) {
+        super(s1aVar, rect, i);
+        StaticLayout staticLayout;
+        this.n0 = new Paint(1);
+        this.o0 = new Path();
+        this.B0 = new vj7(this, (byte) 20);
+        this.e0 = this.c;
+        this.v0 = pageblockpreformatted.language;
+        String w = s1a.w(pageblockpreformatted.text);
+        this.t0 = w;
+        SpannableString spannableString = new SpannableString(w);
+        this.u0 = spannableString;
+        int length = w.length();
+        int i2 = length > 500 ? 3 : length > 220 ? 2 : length > 80 ? 1 : 0;
+        this.w0 = i2;
+        if (spannableString.length() > 0) {
+            p1a p1aVar = new p1a(this.a, 8, false);
+            p1aVar.e = i2;
+            spannableString.setSpan(p1aVar, 0, spannableString.length(), 33);
+            spannableString.setSpan(new m0a(pageblockpreformatted.text, 0), 0, spannableString.length(), 33);
+            if (c1aVar != null) {
+                CharSequence charSequence = c1aVar.u0;
+                if (charSequence instanceof vo2) {
+                    vo2 vo2Var = (vo2) charSequence;
+                    if (!vo2Var.a) {
+                        charSequence = vo2Var.c;
+                    }
+                }
+                if (charSequence != null && charSequence.length() > 0 && w.length() >= charSequence.length()) {
+                    if (charSequence instanceof vo2) {
+                        ((vo2) charSequence).c = null;
+                    }
+                    SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) w.substring(charSequence.length()));
+                    for (p1a p1aVar2 : (p1a[]) append.getSpans(0, append.length(), p1a.class)) {
+                        append.removeSpan(p1aVar2);
+                    }
+                    p1a p1aVar3 = new p1a(this.a, 8, false);
+                    p1aVar3.e = this.w0;
+                    append.setSpan(p1aVar3, 0, append.length(), 33);
+                    xo2[] xo2VarArr = (xo2[]) append.getSpans(0, append.length(), xo2.class);
+                    for (int i3 = 0; i3 < xo2VarArr.length; i3++) {
+                        int spanStart = append.getSpanStart(xo2VarArr[i3]);
+                        int spanStart2 = append.getSpanStart(xo2VarArr[i3]);
+                        append.removeSpan(xo2VarArr[i3]);
+                        append.setSpan(xo2VarArr[i3], spanStart, spanStart2, 33);
+                    }
+                    vo2 vo2Var2 = new vo2(this.u0);
+                    vo2Var2.c = append;
+                    this.u0 = vo2Var2;
+                }
+            }
+            if (!TextUtils.isEmpty(pageblockpreformatted.language)) {
+                SpannableString spannableString2 = this.u0;
+                ap2.c(spannableString2, 0, spannableString2.length(), pageblockpreformatted.language);
+            }
+        }
+        r1a r1aVar = new r1a(s1aVar, this.u0, cn.M(5000.0f), Layout.Alignment.ALIGN_NORMAL, 1.22f);
+        this.c0 = r1aVar;
+        this.d0 = new r1a[]{r1aVar};
+        if (!TextUtils.isEmpty(this.v0)) {
+            this.p0 = new t3c(this.v0, Math.max(8, xwa.S0 - 4), null);
+        }
+        int M = cn.M(28.0f) + cn.M(14.0f) + (this.p0 != null ? cn.M(12.0f) + ((int) Math.ceil(r5.c)) : 0);
+        int max = Math.max(0, r1aVar.h - r1aVar.f) + (cn.M(14.0f) << 1);
+        if (this.p0 == null && (staticLayout = r1aVar.b) != null && staticLayout.getLineCount() > 0) {
+            max = jz6.d(36.0f, cn.M(14.0f) + (((int) Math.ceil(r1aVar.b.getLineRight(0))) - r1aVar.f), max);
+        }
+        int max2 = Math.max(M, max);
+        this.f0 = max2;
+        int max3 = Math.max(0, max2 - this.e0);
+        this.g0 = max3;
+        if (c1aVar != null) {
+            this.h0 = Utilities.j(c1aVar.h0, max3, 0);
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00a7, code lost:
-    
-        if (r1.length() >= r2) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0103, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x0176, code lost:
-    
-        r0.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x013f, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x016a, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x0174, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        String str = null;
-        e1a e1aVar = this.b;
-        switch (b) {
-            case 0:
-                String str2 = e1aVar.b;
-                TLRPC.Document document = e1aVar.r;
-                if (document != null && !TextUtils.isEmpty(str2)) {
-                    try {
-                        String str3 = document.mime_type;
-                        String lowerCase = str3 == null ? "" : str3.toLowerCase();
-                        bitmap = lowerCase.startsWith("image/") ? wz5.H(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? eqa.q(1, str2) : null;
-                        if (bitmap != null) {
-                            try {
-                                ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
-                                int size = arrayList.size();
-                                int i = 0;
-                                while (true) {
-                                    if (i < size) {
-                                        TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
-                                        i++;
-                                        if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
-                                        }
-                                    } else {
-                                        TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
-                                        tL_documentAttributeImageSize.w = bitmap.getWidth();
-                                        tL_documentAttributeImageSize.h = bitmap.getHeight();
-                                        document.attributes.add(tL_documentAttributeImageSize);
-                                    }
-                                }
-                                TLRPC.PhotoSize V = wz5.V(bitmap, 320.0f, 320.0f, 80, false);
-                                if (V != null) {
-                                    document.thumbs.clear();
-                                    document.thumbs.add(V);
-                                    document.flags |= 1;
-                                    ok4.I(e1aVar.a);
-                                    File M = ok4.M(V, null, true, true);
-                                    if (M != null && M.exists()) {
-                                        str = M.getAbsolutePath();
-                                    }
-                                    break;
-                                } else {
-                                    break;
-                                }
-                            } catch (Throwable unused) {
-                                if (bitmap != null) {
-                                    break;
-                                }
-                                e1aVar.J = str;
-                                cn.g3(new c1a(e1aVar, (byte) 2));
-                                return;
-                            }
-                        } else if (bitmap != null) {
-                            break;
-                        }
-                    } catch (Throwable unused2) {
-                        bitmap = null;
-                    }
-                }
-                e1aVar.J = str;
-                cn.g3(new c1a(e1aVar, (byte) 2));
-                return;
-            case 1:
-                String str4 = e1aVar.b;
-                try {
-                    BitmapFactory.Options options = new BitmapFactory.Options();
-                    options.inJustDecodeBounds = true;
-                    BitmapFactory.decodeFile(str4, options);
-                    String str5 = options.outMimeType;
-                    boolean z = str5 != null && (str5.equalsIgnoreCase("image/jpeg") || str5.equalsIgnoreCase("image/jpg"));
-                    float b1 = cn.b1(false);
-                    Bitmap H = wz5.H(str4, null, b1, b1, true);
-                    if (H == null) {
-                        H = wz5.H(str4, null, 800.0f, 800.0f, true);
-                    }
-                    if (H != null) {
-                        File file = new File(ok4.B(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
-                        try {
-                            FileOutputStream fileOutputStream = new FileOutputStream(file);
-                            try {
-                                boolean compress = H.compress(Bitmap.CompressFormat.JPEG, 89, fileOutputStream);
-                                fileOutputStream.close();
-                                if (compress && file.length() > 0) {
-                                    if (z) {
-                                        long length = new File(str4).length();
-                                        if (length > 0) {
-                                            break;
-                                        }
-                                    }
-                                    str4 = file.getAbsolutePath();
-                                }
-                            } finally {
-                            }
-                        } finally {
-                            H.recycle();
-                        }
-                    }
-                } catch (Throwable unused3) {
-                }
-                cn.g3(new hw9(e1aVar, str4, (byte) 6));
-                return;
-            default:
-                if (e1aVar.x || e1aVar.y) {
-                    return;
-                }
-                e1aVar.a(e1aVar.b);
-                return;
+    @Override // o0a
+    public final int J() {
+        Rect rect = this.b;
+        return m0() + rect.top + (cn.M(6.0f) << 1) + rect.bottom;
+    }
+
+    @Override // o0a
+    public final int K() {
+        return L();
+    }
+
+    @Override // o0a
+    public final int L() {
+        Rect rect = this.b;
+        return Math.min(this.e0, this.f0) + rect.left + rect.right;
+    }
+
+    @Override // o0a
+    public final p5c[] M() {
+        return this.d0;
+    }
+
+    @Override // o0a
+    public final boolean Q() {
+        if (this.k0) {
+            return true;
         }
+        OverScroller overScroller = this.A0;
+        return (overScroller == null || overScroller.isFinished()) ? false : true;
+    }
+
+    @Override // o0a
+    public final void U() {
+        this.c0.k(this.b0);
+    }
+
+    @Override // o0a
+    public final void W() {
+        this.c0.h(this.b0);
+    }
+
+    @Override // o0a
+    public final void X(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, cn.M(6.0f));
+        j0(canvas);
+        l0(canvas, false, 0, 0.0f);
+        k0(canvas);
+        canvas.restore();
+    }
+
+    @Override // o0a
+    public final void Y(Canvas canvas, int i, float f) {
+        StaticLayout staticLayout = this.c0.b;
+        if (staticLayout == null || i < 0 || i >= staticLayout.getLineCount()) {
+            X(canvas);
+            return;
+        }
+        canvas.save();
+        canvas.translate(0.0f, cn.M(6.0f));
+        j0(canvas);
+        l0(canvas, true, i, f);
+        k0(canvas);
+        canvas.restore();
+    }
+
+    @Override // o0a
+    public final boolean Z(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View view;
+        int actionMasked = motionEvent.getActionMasked();
+        float M = cn.M(14.0f) - this.h0;
+        float o0 = o0() + cn.M(6.0f);
+        if (actionMasked == 0 && q0(motionEvent.getX(), motionEvent.getY() - cn.M(6.0f))) {
+            this.s0 = true;
+            View view2 = this.b0;
+            if (view2 != null) {
+                view2.invalidate();
+                return true;
+            }
+        } else {
+            if (!this.s0) {
+                r1a r1aVar = this.c0;
+                if (actionMasked == 0) {
+                    if (this.m0 == 0 && (view = this.b0) != null) {
+                        ViewConfiguration viewConfiguration = ViewConfiguration.get(view.getContext());
+                        this.m0 = viewConfiguration.getScaledTouchSlop();
+                        this.x0 = viewConfiguration.getScaledMinimumFlingVelocity();
+                        this.y0 = viewConfiguration.getScaledMaximumFlingVelocity();
+                    }
+                    OverScroller overScroller = this.A0;
+                    if (overScroller == null && this.b0 != null) {
+                        overScroller = new OverScroller(this.b0.getContext());
+                        this.A0 = overScroller;
+                    }
+                    if (overScroller != null && !overScroller.isFinished()) {
+                        this.A0.forceFinished(true);
+                    }
+                    this.i0 = motionEvent.getX();
+                    this.j0 = this.h0;
+                    this.k0 = false;
+                    VelocityTracker velocityTracker2 = this.z0;
+                    if (velocityTracker2 == null) {
+                        this.z0 = VelocityTracker.obtain();
+                    } else {
+                        velocityTracker2.clear();
+                    }
+                    this.z0.addMovement(motionEvent);
+                    motionEvent.offsetLocation(-M, -o0);
+                    this.l0 = r1aVar.t(motionEvent);
+                    motionEvent.offsetLocation(M, o0);
+                    return true;
+                }
+                if (actionMasked != 2) {
+                    if (actionMasked == 1 || actionMasked == 3) {
+                        boolean z = this.k0;
+                        this.k0 = false;
+                        if (z) {
+                            b0(false);
+                            if (actionMasked == 1 && (velocityTracker = this.z0) != null && this.A0 != null && this.b0 != null) {
+                                velocityTracker.addMovement(motionEvent);
+                                this.z0.computeCurrentVelocity(1000, this.y0);
+                                float f = -this.z0.getXVelocity();
+                                if (Math.abs(f) > this.x0) {
+                                    this.A0.fling(this.h0, 0, (int) f, 0, 0, this.g0, 0, 0);
+                                    this.b0.postOnAnimation(this.B0);
+                                }
+                            }
+                        }
+                        if (!z && this.l0) {
+                            motionEvent.offsetLocation(-M, -o0);
+                            r1aVar.t(motionEvent);
+                            motionEvent.offsetLocation(M, o0);
+                        }
+                        this.l0 = false;
+                        VelocityTracker velocityTracker3 = this.z0;
+                        if (velocityTracker3 != null) {
+                            velocityTracker3.recycle();
+                            this.z0 = null;
+                        }
+                        if (z || actionMasked == 1) {
+                        }
+                    }
+                    return false;
+                }
+                VelocityTracker velocityTracker4 = this.z0;
+                if (velocityTracker4 != null) {
+                    velocityTracker4.addMovement(motionEvent);
+                }
+                float x = motionEvent.getX() - this.i0;
+                boolean z2 = this.k0;
+                int i = this.g0;
+                if (!z2 && i > 0 && Math.abs(x) > this.m0) {
+                    this.k0 = true;
+                    b0(true);
+                    if (this.l0) {
+                        MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                        obtain.setAction(3);
+                        obtain.offsetLocation(-M, -o0);
+                        r1aVar.t(obtain);
+                        obtain.recycle();
+                        this.l0 = false;
+                    }
+                }
+                if (!this.k0) {
+                    return this.l0;
+                }
+                int i2 = (int) (this.j0 - x);
+                int i3 = i2 >= 0 ? i2 : 0;
+                if (i3 <= i) {
+                    i = i3;
+                }
+                if (i != this.h0) {
+                    this.h0 = i;
+                    a0(this.Y, this.Z, this.a0);
+                    View view3 = this.b0;
+                    if (view3 != null) {
+                        view3.invalidate();
+                        return true;
+                    }
+                }
+            } else if (actionMasked == 2 && !q0(motionEvent.getX(), motionEvent.getY() - cn.M(6.0f))) {
+                this.s0 = false;
+                View view4 = this.b0;
+                if (view4 != null) {
+                    view4.invalidate();
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                this.s0 = false;
+                View view5 = this.b0;
+                if (view5 != null) {
+                    view5.invalidate();
+                }
+                wf2 wf2Var = this.a.F;
+                if (actionMasked == 1 && wf2Var != null) {
+                    wf2Var.H1(this.t0, this.v0);
+                    return true;
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // o0a, zv7
+    public final Layout a() {
+        return this.c0.b;
+    }
+
+    @Override // o0a
+    public final void a0(int i, int i2, int i3) {
+        this.Y = i;
+        this.Z = i2;
+        this.a0 = i3;
+        int M = (cn.M(14.0f) + i) - this.h0;
+        r1a r1aVar = this.c0;
+        r1aVar.c = M - r1aVar.f;
+        r1aVar.d = o0() + cn.M(6.0f) + i2;
+        r1aVar.e = i3;
+    }
+
+    public final void j0(Canvas canvas) {
+        s1a s1aVar = this.a;
+        int u0 = d7c.u0(s1aVar.D() ? d7c.hl : d7c.gl, s1aVar.D);
+        Paint paint = this.n0;
+        paint.setColor(u0);
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, n0(), m0());
+        canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), paint);
+    }
+
+    public final void k0(Canvas canvas) {
+        Canvas canvas2;
+        s1a s1aVar = this.a;
+        int q1 = d7c.q1(0.5f, d7c.u0(s1aVar.D() ? d7c.Qc : d7c.Pc, s1aVar.D));
+        t3c t3cVar = this.p0;
+        if (t3cVar != null) {
+            t3cVar.p = n0() - cn.M(54.0f);
+            canvas2 = canvas;
+            this.p0.c(cn.M(14.0f), cn.M(17.0f), 1.0f, q1, canvas2);
+        } else {
+            canvas2 = canvas;
+        }
+        Drawable drawable = this.q0;
+        if (drawable == null) {
+            drawable = y50.e(a.b, R.drawable.msg_copy);
+            this.q0 = drawable;
+        }
+        if (this.r0 != q1) {
+            this.r0 = q1;
+            drawable.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
+        }
+        this.q0.setAlpha(this.s0 ? 128 : v28.d4);
+        int n0 = n0() - cn.M(10.0f);
+        int p0 = p0();
+        this.q0.setBounds(n0 - cn.M(18.0f), p0, n0, cn.M(18.0f) + p0);
+        this.q0.draw(canvas2);
+    }
+
+    @Override // o0a
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        o0a.m(spannableStringBuilder, this.c0, this.d0);
+    }
+
+    public final void l0(Canvas canvas, boolean z, int i, float f) {
+        int n0 = n0();
+        int m0 = m0();
+        int i2 = this.g0;
+        boolean z2 = i2 > 0;
+        canvas.save();
+        this.o0.rewind();
+        RectF rectF = cn.P;
+        float f2 = n0;
+        float f3 = m0;
+        rectF.set(0.0f, 0.0f, f2, f3);
+        this.o0.addRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
+        canvas.clipPath(this.o0);
+        if (z2) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, f2, f3, v28.d4, 31);
+        }
+        canvas.save();
+        canvas.translate(cn.M(14.0f) - this.h0, o0());
+        r1a r1aVar = this.c0;
+        if (z) {
+            r1aVar.m(canvas, i, f);
+        } else {
+            r1aVar.d(canvas, r1aVar.W);
+        }
+        canvas.restore();
+        if (z2) {
+            float M = this.p0 != null ? cn.M(30.0f) : 0.0f;
+            int i3 = this.h0;
+            s1a s1aVar = this.a;
+            if (i3 > 0) {
+                rectF.set(0.0f, M, cn.M(14.0f), f3);
+                s1aVar.z.l(canvas, rectF, 0, Math.min(1.0f, this.h0 / cn.M(14.0f)));
+            }
+            if (this.h0 < i2) {
+                rectF.set(n0 - cn.M(14.0f), M, f2, f3);
+                s1aVar.z.l(canvas, rectF, 2, Math.min(1.0f, (i2 - this.h0) / cn.M(14.0f)));
+            }
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    public final int m0() {
+        return cn.M(12.0f) + this.c0.b.getHeight() + o0();
+    }
+
+    public final int n0() {
+        int i = this.a.C;
+        Rect rect = this.b;
+        return (i - rect.left) - rect.right;
+    }
+
+    public final int o0() {
+        return cn.M(this.p0 != null ? 32.0f : 12.0f);
+    }
+
+    public final int p0() {
+        r1a r1aVar;
+        StaticLayout staticLayout;
+        return (this.p0 != null || (staticLayout = (r1aVar = this.c0).b) == null || staticLayout.getLineCount() == 0) ? cn.M(8.0f) : Math.round(((r1aVar.b.getLineBaseline(0) + o0()) - (cn.M(Math.max(Math.min(10, xwa.S0 - 2), (xwa.S0 - 2) - this.w0)) * 0.36f)) - (cn.M(18.0f) / 2.0f));
+    }
+
+    public final boolean q0(float f, float f2) {
+        int n0 = n0();
+        if (f < n0 - cn.M(38.0f) || f > n0 || f2 < 0.0f) {
+            return false;
+        }
+        return f2 <= ((float) (cn.M(26.0f) + p0()));
+    }
+
+    @Override // o0a
+    public final boolean v(CharacterStyle characterStyle, int i, g0a g0aVar) {
+        if (!this.c0.o(characterStyle, g0aVar)) {
+            return false;
+        }
+        Rect rect = this.b;
+        g0aVar.e = ((cn.M(14.0f) + rect.left) - this.h0) - r0.f;
+        g0aVar.f = o0() + cn.M(6.0f) + i + rect.top;
+        return true;
+    }
+
+    @Override // o0a
+    public final CharSequence z() {
+        CharSequence z = super.z();
+        String str = this.v0;
+        if (!TextUtils.isEmpty(str)) {
+            String b = nh7.b(str);
+            if (!TextUtils.isEmpty(b)) {
+                return TextUtils.concat(z, " (", b, ")");
+            }
+        }
+        return z;
     }
 }

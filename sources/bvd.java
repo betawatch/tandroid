@@ -1,20 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class bvd {
-    public final gl6 a;
-    public final pg4[] b;
-    public final boolean c;
-    public final short d;
-    public final /* synthetic */ wq9 e;
+import j$.util.Objects;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bvd(wq9 wq9Var, gl6 gl6Var, pg4[] pg4VarArr, boolean z, int i) {
-        this.e = wq9Var;
-        this.a = gl6Var;
-        this.b = pg4VarArr;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bvd implements kv2, c6g {
+    public final /* synthetic */ byte a;
+
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    @Override // kv2
+    public final Object w(pq2 pq2Var) {
+        switch (this.a) {
+            case 0:
+                return new ivd();
+            default:
+                return new fo2((byte) 0);
+        }
     }
 }

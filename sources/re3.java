@@ -1,38 +1,108 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.LinkedHashMap;
+import java.util.Calendar;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class re3 {
-    public static final LinkedHashMap a = new LinkedHashMap();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class re3 implements dc6, p58, we {
+    public static final re3 b = new re3(0);
+    public final /* synthetic */ byte a;
 
-    static {
-        SystemClock.elapsedRealtime();
+    public /* synthetic */ re3(byte b2) {
+        this.a = b2;
     }
 
-    public static synchronized void a(boolean z, boolean z2) {
-        synchronized (re3.class) {
-            b();
+    @Override // p58
+    public final String c(int i) {
+        switch (this.a) {
+            case 17:
+                return String.valueOf(i);
+            case 18:
+                switch (i) {
+                    case 0:
+                        return uo6.M0(2131748728, null);
+                    case 1:
+                        return uo6.M0(2131750752, null);
+                    case 2:
+                        return uo6.M0(2131748322, null);
+                    case 3:
+                        return uo6.M0(2131754126, null);
+                    case 4:
+                        return uo6.M0(2131748301, null);
+                    case 5:
+                        return uo6.M0(2131748706, null);
+                    case 6:
+                        return uo6.M0(2131748708, null);
+                    case 7:
+                        return uo6.M0(2131753849, null);
+                    case 8:
+                        return uo6.M0(2131745121, null);
+                    case 9:
+                        return uo6.M0(2131747395, null);
+                    case 10:
+                        return uo6.M0(2131747400, null);
+                    default:
+                        return uo6.M0(2131751528, null);
+                }
+            case 19:
+                if (i == 0) {
+                    return uo6.M0(2131748170, null);
+                }
+                Calendar calendar = Calendar.getInstance();
+                int i2 = calendar.get(1);
+                calendar.add(6, i);
+                long timeInMillis = calendar.getTimeInMillis();
+                if (calendar.get(1) != i2) {
+                    return uo6.D0().x0().format(timeInMillis);
+                }
+                return uo6.D0().z0().format(timeInMillis) + ", " + uo6.D0().v0().format(timeInMillis);
+            case 20:
+            default:
+                return uo6.G(i + 1, "Times", new Object[0]);
+            case 21:
+                return String.format("%02d", Integer.valueOf(i));
+            case 22:
+                return String.format("%02d", Integer.valueOf(i));
+            case 23:
+                Calendar calendar2 = Calendar.getInstance();
+                calendar2.set(5, 1);
+                calendar2.set(2, i);
+                return calendar2.getDisplayName(2, 1, Locale.getDefault());
+            case 24:
+                return String.format("%02d", Integer.valueOf(i));
+            case 25:
+                return String.format("%02d", Integer.valueOf(i));
+            case 26:
+                if (i == 0) {
+                    return uo6.M0(2131748170, null);
+                }
+                Calendar calendar3 = Calendar.getInstance();
+                int i3 = calendar3.get(1);
+                calendar3.add(6, i);
+                long timeInMillis2 = calendar3.getTimeInMillis();
+                return calendar3.get(1) == i3 ? uo6.D0().v0().format(timeInMillis2) : uo6.D0().x0().format(timeInMillis2);
+            case 27:
+                return String.format("%02d", Integer.valueOf(i));
+            case 28:
+                return String.format("%02d", Integer.valueOf(i));
         }
     }
 
-    public static synchronized void b() {
-        synchronized (re3.class) {
+    @Override // dc6
+    public final void j(Exception exc) {
+        switch (this.a) {
+            case 1:
+                rk4.g(exc, true);
+                break;
+            default:
+                rk4.g(exc, true);
+                break;
         }
     }
 
-    public static synchronized void c() {
-        synchronized (re3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void d() {
-        synchronized (re3.class) {
-            a.clear();
-            SystemClock.elapsedRealtime();
-        }
+    @Override // we
+    public final void y(ef efVar, int i) {
+        efVar.dismiss();
     }
 }

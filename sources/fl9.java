@@ -1,56 +1,79 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fl9 extends LinearLayout {
-    public boolean a;
+public final class fl9 extends FrameLayout {
+    public final pn a;
+    public final /* synthetic */ gl9 b;
 
-    @Override // android.widget.LinearLayout, android.view.View
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl9(gl9 gl9Var, Context context) {
+        super(context);
+        this.b = gl9Var;
+        TextView k = hd9.k(context, 1, 16.0f);
+        f8c.X(k, d7c.A6, gl9Var.getResourceProvider());
+        k.setText(uo6.M0(2131751273, null));
+        addView(k, eff.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
+        this.a = new pn(cn.M(24.0f), this);
+    }
+
+    public final void a(boolean z) {
+        int i;
+        int i2;
+        gl9 gl9Var = this.b;
+        i = ((e) gl9Var).currentAccount;
+        String T = i57.e0(i).T();
+        pn pnVar = this.a;
+        if (T != null && T.startsWith("animated_")) {
+            try {
+                pnVar.j(Long.parseLong(T.substring(9)), z);
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        i2 = ((e) gl9Var).currentAccount;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) i57.e0(i2).r.get(T);
+        if (tL_availableReaction != null) {
+            pnVar.i(tL_availableReaction.static_icon, z);
+        }
+    }
+
+    public final void b() {
+        int width = getWidth();
+        pn pnVar = this.a;
+        pnVar.setBounds((width - pnVar.s) - cn.M(21.0f), (getHeight() - pnVar.s) / 2, getWidth() - cn.M(21.0f), (getHeight() + pnVar.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        b();
+        this.a.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3;
-        bl9 bl9Var = null;
-        if (this.a) {
-            i3 = 0;
-        } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof jl9) {
-                    bl9Var = ((jl9) getChildAt(i4)).e;
-                    if (bl9Var.getAdapter().b() == bl9Var.getChildCount()) {
-                        int childCount = bl9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            bl9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(cn.M(1000.0f), 0), i2);
-                            if (bl9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = bl9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += cn.M(16.0f);
-                    }
-                }
-            }
-        }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < cn.M(240.0f)) {
-            size = cn.M(240.0f);
-        }
-        if (size > cn.M(280.0f)) {
-            size = cn.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (bl9Var != null) {
-            for (int i6 = 0; i6 < bl9Var.getChildCount(); i6++) {
-                bl9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f), TLObject.FLAG_30));
     }
 }

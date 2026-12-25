@@ -1,34 +1,46 @@
 // default package
 
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_stories_getAllStories;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class cob extends FrameLayout implements e8c {
-    public h8c a;
-    public ShapeDrawable b;
-    public View c;
+public final /* synthetic */ class cob implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    @Override // e8c
-    public final void updateColors() {
-        try {
-            ShapeDrawable shapeDrawable = this.b;
-            if (shapeDrawable != null) {
-                l8c.B1(l8c.q1(0.12f, l8c.u0(l8c.yf, this.a)), shapeDrawable);
-                View view = this.c;
-                if (view != null) {
-                    view.invalidate();
-                }
-            }
-        } catch (Exception e) {
-            tk4.g(e, true);
+    public /* synthetic */ cob(uob uobVar, boolean z, TLMethod_stories_getAllStories tLMethod_stories_getAllStories, boolean z2) {
+        this.d = uobVar;
+        this.b = z;
+        this.e = tLMethod_stories_getAllStories;
+        this.c = z2;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                cn.g3(new hb7((uob) obj2, this.b, (TLMethod_stories_getAllStories) obj, tLObject, this.c));
+                break;
+            default:
+                cn.g3(new sn7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                break;
         }
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ cob(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

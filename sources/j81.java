@@ -1,38 +1,157 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.ByteChannel;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class j81 implements ByteChannel {
-    public ByteBuffer a;
+public class j81 extends FilterInputStream {
+    public final /* synthetic */ byte a = 1;
+    public long b;
+    public long c;
 
-    @Override // java.nio.channels.Channel
-    public final boolean isOpen() {
-        return true;
+    public j81(InputStream inputStream) {
+        super(inputStream);
+        this.c = -1L;
+        this.b = 1048577L;
     }
 
-    @Override // java.nio.channels.ReadableByteChannel
-    public final int read(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        ByteBuffer byteBuffer2 = this.a;
-        if (byteBuffer2.remaining() <= 0) {
-            return -1;
+    private final synchronized void a(int i) {
+        ((FilterInputStream) this).in.mark(i);
+        this.c = this.b;
+    }
+
+    private final synchronized void b(int i) {
+        this.c = this.b;
+        super.mark(i);
+    }
+
+    private final synchronized void d() {
+        if (!((FilterInputStream) this).in.markSupported()) {
+            throw new IOException("Mark not supported");
         }
-        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
-        byteBuffer2.position(byteBuffer2.position() + remaining);
-        return remaining;
+        if (this.c == -1) {
+            throw new IOException("Mark not set");
+        }
+        ((FilterInputStream) this).in.reset();
+        this.b = this.c;
     }
 
-    @Override // java.nio.channels.WritableByteChannel
-    public final int write(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        this.a.put(byteBuffer);
-        return remaining;
+    private final synchronized void e() {
+        super.reset();
+        this.b = this.c;
     }
 
-    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int available() {
+        switch (this.a) {
+            case 0:
+                return (int) Math.min(((FilterInputStream) this).in.available(), this.b);
+            default:
+                return super.available();
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void mark(int i) {
+        switch (this.a) {
+            case 0:
+                a(i);
+                break;
+            default:
+                b(i);
+                break;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                long j = this.b;
+                if (j == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read(bArr, i, (int) Math.min(i2, j));
+                if (read != -1) {
+                    this.b -= read;
+                }
+                return read;
+            default:
+                long j2 = this.b;
+                int read2 = super.read(bArr, i, i2);
+                if (read2 > 0) {
+                    this.b = j2 + read2;
+                }
+                return read2;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final synchronized void reset() {
+        switch (this.a) {
+            case 0:
+                d();
+                break;
+            default:
+                e();
+                break;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public long skip(long j) {
+        switch (this.a) {
+            case 0:
+                long skip = ((FilterInputStream) this).in.skip(Math.min(j, this.b));
+                this.b -= skip;
+                return skip;
+            default:
+                long j2 = this.b;
+                long skip2 = super.skip(j);
+                this.b = j2 + skip2;
+                return skip2;
+        }
+    }
+
+    public j81(InputStream inputStream, long j) {
+        super(inputStream);
+        this.b = j;
+    }
+
+    public j81(FilterInputStream filterInputStream) {
+        this(filterInputStream, 0L);
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public int read() {
+        switch (this.a) {
+            case 0:
+                if (this.b == 0) {
+                    return -1;
+                }
+                int read = ((FilterInputStream) this).in.read();
+                if (read != -1) {
+                    this.b--;
+                }
+                return read;
+            default:
+                int read2 = super.read();
+                if (read2 >= 0) {
+                    this.b++;
+                }
+                return read2;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr) {
+        switch (this.a) {
+            case 1:
+                return read(bArr, 0, bArr.length);
+            default:
+                return super.read(bArr);
+        }
     }
 }

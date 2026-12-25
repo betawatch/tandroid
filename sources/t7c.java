@@ -1,97 +1,162 @@
 // default package
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
+import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
+import android.view.ViewParent;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class t7c extends TextureView {
-    public static Boolean f;
-    public r7c a;
-    public final pp b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+public final class t7c extends un9 {
+    public final /* synthetic */ byte i3;
 
-    public t7c(Context context, Runnable runnable) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ t7c(Context context) {
         super(context);
-        this.b = new pp(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new t46(this, (byte) 5));
+        this.i3 = (byte) 12;
     }
 
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
-        }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            cn.g3(runnable);
-        } else {
-            runnable.run();
+    @Override // un9
+    public final Integer d1(int i) {
+        switch (this.i3) {
+            case 1:
+                return 0;
+            case 2:
+                return 0;
+            case 5:
+                return 0;
+            case 8:
+                return 0;
+            case 13:
+                return 0;
+            default:
+                return super.d1(i);
         }
     }
 
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(pq7.f1().getBoolean("nothanos", false));
-            f = bool;
-        }
-        return bool == null || !bool.booleanValue();
-    }
-
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 0:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
                 break;
-            }
-            s7c s7cVar = (s7c) arrayList.get(i2);
-            if (s7cVar.a == view) {
-                Runnable runnable = s7cVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    s7cVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (z) {
-            return;
-        }
-        r7c r7cVar = this.a;
-        ArrayList arrayList2 = r7cVar.a0;
-        if (r7cVar.b.get()) {
-            Handler handler = r7cVar.getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(5, view));
-                return;
-            }
-            while (i < arrayList2.size()) {
-                q7c q7cVar = (q7c) arrayList2.get(i);
-                if (q7cVar.a.contains(view)) {
-                    Runnable runnable2 = q7cVar.f;
-                    if (runnable2 != null) {
-                        b(runnable2);
-                        q7cVar.f = null;
+            case 6:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent = getParent().getParent();
+                    boolean z = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z = false;
                     }
-                    arrayList2.remove(i);
-                    i--;
+                    parent.requestDisallowInterceptTouchEvent(z);
                 }
-                i++;
-            }
+                break;
+            case 11:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent2 = getParent().getParent();
+                    boolean z2 = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z2 = false;
+                    }
+                    parent2.requestDisallowInterceptTouchEvent(z2);
+                }
+                break;
+            case 14:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
         }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.i3) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                int b = (getAdapter().b() * cn.M(50.0f)) + cn.M(4.0f);
+                if (b <= size) {
+                    size = b;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            case 9:
+                int size2 = View.MeasureSpec.getSize(i2);
+                int b2 = (getAdapter().b() * cn.M(50.0f)) + cn.M(4.0f);
+                if (b2 <= size2) {
+                    size2 = b2;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 12:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.i3) {
+            case 3:
+                rect.bottom = cn.M(60.0f) + rect.bottom;
+                break;
+            case 10:
+                rect.bottom = cn.M(60.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean requestFocus(int i, Rect rect) {
+        switch (this.i3) {
+            case 7:
+                return false;
+            default:
+                return super.requestFocus(i, rect);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void x0(View view, View view2) {
+        switch (this.i3) {
+            case 3:
+                if (view instanceof ay8) {
+                    super.x0(view, view2);
+                    break;
+                }
+                break;
+            case 10:
+                if (view instanceof ay8) {
+                    super.x0(view, view2);
+                    break;
+                }
+                break;
+            default:
+                super.x0(view, view2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ t7c(Context context, z6c z6cVar, byte b) {
+        super(context, z6cVar);
+        this.i3 = b;
     }
 }

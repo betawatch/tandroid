@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class dae implements y68 {
-    public static final dae a = new dae();
-
+public final class dae {
     static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        int i = j6e.a;
+        Class cls = c6e.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
         }
-        throw null;
+        int i2 = j6e.a;
     }
 }

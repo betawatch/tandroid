@@ -1,52 +1,28 @@
 // default package
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ti8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+public final class ti8 extends ClickableSpan {
+    public final /* synthetic */ p a;
 
-    public /* synthetic */ ti8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public ti8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f[0].requestFocus();
-                cn.I3(pVar.f[0]);
-                break;
-            case 1:
-                if (pVar.h0 != null) {
-                    pVar.I0();
-                    pVar.h0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                pVar.p0();
-                break;
-            default:
-                pVar.getMessagesController().h4 = null;
-                if (pVar.j1 == 3 && !pVar.isFinishing()) {
-                    pVar.j1 = 4;
-                    xj8 xj8Var = pVar.d1;
-                    if (xj8Var != null) {
-                        xj8Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    break;
-                } else if (pVar.j1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    break;
-                }
-                break;
-        }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        p pVar = this.a;
+        pVar.presentFragment(new lrc(6, pVar.e0));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
     }
 }

@@ -15,14 +15,14 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ww extends ViewGroup implements l6c, dy {
+public final class ww extends ViewGroup implements e5c, dy {
     public CheckBoxBase H;
-    public final iv5 a;
+    public final ev5 a;
     public final dz b;
     public ay c;
-    public eo9 d;
+    public en9 d;
     public int e;
     public int f;
     public int h;
@@ -33,9 +33,9 @@ public final class ww extends ViewGroup implements l6c, dy {
     public vy x;
     public boolean y;
 
-    public ww(Activity activity, iv5 iv5Var, dz dzVar) {
+    public ww(Activity activity, ev5 ev5Var, dz dzVar) {
         super(activity);
-        this.a = iv5Var;
+        this.a = ev5Var;
         this.b = dzVar;
         setWillNotDraw(false);
     }
@@ -45,24 +45,24 @@ public final class ww extends ViewGroup implements l6c, dy {
         if ((vyVar != null ? vyVar.i : null) == null) {
             return 0;
         }
-        iv5 iv5Var = this.a;
+        ev5 ev5Var = this.a;
         dz dzVar = this.b;
         if (dzVar == null || !dzVar.K) {
-            iv5Var.getClass();
-            return dg9.y(12.0f, this.x.c.f, (cn.M(15.0f) + this.x.c.c) - ((int) Math.ceil(r0.d.getLineWidth(0))));
+            ev5Var.getClass();
+            return hd9.x(12.0f, this.x.c.f, (cn.M(15.0f) + this.x.c.c) - ((int) Math.ceil(r0.d.getLineWidth(0))));
         }
-        int i = j19.i(iv5Var, 15.0f, getMeasuredWidth());
+        int i = k09.i(ev5Var, 15.0f, getMeasuredWidth());
         wy wyVar = this.x.c;
         return (i - wyVar.c) - (cn.M(12.0f) * wyVar.f);
     }
 
-    @Override // l6c
+    @Override // e5c
     public final void g(ArrayList arrayList) {
-        eo9 eo9Var = this.d;
-        if (eo9Var != null) {
-            KeyEvent.Callback callback = eo9Var.a;
-            if (callback instanceof l6c) {
-                ((l6c) callback).g(arrayList);
+        en9 en9Var = this.d;
+        if (en9Var != null) {
+            KeyEvent.Callback callback = en9Var.a;
+            if (callback instanceof e5c) {
+                ((e5c) callback).g(arrayList);
             }
         }
         ay ayVar = this.c;
@@ -85,9 +85,9 @@ public final class ww extends ViewGroup implements l6c, dy {
         if (ayVar != null) {
             min = Math.min(min, (ayVar.m() + ayVar.s) - M);
         }
-        eo9 eo9Var = this.d;
-        if (eo9Var != null) {
-            KeyEvent.Callback callback = eo9Var.a;
+        en9 en9Var = this.d;
+        if (en9Var != null) {
+            KeyEvent.Callback callback = en9Var.a;
             if ((callback instanceof dy) && (boundLeft = ((dy) callback).getBoundLeft()) != -1) {
                 min = Math.min(min, this.n + boundLeft);
             }
@@ -109,9 +109,9 @@ public final class ww extends ViewGroup implements l6c, dy {
         if (ayVar != null) {
             max = Math.max(max, ayVar.n() + ayVar.s + M);
         }
-        eo9 eo9Var = this.d;
-        if (eo9Var != null) {
-            KeyEvent.Callback callback = eo9Var.a;
+        en9 en9Var = this.d;
+        if (en9Var != null) {
+            KeyEvent.Callback callback = en9Var.a;
             if ((callback instanceof dy) && (boundRight = ((dy) callback).getBoundRight()) != -1) {
                 max = Math.max(max, this.n + boundRight);
             }
@@ -127,11 +127,11 @@ public final class ww extends ViewGroup implements l6c, dy {
         int lastLineBoundRight;
         ay ayVar = this.c;
         if (ayVar != null) {
-            return j19.D(this.a, 18.0f, ayVar.o() + ayVar.s);
+            return k09.D(this.a, 18.0f, ayVar.o() + ayVar.s);
         }
-        eo9 eo9Var = this.d;
-        if (eo9Var != null) {
-            KeyEvent.Callback callback = eo9Var.a;
+        en9 en9Var = this.d;
+        if (en9Var != null) {
+            KeyEvent.Callback callback = en9Var.a;
             if ((callback instanceof dy) && (lastLineBoundRight = ((dy) callback).getLastLineBoundRight()) != -1) {
                 return this.n + lastLineBoundRight;
             }
@@ -140,15 +140,15 @@ public final class ww extends ViewGroup implements l6c, dy {
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return j19.a(this);
+        return k09.a(this);
     }
 
-    @Override // android.view.View, t6c
+    @Override // android.view.View, m5c
     public final void invalidate() {
         super.invalidate();
-        eo9 eo9Var = this.d;
-        if (eo9Var != null) {
-            eo9Var.a.invalidate();
+        en9 en9Var = this.d;
+        if (en9Var != null) {
+            en9Var.a.invalidate();
         }
     }
 
@@ -175,17 +175,17 @@ public final class ww extends ViewGroup implements l6c, dy {
         if (this.x != null) {
             int measuredWidth = getMeasuredWidth();
             ay ayVar = this.x.i;
-            iv5 iv5Var = this.a;
+            ev5 ev5Var = this.a;
             if (ayVar != null) {
                 canvas.save();
                 dz dzVar = this.b;
                 if (dzVar == null || !dzVar.K) {
-                    iv5Var.getClass();
+                    ev5Var.getClass();
                     int M = cn.M(15.0f);
                     vy vyVar = this.x;
-                    canvas.translate(dg9.y(12.0f, this.x.c.f, (M + vyVar.c.c) - ((int) Math.ceil(vyVar.i.d.getLineWidth(0)))), (this.f + this.h) - (this.y ? cn.M(1.0f) : 0));
+                    canvas.translate(hd9.x(12.0f, this.x.c.f, (M + vyVar.c.c) - ((int) Math.ceil(vyVar.i.d.getLineWidth(0)))), (this.f + this.h) - (this.y ? cn.M(1.0f) : 0));
                 } else {
-                    int i = j19.i(iv5Var, 15.0f, measuredWidth);
+                    int i = k09.i(ev5Var, 15.0f, measuredWidth);
                     wy wyVar = this.x.c;
                     canvas.translate((i - wyVar.c) - (cn.M(12.0f) * wyVar.f), (this.f + this.h) - (this.y ? cn.M(1.0f) : 0));
                 }
@@ -200,7 +200,7 @@ public final class ww extends ViewGroup implements l6c, dy {
             if (this.c != null) {
                 canvas.save();
                 canvas.translate(this.e, this.f);
-                o.s(iv5Var, canvas, this, 0);
+                o.s(ev5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
             }
@@ -221,9 +221,9 @@ public final class ww extends ViewGroup implements l6c, dy {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        eo9 eo9Var = this.d;
-        if (eo9Var != null) {
-            View view = eo9Var.a;
+        en9 en9Var = this.d;
+        if (en9Var != null) {
+            View view = en9Var.a;
             int i5 = this.n;
             view.layout(i5, this.r, view.getMeasuredWidth() + i5, this.d.a.getMeasuredHeight() + this.r);
         }
@@ -240,7 +240,7 @@ public final class ww extends ViewGroup implements l6c, dy {
     */
     public final void onMeasure(int i, int i2) {
         int i3;
-        iv5 iv5Var;
+        ev5 ev5Var;
         int i4;
         int M;
         int M2;
@@ -249,8 +249,8 @@ public final class ww extends ViewGroup implements l6c, dy {
         ax axVar;
         ay ayVar2;
         ay ayVar3;
-        eo9 eo9Var;
-        m6c m6cVar;
+        en9 en9Var;
+        f5c f5cVar;
         int size;
         int size2 = View.MeasureSpec.getSize(i);
         vy vyVar = this.x;
@@ -258,10 +258,10 @@ public final class ww extends ViewGroup implements l6c, dy {
         if (vyVar != null) {
             this.c = null;
             int i7 = vyVar.j;
-            iv5 iv5Var2 = this.a;
+            ev5 ev5Var2 = this.a;
             int i8 = 0;
             if (i7 == 0 && vyVar.c.f == 0) {
-                iv5Var2.getClass();
+                ev5Var2.getClass();
                 i3 = cn.M(10.0f);
             } else {
                 i3 = 0;
@@ -269,9 +269,9 @@ public final class ww extends ViewGroup implements l6c, dy {
             this.f = i3;
             this.h = 0;
             wy wyVar = this.x.c;
-            if (wyVar.d != size2 || wyVar.e != yxa.V0) {
+            if (wyVar.d != size2 || wyVar.e != xwa.V0) {
                 wyVar.d = size2;
-                wyVar.e = yxa.V0;
+                wyVar.e = xwa.V0;
                 wyVar.c = 0;
                 int size3 = wyVar.b.size();
                 boolean z = true;
@@ -282,9 +282,9 @@ public final class ww extends ViewGroup implements l6c, dy {
                         if (vyVar2.a && "•".equalsIgnoreCase(str)) {
                             vyVar2.i = null;
                         } else {
-                            iv5 iv5Var3 = iv5Var2;
-                            ay m = o.m(iv5Var3, this, vyVar2.f, null, j19.i(iv5Var2, 54.0f, size2), this.f, this.x, this.b);
-                            iv5Var2 = iv5Var3;
+                            ev5 ev5Var3 = ev5Var2;
+                            ay m = o.m(ev5Var3, this, vyVar2.f, null, k09.i(ev5Var2, 54.0f, size2), this.f, this.x, this.b);
+                            ev5Var2 = ev5Var3;
                             vyVar2.i = m;
                             wy wyVar2 = this.x.c;
                             wyVar2.c = Math.max(wyVar2.c, (int) Math.ceil(m.d.getLineWidth(0)));
@@ -301,10 +301,10 @@ public final class ww extends ViewGroup implements l6c, dy {
             this.y = !vyVar3.c.a.ordered;
             if (vyVar3.a) {
                 if (this.H == null) {
-                    iv5Var2.getClass();
+                    ev5Var2.getClass();
                     CheckBoxBase checkBoxBase = new CheckBoxBase(20, null, this);
                     this.H = checkBoxBase;
-                    checkBoxBase.h(l8c.Ql, l8c.t5, l8c.e7);
+                    checkBoxBase.h(d7c.Ql, d7c.t5, d7c.e7);
                     this.H.d(10);
                     this.H.k(true);
                     this.H.i(cn.M(5.0f));
@@ -315,26 +315,26 @@ public final class ww extends ViewGroup implements l6c, dy {
             }
             dz dzVar = this.b;
             if (dzVar == null || !dzVar.K) {
-                iv5Var2.getClass();
+                ev5Var2.getClass();
                 int M3 = cn.M((this.H == null ? 0 : 26) + 24);
                 wy wyVar4 = this.x.c;
-                this.e = dg9.y(12.0f, wyVar4.f, M3 + wyVar4.c);
+                this.e = hd9.x(12.0f, wyVar4.f, M3 + wyVar4.c);
             } else {
-                iv5Var2.getClass();
+                ev5Var2.getClass();
                 this.e = cn.M(18 + (this.H == null ? 0 : 26));
             }
-            int i10 = j19.i(iv5Var2, 18.0f, size2) - this.e;
+            int i10 = k09.i(ev5Var2, 18.0f, size2) - this.e;
             if (dzVar != null && dzVar.K) {
                 int M4 = cn.M(6.0f);
                 wy wyVar5 = this.x.c;
                 i10 -= (cn.M(12.0f) * wyVar5.f) + (M4 + wyVar5.c);
             }
             vy vyVar4 = this.x;
-            iv5 iv5Var4 = iv5Var2;
+            ev5 ev5Var4 = ev5Var2;
             TL_iv.RichText richText = vyVar4.e;
             if (richText != null) {
-                iv5Var = iv5Var4;
-                ay n = o.n(this.a, this, null, richText, i10, 0, vyVar4, (dzVar == null || !dzVar.K) ? Layout.Alignment.ALIGN_NORMAL : ekb.a(), 0, this.b);
+                ev5Var = ev5Var4;
+                ay n = o.n(this.a, this, null, richText, i10, 0, vyVar4, (dzVar == null || !dzVar.K) ? Layout.Alignment.ALIGN_NORMAL : fjb.a(), 0, this.b);
                 this.c = n;
                 if (n != null && n.d.getLineCount() > 0) {
                     ay ayVar4 = this.x.i;
@@ -352,18 +352,18 @@ public final class ww extends ViewGroup implements l6c, dy {
                         ayVar3.s = this.e;
                         ayVar3.w = this.f;
                     }
-                    eo9Var = this.d;
-                    if (eo9Var != null && (eo9Var.a instanceof l6c) && (m6cVar = ((o) iv5Var).T0) != null) {
-                        ArrayList arrayList = m6cVar.A0;
+                    en9Var = this.d;
+                    if (en9Var != null && (en9Var.a instanceof e5c) && (f5cVar = ((o) ev5Var).T0) != null) {
+                        ArrayList arrayList = f5cVar.A0;
                         arrayList.clear();
-                        ((l6c) this.d.a).g(arrayList);
+                        ((e5c) this.d.a).g(arrayList);
                         size = arrayList.size();
                         while (i8 < size) {
                             Object obj = arrayList.get(i8);
                             i8++;
-                            w6c w6cVar = (w6c) obj;
-                            if (w6cVar instanceof ay) {
-                                ay ayVar5 = (ay) w6cVar;
+                            p5c p5cVar = (p5c) obj;
+                            if (p5cVar instanceof ay) {
+                                ay ayVar5 = (ay) p5cVar;
                                 ayVar5.s += this.n;
                                 ayVar5.w += this.r;
                             }
@@ -379,26 +379,26 @@ public final class ww extends ViewGroup implements l6c, dy {
                 ayVar3 = this.c;
                 if (ayVar3 != null) {
                 }
-                eo9Var = this.d;
-                if (eo9Var != null) {
-                    ArrayList arrayList2 = m6cVar.A0;
+                en9Var = this.d;
+                if (en9Var != null) {
+                    ArrayList arrayList2 = f5cVar.A0;
                     arrayList2.clear();
-                    ((l6c) this.d.a).g(arrayList2);
+                    ((e5c) this.d.a).g(arrayList2);
                     size = arrayList2.size();
                     while (i8 < size) {
                     }
                 }
             } else {
-                iv5Var = iv5Var4;
+                ev5Var = ev5Var4;
                 TL_iv.PageBlock pageBlock = vyVar4.d;
                 if (pageBlock != null) {
                     int i11 = this.e;
                     this.n = i11;
                     int i12 = this.f;
                     this.r = i12;
-                    eo9 eo9Var2 = this.d;
-                    if (eo9Var2 != null) {
-                        View view = eo9Var2.a;
+                    en9 en9Var2 = this.d;
+                    if (en9Var2 != null) {
+                        View view = en9Var2.a;
                         if (view instanceof ax) {
                             this.r = i12 - cn.M(8.0f);
                             if (dzVar == null || !dzVar.K) {
@@ -466,8 +466,8 @@ public final class ww extends ViewGroup implements l6c, dy {
                     ayVar3 = this.c;
                     if (ayVar3 != null) {
                     }
-                    eo9Var = this.d;
-                    if (eo9Var != null) {
+                    en9Var = this.d;
+                    if (en9Var != null) {
                     }
                 }
                 M = 0;
@@ -479,8 +479,8 @@ public final class ww extends ViewGroup implements l6c, dy {
                 ayVar3 = this.c;
                 if (ayVar3 != null) {
                 }
-                eo9Var = this.d;
-                if (eo9Var != null) {
+                en9Var = this.d;
+                if (en9Var != null) {
                 }
             }
         }
@@ -500,17 +500,17 @@ public final class ww extends ViewGroup implements l6c, dy {
         dz dzVar = this.b;
         if (vyVar2 != vyVar) {
             this.x = vyVar;
-            eo9 eo9Var = this.d;
-            if (eo9Var != null) {
-                removeView(eo9Var.a);
+            en9 en9Var = this.d;
+            if (en9Var != null) {
+                removeView(en9Var.a);
                 this.d = null;
             }
             TL_iv.PageBlock pageBlock = this.x.d;
             if (pageBlock != null && dzVar != null) {
                 int I = dz.I(pageBlock);
                 this.w = I;
-                vp9 x = dzVar.x(this, I);
-                this.d = (eo9) x;
+                vo9 x = dzVar.x(this, I);
+                this.d = (en9) x;
                 addView(x.a);
             }
         }

@@ -1,44 +1,52 @@
 // default package
 
-import java.util.List;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class wyb extends df3 implements pyb {
-    public pyb a;
-    public long b;
+public interface wyb extends MenuItem {
+    wyb a(gf7 gf7Var);
 
-    @Override // df3, w31
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
+    gf7 b();
 
-    @Override // pyb
-    public final int d(long j) {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.d(j - this.b);
-    }
+    @Override // android.view.MenuItem
+    int getAlphabeticModifiers();
 
-    @Override // pyb
-    public final long j(int i) {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.j(i) + this.b;
-    }
+    @Override // android.view.MenuItem
+    CharSequence getContentDescription();
 
-    @Override // pyb
-    public final List p(long j) {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.p(j - this.b);
-    }
+    @Override // android.view.MenuItem
+    ColorStateList getIconTintList();
 
-    @Override // pyb
-    public final int q() {
-        pyb pybVar = this.a;
-        pybVar.getClass();
-        return pybVar.q();
-    }
+    @Override // android.view.MenuItem
+    PorterDuff.Mode getIconTintMode();
+
+    @Override // android.view.MenuItem
+    int getNumericModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getTooltipText();
+
+    @Override // android.view.MenuItem
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    wyb setContentDescription(CharSequence charSequence);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override // android.view.MenuItem
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override // android.view.MenuItem
+    wyb setTooltipText(CharSequence charSequence);
 }

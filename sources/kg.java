@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kg implements we {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class kg implements we {
                     activity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             case 1:
@@ -38,7 +38,7 @@ public final /* synthetic */ class kg implements we {
                     activity.startActivity(intent2);
                     break;
                 } catch (Exception e2) {
-                    tk4.g(e2, true);
+                    rk4.g(e2, true);
                     return;
                 }
             case 2:
@@ -48,7 +48,7 @@ public final /* synthetic */ class kg implements we {
                     activity.startActivity(intent3);
                     break;
                 } catch (Exception e3) {
-                    tk4.g(e3, true);
+                    rk4.g(e3, true);
                     return;
                 }
             case 3:
@@ -58,7 +58,7 @@ public final /* synthetic */ class kg implements we {
                     activity.startActivity(intent4);
                     break;
                 } catch (Exception e4) {
-                    tk4.g(e4, true);
+                    rk4.g(e4, true);
                     return;
                 }
             default:

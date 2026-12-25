@@ -1,33 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Supplier;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zo1 implements Runnable {
+public final /* synthetic */ class zo1 implements Supplier {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yx1 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
 
-    public /* synthetic */ zo1(yx1 yx1Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = yx1Var;
-        this.c = j;
-        this.d = j2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        yx1 yx1Var = this.b;
-        switch (b) {
+    @Override // java.util.function.Supplier
+    public final Object get() {
+        switch (this.a) {
             case 0:
-                yx1Var.ba(j2, j);
-                break;
+                return new ArrayList();
             default:
-                yx1Var.z9(j2, j);
-                break;
+                return new HashSet();
         }
     }
 }

@@ -1,17 +1,20 @@
 // default package
 
-import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class yb6 {
-    public final PointF a;
-    public final float b;
-    public final float c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class yb6 extends c4 {
+    public static final Parcelable.Creator<yb6> CREATOR = new q7e(22);
+    public String a;
+    public String b;
 
-    public /* synthetic */ yb6(PointF pointF, float f, float f2) {
-        this.a = pointF;
-        this.b = f;
-        this.c = f2;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.s(parcel, r);
     }
 }

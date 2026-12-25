@@ -1,55 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class di4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final float a;
+public final class di4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public di4(float f) {
-        this.a = f;
+    public /* synthetic */ di4(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= cn.M(10.0f);
-                fontMetricsInt.top -= cn.M(10.0f);
-            }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = cn.M(10.0f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = cn.M(10.0f) + fontMetricsInt.bottom;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                ki4 ki4Var = (ki4) obj2;
+                ki4Var.K = i;
+                ki4Var.L = 0.0f;
+                ((b24) obj).run();
+                for (int i2 = 0; i2 < ki4Var.getChildCount(); i2++) {
+                    ki4Var.getChildAt(i2).setAlpha(0.0f);
+                    ki4Var.getChildAt(i2).setTranslationY(cn.M(6.0f));
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ki4Var.N = ofFloat;
+                ofFloat.addUpdateListener(new lh4((Object) this, (byte) 3));
+                ofFloat.addListener(new xi2((Object) this, (byte) 27));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(k93.h);
+                ofFloat.start();
+                break;
+            default:
+                lr lrVar = (lr) obj2;
+                ((un9) lrVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                lrVar.c = null;
+                break;
         }
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return cn.M(2.0f);
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-        textPaint.setTextScaleX(1.0f);
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

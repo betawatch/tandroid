@@ -1,62 +1,61 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class xea implements TextWatcher {
-    public final j40 a;
-    public final n7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+public final /* synthetic */ class xea implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bfa b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ ef d;
 
-    public xea(n7 n7Var, j40 j40Var) {
-        this.a = j40Var;
-        this.b = n7Var;
+    public /* synthetic */ xea(bfa bfaVar, Activity activity, ef efVar, byte b) {
+        this.a = b;
+        this.b = bfaVar;
+        this.c = activity;
+        this.d = efVar;
     }
 
-    public final void a() {
-        this.e = true;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (isEmpty || !isEmpty2 || this.e) {
-            return;
-        }
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            j40 j40Var = this.a;
-            if (j40Var.c()) {
-                if (z) {
-                    j40Var.i();
-                } else {
-                    j40Var.h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ef efVar = this.d;
+        Activity activity = this.c;
+        bfa bfaVar = this.b;
+        switch (b) {
+            case 0:
+                bfaVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        efVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        rk4.g(e, true);
+                        return;
+                    }
                 }
-                this.d = z;
-            }
+                break;
+            default:
+                if (!activity.isFinishing()) {
+                    bfaVar.n = false;
+                    try {
+                        efVar.dismiss();
+                    } catch (Exception e2) {
+                        rk4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = uo6.M0(R.string.AppName, null);
+                    ef efVar2 = alertDialog$Builder.a;
+                    efVar2.V = M0;
+                    efVar2.X = uo6.M0(2131751673, null);
+                    alertDialog$Builder.j(uo6.M0(2131747396, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.net.Uri;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class b67 {
-    public final byte[] a;
-    public final rn6 b;
-
-    public b67(ct4 ct4Var) {
-        this.a = (byte[]) ct4Var.b;
-        this.b = (rn6) ct4Var.c;
-    }
+    public Uri a;
+    public String b;
+    public String c;
+    public int d;
+    public int e;
+    public String f;
+    public String g;
 }

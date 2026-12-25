@@ -1,150 +1,195 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class jy6 {
-    public ArrayList a = new ArrayList();
-    public int b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class jy6 extends hde {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x012a A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public jy6(String str) {
-        iy6 iy6Var;
-        int i;
-        JSONObject jSONObject = new JSONObject(str);
-        jSONObject.optString("name");
-        JSONObject optJSONObject = jSONObject.optJSONObject("sources");
-        int i2 = 14;
-        if (optJSONObject != null) {
-            Iterator<String> keys = optJSONObject.keys();
-            while (keys.hasNext()) {
-                JSONObject optJSONObject2 = optJSONObject.optJSONObject(keys.next());
-                if (optJSONObject2 != null && "vector".equals(optJSONObject2.optString(TeXSymbolParser.TYPE_ATTR))) {
-                    i2 = optJSONObject2.optInt("maxzoom", i2);
-                }
-            }
+    public jy6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
+    }
+
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
+    }
+
+    @Override // hde
+    public final void a(jn0 jn0Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
         }
-        this.b = i2;
-        JSONArray optJSONArray = jSONObject.optJSONArray("layers");
-        for (int i3 = 0; optJSONArray != null && i3 < optJSONArray.length(); i3++) {
-            JSONObject optJSONObject3 = optJSONArray.optJSONObject(i3);
-            if (optJSONObject3 != null) {
-                iy6Var = new iy6();
-                optJSONObject3.optString("id");
-                String optString = optJSONObject3.optString(TeXSymbolParser.TYPE_ATTR);
-                optString.getClass();
-                switch (optString) {
-                    case "circle":
-                        iy6Var.a = (byte) 3;
-                        iy6Var.b = optJSONObject3.optString("source-layer", null);
-                        iy6Var.c = (float) optJSONObject3.optDouble("minzoom", 0.0d);
-                        iy6Var.d = (float) optJSONObject3.optDouble("maxzoom", 24.0d);
-                        if (optJSONObject3.has("filter")) {
-                            iy6Var.e = gyb.a(optJSONObject3.opt("filter"));
-                        }
-                        String[] strArr = {"paint", "layout"};
-                        i = 0;
-                        while (true) {
-                            HashMap hashMap = iy6Var.g;
-                            if (i >= 2) {
-                                gyb gybVar = (gyb) hashMap.get("visibility");
-                                if (gybVar != null) {
-                                    Object c = gybVar.c(new s65());
-                                    if ("none".equals(c == null ? null : gyb.g(c))) {
-                                        iy6Var.f = false;
-                                    }
-                                }
-                                this.a.add(iy6Var);
-                                break;
-                            } else {
-                                JSONObject optJSONObject4 = optJSONObject3.optJSONObject(strArr[i]);
-                                if (optJSONObject4 != null) {
-                                    Iterator<String> keys2 = optJSONObject4.keys();
-                                    while (keys2.hasNext()) {
-                                        String next = keys2.next();
-                                        hashMap.put(next, gyb.a(optJSONObject4.opt(next)));
-                                    }
-                                }
-                                i++;
-                            }
-                        }
-                    case "background":
-                        iy6Var.a = (byte) 0;
-                        iy6Var.b = optJSONObject3.optString("source-layer", null);
-                        iy6Var.c = (float) optJSONObject3.optDouble("minzoom", 0.0d);
-                        iy6Var.d = (float) optJSONObject3.optDouble("maxzoom", 24.0d);
-                        if (optJSONObject3.has("filter")) {
-                        }
-                        String[] strArr2 = {"paint", "layout"};
-                        i = 0;
-                        while (true) {
-                            HashMap hashMap2 = iy6Var.g;
-                            if (i >= 2) {
-                            }
-                            i++;
-                        }
-                        break;
-                    case "symbol":
-                        iy6Var.a = (byte) 4;
-                        iy6Var.b = optJSONObject3.optString("source-layer", null);
-                        iy6Var.c = (float) optJSONObject3.optDouble("minzoom", 0.0d);
-                        iy6Var.d = (float) optJSONObject3.optDouble("maxzoom", 24.0d);
-                        if (optJSONObject3.has("filter")) {
-                        }
-                        String[] strArr22 = {"paint", "layout"};
-                        i = 0;
-                        while (true) {
-                            HashMap hashMap22 = iy6Var.g;
-                            if (i >= 2) {
-                            }
-                            i++;
-                        }
-                        break;
-                    case "fill":
-                        iy6Var.a = (byte) 1;
-                        iy6Var.b = optJSONObject3.optString("source-layer", null);
-                        iy6Var.c = (float) optJSONObject3.optDouble("minzoom", 0.0d);
-                        iy6Var.d = (float) optJSONObject3.optDouble("maxzoom", 24.0d);
-                        if (optJSONObject3.has("filter")) {
-                        }
-                        String[] strArr222 = {"paint", "layout"};
-                        i = 0;
-                        while (true) {
-                            HashMap hashMap222 = iy6Var.g;
-                            if (i >= 2) {
-                            }
-                            i++;
-                        }
-                        break;
-                    case "line":
-                        iy6Var.a = (byte) 2;
-                        iy6Var.b = optJSONObject3.optString("source-layer", null);
-                        iy6Var.c = (float) optJSONObject3.optDouble("minzoom", 0.0d);
-                        iy6Var.d = (float) optJSONObject3.optDouble("maxzoom", 24.0d);
-                        if (optJSONObject3.has("filter")) {
-                        }
-                        String[] strArr2222 = {"paint", "layout"};
-                        i = 0;
-                        while (true) {
-                            HashMap hashMap2222 = iy6Var.g;
-                            if (i >= 2) {
-                            }
-                            i++;
-                        }
-                        break;
-                }
-            }
+        this.a = i + 1;
+        try {
+            v(jn0Var);
+        } finally {
+            this.a--;
         }
+    }
+
+    @Override // hde
+    public final void b(f41 f41Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(f41Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // hde
+    public final void c(mo2 mo2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = my6.l(mo2Var.h);
+        w(textfixed);
+    }
+
+    @Override // hde
+    public final void d(ga3 ga3Var) {
+        if (ga3Var instanceof xvb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(ga3Var);
+            w(textstrike);
+        } else if (ga3Var instanceof w76) {
+            w(my6.h(((w76) ga3Var).g));
+        } else {
+            v(ga3Var);
+        }
+    }
+
+    @Override // hde
+    public final void e(o94 o94Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(o94Var);
+        w(textitalic);
+    }
+
+    @Override // hde
+    public final void i(ly5 ly5Var) {
+        w(y(ly5Var));
+    }
+
+    @Override // hde
+    public final void k(gk6 gk6Var) {
+        if (!(gk6Var instanceof t76)) {
+            v(gk6Var);
+            return;
+        }
+        if (!this.c.texts.isEmpty()) {
+            w(my6.l("\n"));
+        }
+        w(my6.h(((t76) gk6Var).g));
+        w(my6.l("\n"));
+    }
+
+    @Override // hde
+    public final void l(nk6 nk6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(nk6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // hde
+    public final void m(w98 w98Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(w98Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // hde
+    public final void n(ud8 ud8Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(my6.l("\n\n"));
+        }
+        v(ud8Var);
+    }
+
+    @Override // hde
+    public final void o(u3c u3cVar) {
+        w(my6.l(u3cVar.g));
+    }
+
+    @Override // hde
+    public final void q(mo2 mo2Var) {
+        w(my6.l(mo2Var.h));
+    }
+
+    @Override // hde
+    public final void r(o94 o94Var) {
+        w(my6.l("\n"));
+    }
+
+    @Override // hde
+    public final void s(ly5 ly5Var) {
+        String str = ly5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(ly5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+            return;
+        }
+        if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(ly5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+            return;
+        }
+        TL_iv.RichText texturl = new TL_iv.textUrl();
+        texturl.text = y(ly5Var);
+        texturl.url = trim;
+        w(texturl);
+    }
+
+    @Override // hde
+    public final void t(o94 o94Var) {
+        w(my6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
+    }
+
+    @Override // hde
+    public final void u(o94 o94Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(o94Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(iw6 iw6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(iw6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

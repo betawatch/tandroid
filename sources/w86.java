@@ -1,30 +1,23 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w86 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k5 b;
-    public final /* synthetic */ int c;
+public final class w86 extends un9 {
+    public final /* synthetic */ a96 i3;
 
-    public /* synthetic */ w86(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w86(a96 a96Var, Context context) {
+        super(context, null);
+        this.i3 = a96Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.i3.s1) {
+            return;
         }
+        super.requestLayout();
     }
 }

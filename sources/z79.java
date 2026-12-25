@@ -1,21 +1,55 @@
 // default package
 
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
+import org.telegram.tlgen.TLMethod_fragment_getCollectibleInfo;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class z79 extends oja {
-    public final /* synthetic */ ProfileActivity e;
+public final class z79 extends ClickableSpan {
+    public final /* synthetic */ TLRPC.TL_username a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ h89 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z79(ProfileActivity profileActivity, y79 y79Var) {
-        super(y79Var);
-        this.e = profileActivity;
+    public z79(h89 h89Var, TLRPC.TL_username tL_username, String str) {
+        this.c = h89Var;
+        this.a = tL_username;
+        this.b = str;
     }
 
-    @Override // oja, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.f6 = null;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        TLRPC.TL_username tL_username = this.a;
+        boolean z = tL_username.editable;
+        ProfileActivity profileActivity = this.c.e;
+        if (!z) {
+            if (profileActivity.x5 != this) {
+                profileActivity.T3(this);
+                TLMethod_fragment_getCollectibleInfo tLMethod_fragment_getCollectibleInfo = new TLMethod_fragment_getCollectibleInfo();
+                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
+                tL_inputCollectibleUsername.username = tL_username.username;
+                tLMethod_fragment_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
+                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tLMethod_fragment_getCollectibleInfo, new ao7(this, tL_username, (byte) 17)), profileActivity.getClassGuid());
+                return;
+            }
+            return;
+        }
+        profileActivity.T3(null);
+        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
+        TLRPC.Chat chat = profileActivity.I2;
+        if (chat == null || !chat.noforwards) {
+            cn.g(str);
+            profileActivity.P.j(56, 0L, null);
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(textPaint.linkColor);
     }
 }

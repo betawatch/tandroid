@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cwe implements y68 {
-    public static final cwe a = new cwe();
+public final class cwe extends wtc {
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)));
+    public cwe(Object obj) {
+        super((byte) 12);
+        this.c = obj;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            bf5.n();
+            return null;
         }
-        throw null;
+        this.b = true;
+        return this.c;
     }
 }

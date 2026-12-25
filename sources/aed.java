@@ -1,34 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class aed extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class aed implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ded b;
 
-    static {
-        gtc.h(new aed());
+    public /* synthetic */ aed(ded dedVar, byte b) {
+        this.a = b;
+        this.b = dedVar;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((bed) view).a(htcVar.k, htcVar.m, htcVar.n);
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new bed(context, h8cVar);
-    }
-
-    @Override // gtc
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // gtc
-    public final boolean g() {
-        return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ded dedVar = this.b;
+        switch (b) {
+            case 0:
+                dedVar.i();
+                break;
+            default:
+                Runnable runnable = dedVar.g0;
+                dedVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
     }
 }

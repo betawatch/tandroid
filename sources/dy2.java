@@ -1,76 +1,51 @@
 // default package
 
-import android.os.SystemClock;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dy2 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final /* synthetic */ class dy2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ dy2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = str;
+    public /* synthetic */ dy2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    public final void a(jrb jrbVar, boolean z) {
-        String str;
-        qrb qrbVar = (qrb) this.d;
-        String[] strArr = new String[1];
-        boolean[] zArr = new boolean[1];
-        int i = this.a;
-        b73 b73Var = null;
-        if (!z && jrbVar != null && jrbVar.a != null) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            try {
-                b73Var = DictationAsr.C(jrbVar.a, strArr, zArr);
-            } catch (Throwable th) {
-                tk4.e("Dictation: captions: can't hear the video", th);
-            }
-            StringBuilder k = xyb.k(i, "Dictation: captions: chunk ", " heard in ");
-            k.append(SystemClock.elapsedRealtime() - elapsedRealtime);
-            k.append(" ms (decoded in ");
-            k.append(elapsedRealtime - this.b);
-            k.append(" ms): ");
-            if (b73Var != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(b73Var);
-                sb.append(zArr[0] ? "" : ", unsure");
-                str = sb.toString();
-            } else {
-                str = strArr[0];
-                if (str == null) {
-                    str = "no verdict";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
-            }
-            dg9.s(str, k);
+                break;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                break;
+            case 4:
+                cn.r(runnable);
+                cn.g3(runnable);
+                break;
+            case 5:
+                cn.r(runnable);
+                cn.g3(runnable);
+                break;
+            default:
+                cn.r(runnable);
+                cn.g3(runnable);
+                break;
         }
-        cn.g3(new ts7(qrbVar, i, z, this.c, b73Var, zArr, jrbVar, strArr));
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, (String) this.d, exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, (String) this.d, (IntegrityTokenResponse) obj);
-    }
-
-    public /* synthetic */ dy2(qrb qrbVar, int i, long j, int i2) {
-        this.d = qrbVar;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
     }
 }

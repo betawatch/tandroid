@@ -1,64 +1,18 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class etd extends yb5 {
-    @Override // dj0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = ntd.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof ptd ? (ptd) queryLocalInterface : new ltd(iBinder);
+public final class etd implements jg0 {
+    public final /* synthetic */ ec5 a;
+
+    public etd(ec5 ec5Var) {
+        this.a = ec5Var;
     }
 
-    @Override // dj0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
-            return;
-        }
-        super.e(str, fileDescriptor, printWriter, strArr);
-    }
-
-    @Override // dj0
-    public final pg4[] f() {
-        return r6e.b;
-    }
-
-    @Override // dj0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // dj0
-    public final void j(hv5 hv5Var, Set set) {
-        if (set != null) {
-            super.j(hv5Var, set);
-        }
-    }
-
-    @Override // dj0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
-    }
-
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
-    }
-
-    @Override // dj0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // dj0
-    public final boolean x() {
-        return true;
+    @Override // jg0
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        rp9 rp9Var = this.a.y;
+        rp9Var.sendMessage(rp9Var.obtainMessage(1, valueOf));
     }
 }

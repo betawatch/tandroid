@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xb0 extends p43 {
+public final class xb0 extends n43 {
     public final String a;
     public final int b;
     public final int c;
@@ -19,8 +19,8 @@ public final class xb0 extends p43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof p43) {
-            xb0 xb0Var = (xb0) ((p43) obj);
+        if (obj instanceof n43) {
+            xb0 xb0Var = (xb0) ((n43) obj);
             if (this.a.equals(xb0Var.a) && this.b == xb0Var.b && this.c == xb0Var.c && this.d == xb0Var.d) {
                 return true;
             }

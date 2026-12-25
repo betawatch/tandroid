@@ -1,38 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class kyf extends h7g {
-    private static final kyf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        kyf kyfVar = new kyf();
-        zzb = kyfVar;
-        h7g.e(kyf.class, kyfVar);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class kyf implements Iterator {
+    public Map.Entry a;
+    public final /* synthetic */ Iterator b;
+
+    public kyf(brf brfVar, Iterator it) {
+        this.b = it;
     }
 
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Map.Entry entry = (Map.Entry) this.b.next();
+        this.a = entry;
+        return entry.getKey();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        Map.Entry entry = this.a;
+        if (!(entry != null)) {
+            qac.g("no calls to next() since the last call to remove()");
+            return;
         }
-        if (i2 == 2) {
-            return new e9g(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        if (i2 == 3) {
-            return new kyf();
-        }
-        if (i2 == 4) {
-            return new j1f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        Collection collection = (Collection) entry.getValue();
+        this.b.remove();
+        collection.size();
+        collection.clear();
+        this.a = null;
     }
 }

@@ -1,27 +1,43 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class qcb extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ meb b;
+public final class qcb {
+    public final kl a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final jl c;
 
-    public qcb(meb mebVar, long j) {
-        this.b = mebVar;
-        this.a = j;
-    }
-
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.b.Y1(this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public qcb(kl klVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = klVar;
+        this.b = tL_payments_paymentFormStarGift;
+        zfb[][] zfbVarArr = zfb.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
+        }
+        kl klVar2 = kl.a;
+        if (klVar == klVar2) {
+            this.c = jl.h(j, klVar2);
+            return;
+        }
+        kl klVar3 = kl.b;
+        if (klVar == klVar3) {
+            this.c = jl.j(j, klVar3);
+        } else {
+            this.c = jl.j(0L, klVar2);
+        }
     }
 }

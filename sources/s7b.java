@@ -1,42 +1,117 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class s7b extends o3 {
-    public static final /* synthetic */ up4 f;
-    public static final /* synthetic */ up4 h;
-    public float e;
+public final class s7b implements Iterator {
+    public String b;
+    public final CharSequence c;
+    public final dn1 d;
+    public final /* synthetic */ ap8 h;
+    public int a = 2;
+    public int e = 0;
+    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    static {
-        jg4 jg4Var = new jg4(s7b.class, "SoundMediaHeaderBox.java");
-        f = jg4Var.e(jg4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
-        h = jg4Var.e(jg4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    public s7b(ap8 ap8Var, t7b t7bVar, CharSequence charSequence) {
+        this.h = ap8Var;
+        this.d = (dn1) t7bVar.b;
+        this.c = charSequence;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = qef.e(byteBuffer);
-        qef.f(byteBuffer);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        String str;
+        int i;
+        tjf.q(this.a != 4);
+        int F = k09.F(this.a);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.a = 4;
+            int i2 = this.e;
+            while (true) {
+                int i3 = this.e;
+                if (i3 == -1) {
+                    this.a = 3;
+                    str = null;
+                    break;
+                }
+                gn1 gn1Var = (gn1) this.h.b;
+                CharSequence charSequence = this.c;
+                int length = charSequence.length();
+                tjf.m(i3, length);
+                while (true) {
+                    if (i3 >= length) {
+                        i3 = -1;
+                        break;
+                    }
+                    if (gn1Var.b(charSequence.charAt(i3))) {
+                        break;
+                    }
+                    i3++;
+                }
+                if (i3 == -1) {
+                    i3 = charSequence.length();
+                    this.e = -1;
+                    i = -1;
+                } else {
+                    i = i3 + 1;
+                    this.e = i;
+                }
+                if (i == i2) {
+                    int i4 = i + 1;
+                    this.e = i4;
+                    if (i4 > charSequence.length()) {
+                        this.e = -1;
+                    }
+                } else {
+                    dn1 dn1Var = this.d;
+                    if (i2 < i3) {
+                        charSequence.charAt(i2);
+                        dn1Var.getClass();
+                        charSequence.charAt(i3 - 1);
+                        dn1Var.getClass();
+                    }
+                    int i5 = this.f;
+                    if (i5 == 1) {
+                        i3 = charSequence.length();
+                        this.e = -1;
+                        if (i3 > i2) {
+                            charSequence.charAt(i3 - 1);
+                            dn1Var.getClass();
+                        }
+                    } else {
+                        this.f = i5 - 1;
+                    }
+                    str = charSequence.subSequence(i2, i3).toString();
+                }
+            }
+            this.b = str;
+            if (this.a != 3) {
+                this.a = 1;
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        uef.c(byteBuffer, this.e);
-        uef.d(0, byteBuffer);
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            bf5.n();
+            return null;
+        }
+        this.a = 2;
+        String str = this.b;
+        this.b = null;
+        return str;
     }
 
-    public final String toString() {
-        qra b = jg4.b(h, this, this);
-        st9.a().getClass();
-        st9.b(b);
-        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
-        ds1.q(jg4.b(f, this, this));
-        sb.append(this.e);
-        sb.append("]");
-        return sb.toString();
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 }

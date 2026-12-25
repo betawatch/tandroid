@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class td0 implements we, ar2 {
+public final /* synthetic */ class td0 implements we, yq2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ie0 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class td0 implements we, ar2 {
         this.b = ie0Var;
     }
 
-    @Override // ar2
+    @Override // yq2
     public final void c(int i, int i2, boolean z) {
         ie0 ie0Var = this.b;
         if (i2 == 0) {
@@ -55,11 +55,11 @@ public final /* synthetic */ class td0 implements we, ar2 {
             }
             ie0Var.h0.f = i;
         }
-        j38.e().k(j38.A4, new Object[0]);
+        v28.e().k(v28.A4, new Object[0]);
         ie0Var.a.invalidate();
     }
 
-    @Override // ar2
+    @Override // yq2
     public final int d(int i) {
         return 0;
     }
@@ -78,11 +78,11 @@ public final /* synthetic */ class td0 implements we, ar2 {
         }
     }
 
-    @Override // ar2
+    @Override // yq2
     public final void b() {
     }
 
-    @Override // ar2
+    @Override // yq2
     public final void a(boolean z) {
     }
 }

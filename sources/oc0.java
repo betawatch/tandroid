@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class oc0 extends of4 {
+public final class oc0 extends mf4 {
     public final Integer a;
 
     public oc0(Integer num) {
@@ -13,11 +13,11 @@ public final class oc0 extends of4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof of4)) {
+        if (!(obj instanceof mf4)) {
             return false;
         }
         Integer num = this.a;
-        oc0 oc0Var = (oc0) ((of4) obj);
+        oc0 oc0Var = (oc0) ((mf4) obj);
         return num == null ? oc0Var.a == null : num.equals(oc0Var.a);
     }
 

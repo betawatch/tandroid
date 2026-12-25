@@ -1,49 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class chb implements hg4, o3b {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ djb b;
+public final class chb extends ClickableSpan {
+    public final /* synthetic */ h01[] a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ chb(djb djbVar, byte b) {
-        this.a = b;
-        this.b = djbVar;
+    public chb(h01[] h01VarArr, Context context, boolean z) {
+        this.a = h01VarArr;
+        this.b = context;
+        this.c = z;
     }
 
-    @Override // o3b
-    public final int b() {
-        return this.b.e0;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        k31.u(this.b, uo6.M0(this.c ? 2131744380 : 2131744377, null));
     }
 
-    @Override // hg4
-    public final void v0(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override // hg4
-    public final void w(int i, float f, float f2, ig4 ig4Var) {
-        byte b = this.a;
-        djb djbVar = this.b;
-        switch (b) {
-            case 0:
-                djbVar.A1();
-                break;
-            case 1:
-                djbVar.A1();
-                break;
-            default:
-                djbVar.a0.setAlpha(f);
-                break;
-        }
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void c(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

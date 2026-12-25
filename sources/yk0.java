@@ -29,11 +29,11 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tlgen.TLMethod_help_saveAppLog;
 import org.telegram.tlgen.TLMethod_payments_assignPlayMarketTransaction;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class yk0 implements rk0 {
-    public static final fi9 k;
-    public static b69 l;
+    public static final fh9 k;
+    public static c59 l;
     public static yk0 m;
     public static boolean n;
     public static NumberFormat o;
@@ -49,39 +49,39 @@ public final class yk0 implements rk0 {
     public int j = 0;
 
     static {
-        z53 z53Var = new z53();
-        z53Var.c = "subs";
-        z53Var.b = "telegram_premium";
-        k = z53Var.a();
+        x53 x53Var = new x53();
+        x53Var.c = "subs";
+        x53Var.b = "telegram_premium";
+        k = x53Var.a();
     }
 
     public yk0(Context context) {
-        qk0 cbeVar;
+        qk0 t9eVar;
         ol olVar = new ol(context);
-        olVar.a = new nu7();
+        olVar.a = new zt7();
         olVar.c = this;
         if (context == null) {
-            wo6.j("Please provide a valid Context.");
+            to6.k("Please provide a valid Context.");
             throw null;
         }
         if (((yk0) olVar.c) == null) {
-            wo6.j("Please provide a valid listener for purchases updates.");
+            to6.k("Please provide a valid listener for purchases updates.");
             throw null;
         }
-        if (((nu7) olVar.a) == null) {
-            wo6.j("Pending purchases for one-time products must be supported.");
+        if (((zt7) olVar.a) == null) {
+            to6.k("Pending purchases for one-time products must be supported.");
             throw null;
         }
-        ((nu7) olVar.a).getClass();
+        ((zt7) olVar.a).getClass();
         yk0 yk0Var = (yk0) olVar.c;
-        nu7 nu7Var = (nu7) olVar.a;
+        zt7 zt7Var = (zt7) olVar.a;
         if (yk0Var != null) {
             yk0 yk0Var2 = (yk0) olVar.c;
-            cbeVar = olVar.a() ? new cbe(nu7Var, context, yk0Var2, olVar) : new qk0(nu7Var, context, yk0Var2, olVar);
+            t9eVar = olVar.a() ? new t9e(zt7Var, context, yk0Var2, olVar) : new qk0(zt7Var, context, yk0Var2, olVar);
         } else {
-            cbeVar = olVar.a() ? new cbe(nu7Var, context, olVar) : new qk0(nu7Var, context, olVar);
+            t9eVar = olVar.a() ? new t9e(zt7Var, context, olVar) : new qk0(zt7Var, context, olVar);
         }
-        this.d = cbeVar;
+        this.d = t9eVar;
     }
 
     public static String f(String str, int i, long j, boolean z) {
@@ -92,7 +92,7 @@ public final class yk0 implements rk0 {
             return "TON " + (j / 1.0E9d);
         }
         if ("XTR".equalsIgnoreCase(str)) {
-            return "XTR ".concat(xo6.E(j, ','));
+            return "XTR ".concat(uo6.E(j, ','));
         }
         Currency currency = Currency.getInstance(str);
         if (currency == null) {
@@ -164,12 +164,12 @@ public final class yk0 implements rk0 {
             return;
         }
         n = true;
-        j38.e().m(j38.s5, new Object[0]);
+        v28.e().m(v28.s5, new Object[0]);
     }
 
     @Override // rk0
     public final void a(bl0 bl0Var) {
-        tk4.b("Billing: Setup finished with result " + bl0Var);
+        rk4.b("Billing: Setup finished with result " + bl0Var);
         if (bl0Var.a != 0) {
             if (this.g) {
                 return;
@@ -182,7 +182,7 @@ public final class yk0 implements rk0 {
         try {
             o(Collections.singletonList(k), new uk0(this, (byte) 1));
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
         byte b = 2;
         p("inapp", new uk0(this, b));
@@ -199,27 +199,27 @@ public final class yk0 implements rk0 {
 
     @Override // rk0
     public final void b() {
-        tk4.b("Billing: Service disconnected");
+        rk4.b("Billing: Service disconnected");
         int i = this.g ? 15000 : 5000;
         this.g = true;
         cn.h3(new tk0(this, (byte) 1), i);
     }
 
-    public final void c(String str, oy2 oy2Var) {
-        this.a.put(str, oy2Var);
+    public final void c(String str, my2 my2Var) {
+        this.a.put(str, my2Var);
     }
 
     public final void d(Purchase purchase, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, Runnable runnable) {
         if ((inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentGiftPremium) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentPremiumGiftCode) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentStarsTopup) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentStarsGift) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentPremiumGiveaway) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentStarsGiveaway) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentAuthCode)) {
-            tk4.b("BillingController consumeGiftPurchase " + inputStorePaymentPurpose + " " + purchase.a() + " " + purchase.b());
+            rk4.b("BillingController consumeGiftPurchase " + inputStorePaymentPurpose + " " + purchase.a() + " " + purchase.b());
             String b = purchase.b();
             if (b == null) {
-                wo6.j("Purchase token must be set");
+                to6.k("Purchase token must be set");
                 return;
             }
-            ly2 ly2Var = new ly2();
-            ly2Var.a = b;
-            this.d.a(ly2Var, new eg((Object) inputStorePaymentPurpose, (Object) purchase, (Object) runnable, (byte) 4));
+            jy2 jy2Var = new jy2();
+            jy2Var.a = b;
+            this.d.a(jy2Var, new eg((Object) inputStorePaymentPurpose, (Object) purchase, (Object) runnable, (byte) 4));
         }
     }
 
@@ -243,29 +243,29 @@ public final class yk0 implements rk0 {
         l(activity, k5Var, inputStorePaymentPurpose, list, null, false);
     }
 
-    public final void l(Activity activity, k5 k5Var, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, e8e e8eVar, boolean z) {
+    public final void l(Activity activity, k5 k5Var, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, v6e v6eVar, boolean z) {
         if (!j() || activity == null) {
             return;
         }
         if (((inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentGiftPremium) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentStarsTopup) || (inputStorePaymentPurpose instanceof TLRPC.TL_inputStorePaymentStarsGift)) && !z) {
-            tk4.b("BillingController.launchBillingFlow, checking consumables");
-            p("inapp", new fj(this, activity, k5Var, inputStorePaymentPurpose, list, e8eVar));
+            rk4.b("BillingController.launchBillingFlow, checking consumables");
+            p("inapp", new fj(this, activity, k5Var, inputStorePaymentPurpose, list, v6eVar));
             return;
         }
         if (z) {
-            tk4.b("BillingController.launchBillingFlow, consumables checked, launching flow...");
+            rk4.b("BillingController.launchBillingFlow, consumables checked, launching flow...");
         }
-        boolean o2 = hwc.h(k5Var.a).o();
+        boolean o2 = yuc.h(k5Var.a).o();
         int i = k5Var.a;
         boolean z2 = false;
-        String encodeToString = o2 ? Base64.encodeToString(String.valueOf(hwc.h(i).e()).getBytes(rn1.a), 0) : Base64.encodeToString(dg9.m(i, "account-").getBytes(rn1.a), 0);
+        String encodeToString = o2 ? Base64.encodeToString(String.valueOf(yuc.h(i).e()).getBytes(pn1.a), 0) : Base64.encodeToString(bxb.i(i, "account-").getBytes(pn1.a), 0);
         long nextLong = Utilities.b.nextLong();
-        tk4.b("BillingUtilities.savePurpose id=" + nextLong + " paymentPurpose=" + inputStorePaymentPurpose);
+        rk4.b("BillingUtilities.savePurpose id=" + nextLong + " paymentPurpose=" + inputStorePaymentPurpose);
         SerializedData serializedData = new SerializedData(8);
         serializedData.writeInt64(nextLong);
         String f = Utilities.f(serializedData.toByteArray());
         serializedData.cleanup();
-        tk4.b("BillingUtilities.savePurpose id_hex=" + f + " paymentPurpose=" + inputStorePaymentPurpose);
+        rk4.b("BillingUtilities.savePurpose id_hex=" + f + " paymentPurpose=" + inputStorePaymentPurpose);
         cl0 cl0Var = new cl0();
         cl0Var.b = nextLong;
         cl0Var.a = 1;
@@ -274,9 +274,9 @@ public final class yk0 implements rk0 {
         cl0Var.serializeToStream(serializedData2);
         String f2 = Utilities.f(serializedData2.toByteArray());
         serializedData2.cleanup();
-        e8e e8eVar2 = null;
+        v6e v6eVar2 = null;
         if (cl0Var.getObjectSize() > 28) {
-            tk4.b("BillingUtilities.savePurpose: sending short version, original size is " + cl0Var.getObjectSize() + " bytes");
+            rk4.b("BillingUtilities.savePurpose: sending short version, original size is " + cl0Var.getObjectSize() + " bytes");
             cl0Var.a = 0;
             cl0Var.c = null;
         }
@@ -285,24 +285,24 @@ public final class yk0 implements rk0 {
         String f3 = Utilities.f(serializedData3.toByteArray());
         serializedData3.cleanup();
         a.b.getSharedPreferences("purchases", 0).edit().putString(f, f2).apply();
-        tk4.b("BillingUtilities.savePurpose: saved {" + f2 + "} under " + f);
+        rk4.b("BillingUtilities.savePurpose: saved {" + f2 + "} under " + f);
         StringBuilder sb = new StringBuilder("BillingUtilities.savePurpose: but sending {");
         sb.append(f3);
         sb.append("}");
-        tk4.b(sb.toString());
-        dh3 dh3Var = new dh3();
-        dh3Var.b = (byte) 0;
-        dh3Var.a = true;
+        rk4.b(sb.toString());
+        bh3 bh3Var = new bh3();
+        bh3Var.b = (byte) 0;
+        bh3Var.a = true;
         ArrayList arrayList = new ArrayList(list);
-        if (e8eVar != null) {
-            dh3Var = new dh3();
-            dh3Var.c = (String) e8eVar.b;
-            dh3Var.b = e8eVar.a;
+        if (v6eVar != null) {
+            bh3Var = new bh3();
+            bh3Var.c = (String) v6eVar.b;
+            bh3Var.b = v6eVar.a;
         }
         qk0 qk0Var = this.d;
         boolean isEmpty = arrayList.isEmpty();
         if (isEmpty) {
-            wo6.j("Details of the products must be provided.");
+            to6.k("Details of the products must be provided.");
             return;
         }
         int size = arrayList.size();
@@ -311,7 +311,7 @@ public final class yk0 implements rk0 {
             Object obj = arrayList.get(i2);
             i2++;
             if (((zk0) obj) == null) {
-                wo6.j("ProductDetailsParams cannot be null.");
+                to6.k("ProductDetailsParams cannot be null.");
                 return;
             }
         }
@@ -322,17 +322,17 @@ public final class yk0 implements rk0 {
         al0Var.b = z2;
         al0Var.a = encodeToString;
         al0Var.c = f3;
-        boolean isEmpty2 = TextUtils.isEmpty((String) dh3Var.c);
-        if (dh3Var.a || !isEmpty2) {
-            e8eVar2 = new e8e();
-            e8eVar2.b = (String) dh3Var.c;
-            e8eVar2.a = dh3Var.b;
+        boolean isEmpty2 = TextUtils.isEmpty((String) bh3Var.c);
+        if (bh3Var.a || !isEmpty2) {
+            v6eVar2 = new v6e();
+            v6eVar2.b = (String) bh3Var.c;
+            v6eVar2.a = bh3Var.b;
         } else {
-            wo6.j("Old SKU purchase information(token/id) or original external transaction id must be provided.");
+            to6.k("Old SKU purchase information(token/id) or original external transaction id must be provided.");
         }
-        al0Var.d = e8eVar2;
+        al0Var.d = v6eVar2;
         al0Var.f = new ArrayList();
-        al0Var.e = v7e.p(arrayList);
+        al0Var.e = m6e.p(arrayList);
         int i3 = qk0Var.b(activity, al0Var).a;
         if (i3 != 0) {
             StringBuilder sb2 = new StringBuilder("Billing: Launch Error: ");
@@ -340,7 +340,7 @@ public final class yk0 implements rk0 {
             sb2.append(", ");
             sb2.append(encodeToString);
             sb2.append(", ");
-            dg9.s(f3, sb2);
+            hd9.r(f3, sb2);
         }
     }
 
@@ -351,18 +351,18 @@ public final class yk0 implements rk0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void m(bl0 bl0Var, List list, final o57 o57Var) {
+    public final void m(bl0 bl0Var, List list, final z47 z47Var) {
         byte b;
         int i;
         yk0 yk0Var;
         byte b2;
         TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose;
         k5 a;
-        me8 me8Var;
+        md8 md8Var;
         k5 k5Var;
         yk0 yk0Var2 = this;
         final bl0 bl0Var2 = bl0Var;
-        tk4.b("Billing: Purchases updated: " + bl0Var2 + ", " + list);
+        rk4.b("Billing: Purchases updated: " + bl0Var2 + ", " + list);
         int i2 = bl0Var2.a;
         ?? r10 = 0;
         boolean z = false;
@@ -371,26 +371,26 @@ public final class yk0 implements rk0 {
             if (i2 == 1) {
                 TLMethod_help_saveAppLog tLMethod_help_saveAppLog = new TLMethod_help_saveAppLog();
                 TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                tL_inputAppEvent.time = ConnectionsManager.getInstance(hwc.w0).getCurrentTime();
+                tL_inputAppEvent.time = ConnectionsManager.getInstance(yuc.w0).getCurrentTime();
                 tL_inputAppEvent.type = "premium.promo_screen_fail";
                 tL_inputAppEvent.data = new TLRPC.TL_jsonNull();
                 tLMethod_help_saveAppLog.events.add(tL_inputAppEvent);
-                ConnectionsManager.getInstance(hwc.w0).sendRequest(tLMethod_help_saveAppLog, new lj2(z ? 1 : 0));
+                ConnectionsManager.getInstance(yuc.w0).sendRequest(tLMethod_help_saveAppLog, new jj2(z ? 1 : 0));
             }
             Runnable runnable = yk0Var2.h;
             if (runnable != null) {
                 runnable.run();
                 yk0Var2.h = null;
             }
-            if (o57Var != null) {
-                o57Var.run();
+            if (z47Var != null) {
+                z47Var.run();
                 return;
             }
             return;
         }
         if (list == null || list.isEmpty()) {
-            if (o57Var != null) {
-                o57Var.run();
+            if (z47Var != null) {
+                z47Var.run();
                 return;
             }
             return;
@@ -413,32 +413,32 @@ public final class yk0 implements rk0 {
                 b = r10;
                 i = i3;
                 yk0Var = yk0Var2;
-                tk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is already requesting...");
+                rk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is already requesting...");
             } else if (jSONObject.optInt("purchaseState", i3) != 4) {
                 String optString = jSONObject.optString("obfuscatedAccountId");
                 String optString2 = jSONObject.optString("obfuscatedProfileId");
                 j5 j5Var = (optString == null && optString2 == null) ? null : new j5(optString, optString2, r10);
                 if (j5Var == null) {
-                    tk4.b("Billing: Extract payload. No AccountIdentifiers");
+                    rk4.b("Billing: Extract payload. No AccountIdentifiers");
                 } else {
                     String str = j5Var.a;
                     String str2 = j5Var.b;
                     if (str == null || str.isEmpty() || str2 == null || str2.isEmpty()) {
-                        tk4.b("Billing: Extract payload. Empty AccountIdentifiers");
+                        rk4.b("Billing: Extract payload. Empty AccountIdentifiers");
                     } else {
                         try {
                             inputStorePaymentPurpose = dl0.b(str2);
                         } catch (Exception e) {
-                            tk4.e("Billing: Extract payload, failed to get purpose", e);
+                            rk4.e("Billing: Extract payload, failed to get purpose", e);
                             inputStorePaymentPurpose = null;
                         }
-                        String str3 = new String(Base64.decode(str, (int) r10), rn1.a);
-                        tk4.b("Billing: Extract payload. obfuscatedAccountIdString=".concat(str3));
+                        String str3 = new String(Base64.decode(str, (int) r10), pn1.a);
+                        rk4.b("Billing: Extract payload. obfuscatedAccountIdString=".concat(str3));
                         if (str3.startsWith("account-")) {
                             try {
                                 a = k5.a(Integer.parseInt(str3.substring(8)));
                             } catch (Exception e2) {
-                                tk4.e("Billing: Extract Payload", e2);
+                                rk4.e("Billing: Extract Payload", e2);
                             }
                         } else {
                             long parseLong = Long.parseLong(str3);
@@ -449,29 +449,29 @@ public final class yk0 implements rk0 {
                                     break;
                                 }
                                 k5Var = k5.a(i4);
-                                if (hwc.h(k5Var.a).e() == parseLong) {
+                                if (yuc.h(k5Var.a).e() == parseLong) {
                                     break;
                                 } else {
                                     i4++;
                                 }
                             }
                             if (k5Var == null) {
-                                tk4.b("Billing: Extract payload. AccountInstance not found, accountId=" + parseLong);
+                                rk4.b("Billing: Extract payload. AccountInstance not found, accountId=" + parseLong);
                             } else {
                                 a = k5Var;
                             }
                         }
-                        me8Var = new me8(a, inputStorePaymentPurpose);
-                        if (me8Var != null) {
-                            Object obj = me8Var.a;
-                            Object obj2 = me8Var.b;
+                        md8Var = new md8(a, inputStorePaymentPurpose);
+                        if (md8Var != null) {
+                            Object obj = md8Var.a;
+                            Object obj2 = md8Var.b;
                             if (obj != null && obj2 != null) {
                                 if (jSONObject.optBoolean("acknowledged", true)) {
                                     yk0Var = this;
-                                    tk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is purchased and acknowledged: consuming");
+                                    rk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is purchased and acknowledged: consuming");
                                     atomicInteger.incrementAndGet();
                                     b = 0;
-                                    yk0Var.d(purchase, (TLRPC.InputStorePaymentPurpose) obj2, new wk0(atomicInteger2, atomicInteger, o57Var, b));
+                                    yk0Var.d(purchase, (TLRPC.InputStorePaymentPurpose) obj2, new wk0(atomicInteger2, atomicInteger, z47Var, b));
                                 } else {
                                     StringBuilder sb = new StringBuilder("BillingController.onPurchasesUpdatedInternal: ");
                                     sb.append(purchase.a());
@@ -482,7 +482,7 @@ public final class yk0 implements rk0 {
                                     sb.append(") (purpose=");
                                     sb.append(obj2);
                                     sb.append(")");
-                                    tk4.b(sb.toString());
+                                    rk4.b(sb.toString());
                                     set.add(purchase.b());
                                     final TLMethod_payments_assignPlayMarketTransaction tLMethod_payments_assignPlayMarketTransaction = new TLMethod_payments_assignPlayMarketTransaction();
                                     TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
@@ -505,65 +505,65 @@ public final class yk0 implements rk0 {
                                             bl0 bl0Var3 = bl0Var2;
                                             AtomicInteger atomicInteger3 = atomicInteger2;
                                             AtomicInteger atomicInteger4 = atomicInteger;
-                                            o57 o57Var2 = o57Var;
+                                            z47 z47Var2 = z47Var;
                                             cn.g3(new sk0(efVarArr2, (byte) 1));
                                             yk0Var3.b.remove(purchase2.b());
                                             if (!(tLObject instanceof TLRPC.Updates)) {
                                                 StringBuilder sb2 = new StringBuilder("BillingController.onPurchasesUpdatedInternal: ");
                                                 sb2.append(purchase2.a());
                                                 sb2.append(" purchase is purchased and failed to assign: ");
-                                                dg9.s(tL_error == null ? null : tL_error.text, sb2);
+                                                hd9.r(tL_error == null ? null : tL_error.text, sb2);
                                                 Runnable runnable2 = yk0Var3.h;
                                                 if (runnable2 != null) {
                                                     runnable2.run();
                                                     yk0Var3.h = null;
                                                 }
                                                 if (tL_error != null) {
-                                                    j38.e().m(j38.t5, tLMethod_payments_assignPlayMarketTransaction2, tL_error);
+                                                    v28.e().m(v28.t5, tLMethod_payments_assignPlayMarketTransaction2, tL_error);
                                                 }
-                                                cn.g3(new wk0(atomicInteger3, atomicInteger4, o57Var2, (byte) 2));
+                                                cn.g3(new wk0(atomicInteger3, atomicInteger4, z47Var2, (byte) 2));
                                                 return;
                                             }
-                                            tk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase2.a() + " purchase is purchased and now assigned");
+                                            rk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase2.a() + " purchase is purchased and now assigned");
                                             if (tLMethod_payments_assignPlayMarketTransaction2.purpose instanceof TLRPC.TL_inputStorePaymentAuthCode) {
-                                                ArrayList z0 = pq7.z0((TLRPC.Updates) tLObject, TL_update.TL_updateSentPhoneCode.class);
-                                                int size = z0.size();
+                                                ArrayList A0 = cq7.A0((TLRPC.Updates) tLObject, TL_update.TL_updateSentPhoneCode.class);
+                                                int size = A0.size();
                                                 int i7 = 0;
                                                 while (i7 < size) {
-                                                    Object obj3 = z0.get(i7);
+                                                    Object obj3 = A0.get(i7);
                                                     i7++;
-                                                    cn.g3(new o57(k5Var3, tLMethod_payments_assignPlayMarketTransaction2, (TL_update.TL_updateSentPhoneCode) obj3, (byte) 17));
+                                                    cn.g3(new z47((Object) k5Var3, (Object) tLMethod_payments_assignPlayMarketTransaction2, obj3, (byte) 17));
                                                 }
                                             }
-                                            pq7.v1(k5Var3.a).d4((TLRPC.Updates) tLObject, false);
+                                            cq7.w1(k5Var3.a).e4((TLRPC.Updates) tLObject, false);
                                             ArrayList c2 = purchase2.c();
                                             int size2 = c2.size();
                                             int i8 = 0;
                                             while (i8 < size2) {
                                                 Object obj4 = c2.get(i8);
                                                 i8++;
-                                                oy2 oy2Var = (oy2) yk0Var3.a.remove((String) obj4);
-                                                if (oy2Var != null) {
-                                                    oy2Var.accept(bl0Var3);
+                                                my2 my2Var = (my2) yk0Var3.a.remove((String) obj4);
+                                                if (my2Var != null) {
+                                                    my2Var.accept(bl0Var3);
                                                 }
                                             }
-                                            yk0Var3.d(purchase2, tLMethod_payments_assignPlayMarketTransaction2.purpose, new wk0(atomicInteger3, atomicInteger4, o57Var2, (byte) 1));
+                                            yk0Var3.d(purchase2, tLMethod_payments_assignPlayMarketTransaction2.purpose, new wk0(atomicInteger3, atomicInteger4, z47Var2, (byte) 1));
                                             JSONObject jSONObject2 = purchase2.c;
                                             String optString3 = jSONObject2.optString("obfuscatedAccountId");
                                             String optString4 = jSONObject2.optString("obfuscatedProfileId");
                                             String str4 = ((optString3 == null && optString4 == null) ? null : new j5(optString3, optString4, false)).b;
                                             try {
-                                                tk4.b("BillingUtilities.clearPurpose: got {" + str4 + "}");
+                                                rk4.b("BillingUtilities.clearPurpose: got {" + str4 + "}");
                                                 SerializedData serializedData = new SerializedData(Utilities.v(str4));
                                                 cl0 a2 = cl0.a(serializedData.readInt32(true), serializedData);
                                                 SerializedData serializedData2 = new SerializedData(8);
                                                 serializedData2.writeInt64(a2.b);
                                                 String f = Utilities.f(serializedData2.toByteArray());
                                                 serializedData2.cleanup();
-                                                tk4.b("BillingUtilities.clearPurpose: id_hex = ".concat(f));
+                                                rk4.b("BillingUtilities.clearPurpose: id_hex = ".concat(f));
                                                 a.b.getSharedPreferences("purchases", 0).edit().remove(f).apply();
                                             } catch (Exception e3) {
-                                                tk4.g(e3, true);
+                                                rk4.g(e3, true);
                                             }
                                         }
                                     };
@@ -574,7 +574,7 @@ public final class yk0 implements rk0 {
                                 i = 1;
                             }
                         }
-                        tk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is purchased, but failed to extract saved payload");
+                        rk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is purchased, but failed to extract saved payload");
                         yk0Var2 = this;
                         b2 = (byte) 0;
                         i3 = 1;
@@ -582,10 +582,10 @@ public final class yk0 implements rk0 {
                         r10 = b2;
                     }
                 }
-                me8Var = null;
-                if (me8Var != null) {
+                md8Var = null;
+                if (md8Var != null) {
                 }
-                tk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is purchased, but failed to extract saved payload");
+                rk4.b("BillingController.onPurchasesUpdatedInternal: " + purchase.a() + " purchase is purchased, but failed to extract saved payload");
                 yk0Var2 = this;
                 b2 = (byte) 0;
                 i3 = 1;
@@ -601,7 +601,7 @@ public final class yk0 implements rk0 {
                 sb2.append(jSONObject.optInt("purchaseState", 1) != 4 ? 1 : 2);
                 sb2.append("), (isAcknowledged=");
                 sb2.append(jSONObject.optBoolean("acknowledged", true));
-                dg9.s(")", sb2);
+                hd9.r(")", sb2);
             }
             yk0Var2 = yk0Var;
             i3 = i;
@@ -609,14 +609,14 @@ public final class yk0 implements rk0 {
             bl0Var2 = bl0Var;
             r10 = b2;
         }
-        if (atomicInteger.get() != 0 || o57Var == null) {
+        if (atomicInteger.get() != 0 || z47Var == null) {
             return;
         }
-        o57Var.run();
+        z47Var.run();
     }
 
     public final void n(bl0 bl0Var, List list) {
-        tk4.b("Billing: Query product details finished " + bl0Var + ", " + list);
+        rk4.b("Billing: Query product details finished " + bl0Var + ", " + list);
         byte b = 0;
         if (bl0Var.a != 0) {
             r();
@@ -630,9 +630,9 @@ public final class yk0 implements rk0 {
         }
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            b69 b69Var = (b69) it.next();
-            if (b69Var.c.equals("telegram_premium")) {
-                l = b69Var;
+            c59 c59Var = (c59) it.next();
+            if (c59Var.c.equals("telegram_premium")) {
+                l = c59Var;
             }
         }
         if (l == null) {
@@ -640,53 +640,53 @@ public final class yk0 implements rk0 {
             return;
         }
         boolean z = n;
-        int i2 = j38.s5;
+        int i2 = v28.s5;
         if (z) {
             n = false;
-            j38.e().m(i2, new Object[0]);
+            v28.e().m(i2, new Object[0]);
         }
-        j38.e().m(i2, new Object[0]);
+        v28.e().m(i2, new Object[0]);
     }
 
     public final void o(List list, xk0 xk0Var) {
         if (!j()) {
-            w5c.h("Billing: Controller should be ready for this call!");
+            qac.g("Billing: Controller should be ready for this call!");
             return;
         }
-        eg9 eg9Var = new eg9((byte) 1);
+        ef9 ef9Var = new ef9((byte) 1);
         if (list == null || list.isEmpty()) {
-            wo6.j("Product list cannot be empty.");
+            to6.k("Product list cannot be empty.");
             return;
         }
         HashSet hashSet = new HashSet();
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            fi9 fi9Var = (fi9) it.next();
-            if (!"play_pass_subs".equals(fi9Var.b)) {
-                hashSet.add(fi9Var.b);
+            fh9 fh9Var = (fh9) it.next();
+            if (!"play_pass_subs".equals(fh9Var.b)) {
+                hashSet.add(fh9Var.b);
             }
         }
         if (hashSet.size() > 1) {
-            wo6.j("All products should be of the same product type.");
+            to6.k("All products should be of the same product type.");
             return;
         }
-        v7e p = v7e.p(list);
-        eg9Var.b = p;
+        m6e p = m6e.p(list);
+        ef9Var.b = p;
         if (p == null) {
-            wo6.j("Product list must be set to a non empty list.");
+            to6.k("Product list must be set to a non empty list.");
             return;
         }
-        this.d.c(new r39(eg9Var), new wg0(xk0Var, (byte) 4));
+        this.d.c(new r29(ef9Var), new wg0(xk0Var, (byte) 4));
     }
 
-    public final void p(String str, yf9 yf9Var) {
+    public final void p(String str, ze9 ze9Var) {
         qk0 qk0Var = this.d;
         qk0Var.getClass();
-        if (qk0.f(new nxd(qk0Var, yf9Var, str), 30000L, new mee((Object) qk0Var, (Object) yf9Var, (byte) 16), qk0Var.r(), qk0Var.e()) == null) {
+        if (qk0.f(new ewd(qk0Var, ze9Var, str), 30000L, new dde((Object) qk0Var, (Object) ze9Var, (byte) 16), qk0Var.r(), qk0Var.e()) == null) {
             bl0 u = qk0Var.u();
             qk0Var.x(25, 9, u);
-            j7e j7eVar = v7e.b;
-            yf9Var.a(u, eae.e);
+            a6e a6eVar = m6e.b;
+            ze9Var.a(u, v8e.e);
         }
     }
 
@@ -696,12 +696,12 @@ public final class yk0 implements rk0 {
         }
         try {
             dl0.a(this.c);
-            if (g41.b()) {
+            if (e41.b()) {
                 return;
             }
             this.d.d(this);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 }

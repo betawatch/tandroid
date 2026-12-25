@@ -1,56 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class e82 extends gq6 {
-    public final /* synthetic */ byte H = 1;
-    public final /* synthetic */ f38 I;
+public final class e82 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final /* synthetic */ f82 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e82(eq6 eq6Var, Context context, h8c h8cVar, boolean z) {
-        super(h8cVar, context, false, z);
-        this.I = eq6Var;
+    public e82(f82 f82Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = f82Var;
+        this.a = surfaceTextureListener;
     }
 
-    @Override // zo9
-    public final void f() {
-        byte b = this.H;
-        f38 f38Var = this.I;
-        switch (b) {
-            case 0:
-                h82 h82Var = (h82) f38Var;
-                e82 e82Var = h82Var.l0;
-                c5b c5bVar = h82Var.Q;
-                if (c5bVar != null) {
-                    c5bVar.setShowSearchProgress(e82Var.w);
-                }
-                TextView textView = h82Var.P;
-                if (textView != null) {
-                    textView.setText(xo6.a0(null, null, 2131747731, e82Var.h));
-                }
-                super.f();
-                break;
-            default:
-                eq6 eq6Var = (eq6) f38Var;
-                c5b c5bVar2 = eq6Var.r;
-                if (c5bVar2 != null) {
-                    c5bVar2.setShowSearchProgress(eq6Var.W.w);
-                }
-                TextView textView2 = eq6Var.n;
-                if (textView2 != null) {
-                    textView2.setText(xo6.a0(null, null, 2131747731, eq6Var.W.h));
-                }
-                super.f();
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e82(h82 h82Var, Context context, h8c h8cVar, boolean z) {
-        super(h8cVar, context, z, false);
-        this.I = h82Var;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        f82 f82Var = this.b;
+        if (f82Var.V && ia5.f().a) {
+            f82Var.o();
+        }
     }
 }

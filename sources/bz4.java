@@ -1,54 +1,23 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class bz4 {
-    public static final f5b b = new f5b(0);
-    public final /* synthetic */ hz4 a;
+public final class bz4 implements Parcelable {
+    public static final Parcelable.Creator<bz4> CREATOR = new e61((byte) 18);
+    public String a;
+    public int b;
 
-    public bz4(hz4 hz4Var) {
-        this.a = hz4Var;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public static Class b(ClassLoader classLoader, String str) {
-        f5b f5bVar = b;
-        f5b f5bVar2 = (f5b) f5bVar.get(classLoader);
-        if (f5bVar2 == null) {
-            f5bVar2 = new f5b(0);
-            f5bVar.put(classLoader, f5bVar2);
-        }
-        Class cls = (Class) f5bVar2.get(str);
-        if (cls != null) {
-            return cls;
-        }
-        Class<?> cls2 = Class.forName(str, false, classLoader);
-        f5bVar2.put(str, cls2);
-        return cls2;
-    }
-
-    public static Class c(ClassLoader classLoader, String str) {
-        try {
-            return b(classLoader, str);
-        } catch (ClassCastException e) {
-            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
-        } catch (ClassNotFoundException e2) {
-            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
-        }
-    }
-
-    public final ey4 a(String str) {
-        try {
-            return (ey4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
-        } catch (IllegalAccessException e) {
-            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
-        } catch (InstantiationException e2) {
-            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
-        } catch (NoSuchMethodException e3) {
-            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
-        } catch (InvocationTargetException e4) {
-            throw new su2(yz6.m("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeInt(this.b);
     }
 }

@@ -1,107 +1,64 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class x5g extends AbstractList implements p7g {
-    public boolean a;
+public abstract class x5g implements Cloneable {
+    public final y5g a;
+    public y5g b;
 
-    public x5g(boolean z) {
-        this.a = z;
+    public x5g(y5g y5gVar) {
+        this.a = y5gVar;
+        if (y5gVar.g()) {
+            to6.k("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (y5g) y5gVar.h(4, null);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Object obj) {
-        c();
-        return super.add(obj);
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
+    
+        if (r2 != false) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final y5g a() {
+        y5g b = b();
+        byte byteValue = ((Byte) b.h(1, null)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue != 0) {
+                boolean f = t7g.c.a(b.getClass()).f(b);
+                b.h(2, true == f ? b : null);
+            }
+            throw new qu2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        }
+        return b;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
+    public final y5g b() {
+        boolean g = this.b.g();
+        y5g y5gVar = this.b;
+        if (!g) {
+            return y5gVar;
+        }
+        y5gVar.getClass();
+        t7g.c.a(y5gVar.getClass()).a(y5gVar);
+        y5gVar.d();
+        return this.b;
     }
 
     public final void c() {
-        if (this.a) {
+        if (this.b.g()) {
             return;
         }
-        uod.b();
+        y5g y5gVar = (y5g) this.a.h(4, null);
+        t7g.c.a(y5gVar.getClass()).c(y5gVar, this.b);
+        this.b = y5gVar;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof List)) {
-            return false;
-        }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public abstract Object remove(int i);
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        c();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+    public final Object clone() {
+        x5g x5gVar = (x5g) this.a.h(5, null);
+        x5gVar.b = b();
+        return x5gVar;
     }
 }

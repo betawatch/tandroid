@@ -1,18 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class nud implements jg0 {
-    public final /* synthetic */ hc5 a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public nud(hc5 hc5Var) {
-        this.a = hc5Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class nud extends c4 {
+    public static final Parcelable.Creator<nud> CREATOR = new msd((byte) 12);
+    public final int a;
+    public final tx2 b;
+    public final yud c;
+
+    public nud(int i, tx2 tx2Var, yud yudVar) {
+        this.a = i;
+        this.b = tx2Var;
+        this.c = yudVar;
     }
 
-    @Override // jg0
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        rq9 rq9Var = this.a.y;
-        rq9Var.sendMessage(rq9Var.obtainMessage(1, valueOf));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.k(parcel, 2, this.b, i);
+        nlf.k(parcel, 3, this.c, i);
+        nlf.s(parcel, r);
     }
 }

@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class gb implements f38 {
+public final class gb implements r28 {
     public final int b;
     public final Runnable c;
     public final String d;
@@ -28,8 +28,8 @@ public final class gb implements f38 {
         }
         this.h = true;
         int i = this.b;
-        j38.f(i).b(this, j38.X);
-        j38.f(i).b(this, j38.J1);
+        v28.f(i).b(this, v28.X);
+        v28.f(i).b(this, v28.J1);
         if (TextUtils.isEmpty(this.d)) {
             d();
         }
@@ -42,7 +42,7 @@ public final class gb implements f38 {
             if (i >= arrayList2.size()) {
                 return;
             }
-            if (arrayList.contains(Integer.valueOf(((fi7) arrayList2.get(i)).i1()))) {
+            if (arrayList.contains(Integer.valueOf(((qh7) arrayList2.get(i)).i1()))) {
                 arrayList2.remove(i);
                 i--;
             }
@@ -54,8 +54,8 @@ public final class gb implements f38 {
         if (this.h) {
             this.h = false;
             int i = this.b;
-            j38.f(i).n(this, j38.X);
-            j38.f(i).n(this, j38.J1);
+            v28.f(i).n(this, v28.X);
+            v28.f(i).n(this, v28.J1);
             ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
             this.n = false;
         }
@@ -68,7 +68,7 @@ public final class gb implements f38 {
         }
         this.n = true;
         int i = this.b;
-        long e = hwc.h(i).e();
+        long e = yuc.h(i).e();
         int i2 = 0;
         int i3 = Integer.MAX_VALUE;
         while (true) {
@@ -76,10 +76,10 @@ public final class gb implements f38 {
             if (i2 >= arrayList.size()) {
                 break;
             }
-            i3 = Math.min(i3, ((fi7) arrayList.get(i2)).i1());
+            i3 = Math.min(i3, ((qh7) arrayList.get(i2)).i1());
             i2++;
         }
-        x57 e0 = x57.e0(i);
+        i57 e0 = i57.e0(i);
         int i4 = arrayList.isEmpty() ? 30 : 50;
         if (i3 == Integer.MAX_VALUE) {
             i3 = 0;
@@ -87,13 +87,13 @@ public final class gb implements f38 {
         e0.R0(e, i4, i3, 0, 3, 0L, 1, this.e, 0, null, this.d);
     }
 
-    @Override // f38
+    @Override // r28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = j38.X;
+        int i3 = v28.X;
         ArrayList arrayList = this.a;
         if (i != i3) {
-            if (i == j38.J1) {
-                arrayList.add(0, (fi7) objArr[0]);
+            if (i == v28.J1) {
+                arrayList.add(0, (qh7) objArr[0]);
             }
         } else if (((Integer) objArr[3]).intValue() == this.e) {
             this.n = false;

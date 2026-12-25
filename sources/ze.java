@@ -13,7 +13,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class ze extends df {
     public xe k;
@@ -47,7 +47,7 @@ public final class ze extends df {
         x0 x0Var = new x0(this, new ValueAnimator[]{r0}, (byte) 2);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
         ofFloat.addUpdateListener(new f0(x0Var, (byte) 6));
-        ofFloat.setDuration(220L).setInterpolator(m93.g);
+        ofFloat.setDuration(220L).setInterpolator(k93.g);
         this.n = ofFloat;
         return ofFloat;
     }
@@ -58,7 +58,7 @@ public final class ze extends df {
         this.k = new xe(efVar.getContext());
         FrameLayout frameLayout = new FrameLayout(efVar.getContext());
         this.l = frameLayout;
-        this.k.addView(frameLayout, mgf.c(-1.0f, -1));
+        this.k.addView(frameLayout, eff.c(-1.0f, -1));
         final byte b = 0;
         this.k.setOnClickListener(new View.OnClickListener(this) { // from class: ye
             public final /* synthetic */ ze b;
@@ -81,15 +81,15 @@ public final class ze extends df {
                         break;
                     default:
                         ef efVar3 = zeVar.o;
-                        new tib(efVar3.getContext(), efVar3.S0).show();
+                        new uhb(efVar3.getContext(), efVar3.S0).show();
                         break;
                 }
             }
         });
         if (efVar.a1 == null) {
-            dh0 dh0Var = new dh0(hwc.w0, efVar.S0, efVar.getContext());
+            dh0 dh0Var = new dh0(yuc.w0, efVar.S0, efVar.getContext());
             efVar.a1 = dh0Var;
-            anf.a(dh0Var);
+            slf.a(dh0Var);
             final byte b2 = 1;
             efVar.a1.setOnClickListener(new View.OnClickListener(this) { // from class: ye
                 public final /* synthetic */ ze b;
@@ -112,7 +112,7 @@ public final class ze extends df {
                             break;
                         default:
                             ef efVar3 = zeVar.o;
-                            new tib(efVar3.getContext(), efVar3.S0).show();
+                            new uhb(efVar3.getContext(), efVar3.S0).show();
                             break;
                     }
                 }
@@ -123,13 +123,13 @@ public final class ze extends df {
         FrameLayout frameLayout2 = new FrameLayout(efVar.getContext());
         this.m = frameLayout2;
         frameLayout2.setClipChildren(false);
-        this.m.addView(efVar.a1, mgf.c(-2.0f, -2));
-        this.l.addView(efVar.b1, mgf.e(-2, -2, 17));
-        this.l.addView(this.m, mgf.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        this.m.addView(efVar.a1, eff.c(-2.0f, -2));
+        this.l.addView(efVar.b1, eff.e(-2, -2, 17));
+        this.l.addView(this.m, eff.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
         xe xeVar = this.k;
         l0 l0Var = new l0(this, (byte) 10);
-        WeakHashMap weakHashMap = m4d.a;
-        e4d.i(xeVar, l0Var);
+        WeakHashMap weakHashMap = b3d.a;
+        t2d.i(xeVar, l0Var);
         efVar.Z0 = this.l;
         return this.k;
     }
@@ -162,12 +162,12 @@ public final class ze extends df {
                 return;
             }
             Window window2 = X.getWindow();
-            eg9 eg9Var = new eg9(window2.getDecorView());
+            ef9 ef9Var = new ef9(window2.getDecorView());
             int i = Build.VERSION.SDK_INT;
-            bsf vqdVar = i >= 35 ? new vqd(window2, eg9Var) : i >= 30 ? new uqd(window2, eg9Var) : i >= 26 ? new tqd(window2, eg9Var) : new sqd(window2, eg9Var);
+            tqf mpdVar = i >= 35 ? new mpd(window2, ef9Var) : i >= 30 ? new lpd(window2, ef9Var) : i >= 26 ? new kpd(window2, ef9Var) : new jpd(window2, ef9Var);
             boolean z2 = true;
-            cn.r3(window, vqdVar.c() || (window2.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0);
-            if (!vqdVar.b() && !cn.Q0(window2)) {
+            cn.r3(window, mpdVar.c() || (window2.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0);
+            if (!mpdVar.b() && !cn.Q0(window2)) {
                 z2 = false;
             }
             cn.m3(efVar, z2);
@@ -200,7 +200,7 @@ public final class ze extends df {
         ef efVar = this.o;
         float f = efVar.Q0 ? efVar.R0 : 0.0f;
         xe xeVar = this.k;
-        xeVar.a = or2.p(-16777216, (int) (255.0f * f));
+        xeVar.a = mr2.p(-16777216, (int) (255.0f * f));
         xeVar.invalidate();
         layoutParams.width = -1;
         layoutParams.height = -1;
@@ -214,7 +214,7 @@ public final class ze extends df {
         }
         cn.m(layoutParams);
         if (i2 >= 30) {
-            g3b.e(layoutParams);
+            g2b.e(layoutParams);
         }
         efVar.b1.getLayoutParams().width = efVar.e();
         if (z) {
@@ -233,7 +233,7 @@ public final class ze extends df {
         x0 x0Var = new x0(this, new ValueAnimator[]{r0}, (byte) 2);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 1.0f);
         ofFloat.addUpdateListener(new f0(x0Var, (byte) 6));
-        ofFloat.setDuration(220L).setInterpolator(m93.g);
+        ofFloat.setDuration(220L).setInterpolator(k93.g);
         this.n = ofFloat;
         ofFloat.start();
     }

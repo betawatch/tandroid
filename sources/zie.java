@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zie implements y68 {
-    public static final zie a = new zie();
+public abstract class zie {
+    protected int zza;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final byte[] a() {
+        try {
+            jte jteVar = (jte) this;
+            int e = jteVar.e();
+            byte[] bArr = new byte[e];
+            jne jneVar = new jne(e, bArr);
+            g2f a = o1f.c.a(jteVar.getClass());
+            mkd mkdVar = jneVar.a;
+            if (mkdVar == null) {
+                mkdVar = new mkd(jneVar);
+            }
+            a.a(jteVar, mkdVar);
+            if (e - jneVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            qac.h(jz6.n("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
         }
-        throw null;
     }
+
+    public abstract int b(g2f g2fVar);
 }

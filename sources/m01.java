@@ -1,54 +1,31 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class m01 extends View implements e8c {
-    public final /* synthetic */ o01 a;
+public final class m01 extends FrameLayout implements a11 {
+    public final a11 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m01(o01 o01Var, Context context) {
-        super(context);
-        this.a = o01Var;
+    public m01(a11 a11Var) {
+        super(a11Var.getContext());
+        this.a = a11Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
+    @Override // a11
+    public RectF getRect() {
+        return this.a.getRect();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.n);
-        setTranslationY(cn.n);
+    @Override // a11
+    public void setDrawingFromOverlay(boolean z) {
+        this.a.setDrawingFromOverlay(z);
     }
 
-    @Override // e8c
-    public final void updateColors() {
-        o01 o01Var = this.a;
-        Paint paint = o01Var.d;
-        try {
-            a11 a11Var = o01Var.a;
-            if (a11Var != null) {
-                int e = a11Var.e(l8c.v0(null, l8c.U6, false));
-                if (paint.getColor() != e) {
-                    paint.setColor(e);
-                    invalidate();
-                    cn.s3(o01Var, e, true, null);
-                    cn.m3(o01Var, cn.B(e) >= 0.721f);
-                }
-            }
-        } catch (Exception e2) {
-            tk4.g(e2, true);
-        }
-    }
-
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // a11
+    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
+        return this.a.y(canvas, rectF, f, rectF2, f2);
     }
 }

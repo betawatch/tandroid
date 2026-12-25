@@ -1,56 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class bu9 extends gtc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public enum bu9 implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0("discouraged"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1("preferred"),
+    b("required");
 
-    static {
-        gtc.h(new bu9());
+    public static final Parcelable.Creator<bu9> CREATOR = new u0e((byte) 5);
+    public final String a;
+
+    bu9(String str) {
+        this.a = str;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        cu9 cu9Var = (cu9) view;
-        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) htcVar.H;
-        int i = htcVar.A;
-        String str = (String) htcVar.m;
-        boolean z2 = htcVar.e;
-        cu9Var.getClass();
-        ShapeDrawable I = l8c.I(cn.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
-        CharSequence charSequence = stargiftattributebackdrop.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = cn.y1(charSequence, str, cu9Var.S);
+    public static bu9 a(String str) {
+        for (bu9 bu9Var : values()) {
+            if (str.equals(bu9Var.a)) {
+                return bu9Var;
+            }
         }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new etc(cn.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        cu9Var.k(charSequence, 0, I);
-        cu9Var.setChecked(z2);
+        throw new au9(jz6.n("Resident key requirement ", str, " not supported"));
     }
 
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        cu9 cu9Var = new cu9(0, h8cVar, context, false, false);
-        cu9Var.setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
-        cu9Var.c(l8c.y8, l8c.z8);
-        cu9Var.h(-1, PorterDuff.Mode.MULTIPLY);
-        cu9Var.c.setTranslationX(cn.M(2.0f));
-        cu9Var.a(2);
-        cu9Var.setBackground(null);
-        return cu9Var;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

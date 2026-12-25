@@ -1,6 +1,6 @@
 package org.telegram.messenger.video;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class OldVideoPlayerRewinder {
     private long rewindBackSeekPlayerPosition;
@@ -11,8 +11,8 @@ public class OldVideoPlayerRewinder {
     private long rewindLastUpdatePlayerTime;
     private long startRewindFrom;
     private Runnable updateRewindRunnable;
-    private m2d videoPlayer;
-    private ou8 webView;
+    private a1d videoPlayer;
+    private ot8 webView;
     private float playSpeed = 1.0f;
     private final Runnable backSeek = new Runnable() { // from class: org.telegram.messenger.video.OldVideoPlayerRewinder.1
         @Override // java.lang.Runnable
@@ -74,11 +74,11 @@ public class OldVideoPlayerRewinder {
         if (this.webView != null) {
             return r0.getCurrentPosition();
         }
-        m2d m2dVar = this.videoPlayer;
-        if (m2dVar == null) {
+        a1d a1dVar = this.videoPlayer;
+        if (a1dVar == null) {
             return 0L;
         }
-        return m2dVar.S();
+        return a1dVar.S();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -86,11 +86,11 @@ public class OldVideoPlayerRewinder {
         if (this.webView != null) {
             return r0.getVideoDuration();
         }
-        m2d m2dVar = this.videoPlayer;
-        if (m2dVar == null) {
+        a1d a1dVar = this.videoPlayer;
+        if (a1dVar == null) {
             return 0L;
         }
-        return m2dVar.U();
+        return a1dVar.U();
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:39:0x0046, code lost:
@@ -137,9 +137,9 @@ public class OldVideoPlayerRewinder {
                 if (runnable != null) {
                     cn.r(runnable);
                 }
-                x28 x28Var = new x28(this, (byte) 4);
-                this.updateRewindRunnable = x28Var;
-                cn.h3(x28Var, 2000L);
+                p18 p18Var = new p18(this, (byte) 6);
+                this.updateRewindRunnable = p18Var;
+                cn.h3(p18Var, 2000L);
                 return;
             }
             return;
@@ -168,15 +168,15 @@ public class OldVideoPlayerRewinder {
     }
 
     private boolean isPlaying() {
-        ou8 ou8Var = this.webView;
-        if (ou8Var != null) {
-            return ou8Var.K;
+        ot8 ot8Var = this.webView;
+        if (ot8Var != null) {
+            return ot8Var.K;
         }
-        m2d m2dVar = this.videoPlayer;
-        if (m2dVar == null) {
+        a1d a1dVar = this.videoPlayer;
+        if (a1dVar == null) {
             return false;
         }
-        return m2dVar.c0();
+        return a1dVar.c0();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -187,29 +187,29 @@ public class OldVideoPlayerRewinder {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void seekTo(long j) {
-        ou8 ou8Var = this.webView;
-        if (ou8Var != null) {
-            ou8Var.i(j);
+        ot8 ot8Var = this.webView;
+        if (ot8Var != null) {
+            ot8Var.i(j);
             return;
         }
-        m2d m2dVar = this.videoPlayer;
-        if (m2dVar == null) {
+        a1d a1dVar = this.videoPlayer;
+        if (a1dVar == null) {
             return;
         }
-        m2dVar.o0(j);
+        a1dVar.o0(j);
     }
 
     private void setPlaybackSpeed(float f) {
-        ou8 ou8Var = this.webView;
-        if (ou8Var != null) {
-            ou8Var.setPlaybackSpeed(f);
+        ot8 ot8Var = this.webView;
+        if (ot8Var != null) {
+            ot8Var.setPlaybackSpeed(f);
             return;
         }
-        m2d m2dVar = this.videoPlayer;
-        if (m2dVar == null) {
+        a1d a1dVar = this.videoPlayer;
+        if (a1dVar == null) {
             return;
         }
-        m2dVar.u0(f);
+        a1dVar.u0(f);
     }
 
     public void cancelRewind() {
@@ -237,16 +237,16 @@ public class OldVideoPlayerRewinder {
         return this.rewindBackSeekPlayerPosition / getDuration();
     }
 
-    public void startRewind(ou8 ou8Var, boolean z, float f) {
-        this.webView = ou8Var;
+    public void startRewind(ot8 ot8Var, boolean z, float f) {
+        this.webView = ot8Var;
         this.playSpeed = f;
         this.rewindForward = z;
         cancelRewind();
         incrementRewindCount();
     }
 
-    public void startRewind(m2d m2dVar, boolean z, float f) {
-        this.videoPlayer = m2dVar;
+    public void startRewind(a1d a1dVar, boolean z, float f) {
+        this.videoPlayer = a1dVar;
         this.playSpeed = f;
         this.rewindForward = z;
         cancelRewind();

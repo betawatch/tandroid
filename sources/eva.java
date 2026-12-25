@@ -1,68 +1,71 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.os.Build;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class eva extends LinearLayout {
-    public TextView a;
-    public vj6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+public final /* synthetic */ class eva implements ea5, a78, m8, fa5 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jwa b;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public /* synthetic */ eva(jwa jwaVar, byte b) {
+        this.a = b;
+        this.b = jwaVar;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        vj6 vj6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i != 0) {
-            if (i == 1) {
-                textView2.setText(xo6.M0(2131742146, null));
-                vj6Var.setText(xo6.M0(2131742145, null));
-                textView.setText(xo6.M0(2131742143, null));
-                textView3.setVisibility(0);
-                textView3.setText(xo6.M0(2131742144, null));
-                return;
-            }
-            if (i == 2) {
-                textView2.setText(xo6.M0(2131749182, null));
-                vj6Var.setText(xo6.M0(2131749183, null));
-                textView.setText(xo6.M0(2131749184, null));
-                textView3.setVisibility(8);
-                return;
-            }
+    @Override // fa5
+    public final int i() {
+        return d7c.u0(d7c.X5, this.b.K0);
+    }
+
+    @Override // ea5
+    public final void l(int i) {
+        jwa jwaVar = this.b;
+        ox3 ox3Var = jwaVar.I2;
+        if (Build.VERSION.SDK_INT < 31 || ox3Var == null) {
             return;
         }
-        textView2.setText(xo6.a0(null, null, 2131752079, xyb.j(new StringBuilder("+"), pq7.v1(i2).a2(Long.valueOf(hwc.h(i2).n)).phone, ao8.g())));
-        String M0 = xo6.M0(2131752078, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf("**");
-        int lastIndexOf = M0.lastIndexOf("**");
-        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-            try {
-                spannableStringBuilder.setSpan(new ltc(xo6.M0(2131752077, null), (c7c) null), indexOf, lastIndexOf - 2, 33);
-            } catch (Exception e) {
-                tk4.g(e, true);
-            }
+        if (pge.a(i, 4)) {
+            ox3Var.h(jwaVar.Y0.e());
         }
-        vj6Var.setText(spannableStringBuilder);
-        textView.setText(xo6.M0(2131752075, null));
-        textView3.setVisibility(0);
-        textView3.setText(xo6.M0(2131752076, null));
+        ox3Var.e(jwaVar.N2, jwaVar.b.getWidth(), jwaVar.b.getHeight());
+    }
+
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        jwa jwaVar = this.b;
+        switch (b) {
+            case 2:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = jwaVar.D2) != null && o8Var.isShowing()) {
+                    jwaVar.D2.d(true);
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var2 = jwaVar.D2) != null && o8Var2.isShowing()) {
+                    jwaVar.D2.d(true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // a78
+    public final ipd z1(View view, ipd ipdVar) {
+        WindowInsets g = ipdVar.g();
+        jwa jwaVar = this.b;
+        jwaVar.m0(g);
+        x26 f = ipdVar.a.f(519);
+        if (!jwaVar.A2.equals(f)) {
+            jwaVar.A2 = f;
+            jwaVar.c.requestLayout();
+        }
+        return ipd.b;
     }
 }

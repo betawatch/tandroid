@@ -1,51 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class y1g extends c4 {
-    public static final Parcelable.Creator<y1g> CREATOR = new psf((byte) 19);
-    public final long a;
-    public final e3f b;
-    public final e3f c;
-    public final e3f d;
+public final class y1g extends y5g {
+    private static final y1g zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private g6g zzg;
+    private g6g zzh;
+    private int zzi;
 
-    public y1g(long j, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        zkf.h(bArr);
-        e3f o = e3f.o(bArr.length, bArr);
-        zkf.h(bArr2);
-        e3f o2 = e3f.o(bArr2.length, bArr2);
-        zkf.h(bArr3);
-        e3f o3 = e3f.o(bArr3.length, bArr3);
-        this.a = j;
-        this.b = o;
-        this.c = o2;
-        this.d = o3;
+    static {
+        y1g y1gVar = new y1g();
+        zzb = y1gVar;
+        y5g.e(y1g.class, y1gVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof y1g)) {
-            return false;
+    public y1g() {
+        u7g u7gVar = u7g.d;
+        this.zzg = u7gVar;
+        this.zzh = u7gVar;
+    }
+
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        y1g y1gVar = (y1g) obj;
-        return this.a == y1gVar.a && tjf.a(this.b, y1gVar.b) && tjf.a(this.c, y1gVar.c) && tjf.a(this.d, y1gVar.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), this.b, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        umf.c(parcel, 2, this.b.p());
-        umf.c(parcel, 3, this.c.p());
-        umf.c(parcel, 4, this.d.p());
-        umf.s(parcel, r);
+        if (i2 == 2) {
+            return new v7g(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", zt7.x, "zzf", jxe.x, "zzg", lxf.class, "zzh", lxf.class, "zzi", zt7.n});
+        }
+        if (i2 == 3) {
+            return new y1g();
+        }
+        if (i2 == 4) {
+            return new zzf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

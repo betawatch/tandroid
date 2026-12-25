@@ -1,38 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class vtf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = wtf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    wo6.j(dg9.m(i2, "negative size: "));
-                    return;
-                }
-                a = wtf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+public final class vtf extends y5g {
+    private static final c6g zzb = new bvd((byte) 4);
+    private static final vtf zzd;
+    private int zze;
+    private nuf zzf;
+    private izf zzg;
+    private g6g zzh = u7g.d;
+    private b6g zzi = z5g.d;
+
+    static {
+        vtf vtfVar = new vtf();
+        zzd = vtfVar;
+        y5g.e(vtf.class, vtfVar);
+    }
+
+    public static stf l() {
+        return (stf) zzd.j();
+    }
+
+    public static /* synthetic */ void m(vtf vtfVar, nuf nufVar) {
+        vtfVar.zzf = nufVar;
+        vtfVar.zze |= 1;
+    }
+
+    public static void n(vtf vtfVar, ArrayList arrayList) {
+        List list = vtfVar.zzi;
+        if (!((o4g) list).a) {
+            int size = list.size();
+            int i = size == 0 ? 10 : size << 1;
+            z5g z5gVar = (z5g) list;
+            if (i < z5gVar.c) {
+                qe8.d();
+                return;
             }
-            throw new IndexOutOfBoundsException(a);
+            vtfVar.zzi = new z5g(Arrays.copyOf(z5gVar.b, i), z5gVar.c, true);
+        }
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            ((z5g) vtfVar.zzi).zzh(((osf) obj).a);
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : wtf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return wtf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        if (i2 == 2) {
+            return new v7g(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", czf.class, "zzi", twf.H});
         }
-        if (i2 >= 0) {
-            return wtf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 3) {
+            return new vtf();
         }
-        wo6.j(dg9.m(i2, "negative size: "));
-        return null;
+        if (i2 == 4) {
+            return new stf(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

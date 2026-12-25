@@ -1,28 +1,84 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class km6 extends th3 {
-    public final /* synthetic */ yl8 F;
+public final class km6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Paint c;
+    public final t3c d;
 
-    public km6(yl8 yl8Var) {
-        this.F = yl8Var;
+    public km6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new t3c(uo6.M0(2131748464, null), 9.0f, cn.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new t3c(uo6.M0(2131748464, null), 8.0f, cn.o());
+                break;
+        }
     }
 
-    @Override // th3
-    public final float A(View view) {
-        return 0.5f;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        t3c t3cVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + cn.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - cn.M(6.0f), t3cVar.j() + f + cn.M(8.0f), cn.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(cn.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + cn.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - cn.M(7.0f), t3cVar.j() + f + cn.M(12.0f), cn.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(cn.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + cn.M(1.0f);
+                paint2.setColor(d7c.u0(d7c.xi, (z6c) obj));
+                RectF rectF3 = cn.P;
+                rectF3.set(f, M3 - cn.M(9.0f), cn.M(16.0f) + f + t3cVar.c, cn.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, cn.M(9.0f), cn.M(9.0f), paint2);
+                this.d.c(f + cn.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
+        }
     }
 
-    @Override // th3
-    public final void M() {
-        this.F.c.invalidate();
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + cn.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + cn.M(12.0f));
+            default:
+                return (int) (cn.M(16.0f) + this.d.c);
+        }
     }
 
-    @Override // th3
-    public final void P(vp9 vp9Var) {
-        this.F.c.invalidate();
+    public km6(z6c z6cVar) {
+        this.a = (byte) 2;
+        this.b = z6cVar;
+        this.d = new t3c(uo6.M0(2131744690, null), 12.0f, cn.o());
+        this.c = new Paint(1);
     }
 }

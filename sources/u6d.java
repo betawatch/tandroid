@@ -1,63 +1,67 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class u6d implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ v6d c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class u6d extends FrameLayout {
+    public String a;
+    public final ImageView b;
+    public final TextView c;
+    public boolean d;
+    public final d5d e;
+    public final RectF f;
 
-    public u6d(v6d v6dVar, boolean z) {
-        this.c = v6dVar;
-        this.b = z;
+    public u6d(Context context, d5d d5dVar, int i) {
+        super(context);
+        this.f = new RectF();
+        setFocusable(true);
+        setFocusableInTouchMode(true);
+        this.e = d5dVar;
+        d5dVar.a(this);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, eff.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 14.0f);
+        addView(textView, eff.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        r6d r6dVar;
-        if (this.a != null && (r6dVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(r6dVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!j19.B(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    r6d r6dVar2 = this.c.r;
-                    if (z) {
-                        r6dVar2.b(surfaceTexture, true);
-                    } else {
-                        r6dVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    r6d r6dVar3 = this.c.r;
-                    if (z2) {
-                        r6dVar3.c(r6dVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        r6dVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
-                }
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f;
+        rectF.set(0.0f, 0.0f, width, height);
+        float x = ((View) getParent()).getX() + getX();
+        float y = ((View) getParent()).getY() + getY();
+        d5d d5dVar = this.e;
+        d5dVar.d(x, y);
+        Paint paint = d5dVar.l;
+        int alpha = (this.d ? paint : d5dVar.b()).getAlpha();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
+        (this.d ? paint : d5dVar.b()).setAlpha(v28.d4);
+        canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), this.d ? paint : d5dVar.b());
+        if (!this.d) {
+            paint = d5dVar.b();
         }
+        paint.setAlpha(alpha);
+        if (d5dVar.e) {
+            int alpha2 = ((Paint) d5dVar.d.a).getAlpha();
+            ((Paint) d5dVar.d.a).setAlpha(v28.d4);
+            canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), (Paint) d5dVar.d.a);
+            ((Paint) d5dVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+        super.dispatchDraw(canvas);
     }
 }

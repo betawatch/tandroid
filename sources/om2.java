@@ -1,87 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.Random;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class om2 {
-    public float g;
-    public float j;
-    private Path a = new Path();
-    public final float[] b = new float[4];
-    public final float[] c = new float[4];
-    public final Matrix d = new Matrix();
-    public final Random h = new Random();
-    public final byte f = 6;
-    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
-    public final float[] i = new float[6];
+public final class om2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public om2() {
-        for (int i = 0; i < this.f; i++) {
-            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
-        }
+    public /* synthetic */ om2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final void a(float f, float f2, Canvas canvas, Paint paint) {
-        float f3 = this.g;
-        float f4 = (f3 - 0.0f) - 0.0f;
-        float f5 = f3 + 0.0f + 0.0f;
-        float max = Math.max(f4, f5);
-        float f6 = this.e;
-        float f7 = max * f6 * 1.0f;
-        this.a.reset();
-        int i = 0;
-        while (true) {
-            byte b = this.f;
-            if (i >= b) {
-                canvas.save();
-                canvas.rotate(0.0f, f, f2);
-                canvas.drawPath(this.a, paint);
-                canvas.restore();
-                return;
-            }
-            Matrix matrix = this.d;
-            matrix.reset();
-            float f8 = 360.0f / b;
-            matrix.setRotate(i * f8, f, f2);
-            float f9 = i % 2 == 0 ? f4 : f5;
-            float f10 = this.j;
-            float[] fArr = this.i;
-            float f11 = (fArr[i] * f10) + f9;
-            float[] fArr2 = this.b;
-            fArr2[0] = f;
-            float f12 = f2 - f11;
-            fArr2[1] = f12;
-            float f13 = f5;
-            fArr2[2] = y50.y(f10, fArr[i], f6, f + f7);
-            fArr2[3] = f12;
-            matrix.mapPoints(fArr2);
-            int i2 = i + 1;
-            int i3 = i2 >= b ? 0 : i2;
-            float f14 = i3 % 2 == 0 ? f4 : f13;
-            float f15 = this.j;
-            float f16 = (fArr[i3] * f15) + f14;
-            float[] fArr3 = this.c;
-            fArr3[0] = f;
-            float f17 = f2 - f16;
-            fArr3[1] = f17;
-            float f18 = f4;
-            fArr3[2] = y50.y(f15, fArr[i3], f6, f - f7);
-            fArr3[3] = f17;
-            matrix.reset();
-            matrix.setRotate(f8 * i3, f, f2);
-            matrix.mapPoints(fArr3);
-            if (i == 0) {
-                this.a.moveTo(fArr2[0], fArr2[1]);
-            }
-            this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
-            i = i2;
-            f5 = f13;
-            f4 = f18;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sm2 sm2Var = (sm2) obj2;
+                qm2 qm2Var = (qm2) obj;
+                sm2.b(floatValue, qm2Var);
+                sm2Var.a(floatValue, qm2Var, false);
+                sm2Var.invalidateSelf();
+                break;
+            case 1:
+                mmb mmbVar = (mmb) obj2;
+                mmbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mmbVar.invalidate();
+                ((bca) obj).invalidate();
+                break;
+            default:
+                ((o4d) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
     }
 }

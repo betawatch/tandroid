@@ -1,28 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sb2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ fi7 c;
-    public final /* synthetic */ long d;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.view.View;
+import java.util.ArrayList;
 
-    public /* synthetic */ sb2(int i, fi7 fi7Var, long j, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = fi7Var;
-        this.d = j;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class sb2 {
+    public final View a;
+    public final String b;
+    public rqb c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
+
+    public sb2(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
     }
 
-    public final void a(String str) {
-        switch (this.a) {
-            case 0:
-                o2d.e(this.b, this.c, this.d, str);
-                break;
-            default:
-                o2d.e(this.b, this.c, this.d, str);
-                break;
+    public final void a() {
+        rqb rqbVar = this.c;
+        if (rqbVar != null) {
+            rqbVar.e();
+            this.c = null;
         }
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
     }
 }

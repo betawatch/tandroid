@@ -1,73 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ac2 extends yg0 {
-    public final zb2 K;
-    public final /* synthetic */ e L;
-    public final /* synthetic */ boolean M;
-    public final /* synthetic */ h8c N;
-    public final /* synthetic */ ec2 O;
+public final class ac2 extends o8 {
+    public final /* synthetic */ cc2 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ac2(ec2 ec2Var, Context context, e eVar, boolean z, h8c h8cVar) {
-        super(context);
-        this.O = ec2Var;
-        this.L = eVar;
-        this.M = z;
-        this.N = h8cVar;
-        this.K = new zb2(this);
+    public ac2(cc2 cc2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = cc2Var;
     }
 
-    @Override // yg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        long j;
-        ec2 ec2Var = this.O;
-        if (!ec2Var.b || this.e != null) {
-            super.onDraw(canvas);
-            return;
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        wx1 wx1Var = this.p.K;
+        if (wx1Var != null) {
+            wx1Var.E6(false, true, 0.0f);
         }
-        zb2 zb2Var = this.K;
-        zb2Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        zb2Var.a = true;
-        zb2Var.v = true;
-        zb2Var.J = this.N;
-        Integer num = ec2Var.c;
-        if (num != null) {
-            zb2Var.z = num.intValue();
-        }
-        yx1 yx1Var = ec2Var.K;
-        if (yx1Var != null) {
-            j = yx1Var.a();
-        } else {
-            e eVar = this.L;
-            j = eVar instanceof qkc ? -((qkc) eVar).a : 0L;
-        }
-        kqb.h(j, canvas, this.a, zb2Var);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!this.M || !getImageReceiver().D()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-        } else {
-            accessibilityNodeInfo.setText(xo6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xo6.M0(2131747379, null)));
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.O.b && this.K.a(this, motionEvent)) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
     }
 }

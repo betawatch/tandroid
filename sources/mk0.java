@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class mk0 extends View {
     public Bitmap a;
@@ -26,7 +26,7 @@ public final class mk0 extends View {
         Paint paint = this.c;
         int i = 0;
         while (i < this.d) {
-            paint.setColor(l8c.v0(null, i < this.e ? l8c.g5 : l8c.n5, false));
+            paint.setColor(d7c.v0(null, i < this.e ? d7c.g5 : d7c.n5, false));
             canvas.drawBitmap(i < this.e ? this.a : this.b, cn.M(48.0f) * i, 0.0f, paint);
             i++;
         }
@@ -35,7 +35,7 @@ public final class mk0 extends View {
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
         byte b = this.d;
-        setMeasuredDimension(dg9.y(16.0f, b - 1, cn.M(32.0f) * b), cn.M(32.0f));
+        setMeasuredDimension(hd9.x(16.0f, b - 1, cn.M(32.0f) * b), cn.M(32.0f));
     }
 
     @Override // android.view.View
@@ -47,9 +47,9 @@ public final class mk0 extends View {
                 this.e = i;
                 lk0 lk0Var = this.f;
                 if (lk0Var != null) {
-                    View view = ((ep0) lk0Var).a;
+                    View view = ((dp0) lk0Var).a;
                     view.setEnabled(i > 0);
-                    ((TextView) view).setText(xo6.M0(i < 4 ? 2131747816 : 2131745193, null).toUpperCase());
+                    ((TextView) view).setText(uo6.M0(i < 4 ? 2131747819 : 2131745196, null).toUpperCase());
                 }
                 invalidate();
                 return true;

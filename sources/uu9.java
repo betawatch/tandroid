@@ -1,28 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uu9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yu9 b;
+import java.io.Serializable;
 
-    public /* synthetic */ uu9(yu9 yu9Var, byte b) {
-        this.a = b;
-        this.b = yu9Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class uu9 implements Serializable {
+    public final Object a;
+
+    public static final Throwable a(Object obj) {
+        if (obj instanceof tu9) {
+            return ((tu9) obj).a;
+        }
+        return null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yu9 yu9Var = this.b;
-        switch (b) {
-            case 0:
-                yu9Var.U0();
-                break;
-            default:
-                yu9Var.g2.O(true);
-                cn.h3(new uu9(yu9Var, (byte) 0), 150L);
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof uu9) {
+            return n46.a(this.a, ((uu9) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        if (obj == null) {
+            return 0;
+        }
+        return obj.hashCode();
+    }
+
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof tu9) {
+            return ((tu9) obj).toString();
+        }
+        return "Success(" + obj + ')';
     }
 }

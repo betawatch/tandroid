@@ -1,38 +1,63 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rw2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class rw2 extends vw2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
 
-    public /* synthetic */ rw2(ConferenceCall conferenceCall, long j, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+    public rw2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
-                break;
+    @Override // vw2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        boolean z;
+        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
+            return false;
         }
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
+    }
+
+    @Override // vw2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        boolean z = this.f;
+        boolean z2 = this.d;
+        if (z == z2) {
+            return false;
+        }
+        this.f = z2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // vw2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            rk4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final boolean f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

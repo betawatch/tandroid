@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ja0 {
     public short a;
@@ -18,9 +18,9 @@ public final class ja0 {
         }
         long j2 = this.f;
         if (j2 < 0 || j < j2) {
-            return cl6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+            return al6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
         }
         float f = this.g;
-        return (cl6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        return (al6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

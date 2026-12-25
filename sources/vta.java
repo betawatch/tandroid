@@ -1,171 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class vta extends FrameLayout implements e8c, f38 {
-    public final yg0 a;
-    public final a01 b;
-    public final jh1 c;
-    public int d;
-    public int e;
-    public final /* synthetic */ SessionsActivity f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class vta {
+    public final cbc a;
+    public final rc3 b;
+    public final AtomicReference c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vta(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.f = sessionsActivity;
-        jh1 jh1Var = new jh1();
-        this.c = jh1Var;
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        addView(yg0Var, mgf.d(j38.E1, 120.0f, 1, 0.0f, 16.0f, 0.0f, 0.0f));
-        jh1Var.j = false;
-        jh1Var.n = 1.2f;
-        yg0Var.setOnClickListener(new h6(this, (byte) 14));
-        int i = l8c.A6;
-        l8c.v0(null, i, false);
-        int i2 = l8c.X5;
-        l8c.v0(null, i2, false);
-        int i3 = l8c.xi;
-        l8c.v0(null, i3, false);
-        l8c.v0(null, i2, false);
-        vj6 vj6Var = new vj6(context, null);
-        addView(vj6Var, mgf.d(-1, -2.0f, 0, 36.0f, 152.0f, 36.0f, 0.0f));
-        vj6Var.setGravity(1);
-        n9c.X(vj6Var, i, null);
-        vj6Var.setTextSize(1, 15.0f);
-        n9c.G(vj6Var, l8c.D6, null);
-        n9c.C(vj6Var, l8c.E6, null);
-        String M0 = xo6.M0(2131753843, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf(42);
-        int i4 = indexOf + 1;
-        int indexOf2 = M0.indexOf(42, i4);
-        if (indexOf != -1 && indexOf2 != -1 && indexOf != indexOf2) {
-            vj6Var.setMovementMethod(new ym((byte) 0));
-            spannableStringBuilder.replace(indexOf2, indexOf2 + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, i4, (CharSequence) "");
-            spannableStringBuilder.setSpan(new ltc(xo6.M0(2131753847, null), (c7c) null), indexOf, indexOf2 - 1, 33);
-        }
-        String spannableStringBuilder2 = spannableStringBuilder.toString();
-        int indexOf3 = spannableStringBuilder2.indexOf(42);
-        int i5 = indexOf3 + 1;
-        int indexOf4 = spannableStringBuilder2.indexOf(42, i5);
-        if (indexOf3 != -1 && indexOf4 != -1 && indexOf3 != indexOf4) {
-            vj6Var.setMovementMethod(new ym((byte) 0));
-            spannableStringBuilder.replace(indexOf4, indexOf4 + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf3, i5, (CharSequence) "");
-            spannableStringBuilder.setSpan(new ltc(xo6.M0(2131753837, null), (c7c) null), indexOf3, indexOf4 - 1, 33);
-        }
-        vj6Var.setText(spannableStringBuilder);
-        a01 a01Var = new a01((byte) 6, context, this);
-        this.b = a01Var;
-        a01Var.setPadding(cn.M(34.0f), 0, cn.M(34.0f), 0);
-        a01Var.setGravity(17);
-        a01Var.setTextSize(1, 14.0f);
-        a01Var.setTypeface(cn.o());
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
-        spannableStringBuilder3.append((CharSequence) ".  ").append((CharSequence) xo6.M0(2131748553, null));
-        spannableStringBuilder3.setSpan(new pr2(0, getContext().getDrawable(R.drawable.msg_mini_qr)), 0, 1, 0);
-        a01Var.setText(spannableStringBuilder3);
-        n9c.X(a01Var, l8c.Bi, null);
-        int M = cn.M(24.0f);
-        int v0 = l8c.v0(null, i3, false);
-        int v02 = l8c.v0(null, l8c.zi, false);
-        a01Var.setBackground(l8c.h0(M, M, M, M, v0, v02, v02));
-        a01Var.setOnClickListener(new h29(this, (byte) 29));
-        addView(a01Var, mgf.d(-1, 48.0f, 80, 16.0f, 15.0f, 16.0f, 16.0f));
-        a();
+    public vta(i23 i23Var, cbc cbcVar, rc3 rc3Var) {
+        i23Var.getClass();
+        cbcVar.getClass();
+        rc3Var.getClass();
+        this.a = cbcVar;
+        this.b = rc3Var;
+        this.c = new AtomicReference();
+        the.b(q2f.a(i23Var), new tta(this, null, (byte) 0));
     }
 
-    public final void a() {
-        int i;
-        int i2;
-        int i3;
-        SessionsActivity sessionsActivity = this.f;
-        i = ((e) sessionsActivity).currentAccount;
-        TLRPC.TL_messages_stickerSet r0 = x57.e0(i).r0("tg_placeholders_android");
-        if (r0 == null) {
-            i3 = ((e) sessionsActivity).currentAccount;
-            r0 = x57.e0(i3).p0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
-        TLRPC.Document document = (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() <= 6) ? null : tL_messages_stickerSet.documents.get(6);
-        q0c d = document != null ? hw3.d(document.thumbs, l8c.W6, 0.2f, false) : null;
-        if (d != null) {
-            d.d = 512;
-            d.e = 512;
-        }
-        if (document == null) {
-            i2 = ((e) sessionsActivity).currentAccount;
-            x57.e0(i2).f1("tg_placeholders_android", false, tL_messages_stickerSet == null);
-        } else {
-            xz5 b = xz5.b(document);
-            yg0 yg0Var = this.a;
-            yg0Var.o(b, "130_130", "tgs", d, tL_messages_stickerSet);
-            yg0Var.getImageReceiver().L(2);
-        }
-    }
-
-    @Override // f38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        int i;
-        super.onAttachedToWindow();
-        a();
-        i = ((e) this.f).currentAccount;
-        j38.f(i).b(this, j38.A0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        int i;
-        super.onDetachedFromWindow();
-        i = ((e) this.f).currentAccount;
-        j38.f(i).n(this, j38.A0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(276.0f), TLObject.FLAG_30));
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        try {
-            int v0 = l8c.v0(null, l8c.xi, false);
-            int v02 = l8c.v0(null, l8c.zi, false);
-            a01 a01Var = this.b;
-            if (a01Var != null && (v0 != this.d || v02 != this.e)) {
-                this.d = v0;
-                this.e = v02;
-                int M = cn.M(24.0f);
-                a01Var.setBackground(l8c.h0(M, M, M, M, v0, v02, v02));
+    public final hra a() {
+        AtomicReference atomicReference = this.c;
+        if (atomicReference.get() == null) {
+            Object a = she.a(new tta(this, null, (byte) 1));
+            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
             }
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
         }
+        Object obj = atomicReference.get();
+        obj.getClass();
+        return (hra) obj;
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean b() {
+        Long l = a().e;
+        Integer num = a().d;
+        if (l == null || num == null) {
+            return true;
+        }
+        this.a.getClass();
+        return cbc.a().c - l.longValue() >= ((long) num.intValue());
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(4:18|19|20|(1:22))|11|12|13))|25|6|7|(0)(0)|11|12|13) */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0041, code lost:
+    
+        r4 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0042, code lost:
+    
+        android.util.Log.w("FirebaseSessions", "Failed to update config values: " + r4);
+     */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002c  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(hra hraVar, w13 w13Var) {
+        uta utaVar;
+        int i;
+        if (w13Var instanceof uta) {
+            utaVar = (uta) w13Var;
+            int i2 = utaVar.c;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                utaVar.c = i2 - TLObject.FLAG_31;
+                Object obj = utaVar.a;
+                i = utaVar.c;
+                if (i != 0) {
+                    blf.b(obj);
+                    rc3 rc3Var = this.b;
+                    yc3 yc3Var = new yc3(hraVar, null);
+                    utaVar.c = 1;
+                    Object a = rc3Var.a(yc3Var, utaVar);
+                    r23 r23Var = r23.a;
+                    if (a == r23Var) {
+                        return r23Var;
+                    }
+                } else {
+                    if (i != 1) {
+                        qac.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    blf.b(obj);
+                }
+                return etc.a;
+            }
+        }
+        utaVar = new uta(this, w13Var);
+        Object obj2 = utaVar.a;
+        i = utaVar.c;
+        if (i != 0) {
+        }
+        return etc.a;
     }
 }

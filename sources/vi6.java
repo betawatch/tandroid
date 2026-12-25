@@ -1,32 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vi6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cj6 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.EditText;
 
-    public /* synthetic */ vi6(cj6 cj6Var, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class vi6 extends EditText {
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vi6(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = cj6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cj6 cj6Var = this.b;
-        switch (b) {
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                m31.u(cj6Var.getParentActivity(), xo6.M0(2131745715, null));
-                break;
-            case 1:
-                cj6Var.r.d.requestFocus();
-                cn.I3(cj6Var.r.d);
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
                 break;
             default:
-                cj6Var.r.d.clearFocus();
-                cn.x1(cj6Var.r.d);
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
                 break;
         }
+        return super.onTouchEvent(motionEvent);
     }
 }

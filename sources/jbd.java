@@ -1,35 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class jbd extends AnimatorListenerAdapter {
-    public final /* synthetic */ eg2 a;
-    public final /* synthetic */ hh7 b;
-    public final /* synthetic */ kbd c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jbd implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ycd b;
 
-    public jbd(kbd kbdVar, eg2 eg2Var, hh7 hh7Var) {
-        this.c = kbdVar;
-        this.a = eg2Var;
-        this.b = hh7Var;
+    public /* synthetic */ jbd(ycd ycdVar, byte b) {
+        this.a = b;
+        this.b = ycdVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        hh7 hh7Var = this.b;
-        ArrayList arrayList = hh7Var.a;
-        kbd kbdVar = this.c;
-        arrayList.remove(kbdVar);
-        hh7Var.a();
-        hh7Var.c.invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = kbdVar.g;
-        if (recordCircle != null) {
-            recordCircle.R = false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ycd ycdVar = this.b;
+        switch (b) {
+            case 0:
+                ycdVar.c1(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                ycdVar.T0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ycdVar.m1();
+                break;
         }
     }
 }

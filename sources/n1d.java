@@ -1,15 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public interface n1d {
-    void a(long j);
+import android.content.Context;
+import java.util.List;
 
-    void c(v0d v0dVar);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class n1d implements b0d {
+    public final c0d a;
+    public final Object b = new Object();
+    public final p0c c;
+    public final boolean d;
+    public final long e;
+    public int f;
+    public int g;
+    public final /* synthetic */ o1d h;
 
-    void g(int i, int i2);
+    public n1d(o1d o1dVar, Context context, a0d a0dVar, rq2 rq2Var, ntf ntfVar, List list, p0c p0cVar, long j, boolean z) {
+        this.h = o1dVar;
+        this.c = p0cVar;
+        this.d = z;
+        this.e = j;
+        c0d a = a0dVar.a(context, rq2Var, this, gv3.a, j, z);
+        this.a = a;
+        a.h(list);
+        a.m(ntfVar);
+    }
 
-    void i(long j, boolean z);
+    @Override // b0d
+    public final void a(long j) {
+        this.h.h = j;
+        try {
+            this.h.f.b();
+        } catch (ve4 e) {
+            this.c.accept(e);
+        }
+    }
 
-    void k(float f);
+    public final void b() {
+        boolean z;
+        int i;
+        synchronized (this.b) {
+            int i2 = this.g;
+            if (i2 <= 0 || (i = this.f) >= -1) {
+                z = false;
+            } else {
+                z = true;
+                this.f = i + 1;
+                this.g = i2 - 1;
+            }
+        }
+        if (z) {
+            this.a.k(-3L);
+        }
+    }
+
+    @Override // b0d
+    public final void c(jzc jzcVar) {
+        this.c.accept(ve4.e(jzcVar));
+    }
+
+    @Override // b0d
+    public final void g(int i, int i2) {
+        yyb yybVar;
+        try {
+            yybVar = this.h.f.a(i, i2);
+        } catch (ve4 e) {
+            this.c.accept(e);
+            yybVar = null;
+        }
+        this.a.p(yybVar);
+    }
+
+    @Override // b0d
+    public final void i(long j, boolean z) {
+        if (this.d) {
+            return;
+        }
+        synchronized (this.b) {
+            this.g++;
+        }
+        b();
+    }
+
+    @Override // b0d
+    public final void k(float f) {
+    }
 }

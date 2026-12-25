@@ -2,393 +2,506 @@
 
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.util.SparseArray;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class jb1 extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ lb1 b;
+public final class jb1 extends FrameLayout {
+    public static final /* synthetic */ int H = 0;
+    public final q4b a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public SparseArray n;
+    public SparseArray r;
+    public final jo4 s;
+    public final SparseArray w;
+    public final SparseArray x;
+    public final /* synthetic */ mb1 y;
 
-    public jb1(lb1 lb1Var, Context context) {
-        this.b = lb1Var;
-        this.a = context;
-    }
-
-    public final mb1 a(float f, float f2) {
-        mb1 mb1Var;
-        lb1 lb1Var = this.b;
-        if (lb1Var.n != null) {
-            int i = lb1Var.e;
-            float measuredWidth = lb1Var.getMeasuredWidth() / 7.0f;
-            float M = cn.M(52.0f);
-            int M2 = cn.M(44.0f) / 2;
-            int i2 = 0;
-            for (int i3 = 0; i3 < lb1Var.d; i3++) {
-                float f3 = (measuredWidth / 2.0f) + (i * measuredWidth);
-                float M3 = (M / 2.0f) + (i2 * M) + cn.M(44.0f);
-                float f4 = M2;
-                if (f >= f3 - f4 && f <= f3 + f4 && f2 >= M3 - f4 && f2 <= M3 + f4 && (mb1Var = (mb1) lb1Var.n.get(i3, null)) != null) {
-                    return mb1Var;
-                }
-                i++;
-                if (i >= 7) {
-                    i2++;
-                    i = 0;
-                }
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jb1(mb1 mb1Var, Context context) {
+        super(context);
+        this.y = mb1Var;
+        this.n = new SparseArray();
+        this.r = new SparseArray();
+        this.w = new SparseArray();
+        this.x = new SparseArray();
+        setWillNotDraw(false);
+        q4b q4bVar = new q4b(context);
+        this.a = q4bVar;
+        byte b = 2;
+        byte b2 = 1;
+        if (mb1Var.i0 == 0 && mb1Var.h0) {
+            q4bVar.setOnLongClickListener(new av(this, b2));
+            q4bVar.setOnClickListener(new h6(this, b));
         }
-        return null;
+        int i = d7c.c6;
+        k3a d0 = d7c.d0(d7c.v0(null, i, false), 2, -1);
+        b8c M = f8c.M(i);
+        q4bVar.setBackground(d0);
+        f8c.j(q4bVar, d0, null, M, null);
+        q4bVar.setTextSize(15);
+        q4bVar.setTypeface(cn.o());
+        q4bVar.setGravity(17);
+        f8c.W(q4bVar, d7c.A6, null);
+        addView(q4bVar, eff.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
+        jo4 jo4Var = new jo4(context, new hb1(this, context));
+        this.s = jo4Var;
+        ((GestureDetector) jo4Var.b).setIsLongpressEnabled(mb1Var.i0 == 0);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        final mb1 a;
-        hx5 hx5Var;
-        super.onLongPress(motionEvent);
-        lb1 lb1Var = this.b;
-        ob1 ob1Var = lb1Var.y;
-        if (ob1Var.i0 != 0 || cn.S1() || (a = a(motionEvent.getX(), motionEvent.getY())) == null) {
+    public final void a(int i, int i2, int i3, boolean z, boolean z2) {
+        float f;
+        float f2;
+        final float f3;
+        float f4;
+        final float f5;
+        SparseArray sparseArray = this.w;
+        ValueAnimator valueAnimator = (ValueAnimator) sparseArray.get(i);
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float measuredWidth = getMeasuredWidth() / 7.0f;
+        SparseArray sparseArray2 = this.x;
+        lb1 lb1Var = (lb1) sparseArray2.get(i);
+        float f6 = 0.0f;
+        if (lb1Var != null) {
+            float f7 = lb1Var.a;
+            f2 = lb1Var.b;
+            f3 = lb1Var.c;
+            f = f7;
+        } else {
+            f = (measuredWidth / 2.0f) + (i2 * measuredWidth);
+            f2 = f;
+            f3 = 0.0f;
+        }
+        if (z) {
+            float f8 = measuredWidth / 2.0f;
+            f4 = (i2 * measuredWidth) + f8;
+            float f9 = (measuredWidth * i3) + f8;
+            f6 = 1.0f;
+            f5 = f9;
+        } else {
+            f4 = f;
+            f5 = f2;
+        }
+        final lb1 lb1Var2 = new lb1();
+        lb1Var2.a = f;
+        lb1Var2.b = f2;
+        sparseArray2.put(i, lb1Var2);
+        if (!z2) {
+            lb1Var2.a = f4;
+            lb1Var2.b = f5;
+            lb1Var2.c = f6;
+            invalidate();
             return;
         }
-        final byte b = 0;
-        try {
-            lb1Var.performHapticFeedback(0);
-        } catch (Exception unused) {
-        }
-        Bundle bundle = new Bundle();
-        long j = ob1Var.y;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        bundle.putInt("start_from_date", a.h);
-        bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-        yx1 yx1Var = new yx1(bundle);
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert, 0, ob1Var.getResourceProvider(), ob1Var.getParentActivity());
-        n9c.h(l8c.A8, ob1Var.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
-        final byte b2 = 1;
-        c8 c8Var = new c8(ob1Var.getParentActivity(), true, false);
-        c8Var.k(xo6.M0(2131748704, null), R.drawable.msg_message, null);
-        c8Var.setMinimumWidth(j38.p2);
-        c8Var.setOnClickListener(new View.OnClickListener(this) { // from class: hb1
-            public final /* synthetic */ jb1 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                hx5 hx5Var2;
-                hx5 hx5Var3;
-                hx5 hx5Var4;
-                hx5 hx5Var5;
-                byte b3 = b;
-                mb1 mb1Var = a;
-                jb1 jb1Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ob1 ob1Var2 = jb1Var.b.y;
-                        hx5Var2 = ((e) ob1Var2).parentLayout;
-                        if (hx5Var2 != null) {
-                            hx5Var3 = ((e) ob1Var2).parentLayout;
-                            if (hx5Var3.getFragmentStack().size() >= 3) {
-                                hx5Var4 = ((e) ob1Var2).parentLayout;
-                                List fragmentStack = hx5Var4.getFragmentStack();
-                                hx5Var5 = ((e) ob1Var2).parentLayout;
-                                e eVar = (e) fragmentStack.get(hx5Var5.getFragmentStack().size() - 3);
-                                if (eVar instanceof yx1) {
-                                    cn.h3(new ky0(jb1Var, (yx1) eVar, mb1Var, (byte) 11), 300L);
-                                }
-                            }
-                        }
-                        ob1Var2.finishPreviewFragment();
-                        break;
-                    default:
-                        ob1 ob1Var3 = jb1Var.b.y;
-                        int i = mb1Var.h;
-                        ob1Var3.U = i;
-                        ob1Var3.T = i;
-                        ob1Var3.K = true;
-                        ob1Var3.K0();
-                        ob1Var3.B0();
-                        ob1Var3.finishPreviewFragment();
-                        break;
-                }
+        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
+        duration.setInterpolator(xz3.e);
+        final float f10 = f4;
+        final float f11 = f;
+        final float f12 = f2;
+        final float f13 = f6;
+        duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: eb1
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                float f14 = f10;
+                float f15 = f11;
+                float z3 = pl4.z(f14, f15, floatValue, f15);
+                lb1 lb1Var3 = lb1Var2;
+                lb1Var3.a = z3;
+                float f16 = f5;
+                float f17 = f12;
+                lb1Var3.b = pl4.z(f16, f17, floatValue, f17);
+                float f18 = f13;
+                float f19 = f3;
+                lb1Var3.c = pl4.z(f18, f19, floatValue, f19);
+                jb1.this.invalidate();
             }
         });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-        if (ob1Var.h0) {
-            c8 c8Var2 = new c8(ob1Var.getParentActivity(), false, false);
-            c8Var2.k(xo6.M0(2131745203, null), R.drawable.msg_select, null);
-            c8Var2.setMinimumWidth(j38.p2);
-            c8Var2.setOnClickListener(new View.OnClickListener(this) { // from class: hb1
-                public final /* synthetic */ jb1 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    hx5 hx5Var2;
-                    hx5 hx5Var3;
-                    hx5 hx5Var4;
-                    hx5 hx5Var5;
-                    byte b3 = b2;
-                    mb1 mb1Var = a;
-                    jb1 jb1Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            ob1 ob1Var2 = jb1Var.b.y;
-                            hx5Var2 = ((e) ob1Var2).parentLayout;
-                            if (hx5Var2 != null) {
-                                hx5Var3 = ((e) ob1Var2).parentLayout;
-                                if (hx5Var3.getFragmentStack().size() >= 3) {
-                                    hx5Var4 = ((e) ob1Var2).parentLayout;
-                                    List fragmentStack = hx5Var4.getFragmentStack();
-                                    hx5Var5 = ((e) ob1Var2).parentLayout;
-                                    e eVar = (e) fragmentStack.get(hx5Var5.getFragmentStack().size() - 3);
-                                    if (eVar instanceof yx1) {
-                                        cn.h3(new ky0(jb1Var, (yx1) eVar, mb1Var, (byte) 11), 300L);
-                                    }
-                                }
-                            }
-                            ob1Var2.finishPreviewFragment();
-                            break;
-                        default:
-                            ob1 ob1Var3 = jb1Var.b.y;
-                            int i = mb1Var.h;
-                            ob1Var3.U = i;
-                            ob1Var3.T = i;
-                            ob1Var3.K = true;
-                            ob1Var3.K0();
-                            ob1Var3.B0();
-                            ob1Var3.finishPreviewFragment();
-                            break;
-                    }
-                }
-            });
-            actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var2);
-            c8 c8Var3 = new c8(ob1Var.getParentActivity(), false, true);
-            c8Var3.k(xo6.M0(2131752012, null), R.drawable.msg_delete, null);
-            c8Var3.setMinimumWidth(j38.p2);
-            c8Var3.setOnClickListener(new View.OnClickListener(this) { // from class: ib1
-                public final /* synthetic */ jb1 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    hx5 hx5Var2;
-                    hx5 hx5Var3;
-                    hx5 hx5Var4;
-                    byte b3 = b;
-                    jb1 jb1Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            ob1 ob1Var2 = jb1Var.b.y;
-                            hx5Var2 = ((e) ob1Var2).parentLayout;
-                            if (hx5Var2.getFragmentStack().size() >= 3) {
-                                hx5Var3 = ((e) ob1Var2).parentLayout;
-                                List fragmentStack = hx5Var3.getFragmentStack();
-                                hx5Var4 = ((e) ob1Var2).parentLayout;
-                                e eVar = (e) fragmentStack.get(hx5Var4.getFragmentStack().size() - 3);
-                                if (eVar instanceof yx1) {
-                                    el.q(ob1Var2, 1, ob1Var2.getMessagesController().a2(Long.valueOf(ob1Var2.y)), null, false, new bm2(jb1Var, (yx1) eVar, (byte) 12), null);
-                                }
-                            }
-                            ob1Var2.finishPreviewFragment();
-                            break;
-                        default:
-                            jb1Var.b.y.finishPreviewFragment();
-                            break;
-                    }
-                }
-            });
-            actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var3);
-        }
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-        ob1Var.w = new wb((byte) 4, this.a, this);
-        ob1Var.w.setOnClickListener(new View.OnClickListener(this) { // from class: ib1
-            public final /* synthetic */ jb1 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                hx5 hx5Var2;
-                hx5 hx5Var3;
-                hx5 hx5Var4;
-                byte b3 = b2;
-                jb1 jb1Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ob1 ob1Var2 = jb1Var.b.y;
-                        hx5Var2 = ((e) ob1Var2).parentLayout;
-                        if (hx5Var2.getFragmentStack().size() >= 3) {
-                            hx5Var3 = ((e) ob1Var2).parentLayout;
-                            List fragmentStack = hx5Var3.getFragmentStack();
-                            hx5Var4 = ((e) ob1Var2).parentLayout;
-                            e eVar = (e) fragmentStack.get(hx5Var4.getFragmentStack().size() - 3);
-                            if (eVar instanceof yx1) {
-                                el.q(ob1Var2, 1, ob1Var2.getMessagesController().a2(Long.valueOf(ob1Var2.y)), null, false, new bm2(jb1Var, (yx1) eVar, (byte) 12), null);
-                            }
-                        }
-                        ob1Var2.finishPreviewFragment();
-                        break;
-                    default:
-                        jb1Var.b.y.finishPreviewFragment();
-                        break;
-                }
-            }
-        });
-        ob1Var.w.setVisibility(8);
-        ob1Var.w.setFitsSystemWindows(true);
-        hx5Var = ((e) ob1Var).parentLayout;
-        hx5Var.getOverlayContainerView().addView(ob1Var.w, mgf.c(-1.0f, -1));
-        ob1Var.G0();
-        ob1Var.presentFragmentAsPreviewWithMenu(yx1Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
+        duration.addListener(new ib1(this, lb1Var2, f10, f5, f13, i, z));
+        duration.start();
+        sparseArray.put(i, duration);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        hx5 hx5Var;
-        hx5 hx5Var2;
-        hx5 hx5Var3;
-        hx5 hx5Var4;
-        hx5 hx5Var5;
-        mb1 a;
-        fi7 fi7Var;
-        r39 r39Var;
-        lb1 lb1Var = this.b;
-        ob1 ob1Var = lb1Var.y;
-        hx5Var = ((e) ob1Var).parentLayout;
-        if (hx5Var != null) {
-            if (((ob1Var.i0 == 1 && lb1Var.n != null) || ob1Var.j0 != null) && (a = a(motionEvent.getX(), motionEvent.getY())) != null && (fi7Var = a.a) != null && (r39Var = ob1Var.Q) != null) {
-                if (ob1Var.j0 != null) {
-                    lwb orCreateStoryViewer = ob1Var.getOrCreateStoryViewer();
-                    Context context = lb1Var.getContext();
-                    fi7 fi7Var2 = a.a;
-                    TL_stories.StoryItem storyItem = fi7Var2.l;
-                    int i1 = fi7Var2.i1();
-                    mpb mpbVar = ob1Var.j0;
-                    fxd fxdVar = ob1Var.k0;
-                    orCreateStoryViewer.h = hwc.w0;
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(Long.valueOf(mpbVar.d));
-                    orCreateStoryViewer.S0 = i1;
-                    orCreateStoryViewer.K(context, storyItem, arrayList, 0, mpbVar, null, fxdVar, true);
-                } else {
-                    int i12 = fi7Var.i1();
-                    int i = a.c;
-                    a2b a2bVar = (a2b) r39Var.b;
-                    p1b[] p1bVarArr = a2bVar.i1;
-                    int i2 = -1;
-                    for (int i3 = 0; i3 < p1bVarArr[0].a.size(); i3++) {
-                        if (((fi7) p1bVarArr[0].a.get(i3)).i1() == i12) {
-                            i2 = i3;
-                        }
-                    }
-                    w0b Q = a2bVar.Q(0);
-                    if (i2 < 0 || Q == null) {
-                        a2bVar.B0(0, i12, i, true);
-                    } else {
-                        a2bVar.w();
-                        Q.s.g1(i2, 0);
-                    }
-                    if (Q != null) {
-                        Q.K = i12;
-                        Q.L = false;
-                    }
-                    ob1Var.finishFragment();
+    public final void b(float f) {
+        if (this.n != null) {
+            for (int i = 0; i < this.d; i++) {
+                kb1 kb1Var = (kb1) this.n.get(i, null);
+                if (kb1Var != null) {
+                    float f2 = kb1Var.m;
+                    kb1Var.l = pl4.z(kb1Var.n, f2, f, f2);
+                    float f3 = kb1Var.j;
+                    kb1Var.i = pl4.z(kb1Var.k, f3, f, f3);
                 }
             }
-            if (lb1Var.n != null) {
-                if (ob1Var.K) {
-                    mb1 a2 = a(motionEvent.getX(), motionEvent.getY());
-                    if (a2 != null) {
-                        ValueAnimator valueAnimator = ob1Var.V;
-                        if (valueAnimator != null) {
-                            valueAnimator.cancel();
-                            ob1Var.V = null;
-                        }
-                        int i4 = ob1Var.T;
-                        if (i4 == 0 && ob1Var.U == 0) {
-                            int i5 = a2.h;
-                            ob1Var.U = i5;
-                            ob1Var.T = i5;
-                        } else {
-                            int i6 = a2.h;
-                            int i7 = ob1Var.U;
-                            if (i4 == i6) {
-                                if (i7 == i6) {
-                                    ob1Var.U = 0;
-                                    ob1Var.T = 0;
-                                } else {
-                                    ob1Var.T = i7;
-                                }
-                            } else if (i7 == i6) {
-                                ob1Var.U = i4;
-                            } else if (i4 != i7) {
-                                ob1Var.U = i6;
-                                ob1Var.T = i6;
-                            } else if (i6 > i7) {
-                                ob1Var.U = i6;
-                            } else {
-                                ob1Var.T = i6;
-                            }
-                        }
-                        ob1Var.K0();
-                        ob1Var.B0();
-                        return false;
-                    }
-                } else {
-                    mb1 a3 = a(motionEvent.getX(), motionEvent.getY());
-                    if (a3 != null) {
-                        hx5Var2 = ((e) ob1Var).parentLayout;
-                        if (hx5Var2 != null) {
-                            hx5Var3 = ((e) ob1Var).parentLayout;
-                            if (hx5Var3.getFragmentStack().size() >= 2) {
-                                hx5Var4 = ((e) ob1Var).parentLayout;
-                                List fragmentStack = hx5Var4.getFragmentStack();
-                                hx5Var5 = ((e) ob1Var).parentLayout;
-                                e eVar = (e) fragmentStack.get(hx5Var5.getFragmentStack().size() - 2);
-                                if (eVar instanceof yx1) {
-                                    ob1Var.finishFragment();
-                                    ((yx1) eVar).s8(a3.h);
-                                    return false;
-                                }
-                            }
-                        }
-                    }
-                    if (a3 != null && ob1Var.R != null) {
-                        ob1Var.finishFragment();
-                        ob1Var.R.s8(a3.h);
+        }
+        invalidate();
+    }
+
+    public final void c(int i, int i2) {
+        if (this.n != null) {
+            for (int i3 = 0; i3 < this.d; i3++) {
+                kb1 kb1Var = (kb1) this.n.get(i3, null);
+                if (kb1Var != null) {
+                    kb1Var.m = kb1Var.l;
+                    int i4 = kb1Var.h;
+                    kb1Var.n = (i4 < i || i4 > i2) ? 0.0f : 1.0f;
+                    kb1Var.j = kb1Var.i;
+                    if (i4 == i || i4 == i2) {
+                        kb1Var.k = 1.0f;
+                    } else {
+                        kb1Var.k = 0.0f;
                     }
                 }
             }
         }
-        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.r != null) {
+            for (int i = 0; i < this.r.size(); i++) {
+                ((ImageReceiver) this.r.valueAt(i)).H();
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.r != null) {
+            for (int i = 0; i < this.r.size(); i++) {
+                ((ImageReceiver) this.r.valueAt(i)).J();
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:49:0x016e  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x018e  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x02de  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x01fc  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        int i;
+        mb1 mb1Var;
+        Paint paint;
+        float f;
+        int i2;
+        int i3;
+        int i4;
+        float f2;
+        float f3;
+        float f4;
+        Paint paint2;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        int i5;
+        int i6;
+        float f9;
+        Path path;
+        Path path2;
+        Path path3;
+        int i7;
+        jb1 jb1Var = this;
+        Canvas canvas2 = canvas;
+        mb1 mb1Var2 = jb1Var.y;
+        Paint paint3 = mb1Var2.x;
+        z7b z7bVar = mb1Var2.q0;
+        Paint paint4 = mb1Var2.r;
+        TextPaint textPaint = mb1Var2.e;
+        Paint paint5 = mb1Var2.s;
+        TextPaint textPaint2 = mb1Var2.d;
+        super.onDraw(canvas);
+        int i8 = jb1Var.e;
+        float measuredWidth = jb1Var.getMeasuredWidth() / 7.0f;
+        float M = cn.M(52.0f);
+        int M2 = cn.M(44.0f);
+        int i9 = 0;
+        while (true) {
+            i = i8;
+            if (i9 >= Math.ceil((jb1Var.e + jb1Var.d) / 7.0f)) {
+                break;
+            }
+            float M3 = (M / 2.0f) + (i9 * M) + cn.M(44.0f);
+            lb1 lb1Var = (lb1) jb1Var.x.get(i9);
+            if (lb1Var != null) {
+                paint5.setColor(d7c.v0(null, d7c.Of, false));
+                paint5.setAlpha((int) (lb1Var.c * 40.8f));
+                RectF rectF = cn.P;
+                float f10 = M2 / 2.0f;
+                i7 = M2;
+                rectF.set(lb1Var.a - f10, M3 - f10, lb1Var.b + f10, M3 + f10);
+                float M4 = cn.M(32.0f);
+                canvas2.drawRoundRect(rectF, M4, M4, paint5);
+            } else {
+                i7 = M2;
+            }
+            i9++;
+            i8 = i;
+            M2 = i7;
+        }
+        int i10 = i;
+        int i11 = 0;
+        int i12 = 0;
+        while (i11 < jb1Var.d) {
+            float f11 = (i10 * measuredWidth) + (measuredWidth / 2.0f);
+            float M5 = (M / 2.0f) + (i12 * M) + cn.M(44.0f);
+            int i13 = i10;
+            int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+            SparseArray sparseArray = jb1Var.n;
+            int i14 = i12;
+            kb1 kb1Var = sparseArray != null ? (kb1) sparseArray.get(i11, null) : null;
+            int i15 = jb1Var.h;
+            int i16 = i11 + 1;
+            if (currentTimeMillis < (i16 * 86400) + i15 || ((i4 = mb1Var2.g0) > 0 && i4 > ((i11 + 2) * 86400) + i15)) {
+                mb1Var = mb1Var2;
+                paint = paint5;
+                f = M;
+                i2 = 0;
+                int alpha = textPaint2.getAlpha();
+                textPaint2.setAlpha((int) (alpha * 0.3f));
+                canvas2.drawText(Integer.toString(i16), f11, cn.M(5.0f) + M5, textPaint2);
+                textPaint2.setAlpha(alpha);
+            } else {
+                if (kb1Var == null) {
+                    f2 = f11;
+                    mb1Var = mb1Var2;
+                    paint = paint5;
+                    f = M;
+                    f3 = M5;
+                } else if (kb1Var.g) {
+                    if (jb1Var.r.get(i11) != null) {
+                        float f12 = 0.0f;
+                        if (mb1Var2.J && !kb1Var.f) {
+                            kb1Var.d = 0.0f;
+                            f12 = 0.0f;
+                            kb1Var.e = Math.max(0.0f, ((jb1Var.getY() + M5) / mb1Var2.b.getMeasuredHeight()) * 150.0f);
+                        }
+                        float f13 = kb1Var.e;
+                        if (f13 > f12) {
+                            float f14 = f13 - 16.0f;
+                            kb1Var.e = f14;
+                            if (f14 < f12) {
+                                kb1Var.e = f12;
+                            } else {
+                                jb1Var.invalidate();
+                            }
+                        }
+                        if (kb1Var.e >= f12) {
+                            float f15 = kb1Var.d;
+                            if (f15 != 1.0f) {
+                                float f16 = f15 + 0.07272727f;
+                                kb1Var.d = f16;
+                                if (f16 > 1.0f) {
+                                    f7 = 1.0f;
+                                    kb1Var.d = 1.0f;
+                                } else {
+                                    f7 = 1.0f;
+                                    jb1Var.invalidate();
+                                }
+                                f8 = kb1Var.d;
+                                if (f8 != f7) {
+                                    canvas2.save();
+                                    float f17 = (0.2f * f8) + 0.8f;
+                                    canvas2.scale(f17, f17, f11, M5);
+                                }
+                                int i17 = i11;
+                                int M6 = (int) (cn.M(7.0f) * kb1Var.l);
+                                if (kb1Var.i < 0.01f) {
+                                    mb1Var = mb1Var2;
+                                    paint5.setColor(d7c.v0(null, d7c.X5, false));
+                                    paint5.setAlpha((int) (kb1Var.i * 255.0f));
+                                    canvas2.drawCircle(f11, M5, cn.M(44.0f) / 2.0f, paint5);
+                                    paint4.setColor(d7c.v0(null, d7c.Of, false));
+                                    RectF rectF2 = cn.P;
+                                    rectF2.set(f11 - (cn.M(44.0f) / 2.0f), M5 - (cn.M(44.0f) / 2.0f), (cn.M(44.0f) / 2.0f) + f11, (cn.M(44.0f) / 2.0f) + M5);
+                                    i6 = i17;
+                                    i5 = M6;
+                                    f9 = f8;
+                                    f = M;
+                                    f4 = f11;
+                                    f5 = M5;
+                                    paint2 = paint5;
+                                    canvas2 = canvas;
+                                    canvas2.drawArc(rectF2, -90.0f, kb1Var.i * 360.0f, false, paint4);
+                                } else {
+                                    i5 = M6;
+                                    mb1Var = mb1Var2;
+                                    paint2 = paint5;
+                                    f = M;
+                                    i6 = i17;
+                                    f5 = M5;
+                                    f9 = f8;
+                                    f4 = f11;
+                                }
+                                ((ImageReceiver) jb1Var.r.get(i6)).setAlpha(kb1Var.d);
+                                ((ImageReceiver) jb1Var.r.get(i6)).h0(f4 - ((cn.M(44.0f) - i5) / 2.0f), f5 - ((cn.M(44.0f) - i5) / 2.0f), cn.M(44.0f) - i5, cn.M(44.0f) - i5);
+                                ((ImageReceiver) jb1Var.r.get(i6)).g(canvas2);
+                                if (jb1Var.n.get(i6) != null && ((kb1) jb1Var.n.get(i6)).a != null && ((kb1) jb1Var.n.get(i6)).a.C2()) {
+                                    float M7 = (cn.M(44.0f) - i5) / 2.0f;
+                                    path = mb1Var.p0;
+                                    path.rewind();
+                                    path2 = mb1Var.p0;
+                                    path2.addCircle(f4, f5, M7, Path.Direction.CW);
+                                    canvas2.save();
+                                    path3 = mb1Var.p0;
+                                    canvas2.clipPath(path3);
+                                    z7bVar.h(mr2.p(-1, (int) (82.875f * kb1Var.d)));
+                                    z7bVar.setBounds((int) (f4 - M7), (int) (f5 - M7), (int) (f4 + M7), (int) (M7 + f5));
+                                    z7bVar.draw(canvas2);
+                                    jb1Var.invalidate();
+                                    canvas2.restore();
+                                }
+                                paint3.setColor(mr2.p(-16777216, (int) (kb1Var.d * 80.0f)));
+                                canvas2.drawCircle(f4, f5, (cn.M(44.0f) - i5) / 2.0f, paint3);
+                                kb1Var.f = true;
+                                if (f8 != f7) {
+                                    canvas2.restore();
+                                }
+                                f6 = f9;
+                            }
+                        }
+                        f7 = 1.0f;
+                        f8 = kb1Var.d;
+                        if (f8 != f7) {
+                        }
+                        int i172 = i11;
+                        int M62 = (int) (cn.M(7.0f) * kb1Var.l);
+                        if (kb1Var.i < 0.01f) {
+                        }
+                        ((ImageReceiver) jb1Var.r.get(i6)).setAlpha(kb1Var.d);
+                        ((ImageReceiver) jb1Var.r.get(i6)).h0(f4 - ((cn.M(44.0f) - i5) / 2.0f), f5 - ((cn.M(44.0f) - i5) / 2.0f), cn.M(44.0f) - i5, cn.M(44.0f) - i5);
+                        ((ImageReceiver) jb1Var.r.get(i6)).g(canvas2);
+                        if (jb1Var.n.get(i6) != null) {
+                            float M72 = (cn.M(44.0f) - i5) / 2.0f;
+                            path = mb1Var.p0;
+                            path.rewind();
+                            path2 = mb1Var.p0;
+                            path2.addCircle(f4, f5, M72, Path.Direction.CW);
+                            canvas2.save();
+                            path3 = mb1Var.p0;
+                            canvas2.clipPath(path3);
+                            z7bVar.h(mr2.p(-1, (int) (82.875f * kb1Var.d)));
+                            z7bVar.setBounds((int) (f4 - M72), (int) (f5 - M72), (int) (f4 + M72), (int) (M72 + f5));
+                            z7bVar.draw(canvas2);
+                            jb1Var.invalidate();
+                            canvas2.restore();
+                        }
+                        paint3.setColor(mr2.p(-16777216, (int) (kb1Var.d * 80.0f)));
+                        canvas2.drawCircle(f4, f5, (cn.M(44.0f) - i5) / 2.0f, paint3);
+                        kb1Var.f = true;
+                        if (f8 != f7) {
+                        }
+                        f6 = f9;
+                    } else {
+                        f4 = f11;
+                        mb1Var = mb1Var2;
+                        paint2 = paint5;
+                        f = M;
+                        f5 = M5;
+                        f6 = 1.0f;
+                    }
+                    if (f6 != 1.0f) {
+                        int alpha2 = textPaint2.getAlpha();
+                        textPaint2.setAlpha((int) ((1.0f - f6) * alpha2));
+                        canvas2.drawText(Integer.toString(i16), f4, f5 + cn.M(5.0f), textPaint2);
+                        textPaint2.setAlpha(alpha2);
+                        int alpha3 = textPaint2.getAlpha();
+                        textPaint.setAlpha((int) (alpha3 * f6));
+                        canvas2.drawText(Integer.toString(i16), f4, f5 + cn.M(5.0f), textPaint);
+                        textPaint.setAlpha(alpha3);
+                    } else {
+                        canvas2.drawText(Integer.toString(i16), f4, f5 + cn.M(5.0f), textPaint);
+                    }
+                    paint = paint2;
+                    i2 = 0;
+                } else {
+                    f2 = f11;
+                    mb1Var = mb1Var2;
+                    Paint paint6 = paint5;
+                    f = M;
+                    f3 = M5;
+                    if (kb1Var.i >= 0.01f) {
+                        paint = paint6;
+                        paint.setColor(d7c.v0(null, d7c.X5, false));
+                        paint.setAlpha((int) (kb1Var.i * 255.0f));
+                        canvas2.drawCircle(f2, f3, cn.M(44.0f) / 2.0f, paint);
+                        int i18 = d7c.Of;
+                        paint4.setColor(d7c.v0(null, i18, false));
+                        RectF rectF3 = cn.P;
+                        rectF3.set(f2 - (cn.M(44.0f) / 2.0f), f3 - (cn.M(44.0f) / 2.0f), (cn.M(44.0f) / 2.0f) + f2, (cn.M(44.0f) / 2.0f) + f3);
+                        canvas2.drawArc(rectF3, -90.0f, kb1Var.i * 360.0f, false, paint4);
+                        int M8 = (int) (cn.M(7.0f) * kb1Var.i);
+                        i2 = 0;
+                        paint.setColor(d7c.v0(null, i18, false));
+                        paint.setAlpha((int) (kb1Var.i * 255.0f));
+                        canvas2.drawCircle(f2, f3, (cn.M(44.0f) - M8) / 2.0f, paint);
+                        float f18 = kb1Var.i;
+                        if (f18 != 1.0f) {
+                            int alpha4 = textPaint2.getAlpha();
+                            textPaint2.setAlpha((int) ((1.0f - f18) * alpha4));
+                            canvas2.drawText(Integer.toString(i16), f2, cn.M(5.0f) + f3, textPaint2);
+                            textPaint2.setAlpha(alpha4);
+                            int alpha5 = textPaint2.getAlpha();
+                            textPaint.setAlpha((int) (alpha5 * f18));
+                            canvas2.drawText(Integer.toString(i16), f2, cn.M(5.0f) + f3, textPaint);
+                            textPaint.setAlpha(alpha5);
+                        } else {
+                            canvas2.drawText(Integer.toString(i16), f2, f3 + cn.M(5.0f), textPaint);
+                        }
+                    } else {
+                        paint = paint6;
+                    }
+                }
+                i2 = 0;
+                canvas2.drawText(Integer.toString(i16), f2, f3 + cn.M(5.0f), textPaint2);
+            }
+            i10 = i13 + 1;
+            if (i10 >= 7) {
+                i3 = i14 + 1;
+                i10 = i2;
+            } else {
+                i3 = i14;
+            }
+            paint5 = paint;
+            mb1Var2 = mb1Var;
+            i11 = i16;
+            M = f;
+            i12 = i3;
+            jb1Var = this;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M((this.f * 52) + 44), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return ((GestureDetector) this.s.b).onTouchEvent(motionEvent);
     }
 }

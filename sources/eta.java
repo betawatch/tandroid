@@ -1,27 +1,21 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class eta {
-    public static final eta a;
-    public static final eta b;
-    public static final /* synthetic */ eta[] c;
+    public final z50 a;
+    public final c30 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-    static {
-        eta etaVar = new eta("CRASHLYTICS", 0);
-        a = etaVar;
-        eta etaVar2 = new eta("PERFORMANCE", 1);
-        b = etaVar2;
-        c = new eta[]{etaVar, etaVar2, new eta("MATT_SAYS_HI", 2)};
-    }
-
-    public static eta valueOf(String str) {
-        return (eta) Enum.valueOf(eta.class, str);
-    }
-
-    public static eta[] values() {
-        return (eta[]) c.clone();
+    public eta(long j, z50 z50Var, c30 c30Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = z50Var;
+        this.b = c30Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

@@ -1,72 +1,21 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class e4d {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
-        }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class e4d extends n4d {
+    public final /* synthetic */ o4d y0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e4d(o4d o4dVar, Context context, boolean z, int i, z6c z6cVar) {
+        super(i, z6cVar, context, z);
+        this.y0 = o4dVar;
     }
 
-    public static rqd b(View view, rqd rqdVar, Rect rect) {
-        WindowInsets g = rqdVar.g();
-        if (g != null) {
-            return rqd.h(view, view.computeSystemWindowInsets(g, rect));
-        }
-        rect.setEmpty();
-        return rqdVar;
-    }
-
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, x78 x78Var) {
-        d4d d4dVar = x78Var != null ? new d4d(view, x78Var) : null;
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(R.id.tag_on_apply_window_listener, d4dVar);
-        }
-        if (view.getTag(R.id.tag_compat_insets_dispatch) != null) {
-            return;
-        }
-        if (d4dVar != null) {
-            view.setOnApplyWindowInsetsListener(d4dVar);
-        } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback));
-        }
-    }
-
-    public static void j(View view) {
-        view.stopNestedScroll();
+    @Override // n4d
+    public final void g(float f, int i, int i2) {
+        super.g(f, i, i2);
+        this.y0.z(f <= 0.5f ? i : i2, i < i2);
     }
 }

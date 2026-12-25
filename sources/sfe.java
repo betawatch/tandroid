@@ -1,42 +1,19 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class sfe extends yb5 {
-    @Override // dj0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class sfe implements k68 {
+    public static final sfe a = new sfe();
+
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        return queryLocalInterface instanceof tle ? (tle) queryLocalInterface : new tle(iBinder);
-    }
-
-    @Override // dj0
-    public final pg4[] f() {
-        return cde.b;
-    }
-
-    @Override // dj0
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override // dj0
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override // dj0
-    public final boolean x() {
-        return true;
+        throw null;
     }
 }

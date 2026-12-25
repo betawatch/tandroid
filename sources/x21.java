@@ -1,26 +1,13 @@
 // default package
 
-import j$.util.function.BiFunction$-CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x21 implements BiFunction {
-    public final /* synthetic */ byte a;
+public final class x21 {
+    public final byte[] a;
+    public final int b;
 
-    public final /* synthetic */ BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$-CC.$default$andThen(this, function);
-    }
-
-    @Override // java.util.function.BiFunction
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
-        }
+    public x21(int i, byte[] bArr) {
+        this.a = bArr;
+        this.b = i;
     }
 }

@@ -1,42 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final class odb {
-    public final byte a;
-    public final byte b;
-    public float c;
+    public final float a;
+    public final t3c b;
+    public final t3c c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public odb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public odb(float f, String str, CharSequence charSequence) {
+        this.b = new t3c(str, 12.0f, null);
+        this.c = new t3c(charSequence, 12.0f, cn.o());
+        this.a = (a() / 2.0f) + f;
     }
 
-    public final float a(int i) {
-        byte b = this.b;
-        byte b2 = this.a;
-        if (b == i) {
-            if (b2 == i) {
-                return 1.0f;
-            }
-            return this.c;
-        }
-        if (b2 == i) {
-            return 1.0f - this.c;
-        }
-        return 0.0f;
-    }
-
-    public final boolean b(int i) {
-        return this.a == i || this.b == i;
-    }
-
-    public final boolean c(int i) {
-        return this.b == i;
-    }
-
-    public final boolean d(int i) {
-        return this.b == i;
+    public final float a() {
+        return Math.max(this.b.h(), this.c.h());
     }
 }

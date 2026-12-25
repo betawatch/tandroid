@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class gh0 extends ji0 {
     @Override // ji0
@@ -30,14 +30,14 @@ public final class gh0 extends ji0 {
         float f6;
         int i3;
         Canvas canvas2 = canvas;
-        un1 un1Var = this.l0;
-        if (un1Var == null) {
+        sn1 sn1Var = this.l0;
+        if (sn1Var == null) {
             return;
         }
         float f7 = this.J0;
-        ao1 ao1Var = this.k0;
-        float f8 = ao1Var.l;
-        float f9 = ao1Var.k;
+        yn1 yn1Var = this.k0;
+        float f8 = yn1Var.l;
+        float f9 = yn1Var.k;
         float f10 = f7 / (f8 - f9);
         float f11 = (f9 * f10) - ji0.o1;
         int i4 = 1;
@@ -45,8 +45,8 @@ public final class gh0 extends ji0 {
         int i6 = 0;
         int i7 = i5 < 0 ? 0 : i5;
         int i8 = this.K + 1;
-        if (i8 > ((tn1) un1Var.d.get(0)).a.length - 1) {
-            i8 = ((tn1) this.l0.d.get(0)).a.length - 1;
+        if (i8 > ((rn1) sn1Var.d.get(0)).a.length - 1) {
+            i8 = ((rn1) this.l0.d.get(0)).a.length - 1;
         }
         int i9 = i8;
         canvas2.save();
@@ -60,14 +60,14 @@ public final class gh0 extends ji0 {
         if (b == 2) {
             this.j0 = true;
             this.z0 = 0.0f;
-            doc docVar = this.D0;
-            float f15 = docVar.f;
+            vmc vmcVar = this.D0;
+            float f15 = vmcVar.f;
             f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, docVar.d, docVar.e);
+            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, vmcVar.d, vmcVar.e);
         } else if (b == 1) {
-            doc docVar2 = this.D0;
-            f2 = docVar2.f;
-            canvas2.scale(f2, 1.0f, docVar2.d, docVar2.e);
+            vmc vmcVar2 = this.D0;
+            f2 = vmcVar2.f;
+            canvas2.scale(f2, 1.0f, vmcVar2.d, vmcVar2.e);
         } else {
             f = 1.0f;
             i = 0;
@@ -126,11 +126,11 @@ public final class gh0 extends ji0 {
                     Paint paint3 = (i12 != 0 || this.j0) ? paint : paint2;
                     paint3.setStrokeWidth(f17);
                     if (i12 != 0) {
-                        paint.setColor(or2.f(f16 - this.z0, hh0Var.m, hh0Var.s));
+                        paint.setColor(mr2.f(f16 - this.z0, hh0Var.m, hh0Var.s));
                     }
                     if (this.j0) {
                         f6 = 0.0f;
-                        paint.setColor(or2.f(0.0f, hh0Var.m, hh0Var.s));
+                        paint.setColor(mr2.f(0.0f, hh0Var.m, hh0Var.s));
                     } else {
                         f6 = 0.0f;
                     }
@@ -142,7 +142,7 @@ public final class gh0 extends ji0 {
                         paint2.setStrokeWidth(f17);
                         paint2.setAlpha(i16);
                         canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(j38.d4);
+                        paint2.setAlpha(v28.d4);
                     }
                 } else {
                     i2 = i;
@@ -200,8 +200,8 @@ public final class gh0 extends ji0 {
                 super.onDraw(canvas);
                 return;
             } else {
-                l(canvas, (xn1) arrayList.get(i2));
-                p(canvas, (xn1) arrayList.get(this.r0));
+                l(canvas, (vn1) arrayList.get(i2));
+                p(canvas, (vn1) arrayList.get(this.r0));
                 i = this.r0 + 1;
             }
         }

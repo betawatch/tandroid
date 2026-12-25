@@ -1,6 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class o6g {
+public final class o6g extends pqd {
+    public final w6g Z(m68 m68Var, i6g i6gVar) {
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = e8e.a;
+        obtain.writeStrongBinder(m68Var);
+        obtain.writeInt(1);
+        i6gVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 3);
+        w6g createFromParcel = T.readInt() == 0 ? null : w6g.CREATOR.createFromParcel(T);
+        T.recycle();
+        return createFromParcel;
+    }
 }

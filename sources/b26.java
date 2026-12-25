@@ -1,36 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class b26 extends b16 {
-    public final /* synthetic */ k16 c;
+public final class b26 extends fm2 {
+    public final m61 s;
+    public la7 w;
+    public long x;
+    public volatile boolean y;
 
-    public b26(k16 k16Var) {
-        this.c = k16Var;
+    public b26(kc3 kc3Var, qc3 qc3Var, gx4 gx4Var, int i, Object obj, m61 m61Var) {
+        super(kc3Var, qc3Var, 2, gx4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
+        this.s = m61Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        k16 k16Var = this.c;
-        switch (k16Var.d) {
-            case 0:
-                v68 v68Var = ((fr9) k16Var.e).e;
-                alf.j(i, v68Var.c);
-                return new u68(v68Var, i);
-            default:
-                v68 v68Var2 = ((fr9) k16Var.e).e;
-                alf.j(i, v68Var2.c);
-                return v68Var2.a[i];
+    @Override // tn6
+    public final void a() {
+        if (this.x == 0) {
+            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
+        }
+        try {
+            qc3 b = this.b.b(this.x);
+            rkb rkbVar = this.r;
+            vg3 vg3Var = new vg3(rkbVar, b.e, rkbVar.open(b));
+            while (!this.y) {
+                try {
+                    int b2 = this.s.a.b(vg3Var, m61.s);
+                    boolean z = false;
+                    tjf.q(b2 != 1);
+                    if (b2 == 0) {
+                        z = true;
+                    }
+                    if (!z) {
+                        break;
+                    }
+                } finally {
+                    this.x = vg3Var.d - this.b.e;
+                    this.s.a();
+                }
+            }
+        } finally {
+            w4f.a(this.r);
         }
     }
 
-    @Override // w06
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
+    @Override // tn6
+    public final void i() {
+        this.y = true;
     }
 }

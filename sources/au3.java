@@ -1,183 +1,259 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.icu.util.ULocale;
-import android.os.Build;
-import android.os.LocaleList;
-import android.provider.Settings;
-import android.text.TextUtils;
-import android.view.inputmethod.InputMethodInfo;
-import android.view.inputmethod.InputMethodManager;
-import android.view.inputmethod.InputMethodSubtype;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class au3 {
-    public static final HashMap a = new HashMap();
+public final /* synthetic */ class au3 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public static void a(LinkedHashMap linkedHashMap, Locale locale) {
-        if (locale != null) {
-            String language = locale.getLanguage();
-            if (TextUtils.isEmpty(language) || "und".equals(language) || linkedHashMap.containsKey(language)) {
+    public /* synthetic */ au3(cu3 cu3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = cu3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d9  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00e5  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ea  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        TL_stories.StoryItem storyItem;
+        SQLiteDatabase sQLiteDatabase;
+        StringBuilder sb;
+        SQLiteCursor queryFinalized;
+        Throwable th;
+        byte b = this.a;
+        r3 = null;
+        r3 = null;
+        r3 = null;
+        r3 = null;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        cpb a = null;
+        long j = this.c;
+        int i = this.b;
+        boolean z = this.d;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                cu3 cu3Var = (cu3) obj2;
+                float[] fArr = (float[]) obj;
+                ExecutorService executorService = DictationLid.a;
+                cu3Var.d(i, j, z ? fArr : null);
                 return;
-            }
-            String country = locale.getCountry();
-            if (TextUtils.isEmpty(country) && Build.VERSION.SDK_INT >= 24) {
-                country = ULocale.addLikelySubtags(a3.a(language)).getCountry();
-            }
-            if (country == null) {
-                country = "";
-            }
-            linkedHashMap.put(language, new Locale(language, country).toLanguageTag());
-        }
-    }
-
-    public static void b(LinkedHashMap linkedHashMap) {
-        try {
-            uo6 uo6Var = xo6.D0().B;
-            if (uo6Var != null && !TextUtils.isEmpty(uo6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(uo6Var.c.replace('_', '-')));
-            }
-            a(linkedHashMap, xo6.D0().y);
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    public static void c(LinkedHashMap linkedHashMap, Context context) {
-        try {
-            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService("input_method");
-            if (inputMethodManager != null) {
-                a(linkedHashMap, j(inputMethodManager.getCurrentInputMethodSubtype()));
-                String string = Settings.Secure.getString(context.getContentResolver(), "default_input_method");
-                for (InputMethodInfo inputMethodInfo : inputMethodManager.getEnabledInputMethodList()) {
-                    if (TextUtils.equals(inputMethodInfo.getId(), string)) {
-                        Iterator<InputMethodSubtype> it = inputMethodManager.getEnabledInputMethodSubtypeList(inputMethodInfo, true).iterator();
-                        while (it.hasNext()) {
-                            a(linkedHashMap, j(it.next()));
+            case 1:
+                LaunchActivity launchActivity = (LaunchActivity) obj2;
+                TLObject tLObject = (TLObject) obj;
+                String str = LaunchActivity.I1;
+                if (tLObject instanceof TL_stories.TL_stories_stories) {
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= tL_stories_stories.stories.size()) {
+                            storyItem = null;
+                        } else if (tL_stories_stories.stories.get(i2).id == i) {
+                            storyItem = tL_stories_stories.stories.get(i2);
+                        } else {
+                            i2++;
                         }
                     }
-                }
-            }
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    public static void d(LinkedHashMap linkedHashMap, int i) {
-        TLRPC.User f;
-        ad1 e;
-        ArrayList arrayList;
-        try {
-            if (!hwc.q(i) || (f = hwc.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = ao8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
-                return;
-            }
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                String str = (String) obj;
-                if (!TextUtils.isEmpty(str)) {
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        ULocale addLikelySubtags = ULocale.addLikelySubtags(new ULocale("und-" + str));
-                        if (!TextUtils.isEmpty(addLikelySubtags.getLanguage()) && !"und".equals(addLikelySubtags.getLanguage())) {
-                            a(linkedHashMap, new Locale(addLikelySubtags.getLanguage(), str));
-                        }
-                    } else {
-                        Locale[] availableLocales = Locale.getAvailableLocales();
-                        int length = availableLocales.length;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 < length) {
-                                Locale locale = availableLocales[i3];
-                                if (str.equalsIgnoreCase(locale.getCountry())) {
-                                    a(linkedHashMap, locale);
-                                    break;
+                    if (storyItem != null) {
+                        storyItem.dialogId = j;
+                        e R = LaunchActivity.R();
+                        if (R != null) {
+                            if (R instanceof eq3) {
+                                try {
+                                    a = cpb.a(((eq3) R).I0.h);
+                                } catch (Exception unused) {
                                 }
-                                i3++;
                             }
+                            cpb cpbVar = a;
+                            R.getOrCreateStoryViewer().z();
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(Long.valueOf(j));
+                            if (z) {
+                                R.getOrCreateStoryViewer().z1 = true;
+                            }
+                            R.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, cpbVar, false);
+                            return;
                         }
+                        return;
                     }
                 }
-            }
-        } catch (Exception e2) {
-            tk4.g(e2, true);
-        }
-    }
-
-    public static void e(LinkedHashMap linkedHashMap) {
-        try {
-            if (Build.VERSION.SDK_INT >= 24) {
-                LocaleList locales = Resources.getSystem().getConfiguration().getLocales();
-                for (int i = 0; i < locales.size(); i++) {
-                    a(linkedHashMap, locales.get(i));
+                b61.Y().Q(R.raw.error, 36, uo6.M0(2131744056, null)).k(false);
+                return;
+            case 2:
+                qs7 qs7Var = (qs7) obj2;
+                String str2 = (String) obj;
+                if (z) {
+                    try {
+                        sQLiteDatabase = qs7Var.b;
+                        sb = new StringBuilder();
+                        Locale locale = Locale.US;
+                    } catch (SQLiteException e) {
+                        e = e;
+                        queryFinalized = null;
+                        e.printStackTrace();
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized == null) {
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        queryFinalized = null;
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized != null) {
+                        }
+                        throw th;
+                    }
+                    try {
+                        sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
+                        sb.append(j);
+                        queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
+                        try {
+                            try {
+                                r1 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
+                                queryFinalized.dispose();
+                            } catch (SQLiteException e2) {
+                                e = e2;
+                                e.printStackTrace();
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                                if (queryFinalized == null) {
+                                    queryFinalized.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th3) {
+                            th = th3;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            if (queryFinalized != null) {
+                                queryFinalized.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (SQLiteException e3) {
+                        e = e3;
+                        queryFinalized = null;
+                        e.printStackTrace();
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized == null) {
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
+                        queryFinalized = null;
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized != null) {
+                        }
+                        throw th;
+                    }
                 }
-            }
-            a(linkedHashMap, Locale.getDefault());
-        } catch (Exception e) {
-            tk4.g(e, true);
+                int i3 = r1 + i;
+                SQLiteDatabase sQLiteDatabase2 = qs7Var.getMessagesStorage().b;
+                Locale locale2 = Locale.US;
+                SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
+                try {
+                    executeFast.bindInteger(1, i3);
+                    executeFast.bindLong(2, j);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (SQLiteException e4) {
+                    e = e4;
+                    sQLitePreparedStatement = executeFast;
+                    queryFinalized = null;
+                    e.printStackTrace();
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    if (queryFinalized == null) {
+                    }
+                } catch (Throwable th5) {
+                    th = th5;
+                    sQLitePreparedStatement = executeFast;
+                    queryFinalized = null;
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    if (queryFinalized != null) {
+                    }
+                    throw th;
+                }
+            case 3:
+                ((qs7) obj2).H1(this.c, (List) obj, this.d, true, this.b);
+                return;
+            default:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cxc cxcVar = (cxc) obj;
+                if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
+                    g18.e(i).g.remove(Long.valueOf(j));
+                }
+                cxcVar.a(tL_error);
+                return;
         }
     }
 
-    public static ArrayList f(Context context, int i, long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        if (arrayList != null && !arrayList.isEmpty()) {
-            return new ArrayList(arrayList);
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            e(linkedHashMap);
-            b(linkedHashMap);
-            d(linkedHashMap, i);
-        }
-        return new ArrayList(linkedHashMap.values());
+    public /* synthetic */ au3(qs7 qs7Var, long j, List list, boolean z, int i) {
+        this.e = qs7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
     }
 
-    public static ArrayList g(long j) {
-        ArrayList arrayList = (ArrayList) a.get(Long.valueOf(j));
-        return arrayList != null ? new ArrayList(arrayList) : new ArrayList();
+    public /* synthetic */ au3(qs7 qs7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = qs7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
     }
 
-    public static ArrayList h(Context context) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        c(linkedHashMap, context);
-        if (linkedHashMap.isEmpty()) {
-            int i = hwc.w0;
-            e(linkedHashMap);
-            b(linkedHashMap);
-            d(linkedHashMap, i);
-        }
-        return new ArrayList(linkedHashMap.values());
+    public /* synthetic */ au3(TLRPC.TL_error tL_error, boolean z, int i, long j, cxc cxcVar) {
+        this.e = tL_error;
+        this.d = z;
+        this.b = i;
+        this.c = j;
+        this.f = cxcVar;
     }
 
-    public static boolean i(String str, String str2) {
-        if (str == null || str2 == null) {
-            return false;
-        }
-        return Locale.forLanguageTag(str.replace('_', '-')).getLanguage().equals(Locale.forLanguageTag(str2.replace('_', '-')).getLanguage());
-    }
-
-    public static Locale j(InputMethodSubtype inputMethodSubtype) {
-        if (inputMethodSubtype == null || !"keyboard".equals(inputMethodSubtype.getMode())) {
-            return null;
-        }
-        String languageTag = Build.VERSION.SDK_INT >= 24 ? inputMethodSubtype.getLanguageTag() : null;
-        if (TextUtils.isEmpty(languageTag)) {
-            String locale = inputMethodSubtype.getLocale();
-            languageTag = locale == null ? null : locale.replace('_', '-');
-        }
-        if (TextUtils.isEmpty(languageTag)) {
-            return null;
-        }
-        return Locale.forLanguageTag(languageTag);
+    public /* synthetic */ au3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

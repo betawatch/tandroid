@@ -1,54 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class bm5 extends k7f {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ em5 c;
+public abstract class bm5 extends FrameLayout {
+    public int a;
+    public bo5 b;
+    public um5 c;
+    public eh2 d;
+    public boolean e;
+    public final boolean f;
 
-    public bm5(em5 em5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = em5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public bm5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override // k7f
-    public final boolean a(int i, int i2) {
-        return true;
+    public float getItemHeight() {
+        return this.b != null ? r0.F() : getMeasuredHeight();
     }
 
-    @Override // k7f
-    public final boolean b(int i, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        em5 em5Var = this.c;
-        if (i < size && i2 < em5Var.e.size()) {
-            return ((gh2) arrayList.get(i)).equals(em5Var.e.get(i2));
+    public eh2 getParticipant() {
+        return this.d;
+    }
+
+    public um5 getRenderer() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
+        } else {
+            float f = ul5.t5 ? 3.0f : 2.0f;
+            float M = (cn.q.x - (cn.M(14.0f) << 1)) + (ul5.t5 ? -cn.M(90.0f) : 0);
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((ul5.u5 ? M / 2.0f : M / f) + cn.M(4.0f)), TLObject.FLAG_30));
         }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = em5Var.e;
-        ArrayList arrayList3 = em5Var.e;
-        ArrayList arrayList4 = em5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 < 0 || size3 >= arrayList4.size() || size2 < 0 || size2 >= arrayList5.size()) {
-            return fi7.F1((i < arrayList.size() ? ((gh2) arrayList.get(i)).a : (TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == fi7.F1((i2 < arrayList3.size() ? ((gh2) arrayList3.get(i2)).a : (TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
-        }
-        return fi7.F1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == fi7.F1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer);
     }
 
-    @Override // k7f
-    public final int c() {
-        em5 em5Var = this.c;
-        return em5Var.f.size() + em5Var.e.size();
-    }
-
-    @Override // k7f
-    public final int d() {
-        return this.b.size() + this.a.size();
+    public void setRenderer(um5 um5Var) {
+        this.c = um5Var;
     }
 }

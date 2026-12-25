@@ -1,28 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pf2 implements gt4 {
-    public final /* synthetic */ eg2 a;
+public final class pf2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dg2 b;
 
-    public /* synthetic */ pf2(eg2 eg2Var) {
-        this.a = eg2Var;
+    public /* synthetic */ pf2(dg2 dg2Var, byte b) {
+        this.a = b;
+        this.b = dg2Var;
     }
 
-    @Override // gt4
-    public final boolean run() {
-        TLRPC.Message message;
-        sp5 sp5Var;
-        eg2 eg2Var = this.a;
-        fi7 fi7Var = eg2Var.W5;
-        if (fi7Var == null || (message = fi7Var.k) == null) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dg2 dg2Var = this.b;
+        switch (b) {
+            case 0:
+                dg2Var.W5.O0 = true;
+                dg2Var.invalidate();
+                break;
+            default:
+                dg2Var.setSelectedBackgroundProgress(0.0f);
+                break;
         }
-        if (fi7Var.D != 29 || ((sp5Var = eg2Var.d6) != null && sp5Var.i)) {
-            return (message.noforwards && !fi7.o3(message)) || eg2Var.W5.e5() || eg2Var.W5.H2();
-        }
-        return true;
     }
 }

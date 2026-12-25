@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class v4 {
     public static int c;
@@ -299,7 +299,7 @@ public final class v4 {
         sb.append("; maxTextLength: ");
         sb.append(accessibilityNodeInfo.getMaxTextLength());
         sb.append("; stateDescription: ");
-        sb.append(i >= 30 ? g3b.m(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY"));
+        sb.append(i >= 30 ? g2b.m(accessibilityNodeInfo) : accessibilityNodeInfo.getExtras().getCharSequence("androidx.view.accessibility.AccessibilityNodeInfoCompat.STATE_DESCRIPTION_KEY"));
         sb.append("; contentDescription: ");
         sb.append(accessibilityNodeInfo.getContentDescription());
         sb.append("; tooltipText: ");

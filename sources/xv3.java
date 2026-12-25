@@ -1,11 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class xv3 {
-    public static final mi3 a = mi3.d;
+import java.util.concurrent.ScheduledFuture;
 
-    static {
-        int i = vtc.c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class xv3 implements yv3 {
+    public final ScheduledFuture a;
+
+    public xv3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
+    }
+
+    @Override // yv3
+    public final void dispose() {
+        this.a.cancel(false);
+    }
+
+    public final String toString() {
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

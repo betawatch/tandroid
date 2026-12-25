@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class jc implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final /* synthetic */ class jc implements Runnable {
                 ncVar.V0();
                 break;
             default:
-                v04 v04Var = ncVar.f2;
-                v04Var.d.requestFocus();
-                cn.I3(v04Var.d);
+                t04 t04Var = ncVar.f2;
+                t04Var.d.requestFocus();
+                cn.I3(t04Var.d);
                 break;
         }
     }

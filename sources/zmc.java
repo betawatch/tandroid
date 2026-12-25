@@ -1,133 +1,40 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public class zmc {
-    public boolean A;
-    public zq9 B;
-    public int C;
-    public boolean D;
-    public boolean E;
-    public boolean F;
-    public boolean G;
-    public HashMap H;
-    public HashSet I;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public zq9 m;
-    public zq9 n;
-    public zq9 o;
-    public int p;
-    public zq9 q;
-    public zq9 r;
-    public int s;
-    public int t;
-    public int u;
-    public zq9 v;
-    public ymc w;
-    public boolean x;
-    public zq9 y;
-    public int z;
-    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public boolean k = true;
-    public boolean l = true;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class zmc extends un9 {
+    public final /* synthetic */ onc i3;
 
-    public zmc() {
-        bw4 bw4Var = b16.b;
-        zq9 zq9Var = zq9.e;
-        this.m = zq9Var;
-        this.n = zq9Var;
-        this.o = zq9Var;
-        this.p = 0;
-        this.q = zq9Var;
-        this.r = zq9Var;
-        this.s = 0;
-        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.v = zq9Var;
-        this.w = ymc.d;
-        this.x = false;
-        this.y = zq9Var;
-        this.z = 0;
-        this.A = true;
-        this.B = zq9Var;
-        this.C = 0;
-        this.D = false;
-        this.E = false;
-        this.F = false;
-        this.G = false;
-        this.H = new HashMap();
-        this.I = new HashSet();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zmc(onc oncVar, Context context) {
+        super(context, null);
+        this.i3 = oncVar;
     }
 
-    public static zq9 e(String[] strArr) {
-        z06 p = b16.p();
-        for (String str : strArr) {
-            str.getClass();
-            p.c(ayc.Y(str));
+    @Override // un9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            onc oncVar = this.i3;
+            if (y < oncVar.C0(true) - getTop()) {
+                oncVar.dismiss();
+                return true;
+            }
         }
-        return p.g();
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public void a(xmc xmcVar) {
-        this.H.put(xmcVar.a, xmcVar);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        return true;
     }
 
-    public anc b() {
-        return new anc(this);
-    }
-
-    public zmc c() {
-        this.H.clear();
-        return this;
-    }
-
-    public final void d(anc ancVar) {
-        this.a = ancVar.a;
-        this.b = ancVar.b;
-        this.c = ancVar.c;
-        this.d = ancVar.d;
-        this.e = ancVar.e;
-        this.f = ancVar.f;
-        this.g = ancVar.g;
-        this.h = ancVar.h;
-        this.i = ancVar.i;
-        this.j = ancVar.j;
-        this.k = ancVar.k;
-        this.l = ancVar.l;
-        this.n = ancVar.n;
-        this.m = ancVar.m;
-        this.o = ancVar.o;
-        this.p = ancVar.p;
-        this.q = ancVar.q;
-        this.s = ancVar.s;
-        this.r = ancVar.r;
-        this.t = ancVar.t;
-        this.u = ancVar.u;
-        this.v = ancVar.v;
-        this.w = ancVar.w;
-        this.x = ancVar.x;
-        this.y = ancVar.y;
-        this.z = ancVar.A;
-        this.A = ancVar.B;
-        this.B = ancVar.z;
-        this.C = ancVar.C;
-        this.D = ancVar.D;
-        this.E = ancVar.E;
-        this.F = ancVar.F;
-        this.G = ancVar.G;
-        this.I = new HashSet(ancVar.I);
-        this.H = new HashMap(ancVar.H);
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
     }
 }

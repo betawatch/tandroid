@@ -1,59 +1,32 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class el7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pq7 b;
-    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ cq7 b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ el7(pq7 pq7Var, ArrayList arrayList, byte b) {
+    public /* synthetic */ el7(cq7 cq7Var, TLRPC.Updates updates, boolean z, byte b) {
         this.a = b;
-        this.b = pq7Var;
-        this.c = arrayList;
+        this.b = cq7Var;
+        this.c = updates;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        ArrayList arrayList = this.c;
-        pq7 pq7Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                cn.g3(new el7(pq7Var, arrayList, (byte) 3));
-                return;
-            case 1:
-                pq7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 2:
-                cn.g3(new el7(pq7Var, arrayList, (byte) 6));
-                return;
-            case 3:
-                pq7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 4:
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    pq7Var.getNotificationCenter().k(82, arrayList.get(i));
-                }
-                return;
-            case 5:
+                this.b.e4(this.c, this.d);
                 break;
-            case 6:
-                pq7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
-            case 7:
-                pq7Var.getNotificationsController().K(arrayList, true, false, null);
-                return;
             default:
-                cn.g3(new el7(pq7Var, arrayList, b2));
-                return;
-        }
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            pq7Var.s4(pq7Var.m1(-((Long) arrayList.get(i2)).longValue()), 0L);
+                Utilities.d.b(new el7(this.b, this.c, this.d, (byte) 0));
+                break;
         }
     }
 }

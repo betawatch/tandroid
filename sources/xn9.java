@@ -1,89 +1,147 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class xn9 extends to9 {
-    public boolean c;
-    public boolean d;
-    public ArrayList e;
-    public ArrayList f;
+public class xn9 extends o4d {
+    public final s2b c0;
+    public boolean d0;
+    public View e0;
+    public View f0;
 
-    public final void E() {
-        this.c = false;
-        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
+    public xn9(Context context, z6c z6cVar, s2b s2bVar) {
+        super(context, z6cVar);
+        this.c0 = s2bVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+    }
+
+    @Override // o4d
+    public final void A(int i) {
+        s2b s2bVar = this.c0;
+        s2bVar.g("PAGER_TAB_END");
+        s2bVar.s();
+    }
+
+    @Override // o4d
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.L;
+        boolean B = super.B(motionEvent);
+        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.e0 = view;
+                this.f0 = view2;
+                s2b s2bVar = this.c0;
+                s2bVar.g("PAGER_DRAG_ABORTED");
+                s2bVar.s();
+            }
+        }
+        return B;
+    }
+
+    @Override // o4d
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
             return;
         }
-        ((gw1) this).J(false);
+        super.F(view, f);
+        invalidate();
     }
 
-    @Override // zo9
-    public void f() {
-        if (this.c) {
-            this.d = true;
-        } else {
-            super.f();
-        }
-    }
-
-    @Override // zo9
-    public void g(int i) {
-        if (this.c) {
+    public final void L(View view) {
+        this.e0 = null;
+        this.f0 = null;
+        s2b s2bVar = this.c0;
+        s2bVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (s2bVar.S == null) {
             return;
         }
-        super.g(i);
-    }
-
-    @Override // zo9
-    public void i(int i) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.i(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
+        if (s2bVar.h0) {
+            s2bVar.i("page_bound");
         }
+        RecyclerView h = s2bVar.S.h(view);
+        s2bVar.b(h);
+        s2bVar.S.p(h);
+        s2bVar.s();
     }
 
-    @Override // zo9
-    public void m(int i, int i2) {
-        if (this.c) {
+    public final void M(MotionEvent motionEvent) {
+        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
             return;
         }
-        super.m(i, i2);
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        s2b s2bVar = this.c0;
+        boolean o = s2bVar.o(x, y);
+        this.d0 = o;
+        s2bVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
     }
 
-    @Override // zo9
-    public void p(int i, int i2) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.p(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        s2b s2bVar = this.c0;
+        canvas.clipRect(x, -s2bVar.getTopBleed(), view.getX() + view.getWidth(), s2bVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
     }
 
-    @Override // zo9
-    public void q(int i, int i2) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.q(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
+    @Override // o4d
+    public final boolean f(MotionEvent motionEvent) {
+        return !this.d0 && this.c0.c();
     }
 
-    @Override // zo9
-    public void s(int i) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.s(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
+    @Override // o4d
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
+    }
+
+    @Override // o4d, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        return !this.d0 && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // o4d, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        s2b s2bVar = this.c0;
+        if (motionEvent == null) {
+            s2bVar.g("PAGER_CANCEL_NULL");
+            this.d0 = false;
+            return B(null);
         }
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            s2bVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
+        }
+        return !this.d0 && B(motionEvent);
+    }
+
+    @Override // o4d
+    public final void u() {
+        s2b s2bVar = this.c0;
+        s2bVar.g("PAGER_SCROLL_END");
+        s2bVar.s();
+    }
+
+    @Override // o4d
+    public final void v() {
+        this.e0 = null;
+        this.f0 = null;
+    }
+
+    @Override // o4d
+    public final void w(boolean z) {
+        this.c0.s();
     }
 }

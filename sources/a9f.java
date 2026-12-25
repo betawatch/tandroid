@@ -1,7 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class a9f {
-    public final Float a;
+public final class a9f extends c4 {
+    public static final Parcelable.Creator<a9f> CREATOR = new w8f(13);
+    public final String a;
+    public final String b;
+    public final String c;
+
+    public a9f(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final String toString() {
+        return y50.k(bxb.m("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 1, this.a);
+        nlf.l(parcel, 2, this.b);
+        nlf.l(parcel, 3, this.c);
+        nlf.s(parcel, r);
+    }
 }

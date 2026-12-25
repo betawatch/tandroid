@@ -1,252 +1,88 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.view.WindowManager;
+import java.util.AbstractList;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yp8 extends wt8 {
-    public final /* synthetic */ gq8 a;
+public final /* synthetic */ class yp8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PhotoViewer b;
+    public final /* synthetic */ dt8 c;
 
-    public yp8(gq8 gq8Var) {
-        this.a = gq8Var;
+    public /* synthetic */ yp8(PhotoViewer photoViewer, dt8 dt8Var, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = dt8Var;
     }
 
-    @Override // wt8, cu8
-    public final int D(int i, n0d n0dVar) {
-        int i0;
-        boolean z;
-        gq8 gq8Var = this.a;
-        ArrayList arrayList = gq8Var.f;
-        ArrayList arrayList2 = gq8Var.c;
-        q17 q17Var = gq8Var.N;
-        if (q17Var != null) {
-            if (i >= 0 && i < q17Var.e.size()) {
-                a27 a27Var = (a27) q17Var.e.get(i);
-                i0 = gq8Var.i0(-1, a27Var);
-                if (i0 == -1) {
-                    a27Var.s = n0dVar;
-                    i0 = arrayList2.indexOf(Integer.valueOf(a27Var.C));
-                    z = true;
-                } else {
-                    a27Var.s = null;
-                    z = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        rya ryaVar;
+        AbstractList abstractList;
+        AbstractList abstractList2;
+        byte b = this.a;
+        dt8 dt8Var = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.l0.setImageBitmap(null);
+                if (dt8Var != null && !cn.S1() && (ryaVar = dt8Var.m) != null) {
+                    ryaVar.setImageBitmap(null);
                 }
-            }
-            return -1;
-        }
-        if (i >= 0 && i < arrayList.size()) {
-            e27 e27Var = (e27) arrayList.get(i);
-            i0 = gq8Var.i0(-1, e27Var);
-            if (i0 == -1) {
-                e27Var.s = n0dVar;
-                i0 = arrayList2.indexOf(e27Var.B);
-                z = true;
-            } else {
-                e27Var.s = null;
-                z = false;
-            }
-        }
-        return -1;
-        int childCount = gq8Var.O.getChildCount();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= childCount) {
+                try {
+                    if (photoViewer.k0.getParent() != null) {
+                        ((WindowManager) photoViewer.H.getSystemService("window")).removeView(photoViewer.k0);
+                        photoViewer.b1();
+                        break;
+                    }
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                    return;
+                }
                 break;
-            }
-            View childAt = gq8Var.O.getChildAt(i2);
-            if (((Integer) childAt.getTag()).intValue() == i) {
-                ((yo8) childAt).e(gq8Var.e ? i0 : -1, z, false);
-            } else {
-                i2++;
-            }
-        }
-        gq8Var.u0(z ? 1 : 2);
-        gq8Var.w0.n();
-        return i0;
-    }
-
-    @Override // wt8, cu8
-    public final void F() {
-        gq8 gq8Var = this.a;
-        int childCount = gq8Var.O.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = gq8Var.O.getChildAt(i);
-            if (childAt instanceof yo8) {
-                ((yo8) childAt).k(true);
-            }
-        }
-    }
-
-    @Override // wt8, cu8
-    public final int G() {
-        return this.a.b.size();
-    }
-
-    @Override // wt8, cu8
-    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
-        gq8 gq8Var = this.a;
-        ArrayList arrayList = gq8Var.f;
-        q17 q17Var = gq8Var.N;
-        if (gq8Var.b.isEmpty()) {
-            if (q17Var != null) {
-                if (i < 0 || i >= q17Var.e.size()) {
-                    return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.i9;
+                photoViewer.r4 = null;
+                photoViewer.i0.setLayerType(0, null);
+                photoViewer.p4 = (byte) 0;
+                photoViewer.I0();
+                photoViewer.d1(dt8Var);
+                MediaController.x().D0();
+                if (photoViewer.F7 && !photoViewer.G7 && (abstractList = photoViewer.j7) != null && !(abstractList instanceof h35)) {
+                    for (Object obj : abstractList) {
+                        if (obj instanceof l17) {
+                            ((l17) obj).g();
+                        }
+                    }
+                    break;
                 }
-                a27 a27Var = (a27) q17Var.e.get(i);
-                a27Var.s = n0dVar;
-                gq8Var.i0(-1, a27Var);
-            } else {
-                if (i < 0 || i >= arrayList.size()) {
-                    return;
-                }
-                e27 e27Var = (e27) arrayList.get(i);
-                e27Var.s = n0dVar;
-                gq8Var.i0(-1, e27Var);
-            }
-        }
-        gq8Var.q0(i2, z);
-    }
-
-    @Override // wt8, cu8
-    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        gq8 gq8Var = this.a;
-        yo8 k0 = gq8Var.k0(i);
-        if (k0 == null) {
-            return null;
-        }
-        yg0 imageView = k0.getImageView();
-        int[] iArr = new int[2];
-        imageView.getLocationInWindow(iArr);
-        du8 du8Var = new du8();
-        du8Var.b = iArr[0];
-        du8Var.c = iArr[1];
-        du8Var.d = gq8Var.O;
-        ImageReceiver imageReceiver = imageView.getImageReceiver();
-        du8Var.a = imageReceiver;
-        du8Var.e = imageReceiver.o();
-        du8Var.k = k0.getScale();
-        k0.k(false);
-        return du8Var;
-    }
-
-    @Override // wt8, cu8
-    public final int R(Object obj) {
-        gq8 gq8Var = this.a;
-        ArrayList arrayList = gq8Var.c;
-        HashMap hashMap = gq8Var.b;
-        Object valueOf = obj instanceof a27 ? Integer.valueOf(((a27) obj).C) : obj instanceof e27 ? ((e27) obj).B : null;
-        if (valueOf == null || !hashMap.containsKey(valueOf)) {
-            return -1;
-        }
-        hashMap.remove(valueOf);
-        int indexOf = arrayList.indexOf(valueOf);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-        }
-        if (gq8Var.e) {
-            gq8Var.t0();
-        }
-        return indexOf;
-    }
-
-    @Override // wt8, cu8
-    public final void X(int i) {
-        gq8 gq8Var = this.a;
-        q17 q17Var = gq8Var.N;
-        yo8 k0 = gq8Var.k0(i);
-        if (k0 != null) {
-            if (q17Var == null) {
-                k0.i((e27) gq8Var.f.get(i));
-                return;
-            }
-            yg0 imageView = k0.getImageView();
-            imageView.r();
-            a27 a27Var = (a27) q17Var.e.get(i);
-            String str = a27Var.c;
-            int i2 = a27Var.C;
-            if (str != null) {
-                imageView.p(str, null, l8c.L4);
-                return;
-            }
-            if (a27Var.I == null) {
-                imageView.setImageDrawable(l8c.L4);
-                return;
-            }
-            imageView.s(a27Var.J, a27Var.K, true);
-            if (!a27Var.b || a27Var.d()) {
-                StringBuilder k = xyb.k(i2, "thumb://", ":");
-                k.append(a27Var.I);
-                imageView.p(k.toString(), null, l8c.L4);
-            } else {
-                StringBuilder k2 = xyb.k(i2, "vthumb://", ":");
-                k2.append(a27Var.I);
-                imageView.p(k2.toString(), null, l8c.L4);
-            }
-        }
-    }
-
-    @Override // wt8, cu8
-    public final void b0(int i) {
-        gq8 gq8Var = this.a;
-        int childCount = gq8Var.O.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = gq8Var.O.getChildAt(i2);
-            if (childAt.getTag() != null) {
-                yo8 yo8Var = (yo8) childAt;
-                int intValue = ((Integer) childAt.getTag()).intValue();
-                q17 q17Var = gq8Var.N;
-                if (q17Var == null ? !(intValue < 0 || intValue >= gq8Var.f.size()) : !(intValue < 0 || intValue >= q17Var.e.size())) {
-                    if (intValue == i) {
-                        yo8Var.k(true);
-                        return;
+                break;
+            default:
+                Drawable[] drawableArr3 = PhotoViewer.i9;
+                photoViewer.r4 = null;
+                ys8 ys8Var = photoViewer.i0;
+                if (ys8Var != null) {
+                    ys8Var.setLayerType(0, null);
+                    photoViewer.p4 = (byte) 0;
+                    photoViewer.d1(dt8Var);
+                    photoViewer.i0.setScaleX(1.0f);
+                    photoViewer.i0.setScaleY(1.0f);
+                    MediaController.x().D0();
+                    if (photoViewer.F7 && !photoViewer.G7 && (abstractList2 = photoViewer.j7) != null && !(abstractList2 instanceof h35)) {
+                        for (Object obj2 : abstractList2) {
+                            if (obj2 instanceof l17) {
+                                ((l17) obj2).g();
+                            }
+                        }
+                        break;
                     }
                 }
-            }
+                break;
         }
-    }
-
-    @Override // wt8, cu8
-    public final ArrayList d() {
-        return this.a.c;
-    }
-
-    @Override // wt8, cu8
-    public final zz5 k(int i) {
-        yo8 k0 = this.a.k0(i);
-        if (k0 != null) {
-            return k0.getImageView().getImageReceiver().o();
-        }
-        return null;
-    }
-
-    @Override // wt8, cu8
-    public final boolean t() {
-        gq8 gq8Var = this.a;
-        gq8Var.w0.L(0, true, true);
-        gq8Var.finishFragment();
-        return true;
-    }
-
-    @Override // wt8, cu8
-    public final HashMap u() {
-        return this.a.b;
-    }
-
-    @Override // wt8, cu8
-    public final boolean w(int i) {
-        gq8 gq8Var = this.a;
-        ArrayList arrayList = gq8Var.f;
-        HashMap hashMap = gq8Var.b;
-        q17 q17Var = gq8Var.N;
-        return q17Var != null ? i >= 0 && i < q17Var.e.size() && hashMap.containsKey(Integer.valueOf(((a27) q17Var.e.get(i)).C)) : i >= 0 && i < arrayList.size() && hashMap.containsKey(((e27) arrayList.get(i)).B);
-    }
-
-    @Override // wt8, cu8
-    public final boolean y() {
-        return this.a.I;
     }
 }

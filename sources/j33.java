@@ -1,69 +1,36 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j33 implements View.OnClickListener {
+public final /* synthetic */ class j33 implements BiConsumer {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p33 b;
+    public final /* synthetic */ j11 b;
 
-    public /* synthetic */ j33(p33 p33Var, byte b) {
+    public /* synthetic */ j33(j11 j11Var, byte b) {
         this.a = b;
-        this.b = p33Var;
+        this.b = j11Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
         byte b = this.a;
-        p33 p33Var = this.b;
+        j11 j11Var = this.b;
         switch (b) {
             case 0:
-                qb5 qb5Var = p33Var.e2;
-                if (qb5Var != null) {
-                    ArrayList arrayList = new ArrayList(p33Var.d2.keySet());
-                    va2 va2Var = (va2) qb5Var.a;
-                    ArrayList arrayList2 = va2Var.e1;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    int i = va2Var.a1;
-                    if (i >= 0) {
-                        va2Var.N.g(i);
-                    }
-                }
-                p33Var.dismiss();
-                break;
-            case 1:
-                qb5 qb5Var2 = p33Var.e2;
-                if (qb5Var2 != null) {
-                    ArrayList arrayList3 = new ArrayList(p33Var.d2.keySet());
-                    va2 va2Var2 = (va2) qb5Var2.a;
-                    ArrayList arrayList4 = va2Var2.e1;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    int i2 = va2Var2.a1;
-                    if (i2 >= 0) {
-                        va2Var2.N.g(i2);
-                    }
-                }
-                p33Var.dismiss();
-                break;
-            case 2:
-                HashMap hashMap = p33Var.d2;
-                hashMap.clear();
-                p33Var.b2.b();
-                p33Var.X1.O(true);
-                p33Var.Y1.c(hashMap.size(), true);
-                break;
-            case 3:
-                p33Var.X0(view);
+                ((n33) j11Var).V1.addAll((List) obj2);
                 break;
             default:
-                int i3 = p33.l2;
-                p33Var.X0(view);
+                ((fka) j11Var).e2.addAll((List) obj2);
                 break;
         }
+    }
+
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

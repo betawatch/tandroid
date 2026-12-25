@@ -1,36 +1,112 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e9b b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-    public /* synthetic */ d9b(e9b e9bVar, int i, byte b) {
-        this.a = b;
-        this.b = e9bVar;
-        this.c = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class d9b extends i9 implements ze7 {
+    public Context c;
+    public ActionBarContextView d;
+    public la7 e;
+    public WeakReference f;
+    public boolean h;
+    public bf7 n;
+
+    @Override // ze7
+    public final void P1(bf7 bf7Var) {
+        h();
+        e9 e9Var = this.d.d;
+        if (e9Var != null) {
+            e9Var.l();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        int i = this.c;
-        e9b e9bVar = this.b;
-        switch (b) {
-            case 0:
-                e9bVar.post(new d9b(e9bVar, i, b2));
-                break;
-            default:
-                if (i == e9bVar.h) {
-                    e9bVar.f = false;
-                    e9bVar.d = true;
-                    e9bVar.b();
-                    break;
-                }
-                break;
+    @Override // i9
+    public final void b() {
+        if (this.h) {
+            return;
         }
+        this.h = true;
+        this.e.u(this);
+    }
+
+    @Override // i9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override // i9
+    public final bf7 d() {
+        return this.n;
+    }
+
+    @Override // i9
+    public final vyb e() {
+        return new vyb(this.d.getContext());
+    }
+
+    @Override // i9
+    public final CharSequence f() {
+        return this.d.getSubtitle();
+    }
+
+    @Override // i9
+    public final CharSequence g() {
+        return this.d.getTitle();
+    }
+
+    @Override // i9
+    public final void h() {
+        this.e.E(this, this.n);
+    }
+
+    @Override // i9
+    public final boolean i() {
+        return this.d.M;
+    }
+
+    @Override // i9
+    public final void l(View view) {
+        this.d.setCustomView(view);
+        this.f = view != null ? new WeakReference(view) : null;
+    }
+
+    @Override // ze7
+    public final boolean m(bf7 bf7Var, MenuItem menuItem) {
+        return ((qqa) this.e.b).Q(this, menuItem);
+    }
+
+    @Override // i9
+    public final void n(int i) {
+        o(this.c.getString(i));
+    }
+
+    @Override // i9
+    public final void o(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override // i9
+    public final void p(int i) {
+        q(this.c.getString(i));
+    }
+
+    @Override // i9
+    public final void q(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override // i9
+    public final void r(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
     }
 }

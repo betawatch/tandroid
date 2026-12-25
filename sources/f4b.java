@@ -1,242 +1,400 @@
 // default package
 
-import android.content.Context;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tlgen.TLMethod_account_updateTheme;
-import org.telegram.tlgen.TLMethod_messages_editMessage;
-import org.telegram.tlgen.TLMethod_messages_getAttachedStickers;
-import org.telegram.tlgen.TLMethod_messages_searchStickerSets;
-import org.telegram.tlgen.TLMethod_phone_checkGroupCall;
-import org.telegram.tlgen.TLMethod_stories_getStoriesViews;
+import java.util.Arrays;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class f4b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public class f4b {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public /* synthetic */ f4b(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public f4b(int i) {
+        this.a = i == 0 ? kx3.c : new int[i];
+        this.b = i == 0 ? kx3.e : new Object[i << 1];
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0253  */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        String str;
-        String str2;
-        String str3;
-        JSONException jSONException;
-        long[] jArr;
-        byte b = 13;
-        byte b2 = 12;
-        byte b3 = 19;
-        byte b4 = 1;
-        byte b5 = 0;
-        switch (this.a) {
-            case 0:
-                Utilities.d.b(new q69(this.b, (Object) tLObject, (Object) tL_error, this.c, (byte) 26));
-                break;
-            case 1:
-                Utilities.d.b(new q69(this.b, (Object) tLObject, (Object) tL_error, this.c, (byte) 27));
-                break;
-            case 2:
-                meb mebVar = (meb) this.b;
-                ef efVar = (ef) this.c;
-                if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    pq7.v1(mebVar.a).o4(tL_payments_uniqueStarGift.users, false);
-                    pq7.v1(mebVar.a).h4(tL_payments_uniqueStarGift.chats, false);
-                    if (tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) {
-                        cn.g3(new abb(mebVar, tL_payments_uniqueStarGift, b2));
-                        break;
-                    }
+    public final int b(Object obj) {
+        int i = this.c << 1;
+        Object[] objArr = this.b;
+        if (obj == null) {
+            for (int i2 = 1; i2 < i; i2 += 2) {
+                if (objArr[i2] == null) {
+                    return i2 >> 1;
                 }
-                cn.g3(new abb(efVar, tL_error, b));
-                break;
-            case 3:
-                cn.g3(new bbb((meb) this.b, tLObject, (sta) this.c, tL_error, (byte) 1));
-                break;
-            case 4:
-                meb mebVar2 = (meb) this.b;
-                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) this.c;
-                if (tLObject instanceof TLRPC.Updates) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    pq7.v1(mebVar2.a).o4(updates.users, false);
-                    pq7.v1(mebVar2.a).h4(updates.chats, false);
-                }
-                cn.g3(new bbb(mebVar2, tL_error, tLObject, inputSavedStarGift, (byte) 3));
-                break;
-            case 5:
-                cn.g3(new sta(b3, tLObject, (e) this.b, (String) this.c));
-                break;
-            case 6:
-                cn.g3(new sta(this.b, (Object) tLObject, this.c, (byte) 20));
-                break;
-            case 7:
-                cn.g3(new zj1((ygb) this.b, tLObject, tL_error, (kyc) this.c));
-                break;
-            case 8:
-                ykb ykbVar = (ykb) this.b;
-                cyc cycVar = (cyc) this.c;
-                byte b6 = ykbVar.i;
-                String str4 = null;
-                if (tL_error == null) {
-                    if (tLObject instanceof TL_stats.TL_statsGraph) {
-                        try {
-                            un1 m0 = llb.m0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), b6, ykbVar.m);
-                            try {
-                                str4 = ((TL_stats.TL_statsGraph) tLObject).zoom_token;
-                                if (b6 == 4 && (jArr = m0.a) != null && jArr.length > 0) {
-                                    long j = jArr[jArr.length - 1];
-                                    ykbVar.e = new t9b(m0, j);
-                                    ykbVar.c = j;
-                                }
-                                str3 = str4;
-                                str4 = m0;
-                            } catch (JSONException e) {
-                                jSONException = e;
-                                str3 = str4;
-                                str4 = m0;
-                                jSONException.printStackTrace();
-                                if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                                }
-                                str2 = str3;
-                                str = str4;
-                                cn.g3(new bbb(ykbVar, str, str2, cycVar, (byte) 6));
-                                return;
-                            }
-                        } catch (JSONException e2) {
-                            jSONException = e2;
-                            str3 = null;
-                        }
-                    } else {
-                        str3 = null;
-                    }
-                    if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                        ykbVar.l = false;
-                        ykbVar.a = true;
-                        ykbVar.b = ((TL_stats.TL_statsGraphError) tLObject).error;
-                    }
-                    str2 = str3;
-                    str = str4;
-                } else {
-                    str = null;
-                    str2 = null;
-                }
-                cn.g3(new bbb(ykbVar, str, str2, cycVar, (byte) 6));
-                break;
-            case 9:
-                cn.g3(new bbb((bnb) this.b, tLObject, (zmb) this.c, tL_error, (byte) 7));
-                break;
-            case 10:
-                cn.g3(new bbb((iob) this.b, tL_error, tLObject, (x57) this.c, (byte) 9));
-                break;
-            case 11:
-                cn.g3(new bbb((cs8) this.b, tL_error, tLObject, (TLMethod_messages_getAttachedStickers) this.c, (byte) 10));
-                break;
-            case 12:
-                oob oobVar = (oob) this.b;
-                TLMethod_messages_searchStickerSets tLMethod_messages_searchStickerSets = (TLMethod_messages_searchStickerSets) this.c;
-                if (tLObject instanceof TLRPC.TL_messages_foundStickerSets) {
-                    cn.g3(new sta((Object) oobVar, (Object) tLMethod_messages_searchStickerSets, tLObject, (byte) 28));
-                    break;
-                }
-                break;
-            case 13:
-                cn.g3(new fpb((gpb) this.b, tLObject, (Runnable) this.c, b5));
-                break;
-            case 14:
-                cn.g3(new bbb((ipb) this.b, tLObject, (kyc) this.c, tL_error, (byte) 11));
-                break;
-            case 15:
-                cn.g3(new fpb(this.b, (Object) tLObject, this.c, (byte) 5));
-                break;
-            case 16:
-                cn.g3(new bbb((w4c) this.b, (ef) this.c, tLObject, tL_error, (byte) 14));
-                break;
-            case 17:
-                cn.g3(new fpb(this.b, (Object) tLObject, this.c, (byte) 11));
-                break;
-            case 18:
-                cn.g3(new fpb((qbc) this.b, (String) this.c, tL_error, b));
-                break;
-            case 19:
-                qbc qbcVar = (qbc) this.b;
-                TLMethod_account_updateTheme tLMethod_account_updateTheme = (TLMethod_account_updateTheme) this.c;
-                qbcVar.getClass();
-                if (!(tLObject instanceof TLRPC.TL_theme)) {
-                    cn.g3(new fpb(qbcVar, tL_error, tLMethod_account_updateTheme, b2));
-                    break;
-                } else {
-                    cn.g3(new y9c(qbcVar, (TLRPC.TL_theme) tLObject, b4));
-                    break;
-                }
-            case 20:
-                cn.g3(new fpb(this.b, (Object) tLObject, this.c, (byte) 15));
-                break;
-            case 21:
-                cn.g3(new fpb(b3, (mkc) this.b, (String) this.c, tLObject));
-                break;
-            case 22:
-                pq7 pq7Var = (pq7) this.b;
-                TLMethod_messages_editMessage tLMethod_messages_editMessage = (TLMethod_messages_editMessage) this.c;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null && g41.a) {
-                        StringBuilder sb = new StringBuilder("saving local transcription of msg_id=");
-                        sb.append(tLMethod_messages_editMessage.id);
-                        sb.append(" failed: ");
-                        dg9.s(tL_error.text, sb);
-                        break;
-                    }
-                } else {
-                    pq7Var.d4((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
-            case 23:
-                cn.g3(new bbb((voc) this.b, tL_error, tLObject, (TLRPC.TL_textWithEntities) this.c, (byte) 18));
-                break;
-            case 24:
-                cn.g3(new bbb((usc) this.b, tLObject, (String) this.c, tL_error, (byte) 22));
-                break;
-            case 25:
-                usc uscVar = (usc) this.b;
-                byte[] bArr = (byte[]) this.c;
-                if (tL_error != null) {
-                    cn.g3(new psc(uscVar, tL_error, (byte) 2));
-                    break;
-                } else {
-                    cn.g3(new osc(uscVar, bArr, b4));
-                    break;
-                }
-            case 26:
-                cn.h3(new bbb((twc) this.b, (String) this.c, tL_error, tLObject, (byte) 25), 2L);
-                break;
-            case 27:
-                cn.g3(new d0d((l6d) this.b, tLObject, (TLMethod_stories_getStoriesViews) this.c, (byte) 6));
-                break;
-            case 28:
-                VoIPPreNotificationService.lambda$acknowledge$3((Context) this.b, (Runnable) this.c, tLObject, tL_error);
-                break;
-            default:
-                ((VoIPService) this.b).lambda$startGroupCheckShortpoll$67((TLMethod_phone_checkGroupCall) this.c, tLObject, tL_error);
-                break;
+            }
+            return -1;
         }
+        for (int i3 = 1; i3 < i; i3 += 2) {
+            if (obj.equals(objArr[i3])) {
+                return i3 >> 1;
+            }
+        }
+        return -1;
+    }
+
+    public final int c(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return -1;
+        }
+        int a = kx3.a(i2, i, this.a);
+        if (a < 0 || n46.a(obj, this.b[a << 1])) {
+            return a;
+        }
+        int i3 = a + 1;
+        while (i3 < i2 && this.a[i3] == i) {
+            if (n46.a(obj, this.b[i3 << 1])) {
+                return i3;
+            }
+            i3++;
+        }
+        for (int i4 = a - 1; i4 >= 0 && this.a[i4] == i; i4--) {
+            if (n46.a(obj, this.b[i4 << 1])) {
+                return i4;
+            }
+        }
+        return ~i3;
+    }
+
+    public final void clear() {
+        int i = this.c;
+        if (i > 0) {
+            this.a = kx3.c;
+            this.b = kx3.e;
+            i = 0;
+            this.c = 0;
+        }
+        if (i <= 0) {
+            return;
+        }
+        wh.b();
+    }
+
+    public final boolean containsKey(Object obj) {
+        return d(obj) >= 0;
+    }
+
+    public final boolean containsValue(Object obj) {
+        return b(obj) >= 0;
+    }
+
+    public final int d(Object obj) {
+        return obj == null ? e() : c(obj.hashCode(), obj);
+    }
+
+    public final int e() {
+        int i = this.c;
+        if (i == 0) {
+            return -1;
+        }
+        int a = kx3.a(i, 0, this.a);
+        if (a < 0 || this.b[a << 1] == null) {
+            return a;
+        }
+        int i2 = a + 1;
+        while (i2 < i && this.a[i2] == 0) {
+            if (this.b[i2 << 1] == null) {
+                return i2;
+            }
+            i2++;
+        }
+        for (int i3 = a - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
+            if (this.b[i3 << 1] == null) {
+                return i3;
+            }
+        }
+        return ~i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        try {
+            if (obj instanceof f4b) {
+                int i = this.c;
+                if (i != ((f4b) obj).c) {
+                    return false;
+                }
+                f4b f4bVar = (f4b) obj;
+                for (int i2 = 0; i2 < i; i2++) {
+                    Object f = f(i2);
+                    Object i3 = i(i2);
+                    Object obj2 = f4bVar.get(f);
+                    if (i3 == null) {
+                        if (obj2 != null || !f4bVar.containsKey(f)) {
+                            return false;
+                        }
+                    } else if (!i3.equals(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
+                return false;
+            }
+            int i4 = this.c;
+            for (int i5 = 0; i5 < i4; i5++) {
+                Object f2 = f(i5);
+                Object i6 = i(i5);
+                Object obj3 = ((Map) obj).get(f2);
+                if (i6 == null) {
+                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
+                        return false;
+                    }
+                } else if (!i6.equals(obj3)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (ClassCastException | NullPointerException unused) {
+        }
+        return false;
+    }
+
+    public final Object f(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[i << 1];
+        }
+        wfa.n(bxb.i(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final Object g(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.c)) {
+            wfa.n(bxb.i(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        Object[] objArr = this.b;
+        int i3 = i << 1;
+        Object obj = objArr[i3 + 1];
+        if (i2 <= 1) {
+            clear();
+            return obj;
+        }
+        int i4 = i2 - 1;
+        int[] iArr = this.a;
+        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
+            if (i < i4) {
+                int i5 = i + 1;
+                uu.b(i, i5, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                uu.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
+            }
+            Object[] objArr3 = this.b;
+            int i6 = i4 << 1;
+            objArr3[i6] = null;
+            objArr3[i6 + 1] = null;
+        } else {
+            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
+            this.a = Arrays.copyOf(iArr, i7);
+            this.b = Arrays.copyOf(this.b, i7 << 1);
+            if (i2 != this.c) {
+                wh.b();
+                return null;
+            }
+            if (i > 0) {
+                uu.b(0, 0, i, iArr, this.a);
+                uu.c(0, 0, i3, objArr, this.b);
+            }
+            if (i < i4) {
+                int i8 = i + 1;
+                uu.b(i, i8, i2, iArr, this.a);
+                uu.c(i3, i8 << 1, i2 << 1, objArr, this.b);
+            }
+        }
+        if (i2 == this.c) {
+            this.c = i4;
+            return obj;
+        }
+        wh.b();
+        return null;
+    }
+
+    public final Object get(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
+        }
+        return null;
+    }
+
+    public final Object getOrDefault(Object obj, Object obj2) {
+        int d = d(obj);
+        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
+    }
+
+    public final Object h(int i, Object obj) {
+        if (i < 0 || i >= this.c) {
+            wfa.n(bxb.i(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        int i2 = (i << 1) + 1;
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i2];
+        objArr[i2] = obj;
+        return obj2;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        Object[] objArr = this.b;
+        int i = this.c;
+        int i2 = 1;
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < i) {
+            Object obj = objArr[i2];
+            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
+            i3++;
+            i2 += 2;
+        }
+        return i4;
+    }
+
+    public final Object i(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[(i << 1) + 1];
+        }
+        wfa.n(bxb.i(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
+    }
+
+    public final boolean isEmpty() {
+        return this.c <= 0;
+    }
+
+    public final Object put(Object obj, Object obj2) {
+        int e;
+        int i;
+        int i2 = this.c;
+        if (obj != null) {
+            i = obj.hashCode();
+            e = c(i, obj);
+        } else {
+            e = e();
+            i = 0;
+        }
+        if (e >= 0) {
+            int i3 = (e << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj3 = objArr[i3];
+            objArr[i3] = obj2;
+            return obj3;
+        }
+        int i4 = ~e;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i5 = 8;
+            if (i2 >= 8) {
+                i5 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i5 = 4;
+            }
+            this.a = Arrays.copyOf(iArr, i5);
+            this.b = Arrays.copyOf(this.b, i5 << 1);
+            if (i2 != this.c) {
+                wh.b();
+                return null;
+            }
+        }
+        if (i4 < i2) {
+            int[] iArr2 = this.a;
+            int i6 = i4 + 1;
+            uu.b(i6, i4, i2, iArr2, iArr2);
+            Object[] objArr2 = this.b;
+            uu.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
+        }
+        int i7 = this.c;
+        if (i2 == i7) {
+            int[] iArr3 = this.a;
+            if (i4 < iArr3.length) {
+                iArr3[i4] = i;
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = obj;
+                objArr3[i8 + 1] = obj2;
+                this.c = i7 + 1;
+                return null;
+            }
+        }
+        wh.b();
+        return null;
+    }
+
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 == null ? put(obj, obj2) : obj3;
+    }
+
+    public final boolean remove(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d < 0 || !n46.a(obj2, i(d))) {
+            return false;
+        }
+        g(d);
+        return true;
+    }
+
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        int d = d(obj);
+        if (d < 0 || !n46.a(obj2, i(d))) {
+            return false;
+        }
+        h(d, obj3);
+        return true;
+    }
+
+    public final int size() {
+        return this.c;
+    }
+
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 28);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object f = f(i2);
+            if (f != sb) {
+                sb.append(f);
+            } else {
+                sb.append("(this Map)");
+            }
+            sb.append('=');
+            Object i3 = i(i2);
+            if (i3 != sb) {
+                sb.append(i3);
+            } else {
+                sb.append("(this Map)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public final Object remove(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return g(d);
+        }
+        return null;
+    }
+
+    public final Object replace(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return h(d, obj2);
+        }
+        return null;
     }
 }

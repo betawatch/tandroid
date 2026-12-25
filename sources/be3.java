@@ -1,11 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class be3 extends b91 {
-    public int d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
+public final class be3 extends View implements w6c {
+    Path a;
+    public Paint b;
+    public boolean c;
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.drawPath(this.a, this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(13.0f), TLObject.FLAG_30));
+        setTop(this.c);
+    }
+
+    public void setTop(boolean z) {
+        this.a.rewind();
+        this.c = z;
+        if (z) {
+            float M = cn.M(14.0f);
+            RectF rectF = cn.P;
+            rectF.set(0.0f, cn.M(4.0f), getMeasuredWidth(), cn.M(4.0f) + (getMeasuredHeight() << 1));
+            this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+            return;
+        }
+        float M2 = cn.M(8.0f);
+        RectF rectF2 = cn.P;
+        rectF2.set(0.0f, ((-getMeasuredHeight()) << 1) - cn.M(4.0f), getMeasuredWidth(), getMeasuredHeight() - cn.M(4.0f));
+        this.a.addRoundRect(rectF2, M2, M2, Path.Direction.CW);
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        try {
+            this.b.setColor(d7c.v0(null, d7c.X5, false));
+            invalidate();
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

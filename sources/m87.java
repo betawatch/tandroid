@@ -1,55 +1,16 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class m87 extends hm3 {
-    public boolean E0 = false;
-    public er F0;
-    public n97 G0;
+public final class m87 extends vo9 {
+    public final TextView v;
 
-    public m87() {
-        this.u0 = true;
-        Dialog dialog = this.z0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
-    }
-
-    @Override // hm3, ey4
-    public final void I() {
-        super.I();
-        er erVar = this.F0;
-        if (erVar == null || this.E0) {
-            return;
-        }
-        ((l87) erVar).i(false);
-    }
-
-    @Override // hm3
-    public final Dialog P() {
-        if (this.E0) {
-            g97 g97Var = new g97(n());
-            this.F0 = g97Var;
-            g97Var.i(this.G0);
-        } else {
-            this.F0 = new l87(n());
-        }
-        return this.F0;
-    }
-
-    @Override // ey4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.Y = true;
-        er erVar = this.F0;
-        if (erVar != null) {
-            if (this.E0) {
-                ((g97) erVar).j();
-            } else {
-                ((l87) erVar).s();
-            }
-        }
+    public m87(View view) {
+        super(view);
+        this.v = (TextView) view.findViewById(R.id.mr_cast_header_name);
     }
 }

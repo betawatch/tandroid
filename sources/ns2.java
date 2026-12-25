@@ -1,38 +1,44 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import java.io.Serializable;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ns2 implements iyc, jyc, x78, vs7 {
-    public final /* synthetic */ qs2 a;
+public final class ns2 extends FrameLayout implements w6c {
+    public final yg0 a;
 
-    public /* synthetic */ ns2(qs2 qs2Var) {
-        this.a = qs2Var;
+    public ns2(Context context) {
+        super(context);
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        yg0Var.setRoundRadius(cn.M(20.0f));
+        addView(yg0Var, eff.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
     }
 
-    @Override // x78
-    public final rqd A1(View view, rqd rqdVar) {
-        b36 f = rqdVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return rqd.b;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Drawable drawable = d7c.P0;
+        yg0 yg0Var = this.a;
+        wx3.a(canvas, drawable, (yg0Var.getWidth() / 2.0f) + yg0Var.getLeft(), (yg0Var.getHeight() / 2.0f) + yg0Var.getTop(), yg0Var.getHeight());
     }
 
-    @Override // jyc
-    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.k0(htcVar, view));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(136.0f), TLObject.FLAG_30));
     }
 
-    @Override // iyc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((htc) obj);
+    @Override // w6c
+    public final void updateColors() {
     }
 
-    @Override // vs7
-    public final void p(boolean z) {
-        qs2 qs2Var = this.a;
-        qs2Var.finishFragment();
-        qs2Var.getNotificationCenter().k(j38.L2, Long.valueOf(-qs2Var.c), null, qs2Var.M, Boolean.valueOf(z));
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

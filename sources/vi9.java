@@ -1,757 +1,1182 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.BitmapDrawable;
+import android.os.Looper;
 import android.text.TextUtils;
+import android.util.JsonReader;
+import android.view.View;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tlgen.TLMethod_messages_editQuickReplyShortcut;
-import org.telegram.tlgen.TLMethod_messages_getQuickReplies;
+import org.telegram.ui.BubbleActivity;
+import org.telegram.ui.Components.RLottieNative;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vi9 {
-    public static volatile vi9[] g = new vi9[4];
-    public static final Object[] h = new Object[4];
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
+public class vi9 extends BitmapDrawable implements Animatable, cn0 {
+    public static final AtomicInteger R0 = new AtomicInteger();
+    public static final AtomicInteger S0 = new AtomicInteger();
+    public static final ExecutorService T0 = Executors.newFixedThreadPool(4, new q50((byte) 5));
+    public static final ExecutorService U0 = Executors.newFixedThreadPool(2, new q50((byte) 6));
+    public static volatile ov3 V0;
+    public final Runnable A0;
+    public final Runnable B0;
+    public Runnable C0;
+    public en0 D0;
+    public int E0;
+    public boolean F0;
+    public boolean G0;
+    public boolean H;
+    public final Runnable H0;
+    public boolean I;
+    public int I0;
+    public float J;
+    public WeakReference J0;
+    public final boolean K;
+    public final hp9 K0;
+    public WeakReference L;
+    public RLottieNative L0;
+    public int M;
+    public int M0;
+    public byte N;
+    public volatile boolean N0;
+    public byte O;
+    public final go O0;
+    public int P;
+    public boolean P0;
+    public int Q;
+    public boolean Q0;
+    public volatile boolean R;
+    public l55 S;
+    public Runnable T;
+    public volatile Bitmap U;
+    public volatile Bitmap V;
+    public volatile Bitmap W;
+    public boolean X;
+    public CountDownLatch Y;
+    public boolean Z;
+    public boolean a;
+    public boolean a0;
+    public final int b;
+    public boolean b0;
+    public final int c;
+    public boolean c0;
+    public boolean d;
+    public boolean d0;
+    public final int[] e;
+    public int e0;
+    public int f;
+    public boolean f0;
+    public final boolean g0;
+    public boolean h;
+    public float h0;
+    public float i0;
+    public boolean j0;
+    public boolean k0;
+    public final RectF l0;
+    public volatile boolean m0;
+    public int[] n;
+    public volatile boolean n0;
+    public volatile RLottieNative o0;
+    public final boolean p0;
+    public boolean q0;
+    public int[] r;
+    public boolean r0;
+    public final HashMap s;
+    public boolean s0;
+    public final File t0;
+    public final boolean u0;
+    public Runnable v0;
+    public final HashMap w;
+    public final bt7 w0;
+    public final HashMap x;
+    public final Runnable x0;
+    public HashMap y;
+    public final Runnable y0;
+    public boolean z0;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-            h[i] = new Object();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0180  */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x0179  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public vi9(File file, String str, int i, int i2, bn0 bn0Var, boolean z, int i3, boolean z2) {
+        char c;
+        int i4;
+        RLottieNative a;
+        JsonReader jsonReader;
+        Throwable th;
+        int[] iArr = new int[3];
+        this.e = iArr;
+        this.f = -1;
+        this.s = new HashMap();
+        this.w = new HashMap();
+        HashMap hashMap = new HashMap();
+        this.x = hashMap;
+        this.H = false;
+        this.I = true;
+        this.J = 1.0f;
+        this.O = (byte) 1;
+        this.P = -1;
+        this.h0 = 1.0f;
+        this.i0 = 1.0f;
+        this.l0 = new RectF();
+        this.x0 = new l55(this, (byte) 2);
+        this.y0 = new l55(this, (byte) 3);
+        this.A0 = new l55(this, (byte) 4);
+        this.B0 = new l55(this, (byte) 5);
+        this.H0 = new l55(this, (byte) 6);
+        this.K0 = new hp9(0, true);
+        this.O0 = new go(this, (byte) 2);
+        this.b = i;
+        this.c = i2;
+        this.f0 = z;
+        this.K = z2;
+        boolean z3 = bn0Var != null;
+        this.u0 = z3;
+        this.p0 = str == null && bn0Var != null && bn0Var.b;
+        boolean z4 = bn0Var != null && bn0Var.c;
+        this.g0 = z4;
+        bt7 bt7Var = new bt7();
+        this.w0 = bt7Var;
+        bt7Var.e = file.getAbsoluteFile();
+        bt7Var.c = str;
+        bt7Var.d = null;
+        bt7Var.a = i3;
+        getPaint().setFlags(2);
+        if (str == null) {
+            this.t0 = file;
+        }
+        if (z3 && V0 == null) {
+            k();
+        }
+        if (!z3) {
+            this.o0 = RLottieNative.a(file.getAbsolutePath(), str, iArr, (int[]) bt7Var.d, i3, hashMap);
+            if (this.o0 == null) {
+                rk4.b("RLottieDrawable nativePtr == 0 " + file.getAbsolutePath() + " remove file");
+                file.delete();
+            }
+            if (!this.f0 || iArr[1] >= 60) {
+                return;
+            }
+            this.f0 = false;
+            return;
+        }
+        if (z4) {
+            return;
+        }
+        try {
+            try {
+                jsonReader = new JsonReader(new FileReader(file.getAbsoluteFile()));
+            } catch (Exception e) {
+                e = e;
+                c = 1;
+                rk4.g(e, false);
+                String absolutePath = file.getAbsolutePath();
+                bt7 bt7Var2 = this.w0;
+                i4 = 60;
+                a = RLottieNative.a(absolutePath, str, iArr, (int[]) bt7Var2.d, bt7Var2.a, this.x);
+                if (a != null) {
+                    a.d();
+                }
+                if (this.f0) {
+                    this.f0 = false;
+                }
+                this.D0 = new en0(file, this, bn0Var, i, i2, !z, i3);
+            }
+        } catch (Exception e2) {
+            e = e2;
+            rk4.g(e, false);
+            String absolutePath2 = file.getAbsolutePath();
+            bt7 bt7Var22 = this.w0;
+            i4 = 60;
+            a = RLottieNative.a(absolutePath2, str, iArr, (int[]) bt7Var22.d, bt7Var22.a, this.x);
+            if (a != null) {
+            }
+            if (this.f0) {
+            }
+            this.D0 = new en0(file, this, bn0Var, i, i2, !z, i3);
+        }
+        try {
+            jsonReader.beginObject();
+            double d = 0.0d;
+            double d2 = 30.0d;
+            double d3 = 0.0d;
+            while (jsonReader.hasNext()) {
+                try {
+                    String nextName = jsonReader.nextName();
+                    int hashCode = nextName.hashCode();
+                    if (hashCode != 3276) {
+                        if (hashCode != 3367) {
+                            if (hashCode == 3553 && nextName.equals("op")) {
+                                d = jsonReader.nextDouble();
+                            }
+                            jsonReader.skipValue();
+                        } else if (nextName.equals("ip")) {
+                            d3 = jsonReader.nextDouble();
+                        } else {
+                            jsonReader.skipValue();
+                        }
+                    } else if (nextName.equals("fr")) {
+                        d2 = jsonReader.nextDouble();
+                    } else {
+                        jsonReader.skipValue();
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    c = 1;
+                    try {
+                        jsonReader.close();
+                        throw th;
+                    } catch (Throwable th3) {
+                        th.addSuppressed(th3);
+                        throw th;
+                    }
+                }
+            }
+            jsonReader.endObject();
+            jsonReader.close();
+            c = 1;
+            iArr[0] = (int) (d - d3);
+            iArr[1] = (int) d2;
+            i4 = 60;
+            if (this.f0 && this.e[c] < i4) {
+                this.f0 = false;
+            }
+            this.D0 = new en0(file, this, bn0Var, i, i2, !z, i3);
+        } catch (Throwable th4) {
+            c = 1;
+            th = th4;
         }
     }
 
-    public vi9(int i) {
-        this.a = i;
-    }
-
-    public static vi9 f(int i) {
-        vi9 vi9Var;
-        vi9 vi9Var2 = g[i];
-        if (vi9Var2 != null) {
-            return vi9Var2;
+    public static void k() {
+        if (V0 != null) {
+            return;
         }
-        synchronized (h[i]) {
-            vi9Var = g[i];
-            if (vi9Var == null) {
-                vi9[] vi9VarArr = g;
-                vi9 vi9Var3 = new vi9(i);
-                vi9VarArr[i] = vi9Var3;
-                vi9Var = vi9Var3;
+        synchronized (vi9.class) {
+            if (V0 == null) {
+                V0 = new ov3("cache generator queue", true);
             }
         }
-        return vi9Var;
     }
 
-    public static boolean g(String str) {
-        return "hello".equalsIgnoreCase(str) || "away".equalsIgnoreCase(str);
-    }
-
-    public final void a(String str) {
-        ui9 ui9Var;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                ui9Var = null;
-                break;
-            }
-            Object obj = arrayList.get(i);
-            i++;
-            ui9Var = (ui9) obj;
-            if (TextUtils.equals(str, ui9Var.b)) {
-                break;
-            }
-        }
-        if (ui9Var != null) {
-            arrayList.remove(ui9Var);
-            j38.f(this.a).k(j38.H1, new Object[0]);
+    public final void A() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(this.U);
+        arrayList.add(this.W);
+        arrayList.add(this.V);
+        this.V = null;
+        this.U = null;
+        this.W = null;
+        cn.B2(arrayList);
+        if (this.v0 != null) {
+            this.v0 = null;
         }
     }
 
-    public final void b(Runnable runnable) {
-        if (this.f) {
+    public final void B(ImageReceiver imageReceiver) {
+        this.K0.remove(imageReceiver);
+        if (this.D0 == null || V0 == null || this.S == null) {
+            return;
+        }
+        WeakReference weakReference = this.J0;
+        View view = weakReference != null ? (View) weakReference.get() : null;
+        if (this.K0.isEmpty() && getCallback() == null) {
+            if (view == null || !view.isAttachedToWindow()) {
+                if (this.S != null) {
+                    V0.cancelRunnable(this.S);
+                    en0.d();
+                    this.S = null;
+                }
+                this.z0 = false;
+                this.F0 = false;
+            }
+        }
+    }
+
+    public final void C() {
+        if (!this.d0 && !this.m0 && this.a0) {
+            if (this.e0 <= 2) {
+                this.e0 = 0;
+            }
+            this.R = false;
+            this.b0 = false;
+            if (!E()) {
+                this.c0 = true;
+            }
+        }
+        t();
+    }
+
+    public final boolean D(boolean z) {
+        if (!z && ((this.O < 2 || this.Q == 0) && this.P < 0)) {
+            return false;
+        }
+        this.Q = 0;
+        this.O = (byte) 2;
+        start();
+        return true;
+    }
+
+    public final boolean E() {
+        if (this.T != null || this.V != null || !f() || s() || this.Z || this.n0) {
+            return false;
+        }
+        if (!this.m0 && (!this.a0 || this.b0)) {
+            return false;
+        }
+        if (this.z0 && !this.G0) {
+            return false;
+        }
+        if (!this.s.isEmpty()) {
+            this.w.putAll(this.s);
+            this.s.clear();
+        }
+        int[] iArr = this.n;
+        if (iArr != null) {
+            this.r = iArr;
+            this.n = null;
+        }
+        Runnable runnable = this.H0;
+        this.T = runnable;
+        (this.f0 ? U0 : T0).execute(runnable);
+        return true;
+    }
+
+    public final void F(boolean z) {
+        this.a0 = true;
+        E();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void G(int i) {
+        if (this.O == 2 && i == 3 && this.e0 != 0) {
+            return;
+        }
+        this.O = i;
+    }
+
+    public final void H() {
+        J(85, false, false);
+    }
+
+    public final void I(int i) {
+        J(i, true, false);
+    }
+
+    public final void J(int i, boolean z, boolean z2) {
+        if (i < 0 || i > this.e[0]) {
+            return;
+        }
+        if (this.e0 != i || z2) {
+            this.e0 = i;
+            this.R = false;
+            this.b0 = false;
+            if (this.q0) {
+                this.r0 = true;
+                if (this.T != null) {
+                    this.s0 = true;
+                }
+            }
+            if ((!z || z2) && this.X && this.V != null) {
+                this.W = this.V;
+                this.V = null;
+                this.T = null;
+                this.X = false;
+            }
+            if (!z && this.T == null) {
+                this.Y = new CountDownLatch(1);
+            }
+            if (z2 && !this.m0) {
+                this.m0 = true;
+                g();
+            }
+            if (!E()) {
+                this.c0 = true;
+            } else if (!z) {
+                try {
+                    this.Y.await();
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                }
+                this.Y = null;
+            }
+            invalidateSelf();
+        }
+    }
+
+    public final void K(boolean z) {
+        WeakReference weakReference;
+        Runnable runnable;
+        WeakReference weakReference2;
+        this.W = this.U;
+        this.U = this.V;
+        this.V = null;
+        this.P0 = false;
+        if (this.N == 2 && (weakReference2 = this.L) != null && this.e0 - 1 >= this.M) {
+            Runnable runnable2 = (Runnable) weakReference2.get();
+            if (runnable2 != null) {
+                runnable2.run();
+            }
+            this.L = null;
+        }
+        if (this.R || (this.P == 0 && this.O == 1)) {
+            stop();
+        }
+        this.T = null;
+        if (this.s0) {
+            this.s0 = false;
+        } else if (this.r0) {
+            this.r0 = false;
+        }
+        this.b0 = true;
+        this.X = false;
+        if (z && this.c0) {
+            this.b0 = false;
+            this.c0 = false;
+        }
+        if (this.N == 0 && (weakReference = this.L) != null && this.e0 >= this.M && (runnable = (Runnable) weakReference.get()) != null) {
             runnable.run();
-        } else {
-            i(runnable, true);
+        }
+        E();
+    }
+
+    public final boolean L(int i) {
+        if (this.f == i || i > this.e[0]) {
+            return false;
+        }
+        this.f = i;
+        return true;
+    }
+
+    public final void M(int i, String str) {
+        this.s.put(str, Integer.valueOf(i));
+        C();
+    }
+
+    public final void N(View view) {
+        this.J0 = new WeakReference(view);
+    }
+
+    public final void O(int i, Runnable runnable) {
+        if (runnable != null) {
+            this.L = new WeakReference(runnable);
+            this.M = i;
+        } else if (this.L != null) {
+            this.L = null;
         }
     }
 
-    public final ui9 c(long j) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ui9 ui9Var = (ui9) obj;
-            if (ui9Var.a == j) {
-                return ui9Var;
-            }
-        }
-        return null;
-    }
-
-    public final ui9 d(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ui9 ui9Var = (ui9) obj;
-            if (TextUtils.equals(str, ui9Var.b)) {
-                return ui9Var;
-            }
-        }
-        return null;
-    }
-
-    public final ArrayList e() {
-        ArrayList arrayList = this.d;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.b;
-            if (i >= arrayList2.size()) {
-                return arrayList;
-            }
-            if (!g(((ui9) arrayList2.get(i)).b)) {
-                arrayList.add((ui9) arrayList2.get(i));
-            }
-            i++;
-        }
-    }
-
-    public final void h() {
-        i(null, true);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00b0, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0009, code lost:
     
-        throw new java.lang.NumberFormatException("Too large for unsigned long: ".concat(r11.toString()));
+        if (r4 > 1.0f) goto L6;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void i(Runnable runnable, boolean z) {
-        long j;
-        TLRPC.Message message;
-        if (this.e || this.f) {
+    public final void P(boolean z, float f) {
+        float f2 = f >= 0.0f ? 1.0f : 0.0f;
+        f = f2;
+        J((int) (this.e[0] * f), z, false);
+    }
+
+    public final void Q(long j) {
+        int i;
+        int[] iArr = this.e;
+        if (iArr[0] == 0 || (i = iArr[1]) == 0) {
             return;
         }
-        int i = 1;
-        this.e = true;
-        int i2 = this.a;
-        if (z) {
-            et7 a0 = et7.a0(i2);
-            a0.a.b(new qn7((Object) this, (Object) a0, hwc.h(i2).e(), (Object) runnable, (byte) 29));
-            return;
+        J(Math.round(Math.max(0L, j) / (1000.0f / i)) % iArr[0], true, true);
+    }
+
+    public final void R(long j) {
+        Integer num;
+        this.M0 = 0;
+        if (this.N0) {
+            this.N0 = false;
+            g();
         }
-        TLMethod_messages_getQuickReplies tLMethod_messages_getQuickReplies = new TLMethod_messages_getQuickReplies();
-        tLMethod_messages_getQuickReplies.hash = 0L;
-        int i3 = 0;
-        int i4 = 0;
-        loop0: while (true) {
-            ArrayList arrayList = this.b;
-            if (i4 >= arrayList.size()) {
-                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_messages_getQuickReplies, new uk5(this, (byte) 22));
+        boolean z = this.P0 || (!this.m0 && this.a0);
+        if (!this.m0) {
+            if ((this.c0 || (this.a0 && z)) && this.V != null) {
+                K(true);
                 return;
             }
-            ui9 ui9Var = (ui9) arrayList.get(i4);
-            long s = x57.s(tLMethod_messages_getQuickReplies.hash, ui9Var.a);
-            tLMethod_messages_getQuickReplies.hash = s;
-            String str = ui9Var.b;
-            if (str == null) {
-                j = 0;
-            } else {
-                int i5 = 16;
-                String substring = Utilities.a(str).substring(i3, 16);
-                int length = substring.length();
-                if (length == 0) {
-                    throw new NumberFormatException("empty string");
-                }
-                int i6 = (substring.charAt(i3) != '+' || length <= i) ? i3 : i;
-                long j2 = 0;
-                while (i6 < length) {
-                    int digit = Character.digit(substring.charAt(i6), i5);
-                    if (digit == -1) {
-                        throw new NumberFormatException(substring.toString());
+            return;
+        }
+        if (this.U == null && this.V == null) {
+            E();
+            return;
+        }
+        if (this.V != null) {
+            if (this.U == null || (z && !this.a)) {
+                HashMap hashMap = this.y;
+                if (hashMap != null && this.I && (num = (Integer) hashMap.get(Integer.valueOf(this.e0 - 1))) != null) {
+                    try {
+                        Activity activity = LaunchActivity.N1;
+                        if (activity == null) {
+                            activity = BubbleActivity.e0;
+                        }
+                        activity.getWindow().getDecorView().performHapticFeedback(num.intValue() == 1 ? 0 : 3, 2);
+                    } catch (Exception unused) {
                     }
-                    if (j2 < 0 || j2 > 1152921504606846975L || (j2 == 1152921504606846975L && digit > 15)) {
-                        break loop0;
-                    }
-                    j2 = (j2 << 4) + digit;
-                    i6++;
-                    length = length;
-                    i5 = 16;
                 }
-                j = j2;
+                K(false);
             }
-            long s2 = x57.s(s, j);
-            tLMethod_messages_getQuickReplies.hash = s2;
-            long s3 = x57.s(s2, ui9Var.e == null ? 0L : r0.i1());
-            tLMethod_messages_getQuickReplies.hash = s3;
-            fi7 fi7Var = ui9Var.e;
-            if (fi7Var == null || (message = fi7Var.k) == null || (message.flags & 32768) == 0) {
-                tLMethod_messages_getQuickReplies.hash = x57.s(s3, 0L);
-            } else {
-                tLMethod_messages_getQuickReplies.hash = x57.s(s3, message.edit_date);
-            }
-            i4++;
-            i = 1;
-            i3 = 0;
         }
     }
 
-    public final boolean j(final TLRPC.Update update, String str, int i) {
-        final byte b = 1;
-        if (update instanceof TL_update.TL_updateQuickReplyMessage) {
-            b(new dh6((Object) this, (Object) ((TL_update.TL_updateQuickReplyMessage) update).message, (Object) str, i, (byte) 24));
-            return true;
+    @Override // cn0
+    public final int a(Bitmap bitmap) {
+        RLottieNative rLottieNative = this.L0;
+        if (rLottieNative == null) {
+            return -1;
         }
-        if (update instanceof TL_update.TL_updateQuickReplies) {
-            final byte b2 = 2;
-            b(new Runnable(this) { // from class: si9
-                public final /* synthetic */ vi9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    ui9 ui9Var;
-                    byte b3 = b2;
-                    vi9 vi9Var = this.b;
-                    TLRPC.Update update2 = update;
-                    switch (b3) {
-                        case 0:
-                            int i2 = vi9Var.a;
-                            ui9 c = vi9Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
-                            if (c != null) {
-                                vi9Var.b.remove(c);
-                                vi9Var.a(c.b);
-                                int i3 = c.a;
-                                et7 a0 = et7.a0(i2);
-                                a0.a.b(new wq7(a0, i3, (byte) 5));
-                                vi9Var.l();
-                                j38.f(i2).k(j38.H1, new Object[0]);
-                                break;
-                            }
-                            break;
-                        case 1:
-                            vi9 vi9Var2 = this.b;
-                            int i4 = vi9Var2.a;
-                            TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
-                            ui9 c2 = vi9Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
-                            if (c2 != null) {
-                                int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
-                                c2.f = size;
-                                if (size <= 0) {
-                                    vi9Var2.b.remove(c2);
-                                }
-                                ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
-                                fi7 fi7Var = c2.e;
-                                if (!arrayList.contains(Integer.valueOf(fi7Var != null ? fi7Var.i1() : c2.d)) && c2.e != null) {
-                                    vi9Var2.l();
-                                    j38.f(i4).k(j38.H1, new Object[0]);
-                                    break;
-                                } else {
-                                    c2.e = null;
-                                    long e = hwc.h(i4).e();
-                                    et7 a02 = et7.a0(i4);
-                                    a02.a.b(new ti9(vi9Var2, a02, c2, e, (byte) 0));
-                                    break;
-                                }
-                            }
-                            break;
-                        case 2:
-                            ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
-                            ArrayList arrayList3 = vi9Var.b;
-                            ArrayList arrayList4 = new ArrayList(arrayList3);
-                            arrayList3.clear();
-                            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                                TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i5);
-                                int i6 = 0;
-                                while (true) {
-                                    if (i6 >= arrayList4.size()) {
-                                        ui9Var = null;
-                                    } else if (((ui9) arrayList4.get(i6)).a == tL_quickReply.shortcut_id) {
-                                        ui9Var = (ui9) arrayList4.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                                if (ui9Var == null) {
-                                    ui9Var = new ui9();
-                                }
-                                ui9Var.a = tL_quickReply.shortcut_id;
-                                ui9Var.b = tL_quickReply.shortcut;
-                                ui9Var.f = tL_quickReply.count;
-                                ui9Var.c = i5;
-                                ui9Var.d = tL_quickReply.top_message;
-                                fi7 fi7Var2 = ui9Var.e;
-                                if (fi7Var2 != null && fi7Var2.i1() != tL_quickReply.top_message) {
-                                    ui9Var.e = null;
-                                }
-                                arrayList3.add(ui9Var);
-                                vi9Var.a(ui9Var.b);
-                            }
-                            vi9Var.l();
-                            j38.f(vi9Var.a).k(j38.H1, new Object[0]);
-                            break;
-                        default:
-                            vi9 vi9Var3 = this.b;
-                            ArrayList arrayList5 = vi9Var3.b;
-                            int i7 = vi9Var3.a;
-                            TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
-                            ui9 c3 = vi9Var3.c(tL_quickReply2.shortcut_id);
-                            if (c3 != null) {
-                                c3.b = tL_quickReply2.shortcut;
-                                c3.f = tL_quickReply2.count;
-                                c3.d = tL_quickReply2.top_message;
-                                fi7 fi7Var3 = c3.e;
-                                if (fi7Var3 != null && fi7Var3.i1() != tL_quickReply2.top_message) {
-                                    c3.e = null;
-                                    long e2 = hwc.h(i7).e();
-                                    et7 a03 = et7.a0(i7);
-                                    a03.a.b(new ti9(vi9Var3, a03, c3, e2, (byte) 0));
-                                    break;
-                                }
-                            } else {
-                                ui9 ui9Var2 = new ui9();
-                                ui9Var2.a = tL_quickReply2.shortcut_id;
-                                ui9Var2.b = tL_quickReply2.shortcut;
-                                ui9Var2.f = tL_quickReply2.count;
-                                ui9Var2.d = tL_quickReply2.top_message;
-                                for (int i8 = 0; i8 < arrayList5.size(); i8++) {
-                                    ((ui9) arrayList5.get(i8)).c = i8;
-                                }
-                                arrayList5.add(ui9Var2);
-                                vi9Var3.a(ui9Var2.b);
-                            }
-                            vi9Var3.l();
-                            j38.f(i7).k(j38.H1, new Object[0]);
-                            break;
-                    }
-                }
-            });
-            return true;
+        int i = this.E0;
+        if (i >= rLottieNative.a[0]) {
+            return 0;
         }
-        if (update instanceof TL_update.TL_updateNewQuickReply) {
-            final byte b3 = 3;
-            b(new Runnable(this) { // from class: si9
-                public final /* synthetic */ vi9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    ui9 ui9Var;
-                    byte b32 = b3;
-                    vi9 vi9Var = this.b;
-                    TLRPC.Update update2 = update;
-                    switch (b32) {
-                        case 0:
-                            int i2 = vi9Var.a;
-                            ui9 c = vi9Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
-                            if (c != null) {
-                                vi9Var.b.remove(c);
-                                vi9Var.a(c.b);
-                                int i3 = c.a;
-                                et7 a0 = et7.a0(i2);
-                                a0.a.b(new wq7(a0, i3, (byte) 5));
-                                vi9Var.l();
-                                j38.f(i2).k(j38.H1, new Object[0]);
-                                break;
-                            }
-                            break;
-                        case 1:
-                            vi9 vi9Var2 = this.b;
-                            int i4 = vi9Var2.a;
-                            TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
-                            ui9 c2 = vi9Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
-                            if (c2 != null) {
-                                int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
-                                c2.f = size;
-                                if (size <= 0) {
-                                    vi9Var2.b.remove(c2);
-                                }
-                                ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
-                                fi7 fi7Var = c2.e;
-                                if (!arrayList.contains(Integer.valueOf(fi7Var != null ? fi7Var.i1() : c2.d)) && c2.e != null) {
-                                    vi9Var2.l();
-                                    j38.f(i4).k(j38.H1, new Object[0]);
-                                    break;
-                                } else {
-                                    c2.e = null;
-                                    long e = hwc.h(i4).e();
-                                    et7 a02 = et7.a0(i4);
-                                    a02.a.b(new ti9(vi9Var2, a02, c2, e, (byte) 0));
-                                    break;
-                                }
-                            }
-                            break;
-                        case 2:
-                            ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
-                            ArrayList arrayList3 = vi9Var.b;
-                            ArrayList arrayList4 = new ArrayList(arrayList3);
-                            arrayList3.clear();
-                            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                                TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i5);
-                                int i6 = 0;
-                                while (true) {
-                                    if (i6 >= arrayList4.size()) {
-                                        ui9Var = null;
-                                    } else if (((ui9) arrayList4.get(i6)).a == tL_quickReply.shortcut_id) {
-                                        ui9Var = (ui9) arrayList4.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                                if (ui9Var == null) {
-                                    ui9Var = new ui9();
-                                }
-                                ui9Var.a = tL_quickReply.shortcut_id;
-                                ui9Var.b = tL_quickReply.shortcut;
-                                ui9Var.f = tL_quickReply.count;
-                                ui9Var.c = i5;
-                                ui9Var.d = tL_quickReply.top_message;
-                                fi7 fi7Var2 = ui9Var.e;
-                                if (fi7Var2 != null && fi7Var2.i1() != tL_quickReply.top_message) {
-                                    ui9Var.e = null;
-                                }
-                                arrayList3.add(ui9Var);
-                                vi9Var.a(ui9Var.b);
-                            }
-                            vi9Var.l();
-                            j38.f(vi9Var.a).k(j38.H1, new Object[0]);
-                            break;
-                        default:
-                            vi9 vi9Var3 = this.b;
-                            ArrayList arrayList5 = vi9Var3.b;
-                            int i7 = vi9Var3.a;
-                            TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
-                            ui9 c3 = vi9Var3.c(tL_quickReply2.shortcut_id);
-                            if (c3 != null) {
-                                c3.b = tL_quickReply2.shortcut;
-                                c3.f = tL_quickReply2.count;
-                                c3.d = tL_quickReply2.top_message;
-                                fi7 fi7Var3 = c3.e;
-                                if (fi7Var3 != null && fi7Var3.i1() != tL_quickReply2.top_message) {
-                                    c3.e = null;
-                                    long e2 = hwc.h(i7).e();
-                                    et7 a03 = et7.a0(i7);
-                                    a03.a.b(new ti9(vi9Var3, a03, c3, e2, (byte) 0));
-                                    break;
-                                }
-                            } else {
-                                ui9 ui9Var2 = new ui9();
-                                ui9Var2.a = tL_quickReply2.shortcut_id;
-                                ui9Var2.b = tL_quickReply2.shortcut;
-                                ui9Var2.f = tL_quickReply2.count;
-                                ui9Var2.d = tL_quickReply2.top_message;
-                                for (int i8 = 0; i8 < arrayList5.size(); i8++) {
-                                    ((ui9) arrayList5.get(i8)).c = i8;
-                                }
-                                arrayList5.add(ui9Var2);
-                                vi9Var3.a(ui9Var2.b);
-                            }
-                            vi9Var3.l();
-                            j38.f(i7).k(j38.H1, new Object[0]);
-                            break;
-                    }
-                }
-            });
-            return true;
+        int i2 = this.f0 ? 2 : 1;
+        if (rLottieNative.c(i, bitmap, true) == -5) {
+            return -1;
         }
-        final byte b4 = 0;
-        if (update instanceof TL_update.TL_updateDeleteQuickReply) {
-            b(new Runnable(this) { // from class: si9
-                public final /* synthetic */ vi9 b;
+        this.E0 += i2;
+        return 1;
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    ui9 ui9Var;
-                    byte b32 = b4;
-                    vi9 vi9Var = this.b;
-                    TLRPC.Update update2 = update;
-                    switch (b32) {
-                        case 0:
-                            int i2 = vi9Var.a;
-                            ui9 c = vi9Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
-                            if (c != null) {
-                                vi9Var.b.remove(c);
-                                vi9Var.a(c.b);
-                                int i3 = c.a;
-                                et7 a0 = et7.a0(i2);
-                                a0.a.b(new wq7(a0, i3, (byte) 5));
-                                vi9Var.l();
-                                j38.f(i2).k(j38.H1, new Object[0]);
-                                break;
-                            }
-                            break;
-                        case 1:
-                            vi9 vi9Var2 = this.b;
-                            int i4 = vi9Var2.a;
-                            TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
-                            ui9 c2 = vi9Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
-                            if (c2 != null) {
-                                int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
-                                c2.f = size;
-                                if (size <= 0) {
-                                    vi9Var2.b.remove(c2);
-                                }
-                                ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
-                                fi7 fi7Var = c2.e;
-                                if (!arrayList.contains(Integer.valueOf(fi7Var != null ? fi7Var.i1() : c2.d)) && c2.e != null) {
-                                    vi9Var2.l();
-                                    j38.f(i4).k(j38.H1, new Object[0]);
-                                    break;
-                                } else {
-                                    c2.e = null;
-                                    long e = hwc.h(i4).e();
-                                    et7 a02 = et7.a0(i4);
-                                    a02.a.b(new ti9(vi9Var2, a02, c2, e, (byte) 0));
-                                    break;
-                                }
-                            }
-                            break;
-                        case 2:
-                            ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
-                            ArrayList arrayList3 = vi9Var.b;
-                            ArrayList arrayList4 = new ArrayList(arrayList3);
-                            arrayList3.clear();
-                            for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                                TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i5);
-                                int i6 = 0;
-                                while (true) {
-                                    if (i6 >= arrayList4.size()) {
-                                        ui9Var = null;
-                                    } else if (((ui9) arrayList4.get(i6)).a == tL_quickReply.shortcut_id) {
-                                        ui9Var = (ui9) arrayList4.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                                if (ui9Var == null) {
-                                    ui9Var = new ui9();
-                                }
-                                ui9Var.a = tL_quickReply.shortcut_id;
-                                ui9Var.b = tL_quickReply.shortcut;
-                                ui9Var.f = tL_quickReply.count;
-                                ui9Var.c = i5;
-                                ui9Var.d = tL_quickReply.top_message;
-                                fi7 fi7Var2 = ui9Var.e;
-                                if (fi7Var2 != null && fi7Var2.i1() != tL_quickReply.top_message) {
-                                    ui9Var.e = null;
-                                }
-                                arrayList3.add(ui9Var);
-                                vi9Var.a(ui9Var.b);
-                            }
-                            vi9Var.l();
-                            j38.f(vi9Var.a).k(j38.H1, new Object[0]);
-                            break;
-                        default:
-                            vi9 vi9Var3 = this.b;
-                            ArrayList arrayList5 = vi9Var3.b;
-                            int i7 = vi9Var3.a;
-                            TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
-                            ui9 c3 = vi9Var3.c(tL_quickReply2.shortcut_id);
-                            if (c3 != null) {
-                                c3.b = tL_quickReply2.shortcut;
-                                c3.f = tL_quickReply2.count;
-                                c3.d = tL_quickReply2.top_message;
-                                fi7 fi7Var3 = c3.e;
-                                if (fi7Var3 != null && fi7Var3.i1() != tL_quickReply2.top_message) {
-                                    c3.e = null;
-                                    long e2 = hwc.h(i7).e();
-                                    et7 a03 = et7.a0(i7);
-                                    a03.a.b(new ti9(vi9Var3, a03, c3, e2, (byte) 0));
-                                    break;
-                                }
-                            } else {
-                                ui9 ui9Var2 = new ui9();
-                                ui9Var2.a = tL_quickReply2.shortcut_id;
-                                ui9Var2.b = tL_quickReply2.shortcut;
-                                ui9Var2.f = tL_quickReply2.count;
-                                ui9Var2.d = tL_quickReply2.top_message;
-                                for (int i8 = 0; i8 < arrayList5.size(); i8++) {
-                                    ((ui9) arrayList5.get(i8)).c = i8;
-                                }
-                                arrayList5.add(ui9Var2);
-                                vi9Var3.a(ui9Var2.b);
-                            }
-                            vi9Var3.l();
-                            j38.f(i7).k(j38.H1, new Object[0]);
-                            break;
-                    }
-                }
-            });
-            return true;
+    @Override // cn0
+    public final void b() {
+        File file;
+        bt7 bt7Var = this.w0;
+        File file2 = (File) bt7Var.e;
+        RLottieNative a = RLottieNative.a(file2 != null ? file2.toString() : null, bt7Var.c, this.g0 ? this.e : null, (int[]) bt7Var.d, bt7Var.a, this.x);
+        this.L0 = a;
+        this.E0 = 0;
+        if (a != null || (file = this.t0) == null) {
+            return;
         }
-        if (!(update instanceof TL_update.TL_updateDeleteQuickReplyMessages)) {
+        file.delete();
+    }
+
+    @Override // cn0
+    public final void c() {
+        RLottieNative rLottieNative = this.L0;
+        if (rLottieNative != null) {
+            rLottieNative.d();
+            this.L0 = null;
+        }
+    }
+
+    public void d() {
+        int i = this.f0 ? 2 : 1;
+        int i2 = this.f;
+        if (i2 >= 0 && this.h) {
+            int i3 = this.e0;
+            if (i3 > i2) {
+                int i4 = i3 - i;
+                if (i4 >= i2) {
+                    this.e0 = i4;
+                    this.R = false;
+                    return;
+                }
+                this.R = true;
+                Runnable runnable = this.v0;
+                if (runnable != null) {
+                    runnable.run();
+                    this.v0 = null;
+                    return;
+                }
+                return;
+            }
+            int i5 = i3 + i;
+            if (i5 < i2) {
+                this.e0 = i5;
+                this.R = false;
+                return;
+            }
+            this.R = true;
+            Runnable runnable2 = this.v0;
+            if (runnable2 != null) {
+                runnable2.run();
+                this.v0 = null;
+                return;
+            }
+            return;
+        }
+        int i6 = this.e0 + i;
+        if (i2 < 0) {
+            i2 = this.e[0];
+        }
+        byte b = this.O;
+        if (i6 < i2) {
+            if (b == 3) {
+                this.R = true;
+                this.Q++;
+                return;
+            } else {
+                this.e0 = i6;
+                this.R = false;
+                return;
+            }
+        }
+        if (b == 1) {
+            this.e0 = 0;
+            this.R = false;
+            if (this.H) {
+                this.y = null;
+                this.H = false;
+            }
+            int i7 = this.P;
+            if (i7 > 0) {
+                this.P = i7 - 1;
+                return;
+            }
+            return;
+        }
+        if (b != 2) {
+            this.R = true;
+            Runnable runnable3 = this.v0;
+            if (runnable3 != null) {
+                runnable3.run();
+                this.v0 = null;
+                return;
+            }
+            return;
+        }
+        this.e0 = 0;
+        this.R = true;
+        this.Q++;
+        if (this.H) {
+            this.y = null;
+            this.H = false;
+        }
+    }
+
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        m(canvas, null, 0L);
+    }
+
+    public int e() {
+        if (this.n0) {
+            return 3;
+        }
+        if (!f()) {
+            return 2;
+        }
+        if (this.o0 != null || !this.d) {
+            return 1;
+        }
+        String z2 = cn.z2(null, this.w0.b);
+        if (TextUtils.isEmpty(z2)) {
+            return 2;
+        }
+        this.o0 = RLottieNative.b(z2, this.e, (int[]) this.w0.d, this.x);
+        this.d = false;
+        return 1;
+    }
+
+    public final boolean f() {
+        return this.u0 ? this.D0 != null || this.p0 : this.o0 != null || this.d;
+    }
+
+    public final void finalize() {
+        try {
+            y(false);
+        } finally {
+            super.finalize();
+        }
+    }
+
+    public final void g() {
+        l55 l55Var = new l55(this, (byte) 7);
+        Typeface typeface = cn.a;
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            cn.g3(l55Var);
+        } else {
+            l55Var.run();
+        }
+    }
+
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        return this.c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        return this.b;
+    }
+
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    public final void h() {
+        if (!this.m0 || this.N0) {
+            if (this.Q0) {
+                this.Q0 = false;
+                this.M0 = 0;
+                xl2.e().g(this.O0);
+                return;
+            }
+            return;
+        }
+        if (this.Q0) {
+            return;
+        }
+        int round = Math.round((this.e[1] / (this.f0 ? 2.0f : 1.0f)) * this.J);
+        if (round > 0) {
+            if (this.e[0] == 1 && this.N == 0) {
+                return;
+            }
+            this.Q0 = true;
+            this.M0 = 0;
+            xl2.e().b(this.O0, round);
+            t();
+        }
+    }
+
+    public final void i() {
+        if (this.S != null) {
+            V0.cancelRunnable(this.S);
+            en0.d();
+            this.S = null;
+        }
+        if (r() || this.V == null || this.T == null) {
+            return;
+        }
+        this.T = null;
+        this.V = null;
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final boolean isRunning() {
+        return this.m0;
+    }
+
+    public final void j() {
+        if (this.d0) {
+            this.d0 = false;
+            if (!this.m0 && this.a0) {
+                if (this.e0 <= 2) {
+                    this.e0 = 0;
+                }
+                this.R = false;
+                this.b0 = false;
+                if (!E()) {
+                    this.c0 = true;
+                }
+            }
+            t();
+        }
+    }
+
+    public void l() {
+        if (this.Z) {
+            i();
+            if (this.T == null && this.S == null && this.o0 != null) {
+                z(true);
+            }
+        }
+        if ((this.o0 == null || this.p0) && this.D0 == null) {
+            A();
+            return;
+        }
+        this.X = true;
+        if (!r()) {
+            stop();
+        }
+        if (this.m0) {
+            E();
+        }
+    }
+
+    public final void m(Canvas canvas, Paint paint, long j) {
+        if (!f() || this.Z) {
+            return;
+        }
+        R(j);
+        RectF rectF = this.l0;
+        if (paint == null) {
+            paint = getPaint();
+        }
+        if (paint.getAlpha() == 0 || this.r0 || this.U == null) {
+            return;
+        }
+        rectF.set(getBounds());
+        if (this.j0) {
+            this.h0 = rectF.width() / this.b;
+            this.i0 = rectF.height() / this.c;
+            this.j0 = false;
+            this.k0 = Math.abs(rectF.width() - ((float) this.b)) >= ((float) cn.M(1.0f)) || Math.abs(rectF.height() - ((float) this.c)) >= ((float) cn.M(1.0f));
+        }
+        if (!this.k0) {
+            canvas.drawBitmap(this.U, rectF.left, rectF.top, paint);
+            return;
+        }
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        canvas.scale(this.h0, this.i0);
+        canvas.drawBitmap(this.U, 0.0f, 0.0f, paint);
+        canvas.restore();
+    }
+
+    public final long n() {
+        int[] iArr = this.e;
+        return (long) ((iArr[0] / iArr[1]) * 1000.0f);
+    }
+
+    public final int o() {
+        return this.e[0];
+    }
+
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.j0 = true;
+    }
+
+    public final float p() {
+        return this.e0 / this.e[0];
+    }
+
+    public final boolean q() {
+        if (this.n0) {
             return false;
         }
-        b(new Runnable(this) { // from class: si9
-            public final /* synthetic */ vi9 b;
+        return ((this.U == null && this.V == null) || this.r0) ? false : true;
+    }
 
-            {
-                this.b = this;
-            }
+    public final boolean r() {
+        if (!this.K0.isEmpty()) {
+            return true;
+        }
+        WeakReference weakReference = this.J0;
+        return ((weakReference == null || weakReference.get() == null) && getCallback() == null) ? false : true;
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                ui9 ui9Var;
-                byte b32 = b;
-                vi9 vi9Var = this.b;
-                TLRPC.Update update2 = update;
-                switch (b32) {
-                    case 0:
-                        int i2 = vi9Var.a;
-                        ui9 c = vi9Var.c(((TL_update.TL_updateDeleteQuickReply) update2).shortcut_id);
-                        if (c != null) {
-                            vi9Var.b.remove(c);
-                            vi9Var.a(c.b);
-                            int i3 = c.a;
-                            et7 a0 = et7.a0(i2);
-                            a0.a.b(new wq7(a0, i3, (byte) 5));
-                            vi9Var.l();
-                            j38.f(i2).k(j38.H1, new Object[0]);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vi9 vi9Var2 = this.b;
-                        int i4 = vi9Var2.a;
-                        TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update2;
-                        ui9 c2 = vi9Var2.c(tL_updateDeleteQuickReplyMessages.shortcut_id);
-                        if (c2 != null) {
-                            int size = c2.f - tL_updateDeleteQuickReplyMessages.messages.size();
-                            c2.f = size;
-                            if (size <= 0) {
-                                vi9Var2.b.remove(c2);
-                            }
-                            ArrayList<Integer> arrayList = tL_updateDeleteQuickReplyMessages.messages;
-                            fi7 fi7Var = c2.e;
-                            if (!arrayList.contains(Integer.valueOf(fi7Var != null ? fi7Var.i1() : c2.d)) && c2.e != null) {
-                                vi9Var2.l();
-                                j38.f(i4).k(j38.H1, new Object[0]);
-                                break;
-                            } else {
-                                c2.e = null;
-                                long e = hwc.h(i4).e();
-                                et7 a02 = et7.a0(i4);
-                                a02.a.b(new ti9(vi9Var2, a02, c2, e, (byte) 0));
-                                break;
-                            }
-                        }
-                        break;
-                    case 2:
-                        ArrayList<TLRPC.TL_quickReply> arrayList2 = ((TL_update.TL_updateQuickReplies) update2).quick_replies;
-                        ArrayList arrayList3 = vi9Var.b;
-                        ArrayList arrayList4 = new ArrayList(arrayList3);
-                        arrayList3.clear();
-                        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-                            TLRPC.TL_quickReply tL_quickReply = arrayList2.get(i5);
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 >= arrayList4.size()) {
-                                    ui9Var = null;
-                                } else if (((ui9) arrayList4.get(i6)).a == tL_quickReply.shortcut_id) {
-                                    ui9Var = (ui9) arrayList4.get(i6);
-                                } else {
-                                    i6++;
-                                }
-                            }
-                            if (ui9Var == null) {
-                                ui9Var = new ui9();
-                            }
-                            ui9Var.a = tL_quickReply.shortcut_id;
-                            ui9Var.b = tL_quickReply.shortcut;
-                            ui9Var.f = tL_quickReply.count;
-                            ui9Var.c = i5;
-                            ui9Var.d = tL_quickReply.top_message;
-                            fi7 fi7Var2 = ui9Var.e;
-                            if (fi7Var2 != null && fi7Var2.i1() != tL_quickReply.top_message) {
-                                ui9Var.e = null;
-                            }
-                            arrayList3.add(ui9Var);
-                            vi9Var.a(ui9Var.b);
-                        }
-                        vi9Var.l();
-                        j38.f(vi9Var.a).k(j38.H1, new Object[0]);
-                        break;
-                    default:
-                        vi9 vi9Var3 = this.b;
-                        ArrayList arrayList5 = vi9Var3.b;
-                        int i7 = vi9Var3.a;
-                        TLRPC.TL_quickReply tL_quickReply2 = ((TL_update.TL_updateNewQuickReply) update2).quick_reply;
-                        ui9 c3 = vi9Var3.c(tL_quickReply2.shortcut_id);
-                        if (c3 != null) {
-                            c3.b = tL_quickReply2.shortcut;
-                            c3.f = tL_quickReply2.count;
-                            c3.d = tL_quickReply2.top_message;
-                            fi7 fi7Var3 = c3.e;
-                            if (fi7Var3 != null && fi7Var3.i1() != tL_quickReply2.top_message) {
-                                c3.e = null;
-                                long e2 = hwc.h(i7).e();
-                                et7 a03 = et7.a0(i7);
-                                a03.a.b(new ti9(vi9Var3, a03, c3, e2, (byte) 0));
-                                break;
-                            }
-                        } else {
-                            ui9 ui9Var2 = new ui9();
-                            ui9Var2.a = tL_quickReply2.shortcut_id;
-                            ui9Var2.b = tL_quickReply2.shortcut;
-                            ui9Var2.f = tL_quickReply2.count;
-                            ui9Var2.d = tL_quickReply2.top_message;
-                            for (int i8 = 0; i8 < arrayList5.size(); i8++) {
-                                ((ui9) arrayList5.get(i8)).c = i8;
-                            }
-                            arrayList5.add(ui9Var2);
-                            vi9Var3.a(ui9Var2.b);
-                        }
-                        vi9Var3.l();
-                        j38.f(i7).k(j38.H1, new Object[0]);
-                        break;
+    public boolean s() {
+        return this.U != null && this.e[0] == 1;
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void start() {
+        if (this.m0) {
+            return;
+        }
+        if ((this.O < 2 || this.Q == 0) && this.f != this.e0) {
+            this.m0 = true;
+            this.N0 = false;
+            if (this.q0) {
+                this.r0 = true;
+                if (this.T != null) {
+                    this.s0 = true;
                 }
             }
-        });
+            E();
+            t();
+            g();
+        }
+    }
+
+    @Override // android.graphics.drawable.Animatable
+    public final void stop() {
+        this.m0 = false;
+        g();
+    }
+
+    public final void t() {
+        if (this.n0) {
+            return;
+        }
+        Iterator it = this.K0.iterator();
+        while (it.hasNext()) {
+            ((ImageReceiver) it.next()).invalidate();
+        }
+        WeakReference weakReference = this.J0;
+        View view = weakReference != null ? (View) weakReference.get() : null;
+        if (view != null) {
+            view.invalidate();
+        }
+        if (getCallback() != null) {
+            invalidateSelf();
+        }
+    }
+
+    public final boolean u() {
+        return this.S != null;
+    }
+
+    public boolean v() {
         return true;
     }
 
-    public final void k(int i, String str) {
-        ui9 c = c(i);
-        if (c == null) {
-            return;
-        }
-        c.b = str;
-        TLMethod_messages_editQuickReplyShortcut tLMethod_messages_editQuickReplyShortcut = new TLMethod_messages_editQuickReplyShortcut();
-        tLMethod_messages_editQuickReplyShortcut.shortcut_id = i;
-        tLMethod_messages_editQuickReplyShortcut.shortcut = str;
-        int i2 = this.a;
-        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_messages_editQuickReplyShortcut, new lj2((byte) 7));
-        l();
-        j38.f(i2).k(j38.H1, new Object[0]);
+    public final boolean w() {
+        return this.e0 == this.e[0] - 1;
     }
 
-    public final void l() {
-        et7 a0 = et7.a0(this.a);
-        a0.a.b(new bh9(this, a0, (byte) 10));
+    public int x(Bitmap bitmap, boolean z) {
+        RLottieNative b;
+        int c;
+        en0 en0Var;
+        RLottieNative rLottieNative = this.o0;
+        if (rLottieNative != null) {
+            try {
+                if (!this.w.isEmpty() || this.r != null) {
+                    this.x.putAll(this.w);
+                    int[] iArr = this.r;
+                    if (iArr != null) {
+                        this.w0.d = (int[]) iArr.clone();
+                    }
+                    bt7 bt7Var = this.w0;
+                    File file = (File) bt7Var.e;
+                    if (file != null) {
+                        String absolutePath = file.getAbsolutePath();
+                        bt7 bt7Var2 = this.w0;
+                        b = RLottieNative.a(absolutePath, bt7Var2.c, this.e, (int[]) bt7Var2.d, bt7Var2.a, this.x);
+                    } else {
+                        int i = bt7Var.b;
+                        if (i == 0 || bt7Var.c != null) {
+                            b = RLottieNative.b(bt7Var.c, this.e, (int[]) bt7Var.d, this.x);
+                        } else {
+                            String z2 = cn.z2(null, i);
+                            if (!TextUtils.isEmpty(z2)) {
+                                bt7 bt7Var3 = this.w0;
+                                bt7Var3.c = z2;
+                                b = RLottieNative.b(z2, this.e, (int[]) bt7Var3.d, this.x);
+                            }
+                        }
+                    }
+                    if (b != null) {
+                        this.o0 = b;
+                        rLottieNative.d();
+                        this.w.clear();
+                        this.r = null;
+                    }
+                }
+            } catch (Exception unused) {
+            }
+        }
+        RLottieNative rLottieNative2 = this.o0;
+        int i2 = this.f0 ? 2 : 1;
+        if (!this.u0 || (en0Var = this.D0) == null) {
+            c = rLottieNative2.c(this.e0, bitmap, z);
+        } else {
+            c = 0;
+            try {
+                c = en0Var.g(this.e0 / i2, bitmap);
+                if (!this.D0.h() && this.G0 && this.o0 != null) {
+                    this.o0.d();
+                    this.o0 = null;
+                }
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
+        }
+        en0 en0Var2 = this.D0;
+        if (en0Var2 != null && en0Var2.h()) {
+            if (!this.F0) {
+                this.F0 = true;
+                cn.g3(this.A0);
+            }
+            c = -1;
+            if (this.G0) {
+                if (this.o0 == null) {
+                    String file2 = ((File) this.w0.e).toString();
+                    bt7 bt7Var4 = this.w0;
+                    this.o0 = RLottieNative.a(file2, bt7Var4.c, null, (int[]) bt7Var4.d, bt7Var4.a, this.x);
+                }
+                if (this.o0 != null) {
+                    c = this.o0.c(this.e0, bitmap, z);
+                }
+            }
+        }
+        return c < 0 ? 2 : 1;
+    }
+
+    public void y(boolean z) {
+        this.m0 = false;
+        this.n0 = true;
+        g();
+        i();
+        if (this.T != null || this.S != null || this.z0) {
+            this.Z = true;
+            return;
+        }
+        z(z);
+        en0 en0Var = this.D0;
+        if (en0Var != null) {
+            RandomAccessFile randomAccessFile = en0Var.s;
+            if (randomAccessFile != null) {
+                try {
+                    randomAccessFile.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                en0Var.s = null;
+            }
+            en0Var.r = true;
+            this.D0 = null;
+        }
+        A();
+    }
+
+    public void z(boolean z) {
+        RLottieNative rLottieNative = this.o0;
+        this.o0 = null;
+        if (rLottieNative != null) {
+            s69 s69Var = new s69(rLottieNative, (byte) 15);
+            if (z) {
+                pv3.a(s69Var);
+            } else {
+                Utilities.e.b(s69Var);
+            }
+        }
+    }
+
+    public vi9(int i, int i2) {
+        this.e = new int[3];
+        this.f = -1;
+        this.s = new HashMap();
+        this.w = new HashMap();
+        this.x = new HashMap();
+        this.H = false;
+        this.I = true;
+        this.J = 1.0f;
+        this.O = (byte) 1;
+        this.P = -1;
+        this.h0 = 1.0f;
+        this.i0 = 1.0f;
+        this.l0 = new RectF();
+        this.x0 = new l55(this, (byte) 2);
+        this.y0 = new l55(this, (byte) 3);
+        this.A0 = new l55(this, (byte) 4);
+        this.B0 = new l55(this, (byte) 5);
+        this.H0 = new l55(this, (byte) 6);
+        this.K0 = new hp9(0, true);
+        this.O0 = new go(this, (byte) 2);
+        this.b = i;
+        this.c = i2;
+        this.K = false;
+    }
+
+    public vi9(int i, int i2, int i3) {
+        this(i, i2, i3, true, null);
+    }
+
+    public vi9(int i, int i2, int i3, boolean z, int[] iArr) {
+        long j;
+        this.e = new int[3];
+        this.f = -1;
+        this.s = new HashMap();
+        this.w = new HashMap();
+        this.x = new HashMap();
+        boolean z2 = false;
+        this.H = false;
+        this.I = true;
+        this.J = 1.0f;
+        this.O = (byte) 1;
+        this.P = -1;
+        this.h0 = 1.0f;
+        this.i0 = 1.0f;
+        this.l0 = new RectF();
+        this.x0 = new l55(this, (byte) 2);
+        this.y0 = new l55(this, (byte) 3);
+        this.A0 = new l55(this, (byte) 4);
+        this.B0 = new l55(this, (byte) 5);
+        this.H0 = new l55(this, (byte) 6);
+        this.K0 = new hp9(0, true);
+        this.O0 = new go(this, (byte) 2);
+        this.b = i2;
+        this.c = i3;
+        this.O = (byte) 0;
+        getPaint().setFlags(2);
+        bt7 bt7Var = new bt7();
+        this.w0 = bt7Var;
+        bt7Var.d = iArr == null ? null : (int[]) iArr.clone();
+        long[] jArr = ts9.a;
+        int length = jArr.length - 1;
+        int i4 = 0;
+        while (true) {
+            if (i4 > length) {
+                j = -1;
+                break;
+            }
+            int i5 = (i4 + length) >>> 1;
+            j = jArr[i5];
+            int i6 = (int) (j >>> 32);
+            if (i6 >= i) {
+                if (i6 <= i) {
+                    break;
+                } else {
+                    length = i5 - 1;
+                }
+            } else {
+                i4 = i5 + 1;
+            }
+        }
+        if (j != -1) {
+            this.d = true;
+            this.w0.b = i;
+            boolean z3 = (8388608 & j) != 0;
+            this.K = z3;
+            int[] iArr2 = this.e;
+            iArr2[0] = (int) (8388607 & j);
+            iArr2[1] = (int) ((j >>> 24) & 255);
+            z2 = z3;
+        } else {
+            this.K = false;
+            String z22 = cn.z2(null, i);
+            if (TextUtils.isEmpty(z22)) {
+                this.w0 = null;
+                return;
+            } else {
+                bt7 bt7Var2 = this.w0;
+                bt7Var2.c = z22;
+                this.o0 = RLottieNative.b(z22, this.e, (int[]) bt7Var2.d, this.x);
+            }
+        }
+        if (z2) {
+            setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        }
+        if (z) {
+            F(true);
+        }
     }
 }

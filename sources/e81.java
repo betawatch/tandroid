@@ -1,32 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class e81 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f81 b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class e81 extends x98 implements Serializable {
+    public final k15 a;
+    public final x98 b;
 
-    public /* synthetic */ e81(f81 f81Var, byte b) {
-        this.a = b;
-        this.b = f81Var;
+    public e81(k15 k15Var, x98 x98Var) {
+        this.a = k15Var;
+        this.b = x98Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f81 f81Var = this.b;
-        switch (b) {
-            case 0:
-                f81Var.Q = false;
-                f81Var.e.t(null, false, true);
-                break;
-            default:
-                f81Var.a0 = 1.0f;
-                f81Var.invalidate();
-                break;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        k15 k15Var = this.a;
+        return this.b.compare(k15Var.apply(obj), k15Var.apply(obj2));
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof e81)) {
+            return false;
+        }
+        e81 e81Var = (e81) obj;
+        return this.a.equals(e81Var.a) && this.b.equals(e81Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

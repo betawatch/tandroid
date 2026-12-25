@@ -1,101 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class wp3 extends Drawable {
+public final /* synthetic */ class wp3 implements Runnable {
     public final /* synthetic */ byte a;
-    public Paint b;
-    public RectF c;
+    public final /* synthetic */ xp3 b;
 
-    public wp3(byte b) {
+    public /* synthetic */ wp3(xp3 xp3Var, byte b) {
         this.a = b;
+        this.b = xp3Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        xp3 xp3Var = this.b;
         switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
             case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - cn.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, cn.M(14.0f), cn.M(14.0f), this.b);
-                break;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, cn.M(30.0f), cn.M(30.0f));
-                canvas.drawRoundRect(rectF2, cn.O(8.0f), cn.O(8.0f), this.b);
+                eq3 eq3Var = xp3Var.i0;
+                Context context = xp3Var.getContext();
+                i = ((e) eq3Var).currentAccount;
+                eq3Var.showDialog(new ph6(3, i, null, context, eq3Var));
                 break;
             default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
+                eq3 eq3Var2 = xp3Var.i0;
+                yo3 yo3Var = eq3Var2.Q0;
+                if (yo3Var != null) {
+                    yo3Var.dismiss();
+                    eq3Var2.Q0 = null;
+                    break;
+                }
                 break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            case 1:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.b.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public wp3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
     }
 }

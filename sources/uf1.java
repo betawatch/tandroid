@@ -1,6 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface uf1 {
+public final class uf1 {
+    public static final uf1 b = new uf1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
+    public final HashSet a = new HashSet();
+
+    static {
+        new uf1(new int[]{1, 2, 3, 4, 5, 6, 7});
+    }
+
+    public uf1(int[] iArr) {
+        for (int i : iArr) {
+            this.a.add(Integer.valueOf(i));
+        }
+    }
 }

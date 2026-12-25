@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class s9f implements y68 {
-    public static final s9f a = new s9f();
+public final class s9f {
+    public static final oja a;
 
     static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        int i = v9e.r;
+        Object[] objArr = ede.I;
+        new iee("FIDO");
+        a = new oja(Boolean.FALSE);
     }
 }

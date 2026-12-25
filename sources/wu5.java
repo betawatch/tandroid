@@ -1,45 +1,113 @@
 // default package
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class wu5 extends pc3 {
-    public final byte b;
+public final class wu5 {
+    public final /* synthetic */ byte a;
+    public int b;
+    public String c;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public wu5(IOException iOException, int i, int i2) {
-        super(iOException, i);
-        if (i == 2000 && i2 == 1) {
-            i = 2001;
+    public wu5(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 4:
+                this.c = str;
+                this.b = 0;
+                return;
+            default:
+                String[] split = str.split(" +", 3);
+                if (split.length < 2) {
+                    qe8.d();
+                    throw null;
+                }
+                String str2 = split[0];
+                this.b = Integer.parseInt(split[1]);
+                if (split.length == 3) {
+                    String str3 = split[2];
+                }
+                this.c = str;
+                return;
         }
-        this.b = i2;
     }
 
-    public static wu5 a(IOException iOException, int i) {
-        String message = iOException.getMessage();
-        int i2 = iOException instanceof SocketTimeoutException ? 2002 : iOException instanceof InterruptedIOException ? 1004 : (message == null || !mge.c(message).matches("cleartext.*not permitted.*")) ? 2001 : 2007;
-        return i2 == 2007 ? new vu5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007) : new wu5(iOException, i2, i);
+    public static wu5 c(String str) {
+        ConcurrentHashMap concurrentHashMap = did.a;
+        Point point = cn.q;
+        int min = Math.min(1440, Math.min(point.x, point.y));
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return new wu5("r-default_pattern", min);
+        }
+        StringBuilder sb = new StringBuilder("s-");
+        StringBuilder sb2 = new StringBuilder(str.length());
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
+                charAt = '.';
+            }
+            sb2.append(charAt);
+        }
+        sb.append(sb2.toString());
+        return new wu5(sb.toString(), min);
+    }
+
+    public final String a() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append("_w");
+        return bxb.j(sb, this.b, "_v1.pgm.gz");
+    }
+
+    public final int b() {
+        String str = this.c;
+        int i = this.b;
+        this.b = i + 1;
+        char charAt = str.charAt(i);
+        if (charAt < 55296) {
+            return charAt;
+        }
+        int i2 = charAt & 8191;
+        int i3 = 13;
+        while (true) {
+            int i4 = this.b;
+            this.b = i4 + 1;
+            char charAt2 = str.charAt(i4);
+            if (charAt2 < 55296) {
+                return i2 | (charAt2 << i3);
+            }
+            i2 |= (charAt2 & 8191) << i3;
+            i3 += 13;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b + ": " + this.c;
+            case 2:
+                return this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public wu5(int i, String str, Object[] objArr) {
+        this.a = (byte) 1;
+        this.c = String.format(str, objArr);
+        this.b = i;
+    }
+
+    public wu5(int i, String str) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = str;
     }
 
     public wu5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
-    }
-
-    public wu5() {
-        super(2008);
-        this.b = (byte) 1;
-    }
-
-    public wu5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+        this.a = (byte) 3;
+        this.c = str;
+        this.b = i;
     }
 }

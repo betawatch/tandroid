@@ -1,0 +1,102 @@
+// default package
+
+import android.graphics.RecordingCanvas;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.text.Layout;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class bac {
+    public final RenderNode[] a = new RenderNode[10];
+    public final RectF[] b = new RectF[10];
+    public final RectF c = new RectF();
+    public int d;
+    public Layout e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
+    public final /* synthetic */ cac m;
+
+    public bac(cac cacVar) {
+        this.m = cacVar;
+        for (int i = 0; i < 10; i++) {
+            this.a[i] = yx1.t();
+            this.b[i] = new RectF();
+        }
+    }
+
+    public final void a(dg2 dg2Var) {
+        int width = dg2Var.getWidth();
+        int height = dg2Var.getHeight();
+        this.h = dg2Var.getLeft();
+        this.i = dg2Var.getTop();
+        this.l = !xwa.B0 || dg2Var.getMessageObject().a4();
+        for (int i = 0; i < 10; i++) {
+            RenderNode renderNode = this.a[i];
+            renderNode.setPosition(0, 0, width, height);
+            RecordingCanvas beginRecording = renderNode.beginRecording(width, height);
+            dg2Var.P6 = this.m.a[i];
+            if (i == 0 || i == 7) {
+                dg2Var.N0(beginRecording, true, false);
+            } else {
+                try {
+                    dg2Var.draw(beginRecording);
+                } catch (Throwable th) {
+                    dg2Var.P6 = 511;
+                    renderNode.endRecording();
+                    throw th;
+                }
+            }
+            dg2Var.P6 = 511;
+            renderNode.endRecording();
+            RectF rectF = this.b[i];
+            switch (i) {
+                case 0:
+                    if (dg2Var.R1(false) != null) {
+                        rectF.set(dg2Var.R1(false).getBounds());
+                        break;
+                    } else {
+                        rectF.setEmpty();
+                        break;
+                    }
+                case 1:
+                    rectF.set(dg2Var.Q6.a);
+                    break;
+                case 2:
+                    rectF.set(dg2Var.Q6.b);
+                    this.e = dg2Var.Q6.h;
+                    break;
+                case 3:
+                    rectF.set(dg2Var.Q6.c);
+                    break;
+                case 4:
+                    rectF.set(dg2Var.Q6.d);
+                    break;
+                case 5:
+                    this.j = Float.isNaN(dg2Var.Q6.i.x) ? dg2Var.r0 : dg2Var.Q6.i.x;
+                    this.k = Float.isNaN(dg2Var.Q6.i.y) ? dg2Var.x0 : dg2Var.Q6.i.y;
+                    break;
+                case 6:
+                    rectF.set(dg2Var.Q6.e);
+                    break;
+                case 8:
+                    this.c.set(dg2Var.Q6.f);
+                    this.d = dg2Var.Q6.g;
+                    break;
+            }
+        }
+    }
+
+    public final void b(int i) {
+        float primaryHorizontal = this.e.getPrimaryHorizontal(0);
+        float primaryHorizontal2 = this.e.getPrimaryHorizontal(i);
+        float lineLeft = this.b[2].left - this.e.getLineLeft(0);
+        this.f = Math.min(primaryHorizontal, primaryHorizontal2) + lineLeft;
+        this.g = Math.max(primaryHorizontal, primaryHorizontal2) + lineLeft;
+    }
+}

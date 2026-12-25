@@ -1,87 +1,152 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getAuthorizationForm;
-import org.telegram.tlgen.TLMethod_account_getPassword;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ad6 implements RequestDelegate {
+public final /* synthetic */ class ad6 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ pc6 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
 
-    public /* synthetic */ ad6(LaunchActivity launchActivity, pc6 pc6Var, int i, TL_account.authorizationForm authorizationform, TLMethod_account_getAuthorizationForm tLMethod_account_getAuthorizationForm, String str, String str2, String str3) {
-        this.a = (byte) 0;
-        this.b = launchActivity;
-        this.d = pc6Var;
-        this.c = i;
-        this.i = authorizationform;
-        this.e = tLMethod_account_getAuthorizationForm;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.J1;
-                cn.g3(new g12(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TLMethod_account_getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 3));
-                break;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                TLMethod_account_getAuthorizationForm tLMethod_account_getAuthorizationForm = (TLMethod_account_getAuthorizationForm) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.J1;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                LaunchActivity launchActivity = this.b;
-                pc6 pc6Var = this.d;
-                if (authorizationform == null) {
-                    cn.g3(new k56((Object) launchActivity, (Object) pc6Var, (Object) tL_error, (byte) 7));
-                    break;
-                } else {
-                    TLMethod_account_getPassword tLMethod_account_getPassword = new TLMethod_account_getPassword();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_getPassword, new ad6(launchActivity, pc6Var, i, authorizationform, tLMethod_account_getAuthorizationForm, str2, str3, str4));
-                    break;
-                }
-            default:
-                String str6 = LaunchActivity.J1;
-                cn.g3(new g12(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 2));
-                break;
-        }
-    }
-
-    public /* synthetic */ ad6(LaunchActivity launchActivity, int[] iArr, int i, pc6 pc6Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public /* synthetic */ ad6(LaunchActivity launchActivity, byte b) {
         this.a = b;
         this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = pc6Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        WeakReference weakReference;
+        byte b = this.a;
+        e eVar = null;
+        byte b2 = 0;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.I1;
+                launchActivity.B1 = null;
+                break;
+            case 1:
+                String str2 = LaunchActivity.I1;
+                launchActivity.A1 = null;
+                break;
+            case 2:
+                String str3 = LaunchActivity.I1;
+                if (launchActivity.W0 != null) {
+                    File file = new File(a.h(), jz6.q(new StringBuilder("remote"), launchActivity.W0.id, ".attheme"));
+                    TLRPC.TL_theme tL_theme = launchActivity.W0;
+                    c7c r = d7c.r(file, tL_theme.title, tL_theme, true);
+                    if (r != null) {
+                        launchActivity.u0(new y9c(r, true, 0, false, false));
+                    }
+                    launchActivity.j0();
+                    break;
+                }
+                break;
+            case 3:
+                String str4 = LaunchActivity.I1;
+                launchActivity.getClass();
+                b51 b51Var = new b51(launchActivity, null);
+                b51Var.h(R.raw.email_check_inbox, new String[0]);
+                b51Var.b.setText(uo6.M0(2131742157, null));
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    u51.g(R, b51Var, 1500).j();
+                    try {
+                        R.fragmentView.performHapticFeedback(3, 2);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            case 4:
+                String str5 = LaunchActivity.I1;
+                if (!launchActivity.s0.getFragmentStack().isEmpty()) {
+                    launchActivity.s0.getFragmentStack().get(0).showDialog(new jnb(launchActivity, launchActivity.n0, launchActivity.l0, launchActivity.m0));
+                    break;
+                }
+                break;
+            case 5:
+                String str6 = LaunchActivity.I1;
+                bn5.j0 = false;
+                bn5.k(launchActivity);
+                break;
+            case 6:
+                String str7 = LaunchActivity.I1;
+                if (cn.g != -10 && cn.f == -10 && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (weakReference = cn.i) != null && weakReference.get() == launchActivity) {
+                    int i = cn.h;
+                    int i2 = cn.g;
+                    cn.g = -10;
+                    cn.h = -10;
+                    cn.i = null;
+                    try {
+                        launchActivity.setRequestedOrientation(i);
+                        launchActivity.setRequestedOrientation(i2);
+                        break;
+                    } catch (Exception e) {
+                        rk4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            case 7:
+                String str8 = LaunchActivity.I1;
+                if (launchActivity.Z0) {
+                    launchActivity.Z0 = false;
+                    launchActivity.H(false, false, true);
+                    break;
+                }
+                break;
+            case 8:
+                String str9 = LaunchActivity.I1;
+                ArrayList arrayList = launchActivity.h0;
+                ArrayList arrayList2 = launchActivity.i0;
+                if (cn.S1()) {
+                    if (!arrayList2.isEmpty()) {
+                        eVar = (e) y50.g(1, arrayList2);
+                    }
+                } else if (!arrayList.isEmpty()) {
+                    eVar = (e) y50.g(1, arrayList);
+                }
+                if (!(eVar instanceof ProxyListActivity) && !(eVar instanceof he9)) {
+                    launchActivity.u0(new ProxyListActivity());
+                    break;
+                }
+                break;
+            case 9:
+                String str10 = LaunchActivity.I1;
+                launchActivity.H(false, true, false);
+                if (LaunchActivity.R() != null && LaunchActivity.R().getLastStoryViewer() != null) {
+                    LaunchActivity.R().getLastStoryViewer().U();
+                    break;
+                }
+                break;
+            case 10:
+                String str11 = LaunchActivity.I1;
+                launchActivity.u0(new ul6());
+                break;
+            default:
+                String str12 = LaunchActivity.I1;
+                if (!launchActivity.C1) {
+                    try {
+                        ef z = el.z(launchActivity);
+                        z.setOnDismissListener(new ed6(launchActivity, b2));
+                        launchActivity.C1 = true;
+                        z.show();
+                        break;
+                    } catch (Throwable unused2) {
+                        return;
+                    }
+                }
+                break;
+        }
     }
 }

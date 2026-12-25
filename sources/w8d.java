@@ -1,42 +1,25 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w8d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ String f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class w8d extends View {
+    public i6b a;
+    public boolean b;
 
-    public /* synthetic */ w8d(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = str;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        i6b i6bVar;
+        if (this.b || (i6bVar = this.a) == null) {
+            return;
+        }
+        i6bVar.b(canvas, this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.f;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        ArrayList arrayList3 = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
-                break;
-            default:
-                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
-                break;
-        }
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

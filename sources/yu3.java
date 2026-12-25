@@ -1,24 +1,90 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import android.text.Spanned;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yu3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+public final class yu3 extends ReplacementSpan {
+    public final long a;
+    public final int b;
+    public int c;
 
-    public final float a(long j) {
-        if (this.a == 0) {
-            return 0.5f;
-        }
-        return (cv3.b(Math.max(0.0f, Math.min(1.0f, (j - r0) / 300.0f))) * 0.5f) + 0.5f;
+    public yu3(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        float f3;
+        yu3 yu3Var = this;
+        CharSequence charSequence2 = charSequence;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int color = paint.getColor();
+        float f4 = i4;
+        float textSize = f4 - (paint.getTextSize() * 0.35f);
+        int i6 = yu3Var.b;
+        paint.setColor(i6);
+        int i7 = i;
+        while (i7 < i2) {
+            int charCount = Character.charCount(Character.codePointAt(charSequence2, i7)) + i7;
+            while (charCount < i2 && Character.getType(charSequence2.charAt(charCount)) == 6) {
+                charCount++;
+            }
+            float f5 = f4;
+            float y = jz6.y((uptimeMillis - yu3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
+            if (y > 0.0f) {
+                float measureText = paint.measureText(charSequence2, i, i7) + f;
+                float measureText2 = paint.measureText(charSequence2, i7, charCount);
+                float f6 = y - 1.0f;
+                float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
+                float alpha = Color.alpha(i6);
+                float min = 1.0f - Math.min(1.0f, y * 1.6f);
+                float f8 = (1.0f - ((min * min) * min)) * alpha;
+                if (charSequence2 instanceof Spanned) {
+                    f2 = f8;
+                    wu3[] wu3VarArr = (wu3[]) ((Spanned) charSequence2).getSpans(i7, i7 + 1, wu3.class);
+                    int length = wu3VarArr.length;
+                    int i8 = 0;
+                    float f9 = 1.0f;
+                    while (i8 < length) {
+                        wu3[] wu3VarArr2 = wu3VarArr;
+                        f9 *= wu3VarArr2[i8].a(uptimeMillis);
+                        i8++;
+                        wu3VarArr = wu3VarArr2;
+                    }
+                    f3 = f9;
+                } else {
+                    f2 = f8;
+                    f3 = 1.0f;
+                }
+                paint.setAlpha((int) (f2 * f3));
+                canvas.save();
+                canvas.scale(f7, f7, (measureText2 / 2.0f) + measureText, textSize);
+                f4 = f5;
+                canvas.drawText(charSequence2, i7, charCount, measureText, f4, paint);
+                canvas.restore();
+            } else {
+                f4 = f5;
+            }
+            yu3Var = this;
+            charSequence2 = charSequence;
+            i7 = charCount;
+        }
+        paint.setColor(color);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return Math.round(paint.measureText(charSequence, i, i2));
     }
 }

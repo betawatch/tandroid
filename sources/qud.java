@@ -1,37 +1,11 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Set;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class qud implements bj0 {
-    public final yb5 a;
-    public final iq b;
-    public hv5 c;
-    public Set d;
-    public boolean e;
-    public final /* synthetic */ hc5 f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class qud extends eg6 implements DialogInterface.OnCancelListener {
+    public abstract void a(tx2 tx2Var, int i);
 
-    public qud(hc5 hc5Var, yb5 yb5Var, iq iqVar) {
-        Objects.requireNonNull(hc5Var);
-        this.f = hc5Var;
-        this.c = null;
-        this.d = null;
-        this.e = false;
-        this.a = yb5Var;
-        this.b = iqVar;
-    }
-
-    @Override // bj0
-    public final void a(vx2 vx2Var) {
-        this.f.y.post(new f25((Object) this, (Object) vx2Var, false, (byte) 15));
-    }
-
-    public final void b(vx2 vx2Var) {
-        oud oudVar = (oud) this.f.s.get(this.b);
-        if (oudVar != null) {
-            oudVar.k(vx2Var);
-        }
-    }
+    public abstract void b();
 }

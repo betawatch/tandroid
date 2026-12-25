@@ -1,38 +1,75 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public abstract class xie {
-    public static RectF a;
+    public static void a(long j, yd8 yd8Var, llc[] llcVarArr) {
+        int i;
+        while (true) {
+            if (yd8Var.a() <= 1) {
+                return;
+            }
+            int i2 = 0;
+            while (true) {
+                if (yd8Var.a() == 0) {
+                    i = -1;
+                    break;
+                }
+                int A = yd8Var.A();
+                i2 += A;
+                if (A != 255) {
+                    i = i2;
+                    break;
+                }
+            }
+            int i3 = 0;
+            while (true) {
+                if (yd8Var.a() == 0) {
+                    i3 = -1;
+                    break;
+                }
+                int A2 = yd8Var.A();
+                i3 += A2;
+                if (A2 != 255) {
+                    break;
+                }
+            }
+            int i4 = yd8Var.b + i3;
+            if (i3 == -1 || i3 > yd8Var.a()) {
+                b2e.g("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                i4 = yd8Var.c;
+            } else if (i == 4 && i3 >= 8) {
+                int A3 = yd8Var.A();
+                int H = yd8Var.H();
+                int m = H == 49 ? yd8Var.m() : 0;
+                int A4 = yd8Var.A();
+                if (H == 47) {
+                    yd8Var.O(1);
+                }
+                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
+                if (H == 49) {
+                    z &= m == 1195456820;
+                }
+                if (z) {
+                    b(j, yd8Var, llcVarArr);
+                }
+            }
+            yd8Var.N(i4);
+        }
+    }
 
-    public static void a(Path path, RectF rectF, float f) {
-        if (path == null) {
-            return;
+    public static void b(long j, yd8 yd8Var, llc[] llcVarArr) {
+        int A = yd8Var.A();
+        if ((A & 64) != 0) {
+            yd8Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = yd8Var.b;
+            for (llc llcVar : llcVarArr) {
+                yd8Var.N(i2);
+                llcVar.e(i, yd8Var);
+                tjf.q(j != -9223372036854775807L);
+                llcVar.a(j, 1, i, 0, null);
+            }
         }
-        if (a == null) {
-            a = new RectF();
-        }
-        float f2 = 2.0f * f;
-        path.rewind();
-        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
-        path.arcTo(a, 180.0f, 90.0f);
-        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
-        path.arcTo(a, 270.0f, 90.0f);
-        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
-        path.arcTo(a, 0.0f, 90.0f);
-        path.quadTo(f, 0.0f, f, 0.0f);
-        path.cubicTo(cn.M(7.62f), cn.M(-0.5f), cn.M(5.807f), cn.M(-1.502f), cn.M(6.02f), cn.M(-1.386f));
-        path.cubicTo(cn.M(4.814f), cn.M(-0.81f), cn.M(2.706f), cn.M(-0.133f), cn.M(3.6f), cn.M(-0.44f));
-        path.cubicTo(cn.M(1.004f), cn.M(-0.206f), cn.M(-0.047f), cn.M(-0.32f), cn.M(0.247f), cn.M(-0.29f));
-        path.cubicTo(cn.M(-0.334f), cn.M(-1.571f), 0.0f, cn.M(-1.155f), cn.M(-0.06f), cn.M(-1.154f));
-        path.cubicTo(cn.M(1.083f), cn.M(-2.123f), cn.M(1.667f), cn.M(-3.667f), cn.M(1.453f), cn.M(-3.12f));
-        path.cubicTo(cn.M(2.1f), cn.M(-4.793f), cn.M(1.24f), cn.M(-6.267f), cn.M(1.67f), cn.M(-5.53f));
-        float f3 = -f;
-        path.quadTo(0.0f, cn.M(2.187f) + f3, 0.0f, f3);
-        path.close();
-        path.offset(rectF.left, rectF.bottom);
     }
 }

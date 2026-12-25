@@ -1,33 +1,33 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-final class zzfx extends i0c implements q15 {
+final class zzfx extends bzb implements o15 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgb zzc;
     final /* synthetic */ long zzd;
-    final /* synthetic */ nu2 zze;
+    final /* synthetic */ lu2 zze;
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfx(zzgb zzgbVar, long j, nu2 nu2Var, x13 x13Var) {
-        super(2, x13Var);
+    public zzfx(zzgb zzgbVar, long j, lu2 lu2Var, v13 v13Var) {
+        super(2, v13Var);
         this.zzc = zzgbVar;
         this.zzd = j;
-        this.zze = nu2Var;
+        this.zze = lu2Var;
     }
 
     @Override // ki0
-    public final x13 create(Object obj, x13 x13Var) {
-        zzfx zzfxVar = new zzfx(this.zzc, this.zzd, this.zze, x13Var);
+    public final v13 create(Object obj, v13 v13Var) {
+        zzfx zzfxVar = new zzfx(this.zzc, this.zzd, this.zze, v13Var);
         zzfxVar.zzf = obj;
         return zzfxVar;
     }
 
-    @Override // q15
+    @Override // o15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfx) create((zzgr) obj, (x13) obj2)).invokeSuspend(nuc.a);
+        return ((zzfx) create((zzgr) obj, (v13) obj2)).invokeSuspend(etc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x0087, code lost:
@@ -50,10 +50,10 @@ final class zzfx extends i0c implements q15 {
         zzfp zzfpVar2;
         zzds zzdsVar;
         int i = this.zzb;
-        t23 t23Var = t23.a;
+        r23 r23Var = r23.a;
         try {
             if (i == 0) {
-                jmf.b(obj);
+                blf.b(obj);
                 zzgrVar = (zzgr) this.zzf;
                 zzfpVar = this.zzc.zza;
                 long j = this.zzd;
@@ -61,18 +61,18 @@ final class zzfx extends i0c implements q15 {
                 this.zza = zzgrVar;
                 this.zzb = 1;
                 obj = zzfpVar.zzp(j, this);
-                if (obj != t23Var) {
+                if (obj != r23Var) {
                     zzgrVar2 = zzgrVar;
                 }
-                return t23Var;
+                return r23Var;
             }
             if (i == 1) {
                 zzgrVar = (zzgr) this.zza;
                 zzgrVar2 = (zzgr) this.zzf;
-                jmf.b(obj);
+                blf.b(obj);
             } else if (i == 2) {
                 zzgrVar3 = (zzgr) this.zzf;
-                jmf.b(obj);
+                blf.b(obj);
                 zzxn zzxnVar = (zzxn) obj;
                 zzgb zzgbVar = this.zzc;
                 zzgbVar.zze = zzxnVar;
@@ -83,14 +83,14 @@ final class zzfx extends i0c implements q15 {
                 obj = zzfpVar2.zzn(zzxnVar, j2, this);
             } else {
                 if (i != 3) {
-                    jmf.b(obj);
+                    blf.b(obj);
                     zzgb zzgbVar2 = this.zzc;
                     zzdsVar = zzdv.zzb;
                     zzgbVar2.zzf = zzdsVar;
-                    return Boolean.valueOf(((ou2) this.zze).B(nuc.a));
+                    return Boolean.valueOf(((mu2) this.zze).B(etc.a));
                 }
                 zzgrVar3 = (zzgr) this.zzf;
-                jmf.b(obj);
+                blf.b(obj);
                 this.zzf = null;
                 this.zzb = 4;
             }
@@ -98,7 +98,7 @@ final class zzfx extends i0c implements q15 {
             this.zza = null;
             this.zzb = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
-            if (obj != t23Var) {
+            if (obj != r23Var) {
                 zzgrVar3 = zzgrVar2;
                 zzxn zzxnVar2 = (zzxn) obj;
                 zzgb zzgbVar3 = this.zzc;
@@ -109,7 +109,7 @@ final class zzfx extends i0c implements q15 {
                 this.zzb = 3;
                 obj = zzfpVar2.zzn(zzxnVar2, j22, this);
             }
-            return t23Var;
+            return r23Var;
         } catch (zzcg e) {
             this.zzc.zzd = e;
             throw e;

@@ -1,25 +1,63 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class kn8 extends c4 {
-    public static final Parcelable.Creator<kn8> CREATOR = new wa7((byte) 7);
-    public final PendingIntent a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class kn8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public Switch d;
+    public boolean e;
 
-    public kn8(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        Switch r0 = this.d;
+        if (r0 != null) {
+            r0.invalidate();
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = umf.r(parcel, 20293);
-        umf.k(parcel, 1, this.a, i);
-        umf.s(parcel, r);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(uo6.a0 ? 0.0f : cn.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(70.0f) : 0), getMeasuredHeight() - 1, d7c.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = cn.M(13.0f) + this.a.getMeasuredHeight();
+        TextView textView = this.b;
+        textView.layout(textView.getLeft(), M, textView.getRight(), textView.getMeasuredHeight() + M);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.a;
+        measureChildWithMargins(textView, i, 0, i2, 0);
+        TextView textView2 = this.b;
+        measureChildWithMargins(textView2, i, 0, i2, 0);
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        Switch r7 = this.d;
+        if (r7 != null) {
+            measureChildWithMargins(r7, i, 0, i2, 0);
+        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), jz6.d(20.0f, textView2.getMeasuredHeight() + textView.getMeasuredHeight(), cn.M(64.0f)) + (this.e ? 1 : 0));
+    }
+
+    public void setChecked(boolean z) {
+        Switch r1 = this.d;
+        if (r1 != null) {
+            r1.c(z, true);
+        }
     }
 }

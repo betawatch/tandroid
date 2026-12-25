@@ -2,38 +2,38 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 final class w implements aw {
-    private final osd a;
-    private final osd b;
-    private final osd c;
-    private final osd d;
-    private final osd e;
-    private final osd f;
+    private final frd a;
+    private final frd b;
+    private final frd c;
+    private final frd d;
+    private final frd e;
+    private final frd f;
 
     public w(Context context, v vVar) {
         bc bcVar;
         o oVar;
         o oVar2;
         if (context == null) {
-            uod.j("instance cannot be null");
+            pod.j("instance cannot be null");
             throw null;
         }
-        br4 br4Var = new br4(context);
-        this.a = br4Var;
+        zq4 zq4Var = new zq4(context);
+        this.a = zq4Var;
         bcVar = bb.a;
-        ksd b = ksd.b(bcVar);
+        brd b = brd.b(bcVar);
         this.b = b;
         oVar = n.a;
-        au auVar = new au(br4Var, oVar);
+        au auVar = new au(zq4Var, oVar);
         this.c = auVar;
         oVar2 = n.a;
-        ksd b2 = ksd.b(new bp(br4Var, b, auVar, oVar2));
+        brd b2 = brd.b(new bp(zq4Var, b, auVar, oVar2));
         this.d = b2;
-        ksd b3 = ksd.b(new bu(b2));
+        brd b3 = brd.b(new bu(b2));
         this.e = b3;
-        this.f = ksd.b(new ba(b2, b3));
+        this.f = brd.b(new ba(b2, b3));
     }
 
     @Override // com.google.android.play.core.integrity.aw

@@ -1,21 +1,15 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x7a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ NativeInstance b;
-
-    public /* synthetic */ x7a(NativeInstance nativeInstance, byte b) {
-        this.a = b;
-        this.b = nativeInstance;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.stopGroup();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class x7a extends jo0 {
+    @Override // jo0
+    public final ho0 c(View view, zn0 zn0Var, boolean z) {
+        ho0 c = super.c(view, zn0Var, z);
+        c.S = new va5(cn.O(1.1f), (Math.round(68.85f) << 24) | 16777215, cn.O(1.05f), (Math.round(58.65f) << 24) | 16777215, cn.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
+        c.invalidateSelf();
+        return c;
     }
 }

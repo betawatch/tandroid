@@ -1,46 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.graphics.RectF;
 import android.view.View;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l69 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class l69 extends bi6 {
+    public final /* synthetic */ ProfileActivity I;
 
-    public /* synthetic */ l69(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public l69(ProfileActivity profileActivity) {
+        this.I = profileActivity;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.L3(valueAnimator.getAnimatedFraction());
-                break;
-            case 1:
-                RectF rectF2 = ProfileActivity.o7;
-                View view = profileActivity.fragmentView;
-                if (view != null) {
-                    view.invalidate();
+    @Override // bi6, go9
+    public final int n0(int i, cm2 cm2Var, so9 so9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.J0) {
+            int top = m.getTop() - profileActivity.r2();
+            if (profileActivity.s2) {
+                if (i >= top) {
+                    profileActivity.s2 = false;
+                    i = top;
+                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.t2) {
+                    i /= 2;
                 }
-                profileActivity.F4(true);
-                break;
-            case 2:
-                RectF rectF3 = ProfileActivity.o7;
-                profileActivity.F4(true);
-                break;
-            default:
-                RectF rectF4 = ProfileActivity.o7;
-                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
-                break;
+            } else if (top > i) {
+                if (!profileActivity.r0.b1.isEmpty() && profileActivity.i0.getImageReceiver().D() && !cn.E1() && ((!profileActivity.r2 && !cn.S1()) || profileActivity.M0)) {
+                    profileActivity.s2 = profileActivity.N2 == null;
+                }
+                i = top;
+            }
         }
+        if (!profileActivity.R1 || profileActivity.a.T0) {
+            return super.n0(i, cm2Var, so9Var);
+        }
+        return 0;
+    }
+
+    @Override // bi6, go9
+    public final boolean x0() {
+        return this.I.u0 != null;
+    }
+
+    @Override // bi6
+    public final void y0(so9 so9Var, int[] iArr) {
+        super.y0(so9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.o7;
+        iArr[0] = Math.max(i, this.I.q2());
     }
 }

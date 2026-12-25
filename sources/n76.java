@@ -1,23 +1,18 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class n76 extends dw4 {
-    public final /* synthetic */ AbstractCollection a;
-    public final /* synthetic */ q09 b;
+public final class n76 extends u2 {
+    public static final n76 e = new n76(new Object[0]);
+    public final Object[] d;
 
-    public n76(AbstractCollection abstractCollection, q09 q09Var) {
-        this.a = abstractCollection;
-        this.b = q09Var;
+    public n76(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        return new o76(it, this.b);
+    @Override // u2
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

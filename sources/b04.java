@@ -1,34 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.util.AttributeSet;
+import android.graphics.Canvas;
+import android.os.Build;
 import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class b04 {
-    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
-        try {
-            return new EdgeEffect(context, attributeSet);
-        } catch (Throwable unused) {
-            return new EdgeEffect(context);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class b04 extends EdgeEffect {
+    public final byte a;
+    public final a04 b;
+    public final RecyclerView c;
+    public final hg3 d;
+    public boolean e;
+    public boolean f;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public b04(RecyclerView recyclerView, int i, a04 a04Var) {
+        super(recyclerView.getContext());
+        this.d = new hg3((Object) this, (byte) 23);
+        this.c = recyclerView;
+        this.a = i;
+        this.b = a04Var;
+    }
+
+    public final void a() {
+        boolean b;
+        if (this.f || this.e == (b = b())) {
+            return;
+        }
+        this.e = b;
+        a04 a04Var = this.b;
+        if (a04Var != null) {
+            a04Var.a(this.a, b);
         }
     }
 
-    public static float b(EdgeEffect edgeEffect) {
-        try {
-            return edgeEffect.getDistance();
-        } catch (Throwable unused) {
-            return 0.0f;
+    public final boolean b() {
+        if (isFinished()) {
+            return false;
         }
+        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
     }
 
-    public static float c(EdgeEffect edgeEffect, float f, float f2) {
-        try {
-            return edgeEffect.onPullDistance(f, f2);
-        } catch (Throwable unused) {
-            edgeEffect.onPull(f, f2);
-            return 0.0f;
-        }
+    @Override // android.widget.EdgeEffect
+    public final boolean draw(Canvas canvas) {
+        boolean draw = super.draw(canvas);
+        this.c.postOnAnimation(this.d);
+        return draw;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void finish() {
+        super.finish();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onAbsorb(int i) {
+        super.onAbsorb(i);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f) {
+        super.onPull(f);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final float onPullDistance(float f, float f2) {
+        float onPullDistance = super.onPullDistance(f, f2);
+        a();
+        return onPullDistance;
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onRelease() {
+        super.onRelease();
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void setSize(int i, int i2) {
+        super.setSize(i, i2);
+        a();
+    }
+
+    @Override // android.widget.EdgeEffect
+    public final void onPull(float f, float f2) {
+        super.onPull(f, f2);
+        a();
     }
 }

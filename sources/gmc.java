@@ -1,48 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.io.File;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class gmc extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final class gmc implements r28 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ v28 b;
+    public final /* synthetic */ qh7 c;
 
-    static {
-        gtc.h(new gmc());
+    public gmc(String str, v28 v28Var, qh7 qh7Var, wf2 wf2Var) {
+        this.a = str;
+        this.b = v28Var;
+        this.c = qh7Var;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        hmc hmcVar = (hmc) view;
-        boolean z2 = false;
-        if (htcVar.s) {
-            hmcVar.e();
-        } else {
-            Object obj = htcVar.H;
-            if (obj == null) {
-                if (htcVar.C == -2) {
-                    hmcVar.b(htcVar.r, htcVar.e);
-                } else {
-                    hmcVar.c((htcVar.z & 1) != 0, htcVar.r, htcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (htcVar.J) {
-                    hmcVar.a(htcVar.y, (TLRPC.TL_forumTopic) obj, htcVar.e);
-                } else {
-                    hmcVar.f((TLRPC.TL_forumTopic) obj, htcVar.e);
+    @Override // r28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.a.equals(objArr[0])) {
+            v28 v28Var = this.b;
+            int i3 = v28.a2;
+            v28Var.n(this, i3);
+            v28Var.n(this, v28.b2);
+            qh7 qh7Var = this.c;
+            if (i == i3 && objArr.length > 1) {
+                Object obj = objArr[1];
+                if (obj instanceof File) {
+                    jmc.D(qh7Var, ((File) obj).getAbsolutePath());
+                    return;
                 }
             }
+            jmc.r(qh7Var);
         }
-        if (yucVar != null && yucVar.n3 && hmcVar.I) {
-            z2 = true;
-        }
-        hmcVar.setReorder(z2);
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new hmc(i, h8cVar, context);
     }
 }

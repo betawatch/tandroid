@@ -1,54 +1,250 @@
 // default package
 
-import android.os.Process;
 import android.util.Log;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.io.ByteArrayInputStream;
+import java.io.DataInput;
+import java.io.DataInputStream;
+import java.io.EOFException;
+import java.io.InputStream;
+import java.nio.ByteOrder;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class tc4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public class tc4 extends InputStream implements DataInput {
+    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
+    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
+    public final DataInputStream a;
+    public ByteOrder b;
+    public int c;
+    public byte[] d;
 
-    public /* synthetic */ tc4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public tc4(int i, InputStream inputStream) {
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+        this.b = byteOrder;
+        DataInputStream dataInputStream = new DataInputStream(inputStream);
+        this.a = dataInputStream;
+        dataInputStream.mark(0);
+        this.c = 0;
+        this.b = byteOrder;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Process.setThreadPriority(10);
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ExecutorService executorService = (ExecutorService) obj;
-                try {
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", "Executing shutdown hook for awaitEvenIfOnMainThread task continuation executor", null);
-                    }
-                    executorService.shutdown();
-                    if (!executorService.awaitTermination(2L, TimeUnit.SECONDS)) {
-                        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                            Log.d("FirebaseCrashlytics", "awaitEvenIfOnMainThread task continuation executor did not shut down in the allocated time. Requesting immediate shutdown.", null);
-                        }
-                        executorService.shutdownNow();
-                        break;
-                    }
-                } catch (InterruptedException unused) {
-                    Locale locale = Locale.US;
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", "Interrupted while waiting for awaitEvenIfOnMainThread task continuation executor to shut down. Requesting immediate shutdown.", null);
-                    }
-                    executorService.shutdownNow();
-                    return;
+    public final void a(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int i3 = i - i2;
+            DataInputStream dataInputStream = this.a;
+            int skip = (int) dataInputStream.skip(i3);
+            if (skip <= 0) {
+                if (this.d == null) {
+                    this.d = new byte[TLObject.FLAG_13];
                 }
-                break;
+                skip = dataInputStream.read(this.d, 0, Math.min(TLObject.FLAG_13, i3));
+                if (skip == -1) {
+                    throw new EOFException(pl4.p(i, "Reached EOF while skipping ", " bytes."));
+                }
+            }
+            i2 += skip;
         }
+        this.c += i2;
+    }
+
+    @Override // java.io.InputStream
+    public final int available() {
+        return this.a.available();
+    }
+
+    @Override // java.io.InputStream
+    public final void mark(int i) {
+        throw new UnsupportedOperationException("Mark is currently unsupported");
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        this.c++;
+        return this.a.read();
+    }
+
+    @Override // java.io.DataInput
+    public final boolean readBoolean() {
+        this.c++;
+        return this.a.readBoolean();
+    }
+
+    @Override // java.io.DataInput
+    public final byte readByte() {
+        this.c++;
+        int read = this.a.read();
+        if (read >= 0) {
+            return (byte) read;
+        }
+        throw new EOFException();
+    }
+
+    @Override // java.io.DataInput
+    public final char readChar() {
+        this.c += 2;
+        return this.a.readChar();
+    }
+
+    @Override // java.io.DataInput
+    public final double readDouble() {
+        return Double.longBitsToDouble(readLong());
+    }
+
+    @Override // java.io.DataInput
+    public final float readFloat() {
+        return Float.intBitsToFloat(readInt());
+    }
+
+    @Override // java.io.DataInput
+    public final void readFully(byte[] bArr) {
+        this.c += bArr.length;
+        this.a.readFully(bArr);
+    }
+
+    @Override // java.io.DataInput
+    public final int readInt() {
+        this.c += 4;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        if ((read | read2 | read3 | read4) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+        }
+        if (byteOrder == f) {
+            return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
+        }
+        fv3.c(this.b, "Invalid byte order: ");
+        return 0;
+    }
+
+    @Override // java.io.DataInput
+    public final String readLine() {
+        Log.d("ExifInterface", "Currently unsupported");
+        return null;
+    }
+
+    @Override // java.io.DataInput
+    public final long readLong() {
+        this.c += 8;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        int read3 = dataInputStream.read();
+        int read4 = dataInputStream.read();
+        int read5 = dataInputStream.read();
+        int read6 = dataInputStream.read();
+        int read7 = dataInputStream.read();
+        int read8 = dataInputStream.read();
+        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+        }
+        if (byteOrder == f) {
+            return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
+        }
+        fv3.c(this.b, "Invalid byte order: ");
+        return 0L;
+    }
+
+    @Override // java.io.DataInput
+    public final short readShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (short) ((read2 << 8) + read);
+        }
+        if (byteOrder == f) {
+            return (short) ((read << 8) + read2);
+        }
+        fv3.c(this.b, "Invalid byte order: ");
+        return (short) 0;
+    }
+
+    @Override // java.io.DataInput
+    public final String readUTF() {
+        this.c += 2;
+        return this.a.readUTF();
+    }
+
+    @Override // java.io.DataInput
+    public final int readUnsignedByte() {
+        this.c++;
+        return this.a.readUnsignedByte();
+    }
+
+    @Override // java.io.DataInput
+    public final int readUnsignedShort() {
+        this.c += 2;
+        DataInputStream dataInputStream = this.a;
+        int read = dataInputStream.read();
+        int read2 = dataInputStream.read();
+        if ((read | read2) < 0) {
+            throw new EOFException();
+        }
+        ByteOrder byteOrder = this.b;
+        if (byteOrder == e) {
+            return (read2 << 8) + read;
+        }
+        if (byteOrder == f) {
+            return (read << 8) + read2;
+        }
+        fv3.c(this.b, "Invalid byte order: ");
+        return 0;
+    }
+
+    @Override // java.io.InputStream
+    public final void reset() {
+        throw new UnsupportedOperationException("Reset is currently unsupported");
+    }
+
+    @Override // java.io.DataInput
+    public final int skipBytes(int i) {
+        throw new UnsupportedOperationException("skipBytes is currently unsupported");
+    }
+
+    @Override // java.io.DataInput
+    public final void readFully(byte[] bArr, int i, int i2) {
+        this.c += i2;
+        this.a.readFully(bArr, i, i2);
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        this.c += read;
+        return read;
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public tc4(InputStream inputStream) {
+        this(0, inputStream);
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tc4(byte[] bArr) {
+        this(0, r0);
+        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
+        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
     }
 }

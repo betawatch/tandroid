@@ -1,174 +1,107 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.a;
 import android.util.Log;
-import android.util.SparseArray;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class r77 extends j97 {
-    public final String f;
-    public final MediaRouter2.RoutingController g;
-    public final Messenger h;
-    public final Messenger i;
-    public final Handler k;
-    public o87 o;
-    public final /* synthetic */ v77 p;
-    public final SparseArray j = new SparseArray();
-    public final AtomicInteger l = new AtomicInteger(1);
-    public final j57 m = new j57(this, 2);
-    public int n = -1;
+public final class r77 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w77 b;
 
-    public r77(v77 v77Var, MediaRouter2.RoutingController routingController, String str) {
-        this.p = v77Var;
-        this.g = routingController;
-        this.f = str;
-        Messenger n = v77.n(routingController);
-        this.h = n;
-        this.i = n == null ? null : new Messenger(new c1(this));
-        this.k = new Handler(Looper.getMainLooper());
+    public /* synthetic */ r77(w77 w77Var, byte b) {
+        this.a = b;
+        this.b = w77Var;
     }
 
-    @Override // k97
-    public final void d() {
-        this.g.release();
-    }
-
-    @Override // k97
-    public final void f(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
-        }
-        routingController.setVolume(i);
-        this.n = i;
-        Handler handler = this.k;
-        j57 j57Var = this.m;
-        handler.removeCallbacks(j57Var);
-        handler.postDelayed(j57Var, 1000L);
-    }
-
-    @Override // k97
-    public final void i(int i) {
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null) {
-            return;
-        }
-        int i2 = this.n;
-        if (i2 < 0) {
-            i2 = routingController.getVolume();
-        }
-        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
-        this.n = max;
-        this.g.setVolume(max);
-        Handler handler = this.k;
-        j57 j57Var = this.m;
-        handler.removeCallbacks(j57Var);
-        handler.postDelayed(j57Var, 1000L);
-    }
-
-    @Override // j97
-    public final void m(String str) {
-        if (str == null || str.isEmpty()) {
-            Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
-            return;
-        }
-        MediaRoute2Info o = this.p.o(str);
-        if (o == null) {
-            Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
-        } else {
-            this.g.selectRoute(o);
-        }
-    }
-
-    @Override // j97
-    public final void n(String str) {
-        if (str == null || str.isEmpty()) {
-            Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
-            return;
-        }
-        MediaRoute2Info o = this.p.o(str);
-        if (o == null) {
-            Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
-        } else {
-            this.g.deselectRoute(o);
-        }
-    }
-
-    @Override // j97
-    public final void o(List list) {
-        if (list == null || list.isEmpty()) {
-            Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
-            return;
-        }
-        String str = (String) list.get(0);
-        v77 v77Var = this.p;
-        MediaRoute2Info o = v77Var.o(str);
-        if (o != null) {
-            v77Var.r.transferTo(o);
-            return;
-        }
-        Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
-    }
-
-    public final String p() {
-        o87 o87Var = this.o;
-        return o87Var != null ? o87Var.d() : this.g.getId();
-    }
-
-    public final void q(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null || routingController.isReleased() || (messenger = this.h) == null) {
-            return;
-        }
-        int andIncrement = this.l.getAndIncrement();
-        Message obtain = Message.obtain();
-        obtain.what = 7;
-        obtain.arg1 = andIncrement;
-        Bundle bundle = new Bundle();
-        bundle.putInt("volume", i);
-        bundle.putString("routeId", str);
-        obtain.setData(bundle);
-        obtain.replyTo = this.i;
-        try {
-            messenger.send(obtain);
-        } catch (DeadObjectException unused) {
-        } catch (RemoteException e) {
-            Log.e("MR2Provider", "Could not send control request to service.", e);
-        }
-    }
-
-    public final void r(int i, String str) {
-        Messenger messenger;
-        MediaRouter2.RoutingController routingController = this.g;
-        if (routingController == null || routingController.isReleased() || (messenger = this.h) == null) {
-            return;
-        }
-        int andIncrement = this.l.getAndIncrement();
-        Message obtain = Message.obtain();
-        obtain.what = 8;
-        obtain.arg1 = andIncrement;
-        Bundle bundle = new Bundle();
-        bundle.putInt("volume", i);
-        bundle.putString("routeId", str);
-        obtain.setData(bundle);
-        obtain.replyTo = this.i;
-        try {
-            messenger.send(obtain);
-        } catch (DeadObjectException unused) {
-        } catch (RemoteException e) {
-            Log.e("MR2Provider", "Could not send control request to service.", e);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        PlaybackStateCompat playbackStateCompat;
+        PendingIntent sessionActivity;
+        byte b = this.a;
+        int i = 0;
+        w77 w77Var = this.b;
+        switch (b) {
+            case 0:
+                Context context = w77Var.s;
+                AccessibilityManager accessibilityManager = w77Var.H0;
+                int id = view.getId();
+                if (id != 16908313 && id != 16908314) {
+                    if (id != R.id.mr_control_playback_ctrl) {
+                        if (id == R.id.mr_close) {
+                            w77Var.dismiss();
+                            break;
+                        }
+                    } else {
+                        yi4 yi4Var = w77Var.m0;
+                        if (yi4Var != null && (playbackStateCompat = w77Var.o0) != null) {
+                            if (playbackStateCompat.a == 3) {
+                                long j = playbackStateCompat.e;
+                                if ((514 & j) != 0) {
+                                    yi4Var.o().a.pause();
+                                    i = R.string.mr_controller_pause;
+                                } else if ((j & 1) != 0) {
+                                    yi4Var.o().a.stop();
+                                    i = R.string.mr_controller_stop;
+                                }
+                            } else if ((playbackStateCompat.e & 516) != 0) {
+                                yi4Var.o().a.play();
+                                i = R.string.mr_controller_play;
+                            }
+                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
+                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
+                                obtain.setPackageName(context.getPackageName());
+                                obtain.setClassName(r77.class.getName());
+                                obtain.getText().add(context.getString(i));
+                                accessibilityManager.sendAccessibilityEvent(obtain);
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    if (w77Var.r.g()) {
+                        g97 g97Var = w77Var.h;
+                        int i2 = id == 16908313 ? 2 : 1;
+                        g97Var.getClass();
+                        g97.j(i2);
+                    }
+                    w77Var.dismiss();
+                    break;
+                }
+                break;
+            case 1:
+                w77Var.dismiss();
+                break;
+            case 2:
+                yi4 yi4Var2 = w77Var.m0;
+                if (yi4Var2 != null && (sessionActivity = ((a) yi4Var2.b).a.getSessionActivity()) != null) {
+                    try {
+                        sessionActivity.send();
+                        w77Var.dismiss();
+                        break;
+                    } catch (PendingIntent.CanceledException unused) {
+                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
+                        return;
+                    }
+                }
+                break;
+            default:
+                boolean z = w77Var.y0;
+                w77Var.y0 = !z;
+                if (!z) {
+                    w77Var.Y.setVisibility(0);
+                }
+                w77Var.E0 = w77Var.y0 ? w77Var.F0 : w77Var.G0;
+                w77Var.t(true);
+                break;
         }
     }
 }

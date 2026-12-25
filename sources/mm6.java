@@ -1,47 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class mm6 extends LinearLayout {
-    public ojb a;
-    Path b;
-    public final /* synthetic */ qm6 c;
+public final class mm6 extends xrc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mm6(qm6 qm6Var, Context context) {
-        super(context);
-        this.c = qm6Var;
-        this.b = new Path();
+    static {
+        xrc.h(new mm6());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c.a) {
-            this.b.rewind();
-            RectF rectF = cn.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.addRoundRect(rectF, cn.M(13.0f), cn.M(13.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            ojb ojbVar = this.a;
-            if (ojbVar == null) {
-                ojbVar = new ojb(1, j38.Y3);
-                this.a = ojbVar;
-            }
-            ojbVar.f(0, 0, getWidth(), getHeight());
-            ojb ojbVar2 = this.a;
-            ojbVar2.h = 30.0f;
-            ojbVar2.d();
-            this.a.b(canvas, -1, 0.85f);
-            invalidate();
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        ((nm6) view).set((sm6) yrcVar.H);
+    }
+
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        nm6 nm6Var = new nm6(i, context, false);
+        nm6Var.setLayoutParams(new ho9(-2, -2));
+        return nm6Var;
+    }
+
+    @Override // xrc
+    public final boolean e(yrc yrcVar, yrc yrcVar2) {
+        return yrcVar.H == yrcVar2.H;
     }
 }

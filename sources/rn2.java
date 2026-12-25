@@ -1,43 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class rn2 {
-    public static final bq j = new bq("ClearcutLogger.API", new n46(10), new zp());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final vze f;
-    public final hj4 g;
-    public final vrf h;
-    public final b0g i;
+    public int a;
+    public float b;
+    public float c;
+    public Object d;
+    public Object e;
 
-    public rn2(Context context) {
-        hj4 hj4Var = new hj4(context, j, null, new ho2((byte) 14));
-        vrf vrfVar = vrf.c;
-        b0g b0gVar = new b0g(context);
-        this.e = -1;
-        vze vzeVar = vze.b;
-        this.f = vzeVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
+    public rn2(qn2 qn2Var) {
+        this.d = qn2Var;
+    }
+
+    public final boolean a(View view, MotionEvent motionEvent) {
+        qn2 qn2Var = (qn2) this.d;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        if (action == 0) {
+            b(view, x, y);
+            if (qn2Var.f0(x, y)) {
+                this.a |= 1;
+                this.b = x;
+                this.c = y;
+                qn2Var.P();
+                if (qn2Var.x0() && view != null) {
+                    if (((je2) this.e) != null) {
+                        bf5.i();
+                        return false;
+                    }
+                    this.a |= 2;
+                    je2 je2Var = new je2(this, view, (byte) 19);
+                    this.e = je2Var;
+                    view.postDelayed(je2Var, qn2Var.getLongPressDuration());
+                    return true;
+                }
+            }
         }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = hj4Var;
-        this.h = vrfVar;
-        this.f = vzeVar;
-        this.i = b0gVar;
+        if (action == 1) {
+            int i = this.a;
+            if ((i & 1) != 0) {
+                if ((i & 4) != 0) {
+                    qn2Var.h(view, x, y);
+                    this.a &= -5;
+                } else {
+                    qn2Var.v(x, y);
+                    if ((this.a & 256) == 0 && view != null) {
+                        view.playSoundEffect(0);
+                    }
+                }
+                b(view, x, y);
+                return true;
+            }
+        } else if (action != 2) {
+            if (action == 3 && (this.a & 1) != 0) {
+                b(view, x, y);
+                return true;
+            }
+        } else if ((this.a & 1) != 0) {
+            qn2Var.m(x, y);
+            if ((this.a & 4) != 0) {
+                qn2Var.r0(view, x, y);
+                return true;
+            }
+            if (qn2Var.D() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
+                b(view, x, y);
+                return true;
+            }
+        }
+        return (this.a & 1) != 0;
+    }
+
+    public final void b(View view, float f, float f2) {
+        qn2 qn2Var = (qn2) this.d;
+        int i = this.a;
+        if ((i & 2) != 0) {
+            this.a = i & (-3);
+            je2 je2Var = (je2) this.e;
+            if (je2Var == null) {
+                bf5.i();
+                return;
+            } else {
+                view.removeCallbacks(je2Var);
+                this.e = null;
+            }
+        }
+        int i2 = this.a;
+        if ((i2 & 8) != 0) {
+            this.a = i2 & (-9);
+            qn2Var.q(view, f, f2);
+        }
+        int i3 = this.a;
+        if ((i3 & 4) != 0) {
+            qn2Var.h(view, f, f2);
+            i3 = this.a & (-5);
+            this.a = i3;
+        }
+        if ((i3 & 1) != 0) {
+            qn2Var.U();
+            this.a &= -2;
+        }
     }
 }

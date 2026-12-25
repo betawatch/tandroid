@@ -1,16 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class t94 extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        i6b i6bVar = new i6b(context, null);
-        this.fragmentView = i6bVar;
-        return i6bVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class t94 implements i23, Serializable {
+    public static final t94 a = new t94();
+
+    @Override // i23
+    public final g23 get(h23 h23Var) {
+        h23Var.getClass();
+        return null;
+    }
+
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // i23
+    public final i23 minusKey(h23 h23Var) {
+        h23Var.getClass();
+        return this;
+    }
+
+    @Override // i23
+    public final i23 plus(i23 i23Var) {
+        i23Var.getClass();
+        return i23Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // i23
+    public final Object fold(Object obj, o15 o15Var) {
+        return obj;
     }
 }

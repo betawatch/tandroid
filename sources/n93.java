@@ -1,31 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.Layout;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class n93 {
-    public CharSequence a = null;
-    public Bitmap b = null;
-    public Layout.Alignment c = null;
-    public Layout.Alignment d = null;
-    public float e = -3.4028235E38f;
-    public int f = TLObject.FLAG_31;
-    public int g = TLObject.FLAG_31;
-    public float h = -3.4028235E38f;
-    public int i = TLObject.FLAG_31;
-    public int j = TLObject.FLAG_31;
-    public float k = -3.4028235E38f;
-    public float l = -3.4028235E38f;
-    public final float m = -3.4028235E38f;
-    public final boolean n = false;
-    public final int o = -16777216;
-    public int p = TLObject.FLAG_31;
-    public float q;
+    public static final e81 c = new e81(new n61(2), gy7.b);
+    public static final n93 d;
+    public static final String e;
+    public static final String f;
+    public final zp9 a;
+    public final long b;
 
-    public final o93 a() {
-        return new o93(this.a, this.c, this.d, this.b, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q, 0);
+    static {
+        zv4 zv4Var = x06.b;
+        d = new n93(0L, zp9.e);
+        String str = swc.a;
+        e = "0";
+        f = "1";
+    }
+
+    public n93(long j, List list) {
+        this.a = x06.x(c, list);
+        this.b = j;
     }
 }

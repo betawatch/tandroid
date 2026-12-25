@@ -1,61 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_prolongWebView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class j52 extends FrameLayout implements e8c {
-    public final h8c a;
-    public final TextView b;
-    public final TextView c;
+public final /* synthetic */ class j52 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s52 b;
 
-    public j52(Context context, h8c h8cVar) {
-        super(context);
-        this.a = h8cVar;
-        setPadding(0, cn.M(42.0f), 0, cn.M(42.0f));
-        setTag(-33024);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, mgf.r(-1, -2, 17));
-        yg0 yg0Var = new yg0(context);
-        yg0Var.setImageDrawable(new vj9(R.raw.utyan_empty, cn.M(120.0f), cn.M(120.0f)));
-        linearLayout.addView(yg0Var, mgf.t(j38.E1, j38.E1, 17, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(cn.o());
-        textView.setGravity(17);
-        TextView l = dg9.l(linearLayout, textView, mgf.t(-1, -2, 17, 32, 12, 32, 8), context);
-        this.c = l;
-        l.setTextSize(1, 14.0f);
-        l.setGravity(17);
-        linearLayout.addView(l, mgf.t(-1, -2, 17, 32, 0, 32, 0));
-        updateColors();
+    public /* synthetic */ j52(s52 s52Var, byte b) {
+        this.a = b;
+        this.b = s52Var;
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.A6));
-        hashSet.add(Integer.valueOf(l8c.s6));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        int i = l8c.A6;
-        h8c h8cVar = this.a;
-        this.b.setTextColor(l8c.u0(i, h8cVar));
-        this.c.setTextColor(l8c.u0(l8c.s6, h8cVar));
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.ChatFull P0;
+        TLRPC.Peer peer;
+        byte b = this.a;
+        s52 s52Var = this.b;
+        switch (b) {
+            case 0:
+                s52Var.M.O();
+                break;
+            case 1:
+                s52Var.d0();
+                break;
+            case 2:
+                if (!s52Var.j0) {
+                    TLMethod_messages_prolongWebView tLMethod_messages_prolongWebView = new TLMethod_messages_prolongWebView();
+                    tLMethod_messages_prolongWebView.bot = cq7.w1(s52Var.T).s1(s52Var.O);
+                    tLMethod_messages_prolongWebView.peer = cq7.w1(s52Var.T).n1(s52Var.P);
+                    tLMethod_messages_prolongWebView.query_id = s52Var.Q;
+                    tLMethod_messages_prolongWebView.silent = false;
+                    if (s52Var.R != 0) {
+                        epa.B(s52Var.T);
+                        int i = s52Var.R;
+                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
+                        tL_inputReplyToMessage.reply_to_msg_id = i;
+                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
+                        if (s52Var.S != 0) {
+                            tL_inputReplyToMessage.monoforum_peer_id = cq7.w1(s52Var.T).n1(s52Var.S);
+                            tLMethod_messages_prolongWebView.reply_to.flags |= 32;
+                        }
+                    } else if (s52Var.S != 0) {
+                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
+                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
+                        tL_inputReplyToMonoForum.monoforum_peer_id = cq7.w1(s52Var.T).n1(s52Var.S);
+                    }
+                    if (s52Var.P < 0 && (P0 = cq7.w1(s52Var.T).P0(-s52Var.P)) != null && (peer = P0.default_send_as) != null) {
+                        tLMethod_messages_prolongWebView.send_as = cq7.w1(s52Var.T).q1(peer);
+                    }
+                    ConnectionsManager.getInstance(s52Var.T).sendRequest(tLMethod_messages_prolongWebView, new ug(s52Var, (byte) 11));
+                    break;
+                }
+                break;
+            case 3:
+                s52Var.d.q1(s52Var, 0);
+                s52Var.M.l(false, false);
+                System.currentTimeMillis();
+                break;
+            default:
+                s52Var.M.l(true, false);
+                break;
+        }
     }
 }

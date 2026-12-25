@@ -1,65 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class np6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eq6 b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ np6(eq6 eq6Var, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class np6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aq6 b;
+
+    public /* synthetic */ np6(aq6 aq6Var, byte b) {
         this.a = b;
-        this.b = eq6Var;
+        this.b = aq6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        byte b2 = 1;
-        eq6 eq6Var = this.b;
+        final aq6 aq6Var = this.b;
         switch (b) {
             case 0:
-                eq6Var.C0();
-                break;
-            case 1:
-                dw5 dw5Var = eq6Var.J;
-                if (dw5Var != null) {
-                    eq6Var.I.h(dw5Var);
-                    eq6Var.J = null;
-                    break;
-                }
-                break;
-            case 2:
-                eq6Var.F0();
-                break;
-            case 3:
-                eq6Var.getLocationController().o(0, eq6Var.p0, true);
-                eq6Var.y = false;
-                break;
-            case 4:
-                sc5 sc5Var = eq6Var.I;
-                if (sc5Var != null) {
-                    sc5Var.n(cn.M(70.0f), 0, cn.M(70.0f), eq6Var.w0());
-                }
-                if (!eq6Var.R.getRadiusSet()) {
-                    double d = eq6Var.P;
-                    aj4 aj4Var = eq6Var.O;
-                    if (d > 0.0d) {
-                        aj4Var.C(d);
-                    } else if (aj4Var != null) {
-                        aj4Var.z();
-                        eq6Var.O = null;
+                aq6Var.getClass();
+                final byte b2 = 1;
+                cn.g3(new Runnable() { // from class: hp6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        aq6 aq6Var2 = aq6Var;
+                        switch (b3) {
+                            case 0:
+                                aq6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        aq6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    b61.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        aq6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        aq6Var2.b.b(false);
+                                        bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    aq6Var2.b.b(false);
+                                    b61.e0(tL_error2);
+                                    break;
+                                }
+                        }
                     }
-                }
-                eq6Var.R = null;
-                break;
-            case 5:
-                eq6Var.L0();
-                break;
-            case 6:
-                eq6Var.L0();
+                });
                 break;
             default:
-                cn.g3(new np6(eq6Var, b2));
+                final byte b3 = 0;
+                cn.g3(new Runnable() { // from class: hp6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        aq6 aq6Var2 = aq6Var;
+                        switch (b32) {
+                            case 0:
+                                aq6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        aq6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    b61.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        aq6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        aq6Var2.b.b(false);
+                                        bxb.v(null, 2131743328, b61.b0(aq6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    aq6Var2.b.b(false);
+                                    b61.e0(tL_error2);
+                                    break;
+                                }
+                        }
+                    }
+                });
                 break;
         }
     }

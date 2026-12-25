@@ -7,7 +7,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class kz extends mi0 {
     public final AssetManager a;
@@ -21,7 +21,7 @@ public final class kz extends mi0 {
         this.a = context.getAssets();
     }
 
-    @Override // mc3
+    @Override // kc3
     public final void close() {
         this.b = null;
         try {
@@ -42,16 +42,16 @@ public final class kz extends mi0 {
         }
     }
 
-    @Override // mc3
+    @Override // kc3
     public final Uri getUri() {
         return this.b;
     }
 
-    @Override // mc3
-    public final long open(sc3 sc3Var) {
+    @Override // kc3
+    public final long open(qc3 qc3Var) {
         try {
-            Uri uri = sc3Var.a;
-            long j = sc3Var.e;
+            Uri uri = qc3Var.a;
+            long j = qc3Var.e;
             this.b = uri;
             String path = uri.getPath();
             path.getClass();
@@ -60,13 +60,13 @@ public final class kz extends mi0 {
             } else if (path.startsWith("/")) {
                 path = path.substring(1);
             }
-            transferInitializing(sc3Var);
+            transferInitializing(qc3Var);
             InputStream open = this.a.open(path, 1);
             this.c = open;
             if (open.skip(j) < j) {
                 throw new jz(null, 2008);
             }
-            long j2 = sc3Var.f;
+            long j2 = qc3Var.f;
             if (j2 != -1) {
                 this.d = j2;
             } else {
@@ -77,7 +77,7 @@ public final class kz extends mi0 {
                 }
             }
             this.e = true;
-            transferStarted(sc3Var);
+            transferStarted(qc3Var);
             return this.d;
         } catch (jz e) {
             throw e;
@@ -86,7 +86,7 @@ public final class kz extends mi0 {
         }
     }
 
-    @Override // ec3
+    @Override // cc3
     public final int read(byte[] bArr, int i, int i2) {
         if (i2 == 0) {
             return 0;
@@ -101,7 +101,7 @@ public final class kz extends mi0 {
                 }
             }
             InputStream inputStream = this.c;
-            String str = ayc.a;
+            String str = swc.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

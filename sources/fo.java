@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.AnimatedFileDrawableStream;
 import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fo implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class fo implements Runnable {
             case 1:
                 ho hoVar = this.b;
                 if (hoVar.F0 != null) {
-                    fn0.d();
+                    en0.d();
                     hoVar.F0 = null;
                 }
                 hoVar.E0 = false;
@@ -60,22 +60,22 @@ public final /* synthetic */ class fo implements Runnable {
                     return;
                 }
                 hoVar3.k0 = System.currentTimeMillis();
-                if (vj9.V0 == null) {
-                    vj9.k();
+                if (vi9.V0 == null) {
+                    vi9.k();
                 }
                 hoVar3.E0 = true;
                 hoVar3.e = null;
-                fn0.A++;
-                qv3 qv3Var = vj9.V0;
+                en0.A++;
+                ov3 ov3Var = vi9.V0;
                 fo foVar = new fo(hoVar3, (byte) 9);
                 hoVar3.F0 = foVar;
-                qv3Var.postRunnable(foVar);
+                ov3Var.postRunnable(foVar);
                 return;
             case 6:
                 ho hoVar4 = this.b;
                 hoVar4.k();
                 if (hoVar4.w0 != null && hoVar4.R) {
-                    ok4.I(hoVar4.N).c0(hoVar4.w0.c, false, false);
+                    mk4.I(hoVar4.N).c0(hoVar4.w0.c, false, false);
                 }
                 int i = hoVar4.S;
                 if (i <= 0) {
@@ -161,7 +161,7 @@ public final /* synthetic */ class fo implements Runnable {
                 }
                 try {
                 } catch (Throwable th) {
-                    tk4.g(th, true);
+                    rk4.g(th, true);
                 }
                 if (hoVar5.B0 != null) {
                     if (hoVar5.w == null) {
@@ -177,14 +177,14 @@ public final /* synthetic */ class fo implements Runnable {
                     System.currentTimeMillis();
                     z50 z50Var = hoVar5.C0;
                     int i3 = z50Var.a;
-                    fn0 fn0Var = hoVar5.B0;
-                    int g = fn0Var.g(fn0Var.i, hoVar5.w.b);
-                    z50Var.a = fn0Var.i;
-                    if (fn0Var.q && !fn0Var.e.isEmpty()) {
-                        int i4 = fn0Var.i + 1;
-                        fn0Var.i = i4;
-                        if (i4 >= fn0Var.e.size()) {
-                            fn0Var.i = 0;
+                    en0 en0Var = hoVar5.B0;
+                    int g = en0Var.g(en0Var.i, hoVar5.w.b);
+                    z50Var.a = en0Var.i;
+                    if (en0Var.q && !en0Var.e.isEmpty()) {
+                        int i4 = en0Var.i + 1;
+                        en0Var.i = i4;
+                        if (i4 >= en0Var.e.size()) {
+                            en0Var.i = 0;
                         }
                     }
                     if (g != -1 && hoVar5.C0.a < i3) {
@@ -226,7 +226,7 @@ public final /* synthetic */ class fo implements Runnable {
                                 hoVar5.w = (eo) hoVar5.h.remove(0);
                             }
                         } catch (Throwable th2) {
-                            tk4.g(th2, true);
+                            rk4.g(th2, true);
                         }
                     }
                 }
@@ -272,14 +272,14 @@ public final /* synthetic */ class fo implements Runnable {
                 return;
             case 8:
                 ho hoVar6 = this.b;
-                hq9 hq9Var = hoVar6.u0;
-                Iterator it2 = hq9Var.iterator();
+                hp9 hp9Var = hoVar6.u0;
+                Iterator it2 = hp9Var.iterator();
                 while (it2.hasNext()) {
                     ((View) it2.next()).invalidate();
                 }
                 WeakReference weakReference = hoVar6.t0;
                 View view = weakReference != null ? (View) weakReference.get() : null;
-                if ((hq9Var.isEmpty() || hoVar6.V) && view != null) {
+                if ((hp9Var.isEmpty() || hoVar6.V) && view != null) {
                     view.invalidate();
                     return;
                 }
@@ -289,7 +289,7 @@ public final /* synthetic */ class fo implements Runnable {
                 try {
                     hoVar7.B0.c();
                 } catch (Throwable th3) {
-                    tk4.g(th3, true);
+                    rk4.g(th3, true);
                 }
                 cn.g3(new fo(hoVar7, b));
                 return;

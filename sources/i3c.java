@@ -1,83 +1,21 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class i3c extends ve4 {
-    public final Rect o;
-    public final /* synthetic */ k3c p;
+public final class i3c {
+    public final long a;
+    public final TLRPC.InputFile b;
+    public final TLRPC.InputEncryptedFile c;
+    public final byte[] d;
+    public final byte[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i3c(k3c k3cVar, k3c k3cVar2) {
-        super(k3cVar2);
-        this.p = k3cVar;
-        this.o = new Rect();
-    }
-
-    @Override // ve4
-    public final int g(float f, float f2) {
-        int i;
-        k3c k3cVar = this.p;
-        int childCount = k3cVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            d3c e = k3cVar.e(i2);
-            if (e.k > 0 && (i = e.l) > 0) {
-                if (f >= e.p && f < r5 + r3) {
-                    if (f2 >= e.q && f2 < r2 + i) {
-                        return i2;
-                    }
-                }
-            }
-        }
-        return TLObject.FLAG_31;
-    }
-
-    @Override // ve4
-    public final void h(ArrayList arrayList) {
-        k3c k3cVar = this.p;
-        int childCount = k3cVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            d3c e = k3cVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-    }
-
-    @Override // ve4
-    public final void l(int i, v4 v4Var) {
-        Rect rect = this.o;
-        if (i >= 0) {
-            k3c k3cVar = this.p;
-            if (i < k3cVar.getChildCount()) {
-                d3c e = k3cVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                c3c c3cVar = e.b;
-                CharSequence text = c3cVar != null ? c3cVar.getText() : null;
-                if (text == null || text.length() == 0) {
-                    text = " ";
-                }
-                v4Var.o(text);
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell == null || !pagetablecell.header) {
-                    return;
-                }
-                v4Var.k(true);
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
+    public i3c(long j, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2) {
+        this.a = j;
+        this.b = inputFile;
+        this.c = inputEncryptedFile;
+        this.d = bArr;
+        this.e = bArr2;
     }
 }

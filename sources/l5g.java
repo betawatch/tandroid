@@ -1,29 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class l5g extends h4g implements Runnable {
-    public final Runnable n;
+public final class l5g implements hee {
+    public final WeakReference a;
+    public final x3g b = new x3g(this);
 
-    public l5g(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+    public l5g(lyf lyfVar) {
+        this.a = new WeakReference(lyfVar);
     }
 
-    @Override // h4g
-    public final String a() {
-        return yz6.m("task=[", this.n.toString(), "]");
+    @Override // hee
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (h4g.f.f(this, null, new a4g(e))) {
-                h4g.g(this);
-            }
-            throw e;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        lyf lyfVar = (lyf) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (!cancel || lyfVar == null) {
+            return cancel;
         }
+        lyfVar.a = null;
+        lyfVar.b = null;
+        lyfVar.c.i(null);
+        return true;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof pke;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

@@ -1,9 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class m59 {
-    public final ia6 serializer() {
-        return l59.a;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m59 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+
+    public /* synthetic */ m59(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                profileActivity.L3(valueAnimator.getAnimatedFraction());
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                }
+                profileActivity.F4(true);
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.F4(true);
+                break;
+            default:
+                RectF rectF4 = ProfileActivity.o7;
+                profileActivity.B0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                break;
+        }
     }
 }

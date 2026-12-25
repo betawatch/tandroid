@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -21,16 +21,16 @@ public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateLis
         a aVar = this.b;
         switch (b) {
             case 0:
-                hy9 hy9Var = aVar.i1;
-                if (hy9Var != null) {
-                    hy9Var.run();
+                ov9 ov9Var = aVar.i1;
+                if (ov9Var != null) {
+                    ov9Var.run();
                     break;
                 }
                 break;
             case 1:
-                hy9 hy9Var2 = aVar.i1;
-                if (hy9Var2 != null) {
-                    hy9Var2.run();
+                ov9 ov9Var2 = aVar.i1;
+                if (ov9Var2 != null) {
+                    ov9Var2.run();
                     break;
                 }
                 break;
@@ -45,19 +45,19 @@ public final /* synthetic */ class r5 implements ValueAnimator.AnimatorUpdateLis
                 if (aVar.T0 && (s6Var = aVar.I) != null) {
                     s6Var.setTranslationX(-cn.V1(cn.M(10.0f), cn.M(5.0f), aVar.s0));
                 }
-                hy9 hy9Var3 = aVar.i1;
-                if (hy9Var3 != null) {
-                    hy9Var3.run();
+                ov9 ov9Var3 = aVar.i1;
+                if (ov9Var3 != null) {
+                    ov9Var3.run();
                     break;
                 }
                 break;
             case 3:
                 aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aVar.n();
+                aVar.o();
                 break;
             default:
                 aVar.J1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                aVar.n();
+                aVar.o();
                 break;
         }
     }

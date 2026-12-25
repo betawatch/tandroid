@@ -1,44 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ps2 extends FrameLayout implements e8c {
-    public final yg0 a;
+public final class ps2 extends j11 {
+    public final gl2 R1;
+    public jtc S1;
 
-    public ps2(Context context) {
-        super(context);
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        yg0Var.setRoundRadius(cn.M(20.0f));
-        addView(yg0Var, mgf.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public ps2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super(2, 0, (z6c) null, context, false);
+        this.D1 = cn.M(30.0f);
+        un9 un9Var = this.m1;
+        int i = this.v0;
+        un9Var.setPadding(i, 0, i, cn.M(130.0f) + cn.n);
+        this.m1.setClipToPadding(false);
+        d81 d81Var = new d81(this.K0, context, true);
+        d81Var.setText(uo6.M0(2131752532, null));
+        d81Var.e();
+        d81Var.f();
+        d81Var.setOnClickListener(new x91(this, (byte) 20));
+        boolean V = fh2.V(chat);
+        d81 d81Var2 = new d81(this.K0, context, true);
+        d81Var2.setText(uo6.M0(V ? 2131751847 : 2131751845, null));
+        d81Var2.f();
+        d81Var2.setOnClickListener(new te1((Object) this, (Object) runnable, (byte) 23));
+        gl2 gl2Var = new gl2(context, (byte) 3);
+        TextView textView = (TextView) gl2Var.d;
+        TextView textView2 = (TextView) gl2Var.c;
+        this.R1 = gl2Var;
+        gl2Var.setPadding(cn.M(20.0f), 0, cn.M(20.0f), cn.M(17.0f));
+        ((yg0) gl2Var.b).g(chat, new le0(chat));
+        textView2.setText(im3.l(chat));
+        int i2 = d7c.A6;
+        f8c.X(textView2, i2, this.K0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new nr2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) uo6.M0(V ? 2131751848 : 2131751846, null));
+        f8c.X(textView, i2, this.K0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(d81Var2, eff.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(70.0f) + cn.n));
+        this.b.addView(d81Var, eff.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(12.0f) + cn.n));
+        this.S1.O(false);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = l8c.P0;
-        yg0 yg0Var = this.a;
-        yx3.a(canvas, drawable, (yg0Var.getWidth() / 2.0f) + yg0Var.getLeft(), (yg0Var.getHeight() / 2.0f) + yg0Var.getTop(), yg0Var.getHeight());
+    @Override // j11
+    public final tn9 C0(un9 un9Var) {
+        jtc jtcVar = new jtc(this.m1, getContext(), this.a, 0, true, new nc2(this, (byte) 8), this.K0);
+        this.S1 = jtcVar;
+        jtcVar.r = false;
+        return jtcVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(136.0f), TLObject.FLAG_30));
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-    }
-
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // j11
+    public final CharSequence F0() {
+        return null;
     }
 }

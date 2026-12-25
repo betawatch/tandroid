@@ -1,27 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class vjb extends ux4 {
-    public final /* synthetic */ iha b;
-    public final /* synthetic */ pl2 c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vjb(pl2 pl2Var, iha ihaVar, iha ihaVar2) {
-        super(ihaVar);
-        this.c = pl2Var;
-        this.b = ihaVar2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class vjb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xjb b;
+
+    public /* synthetic */ vjb(xjb xjbVar, byte b) {
+        this.a = b;
+        this.b = xjbVar;
     }
 
-    @Override // ux4, iha
-    public final hha f(long j) {
-        hha f = this.b.f(j);
-        kha khaVar = f.a;
-        long j2 = khaVar.a;
-        long j3 = khaVar.b;
-        long j4 = this.c.b;
-        kha khaVar2 = new kha(j2, j3 + j4);
-        kha khaVar3 = f.b;
-        return new hha(khaVar2, new kha(khaVar3.a, khaVar3.b + j4));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        xjb xjbVar = this.b;
+        switch (b) {
+            case 0:
+                ji0 ji0Var = xjbVar.b;
+                ji0Var.setVisibility(4);
+                ji0Var.N = false;
+                ji0 ji0Var2 = xjbVar.c;
+                ji0Var2.N = true;
+                ji0Var.C0 = (byte) 0;
+                ji0Var2.C0 = (byte) 0;
+                Window window = xjbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
+                }
+                break;
+            case 1:
+                ji0 ji0Var3 = xjbVar.c;
+                ji0Var3.setVisibility(4);
+                ji0 ji0Var4 = xjbVar.b;
+                ji0Var4.C0 = (byte) 0;
+                ji0Var3.C0 = (byte) 0;
+                ji0Var4.N = true;
+                ji0Var3.N = false;
+                if (ji0Var4 instanceof v8b) {
+                    ji0Var4.y0 = false;
+                    ji0Var4.d();
+                } else {
+                    ji0Var4.y0 = true;
+                    ji0Var4.x((ji0Var4.K0 * ji0Var4.k0.k) - ji0.o1);
+                    ji0Var4.c(true);
+                    ji0Var4.invalidate();
+                }
+                Window window2 = xjbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                xjbVar.b.C0 = (byte) 0;
+                xjbVar.e.setVisibility(8);
+                break;
+        }
     }
 }

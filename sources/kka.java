@@ -1,22 +1,38 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kka extends lp9 {
-    public final /* synthetic */ nka a;
+public final class kka implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ nka d;
 
-    public kka(nka nkaVar) {
-        this.a = nkaVar;
+    public kka(nka nkaVar, HashSet hashSet, Runnable runnable) {
+        this.d = nkaVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // lp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        nka nkaVar = this.a;
-        if (nkaVar.m1.M1) {
-            cn.x1(nkaVar.W1);
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        nka nkaVar = this.d;
+        ArrayList arrayList = nkaVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = nkaVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                nkaVar.a((hp5) y50.g(1, arrayList), this.b, this.c);
+                return true;
+            }
         }
-        nkaVar.W0();
+        return false;
     }
 }

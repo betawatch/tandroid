@@ -9,14 +9,14 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sk extends us9 {
+public final class sk extends ur9 {
     public final /* synthetic */ ii m1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sk(Context context, int i, cb3 cb3Var, ii iiVar) {
-        super(1, cb3Var, context, true);
+    public sk(Context context, int i, ab3 ab3Var, ii iiVar) {
+        super(1, ab3Var, context, true);
         this.m1 = iiVar;
         this.x0 = false;
         this.w0 = false;
@@ -24,75 +24,75 @@ public final class sk extends us9 {
         scrollView.setFillViewport(true);
         this.Q = scrollView;
         FrameLayout frameLayout = new FrameLayout(context);
-        scrollView.addView(frameLayout, mgf.x(-1, -2, 51));
-        yj9 yj9Var = new yj9(context);
-        yj9Var.f(R.raw.report_police, j38.E1, j38.E1, null);
-        yj9Var.d();
-        frameLayout.addView(yj9Var, mgf.d(j38.p2, 160.0f, 49, 17.0f, 14.0f, 17.0f, 0.0f));
+        scrollView.addView(frameLayout, eff.x(-1, -2, 51));
+        yi9 yi9Var = new yi9(context);
+        yi9Var.f(R.raw.report_police, v28.E1, v28.E1, null);
+        yi9Var.d();
+        frameLayout.addView(yi9Var, eff.d(v28.p2, 160.0f, 49, 17.0f, 14.0f, 17.0f, 0.0f));
         TextView textView = new TextView(context);
-        j19.w(textView, 1, 24.0f);
-        n9c.X(textView, l8c.d5, cb3Var);
+        k09.w(textView, 1, 24.0f);
+        f8c.X(textView, d7c.d5, ab3Var);
         if (i == 0) {
-            textView.setText(xo6.M0(2131745750, null));
+            textView.setText(uo6.M0(2131745753, null));
         } else if (i == 6) {
-            textView.setText(xo6.M0(2131745752, null));
+            textView.setText(uo6.M0(2131745755, null));
         } else if (i == 1) {
-            textView.setText(xo6.M0(2131745749, null));
+            textView.setText(uo6.M0(2131745752, null));
         } else if (i == 2) {
-            textView.setText(xo6.M0(2131745753, null));
+            textView.setText(uo6.M0(2131745756, null));
         } else if (i == 5) {
-            textView.setText(xo6.M0(2131745751, null));
+            textView.setText(uo6.M0(2131745754, null));
         } else if (i == 100) {
-            textView.setText(xo6.M0(2131745789, null));
+            textView.setText(uo6.M0(2131745792, null));
         }
-        TextView m = j19.m(frameLayout, textView, mgf.d(-2, -2.0f, 49, 17.0f, 197.0f, 17.0f, 0.0f), context);
+        TextView m = k09.m(frameLayout, textView, eff.d(-2, -2.0f, 49, 17.0f, 197.0f, 17.0f, 0.0f), context);
         m.setTextSize(1, 14.0f);
-        n9c.X(m, l8c.l5, cb3Var);
-        dg9.q(m, 1, null, 2131745776);
-        frameLayout.addView(m, mgf.d(-2, -2.0f, 49, 30.0f, 235.0f, 30.0f, 44.0f));
+        f8c.X(m, d7c.l5, ab3Var);
+        hd9.p(m, 1, null, 2131745779);
+        frameLayout.addView(m, eff.d(-2, -2.0f, 49, 30.0f, 235.0f, 30.0f, 44.0f));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         this.l1 = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 18.0f);
-        n9c.D(editTextBoldCursor, l8c.B6, cb3Var);
-        int i2 = l8c.A6;
-        n9c.X(editTextBoldCursor, i2, cb3Var);
+        f8c.D(editTextBoldCursor, d7c.B6, ab3Var);
+        int i2 = d7c.A6;
+        f8c.X(editTextBoldCursor, i2, ab3Var);
         editTextBoldCursor.setBackgroundDrawable(null);
-        n9c.F(editTextBoldCursor, l8c.e6, l8c.f6, l8c.j7, cb3Var);
+        f8c.F(editTextBoldCursor, d7c.e6, d7c.f6, d7c.j7, ab3Var);
         editTextBoldCursor.setMaxLines(1);
         editTextBoldCursor.setLines(1);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setGravity(xo6.a0 ? 5 : 3);
+        editTextBoldCursor.setGravity(uo6.a0 ? 5 : 3);
         editTextBoldCursor.setInputType(180224);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(xo6.M0(2131745777, null));
-        n9c.l(editTextBoldCursor, 30, i2, cb3Var);
+        editTextBoldCursor.setHint(uo6.M0(2131745780, null));
+        f8c.l(editTextBoldCursor, 30, i2, ab3Var);
         editTextBoldCursor.setCursorSize(cn.M(20.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 22));
-        frameLayout.addView(editTextBoldCursor, mgf.d(-1, 36.0f, 51, 17.0f, 305.0f, 17.0f, 0.0f));
-        ts9 ts9Var = new ts9(context);
+        frameLayout.addView(editTextBoldCursor, eff.d(-1, 36.0f, 51, 17.0f, 305.0f, 17.0f, 0.0f));
+        tr9 tr9Var = new tr9(context);
         View view = new View(context);
-        ts9Var.a = view;
-        view.setBackground(d8c.f(l8c.xi, 8.0f));
-        ts9Var.addView(view, mgf.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+        tr9Var.a = view;
+        view.setBackground(v6c.f(d7c.xi, 8.0f));
+        tr9Var.addView(view, eff.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         TextView textView2 = new TextView(context);
-        ts9Var.b = textView2;
+        tr9Var.b = textView2;
         textView2.setLines(1);
         textView2.setSingleLine(true);
         textView2.setGravity(1);
         textView2.setEllipsize(TextUtils.TruncateAt.END);
         textView2.setGravity(17);
-        n9c.X(textView2, l8c.Bi, cb3Var);
+        f8c.X(textView2, d7c.Bi, ab3Var);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(cn.o());
-        ts9Var.addView(textView2, mgf.e(-2, -2, 17));
-        this.k1 = ts9Var;
-        ts9Var.setBackground(null);
-        ts9Var.setText(xo6.M0(2131745767, null));
-        anf.a(ts9Var);
+        tr9Var.addView(textView2, eff.e(-2, -2, 17));
+        this.k1 = tr9Var;
+        tr9Var.setBackground(null);
+        tr9Var.setText(uo6.M0(2131745770, null));
+        slf.a(tr9Var);
         view.setOnClickListener(new v0(this, i, (byte) 23));
-        frameLayout.addView(ts9Var, mgf.d(-1, 50.0f, 51, 0.0f, 357.0f, 0.0f, 0.0f));
+        frameLayout.addView(tr9Var, eff.d(-1, 50.0f, 51, 0.0f, 357.0f, 0.0f, 0.0f));
         this.R0 = true;
     }
 }

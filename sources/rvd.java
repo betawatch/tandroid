@@ -1,27 +1,51 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class rvd {
-    public final byte a;
+public final class rvd extends svd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ svd w;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rvd(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rvd(svd svdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = svdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    @Override // java.util.List
+    public final Object get(int i) {
+        qrf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public abstract void a(Status status);
+    @Override // vqd
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
 
-    public abstract void b(RuntimeException runtimeException);
+    @Override // vqd
+    public final int n() {
+        return this.w.n() + this.r;
+    }
 
-    public abstract void c(s8b s8bVar, boolean z);
+    @Override // vqd
+    public final Object[] o() {
+        return this.w.o();
+    }
 
-    public abstract void d(oud oudVar);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // svd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final svd subList(int i, int i2) {
+        qrf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
+    }
 }

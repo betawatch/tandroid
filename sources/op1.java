@@ -1,242 +1,438 @@
 // default package
 
-import android.app.Activity;
+import android.text.SpannableString;
 import android.text.TextUtils;
-import android.view.View;
+import android.text.style.CharacterStyle;
+import android.util.Base64;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.regex.Pattern;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.RequestDelegateTimestamp;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
+import org.telegram.tlgen.TLMethod_wallet_tonConnectNextEventId;
+import org.telegram.ui.Wallet.a;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class op1 implements Runnable {
+public final /* synthetic */ class op1 implements vwc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
 
-    public /* synthetic */ op1(Object obj, Object obj2, long j, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-        this.f = obj4;
-        this.h = obj5;
+    public /* synthetic */ op1(wx1 wx1Var, at1 at1Var, dg2 dg2Var, String str, CharacterStyle characterStyle) {
+        this.a = (byte) 1;
+        this.b = wx1Var;
+        this.c = at1Var;
+        this.d = dg2Var;
+        this.e = str;
+        this.f = characterStyle;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0111  */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:101:0x0273  */
+    /* JADX WARN: Removed duplicated region for block: B:108:0x0287  */
+    /* JADX WARN: Removed duplicated region for block: B:99:0x0267  */
+    /* JADX WARN: Type inference failed for: r13v4 */
+    /* JADX WARN: Type inference failed for: r13v5 */
+    /* JADX WARN: Type inference failed for: r13v8 */
+    /* JADX WARN: Type inference failed for: r14v2 */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    /* JADX WARN: Type inference failed for: r14v7 */
+    /* JADX WARN: Type inference failed for: r1v5, types: [org.telegram.ui.ActionBar.e, wx1] */
+    /* JADX WARN: Type inference failed for: r27v0 */
+    /* JADX WARN: Type inference failed for: r27v1 */
+    /* JADX WARN: Type inference failed for: r27v2 */
+    /* JADX WARN: Type inference failed for: r27v4 */
+    @Override // vwc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        TL_stars.SavedStarGift savedStarGift;
+    public final void a(Object obj, Object obj2) {
         boolean z;
-        TLRPC.Chat N0;
-        TLRPC.User a2;
-        byte b = 0;
-        byte b2 = 1;
+        boolean z2;
+        long j;
+        Boolean bool;
+        SpannableString spannableString;
+        int i;
+        int i2;
+        TL_iv.RichMessage richMessage;
+        TLRPC.Message message;
+        String str;
+        ?? r13;
+        String str2;
+        boolean z3;
+        String z4;
+        String str3;
+        boolean z5;
+        ?? r27;
+        long j2;
+        int i3;
+        int i4;
+        String str4 = "NULL_ERROR";
+        byte b = 27;
+        TLRPC.User user = null;
+        r5 = null;
+        TLRPC.User user2 = null;
+        String str5 = null;
+        user = null;
+        boolean z6 = true;
+        z6 = true;
+        byte b2 = 0;
         switch (this.a) {
             case 0:
-                yx1 yx1Var = (yx1) this.c;
-                g76 g76Var = (g76) this.d;
-                long j = this.b;
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = (TLRPC.TL_messageEntityFormattedDate) this.e;
-                ArrayList arrayList = (ArrayList) this.f;
-                qca qcaVar = (qca) this.h;
-                g76Var.G0 = true;
-                Activity parentActivity = yx1Var.getParentActivity();
-                long j2 = tL_messageEntityFormattedDate.date;
-                vq1 vq1Var = new vq1((Object) yx1Var, (Object) arrayList, j, (Object) qcaVar, (byte) 0);
-                fp1 fp1Var = new fp1(qcaVar, b2);
-                Pattern pattern = el.a;
-                el.H(parentActivity, j, j2, 0, true, vq1Var, fp1Var, new bl(null), null);
+                wx1 wx1Var = (wx1) this.b;
+                boolean[] zArr = (boolean[]) this.d;
+                at1 at1Var = (at1) this.c;
+                TLRPC.User[] userArr = (TLRPC.User[]) this.e;
+                zna znaVar = (zna) this.f;
+                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
+                if (!zArr[0]) {
+                    if (at1Var != null) {
+                        at1Var.c(false);
+                    }
+                    if (walletuseraddress != null && walletuseraddress.user_id != 0) {
+                        user = wx1Var.getMessagesController().b2(Long.valueOf(walletuseraddress.user_id));
+                    }
+                    userArr[0] = user;
+                    znaVar.run();
+                    break;
+                }
                 break;
             case 1:
-                ((ConnectionsManager) this.c).lambda$sendRequestInternal$7((RequestDelegate) this.d, (TLObject) this.e, (TLRPC.TL_error) this.f, (RequestDelegateTimestamp) this.h, this.b);
+                ?? r1 = (wx1) this.b;
+                at1 at1Var2 = (at1) this.c;
+                dg2 dg2Var = (dg2) this.d;
+                String str6 = (String) this.e;
+                CharacterStyle characterStyle = (CharacterStyle) this.f;
+                TLObject tLObject = (TLObject) obj;
+                Boolean bool2 = (Boolean) obj2;
+                at1Var2.c(false);
+                if (tLObject instanceof TLRPC.User) {
+                    j = ((TLRPC.User) tLObject).id;
+                    z = false;
+                    z2 = true;
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                    j = -chat.id;
+                    z = fh2.V(chat);
+                    z2 = false;
+                } else {
+                    z = false;
+                    z2 = false;
+                    j = 0;
+                }
+                d76 L = d76.L(r1, dg2Var);
+                qba qbaVar = new qba(r1.getParentActivity(), r1.Ma);
+                L.p = new dp1(qbaVar, b2);
+                boolean z7 = z;
+                if (j != 0) {
+                    if (z) {
+                        i2 = 2131743007;
+                        i = R.drawable.msg_channel;
+                    } else {
+                        i = R.drawable.msg_discussion;
+                        i2 = 2131745157;
+                    }
+                    bool = bool2;
+                    L.b(i, uo6.M0(i2, null), new vq0(r1, j, (byte) 4), false);
+                    str5 = null;
+                } else {
+                    bool = bool2;
+                }
+                L.b(R.drawable.msg_copy, uo6.M0(2131746242, str5), new lp1(r1, qbaVar, str6, (byte) 3), false);
+                if (bool.booleanValue()) {
+                    L.b(R.drawable.outline_gram_24, uo6.M0(2131752596, str5), new ho1(r1, str6, (byte) 11), false);
+                }
+                L.k();
+                if (j != 0) {
+                    spannableString = null;
+                    L.n(tLObject, uo6.M0(z2 ? 2131742992 : z7 ? 2131743006 : 2131742999, null), new vq0(r1, j, (byte) 5));
+                } else {
+                    spannableString = null;
+                    L.p(13, cn.M(200.0f), uo6.M0(2131747702, null));
+                }
+                qbaVar.e(L);
+                qbaVar.f(dg2Var, characterStyle, spannableString, false);
+                r1.showDialog(qbaVar);
                 break;
             case 2:
-                e eVar = (e) this.c;
-                TLObject tLObject = (TLObject) this.d;
-                vp7 vp7Var = (vp7) this.e;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
-                dp4 dp4Var = (dp4) this.h;
-                long j3 = this.b;
-                if (eVar.getContext() != null) {
-                    if (tLObject instanceof TL_chatlists.TL_chatlists_exportedInvites) {
-                        TL_chatlists.TL_chatlists_exportedInvites tL_chatlists_exportedInvites = (TL_chatlists.TL_chatlists_exportedInvites) tLObject;
-                        eVar.getMessagesController().h4(tL_chatlists_exportedInvites.chats, false);
-                        eVar.getMessagesController().o4(tL_chatlists_exportedInvites.users, false);
-                        new un4(eVar, vp7Var, tL_chatlists_exportedInvites.invites).show();
-                    } else if (tL_error == null || !"FILTER_ID_INVALID".equals(tL_error.text) || vp7Var.d()) {
-                        xyb.v(null, 2131743325, d61.b0(eVar), null);
-                    } else {
-                        new un4(eVar, vp7Var, null).show();
-                    }
-                    if (dp4Var != null) {
-                        cn.h3(dp4Var, Math.max(0L, 200 - (System.currentTimeMillis() - j3)));
-                        break;
+                wx1 wx1Var2 = (wx1) this.b;
+                bt1 bt1Var = (bt1) this.d;
+                int[] iArr = (int[]) this.c;
+                dg2 dg2Var2 = (dg2) this.e;
+                qh7 qh7Var = (qh7) this.f;
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
+                if (wx1Var2.Jc == bt1Var) {
+                    iArr[0] = 0;
+                    bt1Var.c(false);
+                    if (messages_messages != null) {
+                        wx1Var2.getMessagesController().p4(messages_messages.users, false);
+                        wx1Var2.getMessagesController().i4(messages_messages.chats, false);
+                        int i5 = 0;
+                        while (true) {
+                            if (i5 < messages_messages.messages.size()) {
+                                TLRPC.Message message2 = messages_messages.messages.get(i5);
+                                if (message2 == null || (richMessage = message2.rich_message) == null) {
+                                    i5++;
+                                }
+                            } else {
+                                richMessage = null;
+                            }
+                        }
+                        if (richMessage != null && (message = qh7Var.k) != null) {
+                            message.rich_message = richMessage;
+                            qh7Var.o0(null);
+                            gx1 gx1Var = wx1Var2.Ed;
+                            if (gx1Var != null && dg2Var2 != null) {
+                                gx1Var.e(dg2Var2, true, false, true);
+                                break;
+                            }
+                        }
                     }
                 }
                 break;
             case 3:
-                r18 r18Var = (r18) this.c;
-                g76 g76Var2 = (g76) this.d;
-                long j4 = this.b;
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate2 = (TLRPC.TL_messageEntityFormattedDate) this.e;
-                ArrayList arrayList2 = (ArrayList) this.f;
-                qca qcaVar2 = (qca) this.h;
-                g76Var2.G0 = true;
-                Activity parentActivity2 = r18Var.a.getParentActivity();
-                long j5 = tL_messageEntityFormattedDate2.date;
-                vq1 vq1Var2 = new vq1((Object) r18Var, (Object) arrayList2, j4, (Object) qcaVar2, (byte) 5);
-                fp1 fp1Var2 = new fp1(qcaVar2, b2);
-                Pattern pattern2 = el.a;
-                el.H(parentActivity2, j4, j5, 0, true, vq1Var2, fp1Var2, new bl(null), null);
-                break;
-            case 4:
-                meb mebVar = (meb) this.c;
-                TLObject tLObject2 = (TLObject) this.d;
-                String str = (String) this.e;
-                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) this.f;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.h;
-                long j6 = this.b;
-                byte b3 = 4;
-                if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
-                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                        if (!pq7.v1(mebVar.a).n5()) {
-                            mebVar.e2.setLoading(false);
-                            ygb.d0(mebVar.getContext(), mebVar.K0);
-                            break;
+                c cVar = (c) this.b;
+                br1 br1Var = (br1) this.d;
+                re5 re5Var = (re5) this.c;
+                ue5 ue5Var = (ue5) this.e;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.f;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TL_update.TL_updateSentWalletTransaction I = c.I(updates);
+                if (updates != null) {
+                    Utilities.d.b(new jn4(cVar, updates, b));
+                }
+                if (I != null) {
+                    String str7 = I.msg_hash;
+                    if (!TextUtils.isEmpty(str7) && c.B0(str7) != null) {
+                        c.V("disable backup: transfer is sent, msg_hash=" + I.msg_hash + ", gasless=" + I.gasless);
+                        a aVar = new a(cVar);
+                        aVar.a = I.msg_hash;
+                        aVar.c = re5Var.c;
+                        aVar.b = ue5Var;
+                        if (I.transaction != null) {
+                            aVar.a();
                         } else {
-                            ygb v = ygb.v(mebVar.a, false);
-                            vab vabVar = new vab(mebVar, j6, b3);
-                            v.e = false;
-                            v.n(vabVar, false, true);
-                            v.e = true;
-                            break;
+                            cVar.s.add(aVar);
                         }
-                    } else {
-                        mebVar.j().g0(tL_error2, false);
+                        cVar.d(wallettransaction, I);
                         break;
                     }
-                } else {
-                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                    pq7.v1(mebVar.a).o4(tL_payments_paymentResult.updates.users, false);
-                    pq7.v1(mebVar.a).h4(tL_payments_paymentResult.updates.chats, false);
-                    ygb.v(mebVar.a, false).Q(false);
-                    ygb.v(mebVar.a, false).L();
-                    if (!TextUtils.isEmpty(str) && (savedStarGift = mebVar.C2) != null) {
-                        savedStarGift.flags &= -65537;
-                        savedStarGift.prepaid_upgrade_hash = null;
+                }
+                br1Var.run();
+                if (tL_error != null && (str = tL_error.text) != null) {
+                    str4 = str;
+                }
+                c.o("disable backup: sendTransfer: ".concat(str4));
+                break;
+            case 4:
+                c cVar2 = (c) this.b;
+                TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) this.d;
+                epa epaVar = (epa) this.c;
+                qh7 qh7Var2 = (qh7) this.e;
+                br1 br1Var2 = (br1) this.f;
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                TL_update.TL_updateSentWalletTransaction I2 = c.I(updates2);
+                if (tL_error2 == null && I2 != null) {
+                    String str8 = I2.msg_hash;
+                    if (!TextUtils.isEmpty(str8) && c.B0(str8) != null) {
+                        r13 = true;
+                        ?? r14 = (!wallettransaction2.pending || wallettransaction2.failed || TextUtils.isEmpty(wallettransaction2.id)) ? false : true;
+                        if (r13 == false && r14 == false) {
+                            z6 = false;
+                        }
+                        epaVar.k(qh7Var2, updates2, z6);
+                        if (updates2 != null) {
+                            Utilities.d.b(new jn4(cVar2, updates2, b));
+                        }
+                        if (r13 != true) {
+                            c.V("transfer is sent, msg_hash=" + I2.msg_hash + ", gasless=" + I2.gasless);
+                            Runnable runnable = (Runnable) cVar2.r.remove(wallettransaction2);
+                            if (runnable != null) {
+                                runnable.run();
+                            }
+                            cVar2.d(wallettransaction2, I2);
+                            break;
+                        } else {
+                            br1Var2.run();
+                            if (tL_error2 != null && (str2 = tL_error2.text) != null) {
+                                str4 = str2;
+                            }
+                            c.o("sendTransfer: ".concat(str4));
+                            break;
+                        }
                     }
-                    mebVar.o2 = true;
-                    mebVar.w3 = null;
-                    mebVar.Z0(inputSavedStarGift, tL_payments_paymentResult.updates, new obb(mebVar, str, b3));
-                    Utilities.d.b(new bcb(mebVar, tL_payments_paymentResult, b));
-                    break;
+                }
+                r13 = false;
+                if (!wallettransaction2.pending) {
+                }
+                if (r13 == false) {
+                    z6 = false;
+                }
+                epaVar.k(qh7Var2, updates2, z6);
+                if (updates2 != null) {
+                }
+                if (r13 != true) {
                 }
                 break;
             case 5:
-                ygb ygbVar = (ygb) this.c;
-                boolean[] zArr = (boolean[]) this.d;
-                long j7 = this.b;
-                TLObject tLObject3 = (TLObject) this.e;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.f;
-                dyc dycVar = (dyc) this.h;
-                zArr[0] = true;
-                ygbVar.e(j7, tLObject3, tL_textWithEntities, dycVar);
+                bh5 bh5Var = (bh5) this.b;
+                cxc cxcVar = (cxc) this.d;
+                xg5 xg5Var = (xg5) this.c;
+                ue5 ue5Var2 = (ue5) this.e;
+                TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = (TLMethod_wallet_sendTransfer) this.f;
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates3 != null) {
+                    z3 = updates3.update instanceof TL_update.TL_updateSentWalletTransaction;
+                    ArrayList<TLRPC.Update> arrayList = updates3.updates;
+                    int size = arrayList.size();
+                    int i6 = 0;
+                    while (i6 < size) {
+                        TLRPC.Update update = arrayList.get(i6);
+                        i6++;
+                        z3 |= update instanceof TL_update.TL_updateSentWalletTransaction;
+                    }
+                    Utilities.d.b(new af5(bh5Var, updates3, z6 ? (byte) 1 : (byte) 0));
+                } else {
+                    z3 = false;
+                }
+                if (tL_error3 != null && "WALLET_KEY_MISMATCH".equals(tL_error3.text)) {
+                    bh5Var.b.O();
+                }
+                if (tL_error3 == null) {
+                    if (z3) {
+                        b2 = -1;
+                        str3 = Base64.encodeToString(tLMethod_wallet_sendTransfer.data_normal, 2);
+                        z4 = null;
+                        bh5Var.y(xg5Var, ue5Var2, str3, b2, z4, cxcVar);
+                        break;
+                    }
+                    cxcVar.a(bh5.z(tL_error3, "sendTransfer"));
+                    break;
+                } else {
+                    int i7 = tL_error3.code;
+                    if (i7 >= 0 && i7 < 500) {
+                        z4 = bh5.z(tL_error3, "sendTransfer");
+                        str3 = null;
+                        bh5Var.y(xg5Var, ue5Var2, str3, b2, z4, cxcVar);
+                    }
+                    cxcVar.a(bh5.z(tL_error3, "sendTransfer"));
+                }
                 break;
             case 6:
-                jqb jqbVar = (jqb) this.c;
-                TLObject tLObject4 = (TLObject) this.d;
-                long j8 = this.b;
-                View view = (View) this.e;
-                hqb hqbVar = (hqb) this.f;
-                pq7 pq7Var = (pq7) this.h;
-                if (tLObject4 != null) {
-                    TL_stories.TL_stories_peerStories tL_stories_peerStories = (TL_stories.TL_stories_peerStories) tLObject4;
-                    pq7.v1(jqbVar.a).o4(tL_stories_peerStories.users, false);
-                    pq7.v1(jqbVar.a).h4(tL_stories_peerStories.chats, false);
-                    TL_stories.PeerStories peerStories = tL_stories_peerStories.stories;
-                    if (!peerStories.stories.isEmpty()) {
-                        pq7.v1(jqbVar.a).R1().c0(j8, peerStories);
-                        kqb.n(peerStories, new ti9((Object) jqbVar, (Object) view, j8, (Object) hqbVar, (byte) 13));
-                        z = false;
-                        if (j8 > 0 && (a2 = pq7Var.a2(Long.valueOf(j8))) != null) {
-                            a2.stories_unavailable = true;
-                            et7.a0(jqbVar.a).q1(Collections.singletonList(a2), null, false, true);
-                            pq7Var.n4(a2, false, false);
-                        }
-                        if (j8 < 0 && (N0 = pq7Var.N0(Long.valueOf(-j8))) != null) {
-                            N0.stories_unavailable = true;
-                            et7.a0(jqbVar.a).q1(null, Collections.singletonList(N0), false, true);
-                            pq7Var.f4(N0, false);
-                        }
-                        if (!z) {
-                            view.invalidate();
-                            pq7.v1(jqbVar.a).R1().g0(j8, false);
-                            break;
-                        }
+                bh5 bh5Var2 = (bh5) this.b;
+                se seVar = (se) this.d;
+                TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) this.c;
+                String str9 = (String) this.e;
+                byte[] bArr = (byte[]) this.f;
+                ue5 ue5Var3 = (ue5) obj;
+                String str10 = (String) obj2;
+                bh5Var2.getClass();
+                if (str10 == null) {
+                    if (ue5Var3 != null) {
+                        ue5 b3 = ue5Var3.b();
+                        fe5 fe5Var = new fe5((Object) b3, (Object) seVar, (byte) 7);
+                        TLMethod_wallet_tonConnectNextEventId tLMethod_wallet_tonConnectNextEventId = new TLMethod_wallet_tonConnectNextEventId();
+                        tLMethod_wallet_tonConnectNextEventId.session_id = tonconnectsession.id;
+                        bh5Var2.f.sendRequestTyped(tLMethod_wallet_tonConnectNextEventId, new oc(b2), new bg5(bh5Var2, fe5Var, b3, tonconnectsession, str9, bArr));
+                        break;
+                    } else {
+                        str10 = "Recovery phrase is unavailable";
                     }
                 }
-                z = true;
-                if (j8 > 0) {
-                    a2.stories_unavailable = true;
-                    et7.a0(jqbVar.a).q1(Collections.singletonList(a2), null, false, true);
-                    pq7Var.n4(a2, false, false);
-                }
-                if (j8 < 0) {
-                    N0.stories_unavailable = true;
-                    et7.a0(jqbVar.a).q1(null, Collections.singletonList(N0), false, true);
-                    pq7Var.f4(N0, false);
-                }
-                if (!z) {
+                seVar.a(str10);
+                break;
+            case 7:
+                d18 d18Var = (d18) this.b;
+                vv1 vv1Var = (vv1) this.d;
+                tj6 tj6Var = (tj6) this.c;
+                String str11 = (String) this.e;
+                CharacterStyle characterStyle2 = (CharacterStyle) this.f;
+                TLObject tLObject2 = (TLObject) obj;
+                Boolean bool3 = (Boolean) obj2;
+                d18Var.getClass();
+                vv1Var.c(false);
+                o08 o08Var = d18Var.a;
+                if (o08Var.getParentActivity() != null) {
+                    if (tLObject2 instanceof TLRPC.User) {
+                        j2 = ((TLRPC.User) tLObject2).id;
+                        r27 = true;
+                        z5 = false;
+                    } else if (tLObject2 instanceof TLRPC.Chat) {
+                        TLRPC.Chat chat2 = (TLRPC.Chat) tLObject2;
+                        j2 = -chat2.id;
+                        z5 = fh2.V(chat2);
+                        r27 = false;
+                    } else {
+                        z5 = false;
+                        r27 = false;
+                        j2 = 0;
+                    }
+                    d76 L2 = d76.L(o08Var, tj6Var);
+                    qba e = d18Var.e(L2);
+                    if (j2 != 0) {
+                        if (z5) {
+                            i4 = 2131743007;
+                            i3 = R.drawable.msg_channel;
+                        } else {
+                            i3 = R.drawable.msg_discussion;
+                            i4 = 2131745157;
+                        }
+                        L2.b(i3, uo6.M0(i4, null), new b18(d18Var, j2, b2), false);
+                    }
+                    L2.b(R.drawable.msg_copy, uo6.M0(2131746242, null), new a18(d18Var, e, str11, z6 ? (byte) 1 : (byte) 0), false);
+                    if (bool3.booleanValue()) {
+                        L2.b(R.drawable.outline_gram_24, uo6.M0(2131752596, null), new y08(d18Var, str11, (byte) 6), false);
+                    }
+                    L2.k();
+                    if (j2 != 0) {
+                        L2.n(tLObject2, uo6.M0(r27 != false ? 2131742992 : z5 ? 2131743006 : 2131742999, null), new b18(d18Var, j2, z6 ? (byte) 1 : (byte) 0));
+                    } else {
+                        L2.p(13, cn.M(200.0f), uo6.M0(2131747702, null));
+                    }
+                    d18Var.h(e, L2, tj6Var, characterStyle2, null);
+                    break;
                 }
                 break;
             default:
-                qjc qjcVar = (qjc) this.c;
-                TLObject tLObject5 = (TLObject) this.d;
-                long j9 = this.b;
-                TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) this.e;
-                mv6 mv6Var = (mv6) this.f;
-                g60 g60Var = (g60) this.h;
-                TLRPC.TL_messages_forumTopics tL_messages_forumTopics2 = (TLRPC.TL_messages_forumTopics) tLObject5;
-                qjcVar.getMessagesController().o4(tL_messages_forumTopics2.users, false);
-                qjcVar.getMessagesController().h4(tL_messages_forumTopics2.chats, false);
-                qjcVar.v(j9, tL_messages_forumTopics.topics, mv6Var, false, 2, -1);
-                qjcVar.getMessagesStorage().G1(qjcVar.getConnectionsManager().getCurrentTime(), -j9, (List) qjcVar.a.f(j9), true);
-                qjcVar.getMessagesStorage().n1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
-                if (g60Var != null) {
-                    g60Var.run();
+                d18 d18Var2 = (d18) this.b;
+                boolean[] zArr2 = (boolean[]) this.d;
+                vv1 vv1Var2 = (vv1) this.c;
+                TLRPC.User[] userArr2 = (TLRPC.User[]) this.e;
+                zna znaVar2 = (zna) this.f;
+                TL_wallet.walletUserAddress walletuseraddress2 = (TL_wallet.walletUserAddress) obj;
+                if (!zArr2[0]) {
+                    if (vv1Var2 != null) {
+                        vv1Var2.c(false);
+                    }
+                    if (walletuseraddress2 != null && walletuseraddress2.user_id != 0) {
+                        user2 = d18Var2.a().b2(Long.valueOf(walletuseraddress2.user_id));
+                    }
+                    userArr2[0] = user2;
+                    znaVar2.run();
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ op1(Object obj, Object obj2, Object obj3, TLObject tLObject, Object obj4, long j, byte b) {
+    public /* synthetic */ op1(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
         this.a = b;
-        this.c = obj;
+        this.b = obj;
         this.d = obj2;
-        this.e = obj3;
-        this.f = tLObject;
-        this.h = obj4;
-        this.b = j;
+        this.c = obj3;
+        this.e = obj4;
+        this.f = obj5;
     }
 }

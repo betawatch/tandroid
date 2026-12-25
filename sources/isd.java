@@ -1,39 +1,16 @@
 // default package
 
-import j$.util.Objects;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class isd extends hsd {
-    public static final isd s = new isd(new Object[0]);
-    public final transient Object[] r;
+public final class isd extends oqd {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    public isd(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
-    }
-
-    @Override // hsd, esd
-    public final int c(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        gsf.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // esd
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public isd(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

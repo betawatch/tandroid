@@ -1,66 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class vgd extends LinearLayout implements e8c {
-    public final h8c a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+public final class vgd extends FrameLayout {
+    public final /* synthetic */ xgd a;
 
-    public vgd(Context context, h8c h8cVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vgd(xgd xgdVar, Context context) {
         super(context);
-        setOrientation(0);
-        this.a = h8cVar;
-        setPadding(cn.M(20.0f), 0, cn.M(13.0f), 0);
-        LinearLayout j = dg9.j(context, 1);
-        j.setPadding(0, cn.M(10.0f), 0, cn.M(10.0f));
-        addView(j, mgf.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(cn.r1("fonts/rmono.ttf"));
-        TextView l = dg9.l(j, textView, mgf.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = l;
-        l.setTextSize(1, 14.0f);
-        j.addView(l, mgf.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.attach_arrow_right);
-        addView(imageView, mgf.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+        this.a = xgdVar;
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.A6));
-        hashSet.add(Integer.valueOf(l8c.t6));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        int i = l8c.A6;
-        h8c h8cVar = this.a;
-        this.b.setTextColor(l8c.u0(i, h8cVar));
-        int i2 = l8c.t6;
-        this.c.setTextColor(l8c.u0(i2, h8cVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(l8c.u0(i2, h8cVar), PorterDuff.Mode.SRC_IN));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        mgd mgdVar = this.a.j;
+        mgdVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (mgdVar.d()) {
+            postInvalidateOnAnimation();
+        }
     }
 }

@@ -1,27 +1,25 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ac4 implements le9 {
-    public final /* synthetic */ byte a;
-    public final up4 b;
+public final class ac4 extends cc4 {
+    public final xd1 c;
+    public final /* synthetic */ ec4 d;
 
-    public /* synthetic */ ac4(up4 up4Var, byte b) {
-        this.a = b;
-        this.b = up4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ac4(ec4 ec4Var, long j, xd1 xd1Var) {
+        super(j);
+        this.d = ec4Var;
+        this.c = xd1Var;
     }
 
-    @Override // me9
-    public final Object get() {
-        byte b = this.a;
-        up4 up4Var = this.b;
-        switch (b) {
-            case 0:
-                return new zb4((ne9) up4Var.b);
-            default:
-                return new io6((Context) up4Var.b);
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.C(this.d);
+    }
+
+    @Override // cc4
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

@@ -1,35 +1,52 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class l5c extends vj6 {
-    public final /* synthetic */ byte P;
-    public final /* synthetic */ m5c Q;
+public class l5c extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l5c(m5c m5cVar, Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.P = b;
-        this.Q = m5cVar;
+    private l5c() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
-    @Override // vj6
-    public final int c() {
-        byte b = this.P;
-        m5c m5cVar = this.Q;
-        switch (b) {
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        ArrayList arrayList = d;
+        RectF rectF = (arrayList == null || arrayList.size() <= 0) ? new RectF() : (RectF) d.remove(0);
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
         }
-        return m5cVar.a(super.c());
     }
 
-    @Override // vj6
-    public final int d(int i) {
-        byte b = this.P;
-        m5c m5cVar = this.Q;
-        switch (b) {
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
         }
-        return m5cVar.a(i);
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
+    }
+
+    public /* synthetic */ l5c(int i) {
+        this();
     }
 }

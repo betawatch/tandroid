@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class unf implements y68 {
-    public static final unf a = new unf();
+public final class unf {
+    public final qif a;
+    public final oof b;
+    public final yhf c;
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ unf(x3e x3eVar) {
+        this.a = (qif) x3eVar.b;
+        this.b = (oof) x3eVar.c;
+        this.c = (yhf) x3eVar.d;
     }
 }

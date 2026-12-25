@@ -1,35 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nzd extends c4 {
-    public static final Parcelable.Creator<nzd> CREATOR = new sxd((byte) 18);
-    public final String a;
+public final class nzd extends dyd {
+    public static final nzd w = new nzd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public nzd(String str) {
-        zkf.h(str);
-        this.a = str;
+    public nzd(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof nzd) {
-            return this.a.equals(((nzd) obj).a);
-        }
-        return false;
+    @Override // java.util.List
+    public final Object get(int i) {
+        wxf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // dyd, vqd
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 1, this.a);
-        umf.s(parcel, r);
+    @Override // vqd
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // vqd
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // vqd
+    public final Object[] v() {
+        return this.r;
     }
 }

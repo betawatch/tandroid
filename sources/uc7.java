@@ -1,26 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uc7 implements zc7, ny2 {
-    public final /* synthetic */ ur2 a;
+import java.io.IOException;
 
-    public /* synthetic */ uc7(ur2 ur2Var) {
-        this.a = ur2Var;
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public interface uc7 {
+    void O(int i, qc7 qc7Var, on6 on6Var, h67 h67Var, int i2);
 
-    @Override // ny2
-    public final void accept(Object obj) {
-        this.a.e((px8) obj);
-    }
+    void i(int i, qc7 qc7Var, h67 h67Var);
 
-    @Override // zc7
-    public final Object n(ib7 ib7Var, ha7 ha7Var, int i) {
-        Object obj = this.a.g;
-        obj.getClass();
-        q6g q6gVar = ib7Var.e;
-        ib7Var.q(ha7Var);
-        q6gVar.getClass();
-        return ybf.c(new cta(-6));
-    }
+    void k(int i, qc7 qc7Var, h67 h67Var);
+
+    void t(int i, qc7 qc7Var, on6 on6Var, h67 h67Var);
+
+    void v(int i, qc7 qc7Var, on6 on6Var, h67 h67Var);
+
+    void x(int i, qc7 qc7Var, on6 on6Var, h67 h67Var, IOException iOException, boolean z);
 }

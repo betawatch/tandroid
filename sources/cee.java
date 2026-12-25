@@ -1,11 +1,25 @@
 // default package
 
-import java.util.Comparator;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class cee implements Comparator {
-    public cee a() {
-        return new bfe(this);
+public abstract class cee {
+    public static final efe a = new efe();
+    public static final ffe b = new ffe();
+
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) bre.l(j, obj);
+        if (list instanceof xde) {
+            unmodifiableList = ((xde) list).j();
+        } else if (efe.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        bre.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(eae eaeVar, eae eaeVar2, long j);
 }

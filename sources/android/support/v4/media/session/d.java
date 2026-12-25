@@ -10,49 +10,49 @@ import android.support.v4.media.MediaMetadataCompat;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class d extends Binder implements zw5 {
+public final class d extends Binder implements vw5 {
     public static final /* synthetic */ int b = 0;
     public final AtomicReference a;
 
-    public d(oa7 oa7Var) {
+    public d(z97 z97Var) {
         attachInterface(this, "android.support.v4.media.session.IMediaSession");
-        this.a = new AtomicReference(oa7Var);
+        this.a = new AtomicReference(z97Var);
     }
 
-    @Override // zw5
-    public final void C(vw5 vw5Var) {
-        oa7 oa7Var = (oa7) this.a.get();
-        if (oa7Var == null) {
+    @Override // vw5
+    public final void C(rw5 rw5Var) {
+        z97 z97Var = (z97) this.a.get();
+        if (z97Var == null) {
             return;
         }
-        oa7Var.e.unregister(vw5Var);
+        z97Var.e.unregister(rw5Var);
         Binder.getCallingPid();
         Binder.getCallingUid();
-        synchronized (oa7Var.d) {
+        synchronized (z97Var.d) {
         }
     }
 
-    @Override // zw5
-    public final void F(vw5 vw5Var) {
-        oa7 oa7Var = (oa7) this.a.get();
-        if (oa7Var == null) {
+    @Override // vw5
+    public final void F(rw5 rw5Var) {
+        z97 z97Var = (z97) this.a.get();
+        if (z97Var == null) {
             return;
         }
-        oa7Var.e.register(vw5Var, new cc7("android.media.session.MediaController", Binder.getCallingPid(), Binder.getCallingUid()));
-        synchronized (oa7Var.d) {
+        z97Var.e.register(rw5Var, new nb7("android.media.session.MediaController", Binder.getCallingPid(), Binder.getCallingUid()));
+        synchronized (z97Var.d) {
         }
     }
 
-    @Override // zw5
+    @Override // vw5
     public final PlaybackStateCompat h() {
-        oa7 oa7Var = (oa7) this.a.get();
-        if (oa7Var == null) {
+        z97 z97Var = (z97) this.a.get();
+        if (z97Var == null) {
             return null;
         }
-        PlaybackStateCompat playbackStateCompat = oa7Var.f;
-        MediaMetadataCompat mediaMetadataCompat = oa7Var.h;
+        PlaybackStateCompat playbackStateCompat = z97Var.f;
+        MediaMetadataCompat mediaMetadataCompat = z97Var.h;
         if (playbackStateCompat != null) {
             float f = playbackStateCompat.d;
             long j = playbackStateCompat.n;
@@ -94,126 +94,126 @@ public final class d extends Binder implements zw5 {
             parcel2.writeString("android.support.v4.media.session.IMediaSession");
             return true;
         }
-        vw5 vw5Var = null;
-        vw5 vw5Var2 = null;
+        rw5 rw5Var = null;
+        rw5 rw5Var2 = null;
         AtomicReference atomicReference = this.a;
         switch (i) {
             case 1:
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 2:
-                ff5.i();
+                bf5.i();
                 return false;
             case 3:
                 IBinder readStrongBinder = parcel.readStrongBinder();
                 if (readStrongBinder != null) {
                     IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof vw5)) {
-                        tw5 tw5Var = new tw5();
-                        tw5Var.a = readStrongBinder;
-                        vw5Var = tw5Var;
+                    if (queryLocalInterface == null || !(queryLocalInterface instanceof rw5)) {
+                        pw5 pw5Var = new pw5();
+                        pw5Var.a = readStrongBinder;
+                        rw5Var = pw5Var;
                     } else {
-                        vw5Var = (vw5) queryLocalInterface;
+                        rw5Var = (rw5) queryLocalInterface;
                     }
                 }
-                F(vw5Var);
+                F(rw5Var);
                 parcel2.writeNoException();
                 return true;
             case 4:
                 IBinder readStrongBinder2 = parcel.readStrongBinder();
                 if (readStrongBinder2 != null) {
                     IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-                    if (queryLocalInterface2 == null || !(queryLocalInterface2 instanceof vw5)) {
-                        tw5 tw5Var2 = new tw5();
-                        tw5Var2.a = readStrongBinder2;
-                        vw5Var2 = tw5Var2;
+                    if (queryLocalInterface2 == null || !(queryLocalInterface2 instanceof rw5)) {
+                        pw5 pw5Var2 = new pw5();
+                        pw5Var2.a = readStrongBinder2;
+                        rw5Var2 = pw5Var2;
                     } else {
-                        vw5Var2 = (vw5) queryLocalInterface2;
+                        rw5Var2 = (rw5) queryLocalInterface2;
                     }
                 }
-                C(vw5Var2);
+                C(rw5Var2);
                 parcel2.writeNoException();
                 return true;
             case 5:
-                ff5.i();
+                bf5.i();
                 return false;
             case 6:
-                ff5.i();
+                bf5.i();
                 return false;
             case 7:
-                ff5.i();
+                bf5.i();
                 return false;
             case 8:
-                ff5.i();
+                bf5.i();
                 return false;
             case 9:
-                ff5.i();
+                bf5.i();
                 return false;
             case 10:
-                ff5.i();
+                bf5.i();
                 return false;
             case 11:
                 parcel.readInt();
                 parcel.readInt();
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 12:
                 parcel.readInt();
                 parcel.readInt();
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 13:
-                ff5.i();
+                bf5.i();
                 return false;
             case 14:
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 15:
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 16:
-                ff5.i();
+                bf5.i();
                 return false;
             case 17:
                 parcel.readLong();
-                ff5.i();
+                bf5.i();
                 return false;
             case 18:
-                ff5.i();
+                bf5.i();
                 return false;
             case 19:
-                ff5.i();
+                bf5.i();
                 return false;
             case 20:
-                ff5.i();
+                bf5.i();
                 return false;
             case 21:
-                ff5.i();
+                bf5.i();
                 return false;
             case 22:
-                ff5.i();
+                bf5.i();
                 return false;
             case 23:
-                ff5.i();
+                bf5.i();
                 return false;
             case 24:
                 parcel.readLong();
-                ff5.i();
+                bf5.i();
                 return false;
             case 25:
-                ff5.i();
+                bf5.i();
                 return false;
             case 26:
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 27:
-                ff5.i();
+                bf5.i();
                 return false;
             case 28:
                 PlaybackStateCompat h = h();
@@ -229,33 +229,33 @@ public final class d extends Binder implements zw5 {
                 parcel2.writeNoException();
                 parcel2.writeInt(-1);
                 return true;
-            case j38.S /* 30 */:
-                ff5.i();
+            case v28.S /* 30 */:
+                bf5.i();
                 return false;
             case 31:
-                ff5.i();
+                bf5.i();
                 return false;
             case 32:
                 parcel2.writeNoException();
                 parcel2.writeInt(0);
                 return true;
             case 33:
-                ff5.i();
+                bf5.i();
                 return false;
             case 34:
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 35:
                 parcel.readString();
-                ff5.i();
+                bf5.i();
                 return false;
             case 36:
-                ff5.i();
+                bf5.i();
                 return false;
             case 37:
-                oa7 oa7Var = (oa7) atomicReference.get();
-                i3 = oa7Var != null ? oa7Var.i : -1;
+                z97 z97Var = (z97) atomicReference.get();
+                i3 = z97Var != null ? z97Var.i : -1;
                 parcel2.writeNoException();
                 parcel2.writeInt(i3);
                 return true;
@@ -265,25 +265,25 @@ public final class d extends Binder implements zw5 {
                 return true;
             case 39:
                 parcel.readInt();
-                ff5.i();
+                bf5.i();
                 return false;
             case 40:
                 parcel.readInt();
                 parcel2.writeNoException();
                 return true;
             case 41:
-                ff5.i();
+                bf5.i();
                 return false;
             case 42:
                 parcel.readInt();
-                ff5.i();
+                bf5.i();
                 return false;
             case 43:
-                ff5.i();
+                bf5.i();
                 return false;
             case 44:
                 parcel.readInt();
-                ff5.i();
+                bf5.i();
                 return false;
             case 45:
                 parcel2.writeNoException();
@@ -291,29 +291,29 @@ public final class d extends Binder implements zw5 {
                 return true;
             case 46:
                 parcel.readInt();
-                ff5.i();
+                bf5.i();
                 return false;
             case 47:
-                oa7 oa7Var2 = (oa7) atomicReference.get();
-                i3 = oa7Var2 != null ? oa7Var2.j : -1;
+                z97 z97Var2 = (z97) atomicReference.get();
+                i3 = z97Var2 != null ? z97Var2.j : -1;
                 parcel2.writeNoException();
                 parcel2.writeInt(i3);
                 return true;
             case 48:
                 parcel.readInt();
-                ff5.i();
+                bf5.i();
                 return false;
             case 49:
                 parcel.readFloat();
-                ff5.i();
+                bf5.i();
                 return false;
             case 50:
-                ((oa7) atomicReference.get()).getClass();
+                ((z97) atomicReference.get()).getClass();
                 parcel2.writeNoException();
                 parcel2.writeInt(0);
                 return true;
-            case j38.n0 /* 51 */:
-                ff5.i();
+            case v28.n0 /* 51 */:
+                bf5.i();
                 return false;
             default:
                 return super.onTransact(i, parcel, parcel2, i2);

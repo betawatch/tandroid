@@ -1,26 +1,30 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.Callable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class u33 implements Callable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ v33 b;
+public final /* synthetic */ class u33 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cg1 b;
+    public final /* synthetic */ jf1 c;
 
-    public u33(v33 v33Var, long j) {
-        this.b = v33Var;
-        this.a = j;
+    public /* synthetic */ u33(cg1 cg1Var, jf1 jf1Var, byte b) {
+        this.a = b;
+        this.b = cg1Var;
+        this.c = jf1Var;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        dg9.i(1, "fatal").putLong("timestamp", this.a);
-        ((ho2) this.b.k.a.a).getClass();
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jf1 jf1Var = this.c;
+        cg1 cg1Var = this.b;
+        switch (b) {
+            case 0:
+                cg1Var.a(jf1Var);
+                break;
+            default:
+                cg1Var.a(jf1Var);
+                break;
         }
-        return null;
     }
 }

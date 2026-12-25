@@ -1,37 +1,39 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class m25 implements Runnable {
+public final /* synthetic */ class m25 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q25 b;
+    public final /* synthetic */ n25 b;
 
-    public /* synthetic */ m25(q25 q25Var, byte b) {
+    public /* synthetic */ m25(n25 n25Var, byte b) {
         this.a = b;
-        this.b = q25Var;
+        this.b = n25Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ValueAnimator valueAnimator;
         byte b = this.a;
-        q25 q25Var = this.b;
+        n25 n25Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = q25Var.h0;
-                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = q25Var.g0) != null && valueAnimator.isRunning())) {
-                    q25Var.j(q25Var.P);
-                    break;
-                } else {
-                    q25Var.n();
+                if (n25Var.d.N == n25Var) {
+                    n25Var.d.d0 = false;
+                    n25Var.d.e0 = null;
+                    n25Var.d.h();
                     break;
                 }
                 break;
             default:
-                q25Var.l();
+                if (n25Var.d.N == n25Var && !n25Var.b) {
+                    n25Var.d.d0 = true;
+                    Runnable runnable = n25Var.d.e0;
+                    n25Var.d.e0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
                 break;
         }
     }

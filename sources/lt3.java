@@ -1,75 +1,52 @@
 // default package
 
-import android.media.AudioRecord;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class lt3 {
-    public final Object a = new Object();
-    public byte[] b = new byte[320000];
-    public int c;
-    public boolean d;
-    public AudioRecord e;
-    public Thread f;
-    public volatile su3 g;
-    public double h;
-    public int i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lt3 implements tt3, v65 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ st3 b;
 
-    public final void a(int i, byte[] bArr) {
-        synchronized (this.a) {
-            int i2 = this.c + i;
-            if (i2 > 19200000) {
-                return;
-            }
-            byte[] bArr2 = this.b;
-            if (i2 > bArr2.length) {
-                bArr2 = Arrays.copyOf(bArr2, Math.min(19200000, Math.max(bArr2.length << 1, i2)));
-                this.b = bArr2;
-            }
-            System.arraycopy(bArr, 0, bArr2, this.c, i);
-            this.c += i;
-            this.a.notifyAll();
-        }
+    public /* synthetic */ lt3(st3 st3Var, byte b) {
+        this.a = b;
+        this.b = st3Var;
     }
 
-    public final byte[] b(int i, int i2) {
-        byte[] copyOfRange;
-        synchronized (this.a) {
-            int max = Math.max(0, Math.min(i, this.c));
-            copyOfRange = Arrays.copyOfRange(this.b, max, Math.max(max, Math.min(i2, this.c)));
+    public final int a(float f, float f2) {
+        st3 st3Var = this.b;
+        RectF rectF = st3Var.y;
+        if (st3Var.p(rectF)) {
+            return st3Var.x.a(f, f2, rectF);
         }
-        return copyOfRange;
+        return 0;
     }
 
-    public final int c() {
-        int i;
-        synchronized (this.a) {
-            i = this.c;
-        }
-        return i;
-    }
-
-    public final void d() {
-        synchronized (this.a) {
-            this.d = true;
-            this.a.notifyAll();
-        }
-        AudioRecord audioRecord = this.e;
-        if (audioRecord != null) {
-            try {
-                audioRecord.stop();
-            } catch (Exception unused) {
-            }
-            try {
-                Thread thread = this.f;
-                if (thread != null) {
-                    thread.join(300L);
-                }
-            } catch (InterruptedException unused2) {
-            }
-            this.e.release();
-            this.e = null;
+    @Override // v65
+    public final void b(Canvas canvas) {
+        byte b = this.a;
+        st3 st3Var = this.b;
+        switch (b) {
+            case 3:
+                e eVar = st3Var.f;
+                eVar.a.e2.getLocationInWindow(new int[2]);
+                st3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                eVar.a(canvas);
+                canvas.restore();
+                break;
+            default:
+                e eVar2 = st3Var.f;
+                eVar2.a.e2.getLocationInWindow(new int[2]);
+                st3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                eVar2.a(canvas);
+                canvas.restore();
+                break;
         }
     }
 }

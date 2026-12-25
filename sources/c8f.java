@@ -1,81 +1,19 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class c8f {
-    public static boolean a(double d) {
-        if (d8f.b(d)) {
-            return d == 0.0d || 52 - Long.numberOfTrailingZeros(d8f.a(d)) <= Math.getExponent(d);
-        }
-        return false;
+public final class c8f implements k68 {
+    public static final c8f a = new c8f();
+
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
-    public static boolean b(double d) {
-        if (d > 0.0d && d8f.b(d)) {
-            long a = d8f.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
-            }
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(double d) {
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        alf.e("x must be positive and finite", d > 0.0d && d8f.b(d));
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) < -1022) {
-            return c(d * 4.503599627370496E15d) - 52;
-        }
-        switch (rw3.a[roundingMode.ordinal()]) {
-            case 1:
-                ohf.b(b(d));
-                return !r2 ? exponent + 1 : exponent;
-            case 2:
-                if (!r2) {
-                }
-                break;
-            case 3:
-                r2 = !b(d);
-                if (!r2) {
-                }
-                break;
-            case 4:
-                r2 = exponent < 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 5:
-                r2 = exponent >= 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                    r2 = true;
-                }
-                if (!r2) {
-                }
-                break;
-            default:
-                ff5.i();
-                return 0;
-        }
+        throw null;
     }
 }

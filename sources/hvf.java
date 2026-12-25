@@ -1,57 +1,56 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import org.telegram.messenger.WearAuthListenerService;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class hvf extends Handler {
-    public boolean a;
-    public final osf b;
-    public final /* synthetic */ WearAuthListenerService c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hvf(WearAuthListenerService wearAuthListenerService, Looper looper) {
-        super(looper);
-        this.c = wearAuthListenerService;
-        this.b = new osf();
-    }
-
-    public final synchronized void a(String str) {
-        if (this.a) {
-            if (Log.isLoggable("WearableLS", 2)) {
-                Log.v("WearableLS", "unbindService: " + str + ", " + String.valueOf(this.c.a));
-            }
-            try {
-                this.c.unbindService(this.b);
-            } catch (RuntimeException e) {
-                Log.e("WearableLS", "Exception when unbinding from local service", e);
-            }
-            this.a = false;
-        }
-    }
-
-    @Override // android.os.Handler
-    public final void dispatchMessage(Message message) {
-        synchronized (this) {
-            if (!this.a) {
-                if (Log.isLoggable("WearableLS", 2)) {
-                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+public abstract class hvf {
+    public static String a(gme gmeVar) {
+        StringBuilder sb = new StringBuilder(gmeVar.h());
+        for (int i = 0; i < gmeVar.h(); i++) {
+            byte c = gmeVar.c(i);
+            if (c == 34) {
+                sb.append("\\\"");
+            } else if (c == 39) {
+                sb.append("\\'");
+            } else if (c != 92) {
+                switch (c) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (c < 32 || c > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((c >>> 6) & 3) + 48));
+                            sb.append((char) (((c >>> 3) & 7) + 48));
+                            sb.append((char) ((c & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) c);
+                            break;
+                        }
+                        break;
                 }
-                WearAuthListenerService wearAuthListenerService = this.c;
-                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
-                this.a = true;
+            } else {
+                sb.append("\\\\");
             }
         }
-        try {
-            super.dispatchMessage(message);
-        } finally {
-            if (!hasMessages(0)) {
-                a("dispatch");
-            }
-        }
+        return sb.toString();
     }
 }

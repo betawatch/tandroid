@@ -1,67 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class wi9 extends TextView {
-    public final /* synthetic */ byte a;
+public final class wi9 extends ImageReceiver {
+    public final /* synthetic */ yi9 Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wi9(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public wi9(yi9 yi9Var) {
+        super(null);
+        this.Q1 = yi9Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - cn.M(2.5f)) / 2.0f, cn.M(10.0f), cn.M(2.5f), getPaint());
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        if (drawable != null) {
+            this.Q1.c();
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(cn.M(26.0f)), TLObject.FLAG_30));
-                break;
-            case 2:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 3:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-        }
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 2:
-                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 3:
-            default:
-                super.setText(charSequence, bufferType);
-                break;
-            case 4:
-                super.setText(u24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-        }
+        return super.g0(drawable, str, i, z, i2);
     }
 }

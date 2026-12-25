@@ -1,39 +1,25 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uv9 implements Serializable {
-    public final Object a;
+public interface uv9 {
+    f5c D0();
 
-    public static final Throwable a(Object obj) {
-        if (obj instanceof tv9) {
-            return ((tv9) obj).a;
-        }
-        return null;
-    }
+    void M0(CharSequence charSequence);
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof uv9) {
-            return q46.a(this.a, ((uv9) obj).a);
-        }
-        return false;
-    }
+    e5c V0();
 
-    public final int hashCode() {
-        Object obj = this.a;
-        if (obj == null) {
-            return 0;
-        }
-        return obj.hashCode();
-    }
+    mn0 Z0();
 
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof tv9) {
-            return ((tv9) obj).toString();
-        }
-        return "Success(" + obj + ')';
-    }
+    void a(pw9 pw9Var);
+
+    boolean a1();
+
+    void c2();
+
+    void j1(int i, int i2);
+
+    void p();
+
+    void y1();
 }

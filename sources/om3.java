@@ -1,34 +1,97 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class om3 extends FrameLayout {
-    public e a;
-    public FrameLayout b;
-    public FrameLayout c;
-    public uo9 d;
-    public bea e;
+    public int a;
+    public TextView b;
+    public TextView c;
+    public RadioButton d;
+    public boolean e;
     public int f;
-    public final /* synthetic */ pm3 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public om3(pm3 pm3Var, Context context) {
-        super(context);
-        this.h = pm3Var;
+    public final void a(boolean z, boolean z2) {
+        RadioButton radioButton = this.d;
+        TextView textView = this.c;
+        setEnabled(z);
+        TextView textView2 = this.b;
+        if (z2) {
+            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
+            textView.animate().alpha(z ? 1.0f : 0.5f).start();
+            radioButton.animate().alpha(z ? 1.0f : 0.5f).start();
+        } else {
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
+        }
+    }
+
+    public final void b() {
+        FrameLayout.LayoutParams d;
+        FrameLayout.LayoutParams d2;
+        TextView textView = this.b;
+        TextView textView2 = this.c;
+        int visibility = textView2.getVisibility();
+        boolean z = uo6.a0;
+        if (visibility == 0) {
+            d = eff.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? this.f : 61.0f, 0.0f, z ? 61.0f : this.f, 0.0f);
+        } else {
+            d = eff.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 61.0f : this.f, 0.0f, z ? this.f : 61.0f, 0.0f);
+        }
+        textView.setLayoutParams(d);
+        RadioButton radioButton = this.d;
+        int visibility2 = textView2.getVisibility();
+        boolean z2 = uo6.a0;
+        if (visibility2 == 0) {
+            d2 = eff.d(22, 22.0f, (z2 ? 5 : 3) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        } else {
+            d2 = eff.d(22, 22.0f, (z2 ? 3 : 5) | 48, 20.0f, 15.0f, 20.0f, 0.0f);
+        }
+        radioButton.setLayoutParams(d2);
     }
 
     @Override // android.view.View
-    public final void setTranslationX(float f) {
-        om3 om3Var;
-        super.setTranslationX(f);
-        pm3 pm3Var = this.h;
-        om3[] om3VarArr = pm3Var.f;
-        if (pm3Var.n && (om3Var = om3VarArr[0]) == this) {
-            pm3Var.e.j(Math.abs(om3Var.getTranslationX()) / om3VarArr[0].getMeasuredWidth(), om3VarArr[1].f);
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(cn.M(uo6.a0 ? 0.0f : this.f), getHeight() - 1, getMeasuredWidth() - cn.M(uo6.a0 ? this.f : 0.0f), getHeight() - 1, d7c.h0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f) + (this.e ? 1 : 0));
+        int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+        int i3 = this.f + 61;
+        TextView textView = this.c;
+        int M = measuredWidth - cn.M(i3 + (textView.getVisibility() == 0 ? 12 : 0));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(22.0f), TLObject.FLAG_30));
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+            M = k09.C(12.0f, textView.getMeasuredWidth(), M);
+        }
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setHorizontalPadding(int i) {
+        TextView textView = this.c;
+        if (this.f != i) {
+            this.f = i;
+            float f = i;
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = cn.M(f);
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = cn.M(f);
+            b();
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.b.setTextColor(i);
     }
 }

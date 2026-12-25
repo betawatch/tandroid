@@ -3,7 +3,7 @@ package androidx.car.app.hardware.info;
 import androidx.car.app.hardware.common.CarValue;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class Mileage {
     private final CarValue<Integer> mDistanceDisplayUnit;
@@ -45,8 +45,8 @@ public final class Mileage {
         return "[ odometer: " + getOdometerMeters() + ", distance display unit: " + this.mDistanceDisplayUnit + "]";
     }
 
-    public Mileage(yt7 yt7Var) {
-        yt7Var.getClass();
+    public Mileage(kt7 kt7Var) {
+        kt7Var.getClass();
         throw null;
     }
 }

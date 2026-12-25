@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.util.Range;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class uzc {
-    public final byte a;
-    public final byte b;
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    public uzc(int i) {
-        this.a = (byte) (i & j38.A3);
-        this.b = (byte) (i & 31);
+    public uzc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uzc(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public final void a(long j, long j2) {
+        double doubleValue;
+        tjf.f(j != -9223372036854775807L);
+        tjf.f(j2 != -9223372036854775807L);
+        long j3 = this.a;
+        if (j3 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j3) {
+                doubleValue = (j2 - r4) / (j - j3);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
+            }
+        }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+    }
+
+    public final void c(float f) {
+        tjf.f(f > 0.0f);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

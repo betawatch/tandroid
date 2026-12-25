@@ -1,63 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u17 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w17 b;
-    public final /* synthetic */ int c;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 
-    public /* synthetic */ u17(w17 w17Var, int i, byte b) {
-        this.a = b;
-        this.b = w17Var;
-        this.c = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class u17 extends MediaController.Callback {
+    public final WeakReference a;
+
+    public u17(t77 t77Var) {
+        this.a = new WeakReference(t77Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        w17 w17Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    w17Var.b.o(i);
-                    break;
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    return;
-                }
-            case 1:
-                try {
-                    w17Var.b.o(i);
-                    break;
-                } catch (Exception e2) {
-                    tk4.g(e2, true);
-                    return;
-                }
-            case 2:
-                try {
-                    w17Var.b.o(i);
-                    break;
-                } catch (Exception e3) {
-                    tk4.g(e3, true);
-                    return;
-                }
-            case 3:
-                try {
-                    w17Var.b.o(i);
-                    break;
-                } catch (Exception e4) {
-                    tk4.g(e4, true);
-                    return;
-                }
-            default:
-                try {
-                    w17Var.b.o(i);
-                    break;
-                } catch (Exception e5) {
-                    tk4.g(e5, true);
-                }
+    @Override // android.media.session.MediaController.Callback
+    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
+        if (((t77) this.a.get()) != null) {
+            playbackInfo.getPlaybackType();
+            playbackInfo.getAudioAttributes();
+            if (Build.VERSION.SDK_INT >= 26) {
+            }
+            playbackInfo.getVolumeControl();
+            playbackInfo.getMaxVolume();
+            playbackInfo.getCurrentVolume();
         }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onExtrasChanged(Bundle bundle) {
+        ma7.C(bundle);
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
+        MediaMetadataCompat mediaMetadataCompat;
+        t77 t77Var = (t77) this.a.get();
+        if (t77Var != null) {
+            ru ruVar = MediaMetadataCompat.d;
+            if (mediaMetadata != null) {
+                Parcel obtain = Parcel.obtain();
+                mediaMetadata.writeToParcel(obtain, 0);
+                obtain.setDataPosition(0);
+                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+                obtain.recycle();
+                mediaMetadataCompat.b = mediaMetadata;
+            } else {
+                mediaMetadataCompat = null;
+            }
+            t77Var.a(mediaMetadataCompat);
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onPlaybackStateChanged(PlaybackState playbackState) {
+        t77 t77Var = (t77) this.a.get();
+        if (t77Var == null || t77Var.c != null) {
+            return;
+        }
+        t77Var.b(PlaybackStateCompat.a(playbackState));
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueChanged(List list) {
+        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        if (((t77) this.a.get()) == null || list == null) {
+            return;
+        }
+        ArrayList arrayList = new ArrayList(list.size());
+        for (Object obj : list) {
+            if (obj != null) {
+                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
+                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(ia7.b(queueItem)), ia7.c(queueItem));
+            } else {
+                mediaSessionCompat$QueueItem = null;
+            }
+            arrayList.add(mediaSessionCompat$QueueItem);
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onQueueTitleChanged(CharSequence charSequence) {
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionDestroyed() {
+        t77 t77Var = (t77) this.a.get();
+        if (t77Var != null) {
+            t77Var.d();
+        }
+    }
+
+    @Override // android.media.session.MediaController.Callback
+    public final void onSessionEvent(String str, Bundle bundle) {
+        ma7.C(bundle);
     }
 }

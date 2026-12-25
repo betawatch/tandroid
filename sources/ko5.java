@@ -1,15 +1,28 @@
 // default package
 
-import android.graphics.Canvas;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ko5 extends qn {
-    @Override // qn, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(cn.M(-2.0f), cn.M(0.0f));
-        super.draw(canvas);
-        canvas.restore();
+public final class ko5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ FrameLayout a;
+    public final /* synthetic */ mo5 b;
+
+    public ko5(mo5 mo5Var, FrameLayout frameLayout) {
+        this.b = mo5Var;
+        this.a = frameLayout;
+    }
+
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        mo5 mo5Var = this.b;
+        rk1 rk1Var = mo5Var.D0;
+        if (rk1Var == null) {
+            rk1Var = (rk1) mo5Var.K0(mo5Var.d0);
+            mo5Var.D0 = rk1Var;
+        }
+        rk1Var.f.setOnClickListener(new w75(this, (byte) 9));
     }
 }

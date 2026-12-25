@@ -1,39 +1,40 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vz3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
-    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
-    public final Handler a;
-    public final int[] b = new int[1];
-    public EGLDisplay c;
-    public EGLContext d;
-    public EGLSurface e;
-    public SurfaceTexture f;
+public final class vz3 extends e2 {
+    public static final /* synthetic */ sp4 n;
+    public static final /* synthetic */ sp4 r;
 
-    public vz3(Handler handler) {
-        this.a = handler;
+    static {
+        hg4 hg4Var = new hg4(vz3.class, "ESDescriptorBox.java");
+        hg4Var.e(hg4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        hg4Var.e(hg4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = hg4Var.e(hg4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = hg4Var.e(hg4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        this.a.post(this);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        SurfaceTexture surfaceTexture = this.f;
-        if (surfaceTexture != null) {
-            try {
-                surfaceTexture.updateTexImage();
-            } catch (RuntimeException unused) {
-            }
+    public final boolean equals(Object obj) {
+        bs1.q(hg4.c(n, this, this, obj));
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || vz3.class != obj.getClass()) {
+            return false;
+        }
+        ByteBuffer byteBuffer = this.e;
+        ByteBuffer byteBuffer2 = ((vz3) obj).e;
+        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
+    }
+
+    public final int hashCode() {
+        bs1.q(hg4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
     }
 }

@@ -1,30 +1,34 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class epd implements gx4 {
-    public final /* synthetic */ Context a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class epd extends dpd {
+    public static final ipd s;
 
-    public epd(Context context) {
-        this.a = context;
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        s = ipd.h(null, windowInsets);
     }
 
-    @Override // gx4
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
-        }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
+    public epd(ipd ipdVar, WindowInsets windowInsets) {
+        super(ipdVar, windowInsets);
     }
 
-    @Override // gx4
-    public final void b() {
-        Utilities.e.b(new bj1(this.a, (byte) 29));
+    @Override // dpd, zod, fpd
+    public x26 f(int i) {
+        return x26.c(this.c.getInsets(hpd.a(i)));
+    }
+
+    @Override // dpd, zod, fpd
+    public x26 g(int i) {
+        return x26.c(this.c.getInsetsIgnoringVisibility(hpd.a(i)));
+    }
+
+    @Override // dpd, zod, fpd
+    public boolean p(int i) {
+        return this.c.isVisible(hpd.a(i));
     }
 }

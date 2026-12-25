@@ -10,9 +10,9 @@ import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mm implements cyc {
+public final /* synthetic */ class mm implements uwc {
     public final /* synthetic */ SpannableStringBuilder a;
     public final /* synthetic */ byte b;
     public final /* synthetic */ boolean c;
@@ -27,7 +27,7 @@ public final /* synthetic */ class mm implements cyc {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // cyc
+    @Override // uwc
     public final Object run() {
         int i;
         boolean z;
@@ -52,7 +52,7 @@ public final /* synthetic */ class mm implements cyc {
                         break;
                     }
                     URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof ntc) || z2) {
+                    if (!(uRLSpan instanceof esc) || z2) {
                         spannableStringBuilder.removeSpan(uRLSpan);
                     }
                     length--;
@@ -63,7 +63,7 @@ public final /* synthetic */ class mm implements cyc {
                 if (!z5 && (this.b & 4) != 0) {
                     Linkify.addLinks(spannableStringBuilder, 4);
                 }
-                Pattern pattern = bk6.a;
+                Pattern pattern = zj6.a;
                 String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
                 dm dmVar = cn.d0;
                 SpannableStringBuilder spannableStringBuilder2 = TextUtils.indexOf((CharSequence) spannableStringBuilder, (char) 9472) >= 0 ? new SpannableStringBuilder(spannableStringBuilder.toString().replace((char) 9472, ' ')) : spannableStringBuilder;
@@ -100,7 +100,7 @@ public final /* synthetic */ class mm implements cyc {
                         }
                         if (z5) {
                             z3 = true;
-                            if (!m31.g(Uri.parse(group), true, null)) {
+                            if (!k31.g(Uri.parse(group), true, null)) {
                             }
                         } else {
                             z3 = true;
@@ -147,7 +147,7 @@ public final /* synthetic */ class mm implements cyc {
                             for (int i16 = i; i16 < uRLSpanArr2.length; i16++) {
                                 URLSpan uRLSpan2 = uRLSpanArr2[i16];
                                 spannableStringBuilder.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof ntc) || z2) {
+                                if (!(uRLSpan2 instanceof esc) || z2) {
                                     spannableStringBuilder.removeSpan(uRLSpan2);
                                 }
                             }
@@ -156,7 +156,7 @@ public final /* synthetic */ class mm implements cyc {
                         if (str3 != null) {
                             str3 = str3.replaceAll("∕|⁄|%E2%81%84|%E2%88%95", "/");
                         }
-                        if (!m31.l(str3)) {
+                        if (!k31.l(str3)) {
                             spannableStringBuilder.setSpan(new URLSpan(str3), zmVar4.b, zmVar4.c, 33);
                         }
                     }

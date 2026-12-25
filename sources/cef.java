@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cef implements y68 {
-    public static final cef a = new cef();
+public final class cef extends c4 {
+    public static final Parcelable.Creator<cef> CREATOR = new w8f((byte) 17);
+    public Bundle a;
+    public ng4[] b;
+    public int c;
+    public vx2 d;
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.b(parcel, 1, this.a);
+        nlf.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        nlf.k(parcel, 4, this.d, i);
+        nlf.s(parcel, r);
     }
 }

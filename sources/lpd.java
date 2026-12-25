@@ -1,184 +1,74 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class lpd extends Layout {
-    public final kpd a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public class lpd extends tqf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public lpd(kpd kpdVar) {
-        super(kpdVar.a, mpd.b, Math.max(1, kpdVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = kpdVar;
+    public lpd(Window window, ef9 ef9Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
-    @Override // android.text.Layout
-    public final int getBottomPadding() {
-        return 0;
+    @Override // tqf
+    public final void a() {
+        this.a.hide(519);
     }
 
-    @Override // android.text.Layout
-    public final int getEllipsisCount(int i) {
-        return 0;
+    @Override // tqf
+    public boolean b() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 16) != 0;
     }
 
-    @Override // android.text.Layout
-    public final int getEllipsisStart(int i) {
-        return 0;
+    @Override // tqf
+    public boolean c() {
+        this.a.setSystemBarsAppearance(0, 0);
+        return (this.a.getSystemBarsAppearance() & 8) != 0;
     }
 
-    @Override // android.text.Layout
-    public final boolean getLineContainsTab(int i) {
-        return false;
+    @Override // tqf
+    public final void d() {
+        i(16);
+        this.a.setSystemBarsAppearance(0, 16);
     }
 
-    @Override // android.text.Layout
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            kpd kpdVar = this.a;
-            if (i2 >= kpdVar.g.length) {
-                return r2.length - 1;
-            }
-            int i3 = i2 + 1;
-            if (i < kpdVar.e[i3]) {
-                return i2;
-            }
-            i2 = i3;
+    @Override // tqf
+    public final void e(boolean z) {
+        if (z) {
+            h(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
+        } else {
+            i(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
         }
     }
 
-    @Override // android.text.Layout
-    public final float getLineLeft(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
+    @Override // tqf
+    public void f() {
+        this.b.getDecorView().setTag(356039078, 2);
+        i(2048);
+        h(TLObject.FLAG_12);
     }
 
-    @Override // android.text.Layout
-    public final float getLineMax(int i) {
-        return getLineRight(i);
+    @Override // tqf
+    public final void g() {
+        this.a.show(519);
     }
 
-    @Override // android.text.Layout
-    public final float getLineRight(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
+    public final void h(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    @Override // android.text.Layout
-    public final int getLineStart(int i) {
-        kpd kpdVar = this.a;
-        return kpdVar.e[Math.max(0, Math.min(i, kpdVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineTop(int i) {
-        kpd kpdVar = this.a;
-        return kpdVar.f[Math.max(0, Math.min(i, kpdVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override // android.text.Layout
-    public final int getOffsetForHorizontal(int i, float f) {
-        kpd kpdVar = this.a;
-        int max = Math.max(0, Math.min(i, kpdVar.g.length - 1));
-        float[] fArr = kpdVar.g[max];
-        int[] iArr = kpdVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
-                    i3 = i5;
-                }
-            }
-        }
-        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(kpdVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override // android.text.Layout
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override // android.text.Layout
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        kpd kpdVar = this.a;
-        return kpdVar.g[lineForOffset][Math.max(0, Math.min(i - kpdVar.e[lineForOffset], r1.length - 1))];
-    }
-
-    @Override // android.text.Layout
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override // android.text.Layout
-    public final void getSelectionPath(int i, int i2, Path path) {
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
-                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
-                if (primaryHorizontal2 > primaryHorizontal) {
-                    path2 = path;
-                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
-                }
-                i3++;
-                path = path2;
-            }
-        }
-    }
-
-    @Override // android.text.Layout
-    public final int getTopPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean isRtlCharAt(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas) {
+    public final void i(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

@@ -4,12 +4,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class jq extends c4 {
-    public static final Parcelable.Creator<jq> CREATOR = g61.b;
+    public static final Parcelable.Creator<jq> CREATOR = e61.b;
     public static final jq d;
-    public final vu2 a;
+    public final tu2 a;
     public final boolean b;
     public boolean c;
 
@@ -19,8 +19,8 @@ public final class jq extends c4 {
         d = jqVar;
     }
 
-    public jq(vu2 vu2Var, boolean z) {
-        this.a = vu2Var;
+    public jq(tu2 tu2Var, boolean z) {
+        this.a = tu2Var;
         this.b = z;
     }
 
@@ -29,7 +29,7 @@ public final class jq extends c4 {
             return false;
         }
         jq jqVar = (jq) obj;
-        return tjf.a(this.a, jqVar.a) && this.c == jqVar.c && this.b == jqVar.b;
+        return lif.a(this.a, jqVar.a) && this.c == jqVar.c && this.b == jqVar.b;
     }
 
     public final int hashCode() {
@@ -38,7 +38,7 @@ public final class jq extends c4 {
 
     public final String toString() {
         String valueOf = String.valueOf(this.a);
-        return yz6.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+        return jz6.p("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
     }
 
     @Override // android.os.Parcelable
@@ -49,10 +49,10 @@ public final class jq extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = umf.r(parcel, 20293);
-        umf.k(parcel, 1, this.a, i);
-        umf.q(parcel, 2, 4);
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        umf.s(parcel, r);
+        nlf.s(parcel, r);
     }
 }

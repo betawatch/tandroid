@@ -1,56 +1,56 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.view.inputmethod.EditorInfo;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class v14 {
-    public static final String[] a = new String[0];
+public final class v14 {
+    public static final v14 c;
+    public final x06 a;
+    public final x06 b;
 
-    public static String[] a(EditorInfo editorInfo) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            String[] strArr = editorInfo.contentMimeTypes;
-            if (strArr != null) {
-                return strArr;
-            }
-        } else {
-            Bundle bundle = editorInfo.extras;
-            if (bundle != null) {
-                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                if (stringArray == null) {
-                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                }
-                if (stringArray != null) {
-                    return stringArray;
-                }
-            }
-        }
-        return a;
+    static {
+        zv4 zv4Var = x06.b;
+        zp9 zp9Var = zp9.e;
+        c = new v14(zp9Var, zp9Var);
     }
 
-    public static void b(EditorInfo editorInfo, String[] strArr) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            editorInfo.contentMimeTypes = strArr;
-            return;
-        }
-        Bundle bundle = editorInfo.extras;
-        if (bundle == null) {
-            bundle = new Bundle();
-            editorInfo.extras = bundle;
-        }
-        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
-        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+    public v14(List list, List list2) {
+        this.a = x06.q(list);
+        this.b = x06.q(list2);
     }
 
-    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
-        if (editorInfo.extras == null) {
-            editorInfo.extras = new Bundle();
+    public final JSONObject a() {
+        JSONObject jSONObject = new JSONObject();
+        x06 x06Var = this.a;
+        boolean isEmpty = x06Var.isEmpty();
+        x06 x06Var2 = this.b;
+        if (isEmpty && x06Var2.isEmpty()) {
+            return jSONObject;
         }
-        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", charSequence != null ? new SpannableStringBuilder(charSequence) : null);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
+        JSONArray jSONArray = new JSONArray();
+        for (int i = 0; i < x06Var.size(); i++) {
+            jSONArray.put(((h50) x06Var.get(i)).getClass().getSimpleName());
+        }
+        try {
+            jSONObject.put(MediaStreamTrack.AUDIO_TRACK_KIND, jSONArray);
+            JSONArray jSONArray2 = new JSONArray();
+            for (int i2 = 0; i2 < x06Var2.size(); i2++) {
+                jSONArray2.put(((u14) x06Var2.get(i2)).getClass().getSimpleName());
+            }
+            jSONObject.put(MediaStreamTrack.VIDEO_TRACK_KIND, jSONArray2);
+            return jSONObject;
+        } catch (JSONException e) {
+            b2e.h("Effects", "JSON conversion failed.", e);
+            return new JSONObject();
+        }
+    }
+
+    public final String toString() {
+        return a().toString();
     }
 }

@@ -1,34 +1,56 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_resetAuthorization;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class pta extends UndoView {
-    public final /* synthetic */ SessionsActivity n0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pta(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.n0 = sessionsActivity;
+public final class pta extends xrc {
+    static {
+        xrc.h(new pta());
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
-            tLMethod_account_resetAuthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.n0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_resetAuthorization, new al7(this, tL_authorization, (byte) 24));
-        }
-        super.d(i, z);
+    public static yrc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
+        yrc M = yrc.M(pta.class);
+        M.m = str;
+        M.n = charSequence;
+        M.o = str2;
+        M.E = onClickListener;
+        M.p = charSequence2;
+        M.F = onClickListener2;
+        return M;
+    }
+
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        qta qtaVar = (qta) view;
+        CharSequence charSequence = yrcVar.m;
+        CharSequence charSequence2 = yrcVar.n;
+        CharSequence charSequence3 = yrcVar.o;
+        View.OnClickListener onClickListener = yrcVar.E;
+        CharSequence charSequence4 = yrcVar.p;
+        View.OnClickListener onClickListener2 = yrcVar.F;
+        d81 d81Var = qtaVar.e;
+        tj6 tj6Var = qtaVar.b;
+        tj6Var.setText(s24.m(charSequence, tj6Var.getPaint().getFontMetricsInt(), false, null, 0));
+        tj6 tj6Var2 = qtaVar.c;
+        tj6Var2.setText(s24.m(charSequence2, tj6Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        d81 d81Var2 = qtaVar.d;
+        d81Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
+        d81Var2.setText(charSequence3);
+        d81Var2.setOnClickListener(onClickListener);
+        d81Var.setText(charSequence4);
+        d81Var.setOnClickListener(onClickListener2);
+    }
+
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new qta(context, z6cVar);
+    }
+
+    @Override // xrc
+    public final boolean f() {
+        return false;
     }
 }

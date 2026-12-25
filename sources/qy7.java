@@ -1,267 +1,241 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class qy7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final l22 e = new l22(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class qy7 {
+    public ViewParent a;
+    public ViewParent b;
+    public final ViewGroup c;
+    public boolean d;
+    public int[] e;
 
-    public qy7(int i, String str, InputStream inputStream, long j) {
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        this.n = j < 0;
-        this.s = true;
+    public qy7(ViewGroup viewGroup) {
+        this.c = viewGroup;
     }
 
-    public static void d(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
-        }
-    }
-
-    public final void e(OutputStream outputStream) {
-        int i;
-        String str = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
-        try {
-            if (i2 == 0) {
-                throw new Error("sendResponse(): Status can't be null.");
-            }
-            String str2 = new my7(str).b;
-            if (str2 == null) {
-                str2 = "US-ASCII";
-            }
-            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
-            PrintWriter append = printWriter.append("HTTP/1.1 ");
-            StringBuilder sb = new StringBuilder("");
-            switch (i2) {
-                case 1:
-                    i = 101;
-                    break;
-                case 2:
-                    i = j38.d3;
-                    break;
-                case 3:
-                    i = j38.e3;
-                    break;
-                case 4:
-                    i = j38.f3;
-                    break;
-                case 5:
-                    i = j38.h3;
-                    break;
-                case 6:
-                    i = j38.j3;
-                    break;
-                case 7:
-                    i = j38.k3;
-                    break;
-                case 8:
-                    i = j38.X4;
-                    break;
-                case 9:
-                    i = j38.Y4;
-                    break;
-                case 10:
-                    i = j38.Z4;
-                    break;
-                case 11:
-                    i = j38.a5;
-                    break;
-                case 12:
-                    i = j38.d5;
-                    break;
-                case 13:
-                    i = 400;
-                    break;
-                case 14:
-                    i = 401;
-                    break;
-                case 15:
-                    i = 403;
-                    break;
-                case 16:
-                    i = 404;
-                    break;
-                case 17:
-                    i = 405;
-                    break;
-                case 18:
-                    i = 406;
-                    break;
-                case 19:
-                    i = 408;
-                    break;
-                case 20:
-                    i = 409;
-                    break;
-                case 21:
-                    i = 410;
-                    break;
-                case 22:
-                    i = 411;
-                    break;
-                case 23:
-                    i = 412;
-                    break;
-                case 24:
-                    i = 413;
-                    break;
-                case 25:
-                    i = 415;
-                    break;
-                case 26:
-                    i = 416;
-                    break;
-                case 27:
-                    i = 417;
-                    break;
-                case 28:
-                    i = 429;
-                    break;
-                case 29:
-                    i = 500;
-                    break;
-                case j38.S /* 30 */:
-                    i = 501;
-                    break;
-                case 31:
-                    i = 503;
-                    break;
-                case 32:
-                    i = 505;
-                    break;
-                default:
-                    throw null;
-            }
-            sb.append(i);
-            sb.append(" ");
-            sb.append(yz6.a(i2));
-            append.append(sb.toString()).append(" \r\n");
-            if (str != null) {
-                d(printWriter, "Content-Type", str);
-            }
-            if (a("date") == null) {
-                d(printWriter, "Date", simpleDateFormat.format(new Date()));
-            }
-            for (Map.Entry entry : this.e.entrySet()) {
-                d(printWriter, (String) entry.getKey(), (String) entry.getValue());
-            }
-            if (a("connection") == null) {
-                d(printWriter, "Connection", this.s ? "keep-alive" : "close");
-            }
-            if (a("content-length") != null) {
-                this.r = false;
-            }
-            if (this.r) {
-                d(printWriter, "Content-Encoding", "gzip");
-                this.n = true;
-            }
-            InputStream inputStream = this.c;
-            long j = inputStream != null ? this.d : 0L;
-            if (this.h != 5 && this.n) {
-                d(printWriter, "Transfer-Encoding", "chunked");
-            } else if (!this.r) {
-                j = i(printWriter, j);
-            }
-            printWriter.append("\r\n");
-            printWriter.flush();
-            if (this.h != 5 && this.n) {
-                py7 py7Var = new py7(outputStream);
-                if (this.r) {
-                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(py7Var);
-                    f(gZIPOutputStream, -1L);
-                    gZIPOutputStream.finish();
-                } else {
-                    f(py7Var, -1L);
-                }
-                py7Var.a();
-            } else if (this.r) {
-                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                f(gZIPOutputStream2, -1L);
-                gZIPOutputStream2.finish();
-            } else {
-                f(outputStream, j);
-            }
-            outputStream.flush();
-            sy7.c(inputStream);
-        } catch (IOException e) {
-            sy7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
-        }
-    }
-
-    public final void f(OutputStream outputStream, long j) {
-        byte[] bArr = new byte[TLObject.FLAG_14];
-        boolean z = j == -1;
-        while (true) {
-            if (j <= 0 && !z) {
-                return;
-            }
-            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
-            if (read <= 0) {
-                return;
-            }
-            outputStream.write(bArr, 0, read);
-            if (!z) {
-                j -= read;
-            }
-        }
-    }
-
-    public final long i(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
+    public final boolean a(float f, float f2, boolean z) {
+        ViewParent e;
+        if (this.d && (e = e(0)) != null) {
             try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                sy7.d.severe("content-length was no number ".concat(a));
+                return e.onNestedFling(this.c, f, f2, z);
+            } catch (AbstractMethodError e2) {
+                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedFling", e2);
             }
         }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
+        return false;
+    }
+
+    public final boolean b(float f, float f2) {
+        ViewParent e;
+        if (this.d && (e = e(0)) != null) {
+            try {
+                return e.onNestedPreFling(this.c, f, f2);
+            } catch (AbstractMethodError e2) {
+                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreFling", e2);
+            }
+        }
+        return false;
+    }
+
+    public final boolean c(int i, int i2, int i3, int[] iArr, int[] iArr2) {
+        ViewParent e;
+        int i4;
+        int i5;
+        int[] iArr3;
+        if (!this.d || (e = e(i3)) == null) {
+            return false;
+        }
+        if (i == 0 && i2 == 0) {
+            if (iArr2 == null) {
+                return false;
+            }
+            iArr2[0] = 0;
+            iArr2[1] = 0;
+            return false;
+        }
+        ViewGroup viewGroup = this.c;
+        if (iArr2 != null) {
+            viewGroup.getLocationInWindow(iArr2);
+            i4 = iArr2[0];
+            i5 = iArr2[1];
+        } else {
+            i4 = 0;
+            i5 = 0;
+        }
+        if (iArr == null) {
+            int[] iArr4 = this.e;
+            if (iArr4 == null) {
+                iArr4 = new int[2];
+                this.e = iArr4;
+            }
+            iArr3 = iArr4;
+        } else {
+            iArr3 = iArr;
+        }
+        iArr3[0] = 0;
+        iArr3[1] = 0;
+        if (e instanceof ry7) {
+            ((ry7) e).r(viewGroup, i, i2, iArr3, i3);
+            viewGroup = viewGroup;
+        } else if (i3 == 0) {
+            try {
+                e.onNestedPreScroll(viewGroup, i, i2, iArr3);
+            } catch (AbstractMethodError e2) {
+                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreScroll", e2);
+            }
+        }
+        if (iArr2 != null) {
+            viewGroup.getLocationInWindow(iArr2);
+            iArr2[0] = iArr2[0] - i4;
+            iArr2[1] = iArr2[1] - i5;
+        }
+        return (iArr3[0] == 0 && iArr3[1] == 0) ? false : true;
+    }
+
+    public final boolean d(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
+        ViewParent e;
+        int i6;
+        int i7;
+        int[] iArr3;
+        if (this.d && (e = e(i5)) != null) {
+            if (i != 0 || i2 != 0 || i3 != 0 || i4 != 0) {
+                ViewGroup viewGroup = this.c;
+                if (iArr != null) {
+                    viewGroup.getLocationInWindow(iArr);
+                    i6 = iArr[0];
+                    i7 = iArr[1];
+                } else {
+                    i6 = 0;
+                    i7 = 0;
+                }
+                if (iArr2 == null) {
+                    int[] iArr4 = this.e;
+                    if (iArr4 == null) {
+                        iArr4 = new int[2];
+                        this.e = iArr4;
+                    }
+                    iArr4[0] = 0;
+                    iArr4[1] = 0;
+                    iArr3 = iArr4;
+                } else {
+                    iArr3 = iArr2;
+                }
+                if (e instanceof sy7) {
+                    ((sy7) e).l(viewGroup, i, i2, i3, i4, i5, iArr3);
+                } else {
+                    iArr3[0] = iArr3[0] + i3;
+                    iArr3[1] = iArr3[1] + i4;
+                    if (e instanceof ry7) {
+                        ((ry7) e).m(viewGroup, i, i2, i3, i4, i5);
+                    } else if (i5 == 0) {
+                        try {
+                            e.onNestedScroll(viewGroup, i, i2, i3, i4);
+                        } catch (AbstractMethodError e2) {
+                            Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedScroll", e2);
+                        }
+                    }
+                }
+                if (iArr != null) {
+                    viewGroup.getLocationInWindow(iArr);
+                    iArr[0] = iArr[0] - i6;
+                    iArr[1] = iArr[1] - i7;
+                }
+                return true;
+            }
+            if (iArr != null) {
+                iArr[0] = 0;
+                iArr[1] = 0;
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final ViewParent e(int i) {
+        if (i == 0) {
+            return this.a;
+        }
+        if (i != 1) {
+            return null;
+        }
+        return this.b;
+    }
+
+    public final boolean f(int i) {
+        return e(i) != null;
+    }
+
+    public final boolean g(int i, int i2) {
+        boolean onStartNestedScroll;
+        if (!f(i2)) {
+            if (this.d) {
+                View view = this.c;
+                View view2 = view;
+                for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+                    boolean z = parent instanceof ry7;
+                    if (z) {
+                        onStartNestedScroll = ((ry7) parent).n(view2, view, i, i2);
+                    } else {
+                        if (i2 == 0) {
+                            try {
+                                onStartNestedScroll = parent.onStartNestedScroll(view2, view, i);
+                            } catch (AbstractMethodError e) {
+                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onStartNestedScroll", e);
+                            }
+                        }
+                        onStartNestedScroll = false;
+                    }
+                    if (onStartNestedScroll) {
+                        if (i2 == 0) {
+                            this.a = parent;
+                        } else if (i2 == 1) {
+                            this.b = parent;
+                        }
+                        if (z) {
+                            ((ry7) parent).q(view2, view, i, i2);
+                        } else if (i2 == 0) {
+                            try {
+                                parent.onNestedScrollAccepted(view2, view, i);
+                            } catch (AbstractMethodError e2) {
+                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onNestedScrollAccepted", e2);
+                            }
+                        }
+                    } else {
+                        if (parent instanceof View) {
+                            view2 = parent;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final void h(int i) {
+        ViewParent e = e(i);
+        if (e != null) {
+            boolean z = e instanceof ry7;
+            ViewGroup viewGroup = this.c;
+            if (z) {
+                ((ry7) e).k(i, viewGroup);
+            } else if (i == 0) {
+                try {
+                    e.onStopNestedScroll(viewGroup);
+                } catch (AbstractMethodError e2) {
+                    Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onStopNestedScroll", e2);
+                }
+            }
+            if (i == 0) {
+                this.a = null;
+            } else if (i == 1) {
+                this.b = null;
+            }
+        }
     }
 }

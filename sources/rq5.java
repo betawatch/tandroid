@@ -1,35 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class rq5 {
-    public final vmc a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
-    public long l;
-    public boolean m;
+import java.util.LinkedHashMap;
 
-    public rq5(vmc vmcVar) {
-        this.a = vmcVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rq5 implements yv3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ rq5(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                int i2 = (int) (j2 - j3);
-                this.a.a(j, this.m ? 1 : 0, i2, i, null);
-            }
+    @Override // yv3
+    public final void dispose() {
+        switch (this.a) {
+            case 0:
+                sq5 sq5Var = (sq5) this.b;
+                sq5Var.c.removeCallbacks((dcc) this.c);
+                return;
+            default:
+                String str = (String) this.b;
+                jw7 jw7Var = (jw7) this.c;
+                synchronized (kw7.b) {
+                    LinkedHashMap linkedHashMap = kw7.c;
+                    kw7 kw7Var = (kw7) linkedHashMap.get(str);
+                    if (kw7Var != null) {
+                        kw7Var.a.remove(jw7Var);
+                        if (kw7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            kw7Var.stopWatching();
+                        }
+                    }
+                }
+                return;
         }
     }
 }

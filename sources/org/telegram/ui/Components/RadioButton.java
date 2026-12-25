@@ -12,7 +12,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class RadioButton extends View {
     public static Paint s;
@@ -108,7 +108,7 @@ public class RadioButton extends View {
             s.setColor(rgb);
             x.setColor(rgb);
         }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), j38.d4, 31);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v28.d4, 31);
         float f4 = (this.h / 2) - ((f + 1.0f) * cn.p);
         canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, f4, s);
         if (this.r == null) {
@@ -116,12 +116,12 @@ public class RadioButton extends View {
                 canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, f4 - cn.M(1.0f), x);
                 canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, (1.0f - f) * (f4 - cn.M(1.0f)), w);
             } else {
-                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, rl4.z(f4 - cn.M(1.0f), this.h / 4, f, this.h / 4), x);
+                canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, pl4.z(f4 - cn.M(1.0f), this.h / 4, f, this.h / 4), x);
             }
         }
         canvas.restore();
         if (this.r != null) {
-            int f5 = or2.f(Utilities.i(this.c, 1.0f, 0.0f), this.b, this.a);
+            int f5 = mr2.f(Utilities.i(this.c, 1.0f, 0.0f), this.b, this.a);
             if (this.n != f5) {
                 Drawable drawable = this.r;
                 this.n = f5;

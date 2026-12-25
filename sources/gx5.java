@@ -1,26 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class gx5 {
-    public final k8c a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public gi h;
-    public qx1 i;
-    public qx1 j;
-    public tx1 k;
-    public wx1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import android.os.IInterface;
 
-    public gx5(k8c k8cVar, int i, boolean z, boolean z2) {
-        this.a = k8cVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface gx5 extends IInterface {
+    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
 }

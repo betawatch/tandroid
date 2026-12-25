@@ -1,51 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xic extends FrameLayout implements e8c {
-    public boolean a;
-    public yg0 b;
-    public TextView c;
-    public TextView d;
+public final class xic extends View {
+    public final HashMap a;
+    public final /* synthetic */ yic b;
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.W8));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xic(yic yicVar, Activity activity) {
+        super(activity);
+        this.b = yicVar;
+        this.a = new HashMap();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(cn.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, l8c.h0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        yg0 yg0Var = this.b;
-        if (yg0Var != null) {
-            try {
-                if (yg0Var.getImageReceiver() == null || !(yg0Var.getImageReceiver().s() instanceof ox4)) {
-                    return;
+        gjc gjcVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = cn.M(64.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < gjcVar.b.size(); i5++) {
+            if (gjcVar.b.get(i5) != null && ((zic) gjcVar.b.get(i5)).c != null) {
+                String str = ((zic) gjcVar.b.get(i5)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    bool = Boolean.valueOf(d7c.y0[0].measureText(str) <= ((float) (((size - cn.M(uo6.a0 ? 18.0f : (gjcVar.isInPreviewMode() ? 11 : 50) + 4)) - (uo6.a0 ? cn.M((gjcVar.isInPreviewMode() ? 11 : 50) + 13) : cn.M(22.0f))) - ((int) Math.ceil((double) d7c.F0.measureText("00:00"))))));
+                    hashMap.put(str, bool);
                 }
-                ((ox4) yg0Var.getImageReceiver().s()).a(l8c.v0(null, l8c.W8, false));
-                yg0Var.invalidate();
-            } catch (Exception e) {
-                tk4.g(e, true);
+                int M2 = cn.M((!bool.booleanValue() ? 20 : 0) + 64);
+                if (((zic) gjcVar.b.get(i5)).c.id == 1) {
+                    M = M2;
+                }
+                if (((zic) gjcVar.b.get(i5)).c.hidden) {
+                    i3++;
+                }
+                i4 += M2;
             }
         }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((gjcVar.R.getMeasuredHeight() - gjcVar.R.getPaddingTop()) - gjcVar.R.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
     }
 }

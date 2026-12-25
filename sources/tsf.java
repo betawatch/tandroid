@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class tsf extends mvc {
-    @Override // mvc
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    @Override // mvc
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override // mvc
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+public abstract class tsf {
+    public static void a(Object obj, Object obj2) {
+        if (obj == null) {
+            pod.j("null key in entry: null=".concat(String.valueOf(obj2)));
+        } else {
+            if (obj2 != null) {
+                return;
+            }
+            pod.j(jz6.n("null value in entry: ", obj.toString(), "=null"));
+        }
     }
 }

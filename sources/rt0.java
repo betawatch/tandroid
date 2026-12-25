@@ -1,129 +1,471 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.SharedPreferences;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.util.Pair;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class rt0 extends Drawable implements q00 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final ImageReceiver d;
-    public final ImageReceiver e;
-    public final Drawable f;
-    public int h;
+public final class rt0 {
+    public static final HashMap g = new HashMap();
+    public final Context a;
+    public final int b;
+    public final long c;
+    public boolean d;
+    public boolean e;
+    public final HashSet f;
 
-    public rt0(Context context, TLRPC.User user, TLRPC.User user2) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.d = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(null);
-        this.e = imageReceiver2;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(2.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-1);
-        Drawable mutate = context.getResources().getDrawable(R.drawable.filled_location).mutate();
-        this.f = mutate;
-        int v0 = l8c.v0(null, l8c.F5, false);
-        this.h = v0;
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        le0 le0Var = new le0((h8c) null);
-        le0Var.q(user);
-        imageReceiver.T(user, le0Var, null);
-        imageReceiver.p0(cn.M(25.0f));
-        le0 le0Var2 = new le0((h8c) null);
-        le0Var2.q(user2);
-        imageReceiver2.T(user2, le0Var2, null);
-        imageReceiver2.p0(cn.M(25.0f));
-    }
-
-    @Override // q00
-    public final void a(yj9 yj9Var) {
-        this.e.o0(yj9Var);
-        this.d.o0(yj9Var);
-    }
-
-    @Override // q00
-    public final void b(ImageReceiver imageReceiver) {
-        this.d.J();
-        this.e.J();
-    }
-
-    @Override // q00
-    public final void c(ImageReceiver imageReceiver) {
-        this.d.H();
-        this.e.H();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int i = l8c.F5;
-        int v0 = l8c.v0(null, i, false);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        float M = cn.M(136.0f) / 2.0f;
-        float centerY = bounds.centerY() - cn.M(25.0f);
-        float M2 = cn.M(50.0f);
-        float M3 = cn.M(50.0f);
-        ImageReceiver imageReceiver = this.d;
-        imageReceiver.h0(bounds.centerX() - M, centerY, M2, M3);
-        imageReceiver.g(canvas);
-        float centerX = (bounds.centerX() - M) + cn.M(41.0f);
-        float M4 = cn.M(16.0f) + bounds.centerY();
-        canvas.drawCircle(centerX, M4, cn.M(14.0f), paint);
-        canvas.drawCircle(centerX, M4, cn.M(12.0f), this.c);
-        int v02 = l8c.v0(null, i, false);
-        int i2 = this.h;
-        Drawable drawable = this.f;
-        if (v02 != i2) {
-            this.h = v02;
-            drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
+    public rt0(Context context, int i, long j) {
+        HashSet hashSet = new HashSet();
+        this.f = hashSet;
+        this.a = context;
+        this.b = i;
+        this.c = j;
+        SharedPreferences sharedPreferences = context.getSharedPreferences("botlocation_" + i, 0);
+        this.d = sharedPreferences.getBoolean(j + "_requested", false);
+        boolean z = sharedPreferences.getBoolean(j + "_granted", false);
+        this.e = z;
+        if (!z || a()) {
+            return;
         }
-        drawable.setBounds((int) (centerX - cn.M(9.0f)), (int) (M4 - cn.M(9.0f)), (int) (centerX + cn.M(9.0f)), (int) (M4 + cn.M(9.0f)));
-        drawable.draw(canvas);
-        float centerX2 = bounds.centerX() - cn.M(3.33f);
-        float centerY2 = bounds.centerY() - cn.M(7.0f);
-        float M5 = cn.M(3.33f) + bounds.centerX();
-        float centerY3 = bounds.centerY();
-        Paint paint2 = this.a;
-        canvas.drawLine(centerX2, centerY2, M5, centerY3, paint2);
-        canvas.drawLine(bounds.centerX() - cn.M(3.33f), cn.M(7.0f) + bounds.centerY(), cn.M(3.33f) + bounds.centerX(), bounds.centerY(), paint2);
-        float centerY4 = bounds.centerY() - cn.M(25.0f);
-        float M6 = cn.M(50.0f);
-        float M7 = cn.M(50.0f);
-        ImageReceiver imageReceiver2 = this.e;
-        imageReceiver2.h0((bounds.centerX() + M) - cn.M(50.0f), centerY4, M6, M7);
-        imageReceiver2.g(canvas);
+        this.e = false;
+        this.d = false;
+        j();
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((Runnable) it.next()).run();
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public static void b() {
+        Context context = a.b;
+        if (context == null) {
+            return;
+        }
+        for (int i = 0; i < 4; i++) {
+            context.getSharedPreferences("botlocation_" + i, 0).edit().clear().apply();
+        }
+        g.clear();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public static rt0 d(Context context, int i, long j) {
+        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
+        HashMap hashMap = g;
+        rt0 rt0Var = (rt0) hashMap.get(pair);
+        if (rt0Var != null) {
+            return rt0Var;
+        }
+        rt0 rt0Var2 = new rt0(context, i, j);
+        hashMap.put(pair, rt0Var2);
+        return rt0Var2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public static JSONObject g(Location location) {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("available", location != null);
+            if (location == null) {
+                return jSONObject;
+            }
+            jSONObject.put("latitude", location.getLatitude());
+            jSONObject.put("longitude", location.getLongitude());
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 26) {
+                jSONObject.put("horizontal_accuracy", location.getAccuracy());
+            } else {
+                jSONObject.put("horizontal_accuracy", (Object) null);
+            }
+            jSONObject.put("altitude", location.getAltitude());
+            if (i >= 26) {
+                jSONObject.put("vertical_accuracy", location.getVerticalAccuracyMeters());
+            } else {
+                jSONObject.put("vertical_accuracy", (Object) null);
+            }
+            jSONObject.put("course", location.getBearing());
+            if (i >= 26) {
+                jSONObject.put("course_accuracy", location.getBearingAccuracyDegrees());
+            } else {
+                jSONObject.put("course_accuracy", (Object) null);
+            }
+            jSONObject.put("speed", location.getSpeed());
+            if (i >= 26) {
+                jSONObject.put("speed_accuracy", location.getSpeedAccuracyMetersPerSecond());
+                return jSONObject;
+            }
+            jSONObject.put("speed_accuracy", (Object) null);
+            return jSONObject;
+        } catch (Exception e) {
+            rk4.g(e, true);
+            return jSONObject;
+        }
+    }
+
+    public final boolean a() {
+        Activity e = e();
+        if (e != null) {
+            return e.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0 || e.checkSelfPermission("android.permission.ACCESS_FINE_LOCATION") == 0;
+        }
+        return false;
+    }
+
+    public final boolean c() {
+        return e() != null && e().getPackageManager().hasSystemFeature("android.hardware.location.gps");
+    }
+
+    public final Activity e() {
+        Activity activity = LaunchActivity.N1;
+        if (activity == null) {
+            activity = cn.X(this.a);
+        }
+        return activity == null ? cn.X(a.b) : activity;
+    }
+
+    public final boolean f() {
+        return a() && this.e;
+    }
+
+    public final void h(final tw0 tw0Var) {
+        Activity e;
+        Activity e2 = e();
+        if (e2 == null) {
+            return;
+        }
+        if (!c()) {
+            Boolean bool = Boolean.FALSE;
+            tw0Var.a(bool, bool);
+            return;
+        }
+        if (a() && (this.d || this.e)) {
+            tw0Var.a(Boolean.FALSE, Boolean.TRUE);
+            return;
+        }
+        final byte b = 1;
+        final boolean[] zArr = new boolean[1];
+        int i = this.b;
+        TLRPC.User b2 = cq7.w1(i).b2(Long.valueOf(this.c));
+        final byte b3 = 0;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, e2);
+        SpannableStringBuilder W2 = cn.W2(uo6.a0(null, null, 2131753003, lvc.r(b2), lvc.r(b2)));
+        ef efVar = alertDialog$Builder.a;
+        efVar.X = W2;
+        qt0 qt0Var = new qt0(this.a, yuc.h(i).f(), b2);
+        int i2 = d7c.F5;
+        int v0 = d7c.v0(null, i2, false);
+        efVar.f0 = qt0Var;
+        efVar.g0 = v0;
+        efVar.h0 = -1;
+        alertDialog$Builder.m(i2, null);
+        if (a() || (e = e()) == null || (e.shouldShowRequestPermissionRationale("android.permission.ACCESS_COARSE_LOCATION") && e.shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION"))) {
+            alertDialog$Builder.j(uo6.M0(2131753005, null), new we(this) { // from class: nt0
+                public final /* synthetic */ rt0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // we
+                public final void y(ef efVar2, int i3) {
+                    byte b4 = b3;
+                    tw0 tw0Var2 = tw0Var;
+                    boolean[] zArr2 = zArr;
+                    rt0 rt0Var = this.b;
+                    rt0Var.getClass();
+                    switch (b4) {
+                        case 0:
+                            zArr2[0] = true;
+                            if (!rt0Var.a()) {
+                                zif.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new x0(rt0Var, tw0Var2, (byte) 6));
+                                break;
+                            } else {
+                                rt0Var.d = true;
+                                rt0Var.e = true;
+                                rt0Var.j();
+                                Iterator it = rt0Var.f.iterator();
+                                while (it.hasNext()) {
+                                    ((Runnable) it.next()).run();
+                                }
+                                Boolean bool2 = Boolean.TRUE;
+                                tw0Var2.a(bool2, bool2);
+                                break;
+                            }
+                        default:
+                            if (!zArr2[0]) {
+                                zArr2[0] = true;
+                                rt0Var.d = true;
+                                rt0Var.e = false;
+                                rt0Var.j();
+                                Iterator it2 = rt0Var.f.iterator();
+                                while (it2.hasNext()) {
+                                    ((Runnable) it2.next()).run();
+                                }
+                                tw0Var2.a(Boolean.TRUE, Boolean.FALSE);
+                                break;
+                            }
+                            break;
+                    }
+                }
+            });
+        } else {
+            alertDialog$Builder.j(uo6.M0(2131752999, null), new eg((Object) e2, (Object) zArr, (Object) tw0Var, (byte) 5));
+        }
+        alertDialog$Builder.g(uo6.M0(2131753004, null), new we(this) { // from class: nt0
+            public final /* synthetic */ rt0 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // we
+            public final void y(ef efVar2, int i3) {
+                byte b4 = b;
+                tw0 tw0Var2 = tw0Var;
+                boolean[] zArr2 = zArr;
+                rt0 rt0Var = this.b;
+                rt0Var.getClass();
+                switch (b4) {
+                    case 0:
+                        zArr2[0] = true;
+                        if (!rt0Var.a()) {
+                            zif.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new x0(rt0Var, tw0Var2, (byte) 6));
+                            break;
+                        } else {
+                            rt0Var.d = true;
+                            rt0Var.e = true;
+                            rt0Var.j();
+                            Iterator it = rt0Var.f.iterator();
+                            while (it.hasNext()) {
+                                ((Runnable) it.next()).run();
+                            }
+                            Boolean bool2 = Boolean.TRUE;
+                            tw0Var2.a(bool2, bool2);
+                            break;
+                        }
+                    default:
+                        if (!zArr2[0]) {
+                            zArr2[0] = true;
+                            rt0Var.d = true;
+                            rt0Var.e = false;
+                            rt0Var.j();
+                            Iterator it2 = rt0Var.f.iterator();
+                            while (it2.hasNext()) {
+                                ((Runnable) it2.next()).run();
+                            }
+                            tw0Var2.a(Boolean.TRUE, Boolean.FALSE);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        alertDialog$Builder.i(new yg(this, zArr, tw0Var, (byte) 3));
+        alertDialog$Builder.o();
+    }
+
+    public final void i(cxc cxcVar) {
+        JSONObject jSONObject = new JSONObject();
+        if (!this.e || !a() || !c()) {
+            try {
+                jSONObject.put("available", false);
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
+            cxcVar.a(jSONObject);
+            return;
+        }
+        LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
+        List<String> providers = locationManager.getProviders(true);
+        Location location = null;
+        for (int size = providers.size() - 1; size >= 0; size--) {
+            location = locationManager.getLastKnownLocation(providers.get(size));
+            if (location != null) {
+                break;
+            }
+        }
+        if (location != null) {
+            cxcVar.a(g(location));
+            return;
+        }
+        if (locationManager.isProviderEnabled("gps")) {
+            try {
+                pt0 pt0Var = new pt0(this, locationManager, new LocationListener[]{pt0Var}, cxcVar);
+                locationManager.requestLocationUpdates("gps", 1L, 0.0f, pt0Var);
+                return;
+            } catch (Exception e2) {
+                rk4.g(e2, true);
+                cxcVar.a(g(null));
+                return;
+            }
+        }
+        Context context = LaunchActivity.N1;
+        if (context == null) {
+            context = a.b;
+        }
+        if (context != null) {
+            try {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                int i = d7c.F5;
+                alertDialog$Builder.l(R.raw.permission_request_location, 72, d7c.v0(null, i, false), null);
+                alertDialog$Builder.m(i, null);
+                alertDialog$Builder.a.X = uo6.M0(2131749189, null);
+                alertDialog$Builder.j(uo6.M0(2131751083, null), new li(context, (byte) 2));
+                alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+                alertDialog$Builder.o();
+            } catch (Exception e3) {
+                rk4.g(e3, true);
+            }
+        }
+        cxcVar.a(g(null));
+    }
+
+    public final void j() {
+        SharedPreferences.Editor edit = this.a.getSharedPreferences("botlocation_" + this.b, 0).edit();
+        StringBuilder sb = new StringBuilder();
+        long j = this.c;
+        edit.putBoolean(jz6.q(sb, j, "_granted"), this.e);
+        edit.putBoolean(j + "_requested", this.d);
+        edit.apply();
+    }
+
+    public final void k(boolean z, final x39 x39Var) {
+        final byte b = 1;
+        this.d = true;
+        if (!z || a()) {
+            this.e = z;
+            Iterator it = this.f.iterator();
+            while (it.hasNext()) {
+                ((Runnable) it.next()).run();
+            }
+            if (x39Var != null) {
+                x39Var.run();
+            }
+        } else {
+            Activity e = e();
+            if (e == null) {
+                return;
+            }
+            int i = this.b;
+            TLRPC.User b2 = cq7.w1(i).b2(Long.valueOf(this.c));
+            final byte b3 = 0;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, e());
+            SpannableStringBuilder W2 = cn.W2(uo6.a0(null, null, 2131753003, lvc.r(b2), lvc.r(b2)));
+            ef efVar = alertDialog$Builder.a;
+            efVar.X = W2;
+            qt0 qt0Var = new qt0(this.a, yuc.h(i).f(), b2);
+            int i2 = d7c.F5;
+            int v0 = d7c.v0(null, i2, false);
+            efVar.f0 = qt0Var;
+            efVar.g0 = v0;
+            efVar.h0 = -1;
+            alertDialog$Builder.m(i2, null);
+            Activity e2 = e();
+            if (e2 == null || (e2.shouldShowRequestPermissionRationale("android.permission.ACCESS_COARSE_LOCATION") && e2.shouldShowRequestPermissionRationale("android.permission.ACCESS_FINE_LOCATION"))) {
+                alertDialog$Builder.j(uo6.M0(2131753005, null), new we(this) { // from class: ot0
+                    public final /* synthetic */ rt0 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // we
+                    public final void y(ef efVar2, int i3) {
+                        byte b4 = b3;
+                        x39 x39Var2 = x39Var;
+                        rt0 rt0Var = this.b;
+                        switch (b4) {
+                            case 0:
+                                if (!rt0Var.a()) {
+                                    zif.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new x0(rt0Var, x39Var2, (byte) 7));
+                                    break;
+                                } else {
+                                    rt0Var.d = true;
+                                    rt0Var.e = true;
+                                    rt0Var.j();
+                                    Iterator it2 = rt0Var.f.iterator();
+                                    while (it2.hasNext()) {
+                                        ((Runnable) it2.next()).run();
+                                    }
+                                    break;
+                                }
+                            default:
+                                rt0Var.d = true;
+                                rt0Var.e = false;
+                                rt0Var.j();
+                                Iterator it3 = rt0Var.f.iterator();
+                                while (it3.hasNext()) {
+                                    ((Runnable) it3.next()).run();
+                                }
+                                if (x39Var2 != null) {
+                                    x39Var2.run();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+            } else {
+                alertDialog$Builder.j(uo6.M0(2131752999, null), new kg(e, b));
+            }
+            alertDialog$Builder.g(uo6.M0(2131753004, null), new we(this) { // from class: ot0
+                public final /* synthetic */ rt0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // we
+                public final void y(ef efVar2, int i3) {
+                    byte b4 = b;
+                    x39 x39Var2 = x39Var;
+                    rt0 rt0Var = this.b;
+                    switch (b4) {
+                        case 0:
+                            if (!rt0Var.a()) {
+                                zif.e(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new x0(rt0Var, x39Var2, (byte) 7));
+                                break;
+                            } else {
+                                rt0Var.d = true;
+                                rt0Var.e = true;
+                                rt0Var.j();
+                                Iterator it2 = rt0Var.f.iterator();
+                                while (it2.hasNext()) {
+                                    ((Runnable) it2.next()).run();
+                                }
+                                break;
+                            }
+                        default:
+                            rt0Var.d = true;
+                            rt0Var.e = false;
+                            rt0Var.j();
+                            Iterator it3 = rt0Var.f.iterator();
+                            while (it3.hasNext()) {
+                                ((Runnable) it3.next()).run();
+                            }
+                            if (x39Var2 != null) {
+                                x39Var2.run();
+                                break;
+                            }
+                            break;
+                    }
+                }
+            });
+            alertDialog$Builder.o();
+        }
+        j();
     }
 }

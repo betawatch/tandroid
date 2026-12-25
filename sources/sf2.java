@@ -1,64 +1,18 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sf2 extends ImageReceiver {
-    public final /* synthetic */ byte Q1 = 0;
-    public final /* synthetic */ eg2 R1;
+public final class sf2 extends aga {
+    public final /* synthetic */ dg2 H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sf2(eg2 eg2Var) {
-        super(null);
-        this.R1 = eg2Var;
+    public sf2(dg2 dg2Var, dg2 dg2Var2) {
+        super(dg2Var2);
+        this.H = dg2Var;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver, zn
-    public final void invalidate() {
-        switch (this.Q1) {
-            case 0:
-                super.invalidate();
-                eg2 eg2Var = this.R1;
-                if (eg2Var.F9 || eg2Var.f7 || eg2Var.n2() || eg2Var.m2()) {
-                    eg2Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.ImageReceiver
-    public final void r0(int[] iArr) {
-        ny8 ny8Var;
-        switch (this.Q1) {
-            case 1:
-                super.r0(iArr);
-                eg2 eg2Var = this.R1;
-                int[] iArr2 = eg2Var.W0;
-                iArr2[0] = iArr[0];
-                iArr2[1] = iArr[1];
-                int M = cn.M(6.0f);
-                iArr2[3] = M;
-                iArr2[2] = M;
-                kg2 kg2Var = eg2Var.A2;
-                if (kg2Var != null && (ny8Var = kg2Var.m) != null) {
-                    ny8Var.b.r0(iArr2);
-                    break;
-                }
-                break;
-            default:
-                super.r0(iArr);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sf2(eg2 eg2Var, eg2 eg2Var2) {
-        super(eg2Var2);
-        this.R1 = eg2Var;
+    @Override // aga
+    public final void d(csc cscVar) {
+        this.H.F3(cscVar);
     }
 }

@@ -1,16 +1,21 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class k8e {
-    public static final a8e a = new a8e();
-    public static final a8e b;
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
 
-    static {
-        a8e a8eVar = null;
-        try {
-            a8eVar = (a8e) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class k8e extends ClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            return super.loadClass(str, z);
         }
-        b = a8eVar;
+        if (!Log.isLoggable("CloudMessengerCompat", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("CloudMessengerCompat", 3))) {
+            return qee.class;
+        }
+        Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+        return qee.class;
     }
 }

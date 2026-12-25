@@ -1,97 +1,228 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_messages_searchCustomEmoji;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class fa1 {
-    public final long a;
-    public HashMap b;
-    public HashMap c;
-    public HashMap d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class fa1 {
+    public final boolean a;
+    public long k;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public ArrayList b = new ArrayList();
+    public final LongSparseArray c = new LongSparseArray();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final HashSet i = new HashSet();
+    public final HashSet j = new HashSet();
+    public final HashSet l = new HashSet();
 
-    public fa1() {
-        this(240000);
+    public fa1(boolean z) {
+        this.a = z;
     }
 
-    public final void a(Pair pair, Object obj) {
-        if (j(pair.second)) {
-            HashMap hashMap = this.b;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.b = hashMap;
+    public final void a(int i, boolean z) {
+        if (this.a) {
+            if (!z) {
+                if (i == 0) {
+                    this.m = false;
+                    return;
+                }
+                if (i == 1) {
+                    this.n = false;
+                    return;
+                }
+                if (i == 2) {
+                    this.o = false;
+                    return;
+                } else if (i == 3) {
+                    this.p = false;
+                    return;
+                } else {
+                    if (i == 4) {
+                        this.q = false;
+                        return;
+                    }
+                    return;
+                }
             }
-            hashMap.put(pair, obj);
-        }
-    }
-
-    public boolean b(Object obj) {
-        return false;
-    }
-
-    public final void c(int i, Object obj, kyc kycVar) {
-        Pair pair = new Pair(Integer.valueOf(i), obj);
-        HashMap hashMap = this.c;
-        byte b = 9;
-        if (hashMap != null && hashMap.get(pair) != null) {
-            cn.g3(new ky0(this, pair, kycVar, b));
-            return;
-        }
-        HashMap hashMap2 = this.b;
-        Object obj2 = hashMap2 == null ? null : hashMap2.get(pair);
-        if (obj2 != null && !i(pair)) {
-            kycVar.a(obj2);
-        } else {
-            cn.g3(new ky0(this, pair, kycVar, b));
-            e(i, obj, new e((Object) this, (Object) pair, obj, i, (byte) 4));
-        }
-    }
-
-    public final void d(int i, Integer num) {
-        if (this.d != null) {
-            Pair pair = new Pair(Integer.valueOf(i), num);
-            this.d.remove(pair);
-            if (this instanceof op7) {
-                h(pair.hashCode(), 0L);
+            ArrayList arrayList = this.d;
+            if (i == 0) {
+                this.m = b(i, arrayList);
+                return;
+            }
+            if (i == 1) {
+                this.n = b(i, arrayList);
+                return;
+            }
+            if (i == 2) {
+                this.o = b(i, this.e);
+                return;
+            }
+            if (i == 3) {
+                this.p = b(i, this.f);
+            } else if (i == 4) {
+                this.q = b(i, this.g);
+            } else if (i == 7) {
+                b(i, this.h);
             }
         }
     }
 
-    public void e(int i, Object obj, dyc dycVar) {
-        ((e) dycVar).a(0L, null);
-    }
-
-    public void f(int i, Object obj, long j, ea1 ea1Var) {
-        TLMethod_messages_searchCustomEmoji tLMethod_messages_searchCustomEmoji = new TLMethod_messages_searchCustomEmoji();
-        tLMethod_messages_searchCustomEmoji.emoticon = (String) obj;
-        tLMethod_messages_searchCustomEmoji.hash = j;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_searchCustomEmoji, new lp7(ea1Var, (byte) 3));
-    }
-
-    public final boolean i(Pair pair) {
-        HashMap hashMap = this.d;
-        Long l = hashMap != null ? (Long) hashMap.get(pair) : null;
-        if ((this instanceof op7) && l == null) {
-            int hashCode = pair.hashCode();
-            l = Long.valueOf(((op7) this).e.d4.getLong("effects_last_" + hashCode, 0L));
+    public final boolean b(int i, ArrayList arrayList) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (((ea1) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
+                return false;
+            }
         }
-        return l == null || System.currentTimeMillis() - l.longValue() >= this.a;
-    }
-
-    public boolean j(Object obj) {
         return true;
     }
 
-    public fa1(int i) {
-        this.a = i;
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        HashSet hashSet = this.i;
+        hashSet.clear();
+        HashSet hashSet2 = this.j;
+        Iterator it = hashSet2.iterator();
+        while (it.hasNext()) {
+            long j = ((ea1) it.next()).b;
+            if (j != 0) {
+                hashSet.add(Long.valueOf(j));
+            }
+        }
+        HashSet hashSet3 = this.l;
+        hashSet3.clear();
+        Iterator it2 = hashSet.iterator();
+        while (it2.hasNext()) {
+            u91 u91Var = (u91) this.c.get(((Long) it2.next()).longValue());
+            if (u91Var != null) {
+                SparseArray sparseArray = u91Var.d;
+                int i = 0;
+                while (true) {
+                    if (i >= sparseArray.size()) {
+                        hashSet3.add(Long.valueOf(u91Var.a));
+                        break;
+                    }
+                    ArrayList arrayList = ((v91) sparseArray.valueAt(i)).b;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!hashSet2.contains((ea1) obj)) {
+                            break;
+                        }
+                    }
+                    i++;
+                }
+            }
+        }
     }
 
-    public void h(int i, long j) {
+    public final void d() {
+        this.k = 0L;
+        this.j.clear();
+        this.l.clear();
     }
 
-    public void g(int i, Object obj, Object obj2) {
+    public final ArrayList e(int i) {
+        if (i == 0 || i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.e;
+        }
+        if (i == 3) {
+            return this.f;
+        }
+        if (i == 4) {
+            return this.g;
+        }
+        if (i == 7) {
+            return this.h;
+        }
+        return null;
+    }
+
+    public final long f(int i) {
+        if (i == 0) {
+            return this.r;
+        }
+        if (i == 1) {
+            return this.s;
+        }
+        if (i == 2) {
+            return this.t;
+        }
+        if (i == 3) {
+            return this.u;
+        }
+        if (i == 4) {
+            return this.v;
+        }
+        return -1L;
+    }
+
+    public final void g(ea1 ea1Var, boolean z) {
+        long j = ea1Var.c;
+        if (!z) {
+            j = -j;
+        }
+        byte b = ea1Var.d;
+        if (b == 0) {
+            this.r += j;
+            return;
+        }
+        if (b == 1) {
+            this.s += j;
+            return;
+        }
+        if (b == 2) {
+            this.t += j;
+        } else if (b == 3) {
+            this.u += j;
+        } else if (b == 4) {
+            this.v += j;
+        }
+    }
+
+    public final boolean h() {
+        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
+            return this.a || this.b.isEmpty();
+        }
+        return false;
+    }
+
+    public final void i(ea1 ea1Var) {
+        HashSet hashSet = this.j;
+        if (hashSet.contains(ea1Var)) {
+            hashSet.remove(ea1Var);
+            g(ea1Var, false);
+            this.k -= ea1Var.c;
+            a(ea1Var.d, false);
+        } else {
+            hashSet.add(ea1Var);
+            g(ea1Var, true);
+            this.k += ea1Var.c;
+            a(ea1Var.d, true);
+        }
+        c();
     }
 }

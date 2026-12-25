@@ -1,130 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class tdc {
-    public long a;
-    public boolean b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final byte e;
-    public boolean f;
-    public float g;
-    public float h;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public tdc(int i) {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = i;
-        for (int i2 = 0; i2 < i; i2++) {
-            this.d.add(new sdc());
-        }
-    }
-
-    public final void a(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        sdc sdcVar;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            sdc sdcVar2 = (sdc) arrayList.get(i2);
-            paint.setAlpha((int) (sdcVar2.f * 255.0f * f2));
-            canvas.drawPoint(sdcVar2.a, sdcVar2.b, paint);
-        }
-        double d = (f - 90.0f) * 0.017453292519943295d;
-        double sin = Math.sin(d);
-        double d2 = -Math.cos(d);
-        double width = rectF.width() / 2.0f;
-        float centerX = (float) (((-d2) * width) + rectF.centerX());
-        float centerY = (float) ((width * sin) + rectF.centerY());
-        ArrayList arrayList2 = this.d;
-        boolean z = true;
-        int j = Utilities.j(arrayList2.size() / 12, 3, 1);
-        int i3 = 0;
-        while (i3 < j) {
-            if (arrayList2.isEmpty()) {
-                sdcVar = new sdc();
-            } else {
-                sdcVar = (sdc) arrayList2.get(i);
-                arrayList2.remove(i);
-            }
-            if (this.b && this.f) {
-                float f3 = (i3 + 1) / j;
-                sdcVar.a = cn.V1(this.g, centerX, f3);
-                sdcVar.b = cn.V1(this.h, centerY, f3);
-            } else {
-                sdcVar.a = centerX;
-                sdcVar.b = centerY;
-            }
-            SecureRandom secureRandom = Utilities.b;
-            double d3 = sin;
-            double nextInt = (secureRandom.nextInt(j38.V1) - 70) * 0.017453292519943295d;
-            if (nextInt < 0.0d) {
-                nextInt += 6.283185307179586d;
-            }
-            sdcVar.c = (float) ((Math.cos(nextInt) * d3) - (Math.sin(nextInt) * d2));
-            double sin2 = Math.sin(nextInt) * d3;
-            double d4 = nextInt;
-            sdc sdcVar3 = sdcVar;
-            sdcVar3.d = (float) j19.d(d4, d2, sin2);
-            sdcVar3.f = 1.0f;
-            sdcVar3.h = 0.0f;
-            if (this.b) {
-                sdcVar3.g = secureRandom.nextInt(j38.d3) + 600;
-                sdcVar3.e = (secureRandom.nextFloat() * 20.0f) + 30.0f;
-            } else {
-                sdcVar3.g = secureRandom.nextInt(100) + 400;
-                sdcVar3.e = (secureRandom.nextFloat() * 4.0f) + 20.0f;
-            }
-            arrayList.add(sdcVar3);
-            i3++;
-            sin = d3;
-            i = 0;
-            z = true;
-        }
-        this.f = z;
-        this.g = centerX;
-        this.h = centerY;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long min = Math.min(20L, elapsedRealtime - this.a);
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            sdc sdcVar4 = (sdc) arrayList.get(i4);
-            float f4 = sdcVar4.h;
-            float f5 = sdcVar4.g;
-            if (f4 >= f5) {
-                if (arrayList2.size() < this.e) {
-                    arrayList2.add(sdcVar4);
-                }
-                arrayList.remove(i4);
-                i4--;
-                size2--;
-            } else {
-                sdcVar4.f = 1.0f - cn.F.getInterpolation(f4 / f5);
-                float f6 = sdcVar4.a;
-                float f7 = sdcVar4.c;
-                float f8 = sdcVar4.e;
-                float f9 = min;
-                sdcVar4.a = yz6.b(f7 * f8, f9, 200.0f, f6);
-                sdcVar4.b = (((sdcVar4.d * f8) * f9) / 200.0f) + sdcVar4.b;
-                sdcVar4.h += f9;
-            }
-            i4++;
-        }
-        this.a = elapsedRealtime;
-    }
-
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public enum tdc extends hgc {
     public tdc() {
-        this(40);
+        super("RcdataLessthanSign", 10);
+    }
+
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        if (mn1Var.m('/')) {
+            rdcVar.e();
+            rdcVar.a(hgc.w);
+            return;
+        }
+        if (mn1Var.o() && rdcVar.o != null) {
+            String str = "</" + rdcVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (mn1Var.p(lowerCase) <= -1 && mn1Var.p(upperCase) <= -1) {
+                mdc d = rdcVar.d(false);
+                String str2 = rdcVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                rdcVar.i = d;
+                rdcVar.k();
+                mn1Var.q();
+                rdcVar.c = hgc.a;
+                return;
+            }
+        }
+        rdcVar.h("<");
+        rdcVar.c = hgc.c;
     }
 }

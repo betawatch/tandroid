@@ -1,27 +1,11 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface h86 extends i23 {
-    nl2 attachChild(ql2 ql2Var);
-
-    void cancel(CancellationException cancellationException);
-
-    CancellationException getCancellationException();
-
-    tqa getChildren();
-
-    aw3 invokeOnCompletion(c15 c15Var);
-
-    aw3 invokeOnCompletion(boolean z, boolean z2, c15 c15Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(x13 x13Var);
-
-    boolean start();
+public final /* synthetic */ class h86 extends a25 implements a15 {
+    @Override // a15
+    public final Object invoke(Object obj) {
+        ((i86) this.receiver).l((Throwable) obj);
+        return etc.a;
+    }
 }

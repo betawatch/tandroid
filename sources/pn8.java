@@ -1,49 +1,174 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class pn8 extends ok9 {
-    public static final String c;
-    public final float b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class pn8 extends j5b {
+    public int a0;
+    public boolean b0;
+    public final /* synthetic */ rn8 c0;
 
-    static {
-        String str = ayc.a;
-        c = "1";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pn8(rn8 rn8Var, Context context) {
+        super(context, null);
+        this.c0 = rn8Var;
     }
 
-    public pn8(float f) {
-        alf.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
-        this.b = f;
-    }
-
-    @Override // ok9
-    public final boolean b() {
-        return this.b != -1.0f;
-    }
-
-    @Override // ok9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ok9.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof pn8) {
-            return this.b == ((pn8) obj).b;
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0089  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b5  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00c1  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00cb  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00a5  */
+    @Override // j5b, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        e14 e14Var;
+        int measuredHeight;
+        int measuredHeight2;
+        int i11 = this.a0;
+        int i12 = i3 - i;
+        rn8 rn8Var = this.c0;
+        if (i11 != i12) {
+            this.a0 = i12;
+            o8 o8Var = rn8Var.O;
+            if (o8Var != null && o8Var.isShowing()) {
+                rn8Var.O.d(true);
+            }
         }
-        return false;
+        int childCount = getChildCount();
+        int emojiPadding = (cn.M(20.0f) < 0 || cn.E || cn.S1()) ? 0 : rn8Var.S.getEmojiPadding();
+        setBottomClip(emojiPadding);
+        for (int i13 = 0; i13 < childCount; i13++) {
+            View childAt = getChildAt(i13);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                int i14 = layoutParams.gravity;
+                if (i14 == -1) {
+                    i14 = 51;
+                }
+                int i15 = i14 & v28.w1;
+                int i16 = i14 & 7;
+                if (i16 == 1) {
+                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i16 != 5) {
+                    i7 = getPaddingLeft() + layoutParams.leftMargin;
+                    if (i15 == 16) {
+                        if (i15 == 48) {
+                            i10 = layoutParams.topMargin + getPaddingTop();
+                        } else if (i15 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = ((i4 - emojiPadding) - i2) - measuredHeight3;
+                            i9 = layoutParams.bottomMargin;
+                        }
+                        e14Var = rn8Var.S;
+                        if (e14Var != null && e14Var.n(childAt)) {
+                            if (cn.S1()) {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            } else {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            }
+                            i10 = measuredHeight - measuredHeight2;
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                    } else {
+                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    e14Var = rn8Var.S;
+                    if (e14Var != null) {
+                        if (cn.S1()) {
+                        }
+                        i10 = measuredHeight - measuredHeight2;
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                } else {
+                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
+                    i6 = getPaddingRight();
+                }
+                i7 = i5 - i6;
+                if (i15 == 16) {
+                }
+                i10 = i8 - i9;
+                e14Var = rn8Var.S;
+                if (e14Var != null) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+            }
+        }
+        K();
     }
 
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        pn8 pn8Var;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = cn.M(20.0f);
+        int i4 = 0;
+        rn8 rn8Var = this.c0;
+        if (M < 0) {
+            this.b0 = true;
+            rn8Var.S.k();
+            this.b0 = false;
+        } else if (!cn.E) {
+            size2 -= rn8Var.S.getEmojiPadding();
+            i2 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
+        }
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                e14 e14Var = rn8Var.S;
+                if (e14Var == null || !e14Var.n(childAt)) {
+                    pn8Var = this;
+                    i3 = i;
+                    pn8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = pn8Var;
+                    i = i3;
+                } else if (!cn.E && !cn.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
+                } else if (cn.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(cn.M(cn.S1() ? 200.0f : 320.0f), this.getPaddingTop() + (size2 - cn.m)), TLObject.FLAG_30));
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - cn.m), TLObject.FLAG_30));
+                }
+            }
+            pn8Var = this;
+            i3 = i;
+            i4++;
+            this = pn8Var;
+            i = i3;
+        }
     }
 
-    public pn8() {
-        this.b = -1.0f;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.b0) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -1,35 +1,27 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class esa {
-    public static final esa b = new esa(new HashSet());
-    public static final String c;
-    public final n16 a;
+    public static final esa a;
+    public static final esa b;
+    public static final /* synthetic */ esa[] c;
 
     static {
-        String str = ayc.a;
-        c = "0";
+        esa esaVar = new esa("CRASHLYTICS", 0);
+        a = esaVar;
+        esa esaVar2 = new esa("PERFORMANCE", 1);
+        b = esaVar2;
+        c = new esa[]{esaVar, esaVar2, new esa("MATT_SAYS_HI", 2)};
     }
 
-    public esa(HashSet hashSet) {
-        this.a = n16.q(hashSet);
+    public static esa valueOf(String str) {
+        return (esa) Enum.valueOf(esa.class, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof esa) {
-            return this.a.equals(((esa) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    public static esa[] values() {
+        return (esa[]) c.clone();
     }
 }

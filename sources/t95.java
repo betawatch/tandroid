@@ -1,23 +1,7 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface t95 {
-    void b();
-
-    void c(n95 n95Var, u95 u95Var, long j);
-
-    void d(u95 u95Var);
-
-    void e(Executor executor, sj3 sj3Var);
-
-    void f(bb7 bb7Var);
-
-    void flush();
-
-    void g(r95 r95Var);
-
-    void release();
+    void a(long j);
 }

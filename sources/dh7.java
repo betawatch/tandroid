@@ -1,62 +1,194 @@
 // default package
 
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class dh7 {
-    public static void a(TLRPC.Message message, TLRPC.TL_message tL_message) {
-        tL_message.voiceTranscription = message.voiceTranscription;
-        tL_message.voiceTranscriptionOpen = message.voiceTranscriptionOpen;
-        tL_message.voiceTranscriptionFinal = message.voiceTranscriptionFinal;
-        tL_message.voiceTranscriptionForce = message.voiceTranscriptionForce;
-        tL_message.voiceTranscriptionRated = message.voiceTranscriptionRated;
-        tL_message.voiceTranscriptionId = message.voiceTranscriptionId;
-        tL_message.voiceTranscriptionLocal = message.voiceTranscriptionLocal;
-        tL_message.voiceTranscriptionWords = message.voiceTranscriptionWords;
-        tL_message.voiceTranscriptionExpanded = message.voiceTranscriptionExpanded;
-        tL_message.premiumEffectWasPlayed = message.premiumEffectWasPlayed;
-        tL_message.originalLanguage = message.originalLanguage;
-        tL_message.videoSpeechLanguage = message.videoSpeechLanguage;
-        tL_message.translatedToLanguage = message.translatedToLanguage;
-        tL_message.translatedPoll = message.translatedPoll;
-        tL_message.translatedText = message.translatedText;
-        tL_message.translatedRichMessage = message.translatedRichMessage;
-        tL_message.errorAllowedPriceStars = message.errorAllowedPriceStars;
-        tL_message.errorNewPriceStars = message.errorNewPriceStars;
-        tL_message.translatedVoiceTranscription = message.translatedVoiceTranscription;
-        tL_message.summarizedOpen = message.summarizedOpen;
-        tL_message.summaryText = message.summaryText;
-        tL_message.translatedSummaryText = message.translatedSummaryText;
-        tL_message.translatedSummaryLanguage = message.translatedSummaryLanguage;
+    public static final char[] a;
+
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public static void b(TLRPC.Message message, NativeByteBuffer nativeByteBuffer) {
-        if (nativeByteBuffer == null) {
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
+        }
+    }
+
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
             return;
         }
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 1) {
-            new ch7(message).readParams(nativeByteBuffer, true);
-        } else {
-            jr4.h(dg9.m(readInt32, "can't read params version = "));
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
         }
+        sb.append('\n');
+        a(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            o81 o81Var = o81.c;
+            sb.append(cof.a(new o81(((String) obj).getBytes(i46.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof o81) {
+            sb.append(": \"");
+            sb.append(cof.a((o81) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof f45) {
+            sb.append(" {");
+            c((f45) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i3 = i + 2;
+        b(sb, i3, "key", entry.getKey());
+        b(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
     }
 
-    public static NativeByteBuffer c(TLRPC.Message message) {
-        TLRPC.MessageAction messageAction = message.action;
-        if (!((messageAction instanceof TLRPC.TL_messageActionGramTransfer) && ((TLRPC.TL_messageActionGramTransfer) messageAction).comment_encrypted_preparing) && message.voiceTranscription == null && message.translatedVoiceTranscription == null && !message.voiceTranscriptionOpen && !message.summarizedOpen && message.summaryText == null && message.translatedSummaryLanguage == null && message.translatedSummaryText == null && !message.voiceTranscriptionFinal && !message.voiceTranscriptionRated && !message.voiceTranscriptionForce && message.voiceTranscriptionId == 0 && !message.voiceTranscriptionLocal && message.voiceTranscriptionWords == null && !message.voiceTranscriptionExpanded && !message.premiumEffectWasPlayed && message.originalLanguage == null && message.videoSpeechLanguage == null && message.translatedToLanguage == null && message.translatedPoll == null && message.translatedText == null && message.translatedRichMessage == null && message.errorAllowedPriceStars == 0 && message.errorNewPriceStars == 0) {
-            return null;
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
+    
+        r13 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
+    
+        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
+    
+        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(f45 f45Var, StringBuilder sb, int i) {
+        int i2;
+        boolean booleanValue;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = f45Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
         }
-        ch7 ch7Var = new ch7(message);
-        try {
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(ch7Var.getObjectSize());
-            ch7Var.serializeToStream(nativeByteBuffer);
-            return nativeByteBuffer;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                b(sb, i, yw2.n(4, 0, substring), f45.e(method2, f45Var, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                b(sb, i, yw2.n(3, 0, substring), f45.e(method, f45Var, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object e = f45.e(method4, f45Var, new Object[0]);
+                    if (method5 == null) {
+                        booleanValue = true;
+                        if (e instanceof Boolean) {
+                            equals = !((Boolean) e).booleanValue();
+                        } else if (!(e instanceof Integer)) {
+                            if (!(e instanceof Float)) {
+                                if (!(e instanceof Double)) {
+                                    equals = e instanceof String ? e.equals("") : e instanceof o81 ? e.equals(o81.c) : !(e instanceof p3) ? false : false;
+                                }
+                            }
+                        }
+                        if (equals) {
+                            booleanValue = false;
+                        }
+                    } else {
+                        booleanValue = ((Boolean) f45.e(method5, f45Var, new Object[0])).booleanValue();
+                    }
+                    if (booleanValue) {
+                        b(sb, i, substring, e);
+                    }
+                }
+            }
+            i2 = 3;
+        }
+        rtc rtcVar = f45Var.unknownFields;
+        if (rtcVar != null) {
+            for (int i4 = 0; i4 < rtcVar.a; i4++) {
+                b(sb, i, String.valueOf(rtcVar.b[i4] >>> 3), rtcVar.c[i4]);
+            }
         }
     }
 }

@@ -1,56 +1,76 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class iy8 extends ay8 {
-    public final fi7 b;
-    public final RadialProgress2 c;
+public final class iy8 extends dg2 {
+    private final Path Ke;
+    public final Paint Le;
+    public final /* synthetic */ byte[] Me;
+    public final /* synthetic */ int Ne;
+    public final /* synthetic */ int Oe;
+    public final /* synthetic */ ky8 Pe;
 
-    public iy8(fi7 fi7Var) {
-        this.b = fi7Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document I0 = fi7Var.I0();
-        if (fi7.i3(I0)) {
-            TLRPC.PhotoSize y = ok4.y(I0.thumbs, cn.M(22.0f), true, null, false);
-            radialProgress2.i(ok4.y(I0.thumbs, cn.M(44.0f), true, y, true), y, I0, fi7Var);
-        } else {
-            String u0 = fi7.u0(I0, true);
-            if (TextUtils.isEmpty(u0)) {
-                radialProgress2.h(null, null, null);
-            } else {
-                radialProgress2.g(u0);
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iy8(ky8 ky8Var, Context context, int i, z6c z6cVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, z6cVar);
+        this.Pe = ky8Var;
+        this.Me = bArr;
+        this.Ne = i2;
+        this.Oe = i3;
+        this.Ke = new Path();
+        this.Le = new Paint(1);
+    }
+
+    @Override // dg2
+    public final void k1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        this.a5 = (-cn.M(7.0f)) * this.Pe.H;
+        super.k1(canvas);
+    }
+
+    @Override // dg2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int b2 = b2(this.Me);
+        float a2 = a2(b2);
+        float Z1 = Z1(b2);
+        RectF rectF = cn.P;
+        rectF.set(getPollButtonsLeft(), a2, getPollButtonsRight(), Z1);
+        float f = rectF.top;
+        float M = cn.M(3.0f);
+        ky8 ky8Var = this.Pe;
+        rectF.top = cn.V1(M, ky8Var.Z ? -cn.M(3.0f) : 0.0f, ky8Var.H) + f;
+        float f2 = rectF.bottom;
+        boolean z = ky8Var.Z;
+        float M2 = cn.M(3.0f);
+        if (!z) {
+            M2 = cn.V1(M2, 0.0f, ky8Var.H);
         }
-        radialProgress2.f(l8c.Te, l8c.Ue, l8c.fd, l8c.gd);
+        rectF.bottom = f2 + M2;
+        this.Ke.rewind();
+        this.Ke.addRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Le;
+        paint.setColor(0);
+        paint.setShadowLayer(cn.M(2.0f), 0.0f, cn.M(0.66f), d7c.q1(ky8Var.H * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), paint);
+        canvas.clipPath(this.Ke);
+        e1(canvas);
+        canvas.restore();
     }
 
-    @Override // ay8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.l(view);
-        radialProgress2.d();
-        radialProgress2.setIcon(0, false, false);
+    @Override // dg2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.Ne, this.Oe);
     }
 
-    @Override // ay8
-    public final void b() {
-        super.b();
-        this.c.e();
-    }
-
-    @Override // ay8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.o(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    @Override // dg2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

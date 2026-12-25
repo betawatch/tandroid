@@ -3,41 +3,27 @@
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class a63 extends c4 {
-    public static final Parcelable.Creator<a63> CREATOR = new g61((byte) 11);
+    public static final Parcelable.Creator<a63> CREATOR = new e61((byte) 12);
     public final String a;
     public final Bundle b;
-    public final Bundle c;
-    public final String d;
-    public final String e;
-    public final ResultReceiver f;
 
-    public a63(String str, Bundle bundle, Bundle bundle2, String str2, String str3, ResultReceiver resultReceiver) {
+    public a63(String str, Bundle bundle) {
         str.getClass();
         bundle.getClass();
-        bundle2.getClass();
         this.a = str;
         this.b = bundle;
-        this.c = bundle2;
-        this.d = str2;
-        this.e = str3;
-        this.f = resultReceiver;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 1, this.a);
-        umf.b(parcel, 2, this.b);
-        umf.b(parcel, 3, this.c);
-        umf.l(parcel, 4, this.d);
-        umf.l(parcel, 5, this.e);
-        umf.k(parcel, 6, this.f, i);
-        umf.s(parcel, r);
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 1, this.a);
+        nlf.b(parcel, 2, this.b);
+        nlf.s(parcel, r);
     }
 }

@@ -1,46 +1,73 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public enum lf6 {
-    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754190, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754186, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754192, false),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754188, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754187, true),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754189, true);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class lf6 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public ComponentName f;
-
-    lf6(String str, int i, int i2, int i3, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public lf6(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new tc1();
+                this.a = cls.getName();
+                break;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                break;
+        }
     }
 
-    public final ComponentName a(Context context) {
-        ComponentName componentName = this.f;
-        if (componentName != null) {
-            return componentName;
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
         }
-        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
-        this.f = componentName2;
-        return componentName2;
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((d39) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((tc1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public lf6(String str, ef9 ef9Var, a15 a15Var, q23 q23Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public lf6(int[] iArr, d39 d39Var) {
+        this.b = iArr;
+        this.a = d39Var;
     }
 }

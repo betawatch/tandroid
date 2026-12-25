@@ -1,25 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.os.Build;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class bja extends FrameLayout {
-    public FrameLayout a;
-    public nk b;
-    public q19 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bja implements fa5, ea5 {
+    public final /* synthetic */ cja a;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(cn.M(5.0f), cn.M(8.0f), cn.M(5.0f), cn.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + cn.M(44.0f), TLObject.FLAG_30));
+    public /* synthetic */ bja(cja cjaVar) {
+        this.a = cjaVar;
+    }
+
+    @Override // fa5
+    public final int i() {
+        return d7c.u0(d7c.X5, this.a.K0);
+    }
+
+    @Override // ea5
+    public final void l(int i) {
+        cja cjaVar = this.a;
+        ox3 ox3Var = cjaVar.f2;
+        if (Build.VERSION.SDK_INT < 31 || ox3Var == null) {
+            return;
+        }
+        if (pge.a(i, 4)) {
+            ox3Var.h(cjaVar.Y0.e());
+        }
+        ox3Var.e(cjaVar.h2, cjaVar.b.getWidth(), cjaVar.b.getHeight());
     }
 }

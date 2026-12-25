@@ -1,60 +1,278 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class itf {
-    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int i2;
-        int i3;
-        int a = jtf.a(obj);
-        int i4 = a & i;
-        int b = b(i4, obj3);
-        if (b != 0) {
-            int i5 = ~i;
-            int i6 = a & i5;
-            int i7 = -1;
-            while (true) {
-                i2 = b - 1;
-                i3 = iArr[i2];
-                if ((i3 & i5) != i6 || !tyf.a(obj, objArr[i2]) || (objArr2 != null && !tyf.a(obj2, objArr2[i2]))) {
-                    int i8 = i3 & i;
-                    if (i8 == 0) {
-                        break;
-                    }
-                    i7 = i2;
-                    b = i8;
-                }
+    public static int a(byte[] bArr, int i, az6 az6Var) {
+        int f = f(bArr, i, az6Var);
+        int i2 = az6Var.b;
+        if (i2 < 0) {
+            pod.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            return 0;
+        }
+        if (i2 > bArr.length - f) {
+            pod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            return 0;
+        }
+        if (i2 == 0) {
+            az6Var.d = gme.c;
+            return f;
+        }
+        az6Var.d = gme.l(f, i2, bArr);
+        return f + i2;
+    }
+
+    public static int b(byte[] bArr, int i) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int c(g2f g2fVar, int i, byte[] bArr, int i2, int i3, hue hueVar, az6 az6Var) {
+        jte zze = g2fVar.zze();
+        g2f g2fVar2 = g2fVar;
+        byte[] bArr2 = bArr;
+        int i4 = i3;
+        az6 az6Var2 = az6Var;
+        int k = k(zze, g2fVar2, bArr2, i2, i4, az6Var2);
+        g2fVar2.zzf(zze);
+        az6Var2.d = zze;
+        hueVar.add(zze);
+        while (k < i4) {
+            az6 az6Var3 = az6Var2;
+            int i5 = i4;
+            int f = f(bArr2, k, az6Var3);
+            if (i != az6Var3.b) {
+                break;
             }
-            int i9 = i3 & i;
-            if (i7 == -1) {
-                d(i4, i9, obj3);
-                return i2;
+            byte[] bArr3 = bArr2;
+            g2f g2fVar3 = g2fVar2;
+            jte zze2 = g2fVar3.zze();
+            k = k(zze2, g2fVar3, bArr3, f, i5, az6Var3);
+            g2fVar2 = g2fVar3;
+            bArr2 = bArr3;
+            i4 = i5;
+            az6Var2 = az6Var3;
+            g2fVar2.zzf(zze2);
+            az6Var2.d = zze2;
+            hueVar.add(zze2);
+        }
+        return k;
+    }
+
+    public static int d(byte[] bArr, int i, hue hueVar, az6 az6Var) {
+        ote oteVar = (ote) hueVar;
+        int f = f(bArr, i, az6Var);
+        int i2 = az6Var.b + f;
+        while (f < i2) {
+            f = f(bArr, f, az6Var);
+            oteVar.h(az6Var.b);
+        }
+        if (f == i2) {
+            return f;
+        }
+        pod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+        return 0;
+    }
+
+    public static int e(int i, byte[] bArr, int i2, int i3, n5f n5fVar, az6 az6Var) {
+        if ((i >>> 3) == 0) {
+            pod.n("Protocol message contained an invalid tag (zero).");
+            return 0;
+        }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int i5 = i(bArr, i2, az6Var);
+            n5fVar.c(i, Long.valueOf(az6Var.a));
+            return i5;
+        }
+        if (i4 == 1) {
+            n5fVar.c(i, Long.valueOf(l(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int f = f(bArr, i2, az6Var);
+            int i6 = az6Var.b;
+            if (i6 < 0) {
+                pod.n("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+                return 0;
             }
-            iArr[i7] = (iArr[i7] & i5) | (i9 & i);
+            if (i6 > bArr.length - f) {
+                pod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+                return 0;
+            }
+            if (i6 == 0) {
+                n5fVar.c(i, gme.c);
+            } else {
+                n5fVar.c(i, gme.l(f, i6, bArr));
+            }
+            return f + i6;
+        }
+        if (i4 != 3) {
+            if (i4 == 5) {
+                n5fVar.c(i, Integer.valueOf(b(bArr, i2)));
+                return i2 + 4;
+            }
+            pod.n("Protocol message contained an invalid tag (zero).");
+            return 0;
+        }
+        int i7 = (i & (-8)) | 4;
+        n5f b = n5f.b();
+        int i8 = az6Var.c + 1;
+        az6Var.c = i8;
+        if (i8 >= 100) {
+            pod.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int i9 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int f2 = f(bArr, i2, az6Var);
+            int i10 = az6Var.b;
+            if (i10 == i7) {
+                i9 = i10;
+                i2 = f2;
+                break;
+            }
+            i2 = e(i10, bArr, f2, i3, b, az6Var);
+            i9 = i10;
+        }
+        az6Var.c--;
+        if (i2 > i3 || i9 != i7) {
+            pod.n("Failed to parse the message.");
+            return 0;
+        }
+        n5fVar.c(i, b);
+        return i2;
+    }
+
+    public static int f(byte[] bArr, int i, az6 az6Var) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return g(b, bArr, i2, az6Var);
+        }
+        az6Var.b = b;
+        return i2;
+    }
+
+    public static int g(int i, byte[] bArr, int i2, az6 az6Var) {
+        byte b = bArr[i2];
+        int i3 = i2 + 1;
+        int i4 = i & v28.K1;
+        if (b >= 0) {
+            az6Var.b = i4 | (b << 7);
+            return i3;
+        }
+        int i5 = i4 | ((b & Byte.MAX_VALUE) << 7);
+        int i6 = i2 + 2;
+        byte b2 = bArr[i3];
+        if (b2 >= 0) {
+            az6Var.b = i5 | (b2 << 14);
+            return i6;
+        }
+        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
+        int i8 = i2 + 3;
+        byte b3 = bArr[i6];
+        if (b3 >= 0) {
+            az6Var.b = i7 | (b3 << 21);
+            return i8;
+        }
+        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
+        int i10 = i2 + 4;
+        byte b4 = bArr[i8];
+        if (b4 >= 0) {
+            az6Var.b = i9 | (b4 << 28);
+            return i10;
+        }
+        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
+        while (true) {
+            int i12 = i10 + 1;
+            if (bArr[i10] >= 0) {
+                az6Var.b = i11;
+                return i12;
+            }
+            i10 = i12;
+        }
+    }
+
+    public static int h(int i, byte[] bArr, int i2, int i3, hue hueVar, az6 az6Var) {
+        ote oteVar = (ote) hueVar;
+        int f = f(bArr, i2, az6Var);
+        oteVar.h(az6Var.b);
+        while (f < i3) {
+            int f2 = f(bArr, f, az6Var);
+            if (i != az6Var.b) {
+                break;
+            }
+            f = f(bArr, f2, az6Var);
+            oteVar.h(az6Var.b);
+        }
+        return f;
+    }
+
+    public static int i(byte[] bArr, int i, az6 az6Var) {
+        long j = bArr[i];
+        int i2 = i + 1;
+        if (j >= 0) {
+            az6Var.a = j;
             return i2;
         }
-        return -1;
-    }
-
-    public static int b(int i, Object obj) {
-        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
-    }
-
-    public static Object c(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
         }
-        wo6.j(dg9.m(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
+        az6Var.a = j2;
+        return i3;
     }
 
-    public static void d(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
+    public static int j(Object obj, g2f g2fVar, byte[] bArr, int i, int i2, int i3, az6 az6Var) {
+        q0f q0fVar = (q0f) g2fVar;
+        int i4 = az6Var.c + 1;
+        az6Var.c = i4;
+        if (i4 >= 100) {
+            pod.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
         }
+        int o = q0fVar.o(obj, bArr, i, i2, i3, az6Var);
+        az6Var.c--;
+        az6Var.d = obj;
+        return o;
+    }
+
+    public static int k(Object obj, g2f g2fVar, byte[] bArr, int i, int i2, az6 az6Var) {
+        int i3 = i + 1;
+        int i4 = bArr[i];
+        if (i4 < 0) {
+            i3 = g(i4, bArr, i3, az6Var);
+            i4 = az6Var.b;
+        }
+        int i5 = i3;
+        if (i4 < 0 || i4 > i2 - i5) {
+            pod.n("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+            return 0;
+        }
+        int i6 = az6Var.c + 1;
+        az6Var.c = i6;
+        if (i6 >= 100) {
+            pod.n("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            return 0;
+        }
+        int i7 = i5 + i4;
+        g2fVar.b(obj, bArr, i5, i7, az6Var);
+        az6Var.c--;
+        az6Var.d = obj;
+        return i7;
+    }
+
+    public static long l(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
     }
 }

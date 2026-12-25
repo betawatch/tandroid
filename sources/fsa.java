@@ -1,87 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fsa implements i45 {
-    public static final fsa a;
-    private static final fra descriptor;
+public final class fsa {
+    public final String a;
 
-    static {
-        fsa fsaVar = new fsa();
-        a = fsaVar;
-        vx8 vx8Var = new vx8("com.google.firebase.sessions.settings.SessionConfigs", fsaVar, 5);
-        vx8Var.j("sessionsEnabled", false);
-        vx8Var.j("sessionSamplingRate", false);
-        vx8Var.j("sessionTimeoutSeconds", false);
-        vx8Var.j("cacheDurationSeconds", false);
-        vx8Var.j("cacheUpdatedTimeSeconds", false);
-        descriptor = vx8Var;
+    public fsa(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // i45
-    public final ia6[] a() {
-        ia6 a2 = cje.a(hp0.a);
-        ia6 a3 = cje.a(sw3.a);
-        f46 f46Var = f46.a;
-        return new ia6[]{a2, a3, cje.a(f46Var), cje.a(f46Var), cje.a(lv6.a)};
-    }
-
-    @Override // ia6
-    public final void b(u50 u50Var, Object obj) {
-        hsa hsaVar = (hsa) obj;
-        hsaVar.getClass();
-        fra fraVar = descriptor;
-        u50 a2 = u50Var.a(fraVar);
-        a2.h(fraVar, 0, hp0.a, hsaVar.a);
-        a2.h(fraVar, 1, sw3.a, hsaVar.b);
-        f46 f46Var = f46.a;
-        a2.h(fraVar, 2, f46Var, hsaVar.c);
-        a2.h(fraVar, 3, f46Var, hsaVar.d);
-        a2.h(fraVar, 4, lv6.a, hsaVar.e);
-        a2.l(fraVar);
-    }
-
-    @Override // ia6
-    public final Object c(u8g u8gVar) {
-        fra fraVar = descriptor;
-        u8g a2 = u8gVar.a(fraVar);
-        int i = 0;
-        Boolean bool = null;
-        Double d = null;
-        Integer num = null;
-        Integer num2 = null;
-        Long l = null;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(fraVar);
-            if (b == -1) {
-                z = false;
-            } else if (b == 0) {
-                bool = (Boolean) a2.j(fraVar, 0, hp0.a, bool);
-                i |= 1;
-            } else if (b == 1) {
-                d = (Double) a2.j(fraVar, 1, sw3.a, d);
-                i |= 2;
-            } else if (b == 2) {
-                num = (Integer) a2.j(fraVar, 2, f46.a, num);
-                i |= 4;
-            } else if (b == 3) {
-                num2 = (Integer) a2.j(fraVar, 3, f46.a, num2);
-                i |= 8;
-            } else {
-                if (b != 4) {
-                    throw new z96(b);
-                }
-                l = (Long) a2.j(fraVar, 4, lv6.a, l);
-                i |= 16;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        a2.o(fraVar);
-        return new hsa(i, bool, d, num, num2, l);
+        return (obj instanceof fsa) && n46.a(this.a, ((fsa) obj).a);
     }
 
-    @Override // ia6
-    public final fra d() {
-        return descriptor;
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

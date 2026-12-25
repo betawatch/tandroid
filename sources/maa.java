@@ -1,48 +1,59 @@
 // default package
 
-import java.util.Iterator;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class maa extends naa implements Iterator {
-    public laa a;
-    public boolean b = true;
-    public final /* synthetic */ oaa c;
+public final class maa extends laa {
+    public byte d;
 
-    public maa(oaa oaaVar) {
-        this.c = oaaVar;
+    public static maa d(String str, SharedPreferences sharedPreferences) {
+        maa maaVar = new maa();
+        maaVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
+        maaVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
+        maaVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
+        return maaVar;
     }
 
-    @Override // naa
-    public final void a(laa laaVar) {
-        laa laaVar2 = this.a;
-        if (laaVar == laaVar2) {
-            laa laaVar3 = laaVar2.d;
-            this.a = laaVar3;
-            this.b = laaVar3 == null;
-        }
+    @Override // laa
+    public final void b() {
+        super.b();
+        plf.f(this.d);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        if (this.b) {
-            return this.c.a != null;
+    public final CharSequence c(int i) {
+        StringBuilder sb = new StringBuilder();
+        if (a()) {
+            if (this.a) {
+                sb.append(uo6.M0(2131745482, null));
+            }
+            if (this.b) {
+                if (sb.length() != 0) {
+                    sb.append(", ");
+                }
+                sb.append(uo6.M0(2131745475, null));
+                long j = this.c;
+                if (j > 0 && j < 4194304000L) {
+                    sb.append(" (");
+                    sb.append(cn.j0(this.c, true, false));
+                    sb.append(")");
+                }
+            }
+        } else {
+            sb.append(uo6.M0(2131745483, null));
         }
-        laa laaVar = this.a;
-        return (laaVar == null || laaVar.c == null) ? false : true;
+        LongSparseArray l = yuc.h(i).l(this.d);
+        if (l.size() != 0) {
+            if (sb.length() != 0) {
+                sb.append(", ");
+            }
+            sb.append(uo6.G(l.size(), "Exception", Integer.valueOf(l.size())));
+        }
+        return sb;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            this.b = false;
-            laa laaVar = this.c.a;
-            this.a = laaVar;
-            return laaVar;
-        }
-        laa laaVar2 = this.a;
-        laa laaVar3 = laaVar2 != null ? laaVar2.c : null;
-        this.a = laaVar3;
-        return laaVar3;
+    public final void e(String str, SharedPreferences sharedPreferences) {
+        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

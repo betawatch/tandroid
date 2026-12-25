@@ -1,56 +1,11 @@
 // default package
 
-import android.util.Log;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class qp9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public Interpolator e;
-    public boolean f;
-    public int g;
+public interface qp9 {
+    int a();
 
-    public final void a(RecyclerView recyclerView) {
-        int i = this.d;
-        if (i >= 0) {
-            this.d = -1;
-            recyclerView.h0(i);
-            this.f = false;
-            return;
-        }
-        if (!this.f) {
-            this.g = 0;
-            return;
-        }
-        Interpolator interpolator = this.e;
-        if (interpolator != null && this.c < 1) {
-            w5c.h("If you provide an interpolator, you must set a positive duration");
-            return;
-        }
-        int i2 = this.c;
-        if (i2 < 1) {
-            w5c.h("Scroll duration must be a positive number");
-            return;
-        }
-        recyclerView.v0.b(this.a, this.b, i2, interpolator);
-        int i3 = this.g + 1;
-        this.g = i3;
-        if (i3 > 10) {
-            Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
-        }
-        this.f = false;
-    }
+    void b(pp9 pp9Var);
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.e = interpolator;
-        this.f = true;
-    }
+    void c();
 }

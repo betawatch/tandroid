@@ -9,12 +9,12 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class LocationRequest extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LocationRequest> CREATOR = new j8g((byte) 8);
+    public static final Parcelable.Creator<LocationRequest> CREATOR = new a7g((byte) 8);
     public final WorkSource H;
-    public final tfe I;
+    public final kee I;
     public int a;
     public long b;
     public long c;
@@ -29,7 +29,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
     public final String x;
     public final boolean y;
 
-    public LocationRequest(int i, long j, long j2, long j3, long j4, long j5, int i2, float f, boolean z, long j6, int i3, int i4, String str, boolean z2, WorkSource workSource, tfe tfeVar) {
+    public LocationRequest(int i, long j, long j2, long j3, long j4, long j5, int i2, float f, boolean z, long j6, int i3, int i4, String str, boolean z2, WorkSource workSource, kee keeVar) {
         this.a = i;
         this.b = j;
         this.c = j2;
@@ -44,7 +44,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
         this.x = str;
         this.y = z2;
         this.H = workSource;
-        this.I = tfeVar;
+        this.I = keeVar;
     }
 
     public static String d(long j) {
@@ -52,10 +52,10 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
         if (j == Long.MAX_VALUE) {
             return "∞";
         }
-        StringBuilder sb2 = iie.a;
+        StringBuilder sb2 = zge.a;
         synchronized (sb2) {
             sb2.setLength(0);
-            iie.a(j, sb2);
+            zge.a(j, sb2);
             sb = sb2.toString();
         }
         return sb;
@@ -76,7 +76,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
             return false;
         }
         if ((i == 105 || this.b == locationRequest.b) && this.c == locationRequest.c && b() == locationRequest.b()) {
-            return (!b() || this.d == locationRequest.d) && this.e == locationRequest.e && this.f == locationRequest.f && this.h == locationRequest.h && this.n == locationRequest.n && this.s == locationRequest.s && this.w == locationRequest.w && this.y == locationRequest.y && this.H.equals(locationRequest.H) && tjf.a(this.x, locationRequest.x) && tjf.a(this.I, locationRequest.I);
+            return (!b() || this.d == locationRequest.d) && this.e == locationRequest.e && this.f == locationRequest.f && this.h == locationRequest.h && this.n == locationRequest.n && this.s == locationRequest.s && this.w == locationRequest.w && this.y == locationRequest.y && this.H.equals(locationRequest.H) && lif.a(this.x, locationRequest.x) && lif.a(this.I, locationRequest.I);
         }
         return false;
     }
@@ -92,27 +92,27 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final String toString() {
-        tfe tfeVar;
+        kee keeVar;
         int intValue;
         String str;
         String str2;
-        StringBuilder s = rl4.s("Request[");
+        StringBuilder s = pl4.s("Request[");
         int i = this.a;
         if (i == 105) {
-            s.append(atf.a(i));
+            s.append(srf.a(i));
         } else {
             s.append("@");
             boolean b = b();
             long j = this.b;
             if (b) {
-                iie.a(j, s);
+                zge.a(j, s);
                 s.append("/");
-                iie.a(this.d, s);
+                zge.a(this.d, s);
             } else {
-                iie.a(j, s);
+                zge.a(j, s);
             }
             s.append(" ");
-            s.append(atf.a(this.a));
+            s.append(srf.a(this.a));
         }
         if (this.a == 105 || this.c != this.b) {
             s.append(", minUpdateInterval=");
@@ -133,7 +133,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
         long j3 = this.e;
         if (j3 != Long.MAX_VALUE) {
             s.append(", duration=");
-            iie.a(j3, s);
+            zge.a(j3, s);
         }
         int i2 = this.f;
         if (i2 != Integer.MAX_VALUE) {
@@ -149,7 +149,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
                 str2 = "THROTTLE_ALWAYS";
             } else {
                 if (i3 != 2) {
-                    qf8.d();
+                    qe8.d();
                     return null;
                 }
                 str2 = "THROTTLE_NEVER";
@@ -165,7 +165,7 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
                 str = "GRANULARITY_COARSE";
             } else {
                 if (i4 != 2) {
-                    qf8.d();
+                    qe8.d();
                     return null;
                 }
                 str = "GRANULARITY_FINE";
@@ -183,12 +183,12 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
             s.append(", moduleId=");
             s.append(str3);
         }
-        Method method = krd.d;
+        Method method = bqd.d;
         WorkSource workSource = this.H;
         if (method != null) {
             try {
                 Object invoke = method.invoke(workSource, null);
-                zkf.h(invoke);
+                rjf.h(invoke);
                 z = ((Boolean) invoke).booleanValue();
             } catch (Exception e) {
                 Log.e("WorkSourceUtil", "Unable to check WorkSource emptiness", e);
@@ -197,19 +197,19 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
                 s.append(", ");
                 s.append(workSource);
             }
-            tfeVar = this.I;
-            if (tfeVar != null) {
+            keeVar = this.I;
+            if (keeVar != null) {
                 s.append(", impersonation=");
-                s.append(tfeVar);
+                s.append(keeVar);
             }
             s.append(']');
             return s.toString();
         }
-        Method method2 = krd.c;
+        Method method2 = bqd.c;
         if (method2 != null) {
             try {
                 Object invoke2 = method2.invoke(workSource, null);
-                zkf.h(invoke2);
+                rjf.h(invoke2);
                 intValue = ((Integer) invoke2).intValue();
             } catch (Exception e2) {
                 Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
@@ -219,8 +219,8 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
             }
             if (!z) {
             }
-            tfeVar = this.I;
-            if (tfeVar != null) {
+            keeVar = this.I;
+            if (keeVar != null) {
             }
             s.append(']');
             return s.toString();
@@ -230,8 +230,8 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
         }
         if (!z) {
         }
-        tfeVar = this.I;
-        if (tfeVar != null) {
+        keeVar = this.I;
+        if (keeVar != null) {
         }
         s.append(']');
         return s.toString();
@@ -239,38 +239,38 @@ public final class LocationRequest extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
+        int r = nlf.r(parcel, 20293);
         int i2 = this.a;
-        umf.q(parcel, 1, 4);
+        nlf.q(parcel, 1, 4);
         parcel.writeInt(i2);
         long j = this.b;
-        umf.q(parcel, 2, 8);
+        nlf.q(parcel, 2, 8);
         parcel.writeLong(j);
         long j2 = this.c;
-        umf.q(parcel, 3, 8);
+        nlf.q(parcel, 3, 8);
         parcel.writeLong(j2);
-        umf.q(parcel, 6, 4);
+        nlf.q(parcel, 6, 4);
         parcel.writeInt(this.f);
-        umf.q(parcel, 7, 4);
+        nlf.q(parcel, 7, 4);
         parcel.writeFloat(this.h);
-        umf.q(parcel, 8, 8);
+        nlf.q(parcel, 8, 8);
         parcel.writeLong(this.d);
-        umf.q(parcel, 9, 4);
+        nlf.q(parcel, 9, 4);
         parcel.writeInt(this.n ? 1 : 0);
-        umf.q(parcel, 10, 8);
+        nlf.q(parcel, 10, 8);
         parcel.writeLong(this.e);
         long j3 = this.r;
-        umf.q(parcel, 11, 8);
+        nlf.q(parcel, 11, 8);
         parcel.writeLong(j3);
-        umf.q(parcel, 12, 4);
+        nlf.q(parcel, 12, 4);
         parcel.writeInt(this.s);
-        umf.q(parcel, 13, 4);
+        nlf.q(parcel, 13, 4);
         parcel.writeInt(this.w);
-        umf.l(parcel, 14, this.x);
-        umf.q(parcel, 15, 4);
+        nlf.l(parcel, 14, this.x);
+        nlf.q(parcel, 15, 4);
         parcel.writeInt(this.y ? 1 : 0);
-        umf.k(parcel, 16, this.H, i);
-        umf.k(parcel, 17, this.I, i);
-        umf.s(parcel, r);
+        nlf.k(parcel, 16, this.H, i);
+        nlf.k(parcel, 17, this.I, i);
+        nlf.s(parcel, r);
     }
 }

@@ -1,36 +1,119 @@
 // default package
 
-import android.os.Build;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public abstract class sge {
-    public static int a(dm0 dm0Var, cm0 cm0Var) {
-        byte b = dm0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (cm0Var != null) {
-            return 15;
-        }
-        return j38.d4;
+/* loaded from: classes.dex */
+public final class sge extends LinkedHashMap {
+    public static final sge b;
+    public boolean a = true;
+
+    static {
+        sge sgeVar = new sge();
+        b = sgeVar;
+        sgeVar.a = false;
     }
 
-    public static boolean b(int i) {
-        return (i & 32768) != 0;
+    public static int c(Object obj) {
+        if (!(obj instanceof byte[])) {
+            if (!(obj instanceof mye)) {
+                return obj.hashCode();
+            }
+            pod.b();
+            return 0;
+        }
+        byte[] bArr = (byte[]) obj;
+        int length = bArr.length;
+        Charset charset = nae.a;
+        int i = length;
+        for (byte b2 : bArr) {
+            i = (i * 31) + b2;
+        }
+        if (i == 0) {
+            return 1;
+        }
+        return i;
     }
 
-    public static boolean c(int i) {
-        if (i == 15 || i == 255) {
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        pod.b();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof Map)) {
+            return false;
+        }
+        Map map = (Map) obj;
+        if (this == map) {
             return true;
         }
-        if (i == 32768) {
-            return Build.VERSION.SDK_INT >= 30;
+        if (size() != map.size()) {
+            return false;
         }
-        if (i != 32783) {
-            return i == 33023 || i == 0;
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
+            }
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
         }
-        int i2 = Build.VERSION.SDK_INT;
-        return i2 < 28 || i2 > 29;
+        return true;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += c(entry.getKey()) ^ c(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = nae.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = nae.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

@@ -1,120 +1,61 @@
 // default package
 
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ag6 {
-    public static final j5 b = new j5("LibraryVersion", "");
-    public static final ag6 c = new ag6();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+    private static final /* synthetic */ ag6[] $VALUES;
+    public static final yf6 Companion;
+    public static final ag6 ON_ANY;
+    public static final ag6 ON_CREATE;
+    public static final ag6 ON_DESTROY;
+    public static final ag6 ON_PAUSE;
+    public static final ag6 ON_RESUME;
+    public static final ag6 ON_START;
+    public static final ag6 ON_STOP;
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(String str) {
-        IOException e;
-        String str2;
-        InputStream inputStream;
-        j5 j5Var = b;
-        zkf.g(str, "Please provide a valid libraryName");
-        ConcurrentHashMap concurrentHashMap = this.a;
-        if (concurrentHashMap.containsKey(str)) {
-            return (String) concurrentHashMap.get(str);
+    static {
+        ag6 ag6Var = new ag6("ON_CREATE", 0);
+        ON_CREATE = ag6Var;
+        ag6 ag6Var2 = new ag6("ON_START", 1);
+        ON_START = ag6Var2;
+        ag6 ag6Var3 = new ag6("ON_RESUME", 2);
+        ON_RESUME = ag6Var3;
+        ag6 ag6Var4 = new ag6("ON_PAUSE", 3);
+        ON_PAUSE = ag6Var4;
+        ag6 ag6Var5 = new ag6("ON_STOP", 4);
+        ON_STOP = ag6Var5;
+        ag6 ag6Var6 = new ag6("ON_DESTROY", 5);
+        ON_DESTROY = ag6Var6;
+        ag6 ag6Var7 = new ag6("ON_ANY", 6);
+        ON_ANY = ag6Var7;
+        $VALUES = new ag6[]{ag6Var, ag6Var2, ag6Var3, ag6Var4, ag6Var5, ag6Var6, ag6Var7};
+        Companion = new yf6();
+    }
+
+    public static ag6 valueOf(String str) {
+        return (ag6) Enum.valueOf(ag6.class, str);
+    }
+
+    public static ag6[] values() {
+        return (ag6[]) $VALUES.clone();
+    }
+
+    public final bg6 a() {
+        switch (zf6.a[ordinal()]) {
+            case 1:
+            case 2:
+                return bg6.c;
+            case 3:
+            case 4:
+                return bg6.d;
+            case 5:
+                return bg6.e;
+            case 6:
+                return bg6.a;
+            default:
+                throw new IllegalArgumentException(this + " has no target state");
         }
-        Properties properties = new Properties();
-        InputStream inputStream2 = null;
-        r6 = null;
-        String str3 = null;
-        inputStream2 = null;
-        try {
-            try {
-                inputStream = ag6.class.getResourceAsStream("/" + str + ".properties");
-            } catch (IOException e2) {
-                e = e2;
-                str2 = null;
-            }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
-            if (inputStream != null) {
-                properties.load(inputStream);
-                str3 = properties.getProperty("version", null);
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
-                sb.append(str);
-                sb.append(" version is ");
-                sb.append(str3);
-                String sb2 = sb.toString();
-                if (Log.isLoggable(j5Var.a, 2)) {
-                    String str4 = j5Var.b;
-                    if (str4 != null) {
-                        sb2 = str4.concat(sb2);
-                    }
-                    Log.v("LibraryVersion", sb2);
-                }
-            } else {
-                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
-                sb3.append("Failed to get app version for libraryName: ");
-                sb3.append(str);
-                String sb4 = sb3.toString();
-                if (Log.isLoggable(j5Var.a, 5)) {
-                    String str5 = j5Var.b;
-                    if (str5 != null) {
-                        sb4 = str5.concat(sb4);
-                    }
-                    Log.w("LibraryVersion", sb4);
-                }
-            }
-        } catch (IOException e3) {
-            e = e3;
-            inputStream2 = inputStream;
-            str2 = null;
-            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
-            sb5.append("Failed to get app version for libraryName: ");
-            sb5.append(str);
-            String sb6 = sb5.toString();
-            if (Log.isLoggable(j5Var.a, 6)) {
-                String str6 = j5Var.b;
-                if (str6 != null) {
-                    sb6 = str6.concat(sb6);
-                }
-                Log.e("LibraryVersion", sb6, e);
-            }
-            InputStream inputStream3 = inputStream2;
-            str3 = str2;
-            inputStream = inputStream3;
-            if (inputStream != null) {
-            }
-            if (str3 == null) {
-            }
-            concurrentHashMap.put(str, str3);
-            return str3;
-        } catch (Throwable th2) {
-            th = th2;
-            inputStream2 = inputStream;
-            if (inputStream2 != null) {
-                vdf.a(inputStream2);
-            }
-            throw th;
-        }
-        if (inputStream != null) {
-            vdf.a(inputStream);
-        }
-        if (str3 == null) {
-            if (Log.isLoggable(j5Var.a, 3)) {
-                String str7 = j5Var.b;
-                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
-            }
-            str3 = "UNKNOWN";
-        }
-        concurrentHashMap.put(str, str3);
-        return str3;
     }
 }

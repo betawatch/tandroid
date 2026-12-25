@@ -1,46 +1,26 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ie1 implements OnFailureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ke1 b;
+public final class ie1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public boolean d;
 
-    public /* synthetic */ ie1(ke1 ke1Var, byte b) {
-        this.a = b;
-        this.b = ke1Var;
+    public ie1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        String str = "MSG_NULL";
-        ke1 ke1Var = this.b;
-        switch (b) {
-            case 0:
-                tk4.e("CaptchaController: getTasksClient failure", exc);
-                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb.append(str);
-                ke1Var.a(sb.toString());
-                break;
-            default:
-                tk4.e("CaptchaController: executeTask failure", exc);
-                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
-                if (exc == null) {
-                    str = "NULL";
-                } else if (exc.getMessage() != null) {
-                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
-                }
-                sb2.append(str);
-                ke1Var.a(sb2.toString());
-                break;
+    public final void a(String str) {
+        if (this.d) {
+            return;
         }
+        this.d = true;
+        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

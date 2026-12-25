@@ -1,11 +1,17 @@
 // default package
 
-import android.location.Location;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class aqa extends t2 {
+    public final int n;
+    public final csa r;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public interface aqa {
-    void D1(Location location);
+    public aqa(int i, csa csaVar) {
+        this.n = i;
+        this.r = csaVar;
+    }
 
-    void n1();
+    public final void o() {
+        super.l(this.r);
+    }
 }

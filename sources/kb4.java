@@ -1,8 +1,45 @@
 // default package
 
-import java.util.List;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public interface kb4 extends List {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class kb4 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
+
+    public kb4(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
+    }
+
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = xta.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
+                }
+            }
+        }
+        return this.d;
+    }
+
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        xta.a.edit().putString(this.a, r3.name()).apply();
+    }
 }

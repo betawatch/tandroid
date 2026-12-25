@@ -1,28 +1,73 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final class flc {
-    public TLRPC.TL_forumTopic a;
-    public pba b;
-    public final /* synthetic */ jlc c;
+    public final boolean a;
+    public final String b;
+    public final klc c;
+    public final short d;
+    public final byte[] e;
 
-    public flc(jlc jlcVar) {
-        this.c = jlcVar;
-    }
-
-    public final long a() {
-        pba pbaVar = this.b;
-        if (pbaVar != null) {
-            return pbaVar.a;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
+    
+        if (r6.equals("cbc1") == false) goto L25;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public flc(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
+        char c = 0;
+        int i4 = 1;
+        tjf.f((i == 0) ^ (bArr2 == null));
+        this.a = z;
+        this.b = str;
+        this.d = i;
+        this.e = bArr2;
+        if (str != null) {
+            switch (str.hashCode()) {
+                case 3046605:
+                    break;
+                case 3046671:
+                    if (str.equals("cbcs")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049879:
+                    if (str.equals("cenc")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049895:
+                    if (str.equals("cens")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                case 1:
+                    i4 = 2;
+                    break;
+                case 2:
+                case 3:
+                    break;
+                default:
+                    b2e.g("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
+                    break;
+            }
         }
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (tL_forumTopic == null) {
-            return 0L;
-        }
-        int i = jlc.u0;
-        return this.c.c ? km3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
+        this.c = new klc(i4, i2, i3, bArr);
     }
 }

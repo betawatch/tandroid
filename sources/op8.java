@@ -1,233 +1,349 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.content.res.Configuration;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.TextPaint;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.Locale;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class op8 extends View {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public final sn9 e;
+public final class op8 extends e {
+    public static final km3 H = new km3((byte) 2);
+    public final gp8 a;
+    public final gp8 b;
+    public t7 c;
+    public e14 d;
+    public boolean e;
     public final Paint f;
-    public final Paint h;
-    public final Paint n;
-    public final TextPaint r;
-    private Path s;
-    public np8 w;
-    public final y35 x;
+    public ScrollSlidingTextTabStrip h;
+    public final np8[] n;
+    public AnimatorSet r;
+    public boolean s;
+    public boolean w;
+    public boolean x;
+    public int y;
 
-    public op8(Context context, y35 y35Var) {
-        super(context);
-        this.a = 0;
-        this.c = true;
-        this.e = new sn9();
-        Paint paint = new Paint(1);
-        this.f = paint;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        Paint paint3 = new Paint(1);
-        this.n = paint3;
-        TextPaint textPaint = new TextPaint(1);
-        this.r = textPaint;
-        this.s = new Path();
-        setWillNotDraw(false);
-        this.x = y35Var;
-        paint.setColor(-1711276033);
-        paint.setStrokeWidth(cn.M(1.0f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setColor(-1711276033);
-        paint2.setStrokeWidth(cn.M(2.0f));
-        paint2.setStyle(style);
-        paint3.setColor(-1);
-        paint3.setStrokeWidth(cn.M(2.0f));
-        paint3.setStyle(style);
-        textPaint.setColor(-4210753);
-        textPaint.setTextSize(cn.M(13.0f));
+    public op8(HashMap hashMap, ArrayList arrayList, int i, boolean z, wx1 wx1Var) {
+        super(null);
+        this.e = true;
+        this.f = new Paint();
+        this.n = new np8[2];
+        this.a = new gp8(0, null, hashMap, arrayList, i, z, wx1Var, false);
+        this.b = new gp8(1, null, hashMap, arrayList, i, z, wx1Var, false);
     }
 
-    public final void a(int i, MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        if (i == 1) {
-            if (this.a != 0) {
-                return;
-            }
-            sn9 sn9Var = this.e;
-            this.a = (int) Math.floor(ds1.x(x, sn9Var.a, sn9Var.c / 5.0f, 1.0f));
-            return;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        gp8 gp8Var = this.a;
+        if (gp8Var != null) {
+            gp8Var.addThemeColorKeys(hashSet);
         }
-        if (i != 2) {
-            if ((i == 3 || i == 4 || i == 5) && this.a != 0) {
-                this.a = 0;
-                return;
-            }
-            return;
+        gp8 gp8Var2 = this.b;
+        if (gp8Var2 != null) {
+            gp8Var2.addThemeColorKeys(hashSet);
         }
-        float min = Math.min(2.0f, (this.d - y) / 8.0f);
-        y35 y35Var = this.x;
-        int i2 = y35Var.a;
-        tp8 tp8Var = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : (tp8) y35Var.e : (tp8) y35Var.d : (tp8) y35Var.c : (tp8) y35Var.b;
-        int i3 = this.a;
-        if (i3 == 1) {
-            tp8Var.a = xyb.y(tp8Var.a, min, 100.0f, 0.0f);
-        } else if (i3 == 2) {
-            tp8Var.b = xyb.y(tp8Var.b, min, 100.0f, 0.0f);
-        } else if (i3 == 3) {
-            tp8Var.c = xyb.y(tp8Var.c, min, 100.0f, 0.0f);
-        } else if (i3 == 4) {
-            tp8Var.d = xyb.y(tp8Var.d, min, 100.0f, 0.0f);
-        } else if (i3 == 5) {
-            tp8Var.e = xyb.y(tp8Var.e, min, 100.0f, 0.0f);
-        }
-        invalidate();
-        np8 np8Var = this.w;
-        if (np8Var != null) {
-            wp8 wp8Var = ((pp8) np8Var).a;
-            wp8Var.d();
-            ko4 ko4Var = wp8Var.p0;
-            if (ko4Var != null) {
-                ko4Var.b(false, false, false);
-            }
-        }
-        this.d = y;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        tp8 tp8Var;
-        sn9 sn9Var = this.e;
-        float f2 = sn9Var.c / 5.0f;
-        int i = 0;
-        int i2 = 0;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        np8[] np8VarArr;
+        f8c.h(d7c.b5, null, this.actionBar);
+        a aVar = this.actionBar;
+        int i = d7c.d5;
+        f8c.l(aVar, 5, i, null);
+        f8c.l(this.actionBar, 1, i, null);
+        f8c.l(this.actionBar, 3, d7c.C5, null);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        dx5 dx5Var = this.parentLayout;
+        if (dx5Var != null && ((ActionBarLayout) dx5Var).W0) {
+            this.actionBar.setOccupyStatusBar(false);
+        }
+        float f = 44.0f;
+        this.actionBar.setExtraHeight(cn.M(44.0f));
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setClipContent(true);
+        this.actionBar.setActionBarMenuOnItemClick(new y46(this, (byte) 21));
+        this.hasOwnBackground = true;
+        t7 a = this.actionBar.z().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.L = new j40(this, (byte) 19);
+        this.c = a;
+        a.setSearchFieldHint(uo6.M0(2131745323, null));
+        EditTextBoldCursor searchField = this.c.getSearchField();
+        f8c.X(searchField, i, null);
+        f8c.v(searchField, i, null);
+        f8c.D(searchField, d7c.Ge, null);
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
+        this.h = scrollSlidingTextTabStrip;
+        scrollSlidingTextTabStrip.setUseSameWidth(true);
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.h;
+        int i2 = d7c.S9;
+        int i3 = d7c.T9;
+        scrollSlidingTextTabStrip2.P = i2;
+        scrollSlidingTextTabStrip2.Q = i3;
+        scrollSlidingTextTabStrip2.updateColors();
+        this.actionBar.addView(this.h, eff.e(-1, 44, 83));
+        this.h.setDelegate(new jo4((Object) this, (byte) 27));
+        this.y = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
+        mp8 mp8Var = new mp8(this, context);
+        this.fragmentView = mp8Var;
+        mp8Var.setWillNotDraw(false);
+        gp8 gp8Var = this.a;
+        gp8Var.setParentFragment(this);
+        e14 e14Var = gp8Var.h0;
+        this.d = e14Var;
+        e14Var.setSizeNotifierLayout(mp8Var);
+        int i4 = 0;
+        while (i4 < 4) {
+            View view = i4 != 0 ? i4 != 1 ? i4 != 2 ? gp8Var.g0 : gp8Var.f0 : gp8Var.e0 : gp8Var.d0;
+            ((ViewGroup) view.getParent()).removeView(view);
+            i4++;
+        }
+        FrameLayout frameLayout = gp8Var.d0;
+        ff6 ff6Var = gp8Var.e0;
+        wb wbVar = gp8Var.f0;
+        View view2 = gp8Var.g0;
+        e14 e14Var2 = gp8Var.h0;
+        gp8 gp8Var2 = this.b;
+        gp8Var2.d0 = frameLayout;
+        gp8Var2.e0 = ff6Var;
+        gp8Var2.h0 = e14Var2;
+        gp8Var2.f0 = wbVar;
+        gp8Var2.g0 = view2;
+        gp8Var2.u0 = false;
+        gp8Var2.setParentFragment(this);
+        int i5 = 0;
         while (true) {
-            f = sn9Var.a;
-            if (i2 >= 4) {
+            np8VarArr = this.n;
+            if (i5 >= np8VarArr.length) {
                 break;
             }
-            float f3 = f + f2 + (i2 * f2);
-            float f4 = sn9Var.b;
-            canvas.drawLine(f3, f4, f3, f4 + sn9Var.d, this.f);
-            i2++;
-        }
-        float f5 = sn9Var.b;
-        canvas.drawLine(f, f5 + sn9Var.d, f + sn9Var.c, f5, this.h);
-        y35 y35Var = this.x;
-        int i3 = y35Var.a;
-        int i4 = 3;
-        Paint paint = this.n;
-        if (i3 == 0) {
-            paint.setColor(-1);
-            tp8Var = (tp8) y35Var.b;
-        } else if (i3 == 1) {
-            paint.setColor(-1229492);
-            tp8Var = (tp8) y35Var.c;
-        } else if (i3 == 2) {
-            paint.setColor(-15667555);
-            tp8Var = (tp8) y35Var.d;
-        } else if (i3 != 3) {
-            tp8Var = null;
-        } else {
-            paint.setColor(-13404165);
-            tp8Var = (tp8) y35Var.e;
-        }
-        int i5 = 0;
-        while (i5 < 5) {
-            String format = i5 != 0 ? i5 != 1 ? i5 != 2 ? i5 != i4 ? i5 != 4 ? "" : String.format(Locale.US, "%.2f", Float.valueOf(tp8Var.e / 100.0f)) : String.format(Locale.US, "%.2f", Float.valueOf(tp8Var.d / 100.0f)) : String.format(Locale.US, "%.2f", Float.valueOf(tp8Var.c / 100.0f)) : String.format(Locale.US, "%.2f", Float.valueOf(tp8Var.b / 100.0f)) : String.format(Locale.US, "%.2f", Float.valueOf(tp8Var.a / 100.0f));
-            TextPaint textPaint = this.r;
-            canvas.drawText(format, (i5 * f2) + ds1.x(f2, textPaint.measureText(format), 2.0f, sn9Var.a), (sn9Var.b + sn9Var.d) - cn.M(4.0f), textPaint);
+            np8 np8Var = new np8(this, context);
+            np8VarArr[i5] = np8Var;
+            float f2 = f;
+            mp8Var.addView(np8Var, eff.c(-1.0f, -1));
+            if (i5 == 0) {
+                np8 np8Var2 = np8VarArr[i5];
+                np8Var2.a = gp8Var;
+                np8Var2.d = gp8Var.O;
+            } else if (i5 == 1) {
+                np8 np8Var3 = np8VarArr[i5];
+                np8Var3.a = gp8Var2;
+                np8Var3.d = gp8Var2.O;
+                np8Var3.setVisibility(8);
+            }
+            np8VarArr[i5].d.setScrollingTouchSlop(1);
+            np8 np8Var4 = np8VarArr[i5];
+            np8Var4.b = (FrameLayout) np8Var4.a.getFragmentView();
+            np8VarArr[i5].d.setClipToPadding(false);
+            np8 np8Var5 = np8VarArr[i5];
+            np8Var5.c = np8Var5.a.getActionBar();
+            np8 np8Var6 = np8VarArr[i5];
+            np8Var6.addView(np8Var6.b, eff.c(-1.0f, -1));
+            np8 np8Var7 = np8VarArr[i5];
+            np8Var7.addView(np8Var7.c, eff.c(-2.0f, -1));
+            np8VarArr[i5].c.setVisibility(8);
+            np8VarArr[i5].d.setOnScrollListener(new gm1(this, np8VarArr[i5].d.getOnScrollListener(), (byte) 6));
             i5++;
-            i4 = 3;
+            f = f2;
         }
-        float[] a = tp8Var.a();
-        invalidate();
-        this.s.reset();
-        while (true) {
-            int length = a.length / 2;
-            Path path = this.s;
-            if (i >= length) {
-                canvas.drawPath(path, paint);
+        float f3 = f;
+        mp8Var.addView(this.actionBar, eff.c(-2.0f, -1));
+        mp8Var.addView(gp8Var.d0, eff.e(-1, 48, 83));
+        mp8Var.addView(gp8Var.e0, eff.d(60, 60.0f, 85, 0.0f, 0.0f, 12.0f, 10.0f));
+        mp8Var.addView(gp8Var.f0, eff.d(42, 24.0f, 85, 0.0f, 0.0f, -2.0f, 9.0f));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip3 = this.h;
+        if (scrollSlidingTextTabStrip3 != null) {
+            scrollSlidingTextTabStrip3.a(0, uo6.M0(2131748912, null), null);
+            this.h.a(1, uo6.M0(2131750348, null), null);
+            this.h.setVisibility(0);
+            this.actionBar.setExtraHeight(cn.M(f3));
+            int currentTabId = this.h.getCurrentTabId();
+            if (currentTabId >= 0) {
+                np8VarArr[0].e = currentTabId;
+            }
+            this.h.c();
+        }
+        w0(false);
+        this.e = this.h.getCurrentTabId() == this.h.getFirstTabId();
+        if (cn.B(d7c.v0(null, d7c.b5, false)) >= 0.721f) {
+            View view3 = this.fragmentView;
+            view3.setSystemUiVisibility(view3.getSystemUiVisibility() | TLObject.FLAG_13);
+        }
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new h8c(this.fragmentView, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.b5));
+        arrayList.add(new h8c(this.actionBar, 67108864, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.Ge));
+        arrayList.add(new h8c(this.c.getSearchField(), 16777216, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.d5));
+        int i = d7c.S9;
+        arrayList.add(new h8c(this.h.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (g8c) null, i));
+        arrayList.add(new h8c(this.h.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.T9));
+        arrayList.add(new h8c(this.h.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (g8c) null, d7c.C5));
+        arrayList.add(new h8c((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.h.getSelectorDrawable()}, (g8c) null, i));
+        arrayList.addAll(this.a.getThemeDescriptions());
+        arrayList.addAll(this.b.getThemeDescriptions());
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return this.e;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        gp8 gp8Var = this.a;
+        if (gp8Var != null) {
+            gp8Var.onConfigurationChanged(configuration);
+        }
+        gp8 gp8Var2 = this.b;
+        if (gp8Var2 != null) {
+            gp8Var2.onConfigurationChanged(configuration);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        gp8 gp8Var = this.a;
+        if (gp8Var != null) {
+            gp8Var.onFragmentDestroy();
+        }
+        gp8 gp8Var2 = this.b;
+        if (gp8Var2 != null) {
+            gp8Var2.onFragmentDestroy();
+        }
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        gp8 gp8Var = this.a;
+        if (gp8Var != null) {
+            gp8Var.onPause();
+        }
+        gp8 gp8Var2 = this.b;
+        if (gp8Var2 != null) {
+            gp8Var2.onPause();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        t7 t7Var = this.c;
+        if (t7Var != null) {
+            t7Var.G(true);
+            getParentActivity().getWindow().setSoftInputMode(32);
+        }
+        gp8 gp8Var = this.a;
+        if (gp8Var != null) {
+            gp8Var.onResume();
+        }
+        gp8 gp8Var2 = this.b;
+        if (gp8Var2 != null) {
+            gp8Var2.onResume();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        try {
+            super.onThemeColorsChanged();
+            t7 t7Var = this.c;
+            if (t7Var != null && t7Var.getSearchField() != null) {
+                this.c.getSearchField().setCursorColor(d7c.v0(null, d7c.d5, false));
+            }
+            if (this.fragmentView != null) {
+                boolean z = cn.B(d7c.v0(null, d7c.b5, false)) >= 0.721f;
+                int systemUiVisibility = this.fragmentView.getSystemUiVisibility();
+                int i = z ? systemUiVisibility | TLObject.FLAG_13 : systemUiVisibility & (-8193);
+                if (i != systemUiVisibility) {
+                    this.fragmentView.setSystemUiVisibility(i);
+                }
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+        try {
+            gp8 gp8Var = this.a;
+            if (gp8Var != null && gp8Var.fragmentView != null) {
+                gp8Var.onThemeColorsChanged();
+            }
+        } catch (Exception e2) {
+            rk4.g(e2, true);
+        }
+        try {
+            gp8 gp8Var2 = this.b;
+            if (gp8Var2 == null || gp8Var2.fragmentView == null) {
                 return;
             }
-            float f6 = sn9Var.a;
-            int i6 = i << 1;
-            if (i == 0) {
-                path.moveTo((a[i6] * sn9Var.c) + f6, ((1.0f - a[i6 + 1]) * sn9Var.d) + sn9Var.b);
+            gp8Var2.onThemeColorsChanged();
+        } catch (Exception e3) {
+            rk4.g(e3, true);
+        }
+    }
+
+    public final void t0(String str) {
+        this.c.getSearchField().setText(str);
+        this.c.getSearchField().setSelection(str.length());
+        this.actionBar.I();
+    }
+
+    public final void v0(float f) {
+        this.actionBar.setTranslationY(f);
+        int i = 0;
+        while (true) {
+            np8[] np8VarArr = this.n;
+            if (i >= np8VarArr.length) {
+                this.fragmentView.invalidate();
+                return;
             } else {
-                path.lineTo((a[i6] * sn9Var.c) + f6, ((1.0f - a[i6 + 1]) * sn9Var.d) + sn9Var.b);
+                np8VarArr[i].d.setPinnedSectionOffsetY((int) f);
+                i++;
             }
+        }
+    }
+
+    public final void w0(boolean z) {
+        np8[] np8VarArr;
+        int i = 0;
+        while (true) {
+            np8VarArr = this.n;
+            if (i >= np8VarArr.length) {
+                break;
+            }
+            np8VarArr[i].d.I0();
             i++;
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0014, code lost:
-    
-        if (r0 != 6) goto L44;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked != 0) {
-            if (actionMasked != 1) {
-                if (actionMasked != 2) {
-                    if (actionMasked != 3) {
-                        if (actionMasked != 5) {
-                        }
-                    }
-                } else if (this.b) {
-                    a(2, motionEvent);
-                    return true;
-                }
-                return true;
-            }
-            if (this.b) {
-                a(3, motionEvent);
-                this.b = false;
-            }
-            this.c = true;
-            return true;
+        np8VarArr[z ? 1 : 0].d.getAdapter();
+        np8VarArr[z ? 1 : 0].d.setPinnedHeaderShadowDrawable(null);
+        if (this.actionBar.getTranslationY() != 0.0f) {
+            ((bi6) np8VarArr[z ? 1 : 0].d.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
         }
-        if (motionEvent.getPointerCount() == 1) {
-            if (this.c && !this.b) {
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                this.d = y;
-                sn9 sn9Var = this.e;
-                float f = sn9Var.a;
-                if (x >= f && x <= f + sn9Var.c) {
-                    float f2 = sn9Var.b;
-                    if (y >= f2 && y <= f2 + sn9Var.d) {
-                        this.b = true;
-                    }
-                }
-                this.c = false;
-                if (this.b) {
-                    a(1, motionEvent);
-                    return true;
-                }
-            }
-        } else if (this.b) {
-            a(3, motionEvent);
-            this.c = true;
-            this.b = false;
-        }
-        return true;
-    }
-
-    public void setDelegate(np8 np8Var) {
-        this.w = np8Var;
     }
 }

@@ -1,32 +1,41 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class m1e extends mzd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class m1e extends c4 {
+    public static final Parcelable.Creator<m1e> CREATOR = new u0e(6);
+    public final x0e a;
+    public final x0e b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m1e(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    public m1e(x0e x0eVar, x0e x0eVar2) {
+        this.a = x0eVar;
+        this.b = x0eVar2;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        dzf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof m1e)) {
+            return false;
+        }
+        m1e m1eVar = (m1e) obj;
+        return tg1.d(this.a, m1eVar.a) && tg1.d(this.b, m1eVar.b);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 2, this.a, i);
+        nlf.k(parcel, 3, this.b, i);
+        nlf.s(parcel, r);
     }
 }

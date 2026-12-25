@@ -1,55 +1,30 @@
 // default package
 
-import android.util.Log;
-import android.util.LongSparseArray;
-import java.lang.reflect.Field;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class fmf {
-    public static Field a;
-    public static boolean b;
-    public static Class c;
-    public static boolean d;
-    public static Field e;
-    public static boolean f;
-    public static Field g;
-    public static boolean h;
+    public static SharedPreferences a;
 
-    public static void a(Object obj) {
-        LongSparseArray longSparseArray;
-        if (!d) {
-            try {
-                c = Class.forName("android.content.res.ThemedResourceCache");
-            } catch (ClassNotFoundException e2) {
-                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
+                }
             }
-            d = true;
+            edit.apply();
         }
-        Class cls = c;
-        if (cls != null) {
-            if (!f) {
-                try {
-                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
-                    e = declaredField;
-                    declaredField.setAccessible(true);
-                } catch (NoSuchFieldException e3) {
-                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
-                }
-                f = true;
-            }
-            Field field = e;
-            if (field != null) {
-                try {
-                    longSparseArray = (LongSparseArray) field.get(obj);
-                } catch (IllegalAccessException e4) {
-                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
-                    longSparseArray = null;
-                }
-                if (longSparseArray != null) {
-                    lv9.a(longSparseArray);
-                }
-            }
-        }
+    }
+
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    }
+
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
     }
 }

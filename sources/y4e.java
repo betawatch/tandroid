@@ -1,72 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y4e implements ir9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r7e b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+public abstract class y4e {
+    public static final a36 a = new a36("NO_THREAD_ELEMENTS", (byte) 2);
+    public static final or2 b = new or2(6);
+    public static final or2 c = new or2(7);
+    public static final or2 d = new or2(8);
 
-    public /* synthetic */ y4e(r7e r7eVar, String str, String str2, byte b) {
-        this.a = b;
-        this.b = r7eVar;
-        this.c = str;
-        this.d = str2;
+    public static final void a(i23 i23Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof oac)) {
+                i23Var.fold(null, c).getClass();
+                qac.n();
+                return;
+            }
+            e23[] e23VarArr = ((oac) obj).b;
+            int length = e23VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            e23 e23Var = e23VarArr[length];
+            throw null;
+        }
     }
 
-    @Override // ir9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                r7e r7eVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                x9g x9gVar = (x9g) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                zkf.j("Not connected to device", r7eVar.G == 2);
-                szd szdVar = (szd) x9gVar.k();
-                Parcel R = szdVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = a9e.a;
-                R.writeInt(0);
-                szdVar.W(R, 14);
-                synchronized (r7eVar.s) {
-                    if (r7eVar.p != null) {
-                        r7eVar.i(2477);
-                    }
-                    r7eVar.p = taskCompletionSource;
-                }
-                return;
-            default:
-                r7e r7eVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                x9g x9gVar2 = (x9g) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = r7eVar2.C;
-                long incrementAndGet = r7eVar2.r.incrementAndGet();
-                zkf.j("Not connected to device", r7eVar2.G == 2);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    szd szdVar2 = (szd) x9gVar2.k();
-                    Parcel R2 = szdVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    szdVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
+    public static final Object b(i23 i23Var) {
+        Object fold = i23Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(i23 i23Var, Object obj) {
+        if (obj == null) {
+            obj = b(i23Var);
         }
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return i23Var.fold(new oac(((Number) obj).intValue(), i23Var), d);
+        }
+        qac.n();
+        return null;
     }
 }

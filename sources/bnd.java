@@ -1,48 +1,27 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class bnd implements nh5 {
+    public final /* synthetic */ dnd a;
+    public final /* synthetic */ mnd b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ byte[] d;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class bnd {
-    public static final boolean a;
-    public static final WeakHashMap b;
-
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public bnd(dnd dndVar, mnd mndVar, long j, byte[] bArr) {
+        this.a = dndVar;
+        this.b = mndVar;
+        this.c = j;
+        this.d = bArr;
     }
 
-    public static void a(WebView webView, String str, Set set, and andVar) {
-        if (!end.c.b()) {
-            yid.d("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
-        }
-        gnd c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new l11(new tld((Object) andVar, (byte) 0)));
+    @Override // nh5
+    public final void a() {
+        this.b.b(5, null, this.c);
     }
 
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static gnd c(WebView webView) {
-        if (!end.e.b() || !a) {
-            return new gnd(fnd.a.createWebView(webView));
-        }
-        WeakHashMap weakHashMap = b;
-        gnd gndVar = (gnd) weakHashMap.get(webView);
-        if (gndVar != null) {
-            return gndVar;
-        }
-        gnd gndVar2 = new gnd(fnd.a.createWebView(webView));
-        weakHashMap.put(webView, gndVar2);
-        return gndVar2;
+    @Override // nh5
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

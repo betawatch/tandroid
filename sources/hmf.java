@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class hmf implements y68 {
-    public static final hmf a = new hmf();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+public abstract class hmf {
+    public final ct7 a(et7 et7Var) {
+        ByteBuffer byteBuffer = et7Var.c;
+        byteBuffer.getClass();
+        tjf.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
+        return b(et7Var, byteBuffer);
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    public abstract ct7 b(et7 et7Var, ByteBuffer byteBuffer);
 }

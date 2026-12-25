@@ -1,51 +1,58 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ol9 implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bm9 b;
+public final class ol9 extends nl9 {
+    public final /* synthetic */ ql9 g0;
 
-    public /* synthetic */ ol9(bm9 bm9Var, byte b) {
-        this.a = b;
-        this.b = bm9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ol9(ql9 ql9Var, nl9 nl9Var, TLRPC.ReactionCount reactionCount, boolean z) {
+        super(nl9Var, ql9Var.l, ql9Var.w, reactionCount, z, ql9Var.y);
+        this.g0 = ql9Var;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        byte b = this.a;
-        bm9 bm9Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = bm9Var.d;
-                bm9Var.b.getClass();
-                int U = RecyclerView.U(view);
-                if (U >= 0 && U < arrayList.size() && (view instanceof zl9)) {
-                    ((zl9) view).f(((sl9) arrayList.get(U)).c, true);
-                    break;
-                }
-                break;
-            default:
-                if (view instanceof zl9) {
-                    zl9 zl9Var = (zl9) view;
-                    yl9 yl9Var = zl9Var.b;
-                    zl9Var.R = false;
-                    yl9Var.setAlpha(1.0f);
-                    if (!bm9Var.R0) {
-                        zl9Var.c();
-                        break;
-                    } else {
-                        yl9Var.setScaleX(zl9Var.M * (zl9Var.x ? 0.76f : 1.0f));
-                        yl9Var.setScaleY(zl9Var.M * (zl9Var.x ? 0.76f : 1.0f));
-                        break;
-                    }
-                }
-                break;
+    @Override // nl9
+    public final float j() {
+        return this.g0.a;
+    }
+
+    @Override // nl9
+    public final ImageReceiver k() {
+        return (ImageReceiver) this.g0.E.get(this.r);
+    }
+
+    @Override // nl9
+    public final oqa l() {
+        return this.g0.K;
+    }
+
+    @Override // nl9
+    public final boolean m() {
+        return this.g0.x.a4();
+    }
+
+    @Override // nl9
+    public final boolean n() {
+        ql9 ql9Var = this.g0;
+        int i1 = ql9Var.x.i1();
+        long g1 = ql9Var.x.g1();
+        ll9 ll9Var = ll9.B;
+        if (ll9Var == null) {
+            return false;
         }
+        int i = ll9Var.a;
+        if (i != 2 && i != 0) {
+            return false;
+        }
+        long j = ll9Var.o;
+        return ((j != 0 && g1 == j) || i1 == ll9Var.n) && ll9Var.p.equals(this.r);
+    }
+
+    @Override // nl9
+    public final void o() {
+        this.g0.E.remove(this.r);
     }
 }

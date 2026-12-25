@@ -1,57 +1,26 @@
 // default package
 
-import java.util.Iterator;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class ba6 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
-    }
+public interface ba6 extends aa6 {
+    Object call(Object... objArr);
 
-    public static boolean a(Object obj, Object obj2) {
-        int i;
-        if (obj == null) {
-            return obj2 == null;
-        }
-        if (obj2 != null) {
-            try {
-                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
-                    JSONObject jSONObject = (JSONObject) obj;
-                    JSONObject jSONObject2 = (JSONObject) obj2;
-                    if (jSONObject.length() == jSONObject2.length()) {
-                        Iterator<String> keys = jSONObject.keys();
-                        while (keys.hasNext()) {
-                            String next = keys.next();
-                            if (jSONObject2.has(next)) {
-                                zkf.h(next);
-                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
-                                }
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
-                        return obj.equals(obj2);
-                    }
-                    JSONArray jSONArray = (JSONArray) obj;
-                    JSONArray jSONArray2 = (JSONArray) obj2;
-                    if (jSONArray.length() == jSONArray2.length()) {
-                        for (0; i < jSONArray.length(); i + 1) {
-                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
-                        }
-                        return true;
-                    }
-                }
-            } catch (JSONException unused) {
-            }
-        }
-        return false;
-    }
+    Object callBy(Map map);
+
+    List getParameters();
+
+    ga6 getReturnType();
+
+    List getTypeParameters();
+
+    ha6 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

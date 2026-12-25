@@ -1,31 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.hardware.camera2.CameraCharacteristics;
+import android.util.Range;
+import android.util.Size;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a4a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d4a b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class a4a {
+    public final String a;
+    public final y5a b;
+    public final CameraCharacteristics c;
+    public final Size d;
+    public final int e;
+    public final z5a f;
+    public final a6a g;
+    public final Range h;
+    public final lr i;
+    public final float j;
 
-    public /* synthetic */ a4a(d4a d4aVar, byte b) {
-        this.a = b;
-        this.b = d4aVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        d4a d4aVar = this.b;
-        switch (b) {
-            case 0:
-                d4aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d4aVar.g();
-                break;
-            default:
-                d4aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d4aVar.g();
-                break;
-        }
+    public a4a(String str, y5a y5aVar, CameraCharacteristics cameraCharacteristics, Size size, int i, z5a z5aVar, a6a a6aVar, Range range, lr lrVar, float f) {
+        this.a = str;
+        this.b = y5aVar;
+        this.c = cameraCharacteristics;
+        this.d = size;
+        this.e = i;
+        this.f = z5aVar;
+        this.g = a6aVar;
+        this.h = range;
+        this.i = lrVar;
+        this.j = f;
     }
 }

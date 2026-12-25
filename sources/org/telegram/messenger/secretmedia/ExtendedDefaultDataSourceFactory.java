@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements kc3 {
-    private final kc3 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements ic3 {
+    private final ic3 baseDataSourceFactory;
     private final Context context;
-    private final snc listener;
+    private final kmc listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, snc sncVar, kc3 kc3Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, kmc kmcVar, ic3 ic3Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = sncVar;
-        this.baseDataSourceFactory = kc3Var;
+        this.listener = kmcVar;
+        this.baseDataSourceFactory = ic3Var;
     }
 
-    @Override // kc3
+    @Override // ic3
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements kc3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, snc sncVar) {
-        this(context, sncVar, r0);
-        vq4 vq4Var = new vq4((byte) 5);
-        vq4Var.d = str;
-        vq4Var.c = sncVar;
-        vq4Var.a = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, kmc kmcVar) {
+        this(context, kmcVar, r0);
+        tq4 tq4Var = new tq4((byte) 5);
+        tq4Var.d = str;
+        tq4Var.c = kmcVar;
+        tq4Var.a = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (snc) null);
+        this(context, str, (kmc) null);
     }
 }

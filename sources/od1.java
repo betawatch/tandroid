@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public interface od1 {
-    void C(String str);
+import android.hardware.Camera;
+import org.telegram.messenger.camera.CameraSession;
 
-    void K0(bw7 bw7Var);
-
-    boolean L(String str, hd1 hd1Var);
-
-    void onDismiss();
-
-    String w0();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class od1 implements Camera.AutoFocusCallback {
+    @Override // android.hardware.Camera.AutoFocusCallback
+    public final void onAutoFocus(boolean z, Camera camera) {
+        CameraSession.lambda$new$0(z, camera);
+    }
 }

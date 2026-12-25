@@ -8,18 +8,18 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class TL_account {
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class BusinessAwayMessageSchedule extends TLObject {
         public static BusinessAwayMessageSchedule TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (BusinessAwayMessageSchedule) TLObject.TLdeserialize(BusinessAwayMessageSchedule.class, i != -1007487743 ? i != -910564679 ? i != -867328308 ? null : new TL_businessAwayMessageScheduleCustom() : new TL_businessAwayMessageScheduleAlways() : new TL_businessAwayMessageScheduleOutsideWorkHours(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static abstract class ChatThemes extends TLObject {
         public static ChatThemes TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (ChatThemes) TLObject.TLdeserialize(ChatThemes.class, fromConstructor(i), inputSerializedData, i, z);
@@ -36,14 +36,14 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class EmailVerified extends TLObject {
         public static EmailVerified TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (EmailVerified) TLObject.TLdeserialize(EmailVerified.class, i != -507835039 ? i != 731303195 ? null : new TL_emailVerified() : new TL_emailVerifiedLogin(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class EmojiStatuses extends TLObject {
         public long hash;
         public ArrayList<TLRPC.EmojiStatus> statuses = new ArrayList<>();
@@ -53,14 +53,14 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class InputPasskeyResponse extends TLObject {
         public static InputPasskeyResponse TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (InputPasskeyResponse) TLObject.TLdeserialize(InputPasskeyResponse.class, i != -1021329078 ? i != 1046713180 ? null : new inputPasskeyResponseRegister() : new inputPasskeyResponseLogin(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Passkey extends TLObject {
         public static final int constructor = -1738457409;
         public int date;
@@ -104,7 +104,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Passkeys extends TLObject {
         public static final int constructor = -119494116;
         public ArrayList<Passkey> passkeys = new ArrayList<>();
@@ -115,7 +115,7 @@ public class TL_account {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.passkeys = Vector.deserialize(inputSerializedData, new u1c((byte) 28), z);
+            this.passkeys = Vector.deserialize(inputSerializedData, new n0c((byte) 28), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -125,7 +125,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Password extends TLObject {
         public TLRPC.PasswordKdfAlgo current_algo;
         public String email_unconfirmed_pattern;
@@ -147,7 +147,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class ReactionNotificationsFrom extends TLObject {
         public static ReactionNotificationsFrom TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -155,21 +155,21 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class RequirementToContact extends TLObject {
         public static RequirementToContact TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (RequirementToContact) TLObject.TLdeserialize(RequirementToContact.class, i != -1258914157 ? i != -444472087 ? i != 84580409 ? null : new requirementToContactEmpty() : new requirementToContactPremium() : new requirementToContactPaidMessages(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class ResetPasswordResult extends TLObject {
         public static ResetPasswordResult TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (ResetPasswordResult) TLObject.TLdeserialize(ResetPasswordResult.class, i != -478701471 ? i != -383330754 ? i != -370148227 ? null : new resetPasswordRequestedWait() : new resetPasswordOk() : new resetPasswordFailedWait(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class SavedMusicIds extends TLObject {
         public ArrayList<Long> ids = new ArrayList<>();
 
@@ -178,21 +178,21 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class SavedRingtone extends TLObject {
         public static SavedRingtone TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (SavedRingtone) TLObject.TLdeserialize(SavedRingtone.class, i != -1222230163 ? i != 523271863 ? null : new TL_savedRingtoneConverted() : new TL_savedRingtone(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class SavedRingtones extends TLObject {
         public static SavedRingtones TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (SavedRingtones) TLObject.TLdeserialize(SavedRingtones.class, i != -1041683259 ? i != -67704655 ? null : new TL_savedRingtonesNotModified() : new TL_savedRingtones(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static abstract class SimBindPrompt extends TLObject {
         public static SimBindPrompt TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (SimBindPrompt) TLObject.TLdeserialize(SimBindPrompt.class, fromConstructor(i), inputSerializedData, i, z);
@@ -212,7 +212,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static abstract class SimMatchStatus extends TLObject {
         public static SimMatchStatus TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -239,7 +239,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_birthday extends TLObject {
         public static final int constructor = 1821253126;
         public int day;
@@ -273,7 +273,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessAwayMessage extends TLObject {
         public static final int constructor = -283809188;
         public int flags;
@@ -308,7 +308,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessAwayMessageScheduleAlways extends BusinessAwayMessageSchedule {
         public static final int constructor = -910564679;
 
@@ -318,7 +318,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessAwayMessageScheduleCustom extends BusinessAwayMessageSchedule {
         public static final int constructor = -867328308;
         public int end_date;
@@ -338,7 +338,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessAwayMessageScheduleOutsideWorkHours extends BusinessAwayMessageSchedule {
         public static final int constructor = -1007487743;
 
@@ -348,7 +348,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessBotRecipients extends TLObject {
         public static final int constructor = -1198722189;
         public boolean contacts;
@@ -404,7 +404,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessBotRights extends TLObject {
         public static final int constructor = -1604170505;
         public boolean change_gift_settings;
@@ -547,7 +547,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessChatLink extends TLObject {
         public static final int constructor = -1263638929;
         public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
@@ -567,7 +567,7 @@ public class TL_account {
             this.link = inputSerializedData.readString(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.entities = Vector.deserialize(inputSerializedData, new oc7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new zb7((byte) 28), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.title = inputSerializedData.readString(z);
@@ -591,7 +591,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessGreetingMessage extends TLObject {
         public static final int constructor = -451302485;
         public int no_activity_days;
@@ -618,7 +618,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessIntro extends TLObject {
         public static final int constructor = 1510606445;
         public String description;
@@ -652,7 +652,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessRecipients extends TLObject {
         public static final int constructor = 554733559;
         public boolean contacts;
@@ -701,7 +701,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessWeeklyOpen extends TLObject {
         public static final int constructor = 302717625;
         public int end_minute;
@@ -725,7 +725,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_businessWorkHours extends TLObject {
         public static final int constructor = -1936543592;
         public int flags;
@@ -743,7 +743,7 @@ public class TL_account {
             this.flags = readInt32;
             this.open_now = TLObject.hasFlag(readInt32, 1);
             this.timezone_id = inputSerializedData.readString(z);
-            this.weekly_open = Vector.deserialize(inputSerializedData, new u1c((byte) 29), z);
+            this.weekly_open = Vector.deserialize(inputSerializedData, new n0c((byte) 29), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -757,7 +757,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_connectedBot extends TLObject {
         public static final int constructor = 54448129;
         public long bot_id;
@@ -808,7 +808,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_contactBirthday extends TLObject {
         public static final int constructor = 496600883;
         public TL_birthday birthday;
@@ -832,7 +832,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_emailVerified extends EmailVerified {
         public static final int constructor = 731303195;
         public String email;
@@ -849,7 +849,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_emailVerifiedLogin extends EmailVerified {
         public static final int constructor = -507835039;
         public String email;
@@ -869,14 +869,14 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_emojiStatuses extends EmojiStatuses {
         public static final int constructor = -1866176559;
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.statuses = Vector.deserialize(inputSerializedData, new w1c((byte) 0), z);
+            this.statuses = Vector.deserialize(inputSerializedData, new q0c((byte) 0), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -887,7 +887,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_emojiStatusesNotModified extends EmojiStatuses {
         public static final int constructor = -796072379;
 
@@ -897,7 +897,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_inputBusinessAwayMessage extends TLObject {
         public static final int constructor = -2094959136;
         public int flags;
@@ -930,7 +930,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_inputBusinessBotRecipients extends TLObject {
         public static final int constructor = -991587810;
         public boolean contacts;
@@ -957,10 +957,10 @@ public class TL_account {
             this.exclude_selected = TLObject.hasFlag(this.flags, 32);
             byte b = 27;
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.users = Vector.deserialize(inputSerializedData, new q1c(b), z);
+                this.users = Vector.deserialize(inputSerializedData, new j0c(b), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.exclude_users = Vector.deserialize(inputSerializedData, new q1c(b), z);
+                this.exclude_users = Vector.deserialize(inputSerializedData, new j0c(b), z);
             }
         }
 
@@ -987,7 +987,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_inputBusinessChatLink extends TLObject {
         public static final int constructor = 292003751;
         public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
@@ -1004,7 +1004,7 @@ public class TL_account {
             this.flags = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.entities = Vector.deserialize(inputSerializedData, new oc7((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new zb7((byte) 28), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.title = inputSerializedData.readString(z);
@@ -1025,7 +1025,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_inputBusinessGreetingMessage extends TLObject {
         public static final int constructor = 26528571;
         public int no_activity_days;
@@ -1048,7 +1048,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_inputBusinessIntro extends TLObject {
         public static final int constructor = 163867085;
         public String description;
@@ -1082,7 +1082,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_inputBusinessRecipients extends TLObject {
         public static final int constructor = 1871393450;
         public boolean contacts;
@@ -1107,7 +1107,7 @@ public class TL_account {
             this.non_contacts = TLObject.hasFlag(this.flags, 8);
             this.exclude_selected = TLObject.hasFlag(this.flags, 32);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.users = Vector.deserialize(inputSerializedData, new q1c((byte) 27), z);
+                this.users = Vector.deserialize(inputSerializedData, new j0c((byte) 27), z);
             }
         }
 
@@ -1131,7 +1131,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_password extends Password {
         public static final int constructor = -1787080453;
 
@@ -1205,7 +1205,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_password_layer144 extends Password {
         public static final int constructor = 408623183;
 
@@ -1273,7 +1273,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class TL_reactionsNotifySettings extends TLObject {
         public static final int constructor = 1910827608;
@@ -1323,7 +1323,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_savedMusicIds extends SavedMusicIds {
         public static final int constructor = -1718786506;
 
@@ -1339,7 +1339,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_savedMusicIdsNotModified extends SavedMusicIds {
         public static final int constructor = 1338514798;
 
@@ -1349,7 +1349,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_savedRingtone extends SavedRingtone {
         public static final int constructor = -1222230163;
 
@@ -1359,7 +1359,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_savedRingtoneConverted extends SavedRingtone {
         public static final int constructor = 523271863;
         public TLRPC.Document document;
@@ -1376,7 +1376,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_savedRingtones extends SavedRingtones {
         public static final int constructor = -1041683259;
         public long hash;
@@ -1385,7 +1385,7 @@ public class TL_account {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.ringtones = Vector.deserialize(inputSerializedData, new q1c((byte) 21), z);
+            this.ringtones = Vector.deserialize(inputSerializedData, new j0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1396,7 +1396,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_savedRingtonesNotModified extends SavedRingtones {
         public static final int constructor = -67704655;
 
@@ -1406,7 +1406,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_themes extends Themes {
         public static final int constructor = -1707242387;
         public long hash;
@@ -1415,7 +1415,7 @@ public class TL_account {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.themes = Vector.deserialize(inputSerializedData, new w1c((byte) 1), z);
+            this.themes = Vector.deserialize(inputSerializedData, new q0c((byte) 1), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1426,7 +1426,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_themesNotModified extends Themes {
         public static final int constructor = -199313886;
 
@@ -1436,7 +1436,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_wallPapers extends WallPapers {
         public static final int constructor = -842824308;
         public long hash;
@@ -1445,7 +1445,7 @@ public class TL_account {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.wallpapers = Vector.deserialize(inputSerializedData, new w1c((byte) 2), z);
+            this.wallpapers = Vector.deserialize(inputSerializedData, new q0c((byte) 2), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1456,7 +1456,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_wallPapersNotModified extends WallPapers {
         public static final int constructor = 471437699;
 
@@ -1466,7 +1466,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_webBrowserSettings extends WebBrowserSettings {
         public static final int constructor = 2045480115;
         public boolean display_close_button;
@@ -1483,8 +1483,8 @@ public class TL_account {
             this.open_external_browser = TLObject.hasFlag(readInt32, 1);
             this.display_close_button = TLObject.hasFlag(this.flags, 2);
             byte b = 3;
-            this.external_exceptions = Vector.deserialize(inputSerializedData, new w1c(b), z);
-            this.inapp_exceptions = Vector.deserialize(inputSerializedData, new w1c(b), z);
+            this.external_exceptions = Vector.deserialize(inputSerializedData, new q0c(b), z);
+            this.inapp_exceptions = Vector.deserialize(inputSerializedData, new q0c(b), z);
             this.hash = inputSerializedData.readInt64(z);
         }
 
@@ -1502,14 +1502,14 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Themes extends TLObject {
         public static Themes TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (Themes) TLObject.TLdeserialize(Themes.class, i != -1707242387 ? i != -199313886 ? null : new TL_themesNotModified() : new TL_themes(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Tl_chatThemes extends ChatThemes {
         public static final int constructor = -1106673293;
         public ArrayList<TLRPC.Chat> chats;
@@ -1523,9 +1523,9 @@ public class TL_account {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.hash = inputSerializedData.readInt64(z);
-            this.themes = Vector.deserialize(inputSerializedData, new w1c((byte) 4), z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.themes = Vector.deserialize(inputSerializedData, new q0c((byte) 4), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -1545,14 +1545,14 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class WallPapers extends TLObject {
         public static WallPapers TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (WallPapers) TLObject.TLdeserialize(WallPapers.class, i != -842824308 ? i != 471437699 ? null : new TL_wallPapersNotModified() : new TL_wallPapers(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static abstract class WebBrowserSettings extends TLObject {
         public static WebBrowserSettings TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (WebBrowserSettings) TLObject.TLdeserialize(WebBrowserSettings.class, fromConstructor(i), inputSerializedData, i, z);
@@ -1569,7 +1569,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class WebDomainException extends TLObject {
         public static final int constructor = -1824741993;
         public String domain;
@@ -1616,7 +1616,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class authorizationForm extends TLObject {
         public static final int constructor = -1389486888;
         public int flags;
@@ -1633,10 +1633,10 @@ public class TL_account {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.required_types = Vector.deserialize(inputSerializedData, new u1c((byte) 18), z);
-            this.values = Vector.deserialize(inputSerializedData, new w1c((byte) 5), z);
-            this.errors = Vector.deserialize(inputSerializedData, new w1c((byte) 6), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.required_types = Vector.deserialize(inputSerializedData, new n0c((byte) 18), z);
+            this.values = Vector.deserialize(inputSerializedData, new q0c((byte) 5), z);
+            this.errors = Vector.deserialize(inputSerializedData, new q0c((byte) 6), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.privacy_policy_url = inputSerializedData.readString(z);
             }
@@ -1656,7 +1656,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class authorizations extends TLObject {
         public static final int constructor = 1275039392;
         public int authorization_ttl_days;
@@ -1669,7 +1669,7 @@ public class TL_account {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.authorization_ttl_days = inputSerializedData.readInt32(z);
-            this.authorizations = Vector.deserialize(inputSerializedData, new w1c((byte) 7), z);
+            this.authorizations = Vector.deserialize(inputSerializedData, new q0c((byte) 7), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1680,7 +1680,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class autoDownloadSettings extends TLObject {
         public static final int constructor = 1674235686;
@@ -1708,7 +1708,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class businessChatLinks extends TLObject {
         public static final int constructor = -331111727;
         public ArrayList<TL_businessChatLink> links = new ArrayList<>();
@@ -1721,9 +1721,9 @@ public class TL_account {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.links = Vector.deserialize(inputSerializedData, new w1c((byte) 8), z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.links = Vector.deserialize(inputSerializedData, new q0c((byte) 8), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1735,7 +1735,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class connectedBots extends TLObject {
         public static final int constructor = 400029819;
         public ArrayList<TL_connectedBot> connected_bots = new ArrayList<>();
@@ -1747,8 +1747,8 @@ public class TL_account {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.connected_bots = Vector.deserialize(inputSerializedData, new w1c((byte) 9), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.connected_bots = Vector.deserialize(inputSerializedData, new q0c((byte) 9), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1759,7 +1759,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class contactBirthdays extends TLObject {
         public static final int constructor = 290452237;
         public ArrayList<TL_contactBirthday> contacts = new ArrayList<>();
@@ -1771,8 +1771,8 @@ public class TL_account {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.contacts = Vector.deserialize(inputSerializedData, new w1c((byte) 10), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.contacts = Vector.deserialize(inputSerializedData, new q0c((byte) 10), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1783,7 +1783,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class contentSettings extends TLObject {
         public static final int constructor = 1474462241;
@@ -1814,7 +1814,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class inputPasskeyCredentialPublicKey extends TLObject {
         public static final int constructor = 1009235855;
         public String id;
@@ -1841,7 +1841,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class inputPasskeyResponseLogin extends InputPasskeyResponse {
         public static final int constructor = -1021329078;
         public byte[] authenticator_data;
@@ -1867,7 +1867,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class inputPasskeyResponseRegister extends InputPasskeyResponse {
         public static final int constructor = 1046713180;
         public byte[] attestation_object;
@@ -1887,7 +1887,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class inputSimBindDiagnosticEvent extends TLObject {
         public static final int constructor = -900221194;
@@ -1931,7 +1931,7 @@ public class TL_account {
             this.network = inputSerializedData.readString(z);
             this.client_date = inputSerializedData.readInt32(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.subscriptions = Vector.deserialize(inputSerializedData, new w1c((byte) 11), z);
+                this.subscriptions = Vector.deserialize(inputSerializedData, new q0c((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.active_subscription_count = inputSerializedData.readInt32(z);
@@ -2046,7 +2046,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class inputSimBindDiagnosticSubscription extends TLObject {
         public static final int constructor = 619505180;
@@ -2094,7 +2094,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class inputSimEnvironment extends TLObject {
         public static final int constructor = 1799126836;
@@ -2146,7 +2146,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class inputSimInfo extends TLObject {
         public static final int constructor = -1435250689;
@@ -2198,7 +2198,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class inputSimSlot extends TLObject {
         public static final int constructor = 2062611199;
@@ -2272,7 +2272,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class inputSimStatus extends TLObject {
         public static final int constructor = -1093926184;
@@ -2310,7 +2310,7 @@ public class TL_account {
                 this.matched_subscription_id = inputSerializedData.readInt32(z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.slots = Vector.deserialize(inputSerializedData, new w1c((byte) 12), z);
+                this.slots = Vector.deserialize(inputSerializedData, new q0c((byte) 12), z);
             }
             if (TLObject.hasFlag(this.flags, 16)) {
                 this.active_subscription_count = inputSerializedData.readInt32(z);
@@ -2369,7 +2369,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class paidMessagesRevenue extends TLObject {
         public static final int constructor = 504403720;
@@ -2391,7 +2391,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class passkeyLoginOptions extends TLObject {
         public static final int constructor = -503089271;
         public TLRPC.TL_dataJSON options;
@@ -2412,7 +2412,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class passkeyRegistrationOptions extends TLObject {
         public static final int constructor = -513057567;
         public TLRPC.TL_dataJSON options;
@@ -2433,7 +2433,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class passwordInputSettings extends TLObject {
         public static final int constructor = -1036572727;
         public String email;
@@ -2490,7 +2490,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class passwordSettings extends TLObject {
         public static final int constructor = -1705233435;
         public String email;
@@ -2526,7 +2526,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class privacyRules extends TLObject {
         public static final int constructor = 1352683077;
         public ArrayList<TLRPC.PrivacyRule> rules = new ArrayList<>();
@@ -2539,9 +2539,9 @@ public class TL_account {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.rules = Vector.deserialize(inputSerializedData, new w1c((byte) 13), z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.rules = Vector.deserialize(inputSerializedData, new q0c((byte) 13), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -2553,7 +2553,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class requirementToContactEmpty extends RequirementToContact {
         public static final int constructor = 84580409;
 
@@ -2563,7 +2563,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class requirementToContactPaidMessages extends RequirementToContact {
         public static final int constructor = -1258914157;
         public long stars_amount;
@@ -2580,7 +2580,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class requirementToContactPremium extends RequirementToContact {
         public static final int constructor = -444472087;
 
@@ -2590,7 +2590,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class resetPasswordFailedWait extends ResetPasswordResult {
         public static final int constructor = -478701471;
         public int retry_date;
@@ -2607,7 +2607,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class resetPasswordOk extends ResetPasswordResult {
         public static final int constructor = -383330754;
 
@@ -2617,7 +2617,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class resetPasswordRequestedWait extends ResetPasswordResult {
         public static final int constructor = -370148227;
         public int until_date;
@@ -2634,7 +2634,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class resolvedBusinessChatLinks extends TLObject {
         public static final int constructor = -1708937439;
         public int flags;
@@ -2655,10 +2655,10 @@ public class TL_account {
             this.message = inputSerializedData.readString(z);
             byte b = 28;
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.entities = Vector.deserialize(inputSerializedData, new oc7(b), z);
+                this.entities = Vector.deserialize(inputSerializedData, new zb7(b), z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new i1c(b), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c(b), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -2675,7 +2675,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class sentEmailCode extends TLObject {
         public static final int constructor = -2128640689;
         public String email_pattern;
@@ -2699,7 +2699,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class simBindChallenge extends TLObject {
         public static final int constructor = 2047481077;
         public int expires;
@@ -2726,7 +2726,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class simBindNonce extends TLObject {
         public static final int constructor = -531519848;
         public int expires;
@@ -2750,7 +2750,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class simBindPromptBind extends SimBindPrompt {
         public static final int constructor = 1815256967;
 
@@ -2760,7 +2760,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class simBindPromptPermission extends SimBindPrompt {
         public static final int constructor = 585150448;
 
@@ -2770,7 +2770,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class simBindPromptWarning extends SimBindPrompt {
         public static final int constructor = -583290743;
 
@@ -2780,7 +2780,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class simBindState extends TLObject {
         public static final int constructor = 102119109;
@@ -2857,7 +2857,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class simMatchStatusMatched extends SimMatchStatus {
         public static final int constructor = 1386872376;
@@ -2868,7 +2868,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class simMatchStatusNoNumberOnSim extends SimMatchStatus {
         public static final int constructor = 49415304;
@@ -2879,7 +2879,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class simMatchStatusNoPermission extends SimMatchStatus {
         public static final int constructor = 199010177;
@@ -2890,7 +2890,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class simMatchStatusNumberMismatch extends SimMatchStatus {
         public static final int constructor = 1682022436;
@@ -2901,7 +2901,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class simMatchStatusSimMissing extends SimMatchStatus {
         public static final int constructor = -2102227530;
@@ -2912,7 +2912,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class simMatchStatusUnsupported extends SimMatchStatus {
         public static final int constructor = 924559884;
@@ -2923,7 +2923,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class tmpPassword extends TLObject {
         public static final int constructor = -614138572;
         public byte[] tmp_password;
@@ -2947,7 +2947,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class updateSimBindState extends TLRPC.Update {
         public static final int constructor = -978470203;
@@ -2965,7 +2965,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class webAuthorizations extends TLObject {
         public static final int constructor = -313079300;
         public ArrayList<TLRPC.TL_webAuthorization> authorizations = new ArrayList<>();
@@ -2977,8 +2977,8 @@ public class TL_account {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.authorizations = Vector.deserialize(inputSerializedData, new w1c((byte) 14), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.authorizations = Vector.deserialize(inputSerializedData, new q0c((byte) 14), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -2989,7 +2989,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class webPagePreview extends TLObject {
         public static final int constructor = -1936029524;
         public TLRPC.MessageMedia media;
@@ -3003,8 +3003,8 @@ public class TL_account {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new i1c((byte) 28), z);
-            this.users = Vector.deserialize(inputSerializedData, new i1c((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new b0c((byte) 28), z);
+            this.users = Vector.deserialize(inputSerializedData, new b0c((byte) 21), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -3016,7 +3016,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class TL_reactionNotificationsFromAll extends ReactionNotificationsFrom {
         public static final int constructor = 1268654752;
@@ -3031,7 +3031,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes.dex */
     public static class TL_reactionNotificationsFromContacts extends ReactionNotificationsFrom {
         public static final int constructor = -1161583078;
@@ -3046,7 +3046,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_chatThemesNotModified extends ChatThemes {
         public static final int constructor = -535699004;
 
@@ -3060,7 +3060,7 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_webBrowserSettingsNotModified extends WebBrowserSettings {
         public static final int constructor = -1021538482;
 

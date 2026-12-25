@@ -1,82 +1,66 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
 import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ztd extends kud {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class ztd extends iud {
+    public final fj0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ztd(aud audVar, jud judVar, vx2 vx2Var) {
-        super(judVar);
-        this.c = vx2Var;
-        this.d = audVar;
+    public ztd(int i, fj0 fj0Var) {
+        super(i);
+        this.b = fj0Var;
     }
 
-    @Override // kud
-    public final void a() {
-        hv5 w6gVar;
-        byte b = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((aud) obj).c.h((vx2) obj2);
-                break;
-            default:
-                dud dudVar = (dud) obj2;
-                wvd wvdVar = (wvd) obj;
-                if (dudVar.j(0)) {
-                    vx2 vx2Var = wvdVar.b;
-                    if (!vx2Var.d()) {
-                        if (dudVar.x && !vx2Var.b()) {
-                            dudVar.g();
-                            dudVar.a();
-                            break;
-                        } else {
-                            dudVar.h(vx2Var);
-                            break;
-                        }
-                    } else {
-                        hwd hwdVar = wvdVar.c;
-                        zkf.h(hwdVar);
-                        vx2 vx2Var2 = hwdVar.c;
-                        if (!vx2Var2.d()) {
-                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(vx2Var2)), new Exception());
-                            dudVar.h(vx2Var2);
-                            break;
-                        } else {
-                            dudVar.H = true;
-                            IBinder iBinder = hwdVar.b;
-                            if (iBinder == null) {
-                                w6gVar = null;
-                            } else {
-                                int i = f5.b;
-                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                                w6gVar = queryLocalInterface instanceof hv5 ? (hv5) queryLocalInterface : new w6g(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                            }
-                            zkf.h(w6gVar);
-                            dudVar.I = w6gVar;
-                            dudVar.J = hwdVar.d;
-                            dudVar.K = hwdVar.e;
-                            dudVar.a();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // iud
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ztd(bud budVar, dud dudVar, dud dudVar2, wvd wvdVar) {
-        super(dudVar);
-        this.c = dudVar2;
-        this.d = wvdVar;
+    @Override // iud
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, jz6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
+    }
+
+    @Override // iud
+    public final void c(t7b t7bVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) t7bVar.b;
+        fj0 fj0Var = this.b;
+        map.put(fj0Var, valueOf);
+        fj0Var.b(new zud(t7bVar, fj0Var));
+    }
+
+    @Override // iud
+    public final void d(ftd ftdVar) {
+        try {
+            fj0 fj0Var = this.b;
+            try {
+                try {
+                    fj0Var.n(ftdVar.b);
+                } catch (DeadObjectException e) {
+                    fj0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                fj0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

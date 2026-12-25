@@ -1,33 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fva implements kyc {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fva implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uw0 b;
-    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ jwa b;
 
-    public /* synthetic */ fva(uw0 uw0Var, TLRPC.Document document, byte b) {
+    public /* synthetic */ fva(jwa jwaVar, byte b) {
         this.a = b;
-        this.b = uw0Var;
-        this.c = document;
+        this.b = jwaVar;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TLRPC.Document document = this.c;
-        uw0 uw0Var = this.b;
-        String str = (String) obj;
+        jwa jwaVar = this.b;
         switch (b) {
             case 0:
-                uw0Var.a(str, document);
+                jwaVar.u2 = true;
+                mz4 mz4Var = jwaVar.s2;
+                mz4Var.r.setText("");
+                cn.I3(mz4Var.r);
                 break;
             default:
-                uw0Var.a(str, document);
-                break;
+                sy6 sy6Var = new sy6((byte) 23);
+                if (!jwaVar.d) {
+                    sy6Var.run();
+                    break;
+                } else {
+                    mz4 mz4Var2 = jwaVar.s2;
+                    if (mz4Var2 != null) {
+                        cn.x1(mz4Var2.r);
+                    }
+                    cn.h3(sy6Var, 300L);
+                    break;
+                }
         }
     }
 }

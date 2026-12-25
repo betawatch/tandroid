@@ -1,19 +1,15 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class lk5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ yl5 a;
+public final class lk5 extends e49 {
+    public final /* synthetic */ ul5 I;
 
-    public lk5(yl5 yl5Var) {
-        this.a = yl5Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.P2 = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lk5(ul5 ul5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.I = ul5Var;
     }
 }

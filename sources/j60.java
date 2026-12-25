@@ -3,26 +3,26 @@
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class j60 extends d4 {
     public int f;
     public byte h;
     public long n;
 
-    @Override // a2, n11
+    @Override // a2, m11
     public final void getBox(WritableByteChannel writableByteChannel) {
         writableByteChannel.write(e());
         ByteBuffer allocate = ByteBuffer.allocate(28);
         allocate.position(6);
-        uef.d(1, allocate);
-        uef.d(0, allocate);
-        uef.d(0, allocate);
+        odf.d(1, allocate);
+        odf.d(0, allocate);
+        odf.d(0, allocate);
         allocate.putInt(0);
-        uef.d(this.f, allocate);
-        uef.d(this.h, allocate);
-        uef.d(0, allocate);
-        uef.d(0, allocate);
+        odf.d(this.f, allocate);
+        odf.d(this.h, allocate);
+        odf.d(0, allocate);
+        odf.d(0, allocate);
         boolean equals = this.e.equals("mlpa");
         long j = this.n;
         if (equals) {
@@ -34,7 +34,7 @@ public final class j60 extends d4 {
         d(writableByteChannel);
     }
 
-    @Override // a2, n11
+    @Override // a2, m11
     public final long getSize() {
         long b = b();
         return 28 + b + (b + 36 >= 4294967296L ? 16 : 8);

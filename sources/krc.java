@@ -1,104 +1,123 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.method.TransformationMethod;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class krc extends zh0 {
-    public int i;
-    public int j;
-    public boolean k;
-    public int l;
-    public byte[] m;
-    public int n;
-    public long o;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class krc implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lrc b;
 
-    @Override // zh0
-    public final d50 a(d50 d50Var) {
-        if (!ayc.P(d50Var.c)) {
-            throw new g50(d50Var);
+    public /* synthetic */ krc(lrc lrcVar, byte b) {
+        this.a = b;
+        this.b = lrcVar;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        vi9 vi9Var;
+        byte b = this.a;
+        lrc lrcVar = this.b;
+        switch (b) {
+            case 0:
+                if (lrcVar.L) {
+                    if (lrcVar.K.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        cn.X3(lrcVar.K, true, 0.1f, true, true);
+                    } else if (lrcVar.K.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        cn.X3(lrcVar.K, false, 0.1f, true, true);
+                    }
+                }
+                y3b y3bVar = lrcVar.H;
+                if (y3bVar != null && lrcVar.R != 2) {
+                    y3bVar.a(!TextUtils.isEmpty(editable), true);
+                    break;
+                }
+                break;
+            default:
+                if (!lrcVar.P) {
+                    byte b2 = lrcVar.R;
+                    if (b2 == 0) {
+                        vi9 animatedDrawable = lrcVar.a.getAnimatedDrawable();
+                        if (lrcVar.n.length() <= 0) {
+                            if (animatedDrawable != lrcVar.f0[3] || lrcVar.n.getTransformationMethod() != null) {
+                                vi9[] vi9VarArr = lrcVar.f0;
+                                if (animatedDrawable != vi9VarArr[5]) {
+                                    vi9VarArr[2].L(-1);
+                                    vi9 vi9Var2 = lrcVar.f0[2];
+                                    if (animatedDrawable != vi9Var2) {
+                                        lrcVar.a.setAnimation(vi9Var2);
+                                        lrcVar.f0[2].J(49, false, false);
+                                    }
+                                    lrcVar.a.d();
+                                    break;
+                                }
+                            }
+                            lrcVar.a.setAnimation(lrcVar.f0[4]);
+                            lrcVar.f0[4].P(false, 0.0f);
+                            lrcVar.a.d();
+                            break;
+                        } else {
+                            TransformationMethod transformationMethod = lrcVar.n.getTransformationMethod();
+                            vi9[] vi9VarArr2 = lrcVar.f0;
+                            if (transformationMethod != null) {
+                                if (animatedDrawable != vi9VarArr2[3]) {
+                                    vi9 vi9Var3 = vi9VarArr2[2];
+                                    if (animatedDrawable == vi9Var3) {
+                                        if (vi9Var3.e0 < 49) {
+                                            vi9Var3.L(49);
+                                            break;
+                                        }
+                                    } else {
+                                        lrcVar.a.setAnimation(vi9Var3);
+                                        lrcVar.f0[2].L(49);
+                                        lrcVar.f0[2].P(false, 0.0f);
+                                        lrcVar.a.d();
+                                        break;
+                                    }
+                                }
+                            } else if (animatedDrawable != vi9VarArr2[3] && animatedDrawable != (vi9Var = vi9VarArr2[5])) {
+                                lrcVar.a.setAnimation(vi9Var);
+                                lrcVar.f0[5].P(false, 0.0f);
+                                lrcVar.a.d();
+                                break;
+                            }
+                        }
+                    } else if (b2 == 1) {
+                        try {
+                            lrcVar.f0[6].L((int) ((Math.min(1.0f, lrcVar.n.getLayout().getLineWidth(0) / lrcVar.n.getWidth()) * 142.0f) + 18.0f));
+                            lrcVar.a.d();
+                            break;
+                        } catch (Exception e) {
+                            rk4.g(e, true);
+                        }
+                    }
+                }
+                break;
         }
-        this.k = true;
-        return (this.i == 0 && this.j == 0) ? d50.e : d50Var;
     }
 
-    @Override // zh0
-    public final void b() {
-        if (this.k) {
-            this.k = false;
-            int i = this.j;
-            int i2 = this.b.d;
-            this.m = new byte[i * i2];
-            this.l = this.i * i2;
-        }
-        this.n = 0;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // zh0, h50
-    public final boolean c() {
-        return super.c() && this.n == 0;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // zh0, h50
-    public final ByteBuffer d() {
-        int i;
-        if (super.c() && (i = this.n) > 0) {
-            l(i).put(this.m, 0, this.n).flip();
-            this.n = 0;
-        }
-        return super.d();
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // h50
-    public final void f(ByteBuffer byteBuffer) {
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int i = limit - position;
-        if (i != 0) {
-            int min = Math.min(i, this.l);
-            this.o += min / this.b.d;
-            this.l -= min;
-            byteBuffer.position(position + min);
-            if (this.l > 0) {
-                return;
-            }
-            int i2 = i - min;
-            int length = (this.n + i2) - this.m.length;
-            ByteBuffer l = l(length);
-            int j = ayc.j(length, 0, this.n);
-            l.put(this.m, 0, j);
-            int j2 = ayc.j(length - j, 0, i2);
-            byteBuffer.limit(byteBuffer.position() + j2);
-            l.put(byteBuffer);
-            byteBuffer.limit(limit);
-            int i3 = i2 - j2;
-            int i4 = this.n - j;
-            this.n = i4;
-            byte[] bArr = this.m;
-            System.arraycopy(bArr, j, bArr, 0, i4);
-            byteBuffer.get(this.m, this.n, i3);
-            this.n += i3;
-            l.flip();
-        }
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // zh0, h50
-    public final long i(long j) {
-        return Math.max(0L, j - ayc.e0(this.b.a, this.j + this.i));
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override // zh0
-    public final void j() {
-        if (this.k) {
-            if (this.n > 0) {
-                this.o += r0 / this.b.d;
-            }
-            this.n = 0;
-        }
-    }
-
-    @Override // zh0
-    public final void k() {
-        this.m = ayc.b;
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

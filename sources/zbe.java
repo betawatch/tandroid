@@ -1,25 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zbe {
-    public static final zbe c;
-    public static final zbe d;
-    public final boolean a;
-    public final RuntimeException b;
+public abstract class zbe {
+    public static final ng4 a;
+    public static final ng4[] b;
 
     static {
-        if (rce.f) {
-            d = null;
-            c = null;
-        } else {
-            d = new zbe(false, null);
-            c = new zbe(true, null);
-        }
-    }
-
-    public zbe(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+        ng4 ng4Var = new ng4("register", -1, 1L, true);
+        a = ng4Var;
+        b = new ng4[]{ng4Var, new ng4("unregister", -1, 1L, true)};
     }
 }

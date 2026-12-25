@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class t1 extends LinearLayout {
     public final /* synthetic */ byte a;
@@ -24,22 +24,22 @@ public class t1 extends LinearLayout {
             default:
                 setOrientation(1);
                 setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
-                TextView k = dg9.k(context, 1, 14.0f);
-                int i = l8c.A6;
-                n9c.X(k, i, null);
+                TextView k = hd9.k(context, 1, 14.0f);
+                int i = d7c.A6;
+                f8c.X(k, i, null);
                 k.setTypeface(cn.o());
-                k.setText(xo6.M0(2131754940, null));
+                k.setText(uo6.M0(2131754940, null));
                 addView(k);
                 TextView textView = new TextView(context);
                 textView.setTextSize(1, 14.0f);
-                n9c.X(textView, i, null);
-                textView.setText(cn.W2(xo6.M0(2131754942, null)));
-                addView(textView, mgf.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
+                f8c.X(textView, i, null);
+                textView.setText(cn.W2(uo6.M0(2131754942, null)));
+                addView(textView, eff.q(-1, -2, 0.0f, 0, 0, 0, 0, 0));
                 TextView textView2 = new TextView(context);
                 textView2.setTextSize(1, 14.0f);
-                n9c.X(textView2, i, null);
-                textView2.setText(cn.W2(xo6.M0(2131754941, null)));
-                addView(textView2, mgf.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
+                f8c.X(textView2, i, null);
+                textView2.setText(cn.W2(uo6.M0(2131754941, null)));
+                addView(textView2, eff.q(-1, -2, 0.0f, 0, 0, 24, 0, 0));
                 break;
         }
     }
@@ -59,8 +59,8 @@ public class t1 extends LinearLayout {
         switch (this.a) {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
-                if (getParent() instanceof sga) {
-                    ((sga) getParent()).invalidate();
+                if (getParent() instanceof tfa) {
+                    ((tfa) getParent()).invalidate();
                     break;
                 }
                 break;

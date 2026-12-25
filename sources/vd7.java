@@ -1,40 +1,79 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.KeyEvent;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vd7 implements NativeLifecycleLock.NativePointerCallable {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vd7 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ VideoTrack c;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ KeyEvent.Callback g;
 
-    public /* synthetic */ vd7(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
+    public /* synthetic */ vd7(KeyEvent.Callback callback, float f, float f2, float f3, float f4, int i, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = videoTrack;
+        this.g = callback;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+        this.f = i;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$removeTrack$9;
-        Boolean lambda$addPreservedTrack$5;
-        Boolean lambda$addTrack$3;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        VideoTrack videoTrack = this.c;
-        MediaStream mediaStream = this.b;
+        int i = this.f;
+        float f = this.e;
+        float f2 = this.d;
+        float f3 = this.c;
+        float f4 = this.b;
+        KeyEvent.Callback callback = this.g;
         switch (b) {
             case 0:
-                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
-                return lambda$removeTrack$9;
-            case 1:
-                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
-                return lambda$addPreservedTrack$5;
+                ae7 ae7Var = (ae7) callback;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ae7Var.y = floatValue;
+                float z = pl4.z(1.0f, f4, floatValue, f4);
+                zd7 zd7Var = ae7Var.H;
+                zd7Var.setScaleX(z);
+                zd7Var.setScaleY(z);
+                zd7Var.setTranslationX((1.0f - ae7Var.y) * f3);
+                zd7Var.setTranslationY((1.0f - ae7Var.y) * f2);
+                int i2 = (int) ((1.0f - ae7Var.y) * f);
+                ae7Var.h.N(i2, i2);
+                float a = igf.a((ae7Var.y * 2.0f) - 1.0f, 0.0f, 1.0f);
+                ae7Var.c.setAlpha((int) (a * 255.0f));
+                ae7Var.d.setAlpha(a);
+                ae7Var.e.setAlpha(a);
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = ae7Var.f;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((1.0f - ae7Var.y) * i);
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a);
+                BitmapDrawable bitmapDrawable = ae7Var.x;
+                if (bitmapDrawable != null) {
+                    bitmapDrawable.setAlpha((int) (ae7Var.y * 255.0f));
+                }
+                ae7Var.n.setAlpha(a);
+                break;
             default:
-                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
-                return lambda$addTrack$3;
+                jgd jgdVar = (jgd) callback;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k93 k93Var = k93.h;
+                float interpolation = k93Var.getInterpolation(floatValue2);
+                float interpolation2 = k93Var.getInterpolation(Math.min(1.0f, (floatValue2 * 320.0f) / 120.0f));
+                jgdVar.d.setAlpha(((f3 - f4) * interpolation2) + f4);
+                jgdVar.f.setAlpha(((f - f2) * interpolation2) + f2);
+                FrameLayout frameLayout = jgdVar.e;
+                frameLayout.getLayoutParams().width = Math.round(((jgdVar.H - i) * interpolation) + i);
+                frameLayout.requestLayout();
+                break;
         }
     }
 }

@@ -1,46 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class eyd {
-    public static volatile UserManager a;
-    public static volatile boolean b;
+public final class eyd extends c4 {
+    public static final Parcelable.Creator<eyd> CREATOR = new jwd((byte) 18);
+    public final String a;
 
-    static {
-        b = !(Build.VERSION.SDK_INT >= 24);
+    public eyd(String str) {
+        rjf.h(str);
+        this.a = str;
     }
 
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 24) {
-            return false;
+    public final boolean equals(Object obj) {
+        if (obj instanceof eyd) {
+            return this.a.equals(((eyd) obj).a);
         }
-        boolean z = b;
-        if (!z) {
-            UserManager userManager = a;
-            if (userManager == null) {
-                synchronized (eyd.class) {
-                    userManager = a;
-                    if (userManager == null) {
-                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                        a = userManager2;
-                        if (userManager2 == null) {
-                            b = true;
-                            z = true;
-                        } else {
-                            userManager = userManager2;
-                        }
-                    }
-                }
-            }
-            z = userManager.isUserUnlocked();
-            b = z;
-            if (z) {
-                a = null;
-            }
-        }
-        return !z;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

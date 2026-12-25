@@ -1,25 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vo3 extends en3 {
-    public final /* synthetic */ gq3 S0;
+public final class vo3 extends bi6 {
+    public final /* synthetic */ dq3 I;
+    public final /* synthetic */ wo3 J;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vo3(gq3 gq3Var, Context context, gq3 gq3Var2, int i, int i2) {
-        super(context, gq3Var2, i, i2);
-        this.S0 = gq3Var;
+    public vo3(wo3 wo3Var, dq3 dq3Var) {
+        this.J = wo3Var;
+        this.I = dq3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        aVar = ((e) this.S0).actionBar;
-        return !aVar.D() && super.dispatchTouchEvent(motionEvent);
+    @Override // bi6
+    public final int Q0() {
+        dq3 dq3Var = this.I;
+        return (dq3Var.s == 0 && this.J.d0.F3() && dq3Var.w == 2) ? 1 : 0;
     }
 }

@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class see implements y68 {
-    public static final see a = new see();
+public final class see {
+    public final ske a;
+    public final qc4 b;
+    public final evf c;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public see(ske skeVar, qc4 qc4Var) {
+        evf g = qwf.g();
+        this.a = skeVar;
+        this.b = qc4Var;
+        this.c = g;
     }
 }

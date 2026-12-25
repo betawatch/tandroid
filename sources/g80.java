@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class g80 implements y68 {
+public final class g80 implements k68 {
     public static final g80 a = new g80();
-    public static final jj4 b = jj4.c("prequest");
+    public static final hj4 b = hj4.c("prequest");
 
-    @Override // na4
+    @Override // la4
     public final void a(Object obj, Object obj2) {
-        ((z68) obj2).a(b, ((pc0) ((pf4) obj)).a);
+        ((l68) obj2).a(b, ((pc0) ((nf4) obj)).a);
     }
 }

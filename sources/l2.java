@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class l2 extends xde {
+public final class l2 extends rce {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,7 +19,7 @@ public final class l2 extends xde {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // xde
+    @Override // rce
     public final boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -31,7 +31,7 @@ public final class l2 extends xde {
         return false;
     }
 
-    @Override // xde
+    @Override // rce
     public final boolean b(t2 t2Var, Object obj, Object obj2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -43,7 +43,7 @@ public final class l2 extends xde {
         return false;
     }
 
-    @Override // xde
+    @Override // rce
     public final boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -55,22 +55,22 @@ public final class l2 extends xde {
         return false;
     }
 
-    @Override // xde
+    @Override // rce
     public final k2 d(t2 t2Var) {
         return (k2) this.d.getAndSet(t2Var, k2.d);
     }
 
-    @Override // xde
+    @Override // rce
     public final s2 e(t2 t2Var) {
         return (s2) this.c.getAndSet(t2Var, s2.c);
     }
 
-    @Override // xde
+    @Override // rce
     public final void f(s2 s2Var, s2 s2Var2) {
         this.b.lazySet(s2Var, s2Var2);
     }
 
-    @Override // xde
+    @Override // rce
     public final void g(s2 s2Var, Thread thread) {
         this.a.lazySet(s2Var, thread);
     }

@@ -1,198 +1,50 @@
 // default package
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.R;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class xx3 {
-    public final int a;
-    public final ArrayList b = new ArrayList();
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public File g;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class xx3 {
+    public static final int[] a = {R.attr.state_checked};
+    public static final int[] b = new int[0];
 
-    public xx3(int i) {
-        this.a = i;
-        if (this.e || this.f) {
+    public static void a(Drawable drawable) {
+        String name = drawable.getClass().getName();
+        int i = Build.VERSION.SDK_INT;
+        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
             return;
         }
-        this.f = true;
-        tx3 tx3Var = new tx3(this, (byte) 0);
-        et7 a0 = et7.a0(i);
-        a0.a.b(new xn7((Object) a0, true, (Object) tx3Var, (byte) 18));
-    }
-
-    public final void a(wx3 wx3Var) {
-        String str;
-        StringBuilder sb;
-        long j;
-        int i = this.a;
-        et7 a0 = et7.a0(i);
-        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
-        sb2.append(wx3Var.a);
-        sb2.append(" (edit=");
-        sb2.append(wx3Var.G);
-        if (wx3Var.G) {
-            StringBuilder sb3 = new StringBuilder(", storyId=");
-            sb3.append(wx3Var.H);
-            sb3.append(", ");
-            if (wx3Var.J != 0) {
-                sb = new StringBuilder("documentId=");
-                j = wx3Var.J;
-            } else {
-                sb = new StringBuilder("photoId=");
-                j = wx3Var.K;
-            }
-            sb.append(j);
-            sb3.append(sb.toString());
-            sb3.append(", expireDate=");
-            sb3.append(wx3Var.L);
-            str = sb3.toString();
+        int[] state = drawable.getState();
+        if (state == null || state.length == 0) {
+            drawable.setState(a);
         } else {
-            str = "";
+            drawable.setState(b);
         }
-        sb2.append(str);
-        sb2.append(", now=");
-        sb2.append(System.currentTimeMillis());
-        sb2.append(")");
-        tk4.b(sb2.toString());
-        a0.a.b(new vx3(a0, wx3Var, (byte) 1));
-        j38.f(i).k(j38.H5, new Object[0]);
+        drawable.setState(state);
     }
 
-    public final void b(bsb bsbVar) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(bsbVar);
-        c(arrayList);
-    }
-
-    public final void c(ArrayList arrayList) {
-        byte b;
-        String str;
-        StringBuilder sb;
-        long j;
-        if (arrayList != null) {
-            ArrayList arrayList2 = new ArrayList();
-            int i = 0;
-            while (true) {
-                b = 1;
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                bsb bsbVar = (bsb) arrayList.get(i);
-                if (bsbVar != null) {
-                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
-                    sb2.append(bsbVar.b);
-                    sb2.append(" (edit=");
-                    sb2.append(bsbVar.g);
-                    if (bsbVar.g) {
-                        StringBuilder sb3 = new StringBuilder(", storyId=");
-                        sb3.append(bsbVar.f);
-                        sb3.append(", ");
-                        if (bsbVar.H != 0) {
-                            sb = new StringBuilder("documentId=");
-                            j = bsbVar.H;
-                        } else {
-                            sb = new StringBuilder("photoId=");
-                            j = bsbVar.I;
-                        }
-                        sb.append(j);
-                        sb3.append(sb.toString());
-                        sb3.append(", expireDate=");
-                        sb3.append(bsbVar.J);
-                        str = sb3.toString();
-                    } else {
-                        str = "";
-                    }
-                    sb2.append(str);
-                    sb2.append(", now=");
-                    sb2.append(System.currentTimeMillis());
-                    sb2.append(")");
-                    tk4.b(sb2.toString());
-                    arrayList2.add(Long.valueOf(bsbVar.b));
-                    bsbVar.i(true);
-                }
-                i++;
-            }
-            if (arrayList2.isEmpty()) {
-                return;
-            }
-            this.b.removeAll(arrayList);
-            int i2 = this.a;
-            et7 a0 = et7.a0(i2);
-            a0.a.b(new q71(a0, arrayList2, b));
-            j38.f(i2).k(j38.H5, new Object[0]);
+    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
+        if (i == 3) {
+            return PorterDuff.Mode.SRC_OVER;
         }
-    }
-
-    public final void d(bsb bsbVar) {
-        if (bsbVar == null) {
-            return;
+        if (i == 5) {
+            return PorterDuff.Mode.SRC_IN;
         }
-        e(bsbVar);
-        ArrayList arrayList = this.b;
-        arrayList.remove(bsbVar);
-        byte b = 0;
-        if (!bsbVar.w) {
-            arrayList.add(0, bsbVar);
+        if (i == 9) {
+            return PorterDuff.Mode.SRC_ATOP;
         }
-        wx3 wx3Var = new wx3(bsbVar);
-        int i = this.a;
-        et7 a0 = et7.a0(i);
-        a0.a.b(new vx3(a0, wx3Var, b));
-        j38.f(i).k(j38.H5, new Object[0]);
-    }
-
-    public final void e(bsb bsbVar) {
-        if (bsbVar == null) {
-            return;
+        switch (i) {
+            case 14:
+                return PorterDuff.Mode.MULTIPLY;
+            case 15:
+                return PorterDuff.Mode.SCREEN;
+            case 16:
+                return PorterDuff.Mode.ADD;
+            default:
+                return mode;
         }
-        if (bsbVar.b == 0) {
-            bsbVar.b = Utilities.b.nextLong();
-        }
-        bsbVar.d = System.currentTimeMillis();
-        bsbVar.c = true;
-        boolean z = bsbVar.M;
-        File file = bsbVar.L;
-        if (z) {
-            bsbVar.L = f(file);
-        } else if (file != null) {
-            File w = bsb.w(this.a, bsbVar.K ? "mp4" : "jpg");
-            try {
-                cn.E(bsbVar.L, w);
-                bsbVar.L = f(w);
-                bsbVar.M = true;
-            } catch (IOException e) {
-                tk4.g(e, true);
-            }
-        }
-        bsbVar.Z0 = f(bsbVar.Z0);
-        bsbVar.P0 = f(bsbVar.P0);
-        bsbVar.O0 = f(bsbVar.O0);
-    }
-
-    public final File f(File file) {
-        if (file == null) {
-            return null;
-        }
-        if (this.g == null) {
-            File file2 = new File(ok4.B(4), "drafts");
-            this.g = file2;
-            if (!file2.exists()) {
-                this.g.mkdir();
-            }
-        }
-        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
-            File file3 = new File(this.g, file.getName());
-            if (file.renameTo(file3)) {
-                return file3;
-            }
-        }
-        return file;
     }
 }

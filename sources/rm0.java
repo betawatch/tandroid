@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class rm0 {
     public final Context a;
@@ -28,14 +28,14 @@ public final class rm0 {
         }
     }
 
-    public static m73 a(rm0 rm0Var, Object obj) {
+    public static k73 a(rm0 rm0Var, Object obj) {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
             return rm0Var.c();
         }
-        if (obj instanceof y45) {
-            Iterator it = ((y45) obj).a.iterator();
+        if (obj instanceof w45) {
+            Iterator it = ((w45) obj).a.iterator();
             while (it.hasNext()) {
-                if (((l73) it.next()) instanceof a55) {
+                if (((j73) it.next()) instanceof y45) {
                     return rm0Var.c();
                 }
             }
@@ -47,9 +47,9 @@ public final class rm0 {
         }
         int i = Build.VERSION.SDK_INT;
         if (i >= 34) {
-            a83 a83Var = new a83(context);
-            a83 a83Var2 = a83Var.isAvailableOnDevice() ? a83Var : null;
-            return a83Var2 == null ? rm0Var.c() : a83Var2;
+            y73 y73Var = new y73(context);
+            y73 y73Var2 = y73Var.isAvailableOnDevice() ? y73Var : null;
+            return y73Var2 == null ? rm0Var.c() : y73Var2;
         }
         if (i <= 33) {
             return rm0Var.c();
@@ -69,27 +69,27 @@ public final class rm0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int b(ix4 ix4Var) {
-        String str = ix4Var.t;
-        if (str == null || !zt7.k(str)) {
-            return dg9.b(0, 0, 0, 0);
+    public static int b(gx4 gx4Var) {
+        String str = gx4Var.t;
+        if (str == null || !lt7.k(str)) {
+            return hd9.b(0, 0, 0, 0);
         }
-        String str2 = ix4Var.t;
+        String str2 = gx4Var.t;
         str2.getClass();
         switch (str2) {
             case "image/jpeg":
             case "image/webp":
             case "image/bmp":
             case "image/png":
-                return dg9.b(4, 0, 0, 0);
+                return hd9.b(4, 0, 0, 0);
         }
-        return dg9.b(1, 0, 0, 0);
+        return hd9.b(1, 0, 0, 0);
     }
 
-    public final m73 c() {
+    public final k73 c() {
         String string;
         Context context = this.a;
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), j38.P1);
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), v28.P1);
         ArrayList arrayList = new ArrayList();
         ServiceInfo[] serviceInfoArr = packageInfo.services;
         if (serviceInfoArr != null) {
@@ -100,29 +100,29 @@ public final class rm0 {
                 }
             }
         }
-        List k = jq2.k(arrayList);
+        List k = hq2.k(arrayList);
         if (k.isEmpty()) {
             return null;
         }
         Iterator it = k.iterator();
-        m73 m73Var = null;
+        k73 k73Var = null;
         while (it.hasNext()) {
             try {
                 Object newInstance = Class.forName((String) it.next()).getConstructor(Context.class).newInstance(context);
                 newInstance.getClass();
-                m73 m73Var2 = (m73) newInstance;
-                if (!m73Var2.isAvailableOnDevice()) {
+                k73 k73Var2 = (k73) newInstance;
+                if (!k73Var2.isAvailableOnDevice()) {
                     continue;
                 } else {
-                    if (m73Var != null) {
+                    if (k73Var != null) {
                         Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
                         return null;
                     }
-                    m73Var = m73Var2;
+                    k73Var = k73Var2;
                 }
             } catch (Throwable unused) {
             }
         }
-        return m73Var;
+        return k73Var;
     }
 }

@@ -1,12 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class f3e {
-    public static final o7g a = new o7g(18);
+import android.os.Looper;
 
-    public static final void a(r96 r96Var, fra fraVar) {
-        fraVar.getClass();
-        q46.a(fraVar.e(), txb.b);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class f3e {
+    public static final pr6 c = new pr6("MediaRouterOPTListener", null);
+    public final g5e a;
+    public final rp9 b;
+
+    public f3e(g5e g5eVar) {
+        rjf.h(g5eVar);
+        this.a = g5eVar;
+        this.b = new rp9(Looper.getMainLooper(), (byte) 3);
     }
 }

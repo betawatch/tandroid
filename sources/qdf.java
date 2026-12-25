@@ -1,15 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class qdf {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+public final class qdf extends jte {
+    private static final qdf zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        qdf qdfVar = new qdf();
+        zzb = qdfVar;
+        jte.k(qdf.class, qdfVar);
+    }
+
+    @Override // jte
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return null;
+        if (i2 == 2) {
+            return new a2f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", fie.g});
+        }
+        if (i2 == 3) {
+            return new qdf();
+        }
+        if (i2 == 4) {
+            return new lge(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

@@ -1,65 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yz0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class yz0 extends f01 {
+    public final /* synthetic */ h01 L;
 
-    public /* synthetic */ yz0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yz0(h01 h01Var, Context context) {
+        super(h01Var, context);
+        this.L = h01Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ((i01) obj).s0(i2, intValue, intValue);
-                break;
-            case 1:
-                g14 g14Var = (g14) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g14Var.d.setTranslationY(floatValue);
-                float f = 1.0f - (floatValue / i2);
-                g14Var.b0 = f;
-                if (i2 > 0 && ((i = g14Var.O) == 2 || i == 3)) {
-                    g14Var.d.setAlpha(f);
-                }
-                g14Var.c();
-                break;
-            case 2:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                zn9 zn9Var = (zn9) ((d72) obj).d;
-                zn9Var.b.put(i2, f2);
-                zn9Var.d = true;
-                zn9Var.a.invalidate();
-                break;
-            case 3:
-                y8b y8bVar = (y8b) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y8bVar.n = floatValue2;
-                y8bVar.setAlpha((int) ((1.0f - floatValue2) * i2));
-                y8bVar.p = true;
-                y8bVar.invalidateSelf();
-                break;
-            default:
-                eg2 eg2Var = (eg2) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (eg2Var.getMessageObject() != null && eg2Var.getMessageObject().i1() == i2) {
-                    eg2Var.setSelectedBackgroundProgress(floatValue3);
-                    break;
-                }
-                break;
+    @Override // f01, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.L.T(canvas);
+    }
+
+    @Override // f01, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            rk4.g(e, true);
+            return true;
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new k00(this, (byte) 3));
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        h01 h01Var = this.L;
+        h01Var.f = null;
+        h01Var.c.requestApplyInsets();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
     }
 }

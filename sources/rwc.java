@@ -1,54 +1,54 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class rwc {
+    public static final pwc a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class rwc {
-    public static final rwc[] f = new rwc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final qwc e = new qwc(this);
-
-    public rwc(int i) {
-        this.a = i;
+    static {
+        a = (euc.e && euc.d && !sl.a()) ? new pwc((byte) 1) : new pwc((byte) 0);
     }
 
-    public final void a(uo9 uo9Var) {
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < uo9Var.getChildCount(); i++) {
-            View childAt = uo9Var.getChildAt(i);
-            long dialogId = childAt instanceof cm3 ? ((cm3) childAt).getDialogId() : childAt instanceof ewc ? ((ewc) childAt).getDialogId() : 0L;
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i2 = this.a;
-            if (dialogId > 0) {
-                TLRPC.User a2 = pq7.v1(i2).a2(Long.valueOf(dialogId));
-                if (a2 != null && !a2.bot && !a2.self && !a2.contact && (userStatus = a2.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
-                }
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
             } else {
-                TLRPC.Chat N0 = pq7.v1(i2).N0(Long.valueOf(-dialogId));
-                if (hh2.T(N0) && !hh2.p0(N0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new qwc(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
                 }
+                i2 += i3;
             }
         }
-        if (arrayList.isEmpty()) {
-            return;
+        if (i2 >= length) {
+            return i2;
         }
-        this.d.addAll(arrayList);
-        qwc qwcVar = this.e;
-        cn.r(qwcVar);
-        cn.h3(qwcVar, 300L);
+        pod.i(i2 + 4294967296L);
+        return 0;
     }
 }

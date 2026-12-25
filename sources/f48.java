@@ -1,32 +1,21 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class f48 {
-    public w38 a;
-    public CharSequence b;
-    public CharSequence c;
-    public boolean d = false;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class f48 extends Switch {
+    public final /* synthetic */ g48 e0;
 
-    public void a(Bundle bundle) {
-        if (this.d) {
-            bundle.putCharSequence("android.summaryText", this.c);
-        }
-        CharSequence charSequence = this.b;
-        if (charSequence != null) {
-            bundle.putCharSequence("android.title.big", charSequence);
-        }
-        String c = c();
-        if (c != null) {
-            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f48(g48 g48Var, Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        this.e0 = g48Var;
     }
 
-    public abstract void b(q61 q61Var);
-
-    public String c() {
-        return null;
+    @Override // org.telegram.ui.Components.Switch
+    public final int a(int i) {
+        return this.e0.a(i);
     }
 }

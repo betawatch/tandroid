@@ -1,24 +1,24 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class v06 {
-    public static int b(int i, int i2) {
-        if (i2 < 0) {
-            wo6.j("cannot store more than MAX_VALUE elements");
-            return 0;
-        }
-        if (i2 <= i) {
-            return i;
-        }
-        int i3 = i + (i >> 1) + 1;
-        if (i3 < i2) {
-            i3 = Integer.highestOneBit(i2 - 1) << 1;
-        }
-        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
+public final class v06 extends q06 {
+    @Override // r06
+    public final r06 a(Object obj) {
+        c(obj);
+        return this;
     }
 
-    public abstract v06 a(Object obj);
+    public final void f(Object... objArr) {
+        int length = objArr.length;
+        fif.a(length, objArr);
+        e(length);
+        System.arraycopy(objArr, 0, this.a, this.b, length);
+        this.b += length;
+    }
+
+    public final zp9 g() {
+        this.c = true;
+        return x06.o(this.b, this.a);
+    }
 }

@@ -17,21 +17,21 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class c8 extends FrameLayout implements e8c {
+public class c8 extends FrameLayout implements w6c {
     public int H;
     public int I;
     public int J;
     public int K;
     public boolean L;
     public PorterDuffColorFilter M;
-    public l4a N;
+    public k3a N;
     public int O;
     public boolean P;
     public boolean Q;
     public int R;
-    public final h8c S;
+    public final z6c S;
     public Runnable T;
     public int U;
     public int V;
@@ -40,11 +40,11 @@ public class c8 extends FrameLayout implements e8c {
     public ValueAnimator a0;
     public TextView b;
     public boolean b0;
-    public final yj9 c;
+    public final yi9 c;
     public int c0;
     public boolean d;
     public float d0;
-    public fl2 e;
+    public dl2 e;
     public ImageView f;
     public yg0 h;
     public int n;
@@ -54,37 +54,37 @@ public class c8 extends FrameLayout implements e8c {
     public int x;
     public int y;
 
-    public c8(int i, h8c h8cVar, Context context, boolean z, boolean z2) {
+    public c8(int i, z6c z6cVar, Context context, boolean z, boolean z2) {
         super(context);
-        int i2 = l8c.y8;
+        int i2 = d7c.y8;
         this.x = i2;
-        int i3 = l8c.z8;
+        int i3 = d7c.z8;
         this.y = i3;
-        int i4 = l8c.C5;
+        int i4 = d7c.C5;
         this.H = i4;
         this.O = 12;
         this.R = 48;
         this.d0 = 1.0f;
-        this.S = h8cVar;
+        this.S = z6cVar;
         this.P = z;
         this.Q = z2;
-        this.n = l8c.u0(i2, h8cVar);
-        this.r = l8c.u0(i3, h8cVar);
+        this.n = d7c.u0(i2, z6cVar);
+        this.r = d7c.u0(i3, z6cVar);
         this.s = PorterDuff.Mode.MULTIPLY;
-        int u0 = l8c.u0(i4, h8cVar);
+        int u0 = d7c.u0(i4, z6cVar);
         this.w = u0;
         this.I = this.n;
         this.J = this.r;
         this.K = u0;
         m();
         setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
-        yj9 yj9Var = new yj9(context);
-        this.c = yj9Var;
-        yj9Var.setScaleType(ImageView.ScaleType.CENTER);
+        yi9 yi9Var = new yi9(context);
+        this.c = yi9Var;
+        yi9Var.setScaleType(ImageView.ScaleType.CENTER);
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(this.r, PorterDuff.Mode.SRC_IN);
         this.M = porterDuffColorFilter;
-        yj9Var.setColorFilter(porterDuffColorFilter);
-        addView(yj9Var, mgf.e(-2, 40, (xo6.a0 ? 5 : 3) | 16));
+        yi9Var.setColorFilter(porterDuffColorFilter);
+        addView(yi9Var, eff.e(-2, 40, (uo6.a0 ? 5 : 3) | 16));
         bo boVar = new bo(context);
         this.a = boVar;
         boVar.setLines(1);
@@ -93,32 +93,32 @@ public class c8 extends FrameLayout implements e8c {
         boVar.setEllipsize(TextUtils.TruncateAt.END);
         boVar.setTextColor(this.n);
         boVar.setTextSize(1, 16.0f);
-        addView(boVar, mgf.e(-2, -2, (xo6.a0 ? 5 : 3) | 16));
-        this.d = xo6.a0;
+        addView(boVar, eff.e(-2, -2, (uo6.a0 ? 5 : 3) | 16));
+        this.d = uo6.a0;
         a(i);
     }
 
     public final void a(int i) {
         if (i > 0) {
-            fl2 fl2Var = new fl2(26, this.S, getContext());
-            this.e = fl2Var;
-            fl2Var.setDrawUnchecked(false);
-            this.e.b(-1, -1, l8c.y8);
+            dl2 dl2Var = new dl2(26, this.S, getContext());
+            this.e = dl2Var;
+            dl2Var.setDrawUnchecked(false);
+            this.e.b(-1, -1, d7c.y8);
             this.e.setDrawBackgroundAsArc(-1);
             bo boVar = this.a;
             if (i != 1) {
-                addView(this.e, mgf.e(26, -1, (xo6.a0 ? 3 : 5) | 16));
-                boVar.setPadding(xo6.a0 ? cn.M(34.0f) : 0, 0, xo6.a0 ? 0 : cn.M(34.0f), 0);
+                addView(this.e, eff.e(26, -1, (uo6.a0 ? 3 : 5) | 16));
+                boVar.setPadding(uo6.a0 ? cn.M(34.0f) : 0, 0, uo6.a0 ? 0 : cn.M(34.0f), 0);
             } else {
-                boolean z = xo6.a0;
+                boolean z = uo6.a0;
                 this.d = !z;
-                addView(this.e, mgf.e(26, -1, (z ? 5 : 3) | 16));
-                boVar.setPadding(!xo6.a0 ? cn.M(34.0f) : 0, 0, !xo6.a0 ? 0 : cn.M(34.0f), 0);
+                addView(this.e, eff.e(26, -1, (z ? 5 : 3) | 16));
+                boVar.setPadding(!uo6.a0 ? cn.M(34.0f) : 0, 0, !uo6.a0 ? 0 : cn.M(34.0f), 0);
             }
         }
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
         int i = this.x;
         if (i >= 0) {
@@ -142,8 +142,8 @@ public class c8 extends FrameLayout implements e8c {
     }
 
     public final void c(int i, int i2) {
-        h8c h8cVar = this.S;
-        d(l8c.u0(i, h8cVar), l8c.u0(i2, h8cVar));
+        z6c z6cVar = this.S;
+        d(d7c.u0(i, z6cVar), d7c.u0(i2, z6cVar));
         this.x = i;
         this.y = i2;
         this.I = this.n;
@@ -181,14 +181,14 @@ public class c8 extends FrameLayout implements e8c {
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 int i4 = i;
                 int i5 = i3;
-                int f = or2.f(floatValue, i4, i5);
+                int f = mr2.f(floatValue, i4, i5);
                 c8 c8Var = c8.this;
                 c8Var.setTextColor(f);
-                c8Var.setIconColor(or2.f(floatValue, i2, i5));
+                c8Var.setIconColor(mr2.f(floatValue, i2, i5));
             }
         });
         this.a0.addListener(new b8(this, z, i, i3, i2));
-        this.a0.setInterpolator(m93.h);
+        this.a0.setInterpolator(k93.h);
         this.a0.start();
     }
 
@@ -202,11 +202,11 @@ public class c8 extends FrameLayout implements e8c {
         this.b0 = z;
         ofFloat.addUpdateListener(new f0(this, (byte) 2));
         this.a0.addListener(new a8((byte) 0, (Object) this, z));
-        this.a0.setInterpolator(m93.h);
+        this.a0.setInterpolator(k93.h);
         this.a0.start();
     }
 
-    public fl2 getCheckView() {
+    public dl2 getCheckView() {
         return this.e;
     }
 
@@ -244,7 +244,7 @@ public class c8 extends FrameLayout implements e8c {
 
     public final void i(float f, int i) {
         this.d0 = f;
-        setSelectorColor(l8c.q1(f, l8c.u0(i, this.S)));
+        setSelectorColor(d7c.q1(f, d7c.u0(i, this.S)));
         this.H = i;
         this.K = this.w;
     }
@@ -258,21 +258,21 @@ public class c8 extends FrameLayout implements e8c {
         int M2;
         bo boVar = this.a;
         boVar.setText(charSequence);
-        yj9 yj9Var = this.c;
+        yi9 yi9Var = this.c;
         if (i == 0 && drawable == null && this.e == null) {
             this.c0 = 0;
-            yj9Var.setVisibility(4);
+            yi9Var.setVisibility(4);
             boVar.setPadding(0, 0, 0, 0);
             return;
         }
         if (drawable != null) {
             this.c0 = 0;
-            yj9Var.setImageDrawable(drawable);
+            yi9Var.setImageDrawable(drawable);
         } else {
             this.c0 = i;
-            yj9Var.setImageResource(i);
+            yi9Var.setImageResource(i);
         }
-        yj9Var.setVisibility(0);
+        yi9Var.setVisibility(0);
         if (this.d) {
             M = this.e != null ? cn.M(43.0f) : 0;
         } else {
@@ -286,7 +286,7 @@ public class c8 extends FrameLayout implements e8c {
         boVar.setPadding(M, 0, M2, 0);
     }
 
-    public final void l(CharSequence charSequence, xz5 xz5Var, String str, q0c q0cVar, TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+    public final void l(CharSequence charSequence, tz5 tz5Var, String str, jzb jzbVar, TLRPC.TL_attachMenuBot tL_attachMenuBot) {
         bo boVar = this.a;
         boVar.setText(charSequence);
         boVar.setPadding((this.d && this.e == null) ? 0 : cn.M(43.0f), 0, (this.d || this.e != null) ? cn.M(43.0f) : 0, 0);
@@ -294,14 +294,14 @@ public class c8 extends FrameLayout implements e8c {
             yg0 yg0Var = new yg0(getContext());
             this.h = yg0Var;
             yg0Var.setRoundRadius(cn.M(5.0f));
-            addView(this.h, mgf.e(28, 28, (xo6.a0 ? 5 : 3) | 16));
+            addView(this.h, eff.e(28, 28, (uo6.a0 ? 5 : 3) | 16));
         }
         this.c.setVisibility(4);
-        this.h.m(xz5Var, str, q0cVar, tL_attachMenuBot);
+        this.h.m(tz5Var, str, jzbVar, tL_attachMenuBot);
     }
 
     public void m() {
-        l4a W = l8c.W(this.w, this.P ? this.O : 0, this.Q ? this.O : 0);
+        k3a W = d7c.W(this.w, this.P ? this.O : 0, this.Q ? this.O : 0);
         this.N = W;
         setBackground(W);
     }
@@ -329,8 +329,8 @@ public class c8 extends FrameLayout implements e8c {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(isEnabled());
-        fl2 fl2Var = this.e;
-        if (fl2Var == null || !fl2Var.a.q) {
+        dl2 dl2Var = this.e;
+        if (dl2Var == null || !dl2Var.a.q) {
             return;
         }
         accessibilityNodeInfo.setCheckable(true);
@@ -358,11 +358,11 @@ public class c8 extends FrameLayout implements e8c {
     }
 
     public void setChecked(boolean z) {
-        fl2 fl2Var = this.e;
-        if (fl2Var == null) {
+        dl2 dl2Var = this.e;
+        if (dl2Var == null) {
             return;
         }
-        fl2Var.a(z, true);
+        dl2Var.a(z, true);
     }
 
     public void setEmojiCacheType(int i) {
@@ -412,14 +412,14 @@ public class c8 extends FrameLayout implements e8c {
             this.f = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             this.f.setColorFilter(this.r, PorterDuff.Mode.MULTIPLY);
-            if (xo6.a0) {
+            if (uo6.a0) {
                 this.f.setScaleX(-1.0f);
             }
-            addView(this.f, mgf.e(24, -1, (xo6.a0 ? 3 : 5) | 16));
+            addView(this.f, eff.e(24, -1, (uo6.a0 ? 3 : 5) | 16));
         }
         bo boVar = this.a;
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) boVar.getLayoutParams();
-        boolean z = xo6.a0;
+        boolean z = uo6.a0;
         ImageView imageView2 = this.f;
         if (z) {
             layoutParams.leftMargin = imageView2 != null ? cn.M(32.0f) : 0;
@@ -427,7 +427,7 @@ public class c8 extends FrameLayout implements e8c {
             layoutParams.rightMargin = imageView2 != null ? cn.M(32.0f) : 0;
         }
         boVar.setLayoutParams(layoutParams);
-        setPadding(cn.M(xo6.a0 ? 8.0f : 18.0f), 0, cn.M(xo6.a0 ? 18.0f : 8.0f), 0);
+        setPadding(cn.M(uo6.a0 ? 8.0f : 18.0f), 0, cn.M(uo6.a0 ? 18.0f : 8.0f), 0);
         ImageView imageView3 = this.f;
         if (i == 0) {
             imageView3.setVisibility(8);
@@ -442,9 +442,9 @@ public class c8 extends FrameLayout implements e8c {
             this.w = i;
             if (this.N != null) {
                 Drawable background = getBackground();
-                l4a l4aVar = this.N;
-                if (background == l4aVar) {
-                    l8c.G1(l4aVar, i, true);
+                k3a k3aVar = this.N;
+                if (background == k3aVar) {
+                    d7c.G1(k3aVar, i, true);
                     return;
                 }
             }
@@ -460,11 +460,11 @@ public class c8 extends FrameLayout implements e8c {
             this.b.setSingleLine(true);
             this.b.setGravity(3);
             this.b.setEllipsize(TextUtils.TruncateAt.END);
-            n9c.X(this.b, l8c.Ji, this.S);
+            f8c.X(this.b, d7c.Ji, this.S);
             this.b.setVisibility(8);
             this.b.setTextSize(1, 13.0f);
-            this.b.setPadding(xo6.a0 ? 0 : cn.M(43.0f), 0, xo6.a0 ? cn.M(43.0f) : 0, 0);
-            addView(this.b, mgf.d(-2, -2.0f, (xo6.a0 ? 5 : 3) | 16, 0.0f, 10.0f, 0.0f, 0.0f));
+            this.b.setPadding(uo6.a0 ? 0 : cn.M(43.0f), 0, uo6.a0 ? cn.M(43.0f) : 0, 0);
+            addView(this.b, eff.d(-2, -2.0f, (uo6.a0 ? 5 : 3) | 16, 0.0f, 10.0f, 0.0f, 0.0f));
         }
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         if ((!isEmpty) != (this.b.getVisibility() == 0)) {
@@ -480,7 +480,7 @@ public class c8 extends FrameLayout implements e8c {
     public void setSubtextColor(int i) {
         TextView textView = this.b;
         if (textView != null) {
-            n9c.q(textView);
+            f8c.q(textView);
             this.b.setTextColor(i);
         }
     }
@@ -496,21 +496,21 @@ public class c8 extends FrameLayout implements e8c {
         }
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
-        yj9 yj9Var;
+        yi9 yi9Var;
         PorterDuff.Mode mode;
         bo boVar;
         try {
             int i = this.x;
-            h8c h8cVar = this.S;
+            z6c z6cVar = this.S;
             if (i >= 0 && this.n == this.I && (boVar = this.a) != null && boVar.getCurrentTextColor() == this.n) {
-                int u0 = l8c.u0(this.x, h8cVar);
+                int u0 = d7c.u0(this.x, z6cVar);
                 setTextColor(u0);
                 this.I = u0;
             }
-            if (this.y >= 0 && this.r == this.J && (yj9Var = this.c) != null && yj9Var.getColorFilter() == this.M) {
-                int u02 = l8c.u0(this.y, h8cVar);
+            if (this.y >= 0 && this.r == this.J && (yi9Var = this.c) != null && yi9Var.getColorFilter() == this.M) {
+                int u02 = d7c.u0(this.y, z6cVar);
                 if (u02 != this.r) {
                     this.r = u02;
                     if (!this.L || (mode = this.s) == null) {
@@ -518,7 +518,7 @@ public class c8 extends FrameLayout implements e8c {
                     }
                     PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(u02, mode);
                     this.M = porterDuffColorFilter;
-                    yj9Var.setColorFilter(porterDuffColorFilter);
+                    yi9Var.setColorFilter(porterDuffColorFilter);
                     ImageView imageView = this.f;
                     if (imageView != null) {
                         imageView.setColorFilter(u02, PorterDuff.Mode.MULTIPLY);
@@ -530,7 +530,7 @@ public class c8 extends FrameLayout implements e8c {
             if (i2 < 0 || this.w != this.K) {
                 return;
             }
-            int q1 = l8c.q1(this.d0, l8c.u0(i2, h8cVar));
+            int q1 = d7c.q1(this.d0, d7c.u0(i2, z6cVar));
             if (q1 != this.w) {
                 this.w = q1;
                 Drawable background = getBackground();
@@ -540,7 +540,7 @@ public class c8 extends FrameLayout implements e8c {
             }
             this.K = q1;
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
@@ -549,8 +549,8 @@ public class c8 extends FrameLayout implements e8c {
         this.c.setImageResource(i);
     }
 
-    public c8(h8c h8cVar, Context context, boolean z, boolean z2) {
-        this(0, h8cVar, context, z, z2);
+    public c8(z6c z6cVar, Context context, boolean z, boolean z2) {
+        this(0, z6cVar, context, z, z2);
     }
 
     public c8(Context context, boolean z, boolean z2) {

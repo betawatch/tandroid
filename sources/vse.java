@@ -1,34 +1,75 @@
 // default package
 
-import java.io.PrintStream;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class vse {
-    public static final cvf a;
+public final class vse extends sef {
+    private static final vse zzg;
+    private static volatile hnf zzh;
+    private int zzc;
+    private yse zzd;
+    private ate zze;
+    private pgf zzf = ynf.d;
 
     static {
-        cvf pseVar;
-        Integer num = null;
-        try {
-            try {
-                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-            } catch (Exception e) {
-                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
-                e.printStackTrace(System.err);
-            }
-            pseVar = (num == null || num.intValue() < 19) ? !Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic") ? new lte() : new pse((byte) 0) : new pse((byte) 1);
-        } catch (Throwable th) {
-            PrintStream printStream = System.err;
-            String name = pse.class.getName();
-            StringBuilder sb = new StringBuilder(name.length() + j38.Q1);
-            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
-            sb.append(name);
-            sb.append("will be used. The error is: ");
-            printStream.println(sb.toString());
-            th.printStackTrace(System.err);
-            pseVar = new pse((byte) 0);
+        vse vseVar = new vse();
+        zzg = vseVar;
+        sef.g(vse.class, vseVar);
+    }
+
+    public static use l() {
+        return (use) ((oef) zzg.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
+    @Override // sef
+    public final Object d(int i) {
+        hnf hnfVar;
+        switch (ste.a[i - 1]) {
+            case 1:
+                return new vse();
+            case 2:
+                return new use(zzg);
+            case 3:
+                return new wnf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", ose.class});
+            case 4:
+                return zzg;
+            case 5:
+                hnf hnfVar2 = zzh;
+                if (hnfVar2 != null) {
+                    return hnfVar2;
+                }
+                synchronized (vse.class) {
+                    hnf hnfVar3 = zzh;
+                    hnfVar = hnfVar3;
+                    if (hnfVar3 == null) {
+                        ?? nefVar = new nef();
+                        zzh = nefVar;
+                        hnfVar = nefVar;
+                    }
+                }
+                return hnfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                pod.b();
+            case 7:
+                return null;
         }
-        a = pseVar;
+    }
+
+    public final void j(yse yseVar) {
+        this.zzd = yseVar;
+        this.zzc |= 1;
+    }
+
+    public final void k(ArrayList arrayList) {
+        pgf pgfVar = this.zzf;
+        if (!pgfVar.zza()) {
+            int size = pgfVar.size();
+            this.zzf = pgfVar.zza(size == 0 ? 10 : size << 1);
+        }
+        v4f.a(arrayList, this.zzf);
     }
 }

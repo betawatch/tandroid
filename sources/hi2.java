@@ -1,57 +1,281 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hi2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ji2 b;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ hi2(ji2 ji2Var, byte b) {
-        this.a = b;
-        this.b = ji2Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class hi2 extends FrameLayout {
+    public final int[] H;
+    public final wx1 a;
+    public gi2 b;
+    public List c;
+    public boolean d;
+    public qh7 e;
+    public final byte f;
+    public final byte h;
+    public float n;
+    public float r;
+    public float s;
+    public long w;
+    public boolean x;
+    public boolean y;
+
+    public hi2(wx1 wx1Var, Context context) {
+        super(context);
+        this.c = Collections.EMPTY_LIST;
+        this.f = (byte) 22;
+        this.h = (byte) 24;
+        this.H = new int[2];
+        setVisibility(8);
+        this.a = wx1Var;
+        setClipToPadding(false);
+        setClipChildren(false);
+        wx1Var.E0.l(new x(this, (byte) 27));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ji2 ji2Var = this.b;
-        switch (b) {
-            case 0:
-                ji2Var.c(true);
-                break;
-            default:
-                ji2Var.e = ji2Var.b();
-                byte b2 = ji2Var.f;
-                byte b3 = ji2Var.h;
-                yx1 yx1Var = ji2Var.a;
-                if (ji2Var.b == null) {
-                    ii2 ii2Var = new ii2((yx1Var.getUserConfig().e() > yx1Var.a() ? 1 : (yx1Var.getUserConfig().e() == yx1Var.a() ? 0 : -1)) == 0 ? 3 : 0, yx1Var.getCurrentAccount(), yx1Var.getResourceProvider(), ji2Var.getContext(), ji2Var.a);
-                    ii2Var.q1 = 1.0f;
-                    ii2Var.setWillNotDraw(false);
-                    ji2Var.b = ii2Var;
-                    int M = cn.M(4.0f) + (xo6.a0 ? (byte) 0 : b3);
-                    int M2 = cn.M(4.0f);
-                    int M3 = cn.M(4.0f);
-                    if (!xo6.a0) {
-                        b3 = 0;
+    public final void a(boolean z) {
+        if (z) {
+            setVisibility(0);
+            post(new fi2(this, (byte) 1));
+            return;
+        }
+        this.y = false;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+        duration.addUpdateListener(new av1(this, (byte) 13));
+        duration.addListener(new p01(this, (byte) 28));
+        duration.start();
+    }
+
+    public final qh7 b() {
+        lh7 a7;
+        TLRPC.TL_messageReactions tL_messageReactions;
+        ArrayList<TLRPC.ReactionCount> arrayList;
+        if (!this.d || this.c.isEmpty()) {
+            return null;
+        }
+        int i = 0;
+        qh7 qh7Var = (qh7) this.c.get(0);
+        if (qh7Var.g1() != 0 && (a7 = this.a.a7(qh7Var.g1())) != null) {
+            ArrayList arrayList2 = a7.d;
+            int size = arrayList2.size();
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                qh7 qh7Var2 = (qh7) obj;
+                TLRPC.Message message = qh7Var2.k;
+                if (message != null && (tL_messageReactions = message.reactions) != null && (arrayList = tL_messageReactions.results) != null && !arrayList.isEmpty()) {
+                    return qh7Var2;
+                }
+            }
+        }
+        return qh7Var;
+    }
+
+    public final void c(boolean z) {
+        int height;
+        boolean z2;
+        boolean z3;
+        if (!this.d || this.e == null || this.b == null) {
+            return;
+        }
+        long min = Math.min(16L, System.currentTimeMillis() - this.w);
+        this.w = System.currentTimeMillis();
+        float f = this.n;
+        float f2 = this.r;
+        byte b = 0;
+        if (f != f2) {
+            float f3 = min / 220.0f;
+            if (f2 > f) {
+                this.n = Math.min(f + f3, f2);
+            } else if (f2 < f) {
+                this.n = Math.max(f - f3, f2);
+            }
+            cn.g3(new fi2(this, b));
+        }
+        wx1 wx1Var = this.a;
+        tt1 tt1Var = wx1Var.E0;
+        int[] iArr = this.H;
+        tt1Var.getLocationInWindow(iArr);
+        byte b2 = 1;
+        float f4 = iArr[1];
+        getLocationInWindow(iArr);
+        float f5 = (f4 - iArr[1]) - wx1Var.va;
+        for (int i = 0; i < tt1Var.getChildCount(); i++) {
+            View childAt = tt1Var.getChildAt(i);
+            if (childAt instanceof dg2) {
+                dg2 dg2Var = (dg2) childAt;
+                qh7 messageObject = dg2Var.getMessageObject();
+                if (messageObject.i1() == this.e.i1()) {
+                    boolean a4 = messageObject.a4();
+                    gi2 gi2Var = this.b;
+                    if (gi2Var != null) {
+                        gi2Var.setMirrorX(a4);
+                        gi2 gi2Var2 = this.b;
+                        int M = cn.M(4.0f);
+                        boolean z4 = uo6.a0;
+                        byte b3 = this.h;
+                        int i2 = M + ((z4 || a4) ? (byte) 0 : b3);
+                        float f6 = this.f;
+                        int M2 = cn.M(f6);
+                        int M3 = cn.M(4.0f);
+                        if (!uo6.a0 && !a4) {
+                            b3 = 0;
+                        }
+                        gi2Var2.setPadding(i2, M2, M3 + b3, cn.M(f6));
                     }
-                    ii2Var.setPadding(M, M2, M3 + b3, cn.M(b2));
-                    ji2Var.b.setDelegate(new ew6(ji2Var));
-                    ji2Var.b.setClipChildren(false);
-                    ji2Var.b.setClipToPadding(false);
-                    ji2Var.addView(ji2Var.b, mgf.e(-2, b2 + 70, 5));
+                    int height2 = getHeight() != 0 ? getHeight() : tt1Var.getHeight();
+                    if (dg2Var.getCurrentMessagesGroup() != null) {
+                        kh7 kh7Var = dg2Var.getCurrentMessagesGroup().m;
+                        height = kh7Var.d - kh7Var.b;
+                    } else {
+                        height = dg2Var.getHeight();
+                    }
+                    float y = (dg2Var.getY() + f5) - cn.M(74.0f);
+                    float M4 = cn.M(14.0f);
+                    float M5 = height2 - cn.M(218.0f);
+                    du1 du1Var = wx1Var.q2;
+                    if (du1Var != null && du1Var.getVisibility() == 0) {
+                        M4 += du1Var.getHeight();
+                    }
+                    float f7 = height;
+                    if (y <= M4 - (f7 / 2.0f) || y >= M5) {
+                        if (y < (M4 - f7) - cn.M(92.0f) || y > M5) {
+                            z2 = false;
+                        } else {
+                            this.s = cn.M(56.0f) + height;
+                            this.r = 1.0f;
+                            z2 = true;
+                        }
+                        z3 = z2;
+                    } else {
+                        this.r = 0.0f;
+                        z3 = true;
+                        z2 = false;
+                    }
+                    if (!z) {
+                        this.n = this.r;
+                    }
+                    float interpolation = (k93.f.getInterpolation(this.n) * this.s) + y;
+                    gi2 gi2Var3 = this.b;
+                    if (gi2Var3 != null) {
+                        if (z2 != gi2Var3.R) {
+                            gi2Var3.setFlippedVertically(z2);
+                            cn.g3(new fi2(this, b));
+                        }
+                        if (z3 != this.b.isEnabled()) {
+                            this.b.setEnabled(z3);
+                            this.b.invalidate();
+                            if (z3) {
+                                this.b.setVisibility(0);
+                                if (!this.y) {
+                                    this.y = true;
+                                    this.b.m(this.e, wx1Var.x8, true);
+                                }
+                            }
+                        }
+                        this.b.setTranslationY(igf.a(interpolation, M4, M5));
+                        this.b.setTranslationX(dg2Var.X1(true));
+                        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
+                        int d = y50.d(32.0f, dg2Var.getBackgroundDrawableLeft(), 0);
+                        int d2 = y50.d(32.0f, dg2Var.getWidth() - dg2Var.getBackgroundDrawableRight(), (int) dg2Var.X1(true));
+                        int M6 = cn.M(40.0f) << 3;
+                        if ((getWidth() - d2) - d < M6) {
+                            if (a4) {
+                                d = Math.min(d, getWidth() - M6);
+                                d2 = 0;
+                            } else {
+                                d2 = Math.min(d2, getWidth() - M6);
+                                d = 0;
+                            }
+                        }
+                        int i3 = a4 ? 5 : 3;
+                        if (i3 != layoutParams.gravity) {
+                            layoutParams.gravity = i3;
+                            b = 1;
+                        }
+                        if (d != layoutParams.leftMargin) {
+                            layoutParams.leftMargin = d;
+                            b = 1;
+                        }
+                        if (d2 != layoutParams.rightMargin) {
+                            layoutParams.rightMargin = d2;
+                        } else {
+                            b2 = b;
+                        }
+                        if (b2 != 0) {
+                            this.b.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-                ji2Var.c(false);
-                if (!ji2Var.b.isEnabled()) {
-                    ji2Var.y = false;
-                    ji2Var.b.setTransitionProgress(1.0f);
-                    break;
-                } else {
-                    ji2Var.y = true;
-                    ji2Var.b.m(ji2Var.e, yx1Var.x8, true);
-                    ji2Var.b.p(false);
-                    break;
+            }
+        }
+        gi2 gi2Var4 = this.b;
+        if (gi2Var4 == null || !gi2Var4.isEnabled()) {
+            return;
+        }
+        this.b.setEnabled(false);
+    }
+
+    public final boolean d() {
+        return this.d && !this.x;
+    }
+
+    public void setHiddenByScroll(boolean z) {
+        this.x = z;
+        if (z) {
+            a(false);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0097  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x009f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setSelectedMessages(List<qh7> list) {
+        TLRPC.ChatFull chatFull;
+        TLRPC.Message message;
+        this.c = list;
+        wx1 wx1Var = this.a;
+        int i = wx1Var.k4;
+        boolean z = true;
+        if (i != 1 && i != 5 && i != 6 && !wx1Var.j8() && !wx1Var.B() && (((chatFull = wx1Var.x8) == null || !(chatFull.available_reactions instanceof TLRPC.TL_chatReactionsNone)) && !list.isEmpty())) {
+            long j = 0;
+            boolean z2 = false;
+            for (qh7 qh7Var : list) {
+                if ((qh7Var != null && (message = qh7Var.k) != null && message.rich_message != null) || (qh7Var != null && !qh7Var.A5() && ((qh7.d4(qh7Var.k) && qh7.r1(qh7Var.k).webpage == null) || (qh7Var.I0() != null && (qh7.W4(qh7Var.I0()) || qh7.E3(qh7Var.I0(), false)))))) {
+                    if (!z2) {
+                        j = qh7Var.g1();
+                        z2 = true;
+                    } else if (j == qh7Var.g1() && j != 0) {
+                    }
                 }
+            }
+            if (z == this.d) {
+                this.d = z;
+                this.x = false;
+                a(z);
+                return;
+            } else {
+                if (z) {
+                    this.e = b();
+                    return;
+                }
+                return;
+            }
+        }
+        z = false;
+        if (z == this.d) {
         }
     }
 }

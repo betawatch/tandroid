@@ -1,53 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class u9f {
-    public static void a(String str, boolean z) {
-        if (!z) {
-            throw bf8.a(str, null);
+    public static ct7 a(vg3 vg3Var, boolean z, boolean z2) {
+        ct7 P0 = new ci3((byte) 14).P0(vg3Var, !z ? dy5.b : z2 ? dy5.c : null, 0);
+        if (P0 == null || P0.a.length == 0) {
+            return null;
         }
+        return P0;
     }
 
-    public static int b(int i) {
-        if (i == 20) {
-            return 63750;
+    public static at4 b(yd8 yd8Var) {
+        yd8Var.O(1);
+        int D = yd8Var.D();
+        long j = yd8Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                break;
+            }
+            long u = yd8Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
+            }
+            jArr[i2] = u;
+            jArr2[i2] = yd8Var.u();
+            yd8Var.O(2);
+            i2++;
         }
-        if (i == 30) {
-            return 2250000;
-        }
-        switch (i) {
-            case 5:
-                return 80000;
-            case 6:
-                return 768000;
-            case 7:
-                return 192000;
-            case 8:
-                return 2250000;
-            case 9:
-                return 40000;
-            case 10:
-                return 100000;
-            case 11:
-                return tf1.AUDIO_CONTENT_SAMPLING_RATE;
-            case 12:
-                return 7000;
-            default:
-                switch (i) {
-                    case 14:
-                        return 3062500;
-                    case 15:
-                        return 8000;
-                    case 16:
-                        return 256000;
-                    case 17:
-                        return 336000;
-                    case 18:
-                        return 768000;
-                    default:
-                        return -2147483647;
-                }
-        }
+        yd8Var.O((int) (j - yd8Var.b));
+        return new at4(jArr, jArr2, (byte) 0);
     }
 }

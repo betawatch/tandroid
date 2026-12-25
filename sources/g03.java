@@ -1,27 +1,10 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class g03 {
-    public int a;
+    public String a;
     public String b;
     public String c;
-    public boolean d;
-    public final ArrayList e = new ArrayList(4);
-    public final ArrayList f = new ArrayList(4);
-    public final ArrayList g = new ArrayList(4);
-    public final ArrayList h = new ArrayList(4);
-    public String i;
-    public String j;
-    public boolean k;
-    public int l;
-    public TLRPC.User m;
-
-    public static String a(String str, String str2) {
-        return !TextUtils.isEmpty(str) ? str.substring(0, 1) : !TextUtils.isEmpty(str2) ? str2.substring(0, 1) : "#";
-    }
+    public String d;
 }

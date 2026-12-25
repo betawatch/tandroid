@@ -1,42 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mo1 implements cyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yx1 b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ mo1(yx1 yx1Var, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mo1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ do1 c;
+
+    public /* synthetic */ mo1(wx1 wx1Var, do1 do1Var, byte b) {
         this.a = b;
-        this.b = yx1Var;
+        this.b = wx1Var;
+        this.c = do1Var;
     }
 
-    @Override // cyc
-    public final Object run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        yx1 yx1Var = this.b;
+        do1 do1Var = this.c;
+        wx1 wx1Var = this.b;
         switch (b) {
             case 0:
-                return yx1Var.getSimpleMenuOverlay();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wx1Var.ia = cn.M(30.0f) * floatValue;
+                wx1Var.T7();
+                do1Var.setAlpha(floatValue);
+                break;
             default:
-                if (ol6.e(65536) && t7c.c()) {
-                    t7c t7cVar = yx1Var.C0;
-                    if (t7cVar == null || t7cVar.e) {
-                        if (yx1Var.getParentActivity() != null && t7c.c() && yx1Var.E0 != null && yx1Var.q1 != null) {
-                            t7c t7cVar2 = yx1Var.C0;
-                            if (t7cVar2 != null) {
-                                cn.F2(t7cVar2);
-                            }
-                            t7c t7cVar3 = new t7c(yx1Var.getParentActivity(), new dl1(yx1Var, r1, (byte) 5));
-                            yx1Var.C0 = t7cVar3;
-                            t7c[] t7cVarArr = {t7cVar3};
-                            lw1 lw1Var = yx1Var.q1;
-                            lw1Var.addView(t7cVar3, lw1Var.indexOfChild(yx1Var.E0) + 1, mgf.c(-1.0f, -1));
-                        }
-                    }
-                    return yx1Var.C0;
-                }
-                return null;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wx1Var.ia = cn.M(30.0f) * floatValue2;
+                wx1Var.T7();
+                wx1Var.V7();
+                do1Var.setAlpha(floatValue2);
+                break;
         }
     }
 }

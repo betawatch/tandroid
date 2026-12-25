@@ -1,19 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class wde implements y68 {
-    public static final wde a = new wde();
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class wde implements hee {
+    public static final lf6 b = new lf6(wde.class, (byte) 3);
+    public final Object a;
+
+    public wde(Object obj) {
+        this.a = obj;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // hee
+    public final void c(Runnable runnable, Executor executor) {
+        if (executor == null) {
+            pod.j("Executor was null.");
+            return;
         }
-        throw null;
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", jz6.o("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+        }
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

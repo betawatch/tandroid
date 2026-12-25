@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class i0c extends y13 implements a25 {
-    private final int arity;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-    public i0c(int i, x13 x13Var) {
-        super(x13Var);
-        this.arity = i;
-    }
-
-    @Override // a25
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override // ki0
-    public String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class i0c {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto == null) {
+            return null;
         }
-        iq9.a.getClass();
-        return jq9.a(this);
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (cls.isInstance(type)) {
+            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+        }
+        return null;
+    }
+
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    }
+
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        return a(keyboardButtonProto, cls) != null;
     }
 }

@@ -1,65 +1,48 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.messenger.a;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class g8a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l8a b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class g8a implements VideoSink {
+    public volatile ju8 a;
+    public volatile d8d b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final ov9 f = new ov9(this, 17);
+    public final /* synthetic */ j8a h;
 
-    public /* synthetic */ g8a(l8a l8aVar, byte b) {
-        this.a = b;
-        this.b = l8aVar;
+    public g8a(j8a j8aVar) {
+        this.h = j8aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l8a l8aVar = this.b;
-        switch (b) {
-            case 0:
-                l8aVar.T = null;
-                l8aVar.J();
-                break;
-            default:
-                boolean z = l8aVar.w;
-                if (!z) {
-                    s9a s9aVar = l8aVar.R;
-                    if (s9aVar == null) {
-                        l8aVar.S = false;
-                        if (!z && s9aVar == null) {
-                            byte b2 = 3;
-                            if (!l8aVar.J) {
-                                l8aVar.J = true;
-                                cn.g3(new dn6(l8aVar, b2));
-                            }
-                            s9a s9aVar2 = new s9a(l8aVar.e, l8aVar.f, l8aVar.k(), new j8a(l8aVar));
-                            l8aVar.R = s9aVar2;
-                            r9a r9aVar = l8aVar.X;
-                            k8a k8aVar = r9aVar != null ? new k8a(l8aVar, r9aVar) : null;
-                            l8aVar.Y = k8aVar;
-                            s9aVar2.l(k8aVar, null);
-                            s9a s9aVar3 = l8aVar.R;
-                            float f = l8aVar.K;
-                            s9aVar3.getClass();
-                            s9aVar3.b.post(new iv(s9aVar3, f, (byte) 6));
-                            l8aVar.R.k(a.o());
-                            s9a s9aVar4 = l8aVar.R;
-                            s9aVar4.getClass();
-                            s9aVar4.b.post(new i8a(s9aVar4, b2));
-                            break;
-                        }
-                    } else if (l8aVar.S) {
-                        l8aVar.S = false;
-                        w21 w21Var = s9aVar.e;
-                        Objects.requireNonNull(w21Var);
-                        s9aVar.b.post(new f21(w21Var, (byte) 7));
-                        break;
-                    }
-                }
-                break;
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            cn.g3(this.f);
+        }
+        ju8 ju8Var = this.a;
+        d8d d8dVar = this.b;
+        if (ju8Var != null) {
+            ju8Var.onFrame(videoFrame);
+        }
+        if (d8dVar != null) {
+            d8dVar.onFrame(videoFrame);
         }
     }
 }

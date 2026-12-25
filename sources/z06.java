@@ -1,24 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class z06 extends u06 {
-    @Override // v06
-    public final v06 a(Object obj) {
-        c(obj);
-        return this;
+public final class z06 implements Serializable {
+    public static final z06 c = new z06(0, new long[0]);
+    public final long[] a;
+    public final int b;
+
+    public z06(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    public final void f(Object... objArr) {
-        int length = objArr.length;
-        ljf.a(length, objArr);
-        e(length);
-        System.arraycopy(objArr, 0, this.a, this.b, length);
-        this.b += length;
+    public final long a(int i) {
+        tjf.j(i, this.b);
+        return this.a[i];
     }
 
-    public final zq9 g() {
-        this.c = true;
-        return b16.o(this.b, this.a);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof z06) {
+            z06 z06Var = (z06) obj;
+            int i = z06Var.b;
+            int i2 = this.b;
+            if (i2 == i) {
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if (a(i3) == z06Var.a(i3)) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + bgf.b(this.a[i2]);
+        }
+        return i;
+    }
+
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

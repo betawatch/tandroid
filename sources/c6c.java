@@ -1,107 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.os.Build;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c6c extends ib4 {
-    public final Paint n;
-    private Path r;
+public final class c6c {
+    public final Bitmap a;
+    public int b;
 
-    public c6c(d6c d6cVar, Context context) {
-        super(d6cVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public c6c(Bitmap bitmap) {
+        this.a = bitmap;
     }
 
-    @Override // ib4
-    public final int a(float f, float f2) {
-        float M = cn.M(1.0f);
-        float M2 = cn.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float x = ds1.x(getMeasuredHeight(), f4, 2.0f, f3);
-        if (f > f3 - M2 && f2 > x - M2 && f < f3 + M2 && f2 < x + M2) {
-            return 1;
-        }
-        float f5 = f3 + measuredWidth;
-        return (f <= f5 - M2 || f2 <= x - M2 || f >= f5 + M2 || f2 >= x + M2) ? 0 : 2;
+    public static int b(d5b d5bVar) {
+        int i = (int) d5bVar.a;
+        int i2 = (int) d5bVar.b;
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i3 = iArr[0];
+        GLES20.glBindTexture(3553, i3);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
+        return i3;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    public final void a(boolean z) {
+        Bitmap bitmap;
+        int i = this.b;
+        if (i != 0) {
+            GLES20.glDeleteTextures(1, new int[]{i}, 0);
+            this.b = 0;
+            if (!z || (bitmap = this.a) == null || bitmap.isRecycled()) {
+                return;
+            }
+            bitmap.recycle();
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+    }
+
+    public final int c() {
+        int i = this.b;
+        if (i != 0) {
+            return i;
         }
-        float M = cn.M(2.0f);
-        float O = cn.O(5.66f);
-        float M2 = M + O + cn.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = cn.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = cn.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), j38.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (cn.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + cn.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        Bitmap bitmap = this.a;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return 0;
+        }
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i2 = iArr[0];
+        this.b = i2;
+        GLES20.glBindTexture(3553, i2);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        try {
+            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
+        } catch (Exception e) {
+            rk4.g(e, true);
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i3 = width * height;
+            int[] iArr2 = new int[i3];
+            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr2[i4];
+                iArr2[i4] = (i5 & (-16711936)) | ((i5 & v28.d4) << 16) | ((i5 >> 16) & v28.d4);
+            }
+            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
+        }
+        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
+            int pixel = bitmap.getPixel(0, 0);
+            int i6 = ((-16711936) & pixel) | ((pixel & v28.d4) << 16) | ((pixel >> 16) & v28.d4);
+            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
+            allocateDirect.putInt(i6).position(0);
+            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
+        }
+        aqf.a();
+        return this.b;
     }
 }

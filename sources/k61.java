@@ -1,57 +1,68 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class k61 {
-    public static final int b = r81.a;
-    public final f61 a;
+public final class k61 implements llc {
+    public final int a;
+    public final gx4 b;
+    public final jv3 c = new jv3();
+    public gx4 d;
+    public llc e;
+    public long f;
 
-    public k61(byte[] bArr) {
-        z06 p = b16.p();
-        int length = bArr.length;
-        int i = b;
-        int g = ayc.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
-        }
-        this.a = new f61(p.g());
+    public k61(int i, int i2, gx4 gx4Var) {
+        this.a = i2;
+        this.b = gx4Var;
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(l61.g);
-        if (binder != null) {
-            try {
-                b16 a = f61.a(binder);
-                if (a.isEmpty()) {
-                    return ayc.b;
-                }
-                byte[] byteArray = ((Bundle) xef.c(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
-                        }
-                    }
-                    return bArr;
-                }
-            } catch (RuntimeException e) {
-                j3e.h("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
-            }
+    @Override // llc
+    public final void a(long j, int i, int i2, int i3, klc klcVar) {
+        long j2 = this.f;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            this.e = this.c;
         }
-        return null;
+        llc llcVar = this.e;
+        String str = swc.a;
+        llcVar.a(j, i, i2, i3, klcVar);
+    }
+
+    @Override // llc
+    public final void b(yd8 yd8Var, int i, int i2) {
+        llc llcVar = this.e;
+        String str = swc.a;
+        llcVar.e(i, yd8Var);
+    }
+
+    @Override // llc
+    public final int c(cc3 cc3Var, int i, boolean z) {
+        llc llcVar = this.e;
+        String str = swc.a;
+        return llcVar.f(cc3Var, i, z);
+    }
+
+    @Override // llc
+    public final /* synthetic */ void e(int i, yd8 yd8Var) {
+        bxb.e(this, yd8Var, i);
+    }
+
+    @Override // llc
+    public final int f(cc3 cc3Var, int i, boolean z) {
+        return c(cc3Var, i, z);
+    }
+
+    @Override // llc
+    public final void g(gx4 gx4Var) {
+        gx4 gx4Var2 = this.b;
+        if (gx4Var2 != null) {
+            gx4Var = gx4Var.e(gx4Var2);
+        }
+        this.d = gx4Var;
+        llc llcVar = this.e;
+        String str = swc.a;
+        llcVar.g(gx4Var);
+    }
+
+    @Override // llc
+    public final void d(long j) {
     }
 }

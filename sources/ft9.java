@@ -1,95 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ft9 extends FrameLayout implements e8c {
-    public int a;
-    public TLRPC.TL_channels_sponsoredMessageReportResultChooseOption b;
-    public TLRPC.TL_reportResultChooseOption c;
-    public TLRPC.TL_reportResultAddComment d;
-    public final FrameLayout e;
-    public final yuc f;
-    public final ir0 h;
-    public et9 n;
-    public FrameLayout r;
-    public f81 s;
-    public final /* synthetic */ gt9 w;
+public final class ft9 extends TextView {
+    public final nr2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ft9(gt9 gt9Var, Context context) {
+    public ft9(Context context, z6c z6cVar) {
         super(context);
-        this.w = gt9Var;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        frameLayout.setPadding(0, cn.m, 0, 0);
-        frameLayout.setClipToPadding(true);
-        addView(frameLayout, mgf.e(-1, -1, j38.D1));
-        int i = gt9.u1;
-        ir0 ir0Var = new ir0(context, gt9Var.K0);
-        TextView textView = (TextView) ir0Var.b;
-        this.h = ir0Var;
-        ir0Var.e = new dt9(this, (byte) 0);
-        if (gt9Var.n1) {
-            textView.setText(xo6.M0(2131745793, null));
-        } else if (gt9Var.o1) {
-            textView.setText(xo6.M0(2131745754, null));
-        } else {
-            textView.setText(xo6.M0(2131745802, null));
-        }
-        ((ag0) ir0Var.d).a(l8c.u0(l8c.A6, gt9Var.K0));
-        n9c.h(l8c.b5, gt9Var.K0, ir0Var);
-        addView(ir0Var, mgf.e(-1, -2, 55));
-        yuc yucVar = new yuc(context, gt9Var.a, 0, true, new mz8(this, (byte) 9), new jk9((Object) this, (byte) 4), null, gt9Var.K0);
-        this.f = yucVar;
-        yucVar.setClipToPadding(false);
-        yucVar.i3.j1(true);
-        yucVar.setOnScrollListener(new lk7(this, (byte) 14));
-        frameLayout.addView(yucVar, mgf.c(-1.0f, -1));
+        int i = d7c.s8;
+        int u0 = d7c.u0(i, z6cVar);
+        f8c.X(this, i, z6cVar);
+        k3a X = d7c.X(d7c.q1(0.08f, u0), d7c.q1(0.15f, u0), cn.M(13.0f), cn.M(13.0f));
+        b8c K = f8c.K(0.08f, i);
+        b8c K2 = f8c.K(0.15f, i);
+        setBackground(X);
+        f8c.j(this, X, K, K2, z6cVar);
+        setPadding(cn.M(11.0f), 0, cn.M(11.0f), 0);
+        setGravity(17);
+        setTypeface(cn.o());
+        slf.a(this);
+        nr2 nr2Var = new nr2(R.drawable.arrows_select, 0);
+        this.a = nr2Var;
+        nr2Var.K = 0.8f;
+        float M = cn.M(1.0f);
+        nr2Var.r = 0.0f;
+        nr2Var.s = M;
     }
 
-    public final void a(int i) {
-        this.a = i;
-        this.h.a(i != 0);
-        yuc yucVar = this.f;
-        if (yucVar != null) {
-            yucVar.j3.O(true);
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(26.0f), TLObject.FLAG_30));
     }
 
-    public final void b(TLRPC.TL_reportResultAddComment tL_reportResultAddComment) {
-        this.b = null;
-        this.c = null;
-        this.d = tL_reportResultAddComment;
-        this.f.j3.O(false);
-        if (this.n != null) {
-            cn.h3(new dt9(this, (byte) 1), 120L);
-        }
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        ag0 ag0Var;
-        try {
-            ir0 ir0Var = this.h;
-            if (ir0Var == null || (ag0Var = (ag0) ir0Var.d) == null) {
-                return;
+    /* JADX WARN: Removed duplicated region for block: B:6:0x0060  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setSorting(nt9 nt9Var) {
+        nr2 nr2Var;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("v ");
+        nr2 nr2Var2 = null;
+        if (nt9Var != nt9.d) {
+            if (nt9Var == nt9.b || nt9Var == nt9.c) {
+                nr2 nr2Var3 = new nr2(R.drawable.mini_gift_sorting_price, 0);
+                spannableStringBuilder.setSpan(nr2Var3, 0, 1, 33);
+                spannableStringBuilder.append((CharSequence) uo6.M0(nt9Var.a, null));
+                nr2Var2 = nr2Var3;
+            } else if (nt9Var == nt9.e) {
+                nr2Var = new nr2(R.drawable.mini_gift_sorting_num, 0);
+                spannableStringBuilder.setSpan(nr2Var, 0, 1, 33);
+                spannableStringBuilder.append((CharSequence) uo6.M0(2131745701, null));
             }
-            int i = l8c.A6;
-            gt9 gt9Var = this.w;
-            int i2 = gt9.u1;
-            ag0Var.a(l8c.u0(i, gt9Var.K0));
-        } catch (Exception e) {
-            tk4.g(e, true);
+            if (nr2Var2 != null) {
+                float M = cn.M(1.0f);
+                nr2Var2.r = 0.0f;
+                nr2Var2.s = M;
+            }
+            setText(spannableStringBuilder);
         }
+        nr2Var = new nr2(R.drawable.mini_gift_sorting_date, 0);
+        spannableStringBuilder.setSpan(nr2Var, 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) uo6.M0(2131745703, null));
+        nr2Var2 = nr2Var;
+        if (nr2Var2 != null) {
+        }
+        setText(spannableStringBuilder);
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    public void setValue(CharSequence charSequence) {
+        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
+        append.setSpan(this.a, append.length() - 1, append.length(), 33);
+        setText(append);
     }
 }

@@ -1,30 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uw8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3d b;
+import java.util.ArrayList;
 
-    public /* synthetic */ uw8(h3d h3dVar, byte b) {
-        this.a = b;
-        this.b = h3dVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uw8 implements y05 {
+    public final /* synthetic */ byte a = 1;
+
+    public /* synthetic */ uw8() {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h3d h3dVar = this.b;
-        switch (b) {
+    @Override // y05
+    public final Object invoke() {
+        fqa[] fqaVarArr;
+        switch (this.a) {
             case 0:
-                h3dVar.m0();
-                break;
-            case 1:
-                h3dVar.g0();
-                break;
+                ArrayList arrayList = new ArrayList(0);
+                if (arrayList.isEmpty()) {
+                    arrayList = null;
+                }
+                return (arrayList == null || (fqaVarArr = (fqa[]) arrayList.toArray(new fqa[0])) == null) ? r3e.a : fqaVarArr;
             default:
-                h3dVar.onFirstFrameRendered();
-                break;
+                cwb cwbVar = cwb.a;
+                return new yj6(m49.a);
         }
+    }
+
+    public /* synthetic */ uw8(vw8 vw8Var) {
     }
 }

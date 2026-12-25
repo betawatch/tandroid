@@ -1,58 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class h54 extends View {
-    public co a;
-    public ValueAnimator b;
-    public float c;
+public final class h54 extends csc {
+    public final /* synthetic */ i54 e;
 
-    public TLRPC.Document getDocument() {
-        co coVar = this.a;
-        if (coVar == null) {
-            return null;
-        }
-        TLRPC.Document document = coVar.document;
-        if (document != null) {
-            return document;
-        }
-        return rn.e(hwc.w0, coVar.getDocumentId());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h54(i54 i54Var, String str) {
+        super(str, (v5c) null);
+        this.e = i54Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(cn.M(2.0f), cn.M(2.0f), cn.M(2.0f), cn.M(2.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            if (z && (valueAnimator = this.b) != null) {
-                valueAnimator.removeAllListeners();
-                this.b.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.c;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.b = ofFloat;
-                ofFloat.addUpdateListener(new cv1(this, (byte) 24));
-                this.b.addListener(new zi2((Object) this, (byte) 21));
-                y50.p(5.0f, this.b);
-                this.b.setDuration(350L);
-                this.b.start();
-            }
-        }
+    @Override // csc, android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        i54 i54Var = this.e;
+        m54 m54Var = i54Var.y;
+        Pattern pattern = m54.O1;
+        cq7 w1 = cq7.w1(m54Var.a);
+        String url = getURL();
+        m54 m54Var2 = i54Var.y;
+        w1.N3(url, m54Var2.l1, 1, null);
+        m54Var2.C0();
+        m54Var2.dismiss();
     }
 }

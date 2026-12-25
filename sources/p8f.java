@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class p8f implements y68 {
-    public static final p8f a = new p8f();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+public abstract class p8f {
+    public static void a(String str, boolean z) {
+        if (!z) {
+            throw be8.a(str, null);
+        }
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(int i) {
+        if (i == 20) {
+            return 63750;
         }
-        throw null;
+        if (i == 30) {
+            return 2250000;
+        }
+        switch (i) {
+            case 5:
+                return 80000;
+            case 6:
+                return 768000;
+            case 7:
+                return 192000;
+            case 8:
+                return 2250000;
+            case 9:
+                return 40000;
+            case 10:
+                return 100000;
+            case 11:
+                return rf1.AUDIO_CONTENT_SAMPLING_RATE;
+            case 12:
+                return 7000;
+            default:
+                switch (i) {
+                    case 14:
+                        return 3062500;
+                    case 15:
+                        return 8000;
+                    case 16:
+                        return 256000;
+                    case 17:
+                        return 336000;
+                    case 18:
+                        return 768000;
+                    default:
+                        return -2147483647;
+                }
+        }
     }
 }

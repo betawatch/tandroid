@@ -1,22 +1,17 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import java.io.Closeable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public abstract class ncf {
-    public abstract void b();
-
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
-    }
-
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
+        }
     }
 }

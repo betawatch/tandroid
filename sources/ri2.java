@@ -1,21 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ri2 extends hbc {
-    public final /* synthetic */ byte p2;
+public final /* synthetic */ class ri2 implements x9c {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ si2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ri2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.p2 = b;
+    public /* synthetic */ ri2(si2 si2Var, byte b) {
+        this.a = b;
+        this.b = si2Var;
     }
 
-    @Override // hbc
-    public final boolean e1() {
-        byte b = this.p2;
-        return true;
+    @Override // x9c
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        si2 si2Var = this.b;
+        switch (b) {
+            case 0:
+                aj2 aj2Var = si2Var.a;
+                aj2Var.Q1.d();
+                aj2Var.dismiss();
+                break;
+            default:
+                aj2 aj2Var2 = si2Var.a;
+                aj2Var2.Q1.d();
+                aj2Var2.dismiss();
+                break;
+        }
     }
 }

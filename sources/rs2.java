@@ -1,64 +1,104 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class rs2 extends k11 {
-    public final il2 R1;
-    public suc S1;
+public final class rs2 extends FrameLayout implements w6c {
+    public final z6c a;
+    public final yg0 b;
+    public final TextView c;
+    public final TextView d;
+    public final ImageView e;
 
-    public rs2(Context context, TLRPC.Chat chat, Runnable runnable) {
-        super(2, 0, (h8c) null, context, false);
-        this.D1 = cn.M(30.0f);
-        uo9 uo9Var = this.m1;
-        int i = this.v0;
-        uo9Var.setPadding(i, 0, i, cn.M(130.0f) + cn.n);
-        this.m1.setClipToPadding(false);
-        f81 f81Var = new f81(this.K0, context, true);
-        f81Var.setText(xo6.M0(2131752532, null));
-        f81Var.e();
-        f81Var.f();
-        f81Var.setOnClickListener(new z91(this, (byte) 20));
-        boolean V = hh2.V(chat);
-        f81 f81Var2 = new f81(this.K0, context, true);
-        f81Var2.setText(xo6.M0(V ? 2131751847 : 2131751845, null));
-        f81Var2.f();
-        f81Var2.setOnClickListener(new ve1((Object) this, (Object) runnable, (byte) 23));
-        il2 il2Var = new il2(context, (byte) 3);
-        TextView textView = (TextView) il2Var.d;
-        TextView textView2 = (TextView) il2Var.c;
-        this.R1 = il2Var;
-        il2Var.setPadding(cn.M(20.0f), 0, cn.M(20.0f), cn.M(17.0f));
-        ((yg0) il2Var.b).g(chat, new le0(chat));
-        textView2.setText(km3.l(chat));
-        int i2 = l8c.A6;
-        n9c.X(textView2, i2, this.K0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) "* ");
-        spannableStringBuilder.setSpan(new pr2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) xo6.M0(V ? 2131751848 : 2131751846, null));
-        n9c.X(textView, i2, this.K0);
-        textView.setText(spannableStringBuilder);
-        this.b.addView(f81Var2, mgf.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(70.0f) + cn.n));
-        this.b.addView(f81Var, mgf.f(48.0f, -1, 80, cn.M(12.0f) + this.v0, 0, cn.M(12.0f) + this.v0, cn.M(12.0f) + cn.n));
-        this.S1.O(false);
+    public rs2(Context context, z6c z6cVar) {
+        super(context);
+        this.a = z6cVar;
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setRoundRadius(cn.M(9.0f));
+        addView(yg0Var, eff.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTypeface(cn.o());
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        linearLayout.addView(textView, eff.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        linearLayout.addView(textView2, eff.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, eff.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_inputarrow);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, eff.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // k11
-    public final to9 C0(uo9 uo9Var) {
-        suc sucVar = new suc(this.m1, getContext(), this.a, 0, true, new pc2(this, (byte) 8), this.K0);
-        this.S1 = sucVar;
-        sucVar.r = false;
-        return sucVar;
+    public final void a(int i, TLRPC.Chat chat) {
+        if (chat == null) {
+            return;
+        }
+        TLRPC.ChatFull P0 = cq7.w1(i).P0(chat.id);
+        setTitle(im3.t(chat));
+        setSubtitle(uo6.G(P0 != null ? P0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        this.b.g(chat, new le0(chat));
     }
 
-    @Override // k11
-    public final CharSequence F0() {
-        return null;
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.t6));
+        hashSet.add(Integer.valueOf(d7c.A6));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Drawable drawable = d7c.P0;
+        yg0 yg0Var = this.b;
+        wx3.a(canvas, drawable, (yg0Var.getWidth() / 2.0f) + yg0Var.getLeft(), (yg0Var.getHeight() / 2.0f) + yg0Var.getTop(), yg0Var.getHeight());
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(60.0f), TLObject.FLAG_30));
+    }
+
+    public void setSubtitle(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        int i = d7c.t6;
+        z6c z6cVar = this.a;
+        this.e.setColorFilter(d7c.u0(i, z6cVar));
+        this.c.setTextColor(d7c.u0(d7c.A6, z6cVar));
+        this.d.setTextColor(d7c.u0(i, z6cVar));
     }
 }

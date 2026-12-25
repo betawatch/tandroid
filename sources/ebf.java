@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ebf implements y68 {
-    public static final ebf a = new ebf();
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class ebf {
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return true;
         }
-        throw null;
+        if (str != null) {
+            Locale locale = Locale.ROOT;
+            String lowerCase = str.toLowerCase(locale);
+            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
+            if (trim.isEmpty()) {
+                return true;
+            }
+            for (int i = 0; i < lowerCase.length(); i++) {
+                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

@@ -1,30 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class afd extends FrameLayout {
-    public final /* synthetic */ dfd a;
+public final class afd {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public afd(dfd dfdVar, Context context) {
-        super(context);
-        this.a = dfdVar;
+    public afd(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        vhd vhdVar = this.a.j;
-        vhdVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (vhdVar.d()) {
-            postInvalidateOnAnimation();
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
+    }
+
+    public final boolean b(float f) {
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = -this.d;
+            float f4 = this.a;
+            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
+            this.c = f5;
+            this.a = (f5 * min) + f4;
+            f -= min;
         }
+        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
+        if (!z) {
+            a(this.b);
+        }
+        return z;
     }
 }

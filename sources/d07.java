@@ -1,48 +1,32 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class d07 implements q0b {
-    public final /* synthetic */ f07 a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d07 implements h07 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ gx4 c;
 
-    public d07(f07 f07Var) {
-        this.a = f07Var;
+    public /* synthetic */ d07(Context context, gx4 gx4Var, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = gx4Var;
     }
 
-    @Override // q0b
-    public final void c0() {
-        this.a.m0();
-    }
-
-    @Override // q0b
-    public final uo9 d() {
-        return null;
-    }
-
-    @Override // q0b
-    public final TLRPC.Chat e() {
-        return null;
-    }
-
-    @Override // q0b
-    public final boolean e0() {
-        return false;
-    }
-
-    @Override // q0b
-    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // q0b
-    public final boolean x() {
-        return true;
-    }
-
-    @Override // q0b
-    public final void N() {
+    @Override // h07
+    public final int a(Object obj) {
+        byte b = this.a;
+        gx4 gx4Var = this.c;
+        Context context = this.b;
+        zz6 zz6Var = (zz6) obj;
+        switch (b) {
+            case 0:
+                String str = zz6Var.b;
+                return ((str.equals(gx4Var.t) || str.equals(i07.c(gx4Var))) && zz6Var.c(context, gx4Var, false) && zz6Var.d(gx4Var)) ? 1 : 0;
+            default:
+                return zz6Var.e(context, gx4Var) ? 1 : 0;
+        }
     }
 }

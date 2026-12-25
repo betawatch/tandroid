@@ -1,417 +1,225 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class pk2 extends to9 {
-    public final /* synthetic */ qk2 H;
-    public final Context c;
-    public final wda h;
-    public ok2 n;
-    public boolean s;
-    public int w;
-    public int x;
-    public int y;
-    public ArrayList d = new ArrayList();
-    public mv6 e = new mv6();
-    public ArrayList f = new ArrayList();
-    public int r = 0;
+public final /* synthetic */ class pk2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qk2 b;
 
-    public pk2(qk2 qk2Var, Context context) {
-        this.H = qk2Var;
-        this.c = context;
-        wda wdaVar = new wda(true);
-        this.h = wdaVar;
-        wdaVar.a = new nk2(this);
+    public /* synthetic */ pk2(qk2 qk2Var, byte b) {
+        this.a = b;
+        this.b = qk2Var;
     }
 
-    @Override // zo9
-    public final void A(vp9 vp9Var) {
-        View view = vp9Var.a;
-        if (view instanceof yw6) {
-            ((yw6) view).a();
-        }
-    }
-
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        return vp9Var.f != 1;
-    }
-
-    public final TLObject E(int i) {
-        wda wdaVar = this.h;
-        ArrayList arrayList = wdaVar.e;
-        ArrayList arrayList2 = wdaVar.g;
-        int size = arrayList2.size();
-        if (size != 0) {
-            int i2 = size + 1;
-            if (i2 > i) {
-                if (i != 0) {
-                    return (TLObject) arrayList2.get(i - 1);
-                }
-                return null;
-            }
-            i -= i2;
-        }
-        int size2 = this.d.size();
-        if (size2 != 0) {
-            int i3 = size2 + 1;
-            if (i3 > i) {
-                if (i != 0) {
-                    return (TLObject) this.d.get(i - 1);
-                }
-                return null;
-            }
-            i -= i3;
-        }
-        int size3 = arrayList.size();
-        if (size3 == 0 || size3 + 1 <= i || i == 0) {
-            return null;
-        }
-        return (TLObject) arrayList.get(i - 1);
-    }
-
-    public final void F(String str) {
-        if (this.n != null) {
-            Utilities.g.a(this.n);
-            this.n = null;
-        }
-        this.d.clear();
-        this.e.b();
-        this.f.clear();
-        this.h.f(null, null);
-        wda wdaVar = this.h;
-        qk2 qk2Var = this.H;
-        byte b = 0;
-        wdaVar.g(null, qk2Var.R != 0, false, true, false, hh2.T(qk2Var.n) ? this.H.Q : 0L, false, this.H.R, 0);
-        f();
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        this.s = true;
-        this.H.b.e(true, true);
-        pv3 pv3Var = Utilities.g;
-        ok2 ok2Var = new ok2(this, str, b);
-        this.n = ok2Var;
-        pv3Var.c(ok2Var, 300L);
-    }
-
-    @Override // zo9
-    public final int b() {
-        return this.r;
-    }
-
-    @Override // zo9
-    public final int d(int i) {
-        return (i == this.y || i == this.w || i == this.x) ? 1 : 0;
-    }
-
-    @Override // zo9
-    public final void f() {
-        ew ewVar;
-        this.r = 0;
-        wda wdaVar = this.h;
-        int size = wdaVar.g.size();
-        if (size != 0) {
-            this.w = 0;
-            this.r = size + 1 + this.r;
-        } else {
-            this.w = -1;
-        }
-        int size2 = this.d.size();
-        if (size2 != 0) {
-            int i = this.r;
-            this.x = i;
-            this.r = size2 + 1 + i;
-        } else {
-            this.x = -1;
-        }
-        int size3 = wdaVar.e.size();
-        if (size3 != 0) {
-            int i2 = this.r;
-            this.y = i2;
-            this.r = size3 + 1 + i2;
-        } else {
-            this.y = -1;
-        }
-        qk2 qk2Var = this.H;
-        if (qk2Var.r1 && (ewVar = qk2Var.c) != null) {
-            zo9 adapter = ewVar.getAdapter();
-            pk2 pk2Var = qk2Var.e;
-            if (adapter != pk2Var) {
-                ew ewVar2 = qk2Var.c;
-                ewVar2.a2 = true;
-                ewVar2.b2 = false;
-                ewVar2.setAdapter(pk2Var);
-                qk2Var.c.setFastScrollVisible(false);
-                qk2Var.c.setVerticalScrollBarEnabled(true);
-            }
-        }
-        super.f();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x011c A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0146 A[Catch: Exception -> 0x015e, TryCatch #0 {Exception -> 0x015e, blocks: (B:69:0x0135, B:71:0x0146, B:73:0x014c, B:74:0x0151, B:76:0x014f), top: B:68:0x0135 }] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0165 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x0172  */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x0112  */
-    /* JADX WARN: Type inference failed for: r14v2, types: [android.view.View, yw6] */
-    /* JADX WARN: Type inference failed for: r15v10 */
-    /* JADX WARN: Type inference failed for: r15v4 */
-    /* JADX WARN: Type inference failed for: r15v5 */
-    /* JADX WARN: Type inference failed for: r15v6, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r15v7, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r15v9 */
-    @Override // zo9
+    /* JADX WARN: Removed duplicated region for block: B:48:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0152  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(vp9 vp9Var, int i) {
-        String str;
-        TLObject tLObject;
-        int size;
-        String str2;
-        boolean z;
-        CharSequence charSequence;
-        boolean z2;
-        int i2;
-        ?? r15;
-        int C1;
-        int size2;
-        String str3;
-        int C12;
-        int size3;
-        int i3;
-        int i4 = vp9Var.f;
-        View view = vp9Var.a;
-        qk2 qk2Var = this.H;
-        if (i4 != 0) {
-            if (i4 == 1) {
-                vh5 vh5Var = (vh5) view;
-                if (i != this.w) {
-                    if (i == this.y) {
-                        vh5Var.setText(xo6.M0(2131749191, null));
-                        return;
-                    } else {
-                        if (i == this.x) {
-                            vh5Var.setText(xo6.M0(2131751703, null));
-                            return;
-                        }
-                        return;
-                    }
-                }
-                int i5 = qk2Var.R;
-                if (i5 == 0) {
-                    vh5Var.setText(xo6.M0(2131752387, null));
-                    return;
-                }
-                if (i5 == 3) {
-                    vh5Var.setText(xo6.M0(2131752233, null));
-                    return;
-                } else if (qk2Var.s) {
-                    vh5Var.setText(xo6.M0(2131752214, null));
-                    return;
-                } else {
-                    vh5Var.setText(xo6.M0(2131752308, null));
-                    return;
-                }
-            }
-            return;
-        }
-        TLObject E = E(i);
-        boolean z3 = E instanceof TLRPC.User;
-        TLObject tLObject2 = E;
-        if (!z3) {
-            if (E instanceof TLRPC.ChannelParticipant) {
-                long F1 = fi7.F1(((TLRPC.ChannelParticipant) E).peer);
-                if (F1 >= 0) {
-                    TLRPC.User a2 = qk2Var.getMessagesController().a2(Long.valueOf(F1));
-                    tLObject2 = a2;
-                    if (a2 != null) {
-                        str = uwc.p(a2);
-                        tLObject = a2;
-                    }
-                } else {
-                    TLRPC.Chat N0 = qk2Var.getMessagesController().N0(Long.valueOf(-F1));
-                    tLObject2 = N0;
-                    if (N0 != null) {
-                        str = hh2.K(N0, false);
-                        tLObject = N0;
-                    }
-                }
-                wda wdaVar = this.h;
-                size = wdaVar.g.size();
-                if (size != 0) {
-                    int i6 = size + 1;
-                    if (i6 > i) {
-                        str2 = wdaVar.n;
-                        z = true;
-                        if (!z && (size3 = this.d.size()) != 0) {
-                            i3 = size3 + 1;
-                            if (i3 <= i) {
-                                charSequence = (CharSequence) this.f.get(i - 1);
-                                if (charSequence != null && !TextUtils.isEmpty(str)) {
-                                    if (charSequence.toString().startsWith("@" + str)) {
-                                        i2 = i;
-                                        z2 = true;
-                                        r15 = 0;
-                                        if (!z2 && str != null && (size2 = wdaVar.e.size()) != 0 && size2 + 1 > i2) {
-                                            str3 = wdaVar.c;
-                                            if (str3.startsWith("@")) {
-                                                str3 = str3.substring(1);
-                                            }
-                                            try {
-                                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                                                spannableStringBuilder.append((CharSequence) "@");
-                                                spannableStringBuilder.append((CharSequence) str);
-                                                C12 = cn.C1(str, str3);
-                                                if (C12 != -1) {
-                                                    int length = str3.length();
-                                                    if (C12 == 0) {
-                                                        length++;
-                                                    } else {
-                                                        C12++;
-                                                    }
-                                                    spannableStringBuilder.setSpan(new fx4(l8c.k6, null), C12, length + C12, 33);
+    public final void run() {
+        qh7 messageObject;
+        TL_wallet.walletTransaction wallettransaction;
+        pk2 pk2Var;
+        byte b = this.a;
+        qk2 qk2Var = this.b;
+        switch (b) {
+            case 0:
+                if (qk2Var.k0() && (messageObject = qk2Var.getMessageObject()) != null && messageObject.k != null) {
+                    c F = c.F(qk2Var.getCurrentAccount());
+                    TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageObject.k.action;
+                    byte b2 = 1;
+                    boolean z = messageObject.a4() && messageObject.k.send_state == 2;
+                    boolean z2 = messageObject.a4() && messageObject.k.send_state == 1;
+                    qk2Var.playSoundEffect(0);
+                    TLRPC.Message message = messageObject.k;
+                    if (message != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
+                            TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer2 = (TLRPC.TL_messageActionGramTransfer) messageAction;
+                            if (!TextUtils.isEmpty(tL_messageActionGramTransfer2.transaction_id) && F.n != null) {
+                                for (int i = 0; i < F.n.c.size(); i++) {
+                                    wallettransaction = (TL_wallet.walletTransaction) F.n.c.get(i);
+                                    if (TextUtils.equals(wallettransaction.id, tL_messageActionGramTransfer2.transaction_id)) {
+                                        if (wallettransaction == null) {
+                                            if ((!z2 && !TextUtils.isEmpty(tL_messageActionGramTransfer.transaction_id)) || tL_messageActionGramTransfer.comment_encrypted_preparing) {
+                                                wallettransaction = new TL_wallet.walletTransaction();
+                                                wallettransaction.id = tL_messageActionGramTransfer.transaction_id;
+                                                wallettransaction.failed = z;
+                                                wallettransaction.pending = z2;
+                                                wallettransaction.incoming = !messageObject.a4();
+                                                wallettransaction.comment = tL_messageActionGramTransfer.comment;
+                                                wallettransaction.comment_encrypted = tL_messageActionGramTransfer.comment_encrypted;
+                                                wallettransaction.comment_encrypted_preparing = tL_messageActionGramTransfer.comment_encrypted_preparing;
+                                                wallettransaction.amount = tL_messageActionGramTransfer.amount;
+                                                if (TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name) || !lvc.C(qh7.E0(messageObject.k))) {
+                                                    TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
+                                                    wallettransaction.peer = wallettransactionpeeruser;
+                                                    wallettransactionpeeruser.address = tL_messageActionGramTransfer.peer_address;
+                                                    wallettransactionpeeruser.user_id = qh7.E0(messageObject.k);
+                                                } else {
+                                                    TL_wallet.walletTransactionPeerOnramp wallettransactionpeeronramp = new TL_wallet.walletTransactionPeerOnramp();
+                                                    wallettransactionpeeronramp.provider_name = tL_messageActionGramTransfer.onramp_provider_name;
+                                                    wallettransactionpeeronramp.address = tL_messageActionGramTransfer.peer_address;
+                                                    wallettransaction.peer = wallettransactionpeeronramp;
                                                 }
-                                                charSequence = spannableStringBuilder;
-                                            } catch (Exception e) {
-                                                tk4.g(e, true);
-                                                charSequence = str;
+                                                wallettransaction.preview = true;
+                                                wallettransaction.date = messageObject.k.date;
                                             }
                                         }
-                                        if (str2 != null && str != null) {
-                                            r15 = new SpannableStringBuilder(str);
-                                            C1 = cn.C1(str, str2);
-                                            if (C1 != -1) {
-                                                r15.setSpan(new fx4(l8c.k6, null), C1, str2.length() + C1, 33);
+                                        pk2Var = new pk2(qk2Var, b2);
+                                        if (!messageObject.a4() || !cq7.w1(qk2Var.getCurrentAccount()).A3.contains("WALLET_FIRST_INCOMING_TRANSFER")) {
+                                            ycd.V0(qk2Var.getContext(), qk2Var.getCurrentAccount(), wallettransaction, null, null, null, pk2Var, qk2Var.getResourcesProvider());
+                                            break;
+                                        } else {
+                                            cq7.w1(qk2Var.getCurrentAccount()).B4(0L, "WALLET_FIRST_INCOMING_TRANSFER");
+                                            Context context = qk2Var.getContext();
+                                            int currentAccount = qk2Var.getCurrentAccount();
+                                            z6c resourcesProvider = qk2Var.getResourcesProvider();
+                                            h01 h = hd9.h(1, resourcesProvider, context, false);
+                                            FrameLayout frameLayout = new FrameLayout(context);
+                                            int M = cn.M(16.0f);
+                                            int i2 = d7c.b5;
+                                            Drawable Z = d7c.Z(M, d7c.u0(i2, resourcesProvider));
+                                            b8c M2 = f8c.M(i2);
+                                            frameLayout.setBackground(Z);
+                                            f8c.j(frameLayout, Z, M2, null, resourcesProvider);
+                                            frameLayout.setPadding(cn.M(36.0f), 0, cn.M(36.0f), cn.M(14.0f));
+                                            LinearLayout linearLayout = new LinearLayout(context);
+                                            linearLayout.setOrientation(1);
+                                            linearLayout.setGravity(1);
+                                            frameLayout.addView(linearLayout, eff.c(-2.0f, -1));
+                                            linearLayout.addView(new ded(v28.E1, context, false), eff.t(v28.E1, v28.E1, 1, 0, 0, 0, -8));
+                                            TextView textView = new TextView(context);
+                                            textView.setText(uo6.M0(2131742558, null));
+                                            f8c.X(textView, d7c.d5, resourcesProvider);
+                                            textView.setTextSize(1, 17.0f);
+                                            textView.setTypeface(cn.r1("fonts/rmedium.ttf"));
+                                            textView.setGravity(17);
+                                            TextView l = hd9.l(linearLayout, textView, eff.t(-1, -2, 1, 0, 0, 0, 6), context);
+                                            TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
+                                            double d = cq7.w1(currentAccount).r4.k.i;
+                                            l.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? uo6.M0(2131742557, null) : uo6.a0(null, null, 2131742556, c.y(1000000000L, false), String.format(uo6.D0().y, "%.2f", Double.valueOf(d))));
+                                            f8c.X(l, d7c.l5, resourcesProvider);
+                                            l.setTextSize(1, 14.0f);
+                                            l.setGravity(17);
+                                            l.setLineSpacing(cn.M(1.0f), 1.0f);
+                                            linearLayout.addView(l, eff.t(-1, -2, 1, 0, 0, 0, 24));
+                                            qcd qcdVar = new qcd(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uo6.M0(2131742555, null));
+                                            nr2 nr2Var = new nr2(R.drawable.mini_attach, 2);
+                                            nr2Var.c(cn.M(14.0f));
+                                            int indexOf = spannableStringBuilder.toString().indexOf("📎");
+                                            spannableStringBuilder.setSpan(nr2Var, indexOf, indexOf + 2, 33);
+                                            int indexOf2 = spannableStringBuilder.toString().indexOf("→");
+                                            spannableStringBuilder.setSpan(new nr2(R.drawable.wallet_intro_arrow, 2), indexOf2, indexOf2 + 1, 33);
+                                            qcdVar.setPadding(cn.M(0.0f), cn.M(8.0f), cn.M(0.0f), cn.M(8.0f));
+                                            qcdVar.a(R.drawable.wallet_intro_telegram, uo6.M0(2131742444, null), spannableStringBuilder);
+                                            ImageView imageView = qcdVar.b;
+                                            int i3 = d7c.h6;
+                                            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                                            f8c.s(imageView, i3, resourcesProvider, mode);
+                                            linearLayout.addView(qcdVar, eff.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            qcd qcdVar2 = new qcd(context, resourcesProvider);
+                                            qcdVar2.setPadding(cn.M(0.0f), cn.M(8.0f), cn.M(0.0f), cn.M(8.0f));
+                                            qcdVar2.a(R.drawable.wallet_intro_trade, uo6.M0(2131742348, null), uo6.M0(2131742553, null));
+                                            f8c.s(qcdVar2.b, i3, resourcesProvider, mode);
+                                            linearLayout.addView(qcdVar2, eff.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            qcd qcdVar3 = new qcd(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(uo6.M0(2131742554, null));
+                                            nr2 nr2Var2 = new nr2(R.drawable.wallet_intro_chats, 2);
+                                            int indexOf3 = spannableStringBuilder2.toString().indexOf("💬");
+                                            spannableStringBuilder2.setSpan(nr2Var2, indexOf3, indexOf3 + 2, 33);
+                                            int indexOf4 = spannableStringBuilder2.toString().indexOf("⋮");
+                                            spannableStringBuilder2.setSpan(new nr2(R.drawable.wallet_intro_options, 2), indexOf4, indexOf4 + 1, 33);
+                                            int indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→");
+                                            while (indexOf5 >= 0) {
+                                                int i4 = indexOf5 + 1;
+                                                spannableStringBuilder2.setSpan(new nr2(R.drawable.wallet_intro_arrow, 2), indexOf5, i4, 33);
+                                                indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→", i4);
                                             }
+                                            qcdVar3.setPadding(cn.M(0.0f), cn.M(8.0f), cn.M(0.0f), cn.M(8.0f));
+                                            qcdVar3.a(R.drawable.wallet_intro_store, uo6.M0(2131742368, null), spannableStringBuilder2);
+                                            f8c.s(qcdVar3.b, d7c.h6, resourcesProvider, PorterDuff.Mode.SRC_IN);
+                                            linearLayout.addView(qcdVar3, eff.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+                                            d81 g = bxb.g(24, resourcesProvider, context, true);
+                                            g.setText(uo6.M0(2131742543, null));
+                                            linearLayout.addView(g, eff.t(-1, 48, 1, 0, 0, 0, 0));
+                                            slf.b(g, 0.02f, 1.1f);
+                                            h.Q = frameLayout;
+                                            h01[] h01VarArr = {h};
+                                            h01VarArr[0].n0(true);
+                                            h01VarArr[0].E();
+                                            g.setOnClickListener(new g5(h01VarArr, (byte) 9));
+                                            h01VarArr[0].show();
+                                            h01VarArr[0].m(new hr1(qk2Var, wallettransaction2, pk2Var, (byte) 21));
+                                            break;
                                         }
-                                        ?? r14 = (yw6) view;
-                                        r14.setTag(Integer.valueOf(i2));
-                                        r14.c(tLObject, r15, charSequence, false);
                                     }
                                 }
-                                i2 = i;
-                                z2 = true;
-                                r15 = charSequence;
-                                charSequence = null;
-                                if (!z2) {
-                                    str3 = wdaVar.c;
-                                    if (str3.startsWith("@")) {
-                                    }
-                                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                                    spannableStringBuilder2.append((CharSequence) "@");
-                                    spannableStringBuilder2.append((CharSequence) str);
-                                    C12 = cn.C1(str, str3);
-                                    if (C12 != -1) {
-                                    }
-                                    charSequence = spannableStringBuilder2;
-                                }
-                                if (str2 != null) {
-                                    r15 = new SpannableStringBuilder(str);
-                                    C1 = cn.C1(str, str2);
-                                    if (C1 != -1) {
-                                    }
-                                }
-                                ?? r142 = (yw6) view;
-                                r142.setTag(Integer.valueOf(i2));
-                                r142.c(tLObject, r15, charSequence, false);
                             }
-                            i -= i3;
+                            if (messageObject.k.random_id != 0) {
+                                ArrayList arrayList = F.p;
+                                int size = arrayList.size();
+                                int i5 = 0;
+                                while (i5 < size) {
+                                    Object obj = arrayList.get(i5);
+                                    i5++;
+                                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                                    ArrayList arrayList2 = arrayList;
+                                    if (wallettransaction.random_id != messageObject.k.random_id) {
+                                        arrayList = arrayList2;
+                                    } else {
+                                        if (wallettransaction == null) {
+                                        }
+                                        pk2Var = new pk2(qk2Var, b2);
+                                        if (!messageObject.a4()) {
+                                        }
+                                        ycd.V0(qk2Var.getContext(), qk2Var.getCurrentAccount(), wallettransaction, null, null, null, pk2Var, qk2Var.getResourcesProvider());
+                                    }
+                                }
+                            }
                         }
-                        charSequence = null;
-                        z2 = z;
-                        i2 = i;
-                        r15 = 0;
-                        if (!z2) {
-                        }
-                        if (str2 != null) {
-                        }
-                        ?? r1422 = (yw6) view;
-                        r1422.setTag(Integer.valueOf(i2));
-                        r1422.c(tLObject, r15, charSequence, false);
                     }
-                    i -= i6;
-                }
-                str2 = null;
-                z = false;
-                if (!z) {
-                    i3 = size3 + 1;
-                    if (i3 <= i) {
+                    wallettransaction = null;
+                    if (wallettransaction == null) {
                     }
+                    pk2Var = new pk2(qk2Var, b2);
+                    if (!messageObject.a4()) {
+                    }
+                    ycd.V0(qk2Var.getContext(), qk2Var.getCurrentAccount(), wallettransaction, null, null, null, pk2Var, qk2Var.getResourcesProvider());
                 }
-                charSequence = null;
-                z2 = z;
-                i2 = i;
-                r15 = 0;
-                if (!z2) {
+                break;
+            case 1:
+                e x = qk2Var.getDelegate() != null ? qk2Var.getDelegate().x() : null;
+                if (x == null) {
+                    x = LaunchActivity.T();
                 }
-                if (str2 != null) {
+                if (x != null) {
+                    x.presentFragment(new ycd());
+                    break;
                 }
-                ?? r14222 = (yw6) view;
-                r14222.setTag(Integer.valueOf(i2));
-                r14222.c(tLObject, r15, charSequence, false);
-            }
-            if (!(E instanceof TLRPC.ChatParticipant)) {
-                return;
-            } else {
-                tLObject2 = qk2Var.getMessagesController().a2(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
-            }
+                break;
+            default:
+                qk2Var.invalidate();
+                break;
         }
-        str = null;
-        tLObject = tLObject2;
-        wda wdaVar2 = this.h;
-        size = wdaVar2.g.size();
-        if (size != 0) {
-        }
-        str2 = null;
-        z = false;
-        if (!z) {
-        }
-        charSequence = null;
-        z2 = z;
-        i2 = i;
-        r15 = 0;
-        if (!z2) {
-        }
-        if (str2 != null) {
-        }
-        ?? r142222 = (yw6) view;
-        r142222.setTag(Integer.valueOf(i2));
-        r142222.c(tLObject, r15, charSequence, false);
-    }
-
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View view;
-        h8c h8cVar;
-        qk2 qk2Var = this.H;
-        if (i != 0) {
-            h8cVar = ((e) qk2Var).resourceProvider;
-            view = new vh5(26, h8cVar, this.c);
-            view.setBackground(null);
-        } else {
-            yw6 yw6Var = new yw6(2, 2, null, this.c, qk2Var.h1 == 0);
-            yw6Var.K = true;
-            yw6Var.setDelegate(new nk2(this));
-            view = yw6Var;
-        }
-        return new eo9(view);
     }
 }

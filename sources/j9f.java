@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum j9f implements s0e {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    b(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final class j9f implements k68 {
+    public static final j9f a = new j9f();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    j9f(int i) {
-        this.a = i;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
     }
 
-    @Override // s0e
-    public final int zza() {
-        return this.a;
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

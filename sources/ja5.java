@@ -1,23 +1,18 @@
 // default package
 
+import android.graphics.Canvas;
 import android.graphics.RectF;
-import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class ja5 {
-    public final View a;
-    public final aa5 b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public boolean h;
-    public boolean i;
+public interface ja5 {
+    int a();
 
-    public ja5(View view, aa5 aa5Var) {
-        this.a = view;
-        this.b = aa5Var;
-    }
+    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
+
+    int e();
+
+    int g();
+
+    boolean i();
 }

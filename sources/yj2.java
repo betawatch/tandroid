@@ -1,41 +1,49 @@
 // default package
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yj2 extends di2 {
-    public final /* synthetic */ boolean[] g1;
-    public final /* synthetic */ long h1;
-    public final /* synthetic */ qk2 i1;
+public final class yj2 implements yh2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ok2 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yj2(qk2 qk2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = qk2Var;
-        this.g1 = zArr;
-        this.h1 = j3;
+    public yj2(ok2 ok2Var, TLObject tLObject, long j, boolean z) {
+        this.d = ok2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            qk2 qk2Var = this.i1;
-            if (d61.a(qk2Var)) {
-                long j = this.h1;
-                if (j > 0) {
-                    TLRPC.User a2 = getMessagesController().a2(Long.valueOf(j));
-                    if (a2 != null) {
-                        d61.C(a2.first_name, qk2Var).j();
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat N0 = getMessagesController().N0(Long.valueOf(-j));
-                if (N0 != null) {
-                    d61.C(N0.title, qk2Var).j();
-                }
+    @Override // yh2
+    public final void a(TLRPC.User user) {
+        this.d.E0(user);
+    }
+
+    @Override // yh2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+        }
+        ok2 ok2Var = this.d;
+        hk2 hk2Var = ok2Var.p1;
+        if (hk2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                hk2Var.b(j);
+            } else {
+                hk2Var.c(j, tLObject);
             }
+        }
+        if (this.c) {
+            ok2Var.removeSelfFromStack();
         }
     }
 }

@@ -1,71 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.GradientDrawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k36 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s b;
+public final class k36 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    private final Path d;
+    private final Path e;
+    public final /* synthetic */ s f;
 
-    public /* synthetic */ k36(s sVar, byte b) {
-        this.a = b;
-        this.b = sVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k36(s sVar, Context context) {
+        super(context);
+        this.f = sVar;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new Path();
+        this.e = new Path();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
-            case 0:
-                sVar.y.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sVar.C2 = floatValue;
-                sVar.M.setAlpha(floatValue > 0.01f ? 0.0f : 1.0f);
-                o36 o36Var = sVar.z2;
-                if (o36Var != null) {
-                    o36Var.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                sVar.w2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M = cn.M(3.0f);
-                GradientDrawable gradientDrawable = sVar.y2;
-                lt4 lt4Var = sVar.M;
-                gradientDrawable.setBounds(M, M, lt4Var.getWidth() - M, lt4Var.getHeight() - M);
-                sVar.y2.setAlpha((int) (sVar.w2 * 255.0f));
-                lt4Var.invalidate();
-                break;
-            case 3:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sVar.D0 = floatValue2;
-                f7a f7aVar = sVar.V;
-                if (f7aVar != null) {
-                    f7aVar.E(floatValue2);
-                    break;
-                }
-                break;
-            case 4:
-                sVar.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * sVar.getMeasuredHeight() * 0.5f;
-                sVar.c0();
-                break;
-            case 5:
-                sVar.y.setArcReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                sVar.getClass();
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sVar.s2 = floatValue3;
-                i6a i6aVar = sVar.y;
-                i6aVar.setArcFade(floatValue3);
-                i6aVar.setArcReveal((sVar.s2 * 0.3f) + 0.7f);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        s sVar = this.f;
+        int[] iArr = sVar.z2;
+        jt4 jt4Var = sVar.M;
+        if (sVar.I2 > 0.001f) {
+            jt4Var.getLocationInWindow(iArr);
+            int i = iArr[0];
+            int i2 = iArr[1];
+            getLocationInWindow(iArr);
+            float width = (jt4Var.getWidth() / 2.0f) + (i - iArr[0]);
+            float height = (jt4Var.getHeight() + (i2 - iArr[1])) - cn.M(3.0f);
+            float M = cn.M(44.0f);
+            float M2 = ((cn.M(160.0f) - M) * sVar.I2) + M;
+            float f = M / 2.0f;
+            RectF rectF = this.c;
+            rectF.set(width - f, height - M2, width + f, height);
+            Paint paint = this.b;
+            paint.setColor(-218959120);
+            paint.setShadowLayer(cn.M(8.0f), 0.0f, cn.M(2.0f), 687865856);
+            canvas.drawRoundRect(rectF, f, f, paint);
+            this.d.rewind();
+            Path path = this.d;
+            Path.Direction direction = Path.Direction.CW;
+            path.addRoundRect(rectF, f, f, direction);
+            this.e.rewind();
+            this.e.addRect(rectF.left - 1.0f, rectF.bottom - (rectF.height() * sVar.H2), rectF.right + 1.0f, rectF.bottom + 1.0f, direction);
+            this.d.op(this.e, Path.Op.INTERSECT);
+            LinearGradient linearGradient = new LinearGradient(0.0f, rectF.top, 0.0f, rectF.bottom, -167772169, -167775545, Shader.TileMode.CLAMP);
+            Paint paint2 = this.a;
+            paint2.setShader(linearGradient);
+            canvas.drawPath(this.d, paint2);
+            Drawable drawable = jt4Var.getDrawable();
+            if (drawable != null) {
+                int intrinsicWidth = drawable.getIntrinsicWidth();
+                int intrinsicHeight = drawable.getIntrinsicHeight();
+                canvas.save();
+                hd9.m(intrinsicHeight, 2.0f, height - f, width - (intrinsicWidth / 2.0f), canvas);
+                drawable.draw(canvas);
+                canvas.restore();
+            }
         }
     }
 }

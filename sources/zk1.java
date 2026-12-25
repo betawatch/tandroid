@@ -1,102 +1,64 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zk1 implements h8c {
-    public final /* synthetic */ al1 a;
+public final /* synthetic */ class zk1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jl1 b;
 
-    public zk1(al1 al1Var) {
-        this.a = al1Var;
+    public /* synthetic */ zk1(jl1 jl1Var, byte b) {
+        this.a = b;
+        this.b = jl1Var;
     }
 
-    @Override // h8c
-    public final boolean a() {
-        return this.a.N;
-    }
-
-    @Override // h8c
-    public final ColorFilter b() {
-        return l8c.p3;
-    }
-
-    @Override // h8c
-    public final Paint c(String str) {
-        return str.equals("paintDivider") ? this.a.C0 : l8c.W0(str);
-    }
-
-    @Override // h8c
-    public final mra d() {
-        return l8c.X;
-    }
-
-    @Override // h8c
-    public final boolean e() {
-        return yxa.B0;
-    }
-
-    @Override // h8c
-    public final int f(int i) {
-        return h(i);
-    }
-
-    @Override // h8c
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // h8c
-    public final Drawable getDrawable(String str) {
-        al1 al1Var = this.a;
-        Drawable drawable = al1Var.B0;
-        Drawable drawable2 = al1Var.A0;
-        if (str.equals("drawableMsgIn")) {
-            return al1Var.w0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jl1 jl1Var = this.b;
+        switch (b) {
+            case 0:
+                jl1Var.s0(true);
+                break;
+            case 1:
+                jl1Var.y = null;
+                jl1Var.H = null;
+                jl1Var.p0 = null;
+                jl1Var.q0 = null;
+                jl1Var.s0 = null;
+                jl1Var.r0 = null;
+                jl1Var.t0 = 0.0d;
+                jl1Var.p0(false, true);
+                jl1Var.e.m(null, null, jl1Var.s, null);
+                jl1Var.h.setAnimation(jl1Var.N);
+                jl1Var.N.I(0);
+                break;
+            case 2:
+                jl1Var.n0 = true;
+                jl1Var.t0();
+                break;
+            case 3:
+                jl1Var.s0(false);
+                vwc vwcVar = jl1Var.x0;
+                if (vwcVar != null) {
+                    vwcVar.a(jl1Var, Long.valueOf(jl1Var.m0));
+                    break;
+                }
+                break;
+            case 4:
+                jl1Var.s0(false);
+                vwc vwcVar2 = jl1Var.x0;
+                if (vwcVar2 != null) {
+                    vwcVar2.a(jl1Var, Long.valueOf(jl1Var.m0));
+                    break;
+                }
+                break;
+            default:
+                jl1Var.n0 = true;
+                if (jl1Var.x.length() > 0) {
+                    jl1Var.j0(jl1Var.x.getText().toString());
+                }
+                jl1Var.t0();
+                break;
         }
-        if (str.equals("drawableMsgInSelected")) {
-            return al1Var.x0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return al1Var.y0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return al1Var.z0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(h(l8c.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        }
-        if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(h(l8c.wb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        }
-        h8c h8cVar = al1Var.u0;
-        return h8cVar != null ? h8cVar.getDrawable(str) : l8c.R0(str);
-    }
-
-    @Override // h8c
-    public final int h(int i) {
-        al1 al1Var = this.a;
-        SparseIntArray sparseIntArray = al1Var.v0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        h8c h8cVar = al1Var.u0;
-        return h8cVar != null ? h8cVar.h(i) : l8c.v0(null, i, false);
-    }
-
-    @Override // h8c
-    public final int j(int i) {
-        return h(i);
-    }
-
-    @Override // h8c
-    public final void i(int i, int i2) {
     }
 }

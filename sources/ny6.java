@@ -1,18 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ny6 implements m15 {
-    public final /* synthetic */ up4 a;
-    public final /* synthetic */ Object b;
+import android.os.Parcel;
+import android.os.RemoteException;
 
-    public ny6(up4 up4Var, Object obj) {
-        this.a = up4Var;
-        this.b = obj;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ny6 {
+    public final xwd a;
+
+    public ny6(xwd xwdVar) {
+        rjf.h(xwdVar);
+        this.a = xwdVar;
     }
 
-    @Override // m15
-    public final Object apply(Object obj) {
-        return ((m15) this.a.b).apply(obj);
+    public final void a(pm0 pm0Var) {
+        xwd xwdVar = this.a;
+        try {
+            hx5 hx5Var = pm0Var.a;
+            u8g u8gVar = (u8g) xwdVar;
+            Parcel R = u8gVar.R();
+            a8e.c(R, hx5Var);
+            u8gVar.V(R, 18);
+        } catch (RemoteException e) {
+            pod.k(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ny6)) {
+            return false;
+        }
+        try {
+            xwd xwdVar = this.a;
+            xwd xwdVar2 = ((ny6) obj).a;
+            u8g u8gVar = (u8g) xwdVar;
+            Parcel R = u8gVar.R();
+            a8e.c(R, xwdVar2);
+            Parcel Q = u8gVar.Q(R, 16);
+            boolean z = Q.readInt() != 0;
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            pod.k(e);
+            return false;
+        }
+    }
+
+    public final int hashCode() {
+        try {
+            u8g u8gVar = (u8g) this.a;
+            Parcel Q = u8gVar.Q(u8gVar.R(), 17);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            pod.k(e);
+            return 0;
+        }
     }
 }

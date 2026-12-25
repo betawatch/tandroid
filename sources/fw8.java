@@ -1,37 +1,13 @@
 // default package
 
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class fw8 {
-    public static final Method a;
+public final class fw8 {
+    public final long a;
+    public final long b;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
-            }
-            Method method2 = methods[i];
-            if (q46.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (q46.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !q46.a(methods[i2].getName(), "getSuppressed"); i2++) {
-        }
+    public fw8(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

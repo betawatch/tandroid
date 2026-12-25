@@ -1,47 +1,55 @@
 // default package
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jsb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ssb b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class jsb implements View.OnApplyWindowInsetsListener {
-    public final /* synthetic */ ksb a;
-
-    public jsb(ksb ksbVar) {
-        this.a = ksbVar;
+    public /* synthetic */ jsb(ssb ssbVar, byte b) {
+        this.a = b;
+        this.b = ssbVar;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        ksb ksbVar = this.a;
-        gsb gsbVar = ksbVar.b;
-        Rect rect = ksbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ssb ssbVar = this.b;
+        switch (b) {
+            case 0:
+                ssbVar.b0 = false;
+                break;
+            case 1:
+                ysb ysbVar = ssbVar.d0;
+                u51.h(ysbVar.c);
+                super/*h01*/.dismiss();
+                break;
+            case 2:
+                ssbVar.w.setLoading(false);
+                ysb ysbVar2 = ssbVar.d0;
+                ysbVar2.B0();
+                ysbVar2.k1.E(0);
+                break;
+            case 3:
+                ysb ysbVar3 = ssbVar.d0;
+                ysbVar3.F1 = 6;
+                ysbVar3.k1.E(1);
+                break;
+            case 4:
+                ssbVar.n.g(2);
+                ssbVar.f.forceLayout();
+                ssbVar.k();
+                break;
+            default:
+                int i = ssbVar.a;
+                ysb ysbVar4 = ssbVar.d0;
+                if (i != 0) {
+                    ysbVar4.onBackPressed();
+                    break;
+                } else {
+                    ysbVar4.dismiss();
+                    break;
+                }
         }
-        gsbVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        gsbVar.requestLayout();
-        if (i5 < 30) {
-            return windowInsets.consumeSystemWindowInsets();
-        }
-        windowInsets2 = WindowInsets.CONSUMED;
-        return windowInsets2;
     }
 }

@@ -1,75 +1,102 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
 import android.view.ViewGroup;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class va1 extends na1 {
-    public qv2 n;
-    public final ArrayList r;
-    public sr2 s;
-    public final /* synthetic */ ab1 w;
+public final class va1 extends la1 {
+    public final /* synthetic */ ya1 n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va1(ab1 ab1Var) {
-        super(ab1Var, 1);
-        this.w = ab1Var;
-        this.r = new ArrayList();
+    public va1(ya1 ya1Var) {
+        super(ya1Var, 3);
+        this.n = ya1Var;
     }
 
-    @Override // na1, ma1
-    public final void F() {
-        super.F();
-        ArrayList arrayList = this.r;
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i >= arrayList2.size()) {
-                return;
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        pa1 pa1Var = (pa1) vo9Var.a;
+        vwa vwaVar = (vwa) pa1Var.b.getChildAt(0);
+        ea1 ea1Var = ((ra1) this.e.get(i)).d;
+        boolean z = ea1Var == pa1Var.getTag();
+        boolean z2 = i != this.e.size() - 1;
+        pa1Var.setTag(ea1Var);
+        ya1 ya1Var = this.n;
+        qh7 qh7Var = ea1Var.f;
+        if (qh7Var == null) {
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.out = true;
+            tL_message.id = i;
+            tL_message.peer_id = new TLRPC.TL_peerUser();
+            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+            tL_message.from_id = tL_peerUser;
+            TLRPC.Peer peer = tL_message.peer_id;
+            long e = yuc.h(ya1Var.e.getCurrentAccount()).e();
+            tL_peerUser.user_id = e;
+            peer.user_id = e;
+            tL_message.date = (int) (System.currentTimeMillis() / 1000);
+            tL_message.message = "";
+            tL_message.attachPath = ea1Var.a.getPath();
+            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+            tL_message.media = tL_messageMediaDocument;
+            tL_messageMediaDocument.flags |= 3;
+            tL_messageMediaDocument.document = new TLRPC.TL_document();
+            tL_message.flags |= 768;
+            tL_message.dialog_id = ea1Var.b;
+            String F = mk4.F(ea1Var.a);
+            TLRPC.Document document = tL_message.media.document;
+            document.id = 0L;
+            document.access_hash = 0L;
+            document.file_reference = new byte[0];
+            document.date = tL_message.date;
+            if (F.length() <= 0) {
+                F = "mp3";
             }
-            arrayList.add(new a27(0, ((ta1) arrayList2.get(i)).d.a.getPath(), 0, ((ta1) arrayList2.get(i)).d.d == 1, 0, 0));
-            i++;
+            document.mime_type = "audio/".concat(F);
+            TLRPC.Document document2 = tL_message.media.document;
+            document2.size = ea1Var.c;
+            document2.dc_id = 0;
+            TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+            if (ea1Var.e == null) {
+                t16 t16Var = new t16();
+                ea1Var.e = t16Var;
+                t16Var.b = true;
+                Utilities.e.b(new jy0(ya1Var, ea1Var, tL_documentAttributeAudio, (byte) 10));
+            }
+            tL_documentAttributeAudio.flags |= 3;
+            tL_message.media.document.attributes.add(tL_documentAttributeAudio);
+            TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+            tL_documentAttributeFilename.file_name = ea1Var.a.getName();
+            tL_message.media.document.attributes.add(tL_documentAttributeFilename);
+            qh7 qh7Var2 = new qh7(ya1Var.e.getCurrentAccount(), tL_message, false, false);
+            ea1Var.f = qh7Var2;
+            qh7Var2.z0 = true;
+            qh7Var = qh7Var2;
         }
+        vwaVar.f(qh7Var, z2);
+        boolean z3 = ea1Var.e.b;
+        boolean z4 = !z3;
+        if (!z) {
+            vwaVar.k0 = !z3 ? 1.0f : 0.0f;
+        }
+        if (vwaVar.j0 != z4) {
+            vwaVar.j0 = z4;
+            vwaVar.invalidate();
+        }
+        pa1Var.d = z2;
+        pa1Var.c.setText(cn.j0(ea1Var.c, false, false));
+        pa1Var.a.a(this.n.h.j.contains(ea1Var), z);
     }
 
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        if (this.s == null) {
-            sr2 sr2Var = new sr2(new ColorDrawable(l8c.v0(null, l8c.R9, false)), l8c.L4);
-            this.s = sr2Var;
-            sr2Var.x = true;
-        }
-        d2b d2bVar = (d2b) vp9Var.a;
-        ga1 ga1Var = ((ta1) this.e.get(i)).d;
-        Object tag = d2bVar.getTag();
-        ImageReceiver imageReceiver = d2bVar.c;
-        boolean z = ga1Var == tag;
-        d2bVar.setTag(ga1Var);
-        int max = (int) Math.max(100.0f, cn.f1().x / cn.p);
-        byte b = ga1Var.d;
-        File file = ga1Var.a;
-        if (b == 1) {
-            imageReceiver.c0(xz5.g("vthumb://0:" + file.getAbsolutePath()), rl4.o(max, max, "_"), this.s, null, null, 0);
-            d2bVar.m(cn.j0(ga1Var.c, false, false), true);
-        } else {
-            imageReceiver.c0(xz5.g("thumb://0:" + file.getAbsolutePath()), rl4.o(max, max, "_"), this.s, null, null, 0);
-            d2bVar.m(cn.j0(ga1Var.c, false, false), false);
-        }
-        d2bVar.j(this.w.h.j.contains(ga1Var), z);
-    }
-
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        if (this.n == null) {
-            this.n = new qv2(viewGroup.getContext(), (h8c) null);
-        }
-        ua1 ua1Var = new ua1(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
-        ua1Var.setStyle(1);
-        return new eo9(ua1Var);
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        pa1 pa1Var = new pa1(this, viewGroup.getContext(), (byte) 1);
+        pa1Var.e = (byte) 3;
+        ua1 ua1Var = new ua1(this, viewGroup.getContext(), pa1Var);
+        ua1Var.setCheckForButtonPress(true);
+        pa1Var.b.addView(ua1Var);
+        return new en9(pa1Var);
     }
 }

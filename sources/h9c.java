@@ -1,64 +1,37 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class h9c {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public h8c f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public k9c n;
-    public l9c o;
+public final class h9c extends vfe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r28 b;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
+    public /* synthetic */ h9c(r28 r28Var, byte b) {
+        this.a = b;
+        this.b = r28Var;
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        h8c h8cVar = this.f;
-        if (h8cVar == null) {
-            WeakReference weakReference = this.e;
-            h8cVar = weakReference != null ? (h8c) weakReference.get() : null;
+    @Override // vfe
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((h6d) this.b).w.invalidate();
+                break;
         }
-        return n9c.P(i, i2, b, f, h8cVar);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, h8c h8cVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (h8cVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
-        }
-        Class<?> cls = h8cVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = h8cVar;
-        } else {
-            this.e = new WeakReference(h8cVar);
-            this.f = null;
+    @Override // vfe
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                Point point = cn.q;
+                if ((point.x <= point.y) == (i <= i2)) {
+                    ((y9c) this.b).C0.invalidate();
+                    break;
+                }
+                break;
         }
     }
 }

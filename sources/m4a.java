@@ -1,30 +1,15 @@
 // default package
 
-import org.json.JSONObject;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class m4a {
-    public static final ei3 a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class m4a {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ CountDownLatch b;
 
-    static {
-        w96 w96Var = new w96();
-        ia0 ia0Var = ia0.a;
-        w96Var.c(m4a.class, ia0Var);
-        w96Var.c(ed0.class, ia0Var);
-        a = new ei3(w96Var);
-    }
-
-    public static ed0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
-        }
-        return new ed0(string, string2, string3, string4, j);
+    public m4a(boolean[] zArr, CountDownLatch countDownLatch) {
+        this.a = zArr;
+        this.b = countDownLatch;
     }
 }

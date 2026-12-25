@@ -1,19 +1,23 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class b6d {
-    public final ViewGroup a;
-    public final a6d b;
-    public final RectF c = new RectF();
-    public boolean d;
-    public boolean e;
+public final class b6d extends l49 {
+    public final /* synthetic */ h6d c0;
 
-    public b6d(ViewGroup viewGroup, a6d a6dVar) {
-        this.a = viewGroup;
-        this.b = a6dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b6d(h6d h6dVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.c0 = h6dVar;
+    }
+
+    @Override // l49
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        h6d h6dVar = this.c0;
+        h6dVar.c0.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], h6dVar.c0.getMeasuredWidth()};
     }
 }

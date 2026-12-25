@@ -1,87 +1,49 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class gr6 {
-    public static final /* synthetic */ long a = ez.a.objectFieldOffset(gr6.class.getDeclaredField("_cur$volatile"));
-    private volatile /* synthetic */ Object _cur$volatile = new ir6(8, false);
+public final class gr6 {
+    public final String a;
+    public final LocusId b;
 
-    public final boolean a(Runnable runnable) {
-        gr6 gr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            ir6 ir6Var = (ir6) unsafe.getObjectVolatile(this, j);
-            int a2 = ir6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 == 1) {
-                ir6 c = ir6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = ez.a;
-                    gr6Var = this;
-                    if (!unsafe2.compareAndSwapObject(gr6Var, a, ir6Var, c) && unsafe2.getObjectVolatile(gr6Var, j) == ir6Var) {
-                        this = gr6Var;
-                    }
-                }
-            } else {
-                if (a2 == 2) {
-                    return false;
-                }
-                gr6Var = this;
-            }
-            this = gr6Var;
+    public gr6(String str) {
+        if (TextUtils.isEmpty(str)) {
+            to6.k("id cannot be empty");
+            throw null;
+        }
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.b = ue.c(str);
+        } else {
+            this.b = null;
         }
     }
 
-    public final void b() {
-        gr6 gr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            ir6 ir6Var = (ir6) unsafe.getObjectVolatile(this, j);
-            if (ir6Var.b()) {
-                return;
-            }
-            ir6 c = ir6Var.c();
-            while (true) {
-                gr6Var = this;
-                if (!ez.a.compareAndSwapObject(gr6Var, a, ir6Var, c) && ez.a.getObjectVolatile(gr6Var, j) == ir6Var) {
-                    this = gr6Var;
-                }
-            }
-            this = gr6Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || gr6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((gr6) obj).a;
+        String str2 = this.a;
+        return str2 == null ? str == null : str2.equals(str);
     }
 
-    public final int c() {
-        ir6 ir6Var = (ir6) ez.a.getObjectVolatile(this, a);
-        ir6Var.getClass();
-        long longVolatile = ez.a.getLongVolatile(ir6Var, ir6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
+    public final int hashCode() {
+        String str = this.a;
+        return 31 + (str == null ? 0 : str.hashCode());
     }
 
-    public final Object d() {
-        gr6 gr6Var;
-        while (true) {
-            Unsafe unsafe = ez.a;
-            long j = a;
-            ir6 ir6Var = (ir6) unsafe.getObjectVolatile(this, j);
-            Object d = ir6Var.d();
-            if (d != ir6.e) {
-                return d;
-            }
-            ir6 c = ir6Var.c();
-            while (true) {
-                gr6Var = this;
-                if (!ez.a.compareAndSwapObject(gr6Var, a, ir6Var, c) && ez.a.getObjectVolatile(gr6Var, j) == ir6Var) {
-                    this = gr6Var;
-                }
-            }
-            this = gr6Var;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        sb.append(this.a.length() + "_chars");
+        sb.append("]");
+        return sb.toString();
     }
 }

@@ -4,17 +4,17 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class f20 extends BroadcastReceiver {
-    public final ud4 a;
-    public final h1c b;
-    public final /* synthetic */ vq4 c;
+    public final sd4 a;
+    public final a0c b;
+    public final /* synthetic */ tq4 c;
 
-    public f20(vq4 vq4Var, h1c h1cVar, ud4 ud4Var) {
-        this.c = vq4Var;
-        this.b = h1cVar;
-        this.a = ud4Var;
+    public f20(tq4 tq4Var, a0c a0cVar, sd4 sd4Var) {
+        this.c = tq4Var;
+        this.b = a0cVar;
+        this.a = sd4Var;
     }
 
     @Override // android.content.BroadcastReceiver

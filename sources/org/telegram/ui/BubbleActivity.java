@@ -14,15 +14,15 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class BubbleActivity extends pj0 implements dx5 {
+public class BubbleActivity extends pj0 implements zw5 {
     public static BubbleActivity e0;
     public boolean T;
     public final ArrayList U = new ArrayList();
-    public ag8 V;
+    public af8 V;
     public ActionBarLayout W;
-    public by3 X;
+    public zx3 X;
     public Intent Y;
     public boolean Z;
     public int a0;
@@ -34,7 +34,7 @@ public class BubbleActivity extends pj0 implements dx5 {
         if (this.V == null) {
             return;
         }
-        yxa.v = true;
+        xwa.v = true;
         if (SecretMediaViewer.e() && SecretMediaViewer.d().s) {
             SecretMediaViewer.d().c(false, false);
         } else if (PhotoViewer.D0() && PhotoViewer.r0().W0()) {
@@ -43,21 +43,21 @@ public class BubbleActivity extends pj0 implements dx5 {
             o.u().l(false, true);
         }
         this.V.m(false, -1, -1, null);
-        yxa.A = true;
+        xwa.A = true;
         this.V.setDelegate(new wg0(this, (byte) 19));
     }
 
-    @Override // dx5
+    @Override // zw5
     public final boolean h(org.telegram.ui.ActionBar.e eVar, ActionBarLayout actionBarLayout) {
         return true;
     }
 
-    @Override // dx5
+    @Override // zw5
     public final boolean j() {
         return false;
     }
 
-    @Override // dx5
+    @Override // zw5
     public final boolean k(ActionBarLayout actionBarLayout) {
         if (actionBarLayout.getFragmentStack().size() > 1) {
             return true;
@@ -75,19 +75,19 @@ public class BubbleActivity extends pj0 implements dx5 {
         return false;
     }
 
-    @Override // dx5
-    public final boolean l(ActionBarLayout actionBarLayout, ex5 ex5Var) {
-        org.telegram.ui.ActionBar.e eVar = ex5Var.a;
+    @Override // zw5
+    public final boolean l(ActionBarLayout actionBarLayout, ax5 ax5Var) {
+        org.telegram.ui.ActionBar.e eVar = ax5Var.a;
         return true;
     }
 
-    @Override // hy4, iv2, android.app.Activity
+    @Override // fy4, gv2, android.app.Activity
     public final void onActivityResult(int i, int i2, Intent intent) {
-        rq2 rq2Var;
+        pq2 pq2Var;
         super.onActivityResult(i, i2, intent);
         ThemeEditorView themeEditorView = ThemeEditorView.p;
-        if (themeEditorView != null && (rq2Var = themeEditorView.m) != null) {
-            rq2Var.v(i, i2, intent);
+        if (themeEditorView != null && (pq2Var = themeEditorView.m) != null) {
+            pq2Var.v(i, i2, intent);
         }
         if (this.W.getFragmentStack().isEmpty()) {
             return;
@@ -95,7 +95,7 @@ public class BubbleActivity extends pj0 implements dx5 {
         ((org.telegram.ui.ActionBar.e) this.W.getFragmentStack().get(this.W.getFragmentStack().size() - 1)).onActivityResultFragment(i, i2, intent);
     }
 
-    @Override // iv2, android.app.Activity
+    @Override // gv2, android.app.Activity
     public final void onBackPressed() {
         if (this.U.size() == 1) {
             super.onBackPressed();
@@ -110,64 +110,64 @@ public class BubbleActivity extends pj0 implements dx5 {
         }
     }
 
-    @Override // iv2, android.app.Activity, android.content.ComponentCallbacks
+    @Override // gv2, android.app.Activity, android.content.ComponentCallbacks
     public final void onConfigurationChanged(Configuration configuration) {
         cn.v(this, configuration);
         cn.v3(getWindow());
         super.onConfigurationChanged(configuration);
     }
 
-    @Override // hy4, iv2, hv2, android.app.Activity
+    @Override // fy4, gv2, fv2, android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages);
         getWindow().setBackgroundDrawable(new ba((byte) 0));
-        if (!yxa.q.isEmpty() && !yxa.y) {
+        if (!xwa.q.isEmpty() && !xwa.y) {
             try {
                 getWindow().setFlags(TLObject.FLAG_13, TLObject.FLAG_13);
                 cn.j2();
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
         super.onCreate(bundle);
-        if (!yxa.q.isEmpty() && yxa.v) {
-            yxa.z = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (!xwa.q.isEmpty() && xwa.v) {
+            xwa.z = (int) (SystemClock.elapsedRealtime() / 1000);
         }
         Typeface typeface = cn.a;
-        l8c.Q(this);
-        l8c.H(this, false);
+        d7c.Q(this);
+        d7c.H(this, false);
         ActionBarLayout actionBarLayout = new ActionBarLayout(this, false);
         this.W = actionBarLayout;
         actionBarLayout.setInBubbleMode(true);
         this.W.setRemoveActionBarExtraHeight(true);
-        by3 by3Var = new by3(this);
-        this.X = by3Var;
-        setContentView(by3Var, new ViewGroup.LayoutParams(-1, -1));
+        zx3 zx3Var = new zx3(this);
+        this.X = zx3Var;
+        setContentView(zx3Var, new ViewGroup.LayoutParams(-1, -1));
         RelativeLayout relativeLayout = new RelativeLayout(this);
-        this.X.addView(relativeLayout, mgf.c(-1.0f, -1));
-        relativeLayout.addView(this.W.getView(), mgf.w(-1, -1));
+        this.X.addView(relativeLayout, eff.c(-1.0f, -1));
+        relativeLayout.addView(this.W.getView(), eff.w(-1, -1));
         this.X.setParentActionBarLayout(this.W);
         this.W.setDrawerLayoutContainer(this.X);
         this.W.setFragmentStack(this.U);
         this.W.setDelegate(this);
-        ag8 ag8Var = new ag8(this);
-        this.V = ag8Var;
-        this.X.addView(ag8Var, mgf.c(-1.0f, -1));
-        j38.e().k(j38.t4, this);
+        af8 af8Var = new af8(this);
+        this.V = af8Var;
+        this.X.addView(af8Var, eff.c(-1.0f, -1));
+        v28.e().k(v28.t4, this);
         this.W.Z();
-        z(getIntent(), false, bundle != null, false, hwc.w0);
+        z(getIntent(), false, bundle != null, false, yuc.w0);
         e0 = this;
     }
 
-    @Override // hy4, android.app.Activity
+    @Override // fy4, android.app.Activity
     public final void onDestroy() {
         super.onDestroy();
         int i = this.S;
         if (i != -1) {
             boolean z = false;
-            h58.o0.b(new wt2((f38) h58.n(k5.a(i).a), z, this.d0, (byte) 2));
+            t48.o0.b(new ut2((r28) t48.n(k5.a(i).a), z, this.d0, (byte) 2));
             ConnectionsManager.getInstance(k5.a(this.S).a).setAppPaused(false, false);
         }
         if (!this.T) {
@@ -188,13 +188,13 @@ public class BubbleActivity extends pj0 implements dx5 {
         this.W.K();
     }
 
-    @Override // iv2, android.app.Activity
+    @Override // gv2, android.app.Activity
     public final void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        z(intent, true, false, false, hwc.w0);
+        z(intent, true, false, false, yuc.w0);
     }
 
-    @Override // hy4, android.app.Activity
+    @Override // fy4, android.app.Activity
     public final void onPause() {
         super.onPause();
         this.W.M();
@@ -204,41 +204,41 @@ public class BubbleActivity extends pj0 implements dx5 {
             cn.r(o1Var);
             this.c0 = null;
         }
-        if (yxa.q.isEmpty()) {
-            yxa.z = 0;
+        if (xwa.q.isEmpty()) {
+            xwa.z = 0;
         } else {
-            yxa.z = (int) (SystemClock.elapsedRealtime() / 1000);
+            xwa.z = (int) (SystemClock.elapsedRealtime() / 1000);
             o1 o1Var2 = new o1(this, (byte) 11);
             this.c0 = o1Var2;
-            if (yxa.v) {
+            if (xwa.v) {
                 cn.h3(o1Var2, 1000L);
             } else {
-                int i = yxa.w;
+                int i = xwa.w;
                 if (i != 0) {
                     cn.h3(o1Var2, (i * 1000) + 1000);
                 }
             }
         }
-        yxa.z();
-        ag8 ag8Var = this.V;
-        if (ag8Var != null) {
-            ag8Var.k();
+        xwa.z();
+        af8 af8Var = this.V;
+        if (af8Var != null) {
+            af8Var.k();
         }
         e0 = null;
     }
 
-    @Override // hy4, iv2, android.app.Activity
+    @Override // fy4, gv2, android.app.Activity
     public final void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
         super.onRequestPermissionsResult(i, strArr, iArr);
         if (w(i, strArr, iArr)) {
             if (!this.W.getFragmentStack().isEmpty()) {
                 ((org.telegram.ui.ActionBar.e) this.W.getFragmentStack().get(this.W.getFragmentStack().size() - 1)).onRequestPermissionsResultFragment(i, strArr, iArr);
             }
-            r7d.h(iArr, i);
+            h6d.h(iArr, i);
         }
     }
 
-    @Override // hy4, android.app.Activity
+    @Override // fy4, android.app.Activity
     public final void onResume() {
         super.onResume();
         this.W.N();
@@ -251,9 +251,9 @@ public class BubbleActivity extends pj0 implements dx5 {
         if (cn.r2(true)) {
             A();
         }
-        if (yxa.z != 0) {
-            yxa.z = 0;
-            yxa.z();
+        if (xwa.z != 0) {
+            xwa.z = 0;
+            xwa.z();
         }
         int visibility = this.V.getVisibility();
         ActionBarLayout actionBarLayout = this.W;
@@ -267,25 +267,25 @@ public class BubbleActivity extends pj0 implements dx5 {
     }
 
     public final void z(Intent intent, boolean z, boolean z2, boolean z3, int i) {
-        yx1 yx1Var;
+        wx1 wx1Var;
         boolean z4 = true;
-        if (!z3 && (cn.r2(true) || yxa.A)) {
+        if (!z3 && (cn.r2(true) || xwa.A)) {
             A();
             this.Y = intent;
             this.Z = z;
             this.b0 = z2;
             this.a0 = i;
-            hwc.h(i).u(false);
+            yuc.h(i).u(false);
             return;
         }
-        int intExtra = intent.getIntExtra("currentAccount", hwc.w0);
+        int intExtra = intent.getIntExtra("currentAccount", yuc.w0);
         this.S = intExtra;
-        if (!hwc.q(intExtra)) {
+        if (!yuc.q(intExtra)) {
             finish();
             return;
         }
         if (intent.getAction() == null || !intent.getAction().startsWith("com.tmessages.openchat")) {
-            yx1Var = null;
+            wx1Var = null;
         } else {
             long longExtra = intent.getLongExtra("chatId", 0L);
             long longExtra2 = intent.getLongExtra("userId", 0L);
@@ -297,31 +297,31 @@ public class BubbleActivity extends pj0 implements dx5 {
                 this.d0 = -longExtra;
                 bundle.putLong("chat_id", longExtra);
             }
-            yx1Var = new yx1(bundle);
-            yx1Var.setInBubbleMode(true);
-            yx1Var.setCurrentAccount(this.S);
+            wx1Var = new wx1(bundle);
+            wx1Var.setInBubbleMode(true);
+            wx1Var.setCurrentAccount(this.S);
         }
-        if (yx1Var == null) {
+        if (wx1Var == null) {
             finish();
             return;
         }
-        j38.f(this.S).k(j38.s, Long.valueOf(this.d0));
+        v28.f(this.S).k(v28.s, Long.valueOf(this.d0));
         this.W.Z();
-        this.W.b(-1, yx1Var);
-        h58.o0.b(new wt2((f38) h58.n(k5.a(this.S).a), z4, this.d0, (byte) 2));
+        this.W.b(-1, wx1Var);
+        t48.o0.b(new ut2((r28) t48.n(k5.a(this.S).a), z4, this.d0, (byte) 2));
         ConnectionsManager.getInstance(k5.a(this.S).a).setAppPaused(false, false);
         this.W.e0();
     }
 
-    @Override // dx5
+    @Override // zw5
     public final void a(float f) {
     }
 
-    @Override // dx5
+    @Override // zw5
     public final void e(int[] iArr) {
     }
 
-    @Override // dx5
+    @Override // zw5
     public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

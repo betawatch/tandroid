@@ -1,6 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class xb4 {
+public final class xb4 {
+    public final od9 a;
+
+    public xb4(od9 od9Var) {
+        od9Var.getClass();
+        this.a = od9Var;
+    }
+
+    public final void a(qra qraVar) {
+        ((dpc) ((cpc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new pa4("json"), new fv3(this, (byte) 16)).a(jc0.a(qraVar), new qac((byte) 10));
+    }
 }

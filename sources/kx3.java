@@ -1,39 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class kx3 implements gx3 {
-    public long a;
-    public long b;
-    public final String c;
-    public final /* synthetic */ lx3 d;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
 
-    public kx3(lx3 lx3Var, String str) {
-        this.d = lx3Var;
-        this.c = str;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class kx3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
+
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else {
+                if (i6 <= i2) {
+                    return i5;
+                }
+                i3 = i5 - 1;
+            }
+        }
+        return ~i4;
     }
 
-    @Override // gx3
-    public final int getObserverTag() {
-        return 0;
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            long j2 = jArr[i4];
+            if (j2 < j) {
+                i3 = i4 + 1;
+            } else {
+                if (j2 <= j) {
+                    return i4;
+                }
+                i2 = i4 - 1;
+            }
+        }
+        return ~i3;
     }
 
-    @Override // gx3
-    public final void i(long j, long j2) {
-        this.b = j;
-        this.a = j2;
-        this.d.b();
+    public static synchronized long c() {
+        synchronized (kx3.class) {
+            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
+                return wf3.d(a.b).b();
+            }
+            return (long) a;
+        }
     }
 
-    @Override // gx3
-    public final void G(boolean z) {
-    }
-
-    @Override // gx3
-    public final void S(String str) {
-    }
-
-    @Override // gx3
-    public final void n(long j, long j2) {
+    public static boolean d() {
+        return c() >= 3000000;
     }
 }

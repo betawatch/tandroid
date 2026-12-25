@@ -3,7 +3,7 @@ package org.telegram.utils.recorder.audio;
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 final class AudioNoiseSuppressor {
     public long a;
@@ -31,7 +31,7 @@ final class AudioNoiseSuppressor {
         if (!this.b.get()) {
             return nProcess(this.a, byteBuffer, i);
         }
-        w5c.h("Native noise suppressor is already released");
+        qac.g("Native noise suppressor is already released");
         return false;
     }
 

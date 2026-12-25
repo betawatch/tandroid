@@ -1,36 +1,30 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_phone_getGroupParticipants;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a8a implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final /* synthetic */ e8a a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class a8a extends jwa {
+    public final /* synthetic */ f8a T2;
 
-    public /* synthetic */ a8a(e8a e8aVar) {
-        this.a = e8aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a8a(f8a f8aVar, Context context, String str, String str2) {
+        super(context, null, str, null, false, str2, null, true);
+        this.T2 = f8aVar;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        e8a e8aVar = this.a;
-        if (e8aVar.S == null) {
-            return;
+    @Override // jwa
+    public final void H0(jv6 jv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = jv6Var.m();
+            UndoView undoView = this.T2.M;
+            if (m == 1) {
+                undoView.m(((TLRPC.Dialog) jv6Var.n(0)).id, Integer.valueOf(i), 41);
+            } else {
+                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(jv6Var.m()), null, null);
+            }
         }
-        TLMethod_phone_getGroupParticipants tLMethod_phone_getGroupParticipants = new TLMethod_phone_getGroupParticipants();
-        tLMethod_phone_getGroupParticipants.call = e8aVar.f;
-        tLMethod_phone_getGroupParticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = yz6.e(iArr[i], i, 1, tLMethod_phone_getGroupParticipants.sources);
-        }
-        ConnectionsManager.getInstance(e8aVar.e).sendRequest(tLMethod_phone_getGroupParticipants, new im7((Object) e8aVar, (Object) iArr, j, (byte) 15));
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
-    public final void run(int i, String str) {
-        this.a.s(i, str);
     }
 }

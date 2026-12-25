@@ -1,22 +1,71 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class xra implements View.OnLongClickListener {
-    public final /* synthetic */ TLRPC.TL_authorization a;
-    public final /* synthetic */ bsa b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class xra {
+    public static final pr6 c = new pr6("SessionManager", null);
+    public final y1e a;
+    public final Context b;
 
-    public xra(bsa bsaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = bsaVar;
-        this.a = tL_authorization;
+    public xra(y1e y1eVar, Context context) {
+        this.a = y1eVar;
+        this.b = context;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        this.b.z0(this.a.country);
-        return true;
+    public final void a(yra yraVar) {
+        rjf.e("Must be called from the main thread.");
+        try {
+            y1e y1eVar = this.a;
+            r4e r4eVar = new r4e(yraVar);
+            Parcel R = y1eVar.R();
+            r7e.d(R, r4eVar);
+            y1eVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", y1e.class.getSimpleName());
+        }
+    }
+
+    public final void b(boolean z) {
+        pr6 pr6Var = c;
+        rjf.e("Must be called from the main thread.");
+        try {
+            Log.i(pr6Var.a, pr6Var.d("End session for %s", this.b.getPackageName()));
+            y1e y1eVar = this.a;
+            Parcel R = y1eVar.R();
+            int i = r7e.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            y1eVar.V(R, 6);
+        } catch (RemoteException e) {
+            pr6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", y1e.class.getSimpleName());
+        }
+    }
+
+    public final pg1 c() {
+        rjf.e("Must be called from the main thread.");
+        rqa d = d();
+        if (d == null || !(d instanceof pg1)) {
+            return null;
+        }
+        return (pg1) d;
+    }
+
+    public final rqa d() {
+        rjf.e("Must be called from the main thread.");
+        try {
+            y1e y1eVar = this.a;
+            Parcel T = y1eVar.T(y1eVar.R(), 1);
+            hx5 T2 = m68.T(T.readStrongBinder());
+            T.recycle();
+            return (rqa) m68.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", y1e.class.getSimpleName());
+            return null;
+        }
     }
 }

@@ -1,43 +1,141 @@
 // default package
 
+import android.text.TextUtils;
 import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class qwd implements Runnable {
-    public static final hk0 c = new hk0("RevokeAccessOperation", new String[0]);
-    public final String a;
-    public final ulb b;
+public abstract class qwd {
+    public static final pr6 a = new pr6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
 
-    public qwd(String str) {
-        zkf.f(str);
-        this.a = str;
-        this.b = new ulb(null, (byte) 0);
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        hk0 hk0Var = c;
-        Status status = Status.h;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
-            httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            int responseCode = httpURLConnection.getResponseCode();
-            if (responseCode == 200) {
-                status = Status.e;
-            } else {
-                Log.e(hk0Var.b, hk0Var.b("Unable to revoke access!", new Object[0]));
-            }
-            hk0Var.a("Response Code: " + responseCode, new Object[0]);
-        } catch (IOException e) {
-            Log.e(hk0Var.b, hk0Var.b("IOException when revoking access: ".concat(String.valueOf(e.toString())), new Object[0]));
-        } catch (Exception e2) {
-            Log.e(hk0Var.b, hk0Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
+    /* JADX WARN: Removed duplicated region for block: B:12:0x003b  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00e1  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00f3  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static Calendar a(String str) {
+        String substring;
+        String substring2;
+        String str2;
+        boolean isEmpty = TextUtils.isEmpty(str);
+        pr6 pr6Var = a;
+        if (isEmpty) {
+            pr6Var.b("Input string is empty or null", new Object[0]);
+            return null;
         }
-        this.b.a(status);
+        if (TextUtils.isEmpty(str)) {
+            pr6Var.b("Input string is empty or null", new Object[0]);
+        } else {
+            try {
+                substring = str.substring(0, 8);
+            } catch (IndexOutOfBoundsException e) {
+                Log.e(pr6Var.a, pr6Var.d("Error extracting the date", new Object[0]), e);
+            }
+            if (!TextUtils.isEmpty(substring)) {
+                pr6Var.b("Invalid date format", new Object[0]);
+                return null;
+            }
+            try {
+                if (TextUtils.isEmpty(str)) {
+                    pr6Var.b("string is empty or null", new Object[0]);
+                } else {
+                    int indexOf = str.indexOf(84);
+                    int i = indexOf + 1;
+                    if (indexOf == 8) {
+                        try {
+                            substring2 = str.substring(i);
+                            if (substring2.length() != 6) {
+                                char charAt = substring2.charAt(6);
+                                String[] strArr = b;
+                                if (charAt == '+' || charAt == '-') {
+                                    int length = substring2.length();
+                                    if (length == strArr[1].length() + 6 || length == strArr[2].length() + 6 || length == strArr[3].length() + 6) {
+                                        substring2 = substring2.replaceAll("([\\+\\-]\\d\\d):(\\d\\d)", "$1$2");
+                                    }
+                                } else if (charAt == 'Z' && substring2.length() == strArr[0].length() + 6) {
+                                    substring2 = substring2.substring(0, substring2.length() - 1).concat("+0000");
+                                }
+                            }
+                        } catch (IndexOutOfBoundsException e2) {
+                            Log.e(pr6Var.a, pr6Var.d("Error extracting the time substring: %s", new Object[0]), e2);
+                        }
+                        if (TextUtils.isEmpty(substring2)) {
+                            substring = pl4.r(substring, "T", substring2);
+                            str2 = substring2.length() == 6 ? "yyyyMMdd'T'HHmmss" : c;
+                        } else {
+                            str2 = "yyyyMMdd";
+                        }
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.setTime(new SimpleDateFormat(str2).parse(substring));
+                        return calendar;
+                    }
+                    pr6Var.b("T delimeter is not found", new Object[0]);
+                }
+                calendar.setTime(new SimpleDateFormat(str2).parse(substring));
+                return calendar;
+            } catch (ParseException e3) {
+                Log.e(pr6Var.a, pr6Var.d("Error parsing string", new Object[0]), e3);
+                return null;
+            }
+            substring2 = null;
+            if (TextUtils.isEmpty(substring2)) {
+            }
+            Calendar calendar2 = Calendar.getInstance();
+        }
+        substring = null;
+        if (!TextUtils.isEmpty(substring)) {
+        }
+    }
+
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ckd ckdVar = (ckd) obj;
+            ckdVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", ckdVar.b.toString());
+                jSONObject.put("width", ckdVar.c);
+                jSONObject.put("height", ckdVar.d);
+            } catch (JSONException unused) {
+            }
+            jSONArray.put(jSONObject);
+        }
+        return jSONArray;
+    }
+
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new ckd(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
+        }
     }
 }

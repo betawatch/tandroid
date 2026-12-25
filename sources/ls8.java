@@ -1,263 +1,86 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.webkit.CookieManager;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ls8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class ls8 extends ot8 {
+    public final Rect Q;
+    public final /* synthetic */ PhotoViewer R;
 
-    public /* synthetic */ ls8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ls8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
+        super(context);
+        this.R = photoViewer;
+        this.a = yuc.w0;
+        this.w = new ArrayList();
+        this.P = new uo8(this, (byte) 16);
+        this.b = photoViewer2;
+        this.r = c8Var;
+        h24 h24Var = new h24(this, context, context, (byte) 1);
+        this.f = h24Var;
+        h24Var.getSettings().setJavaScriptEnabled(true);
+        h24Var.getSettings().setDomStorageEnabled(true);
+        h24Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        h24Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(h24Var, true);
+        h24Var.setWebViewClient(new rw(this, (byte) 2));
+        addView(h24Var, eff.e(-1, -1, 51));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.c = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(17);
+        linearLayout.setVisibility(8);
+        addView(linearLayout, eff.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 16.0f);
+        f8c.X(textView, d7c.s6, null);
+        textView.setGravity(17);
+        linearLayout.addView(textView, eff.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.e = textView2;
+        textView2.setTextSize(1, 16.0f);
+        int i = d7c.h6;
+        f8c.X(textView2, i, null);
+        textView2.setPadding(cn.M(12.0f), cn.M(8.0f), cn.M(12.0f), cn.M(8.0f));
+        int i2 = v6c.a;
+        textView2.setBackground(v6c.d(0, v6c.b(d7c.v0(null, i, false)), 12.0f));
+        textView2.setVisibility(8);
+        linearLayout.addView(textView2, eff.t(-2, -2, 1, 0, 8, 0, 0));
+        wb wbVar = new wb((byte) 28, context, this);
+        this.h = wbVar;
+        wbVar.setBackgroundColor(-16777216);
+        wbVar.setVisibility(4);
+        addView(wbVar, eff.c(-1.0f, -1));
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        this.n = radialProgressView;
+        radialProgressView.setVisibility(4);
+        addView(radialProgressView, eff.e(-2, -2, 17));
+        this.Q = new Rect();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        float f;
-        lt8 lt8Var;
-        Bitmap bitmap;
-        switch (this.a) {
-            case 0:
-                PhotoViewer photoViewer = this.b;
-                if (photoViewer.o3 && photoViewer.S3 && !a.x) {
-                    t7 t7Var = this.b.s0;
-                    if (t7Var == null || !t7Var.y()) {
-                        t7 t7Var2 = this.b.t0;
-                        if (t7Var2 == null || !t7Var2.y()) {
-                            gt8 gt8Var = this.b.X1;
-                            if (gt8Var == null || gt8Var.getScrollY() == 0) {
-                                il1 il1Var = this.b.b1;
-                                if (il1Var == null || il1Var.getVisibility() != 0) {
-                                    PhotoViewer photoViewer2 = PhotoViewer.p9;
-                                    PhotoViewer photoViewer3 = this.b;
-                                    if (photoViewer2 != photoViewer3) {
-                                        photoViewer3.u2(false, true);
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                break;
-            case 1:
-                PhotoViewer photoViewer4 = this.b;
-                if (photoViewer4.J2 != null || ((lt8Var = photoViewer4.j0) != null && lt8Var.y)) {
-                    if (!photoViewer4.v1) {
-                        float m0 = photoViewer4.m0() / this.b.A0();
-                        if (this.b.j5) {
-                            f = 1.0f;
-                        } else {
-                            long elapsedRealtime = SystemClock.elapsedRealtime();
-                            if (Math.abs(elapsedRealtime - this.b.V3) >= 500) {
-                                PhotoViewer photoViewer5 = this.b;
-                                lt8 lt8Var2 = photoViewer5.j0;
-                                if (lt8Var2 != null && lt8Var2.y) {
-                                    f = lt8Var2.getBufferedPosition();
-                                } else if (photoViewer5.T3) {
-                                    ok4 I = ok4.I(photoViewer5.X);
-                                    PhotoViewer photoViewer6 = this.b;
-                                    float f2 = photoViewer6.d3;
-                                    if (f2 == 0.0f) {
-                                        f2 = m0;
-                                    }
-                                    f = I.v(photoViewer6.e5[0], f2);
-                                } else {
-                                    f = 1.0f;
-                                }
-                                this.b.V3 = elapsedRealtime;
-                            } else {
-                                f = -1.0f;
-                            }
-                        }
-                        PhotoViewer photoViewer7 = this.b;
-                        if (photoViewer7.L8 || photoViewer7.b8.getVisibility() != 0) {
-                            PhotoViewer photoViewer8 = this.b;
-                            if (photoViewer8.d3 == 0.0f) {
-                                vf2 vf2Var = photoViewer8.d4;
-                                if (vf2Var.rewindCount == 0 || (!vf2Var.rewindByBackSeek && !photoViewer8.f4.rewindByBackSeek)) {
-                                    photoViewer8.t3.h(false, m0);
-                                }
-                            }
-                            if (f != -1.0f) {
-                                this.b.t3.f(f);
-                                this.b.a9 = f;
-                            }
-                        } else {
-                            float rightProgress = this.b.c8.getRightProgress();
-                            PhotoViewer photoViewer9 = this.b;
-                            if (m0 >= rightProgress) {
-                                photoViewer9.K2 = false;
-                                photoViewer9.q1();
-                                this.b.t3.h(false, 0.0f);
-                                this.b.D1((int) (r1.c8.getLeftProgress() * this.b.A0()));
-                                this.b.i0.invalidate();
-                            } else {
-                                float leftProgress = m0 - photoViewer9.c8.getLeftProgress();
-                                if (leftProgress < 0.0f) {
-                                    leftProgress = 0.0f;
-                                }
-                                m0 = leftProgress / (this.b.c8.getRightProgress() - this.b.c8.getLeftProgress());
-                                if (m0 > 1.0f) {
-                                    m0 = 1.0f;
-                                }
-                                this.b.t3.h(false, m0);
-                            }
-                        }
-                        this.b.u3.invalidate();
-                        if (this.b.e3 != null && m0 >= 0.0f) {
-                            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                            PhotoViewer photoViewer10 = this.b;
-                            if (elapsedRealtime2 - photoViewer10.g3 >= 1000) {
-                                String str = photoViewer10.e3;
-                                photoViewer10.g3 = SystemClock.elapsedRealtime();
-                                fi7 fi7Var = this.b.V4;
-                                if (fi7Var != null) {
-                                    fi7Var.t3 = Float.valueOf(m0);
-                                }
-                                Utilities.e.b(new o17(str, m0, (byte) 1));
-                            }
-                        }
-                        this.b.R2();
-                    } else if (!photoViewer4.c8.r) {
-                        float m02 = photoViewer4.m0() / this.b.A0();
-                        PhotoViewer photoViewer11 = this.b;
-                        if (photoViewer11.L8 || (photoViewer11.w4 == 0 && photoViewer11.b8.getVisibility() != 0)) {
-                            PhotoViewer photoViewer12 = this.b;
-                            if (photoViewer12.g2 != 1) {
-                                photoViewer12.c8.setProgress(m02);
-                            }
-                        } else {
-                            float rightProgress2 = this.b.c8.getRightProgress();
-                            js8 js8Var = this.b.c8;
-                            if (m02 >= rightProgress2) {
-                                js8Var.setProgress(js8Var.getLeftProgress());
-                                this.b.J2.o0((int) (r0.c8.getLeftProgress() * this.b.A0()));
-                                PhotoViewer photoViewer13 = this.b;
-                                photoViewer13.K2 = false;
-                                photoViewer13.o();
-                                PhotoViewer photoViewer14 = this.b;
-                                if (photoViewer14.r || photoViewer14.g2 == 1 || photoViewer14.w4 != 0 || photoViewer14.q6 > 0) {
-                                    photoViewer14.s1();
-                                } else {
-                                    photoViewer14.q1();
-                                }
-                                this.b.i0.invalidate();
-                            } else {
-                                js8Var.setProgress(m02);
-                            }
-                        }
-                        this.b.R2();
-                    }
-                }
-                xt8 xt8Var = this.b.I2;
-                if (xt8Var != null) {
-                    int i = xt8.r;
-                    xt8Var.a();
-                }
-                PhotoViewer photoViewer15 = this.b;
-                if (photoViewer15.S3) {
-                    cn.h3(photoViewer15.k4, 17L);
-                    break;
-                }
-                break;
-            default:
-                PhotoViewer photoViewer16 = this.b;
-                lv8 a = zh3.c().a();
-                if (a != null && a != photoViewer16.Z8) {
-                    a.b();
-                    cn.h3(this, 250L);
-                    break;
-                } else {
-                    photoViewer16.O3 = false;
-                    Bitmap bitmap2 = photoViewer16.F3;
-                    if (bitmap2 != null) {
-                        bitmap2.recycle();
-                        photoViewer16.F3 = null;
-                    }
-                    photoViewer16.I3 = true;
-                    try {
-                    } catch (Throwable th) {
-                        Bitmap bitmap3 = photoViewer16.F3;
-                        if (bitmap3 != null) {
-                            bitmap3.recycle();
-                            photoViewer16.F3 = null;
-                        }
-                        tk4.g(th, true);
-                    }
-                    if (photoViewer16.H2) {
-                        Drawable drawable = photoViewer16.A3.getDrawable();
-                        if (drawable instanceof BitmapDrawable) {
-                            Bitmap bitmap4 = ((BitmapDrawable) drawable).getBitmap();
-                            photoViewer16.F3 = bitmap4;
-                            if (bitmap4 != null) {
-                                ImageView imageView = photoViewer16.A3;
-                                if (imageView != null) {
-                                    imageView.setVisibility(0);
-                                    photoViewer16.A3.setImageBitmap(photoViewer16.F3);
-                                }
-                                bitmap = photoViewer16.F3;
-                            }
-                        }
-                        bitmap = null;
-                    } else {
-                        int width = photoViewer16.F2.getWidth();
-                        int height = photoViewer16.F2.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a2 = qf1.a(width, height);
-                        photoViewer16.F3 = a2;
-                        photoViewer16.F2.getBitmap(a2);
-                        if (photoViewer16.F3 != null) {
-                            ImageView imageView2 = photoViewer16.A3;
-                            if (imageView2 != null) {
-                                imageView2.setVisibility(0);
-                                photoViewer16.A3.setImageBitmap(photoViewer16.F3);
-                            }
-                            bitmap = photoViewer16.F3;
-                        }
-                        bitmap = null;
-                    }
-                    photoViewer16.M3 = true;
-                    photoViewer16.W();
-                    photoViewer16.z3 = photoViewer16.Z8.i(photoViewer16.H, bitmap, !photoViewer16.N3);
-                    photoViewer16.N3 = true;
-                    if (!photoViewer16.H2) {
-                        photoViewer16.F3 = null;
-                        photoViewer16.J2.z0(null);
-                        bt8 bt8Var = photoViewer16.C2;
-                        if (bt8Var != null) {
-                            bt8Var.removeView(photoViewer16.F2);
-                            photoViewer16.C2.removeView(photoViewer16.G2);
-                        }
-                        photoViewer16.J2.z0(photoViewer16.z3);
-                        photoViewer16.I3 = false;
-                        photoViewer16.s(true);
-                        break;
-                    } else {
-                        bt8 bt8Var2 = photoViewer16.C2;
-                        if (bt8Var2 != null) {
-                            bt8Var2.removeView(photoViewer16.F2);
-                            photoViewer16.C2.removeView(photoViewer16.G2);
-                        }
-                        photoViewer16.J2.y0(null);
-                        photoViewer16.J2.z0(null);
-                        photoViewer16.J2.g0();
-                        photoViewer16.J2.z0(photoViewer16.z3);
-                        photoViewer16.s(true);
-                        photoViewer16.z3.setVisibility(0);
-                        break;
-                    }
-                }
-                break;
+    public final void j(Canvas canvas, int i, int i2) {
+        Bitmap m = this.R.E4.m();
+        if (m != null) {
+            float min = Math.min(i / m.getWidth(), i2 / m.getHeight());
+            int width = (int) (m.getWidth() * min);
+            int height = (int) (m.getHeight() * min);
+            int i3 = (i2 - height) / 2;
+            int i4 = (i - width) / 2;
+            Rect rect = this.Q;
+            rect.set(i4, i3, width + i4, height + i3);
+            canvas.drawBitmap(m, (Rect) null, rect, (Paint) null);
         }
     }
 }

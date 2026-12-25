@@ -1,90 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class cd9 {
-    public static final ev9 a = new ev9();
-    public static final Object b = new Object();
-    public static bs5 c = null;
+    public static final kd9 a;
 
-    public static long a(Context context) {
-        PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        return Build.VERSION.SDK_INT >= 33 ? ad9.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
-    }
-
-    public static bs5 b() {
-        bs5 bs5Var = new bs5();
-        c = bs5Var;
-        a.k(bs5Var);
-        return c;
-    }
-
-    public static void c(Context context, boolean z) {
-        bd9 a2;
-        int i;
-        if (z || c == null) {
-            synchronized (b) {
-                if (!z) {
-                    if (c != null) {
-                        return;
-                    }
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 < 28 || i2 == 30) {
-                    b();
-                    return;
-                }
-                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
-                long length = file.length();
-                int i3 = 0;
-                boolean z2 = file.exists() && length > 0;
-                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
-                long length2 = file2.length();
-                boolean z3 = file2.exists() && length2 > 0;
-                try {
-                    long a3 = a(context);
-                    File file3 = new File(context.getFilesDir(), "profileInstalled");
-                    if (file3.exists()) {
-                        try {
-                            a2 = bd9.a(file3);
-                        } catch (IOException unused) {
-                            b();
-                            return;
-                        }
-                    } else {
-                        a2 = null;
-                    }
-                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
-                        i3 = i;
-                    } else if (z2) {
-                        i3 = 1;
-                    } else if (z3) {
-                        i3 = 2;
-                    }
-                    if (z && z3 && i3 != 1) {
-                        i3 = 2;
-                    }
-                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
-                        i3 = 3;
-                    }
-                    bd9 bd9Var = new bd9(1, i3, a3, length2);
-                    if (a2 == null || !a2.equals(bd9Var)) {
-                        try {
-                            bd9Var.b(file3);
-                        } catch (IOException unused2) {
-                        }
-                    }
-                    b();
-                } catch (PackageManager.NameNotFoundException unused3) {
-                    b();
-                }
-            }
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(cd9.class, ea0.a);
+        hashMap2.remove(cd9.class);
+        hashMap.put(wn2.class, x90.a);
+        hashMap2.remove(wn2.class);
+        hashMap.put(fbc.class, ga0.a);
+        hashMap2.remove(fbc.class);
+        hashMap.put(mr6.class, aa0.a);
+        hashMap2.remove(mr6.class);
+        hashMap.put(kr6.class, z90.a);
+        hashMap2.remove(kr6.class);
+        hashMap.put(tb5.class, y90.a);
+        hashMap2.remove(tb5.class);
+        hashMap.put(unb.class, fa0.a);
+        hashMap2.remove(unb.class);
+        a = new kd9(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

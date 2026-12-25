@@ -1,25 +1,44 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
+import android.graphics.Point;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class oyc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static oyc c;
-    public final nu7 a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class oyc implements View.OnLayoutChangeListener {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ xg8 c;
 
-    public oyc(nu7 nu7Var) {
-        this.a = nu7Var;
+    public oyc(xg8 xg8Var, View view) {
+        this.c = xg8Var;
+        h8b h8bVar = new h8b((Object) view, (pt4) h8b.p, 0.0f);
+        xg8Var.c = h8bVar;
+        h8bVar.m.a(1.0f);
+        ((h8b) xg8Var.c).m.b(350.0f);
     }
 
-    public final boolean a(cd0 cd0Var) {
-        if (TextUtils.isEmpty(cd0Var.c)) {
-            return true;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Point point = cn.q;
+        boolean z = point.x > point.y;
+        Boolean bool = this.a;
+        if (bool == null || bool.booleanValue() != z) {
+            this.a = Boolean.valueOf(z);
+            this.b = true;
         }
-        long j = cd0Var.f + cd0Var.e;
-        this.a.getClass();
-        return j < (System.currentTimeMillis() / 1000) + 3600;
+        if (i6 == 0 || i6 == i2 || this.b) {
+            this.b = false;
+            return;
+        }
+        xg8 xg8Var = this.c;
+        ((h8b) xg8Var.c).d();
+        if (view.getVisibility() != 0) {
+            view.setTranslationY(0.0f);
+            return;
+        }
+        ((h8b) xg8Var.c).m.i = 0.0d;
+        view.setTranslationY((i6 - i2) + 0.0f);
+        ((h8b) xg8Var.c).h();
     }
 }

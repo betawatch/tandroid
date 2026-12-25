@@ -20,9 +20,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class b50 extends FrameLayout implements gx3, e8c {
+public final class b50 extends FrameLayout implements ex3, w6c {
     public final int H;
     public final int I;
     public byte J;
@@ -30,7 +30,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
     public final RadialProgress2 L;
     public final int M;
     public final SpannableStringBuilder N;
-    public final h8c O;
+    public final z6c O;
     public boolean a;
     public byte b;
     public int c;
@@ -42,40 +42,40 @@ public final class b50 extends FrameLayout implements gx3, e8c {
     public yn r;
     public StaticLayout s;
     public final ImageView w;
-    public fi7 x;
+    public qh7 x;
     public boolean y;
 
-    public b50(int i, h8c h8cVar, Activity activity) {
+    public b50(int i, z6c z6cVar, Activity activity) {
         super(activity);
         this.e = cn.M(9.0f);
         this.n = cn.M(29.0f);
-        int i2 = hwc.w0;
+        int i2 = yuc.w0;
         this.H = i2;
         setWillNotDraw(false);
-        this.O = h8cVar;
+        this.O = z6cVar;
         this.M = i;
         ImageView imageView = new ImageView(activity);
         this.w = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.ic_ab_other);
-        n9c.s(imageView, l8c.g6, h8cVar, PorterDuff.Mode.SRC_IN);
-        int i3 = l8c.c6;
+        f8c.s(imageView, d7c.g6, z6cVar, PorterDuff.Mode.SRC_IN);
+        int i3 = d7c.c6;
         byte b = 1;
-        l4a d0 = l8c.d0(l8c.u0(i3, h8cVar), 1, -1);
-        j9c M = n9c.M(i3);
+        k3a d0 = d7c.d0(d7c.u0(i3, z6cVar), 1, -1);
+        b8c M = f8c.M(i3);
         imageView.setBackground(d0);
-        n9c.j(imageView, d0, null, M, h8cVar);
-        addView(imageView, mgf.d(42, 42.0f, (xo6.a0 ? 3 : 5) | 16, 5.0f, 0.0f, 5.0f, 0.0f));
+        f8c.j(imageView, d0, null, M, z6cVar);
+        addView(imageView, eff.d(42, 42.0f, (uo6.a0 ? 3 : 5) | 16, 5.0f, 0.0f, 5.0f, 0.0f));
         imageView.setOnClickListener(new q30(b));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, h8cVar);
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, z6cVar);
         this.L = radialProgress2;
-        radialProgress2.f(l8c.Te, l8c.Ue, l8c.fd, l8c.gd);
-        this.I = ix3.q(i2).k();
+        radialProgress2.f(d7c.Te, d7c.Ue, d7c.fd, d7c.gd);
+        this.I = gx3.q(i2).k();
         setFocusable(true);
         if (i == 1) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
             this.N = spannableStringBuilder;
-            spannableStringBuilder.setSpan(new kw3(), 0, 1, 0);
+            spannableStringBuilder.setSpan(new iw3(), 0, 1, 0);
         }
     }
 
@@ -98,12 +98,12 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         return i == 0 ? 2 : 3;
     }
 
-    @Override // gx3
+    @Override // ex3
     public final void G(boolean z) {
         b(true, z);
     }
 
-    @Override // gx3
+    @Override // ex3
     public final void S(String str) {
         this.L.n(true, 1.0f);
         b(false, true);
@@ -116,13 +116,13 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         RadialProgress2 radialProgress2 = this.L;
         if (b == 0) {
             if (this.K == 0) {
-                ok4.I(i).a0(this.x.I0(), this.x, 1, 0);
+                mk4.I(i).a0(this.x.I0(), this.x, 1, 0);
             }
             MediaController x = MediaController.x();
-            fi7 fi7Var = this.x;
-            int indexOf = x.V0.indexOf(fi7Var);
+            qh7 qh7Var = this.x;
+            int indexOf = x.V0.indexOf(qh7Var);
             if (indexOf == -1) {
-                z = x.Q(fi7Var);
+                z = x.Q(qh7Var);
             } else {
                 x.R(indexOf);
                 z = true;
@@ -151,14 +151,14 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         }
         if (b == 2) {
             radialProgress2.n(false, 0.0f);
-            ok4.I(i).a0(this.x.I0(), this.x, 1, 0);
+            mk4.I(i).a0(this.x.I0(), this.x, 1, 0);
             this.J = (byte) 4;
             radialProgress2.setIcon(getIconForCurrentState(), false, true);
             invalidate();
             return;
         }
         if (b == 4) {
-            ok4.I(i).g(this.x.I0());
+            mk4.I(i).g(this.x.I0());
             this.J = (byte) 2;
             radialProgress2.setIcon(getIconForCurrentState(), false, true);
             invalidate();
@@ -181,8 +181,8 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         file = null;
         int i = this.H;
         if (file == null) {
-            ok4.I(i);
-            file = ok4.L(this.x.I0());
+            mk4.I(i);
+            file = mk4.L(this.x.I0());
         }
         if (TextUtils.isEmpty(W0)) {
             return;
@@ -191,7 +191,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
             file.delete();
         }
         boolean exists = file.exists();
-        if (!yxa.v0 || ((int) fi7.E0(this.x.k)) == 0) {
+        if (!xwa.v0 || ((int) qh7.E0(this.x.k)) == 0) {
             this.K = -1;
         } else {
             this.b = exists ? (byte) 1 : (byte) 2;
@@ -201,7 +201,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         RadialProgress2 radialProgress2 = this.L;
         if (b == 0) {
             if (exists) {
-                ix3.q(i).v(this);
+                gx3.q(i).v(this);
                 boolean H = MediaController.x().H(this.x);
                 if (!H || (H && MediaController.x().G())) {
                     this.J = (byte) 0;
@@ -213,10 +213,10 @@ public final class b50 extends FrameLayout implements gx3, e8c {
                 invalidate();
                 return;
             }
-            ix3.q(i).a(W0, null, this);
-            if (ok4.I(i).V(W0)) {
+            gx3.q(i).a(W0, null, this);
+            if (mk4.I(i).V(W0)) {
                 this.J = (byte) 4;
-                Float s = wz5.z().s(W0);
+                Float s = sz5.z().s(W0);
                 if (s != null) {
                     radialProgress2.n(z2, s.floatValue());
                 } else {
@@ -230,7 +230,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
             invalidate();
             return;
         }
-        radialProgress2.k(l8c.u0(this.x.a4() ? l8c.yc : l8c.Te, this.O));
+        radialProgress2.k(d7c.u0(this.x.a4() ? d7c.yc : d7c.Te, this.O));
         boolean H2 = MediaController.x().H(this.x);
         if (!H2 || (H2 && MediaController.x().G())) {
             this.J = (byte) 0;
@@ -239,20 +239,20 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         }
         radialProgress2.setIcon(getIconForCurrentState(), z, z2);
         if (this.b == 1) {
-            ix3.q(i).v(this);
+            gx3.q(i).v(this);
             this.K = -1;
             radialProgress2.j(getMiniIconForCurrentState(), z, z2);
             return;
         }
-        ix3.q(i).a(W0, this.x, this);
-        if (!ok4.I(i).V(W0)) {
+        gx3.q(i).a(W0, this.x, this);
+        if (!mk4.I(i).V(W0)) {
             this.K = 0;
             radialProgress2.j(getMiniIconForCurrentState(), z, z2);
             return;
         }
         this.K = 1;
         radialProgress2.j(getMiniIconForCurrentState(), z, z2);
-        Float s2 = wz5.z().s(W0);
+        Float s2 = sz5.z().s(W0);
         if (s2 != null) {
             radialProgress2.n(z2, s2.floatValue());
         } else {
@@ -260,16 +260,16 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         }
     }
 
-    public fi7 getMessageObject() {
+    public qh7 getMessageObject() {
         return this.x;
     }
 
-    @Override // gx3
+    @Override // ex3
     public int getObserverTag() {
         return this.I;
     }
 
-    @Override // gx3
+    @Override // ex3
     public final void i(long j, long j2) {
         this.L.n(true, Math.min(1.0f, j / j2));
         if (this.b != 0) {
@@ -293,7 +293,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.L.e();
-        ix3.q(this.H).v(this);
+        gx3.q(this.H).v(this);
         co.release(this, this.f);
         co.release(this, this.r);
     }
@@ -306,18 +306,18 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         ImageView imageView = this.w;
         if (staticLayout != null) {
             canvas.save();
-            canvas.translate(cn.M(xo6.a0 ? 16.0f : cn.C) + ((xo6.a0 && imageView.getVisibility() == 0) ? cn.M(32.0f) : 0), this.e);
+            canvas.translate(cn.M(uo6.a0 ? 16.0f : cn.C) + ((uo6.a0 && imageView.getVisibility() == 0) ? cn.M(32.0f) : 0), this.e);
             this.h.draw(canvas);
             co.drawAnimatedEmojis(canvas, this.h, this.f, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
             canvas.restore();
         }
         StaticLayout staticLayout2 = this.s;
-        h8c h8cVar = this.O;
+        z6c z6cVar = this.O;
         if (staticLayout2 != null) {
-            l8c.a3.setColor(l8c.u0(l8c.t6, h8cVar));
+            d7c.a3.setColor(d7c.u0(d7c.t6, z6cVar));
             canvas.save();
-            int M = cn.M(xo6.a0 ? 16.0f : cn.C);
-            if (xo6.a0 && imageView.getVisibility() == 0) {
+            int M = cn.M(uo6.a0 ? 16.0f : cn.C);
+            if (uo6.a0 && imageView.getVisibility() == 0) {
                 i = cn.M(32.0f);
             }
             canvas.translate(M + i, this.n);
@@ -325,15 +325,15 @@ public final class b50 extends FrameLayout implements gx3, e8c {
             co.drawAnimatedEmojis(canvas, this.s, this.r, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
             canvas.restore();
         }
-        int u0 = l8c.u0(l8c.Td, h8cVar);
+        int u0 = d7c.u0(d7c.Td, z6cVar);
         RadialProgress2 radialProgress2 = this.L;
         radialProgress2.d = u0;
         radialProgress2.draw(canvas);
         super.onDraw(canvas);
-        if (!this.y || (V0 = l8c.V0(h8cVar)) == null) {
+        if (!this.y || (V0 = d7c.V0(z6cVar)) == null) {
             return;
         }
-        if (xo6.a0) {
+        if (uo6.a0) {
             canvas.drawRect(0.0f, getHeight() - 1, getWidth() - cn.M(cn.C), getHeight(), V0);
         } else {
             canvas.drawRect(cn.M(cn.C), getHeight() - 1, getWidth(), getHeight(), V0);
@@ -344,7 +344,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (this.x.U3()) {
-            accessibilityNodeInfo.setText(xo6.a0("AccDescrMusicInfo", null, 2131754827, this.x.A1(true), this.x.C1(true)));
+            accessibilityNodeInfo.setText(uo6.a0("AccDescrMusicInfo", null, 2131754827, this.x.A1(true), this.x.C1(true)));
             return;
         }
         accessibilityNodeInfo.setText(((Object) this.h.getText()) + ", " + ((Object) this.s.getText()));
@@ -352,39 +352,39 @@ public final class b50 extends FrameLayout implements gx3, e8c {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        h8c h8cVar = this.O;
+        z6c z6cVar = this.O;
         this.s = null;
         this.h = null;
         int size = (View.MeasureSpec.getSize(i) - cn.M(cn.C)) - cn.M(48.0f);
         try {
-            CharSequence ellipsize = TextUtils.ellipsize(this.x.C1(true).replace('\n', ' '), l8c.Z2, Math.min((int) Math.ceil(l8c.Z2.measureText(r0)), size), TextUtils.TruncateAt.END);
-            CharSequence z1 = cn.z1(ellipsize, this.x.b2, h8cVar);
-            StaticLayout staticLayout = new StaticLayout(z1 == null ? ellipsize : z1, l8c.Z2, size + cn.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            CharSequence ellipsize = TextUtils.ellipsize(this.x.C1(true).replace('\n', ' '), d7c.Z2, Math.min((int) Math.ceil(d7c.Z2.measureText(r0)), size), TextUtils.TruncateAt.END);
+            CharSequence z1 = cn.z1(ellipsize, this.x.b2, z6cVar);
+            StaticLayout staticLayout = new StaticLayout(z1 == null ? ellipsize : z1, d7c.Z2, size + cn.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.h = staticLayout;
             this.f = co.update(0, this, this.f, staticLayout);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
         try {
             CharSequence replace = this.x.A1(true).replace('\n', ' ');
             if (this.M == 1) {
-                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.N).append(' ').append(xp4.c(this.x, true, 2, null));
+                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.N).append(' ').append(vp4.c(this.x, true, 2, null));
             }
-            CharSequence ellipsize2 = TextUtils.ellipsize(replace, l8c.a3, size, TextUtils.TruncateAt.END);
-            CharSequence z12 = cn.z1(ellipsize2, this.x.b2, h8cVar);
-            StaticLayout staticLayout2 = new StaticLayout(z12 == null ? ellipsize2 : z12, l8c.a3, size + cn.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            CharSequence ellipsize2 = TextUtils.ellipsize(replace, d7c.a3, size, TextUtils.TruncateAt.END);
+            CharSequence z12 = cn.z1(ellipsize2, this.x.b2, z6cVar);
+            StaticLayout staticLayout2 = new StaticLayout(z12 == null ? ellipsize2 : z12, d7c.a3, size + cn.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             this.s = staticLayout2;
             this.r = co.update(0, this, this.r, staticLayout2);
         } catch (Exception e2) {
-            tk4.g(e2, true);
+            rk4.g(e2, true);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), TLObject.FLAG_30));
-        int y = xo6.a0 ? yz6.y(8.0f, View.MeasureSpec.getSize(i), cn.M(52.0f)) : cn.M(8.0f);
-        int M = cn.M(4.0f) + y;
+        int z = uo6.a0 ? jz6.z(8.0f, View.MeasureSpec.getSize(i), cn.M(52.0f)) : cn.M(8.0f);
+        int M = cn.M(4.0f) + z;
         this.c = M;
         int M2 = cn.M(6.0f);
         this.d = M2;
-        this.L.o(M, M2, cn.M(48.0f) + y, cn.M(50.0f));
+        this.L.o(M, M2, cn.M(48.0f) + z, cn.M(50.0f));
     }
 
     /* JADX WARN: Removed duplicated region for block: B:23:0x00da  */
@@ -427,7 +427,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
                 if (i2 == 0) {
                     this.K = 1;
                     radialProgress2.n(false, 0.0f);
-                    ok4.I(i3).a0(this.x.I0(), this.x, 3, 0);
+                    mk4.I(i3).a0(this.x.I0(), this.x, 3, 0);
                     radialProgress2.j(getMiniIconForCurrentState(), false, true);
                     invalidate();
                 } else if (i2 == 1) {
@@ -435,7 +435,7 @@ public final class b50 extends FrameLayout implements gx3, e8c {
                         MediaController.x().l(true, true, false, false);
                     }
                     this.K = 0;
-                    ok4.I(i3).g(this.x.I0());
+                    mk4.I(i3).g(this.x.I0());
                     radialProgress2.j(getMiniIconForCurrentState(), false, true);
                     invalidate();
                 }
@@ -454,26 +454,26 @@ public final class b50 extends FrameLayout implements gx3, e8c {
         }
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
-        fi7 fi7Var;
+        qh7 qh7Var;
         try {
             RadialProgress2 radialProgress2 = this.L;
-            if (radialProgress2 == null || (fi7Var = this.x) == null || this.b == 0) {
+            if (radialProgress2 == null || (qh7Var = this.x) == null || this.b == 0) {
                 return;
             }
-            radialProgress2.k(l8c.u0(fi7Var.a4() ? l8c.yc : l8c.Te, this.O));
+            radialProgress2.k(d7c.u0(qh7Var.a4() ? d7c.yc : d7c.Te, this.O));
             invalidate();
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    @Override // gx3
+    @Override // ex3
     public final void n(long j, long j2) {
     }
 }

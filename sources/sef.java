@@ -1,7 +1,133 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class sef {
-    public final String a;
+public abstract class sef extends v4f {
+    private static Map<Object, sef> zzd = new ConcurrentHashMap();
+    protected uqf zzb;
+    private int zzc;
+
+    public sef() {
+        this.zza = 0;
+        this.zzb = uqf.f;
+        this.zzc = -1;
+    }
+
+    public static Object e(Method method, sef sefVar, Object... objArr) {
+        try {
+            return method.invoke(sefVar, objArr);
+        } catch (IllegalAccessException e) {
+            qac.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            qac.h("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
+        }
+    }
+
+    public static sef f(Class cls) {
+        sef sefVar = zzd.get(cls);
+        if (sefVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                sefVar = zzd.get(cls);
+            } catch (ClassNotFoundException e) {
+                fv3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (sefVar != null) {
+            return sefVar;
+        }
+        try {
+            sef sefVar2 = (sef) ((sef) nrf.a.allocateInstance(cls)).d(6);
+            if (sefVar2 != null) {
+                zzd.put(cls, sefVar2);
+                return sefVar2;
+            }
+            qac.e();
+            return null;
+        } catch (InstantiationException e2) {
+            wfa.q(e2);
+            return null;
+        }
+    }
+
+    public static void g(Class cls, sef sefVar) {
+        zzd.put(cls, sefVar);
+    }
+
+    /* JADX WARN: Type inference failed for: r0v0, types: [bff, egf] */
+    public static egf i() {
+        return bff.d;
+    }
+
+    @Override // v4f
+    public final void b(int i) {
+        this.zzc = i;
+    }
+
+    @Override // v4f
+    public final int c() {
+        return this.zzc;
+    }
+
+    public abstract Object d(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        jnf jnfVar = jnf.c;
+        jnfVar.getClass();
+        return jnfVar.a(getClass()).f(this, (sef) obj);
+    }
+
+    public final int h() {
+        int i = this.zzc;
+        if (i != -1) {
+            return i;
+        }
+        jnf jnfVar = jnf.c;
+        jnfVar.getClass();
+        int zzb = jnfVar.a(getClass()).zzb(this);
+        this.zzc = zzb;
+        return zzb;
+    }
+
+    public final int hashCode() {
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        jnf jnfVar = jnf.c;
+        jnfVar.getClass();
+        int g = jnfVar.a(getClass()).g(this);
+        this.zza = g;
+        return g;
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        ice.c(this, sb, 0);
+        return sb.toString();
+    }
 }

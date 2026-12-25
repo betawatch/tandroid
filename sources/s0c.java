@@ -1,19 +1,101 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class s0c {
-    public int a;
-    public float b;
-    public float c;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.tgnet.tl.TL_videomessage;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    public s0c(float f, float f2, int i) {
-        this.a = i;
-        this.b = f;
-        this.c = f2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s0c implements Vector.TLDeserializer, xz5 {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ s0c(byte b) {
+        this.a = b;
     }
 
-    public final Object clone() {
-        return new s0c(this.b, this.c, this.a);
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_stories.PeerStories.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_stories.StoryViews.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_stories.MediaArea.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_stories.StoryReaction.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_stories.StoryView.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_toncenter.onrampMethodAvailability.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_folderPeer.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.PeerLocated.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.DialogPeer.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_videomessage.TL_videoMessageTrackEvent.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_wallet.cardSticker.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_wallet.currencyRate.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_wallet.nftAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_wallet.nftItem.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_wallet.tonConnectRequest.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_wallet.tonConnectSession.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_wallet.walletUserAddress.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_wallet.walletTransaction.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override // xz5
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if ((imageReceiver.n0 instanceof af4) || (imageReceiver.W instanceof af4) || (imageReceiver.e0 instanceof af4) || (imageReceiver.q0 instanceof af4)) {
+            imageReceiver.r1 = new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
+        }
+    }
+
+    @Override // xz5
+    public final void r(ImageReceiver imageReceiver) {
+    }
+
+    @Override // xz5
+    public final void A(int i, Drawable drawable) {
     }
 }

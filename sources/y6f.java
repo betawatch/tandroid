@@ -1,35 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class y6f {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+    public static long a(double d) {
+        tjf.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        return exponent == -1023 ? doubleToRawLongBits << 1 : doubleToRawLongBits | 4503599627370496L;
+    }
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
-        }
-        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
-            return true;
-        }
-        Boolean bool2 = b;
-        if (bool2 == null) {
-            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-            b = bool2;
-        }
-        if (bool2.booleanValue()) {
-            return !vkf.a() || Build.VERSION.SDK_INT >= 30;
-        }
-        return false;
+    public static boolean b(double d) {
+        return Math.getExponent(d) <= 1023;
     }
 }

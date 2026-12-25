@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ef7 implements lz3 {
-    @Override // lz3
-    public final void a(g9b g9bVar, boolean z, float f, float f2) {
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface ef7 {
+    void G(bf7 bf7Var, ff7 ff7Var);
+
+    void i(bf7 bf7Var, ff7 ff7Var);
 }

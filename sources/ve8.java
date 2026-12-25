@@ -1,159 +1,303 @@
 // default package
 
-import java.util.Locale;
-import java.util.regex.Pattern;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ve8 extends x1 {
-    public final ue8 a = new ue8();
-    public final pj6 b = new pj6();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ve8 extends FrameLayout {
+    public static final /* synthetic */ int n = 0;
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x00fe, code lost:
-    
-        if (r3 != r4) goto L55;
-     */
-    @Override // x1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(CharSequence charSequence) {
-        int b;
-        int i;
-        pj6 pj6Var = this.b;
-        StringBuilder sb = pj6Var.b;
-        if (sb.length() != 0) {
-            sb.append('\n');
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ve8(af8 af8Var, Context context) {
+        super(context);
+        this.h = af8Var;
+        this.b = new ArrayList(4);
+        this.c = new ArrayList(4);
+        this.d = new StringBuilder(4);
+        for (int i = 0; i < 4; i++) {
+            TextView textView = new TextView(context);
+            textView.setTextColor(-1);
+            textView.setTypeface(cn.o());
+            textView.setTextSize(1, 36.0f);
+            textView.setGravity(17);
+            textView.setAlpha(0.0f);
+            textView.setPivotX(cn.M(25.0f));
+            textView.setPivotY(cn.M(25.0f));
+            addView(textView, eff.e(50, 50, 51));
+            ((ArrayList) this.b).add(textView);
+            TextView textView2 = new TextView(context);
+            textView2.setTextColor(-1);
+            textView2.setTypeface(cn.o());
+            textView2.setTextSize(1, 36.0f);
+            textView2.setGravity(17);
+            textView2.setAlpha(0.0f);
+            textView2.setText("•");
+            textView2.setPivotX(cn.M(25.0f));
+            textView2.setPivotY(cn.M(25.0f));
+            addView(textView2, eff.e(50, 50, 51));
+            ((ArrayList) this.c).add(textView2);
         }
-        sb.append(charSequence);
-        int i2 = 0;
-        while (i2 < charSequence.length()) {
-            int F = j19.F(pj6Var.a);
-            if (F == 0) {
-                int c = ckf.c(i2, charSequence.length(), charSequence);
-                if (c < charSequence.length() && charSequence.charAt(c) == '[') {
-                    pj6Var.a = 2;
-                    pj6Var.d = new StringBuilder();
-                    i2 = c + 1;
-                    if (i2 >= charSequence.length()) {
-                        pj6Var.d.append('\n');
-                    }
-                }
-                i2 = -1;
-            } else if (F == 1) {
-                b = bhf.b(i2, charSequence);
-                if (b != -1) {
-                    pj6Var.d.append(charSequence, i2, b);
-                    if (b >= charSequence.length()) {
-                        pj6Var.d.append('\n');
-                        i2 = b;
-                    } else if (charSequence.charAt(b) == ']' && (i = b + 1) < charSequence.length() && charSequence.charAt(i) == ':' && pj6Var.d.length() <= 999) {
-                        String sb2 = pj6Var.d.toString();
-                        Pattern pattern = wb4.a;
-                        String replaceAll = wb4.c.matcher(sb2.trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
-                        if (!replaceAll.isEmpty()) {
-                            pj6Var.e = replaceAll;
-                            pj6Var.a = 3;
-                            i2 = ckf.c(b + 2, charSequence.length(), charSequence);
-                        }
-                    }
-                }
-                i2 = -1;
-            } else if (F == 2) {
-                int c2 = ckf.c(i2, charSequence.length(), charSequence);
-                int a = bhf.a(c2, charSequence);
-                if (a != -1) {
-                    pj6Var.f = charSequence.charAt(c2) == '<' ? charSequence.subSequence(c2 + 1, a - 1).toString() : charSequence.subSequence(c2, a).toString();
-                    i2 = ckf.c(a, charSequence.length(), charSequence);
-                    if (i2 >= charSequence.length()) {
-                        pj6Var.i = true;
-                        sb.setLength(0);
-                    }
-                    pj6Var.a = 4;
-                }
-                i2 = -1;
-            } else if (F == 3) {
-                i2 = ckf.c(i2, charSequence.length(), charSequence);
-                if (i2 >= charSequence.length()) {
-                    pj6Var.a = 1;
-                } else {
-                    pj6Var.g = (char) 0;
-                    char charAt = charSequence.charAt(i2);
-                    if (charAt == '\"' || charAt == '\'') {
-                        pj6Var.g = charAt;
-                    } else if (charAt == '(') {
-                        pj6Var.g = ')';
-                    }
-                    if (pj6Var.g != 0) {
-                        pj6Var.a = 5;
-                        pj6Var.h = new StringBuilder();
-                        i2++;
-                        if (i2 == charSequence.length()) {
-                            pj6Var.h.append('\n');
-                        }
-                    } else {
-                        pj6Var.a();
-                        pj6Var.a = 1;
-                    }
-                }
-            } else if (F == 4) {
-                b = bhf.d(charSequence, i2, pj6Var.g);
-                if (b != -1) {
-                    pj6Var.h.append(charSequence.subSequence(i2, b));
-                    if (b >= charSequence.length()) {
-                        pj6Var.h.append('\n');
-                        i2 = b;
-                    } else {
-                        i2 = ckf.c(b + 1, charSequence.length(), charSequence);
-                        if (i2 == charSequence.length()) {
-                            pj6Var.i = true;
-                            pj6Var.a();
-                            sb.setLength(0);
-                            pj6Var.a = 1;
-                        }
-                    }
-                }
-                i2 = -1;
-            } else if (F == 5) {
-                return;
+    }
+
+    public final void a(String str) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 4) {
+            return;
+        }
+        byte b = 3;
+        try {
+            performHapticFeedback(3);
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+        ArrayList arrayList3 = new ArrayList();
+        int length = sb.length();
+        sb.append(str);
+        TextView textView = (TextView) arrayList2.get(length);
+        textView.setText(str);
+        textView.setTranslationX(c(length));
+        Property property = View.SCALE_X;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f, 1.0f));
+        Property property2 = View.SCALE_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f, 1.0f));
+        Property property3 = View.ALPHA;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f, 1.0f));
+        Property property4 = View.TRANSLATION_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property4, cn.M(20.0f), 0.0f));
+        TextView textView2 = (TextView) arrayList.get(length);
+        textView2.setTranslationX(c(length));
+        textView2.setAlpha(0.0f);
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property4, cn.M(20.0f), 0.0f));
+        for (int i = length + 1; i < 4; i++) {
+            TextView textView3 = (TextView) arrayList2.get(i);
+            if (textView3.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, (Property<TextView, Float>) property3, 0.0f));
             }
-            if (i2 == -1) {
-                pj6Var.a = 6;
-                return;
+            TextView textView4 = (TextView) arrayList.get(i);
+            if (textView4.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, (Property<TextView, Float>) property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, (Property<TextView, Float>) property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, (Property<TextView, Float>) property3, 0.0f));
             }
         }
+        bi0 bi0Var = (bi0) this.f;
+        if (bi0Var != null) {
+            cn.r(bi0Var);
+        }
+        bi0 bi0Var2 = new bi0(this, length, b);
+        this.f = bi0Var2;
+        cn.h3(bi0Var2, 1500L);
+        for (int i2 = 0; i2 < length; i2++) {
+            TextView textView5 = (TextView) arrayList2.get(i2);
+            Property property5 = View.TRANSLATION_X;
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property2, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property3, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, (Property<TextView, Float>) property4, 0.0f));
+            TextView textView6 = (TextView) arrayList.get(i2);
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property2, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property3, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, (Property<TextView, Float>) property4, 0.0f));
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.e = animatorSet2;
+        animatorSet2.setDuration(150L);
+        ((AnimatorSet) this.e).playTogether(arrayList3);
+        ((AnimatorSet) this.e).addListener(new ue8(this, (byte) 0));
+        ((AnimatorSet) this.e).start();
+        ((af8) this.h).e();
     }
 
-    @Override // x1
-    public final boolean c() {
-        return true;
+    public final void b(boolean z) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 0) {
+            return;
+        }
+        bi0 bi0Var = (bi0) this.f;
+        if (bi0Var != null) {
+            cn.r(bi0Var);
+            this.f = null;
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.e = null;
+        }
+        sb.delete(0, sb.length());
+        if (z) {
+            ArrayList arrayList3 = new ArrayList();
+            for (int i = 0; i < 4; i++) {
+                TextView textView = (TextView) arrayList2.get(i);
+                float alpha = textView.getAlpha();
+                Property property = View.ALPHA;
+                Property property2 = View.SCALE_Y;
+                Property property3 = View.SCALE_X;
+                if (alpha != 0.0f) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
+                }
+                TextView textView2 = (TextView) arrayList.get(i);
+                if (textView2.getAlpha() != 0.0f) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 0.0f));
+                }
+            }
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.e = animatorSet2;
+            animatorSet2.setDuration(150L);
+            ((AnimatorSet) this.e).playTogether(arrayList3);
+            ((AnimatorSet) this.e).addListener(new ue8(this, (byte) 2));
+            ((AnimatorSet) this.e).start();
+        } else {
+            for (int i2 = 0; i2 < 4; i2++) {
+                ((TextView) arrayList2.get(i2)).setAlpha(0.0f);
+                ((TextView) arrayList.get(i2)).setAlpha(0.0f);
+            }
+        }
+        ((af8) this.h).e();
     }
 
-    @Override // x1
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+    public final int c(int i) {
+        return hd9.x(30.0f, i, (getMeasuredWidth() - (cn.M(30.0f) * ((StringBuilder) this.d).length())) / 2) - cn.M(10.0f);
+    }
+
+    public final void d(boolean z) {
+        ((ImageView) this.c).setVisibility(z ? 0 : 8);
+        TextView textView = (TextView) this.d;
+        boolean z2 = uo6.a0;
+        textView.setLayoutParams(eff.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                Paint paint = (Paint) this.f;
+                paint.setColor(d7c.u0(d7c.X6, (z6c) this.b));
+                canvas.drawRect(0.0f, getHeight() - cn.i1(), getWidth(), getHeight(), paint);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    @Override // x1
-    public final in0 e() {
-        return this.a;
+    public final void e(String str) {
+        ((TextView) this.d).setText(str);
     }
 
-    @Override // x1
-    public final void g(h26 h26Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            h26Var.a(sb.toString(), this.a);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = (ArrayList) this.c;
+                bi0 bi0Var = (bi0) this.f;
+                if (bi0Var != null) {
+                    cn.r(bi0Var);
+                    this.f = null;
+                }
+                AnimatorSet animatorSet = (AnimatorSet) this.e;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    this.e = null;
+                }
+                for (int i5 = 0; i5 < 4; i5++) {
+                    int length = ((StringBuilder) this.d).length();
+                    ArrayList arrayList2 = (ArrayList) this.b;
+                    if (i5 < length) {
+                        TextView textView = (TextView) arrayList2.get(i5);
+                        textView.setAlpha(0.0f);
+                        textView.setScaleX(1.0f);
+                        textView.setScaleY(1.0f);
+                        textView.setTranslationY(0.0f);
+                        textView.setTranslationX(c(i5));
+                        TextView textView2 = (TextView) arrayList.get(i5);
+                        textView2.setAlpha(1.0f);
+                        textView2.setScaleX(1.0f);
+                        textView2.setScaleY(1.0f);
+                        textView2.setTranslationY(0.0f);
+                        textView2.setTranslationX(c(i5));
+                    } else {
+                        ((TextView) arrayList2.get(i5)).setAlpha(0.0f);
+                        ((TextView) arrayList.get(i5)).setAlpha(0.0f);
+                    }
+                }
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
         }
     }
 
-    @Override // x1
-    public final hp2 h(iw3 iw3Var) {
-        if (iw3Var.h) {
-            return null;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        return hp2.a(iw3Var.b);
+    }
+
+    public ve8(Context context, z6c z6cVar) {
+        super(context);
+        this.f = new Paint(1);
+        this.b = z6cVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        k09.w(textView, 1, 20.0f);
+        textView.setGravity(uo6.a0 ? 5 : 3);
+        f8c.X(textView, d7c.d5, z6cVar);
+        boolean z = uo6.a0;
+        addView(textView, eff.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ag0 ag0Var = new ag0(false);
+        this.e = ag0Var;
+        imageView.setImageDrawable(ag0Var);
+        ag0Var.a(-1);
+        ag0Var.b(-1);
+        ag0Var.k = 220.0f;
+        addView(imageView, eff.d(24, 24.0f, (uo6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new usa(this, (byte) 22));
     }
 }

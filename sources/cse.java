@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cse implements y68 {
-    public static final cse a = new cse();
+public final class cse extends utf {
+    public final f5b a = new f5b((byte) 18);
 
-    static {
-        xyb.w(xyb.o(d1e.class, new wzd(1)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // utf
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        f5b f5bVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) f5bVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) f5bVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        throw null;
+        List<Throwable> list = (List) concurrentHashMap.get(new rre(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

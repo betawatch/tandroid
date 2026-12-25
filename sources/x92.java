@@ -1,29 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x92 implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ va2 b;
-    public final /* synthetic */ int c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ x92(va2 va2Var, int i, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x92 implements d82, we, os7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cxc b;
+
+    public /* synthetic */ x92(cxc cxcVar, byte b) {
         this.a = b;
-        this.b = va2Var;
-        this.c = i;
+        this.b = cxcVar;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
+    @Override // os7
+    public final void a(String str) {
+        this.b.a(str);
+    }
+
+    @Override // d82
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new hx8(messageMedia));
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        int i = this.c;
-        va2 va2Var = this.b;
+        cxc cxcVar = this.b;
         switch (b) {
-            case 0:
-                va2Var.w0(i, (ay8) obj);
+            case 1:
+                if (cxcVar != null) {
+                    cxcVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             default:
-                va2Var.w0(i, new fy8((String) obj));
+                cxcVar.a(efVar.h(i, true, true));
                 break;
         }
     }

@@ -1,51 +1,85 @@
 // default package
 
+import android.view.View;
 import android.widget.FrameLayout;
+import j$.util.Objects;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l41 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w51 b;
+public final class l41 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ u51 b;
 
-    public /* synthetic */ l41(w51 w51Var, byte b) {
-        this.a = b;
-        this.b = w51Var;
+    public l41(u51 u51Var, boolean z) {
+        this.b = u51Var;
+        this.a = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        w51 w51Var = this.b;
-        switch (b) {
-            case 0:
-                FrameLayout frameLayout = w51Var.h;
-                a51 a51Var = w51Var.e;
-                s41 s41Var = w51Var.q;
-                if (s41Var != null && !a51Var.top) {
-                    s41Var.b(0.0f);
-                    w51Var.q.c(w51Var);
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        q41 q41Var;
+        u51 u51Var = this.b;
+        y41 y41Var = u51Var.e;
+        y41Var.removeOnLayoutChangeListener(this);
+        if (u51Var.m) {
+            y41Var.onShow();
+            e eVar = u51Var.g;
+            boolean z = this.a;
+            if (z && (eVar instanceof b4d)) {
+                eVar = ((b4d) eVar).j0();
+            }
+            FrameLayout frameLayout = u51Var.h;
+            if (eVar == null || (q41Var = eVar.getBulletinDelegate()) == null) {
+                if (frameLayout != null) {
+                    Object tag = frameLayout.getTag(R.id.bulletin_delegate_tag);
+                    if (tag instanceof q41) {
+                        q41Var = (q41) tag;
+                    }
                 }
-                a51Var.transitionRunningExit = false;
-                a51Var.onExitTransitionEnd();
-                a51Var.onHide();
-                frameLayout.removeView(w51Var.f);
-                frameLayout.removeOnLayoutChangeListener(w51Var.c);
-                a51Var.onDetach();
-                Runnable runnable = w51Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
+                q41Var = null;
+            }
+            u51Var.q = q41Var;
+            byte b = 1;
+            if (q41Var == null && eVar != null) {
+                q41Var = new ui0(eVar, b);
+                u51Var.q = q41Var;
+            }
+            h8b h8bVar = u51Var.d;
+            if (h8bVar == null || !h8bVar.f) {
+                u51Var.p = q41Var != null ? q41Var.e(u51Var.a) : 0;
+            }
+            q41 q41Var2 = u51Var.q;
+            if (q41Var2 != null) {
+                q41Var2.g(u51Var);
+            }
+            if (eVar != null) {
+                eVar.setupBulletinGlass(u51Var);
+            }
+            if (cq7.g1().getBoolean("view_animations", true) && !u51Var.t) {
+                if (y41Var != null && u51Var.r == null) {
+                    u51Var.r = y41Var.createTransition();
                 }
-                break;
-            case 1:
-                FrameLayout frameLayout2 = w51Var.h;
-                frameLayout2.removeView(w51Var.f);
-                frameLayout2.removeOnLayoutChangeListener(w51Var.c);
-                break;
-            default:
-                w51Var.b();
-                break;
+                y41Var.transitionRunningEnter = true;
+                y41Var.delegate = u51Var.q;
+                y41Var.invalidate();
+                x41 x41Var = u51Var.r;
+                Objects.requireNonNull(y41Var);
+                x41Var.g(y41Var, new i41(y41Var, (byte) 1), new pu0(this, (byte) 13), new m82((byte) 2, this, z));
+                return;
+            }
+            q41 q41Var3 = u51Var.q;
+            y41Var.delegate = q41Var3;
+            if (q41Var3 != null && !z) {
+                q41Var3.b(y41Var.getHeight());
+            }
+            u51Var.l();
+            y41Var.onEnterTransitionStart();
+            y41Var.onEnterTransitionEnd();
+            if (u51Var.v) {
+                u51Var.i(true);
+            }
         }
     }
 }

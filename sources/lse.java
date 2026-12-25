@@ -1,19 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lse implements y68 {
-    public static final lse a = new lse();
+public final class lse extends sef {
+    private static final lse zzl;
+    private static volatile hnf zzm;
+    private int zzc;
+    private boolean zze;
+    private int zzf;
+    private long zzg;
+    private long zzh;
+    private long zzi;
+    private boolean zzk;
+    private String zzd = "";
+    private String zzj = "";
 
     static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)));
+        lse lseVar = new lse();
+        zzl = lseVar;
+        sef.g(lse.class, lseVar);
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
+    @Override // sef
+    public final Object d(int i) {
+        hnf hnfVar;
+        switch (ste.a[i - 1]) {
+            case 1:
+                return new lse();
+            case 2:
+                return new gse(zzl);
+            case 3:
+                return new wnf(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", iue.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
+            case 4:
+                return zzl;
+            case 5:
+                hnf hnfVar2 = zzm;
+                if (hnfVar2 != null) {
+                    return hnfVar2;
+                }
+                synchronized (lse.class) {
+                    hnf hnfVar3 = zzm;
+                    hnfVar = hnfVar3;
+                    if (hnfVar3 == null) {
+                        ?? nefVar = new nef();
+                        zzm = nefVar;
+                        hnfVar = nefVar;
+                    }
+                }
+                return hnfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                pod.b();
+            case 7:
+                return null;
         }
-        throw null;
     }
 }

@@ -1,67 +1,95 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class qlb implements mc3 {
-    public final mc3 a;
-    public long b;
-    public Uri c;
-    public Map d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class qlb extends yg0 implements r28 {
+    public final int K;
+    public int L;
+    public String M;
 
-    public qlb(mc3 mc3Var) {
-        mc3Var.getClass();
-        this.a = mc3Var;
-        this.c = Uri.EMPTY;
-        this.d = Collections.EMPTY_MAP;
+    public qlb(Context context, int i) {
+        super(context);
+        this.M = "tg_placeholders_android";
+        this.K = i;
     }
 
-    @Override // mc3
-    public final void addTransferListener(snc sncVar) {
-        sncVar.getClass();
-        this.a.addTransferListener(sncVar);
-    }
-
-    @Override // mc3
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // mc3
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // mc3
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // mc3
-    public final long open(sc3 sc3Var) {
-        mc3 mc3Var = this.a;
-        this.c = sc3Var.a;
-        this.d = Collections.EMPTY_MAP;
-        try {
-            return mc3Var.open(sc3Var);
-        } finally {
-            Uri uri = mc3Var.getUri();
-            if (uri != null) {
-                this.c = uri;
+    @Override // r28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v28.A0) {
+            if (this.M.equals((String) objArr[0])) {
+                v();
             }
-            this.d = mc3Var.getResponseHeaders();
         }
     }
 
-    @Override // ec3
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        if (read != -1) {
-            this.b += read;
+    @Override // yg0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        v();
+        v28.f(this.K).b(this, v28.A0);
+    }
+
+    @Override // yg0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        v28.f(this.K).n(this, v28.A0);
+    }
+
+    public void setStickerNum(int i) {
+        if (this.L != i) {
+            this.L = i;
+            v();
         }
-        return read;
+    }
+
+    public void setStickerPackName(String str) {
+        this.M = str;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void v() {
+        TLRPC.Document document;
+        jzb d;
+        int i = this.K;
+        TLRPC.TL_messages_stickerSet r0 = i57.e0(i).r0(this.M);
+        if (r0 == null) {
+            r0 = i57.e0(i).p0(this.M);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
+        if (tL_messages_stickerSet != null) {
+            int size = tL_messages_stickerSet.documents.size();
+            int i2 = this.L;
+            if (size > i2) {
+                document = tL_messages_stickerSet.documents.get(i2);
+                d = document != null ? fw3.d(document.thumbs, d7c.W6, 0.2f, false) : null;
+                if (d != null) {
+                    d.d = 512;
+                    d.e = 512;
+                }
+                if (document == null) {
+                    o(tz5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
+                    return;
+                } else {
+                    this.a.f();
+                    i57.e0(i).f1(this.M, false, tL_messages_stickerSet == null);
+                    return;
+                }
+            }
+        }
+        document = null;
+        d = document != null ? fw3.d(document.thumbs, d7c.W6, 0.2f, false) : null;
+        if (d != null) {
+        }
+        if (document == null) {
+        }
     }
 }

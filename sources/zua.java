@@ -1,28 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class zua {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final ky5 e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final byte i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class zua extends ava {
+    public final sua f;
+    public final float g;
+    public final float h;
+    public final /* synthetic */ bva i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zua(String str, String str2, String str3, String str4, ky5 ky5Var, String str5, String str6, String str7, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = ky5Var;
-        this.f = str5;
-        this.g = str6;
-        this.h = str7;
-        this.i = i;
+    public zua(bva bvaVar, sua suaVar, boolean z, boolean z2) {
+        this.i = bvaVar;
+        this.b = false;
+        this.f = suaVar;
+        this.g = z ? -1.0f : 1.0f;
+        this.h = z2 ? -1.0f : 1.0f;
+        a();
+    }
+
+    @Override // ava
+    public final void a() {
+        sua suaVar = this.f;
+        if (suaVar != null) {
+            float f = (this.g * suaVar.d) + suaVar.b;
+            float f2 = (this.h * suaVar.e) + suaVar.c;
+            bva bvaVar = this.i;
+            bvaVar.c(f, f2, true);
+            float[] fArr = bvaVar.p;
+            float f3 = fArr[0];
+            float f4 = fArr[1];
+            this.d = f3;
+            this.e = f4;
+        }
+    }
+
+    @Override // ava
+    public final void b(float f, float f2) {
+        this.d = f;
+        this.e = f2;
+        sua suaVar = this.f;
+        float f3 = ((-this.g) * suaVar.d) + suaVar.b;
+        float f4 = ((-this.h) * suaVar.e) + suaVar.c;
+        bva bvaVar = this.i;
+        bvaVar.c(f, f2, false);
+        bvaVar.c(f3, f4, true);
+        float[] fArr = bvaVar.p;
+        float f5 = fArr[0];
+        float f6 = fArr[1];
+        double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - suaVar.h;
+        double cos = Math.cos(atan2) * hgf.a(f, f2, f5, f6);
+        double sin = Math.sin(atan2) * hgf.a(f, f2, f5, f6);
+        suaVar.d = ((float) Math.abs(cos)) / 2.0f;
+        suaVar.e = ((float) Math.abs(sin)) / 2.0f;
+        suaVar.b = (f + f5) / 2.0f;
+        suaVar.c = (f2 + f6) / 2.0f;
+        for (int i = 0; i < bvaVar.m.size(); i++) {
+            ((ava) bvaVar.m.get(i)).a();
+        }
     }
 }

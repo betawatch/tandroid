@@ -1,87 +1,105 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rg5 implements kyc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ f81 b;
-    public final /* synthetic */ f81 c;
-    public final /* synthetic */ xy7 d;
-    public final /* synthetic */ h8c e;
-    public final /* synthetic */ bh5 f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
 
-    public /* synthetic */ rg5(f81 f81Var, f81 f81Var2, fh5 fh5Var, bh5 bh5Var, xy7 xy7Var, h8c h8cVar, qn4 qn4Var) {
-        this.b = f81Var;
-        this.c = f81Var2;
-        this.g = fh5Var;
-        this.f = bh5Var;
-        this.d = xy7Var;
-        this.e = h8cVar;
-        this.h = qn4Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rg5 implements vwc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ TLObject g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
+
+    public /* synthetic */ rg5(bh5 bh5Var, hg5 hg5Var, TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, String str, byte[] bArr, long j, int i) {
+        this.d = bh5Var;
+        this.e = hg5Var;
+        this.f = tonconnectpending;
+        this.g = tonconnectrequest;
+        this.h = str;
+        this.i = bArr;
+        this.c = j;
+        this.b = i;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        switch (b) {
+    @Override // vwc
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
             case 0:
-                fh5 fh5Var = (fh5) obj3;
-                qn4 qn4Var = (qn4) obj2;
-                Boolean bool = (Boolean) obj;
-                f81 f81Var = this.b;
-                f81Var.setEnabled(false);
-                f81 f81Var2 = this.c;
-                f81Var2.setEnabled(false);
-                (bool.booleanValue() ? f81Var2 : f81Var).setLoading(true);
-                boolean booleanValue = bool.booleanValue();
-                xy7 xy7Var = this.d;
-                h8c h8cVar = this.e;
-                bh5 bh5Var = this.f;
-                fh5Var.e(bh5Var, booleanValue, new tg5(f81Var, f81Var2, xy7Var, h8cVar, qn4Var, bh5Var));
-                break;
+                bh5 bh5Var = (bh5) this.d;
+                hg5 hg5Var = (hg5) this.e;
+                TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) this.f;
+                TL_wallet.tonConnectRequest tonconnectrequest = (TL_wallet.tonConnectRequest) this.g;
+                String str = (String) this.h;
+                byte[] bArr = (byte[]) this.i;
+                long j = this.c;
+                int i = this.b;
+                ue5 ue5Var = (ue5) obj;
+                String str2 = (String) obj2;
+                bh5Var.getClass();
+                if (ue5Var != null && str2 == null) {
+                    ue5 b = ue5Var.b();
+                    Utilities.e.b(new zu0(bh5Var, tonconnectpending, tonconnectrequest, b, str, bArr, new cj2(b, hg5Var, (byte) 25), j, i));
+                    break;
+                } else {
+                    bh5Var.h = false;
+                    if (str2 == null) {
+                        str2 = "Recovery phrase is unavailable";
+                    }
+                    hg5Var.a(null, str2);
+                    break;
+                }
             default:
-                boolean[] zArr = (boolean[]) obj3;
-                boolean[] zArr2 = (boolean[]) obj2;
-                String str = (String) obj;
-                f81 f81Var3 = this.b;
-                f81Var3.setLoading(false);
-                f81 f81Var4 = this.c;
-                f81Var4.setLoading(false);
-                xy7 xy7Var2 = this.d;
-                if (str != null) {
-                    if (!zArr[0]) {
-                        d61.d0(str, xy7Var2.H, this.e);
-                        bh5 bh5Var2 = this.f;
-                        f81Var3.setEnabled(!bh5Var2.n && zArr2[0]);
-                        if (!bh5Var2.n && !bh5Var2.o) {
-                            z = true;
-                        }
-                        f81Var4.setEnabled(z);
+                ndb ndbVar = (ndb) this.d;
+                xab xabVar = (xab) this.e;
+                c cVar = (c) this.f;
+                int i2 = this.b;
+                long j2 = this.c;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.g;
+                qt2 qt2Var = (qt2) this.h;
+                z08 z08Var = (z08) this.i;
+                TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (stargiftdepositpayload != null) {
+                    if (cVar.C() >= stargiftdepositpayload.amount) {
+                        cVar.j(cq7.w1(i2).b2(Long.valueOf(j2)), cVar.g(tL_starGiftUnique), stargiftdepositpayload, new ut9(ndbVar, xabVar, (byte) 16), new fj1(ndbVar, qt2Var, tL_starGiftUnique, z08Var, i2, j2));
                         break;
                     } else {
-                        d61.c0(str);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ndbVar.K0, ndbVar.getContext());
+                        alertDialog$Builder.a.V = uo6.M0(2131742508, null);
+                        alertDialog$Builder.a.X = uo6.V(null, null, 2131742507, c.t(stargiftdepositpayload.amount, false));
+                        alertDialog$Builder.g(uo6.M0(2131742506, null), null);
+                        alertDialog$Builder.j(uo6.M0(2131742350, null), new ri(ndbVar, i2, (byte) 22));
+                        alertDialog$Builder.o();
+                        xabVar.run();
                         break;
                     }
                 } else {
-                    xy7Var2.dismiss();
+                    ndbVar.U0().g0(tL_error, false);
+                    xabVar.run();
                     break;
                 }
-                break;
         }
     }
 
-    public /* synthetic */ rg5(f81 f81Var, f81 f81Var2, xy7 xy7Var, boolean[] zArr, h8c h8cVar, bh5 bh5Var, boolean[] zArr2) {
-        this.b = f81Var;
-        this.c = f81Var2;
-        this.d = xy7Var;
-        this.g = zArr;
-        this.e = h8cVar;
-        this.f = bh5Var;
-        this.h = zArr2;
+    public /* synthetic */ rg5(ndb ndbVar, xab xabVar, c cVar, int i, long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, qt2 qt2Var, z08 z08Var) {
+        this.d = ndbVar;
+        this.e = xabVar;
+        this.f = cVar;
+        this.b = i;
+        this.c = j;
+        this.g = tL_starGiftUnique;
+        this.h = qt2Var;
+        this.i = z08Var;
     }
 }

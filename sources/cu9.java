@@ -1,17 +1,45 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class cu9 extends c8 {
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = cn.M(250.0f);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class cu9 {
+    private volatile AtomicReferenceArray<Object> array;
+
+    public cu9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
+    }
+
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        return null;
+    }
+
+    public final void c(int i, n23 n23Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, n23Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, n23Var);
+        this.array = atomicReferenceArray2;
     }
 }

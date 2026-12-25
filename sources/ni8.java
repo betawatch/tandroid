@@ -1,382 +1,208 @@
 // default package
 
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.os.AsyncTask;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.Locale;
+import java.util.Scanner;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ni8 extends yg0 implements gx3 {
-    public RectF K;
-    public RadialProgress2 L;
-    public TLRPC.TL_wallPaper M;
-    public int N;
-    public LinearGradient O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public Paint U;
-    public dv7 V;
-    public int W;
-    public ebc a0;
-    public int b0;
+public final class ni8 extends AsyncTask {
+    public final /* synthetic */ cg1 a;
+    public final /* synthetic */ p b;
 
-    @Override // gx3
-    public final void G(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
-        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
-            return;
-        }
-        if (z) {
-            this.L.setIcon(4, false, true);
-        } else {
-            v(tL_wallPaper2, true, z);
-        }
+    public ni8(p pVar, cg1 cg1Var) {
+        this.b = pVar;
+        this.a = cg1Var;
     }
 
-    @Override // gx3
-    public final void S(String str) {
-        this.L.n(true, 1.0f);
-        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
-        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
-            return;
-        }
-        v(tL_wallPaper2, false, true);
-    }
-
-    @Override // gx3
-    public int getObserverTag() {
-        return this.W;
-    }
-
-    @Override // gx3
-    public final void i(long j, long j2) {
-        RadialProgress2 radialProgress2 = this.L;
-        radialProgress2.n(true, Math.min(1.0f, j / j2));
-        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
-        if ((!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) || radialProgress2.i.q == 10) {
-            return;
-        }
-        v(tL_wallPaper2, false, true);
-    }
-
-    @Override // yg0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        w(false);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0055  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x006f  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0088  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0162  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x01a4  */
-    /* JADX WARN: Removed duplicated region for block: B:42:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0174  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0154  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x003b  */
-    @Override // yg0, android.view.View
+    /* JADX WARN: Can't wrap try/catch for region: R(20:0|1|2|3|(15:52|53|(3:55|56|(1:58))|(1:7)(2:48|(1:50)(1:51))|8|9|10|11|12|13|14|15|(1:23)(1:19)|20|21)|5|(0)(0)|8|9|10|11|12|13|14|15|(1:17)|23|20|21|(1:(0))) */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0150, code lost:
+    
+        r15 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x013e, code lost:
+    
+        r15 = r14;
+        r14 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x0158, code lost:
+    
+        rk4.g(r14, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x015b, code lost:
+    
+        if (r15 != null) goto L50;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x015d, code lost:
+    
+        r15.disconnect();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0161, code lost:
+    
+        r14 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x0162, code lost:
+    
+        r4 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0163, code lost:
+    
+        if (r4 != null) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0165, code lost:
+    
+        r4.disconnect();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0168, code lost:
+    
+        throw r14;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x014e, code lost:
+    
+        r15 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x013b, code lost:
+    
+        r4 = r14;
+        r14 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x0079, code lost:
+    
+        if (r14.endsWith(".smart-glocal.com/cds/v1/tokenize/card") == false) goto L11;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0165  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0084 A[Catch: all -> 0x0154, Exception -> 0x0156, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x007e A[Catch: all -> 0x0154, Exception -> 0x0156, TRY_ENTER, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
+    @Override // android.os.AsyncTask
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        hbc hbcVar;
-        int i3;
-        int i4;
-        hbc hbcVar2;
-        int i5;
-        int i6;
-        hbc hbcVar3;
-        int i7;
-        float f;
-        dv7 dv7Var;
-        BlendMode blendMode;
-        RadialProgress2 radialProgress2 = this.L;
-        RectF rectF = this.K;
-        Paint paint = this.U;
-        ebc ebcVar = this.a0;
-        float f2 = ebcVar.a.d.q1;
-        this.a.O(null);
-        hbc hbcVar4 = ebcVar.a.d;
-        if (hbcVar4.b == 2) {
-            i = hbcVar4.e1;
-        } else {
-            int C0 = l8c.C0(l8c.ye);
-            i = (int) hbcVar4.w.j;
-            if (i == 0) {
-                i2 = C0;
-                hbcVar = ebcVar.a.d;
-                if (hbcVar.b != 2) {
-                    i3 = hbcVar.g1;
-                } else {
-                    int C02 = l8c.C0(l8c.ze);
-                    i3 = (int) hbcVar.w.k;
-                    if (i3 == 0) {
-                        i4 = C02;
-                        hbcVar2 = ebcVar.a.d;
-                        if (hbcVar2.b == 2) {
-                            i5 = hbcVar2.h1;
-                        } else {
-                            int C03 = l8c.C0(l8c.Ae);
-                            i5 = (int) hbcVar2.w.l;
-                            if (i5 == 0) {
-                                i6 = C03;
-                                hbcVar3 = ebcVar.a.d;
-                                if (hbcVar3.b != 2) {
-                                    i7 = hbcVar3.i1;
-                                } else {
-                                    int C04 = l8c.C0(l8c.Be);
-                                    i7 = (int) hbcVar3.w.m;
-                                    if (i7 == 0) {
-                                        i7 = C04;
-                                    }
-                                }
-                                hbc hbcVar5 = ebcVar.a.d;
-                                int i8 = hbcVar5.b != 2 ? hbcVar5.m1 : hbcVar5.w.n;
-                                int i9 = hbcVar5.p1;
-                                if (i4 != 0) {
-                                    f = 0.0f;
-                                    this.O = null;
-                                    this.V = null;
-                                    this.a.V(null);
-                                } else if (this.O != null && i2 == this.P && i4 == this.Q && i6 == this.R && i7 == this.S && i8 == this.T) {
-                                    f = 0.0f;
-                                } else {
-                                    this.P = i2;
-                                    this.Q = i4;
-                                    this.R = i6;
-                                    this.S = i7;
-                                    this.T = i8;
-                                    if (i6 != 0) {
-                                        this.O = null;
-                                        dv7 dv7Var2 = this.V;
-                                        if (dv7Var2 != null) {
-                                            int i10 = i7;
-                                            f = 0.0f;
-                                            dv7Var2.q(false, i2, i4, i6, i10);
-                                        } else {
-                                            int i11 = i7;
-                                            f = 0.0f;
-                                            dv7 dv7Var3 = new dv7(false, i2, i4, i6, i11);
-                                            this.V = dv7Var3;
-                                            dv7Var3.U = cn.M(6.0f);
-                                            dv7Var3.i();
-                                            this.V.t(this);
-                                        }
-                                        ImageReceiver imageReceiver = this.a;
-                                        if (f2 < f) {
-                                            imageReceiver.V(this.V.h);
-                                        } else {
-                                            imageReceiver.V(null);
-                                            int i12 = Build.VERSION.SDK_INT;
-                                            ImageReceiver imageReceiver2 = this.a;
-                                            if (i12 >= 29) {
-                                                blendMode = BlendMode.SOFT_LIGHT;
-                                                imageReceiver2.O(blendMode);
-                                            } else {
-                                                imageReceiver2.r1 = new PorterDuffColorFilter(ebcVar.a.d.o1, PorterDuff.Mode.SRC_IN);
-                                            }
-                                        }
-                                    } else {
-                                        f = 0.0f;
-                                        Rect d = sg0.d(sg0.c(i8), getMeasuredWidth(), getMeasuredHeight());
-                                        this.O = new LinearGradient(d.left, d.top, d.right, d.bottom, new int[]{i2, i4}, (float[]) null, Shader.TileMode.CLAMP);
-                                        this.V = null;
-                                        this.a.V(null);
-                                    }
-                                }
-                                dv7Var = this.V;
-                                if (dv7Var == null) {
-                                    dv7Var.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                                    this.V.draw(canvas);
-                                } else {
-                                    paint.setShader(this.O);
-                                    if (this.O == null) {
-                                        paint.setColor(i2);
-                                    }
-                                    rectF.set(f, f, getMeasuredWidth(), getMeasuredHeight());
-                                    canvas.drawRoundRect(rectF, cn.M(6.0f), cn.M(6.0f), paint);
-                                }
-                                super.onDraw(canvas);
-                                if (radialProgress2.i.q == 4) {
-                                    radialProgress2.setColors(i9, i9, -1, -1);
-                                    radialProgress2.draw(canvas);
-                                    return;
-                                }
-                                return;
+    public final Object doInBackground(Object[] objArr) {
+        JSONObject jSONObject;
+        String string;
+        HttpURLConnection httpURLConnection;
+        OutputStream outputStream;
+        int responseCode;
+        p pVar = this.b;
+        cg1 cg1Var = this.a;
+        HttpURLConnection httpURLConnection2 = null;
+        r4 = null;
+        r4 = null;
+        String str = null;
+        try {
+            try {
+                jSONObject = new JSONObject();
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("number", (String) cg1Var.a);
+                jSONObject2.put("expiration_month", String.format(Locale.US, "%02d", (Integer) cg1Var.m));
+                jSONObject2.put("expiration_year", String.valueOf((Integer) cg1Var.n));
+                jSONObject2.put("security_code", String.valueOf((String) cg1Var.b));
+                jSONObject.put("card", jSONObject2);
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+            HttpURLConnection httpURLConnection3 = null;
+        }
+        try {
+            if (pVar.G0.native_params != null) {
+                try {
+                    string = new JSONObject(pVar.G0.native_params.data).getString("tokenize_url");
+                    if (string != null) {
+                        try {
+                            if (string.startsWith("https://")) {
                             }
-                        }
-                        i6 = i5;
-                        hbcVar3 = ebcVar.a.d;
-                        if (hbcVar3.b != 2) {
-                        }
-                        hbc hbcVar52 = ebcVar.a.d;
-                        if (hbcVar52.b != 2) {
-                        }
-                        int i92 = hbcVar52.p1;
-                        if (i4 != 0) {
-                        }
-                        dv7Var = this.V;
-                        if (dv7Var == null) {
-                        }
-                        super.onDraw(canvas);
-                        if (radialProgress2.i.q == 4) {
+                        } catch (Exception unused) {
                         }
                     }
+                } catch (Exception unused2) {
                 }
-                i4 = i3;
-                hbcVar2 = ebcVar.a.d;
-                if (hbcVar2.b == 2) {
+                httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.G0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
+                httpURLConnection.setConnectTimeout(30000);
+                httpURLConnection.setReadTimeout(80000);
+                httpURLConnection.setUseCaches(false);
+                httpURLConnection.setDoOutput(true);
+                httpURLConnection.setRequestMethod("POST");
+                httpURLConnection.setRequestProperty("Content-Type", "application/json");
+                httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.n0);
+                outputStream = httpURLConnection.getOutputStream();
+                outputStream.write(jSONObject.toString().getBytes("UTF-8"));
+                outputStream.close();
+                responseCode = httpURLConnection.getResponseCode();
+                if (responseCode >= 200 || responseCode >= 300) {
+                    boolean z = e41.a;
+                    InputStream errorStream = httpURLConnection.getErrorStream();
+                    String next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
+                    errorStream.close();
+                    rk4.d(String.valueOf(next));
+                } else {
+                    JSONObject jSONObject3 = new JSONObject();
+                    InputStream inputStream = httpURLConnection.getInputStream();
+                    String next2 = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
+                    inputStream.close();
+                    jSONObject3.put("token", new JSONObject(next2).getJSONObject("data").getString("token"));
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "card");
+                    str = jSONObject3.toString();
                 }
-                i6 = i5;
-                hbcVar3 = ebcVar.a.d;
-                if (hbcVar3.b != 2) {
-                }
-                hbc hbcVar522 = ebcVar.a.d;
-                if (hbcVar522.b != 2) {
-                }
-                int i922 = hbcVar522.p1;
-                if (i4 != 0) {
-                }
-                dv7Var = this.V;
-                if (dv7Var == null) {
-                }
-                super.onDraw(canvas);
-                if (radialProgress2.i.q == 4) {
+                httpURLConnection.disconnect();
+                return str;
+            }
+            outputStream.write(jSONObject.toString().getBytes("UTF-8"));
+            outputStream.close();
+            responseCode = httpURLConnection.getResponseCode();
+            if (responseCode >= 200) {
+            }
+            boolean z2 = e41.a;
+            InputStream errorStream2 = httpURLConnection.getErrorStream();
+            String next3 = new Scanner(errorStream2, "UTF-8").useDelimiter("\\A").next();
+            errorStream2.close();
+            rk4.d(String.valueOf(next3));
+            httpURLConnection.disconnect();
+            return str;
+        } catch (Throwable th2) {
+            if (outputStream != null) {
+                try {
+                    outputStream.close();
+                } catch (Throwable th3) {
+                    th2.addSuppressed(th3);
                 }
             }
+            throw th2;
         }
-        i2 = i;
-        hbcVar = ebcVar.a.d;
-        if (hbcVar.b != 2) {
-        }
-        i4 = i3;
-        hbcVar2 = ebcVar.a.d;
-        if (hbcVar2.b == 2) {
-        }
-        i6 = i5;
-        hbcVar3 = ebcVar.a.d;
-        if (hbcVar3.b != 2) {
-        }
-        hbc hbcVar5222 = ebcVar.a.d;
-        if (hbcVar5222.b != 2) {
-        }
-        int i9222 = hbcVar5222.p1;
-        if (i4 != 0) {
-        }
-        dv7Var = this.V;
-        if (dv7Var == null) {
-        }
-        super.onDraw(canvas);
-        if (radialProgress2.i.q == 4) {
-        }
+        string = null;
+        httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.G0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
+        httpURLConnection.setConnectTimeout(30000);
+        httpURLConnection.setReadTimeout(80000);
+        httpURLConnection.setUseCaches(false);
+        httpURLConnection.setDoOutput(true);
+        httpURLConnection.setRequestMethod("POST");
+        httpURLConnection.setRequestProperty("Content-Type", "application/json");
+        httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.n0);
+        outputStream = httpURLConnection.getOutputStream();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(cn.M(100.0f), cn.M(100.0f));
-    }
-
-    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
-        ni8 ni8Var;
-        this.M = tL_wallPaper;
-        if (tL_wallPaper != null) {
-            ni8Var = this;
-            ni8Var.h(1, 0L, xz5.c(ok4.y(tL_wallPaper.document.thumbs, cn.M(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
-        } else {
-            ni8Var = this;
-            ni8Var.setImageDrawable(null);
-        }
-        ni8Var.w(false);
-    }
-
-    public final void v(Object obj, boolean z, boolean z2) {
-        File M;
-        String str;
-        int i = this.N;
-        RadialProgress2 radialProgress2 = this.L;
-        if (obj instanceof TLRPC.TL_wallPaper) {
-            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
-            String t = ok4.t(null, tL_wallPaper.document);
-            if (TextUtils.isEmpty(t)) {
-                return;
-            }
-            ok4.I(i);
-            M = ok4.M(tL_wallPaper.document, null, true, true);
-            str = t;
-        } else {
-            if (!(obj instanceof e27)) {
-                radialProgress2.setIcon(6, z, z2);
-                return;
-            }
-            e27 e27Var = (e27) obj;
-            TLRPC.Photo photo = e27Var.K;
-            if (photo != null) {
-                TLRPC.PhotoSize y = ok4.y(photo.sizes, this.b0, true, null, false);
-                ok4.I(i);
-                M = ok4.M(y, null, true, true);
-                str = ok4.t(null, y);
-            } else {
-                M = wz5.w(e27Var.C);
-                str = M.getName();
-            }
-            if (TextUtils.isEmpty(str)) {
-                return;
-            }
-        }
-        if (M.exists()) {
-            ix3.q(i).v(this);
-            radialProgress2.n(z2, 1.0f);
-            radialProgress2.setIcon(6, z, z2);
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        p pVar = this.b;
+        if (pVar.U0) {
             return;
         }
-        ix3.q(i).a(str, null, this);
-        ok4.I(i).V(str);
-        Float s = wz5.z().s(str);
-        if (s != null) {
-            radialProgress2.n(z2, s.floatValue());
+        if (str == null) {
+            el.t0(uo6.M0(2131746969, null), pVar);
         } else {
-            radialProgress2.n(z2, 0.0f);
+            pVar.A0 = str;
+            pVar.p0();
         }
-        radialProgress2.setIcon(10, z, z2);
-    }
-
-    public final void w(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.a0.a.d.b1;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.M;
-        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
-            this.L.setIcon(4, false, z);
-        } else {
-            v(tL_wallPaper, false, z);
-        }
-        super.invalidate();
-    }
-
-    @Override // gx3
-    public final void n(long j, long j2) {
+        pVar.V0(true, false);
+        pVar.R0(false);
     }
 }

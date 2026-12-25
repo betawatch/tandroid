@@ -1,47 +1,51 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.opengl.EGLDisplay;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lj3 {
-    public final String a;
-    public final qb5 b;
+public final /* synthetic */ class lj3 implements nzc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj3 b;
 
-    public lj3(Set set, qb5 qb5Var) {
-        this.a = b(set);
-        this.b = qb5Var;
+    public /* synthetic */ lj3(pj3 pj3Var, byte b) {
+        this.a = b;
+        this.b = pj3Var;
     }
 
-    public static String b(Set set) {
-        StringBuilder sb = new StringBuilder();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            uc0 uc0Var = (uc0) it.next();
-            sb.append(uc0Var.a);
-            sb.append('/');
-            sb.append(uc0Var.b);
-            if (it.hasNext()) {
-                sb.append(' ');
-            }
+    @Override // nzc
+    public final void run() {
+        byte b = this.a;
+        pj3 pj3Var = this.b;
+        switch (b) {
+            case 0:
+                pj3Var.getClass();
+                try {
+                    z63 z63Var = pj3Var.d;
+                    z63Var.getClass();
+                    try {
+                        bh0 bh0Var = (bh0) z63Var.d;
+                        if (bh0Var != null) {
+                            bh0Var.c();
+                        }
+                    } catch (u95 e) {
+                        b2e.e("CompositorGlProgram", "Error releasing GL Program", e);
+                    }
+                    pj3Var.h.b();
+                    i1e.l(pj3Var.m, pj3Var.n);
+                    break;
+                } catch (u95 e2) {
+                    b2e.e("DefaultVideoCompositor", "Error releasing GL resources", e2);
+                    return;
+                }
+            case 1:
+                pj3Var.c();
+                break;
+            default:
+                EGLDisplay p = i1e.p();
+                pj3Var.m = p;
+                pj3Var.n = i1e.i(pj3Var.c.n(p, 2, i1e.a), pj3Var.m);
+                break;
         }
-        return sb.toString();
-    }
-
-    public final String a() {
-        Set unmodifiableSet;
-        qb5 qb5Var = this.b;
-        synchronized (((HashSet) qb5Var.a)) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) qb5Var.a);
-        }
-        boolean isEmpty = unmodifiableSet.isEmpty();
-        String str = this.a;
-        if (isEmpty) {
-            return str;
-        }
-        return str + ' ' + b(qb5Var.B());
     }
 }

@@ -1,45 +1,8 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class er0 extends View {
-    public final /* synthetic */ byte a = 0;
-    public final tm2 b;
-
-    public er0(Activity activity) {
-        super(activity);
-        this.b = new tm2(cn.M(30.0f), cn.M(3.0f), l8c.v0(null, l8c.g5, false));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        tm2 tm2Var = this.b;
-        switch (b) {
-            case 0:
-                tm2Var.setBounds(0, 0, getWidth(), getHeight());
-                tm2Var.b(l8c.v0(null, l8c.g5, false));
-                tm2Var.setAlpha(j38.d4);
-                tm2Var.draw(canvas);
-                invalidate();
-                super.onDraw(canvas);
-                break;
-            default:
-                int M = cn.M(1.0f);
-                tm2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
-                tm2Var.draw(canvas);
-                invalidate();
-                break;
-        }
-    }
-
-    public er0(Context context) {
-        super(context);
-        this.b = new tm2(cn.M(36.0f), cn.M(2.0f), -13522392);
-    }
+public final class er0 extends FrameLayout {
 }

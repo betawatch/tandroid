@@ -1,22 +1,49 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xo5 implements Comparator {
-    public static String a(TLObject tLObject) {
-        if (!(tLObject instanceof TLRPC.User)) {
-            return tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
-        }
-        TLRPC.User user = (TLRPC.User) tLObject;
-        return j03.m(0, user.first_name, user.last_name);
+public final class xo5 extends plb {
+    public final /* synthetic */ byte O;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xo5(Context context, View view, int i, z6c z6cVar, byte b) {
+        super(context, view, i, z6cVar);
+        this.O = b;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return a((TLObject) obj).compareTo(a((TLObject) obj2));
+    @Override // plb, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.O) {
+            case 0:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().v0(false);
+                break;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().v0(false);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // plb, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.O) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
     }
 }

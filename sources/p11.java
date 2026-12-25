@@ -1,47 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class p11 {
-    public final int a;
-    public int b;
-    public int c;
-    public long d;
-    public final boolean e;
-    public final ye8 f;
-    public final ye8 g;
-    public int h;
-    public int i;
+import android.os.SystemClock;
 
-    public p11(ye8 ye8Var, ye8 ye8Var2, boolean z) {
-        this.g = ye8Var;
-        this.f = ye8Var2;
-        this.e = z;
-        ye8Var2.N(12);
-        this.a = ye8Var2.E();
-        ye8Var.N(12);
-        this.i = ye8Var.E();
-        u9f.a("first_chunk must be 1", ye8Var.m() == 1);
-        this.b = -1;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class p11 implements y68 {
+    public long a;
+    public long b;
+    public Object c;
+    public Object d;
+
+    public p11(long j, int i) {
+        tjf.q(((il) this.c) == null);
+        this.a = j;
+        this.b = j + i;
     }
 
-    public final boolean a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == this.a) {
-            return false;
+    @Override // y68
+    public final void Z0(long j) {
+        long[] jArr = (long[]) ((at4) this.d).b;
+        this.b = jArr[swc.f(jArr, j, true)];
+    }
+
+    public final ti4 a(int i, long j) {
+        boolean z = j != 0 && j == this.a;
+        for (int i2 : (int[]) this.d) {
+            z |= i2 == i;
         }
-        boolean z = this.e;
-        ye8 ye8Var = this.f;
-        this.d = z ? ye8Var.G() : ye8Var.C();
-        if (this.b == this.h) {
-            ye8 ye8Var2 = this.g;
-            this.c = ye8Var2.E();
-            ye8Var2.O(4);
-            int i2 = this.i - 1;
-            this.i = i2;
-            this.h = i2 > 0 ? ye8Var2.E() - 1 : -1;
+        ti4 ti4Var = (ti4) this.c;
+        return new ti4(ti4Var.a, ti4Var.b, z ? "opened" : "neighbour");
+    }
+
+    public final void b(Exception exc) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (((Exception) this.c) == null) {
+            this.c = exc;
         }
-        return true;
+        if (this.a == -9223372036854775807L) {
+            ((g70) ((uf3) this.d).r).getClass();
+            synchronized (e70.s) {
+                z = e70.u > 0;
+            }
+            if (!z) {
+                this.a = 200 + elapsedRealtime;
+            }
+        }
+        long j = this.a;
+        if (j == -9223372036854775807L || elapsedRealtime < j) {
+            this.b = elapsedRealtime + 50;
+            return;
+        }
+        Exception exc2 = (Exception) this.c;
+        if (exc2 != exc) {
+            exc2.addSuppressed(exc);
+        }
+        Exception exc3 = (Exception) this.c;
+        this.c = null;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
+        throw exc3;
+    }
+
+    @Override // y68
+    public final iga e0() {
+        tjf.q(this.a != -1);
+        return new kf0((bt4) this.c, this.a, (byte) 1);
+    }
+
+    @Override // y68
+    public final long u(vg3 vg3Var) {
+        long j = this.b;
+        if (j < 0) {
+            return -1L;
+        }
+        long j2 = -(j + 2);
+        this.b = -1L;
+        return j2;
+    }
+
+    public /* synthetic */ p11(Object obj, Object obj2, long j, long j2) {
+        this.c = obj;
+        this.d = obj2;
+        this.a = j;
+        this.b = j2;
+    }
+
+    public p11(uf3 uf3Var) {
+        this.d = uf3Var;
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 }

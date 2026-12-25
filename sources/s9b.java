@@ -1,32 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class s9b implements x13, u23 {
-    public final x13 a;
-    public final k23 b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public s9b(x13 x13Var, k23 k23Var) {
-        this.a = x13Var;
-        this.b = k23Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s9b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ndb b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ boolean d;
+
+    public /* synthetic */ s9b(ndb ndbVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = ndbVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
-    @Override // u23
-    public final u23 getCallerFrame() {
-        x13 x13Var = this.a;
-        if (x13Var instanceof u23) {
-            return (u23) x13Var;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                cn.g3(new z9b(this.b, tL_error, this.c, tLObject, this.d));
+                break;
+            default:
+                cn.g3(new z9b(this.b, tLObject, this.c, this.d, tL_error));
+                break;
         }
-        return null;
-    }
-
-    @Override // x13
-    public final k23 getContext() {
-        return this.b;
-    }
-
-    @Override // x13
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
     }
 }

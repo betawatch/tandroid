@@ -1,51 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class cmc extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class cmc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qh7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ String d;
 
-    static {
-        gtc.h(new cmc());
+    public /* synthetic */ cmc(qh7 qh7Var, long j, String str, byte b) {
+        this.a = b;
+        this.b = qh7Var;
+        this.c = j;
+        this.d = str;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        dmc dmcVar = (dmc) view;
-        boolean z2 = false;
-        if (htcVar.s) {
-            dmcVar.f();
-        } else {
-            Object obj = htcVar.H;
-            if (obj == null) {
-                if (htcVar.d == -2) {
-                    dmcVar.c();
-                } else {
-                    dmcVar.d((htcVar.z & 1) != 0, htcVar.r, htcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z3 = htcVar.J;
-                long j = htcVar.y;
-                if (z3) {
-                    dmcVar.b(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
-                } else {
-                    dmcVar.g(j, (TLRPC.TL_forumTopic) obj, htcVar.e);
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        long j = this.c;
+        qh7 qh7Var = this.b;
+        switch (b) {
+            case 0:
+                v28 f = v28.f(qh7Var.K1);
+                Long valueOf = Long.valueOf(j);
+                Boolean bool = Boolean.TRUE;
+                f.k(v28.C1, qh7Var, valueOf, str, bool, bool);
+                break;
+            default:
+                jmc.h(qh7Var, j, str);
+                break;
         }
-        dmcVar.P = the.a(htcVar.z, 8) ? cn.M(10.0f) : 0;
-        if (yucVar != null && yucVar.n3 && dmcVar.s) {
-            z2 = true;
-        }
-        dmcVar.setReorder(z2);
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new dmc(i, h8cVar, context);
     }
 }

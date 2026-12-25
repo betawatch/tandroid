@@ -1,145 +1,275 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sdb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ydb b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    public /* synthetic */ sdb(ydb ydbVar, byte b) {
-        this.a = b;
-        this.b = ydbVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class sdb {
+    public long a;
+    public final int b;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public float n;
+    public long o;
+    public float p;
+    public float q;
+    public float r;
+    public final /* synthetic */ tdb t;
+    public float c = 1.0f;
+    public boolean s = true;
+
+    public sdb(tdb tdbVar) {
+        this.t = tdbVar;
+        int i = tdbVar.S;
+        tdbVar.S = i + 1;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ydb ydbVar = this.b;
-        switch (b) {
-            case 0:
-                ydbVar.b();
-                break;
-            case 1:
-                ieb iebVar = ydbVar.a;
-                if (!ydbVar.u) {
-                    ydbVar.v = false;
-                    if (ydbVar.o) {
-                        ydbVar.u = true;
-                        long currentTimeMillis = System.currentTimeMillis();
-                        float min = Math.min((currentTimeMillis - ydbVar.m) / 1000.0f, 0.25f);
-                        float f = ydbVar.n + min;
-                        ydbVar.n = f;
-                        float f2 = ydbVar.j.f(f > cn.V1(0.1f, 1.0f, ydbVar.t), min);
-                        float f3 = ydbVar.k.f(ydbVar.n > cn.V1(0.1f, 1.0f, ydbVar.t), min);
-                        float f4 = ydbVar.i.f(ydbVar.j.b(0.5f), min);
-                        float f5 = ydbVar.h.f(ydbVar.j.b(0.5f) && ydbVar.i.b(0.5f), min);
-                        ydbVar.m = currentTimeMillis;
-                        if (ydbVar.j.c() && ydbVar.i.c() && ydbVar.h.c() && !ydbVar.p) {
-                            ydbVar.p = true;
-                            cn.g3(new sdb(ydbVar, (byte) 2));
-                        }
-                        if (ydbVar.j.c() && ydbVar.i.c() && ydbVar.h.b(0.25f) && !ydbVar.q) {
-                            ydbVar.q = true;
-                            cn.g3(new sdb(ydbVar, (byte) 3));
-                        }
-                        deb debVar = ydbVar.b;
-                        if (debVar != null) {
-                            udb udbVar = ydbVar.h;
-                            tdb tdbVar = udbVar.b;
-                            float f6 = udbVar.e - f5;
-                            float f7 = f6 - 1.0f;
-                            tdb tdbVar2 = udbVar.i;
-                            boolean z = tdbVar == tdbVar2;
-                            tdb tdbVar3 = udbVar.c;
-                            boolean z2 = tdbVar3 == tdbVar2;
-                            tdb tdbVar4 = udbVar.d;
-                            debVar.a(tdbVar, f7, z, tdbVar3, f6, z2, tdbVar4, f6 + 1.0f, tdbVar4 == tdbVar2);
-                        }
-                        deb debVar2 = ydbVar.c;
-                        if (debVar2 != null) {
-                            udb udbVar2 = ydbVar.i;
-                            tdb tdbVar5 = udbVar2.b;
-                            float f8 = udbVar2.e - f4;
-                            float f9 = f8 - 1.0f;
-                            tdb tdbVar6 = udbVar2.i;
-                            boolean z3 = tdbVar5 == tdbVar6;
-                            tdb tdbVar7 = udbVar2.c;
-                            boolean z4 = tdbVar7 == tdbVar6;
-                            tdb tdbVar8 = udbVar2.d;
-                            debVar2.a(tdbVar5, f9, z3, tdbVar7, f8, z4, tdbVar8, f8 + 1.0f, tdbVar8 == tdbVar6);
-                        }
-                        deb debVar3 = ydbVar.d;
-                        if (debVar3 != null) {
-                            udb udbVar3 = ydbVar.k;
-                            tdb tdbVar9 = udbVar3.b;
-                            float f10 = udbVar3.e - f3;
-                            float f11 = f10 - 1.0f;
-                            tdb tdbVar10 = udbVar3.i;
-                            boolean z5 = tdbVar9 == tdbVar10;
-                            tdb tdbVar11 = udbVar3.c;
-                            boolean z6 = tdbVar11 == tdbVar10;
-                            tdb tdbVar12 = udbVar3.d;
-                            debVar3.a(tdbVar9, f11, z5, tdbVar11, f10, z6, tdbVar12, f10 + 1.0f, tdbVar12 == tdbVar10);
-                        }
-                        iebVar.g(0, ((xdb) ydbVar.i.c).c, true);
-                        beb bebVar = iebVar.c;
-                        udb udbVar4 = ydbVar.h;
-                        tdb tdbVar13 = udbVar4.b;
-                        wdb wdbVar = (wdb) tdbVar13;
-                        float f12 = udbVar4.e - f5;
-                        float f13 = f12 - 1.0f;
-                        tdb tdbVar14 = udbVar4.i;
-                        boolean z7 = tdbVar13 == tdbVar14;
-                        tdb tdbVar15 = udbVar4.c;
-                        wdb wdbVar2 = (wdb) tdbVar15;
-                        boolean z8 = tdbVar15 == tdbVar14;
-                        tdb tdbVar16 = udbVar4.d;
-                        wdb wdbVar3 = (wdb) tdbVar16;
-                        float f14 = f12 + 1.0f;
-                        boolean z9 = tdbVar16 == tdbVar14;
-                        udb udbVar5 = ydbVar.j;
-                        vdb vdbVar = (vdb) udbVar5.b;
-                        float f15 = udbVar5.e - f2;
-                        vdb vdbVar2 = (vdb) udbVar5.c;
-                        vdb vdbVar3 = (vdb) udbVar5.d;
-                        bebVar.a = wdbVar;
-                        bebVar.b = wdbVar2;
-                        bebVar.c = wdbVar3;
-                        bebVar.d = f13;
-                        bebVar.e = f12;
-                        bebVar.f = f14;
-                        bebVar.h = z7;
-                        bebVar.n = z8;
-                        bebVar.r = z9;
-                        bebVar.s = vdbVar;
-                        bebVar.w = vdbVar2;
-                        bebVar.x = vdbVar3;
-                        bebVar.y = f15 - 1.0f;
-                        bebVar.H = f15;
-                        bebVar.I = f15 + 1.0f;
-                        bebVar.invalidate();
-                        ydbVar.u = false;
-                        ydbVar.b();
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                ydbVar.o = false;
-                ydbVar.a.c.c();
-                tab tabVar = ydbVar.r;
-                if (tabVar != null) {
-                    tabVar.run();
-                    break;
-                }
-                break;
-            default:
-                tab tabVar2 = ydbVar.s;
-                if (tabVar2 != null) {
-                    tabVar2.run();
-                    break;
-                }
-                break;
+    public final void a(Canvas canvas, long j, float f) {
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        tdb tdbVar = this.t;
+        boolean z = tdbVar.G;
+        RectF rectF = tdbVar.c;
+        float f6 = tdbVar.A;
+        if (z) {
+            int[] iArr = tdbVar.E;
+            int i = this.l;
+            int i2 = iArr[i];
+            float[] fArr = tdbVar.D[i];
+            int i3 = i2 << 1;
+            this.h = fArr[i3];
+            this.i = fArr[i3 + 1];
+            iArr[i] = i2 + 1;
+        } else {
+            this.h = this.d;
+            this.i = this.e;
         }
+        if (rectF.isEmpty() || !rectF.contains(this.h, this.i)) {
+            canvas.save();
+            canvas.translate(this.h, this.i);
+            float f7 = this.n;
+            if (f7 != 0.0f) {
+                f3 = 1000.0f;
+                f2 = 2.0f;
+                canvas.rotate(f7, tdbVar.d[this.l].getWidth() / 2.0f, tdbVar.d[this.l].getHeight() / 2.0f);
+            } else {
+                f2 = 2.0f;
+                f3 = 1000.0f;
+            }
+            long j2 = this.a - j;
+            float i4 = j2 < 200 ? Utilities.i(1.0f - (j2 / 150.0f), 1.0f, 0.0f) : 0.0f;
+            float f8 = this.q;
+            if (f8 < 1.0f || f25.a != 1.0f) {
+                float interpolation = cn.H.getInterpolation(f8) * f25.a;
+                canvas.scale(interpolation, interpolation, 0.0f, 0.0f);
+            }
+            if (tdbVar.f[this.l]) {
+                float min = (Math.min(tdbVar.o, 3.5f) * (f6 / f3)) + this.r;
+                this.r = min;
+                canvas.scale((float) Math.cos(min * 3.141592653589793d), 1.0f, 0.0f, 0.0f);
+            }
+            dxc dxcVar = tdbVar.l;
+            Paint paint = dxcVar != null ? (Paint) dxcVar.a(Integer.valueOf(this.b)) : tdbVar.i;
+            if (tdbVar.M) {
+                f4 = f6;
+                long j3 = this.o;
+                float i5 = 1.0f - Utilities.i((j - j3) / Math.max(1L, this.a - j3), 1.0f, 0.0f);
+                f5 = bxb.A((float) Math.sin((j * 0.011f) + this.p), 0.28f, 0.72f, bxb.B(i5, f2, 3.0f, i5 * i5));
+                i4 = 0.0f;
+            } else {
+                f4 = f6;
+                f5 = 1.0f;
+            }
+            float f9 = 1.0f - i4;
+            paint.setAlpha((int) bxb.C(this.m, f9, f, f5));
+            Bitmap bitmap = tdbVar.d[this.l];
+            if (tdbVar.m) {
+                float f10 = this.c * f9 * f * this.q * (tdbVar.M ? 0.75f + (f5 * 0.25f) : 1.0f);
+                canvas.scale(f10, f10);
+            }
+            canvas.drawBitmap(bitmap, -(bitmap.getWidth() >> 1), -(bitmap.getHeight() >> 1), paint);
+            canvas.restore();
+        } else {
+            f4 = f6;
+            f3 = 1000.0f;
+        }
+        if (tdbVar.g) {
+            return;
+        }
+        float M = (f4 / 660.0f) * cn.M(4.0f);
+        boolean z2 = tdbVar.f[this.l];
+        float f11 = tdbVar.o;
+        float min2 = z2 ? Math.min(f11, 3.5f) * 4.0f * M : M * f11;
+        if (tdbVar.M) {
+            long j4 = this.o;
+            float i6 = 1.0f - Utilities.i((j - j4) / Math.max(1L, this.a - j4), 1.0f, 0.0f);
+            min2 *= (2.2f * i6 * i6) + 0.15f;
+            this.e = bxb.x(f4, f3, cn.M(5.0f), this.e);
+        }
+        this.d = (this.j * min2) + this.d;
+        this.e = (this.k * min2) + this.e;
+        float f12 = this.q;
+        if (f12 != 1.0f) {
+            float f13 = (f4 / 200.0f) + f12;
+            this.q = f13;
+            if (f13 > 1.0f) {
+                this.q = 1.0f;
+            }
+        }
+    }
+
+    public final void b(long j) {
+        jqd jqdVar;
+        int abs;
+        float f;
+        float f2;
+        float f3;
+        jqd jqdVar2;
+        int i;
+        float f4;
+        float f5;
+        float f6;
+        tdb tdbVar = this.t;
+        int i2 = tdbVar.N;
+        ArrayList arrayList = tdbVar.n;
+        RectF rectF = tdbVar.a;
+        if (i2 == 28) {
+            jqdVar = Utilities.c;
+            if (jqdVar.nextFloat() < 0.13f) {
+                this.l = 0;
+                abs = 0;
+            } else {
+                abs = (int) Math.floor((r7 * (tdbVar.d.length - 2)) + 1.0f);
+                this.l = abs;
+            }
+        } else {
+            jqdVar = Utilities.c;
+            abs = Math.abs(((int) jqdVar.nextLong()) % tdbVar.d.length);
+            this.l = abs;
+        }
+        this.a = jqdVar.nextInt(tdbVar.y * (tdbVar.f[abs] ? (short) 3 : (short) 1)) + tdbVar.x + j;
+        this.o = j;
+        this.p = jqdVar.nextFloat() * 6.28f;
+        float f7 = 0.0f;
+        this.n = 0.0f;
+        float f8 = 0.6f;
+        if (tdbVar.m) {
+            this.c = (jqdVar.nextFloat() * 0.6f) + 0.4f;
+        }
+        if (tdbVar.B) {
+            float abs2 = Math.abs(((int) jqdVar.nextLong()) % rectF.width()) + rectF.left;
+            float abs3 = Math.abs(((int) jqdVar.nextLong()) % rectF.height()) + rectF.top;
+            float f9 = 0.0f;
+            int i3 = 0;
+            while (i3 < 10) {
+                float f10 = rectF.left;
+                jqd jqdVar3 = Utilities.c;
+                float f11 = f7;
+                int i4 = i3;
+                float abs4 = Math.abs(((int) jqdVar3.nextLong()) % rectF.width()) + f10;
+                float abs5 = Math.abs(((int) jqdVar3.nextLong()) % rectF.height()) + rectF.top;
+                float f12 = 2.1474836E9f;
+                int i5 = 0;
+                while (i5 < arrayList.size()) {
+                    if (tdbVar.h) {
+                        f5 = ((sdb) arrayList.get(i5)).f - abs4;
+                        f4 = f8;
+                        f6 = ((sdb) arrayList.get(i5)).g;
+                    } else {
+                        f4 = f8;
+                        f5 = ((sdb) arrayList.get(i5)).d - abs4;
+                        f6 = ((sdb) arrayList.get(i5)).e;
+                    }
+                    float f13 = f6 - abs5;
+                    float f14 = (f13 * f13) + (f5 * f5);
+                    if (f14 < f12) {
+                        f12 = f14;
+                    }
+                    i5++;
+                    f8 = f4;
+                }
+                float f15 = f8;
+                if (f12 > f9) {
+                    abs2 = abs4;
+                    f9 = f12;
+                    abs3 = abs5;
+                }
+                i3 = i4 + 1;
+                f7 = f11;
+                f8 = f15;
+            }
+            f = f7;
+            f2 = f8;
+            this.d = abs2;
+            this.e = abs3;
+        } else {
+            f = 0.0f;
+            f2 = 0.6f;
+            if (tdbVar.I) {
+                float width = rectF.width();
+                float f16 = tdbVar.j;
+                float z = pl4.z(width, f16, Math.abs(((int) jqdVar.nextLong()) % 1000) / 1000.0f, f16);
+                float abs6 = Math.abs(((int) jqdVar.nextLong()) % 360);
+                if (!tdbVar.f[this.l] || this.s) {
+                    f3 = 0.0f;
+                } else {
+                    z = Math.min(z, cn.M(10.0f));
+                    f3 = cn.M(30.0f) + 0.0f;
+                }
+                double d = z;
+                double d2 = abs6;
+                this.d = rectF.centerX() + 0.0f + ((float) (Math.sin(Math.toRadians(d2)) * d));
+                this.e = rectF.centerY() + f3 + tdbVar.k + ((float) (Math.cos(Math.toRadians(d2)) * d));
+            } else {
+                this.d = Math.abs(((int) jqdVar.nextLong()) % rectF.width()) + rectF.left;
+                this.e = Math.abs(((int) jqdVar.nextLong()) % rectF.height()) + rectF.top;
+            }
+        }
+        if (tdbVar.f[this.l]) {
+            this.r = Math.abs(Utilities.c.nextFloat() * 2.0f);
+        }
+        double radians = tdbVar.f[this.l] ? Math.toRadians(280.0f - (Utilities.c.nextFloat() * 200.0f)) : tdbVar.h ? Utilities.c.nextDouble() * 3.141592653589793d * 2.0d : Math.atan2(this.e - (rectF.centerY() + tdbVar.k), this.d - (rectF.centerX() + f));
+        this.j = (float) Math.cos(radians);
+        this.k = (float) Math.sin(radians);
+        if (tdbVar.e[this.l]) {
+            jqdVar2 = Utilities.c;
+            this.m = (int) (((jqdVar2.nextInt(50) + 50) / 100.0f) * 120.0f);
+        } else {
+            jqdVar2 = Utilities.c;
+            this.m = (int) (((jqdVar2.nextInt(50) + 50) / 100.0f) * 255.0f);
+        }
+        int i6 = tdbVar.N;
+        if ((i6 == 6 && ((i = this.l) == 1 || i == 2)) || i6 == 9 || i6 == 3 || i6 == 7 || i6 == 24 || i6 == 11 || i6 == 22 || i6 == 4) {
+            this.n = (int) (((((int) jqdVar2.nextLong()) % 100) / 100.0f) * 45.0f);
+        }
+        if (tdbVar.N != 101) {
+            this.q = f;
+        }
+        if (tdbVar.h) {
+            float min = (Math.min(rectF.width(), rectF.height()) * ((jqdVar2.nextFloat() * 1.2f) + f2)) / 2.0f;
+            float cos = (((float) Math.cos(radians)) * min) + rectF.centerX() + 0.0f;
+            this.d = cos;
+            this.f = cos;
+            float sin = (((float) Math.sin(radians)) * min) + rectF.centerY() + tdbVar.k;
+            this.e = sin;
+            this.g = sin;
+        }
+        this.s = false;
     }
 }

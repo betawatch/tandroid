@@ -1,31 +1,27 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class u1e extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public abstract class u1e {
+    public static final Class a;
+    public static final boolean b;
 
-    public u1e(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    static {
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        b = cls2 != null;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public static boolean a() {
+        return (a == null || b) ? false : true;
     }
 }

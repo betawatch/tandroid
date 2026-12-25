@@ -1,51 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class x6g extends v7g {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ v7g r;
+public final class x6g extends b7g {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x6g(v7g v7gVar, int i, int i2) {
-        super((byte) 3);
-        this.r = v7gVar;
-        this.h = i;
-        this.n = i2;
-    }
-
-    @Override // r1e
-    public final int g() {
-        return this.r.h() + this.h + this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        fxf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // r1e
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override // r1e
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // v7g, java.util.List
-    /* renamed from: l */
-    public final v7g subList(int i, int i2) {
-        fxf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // b7g
+    public final void b(long j, Object obj, Object obj2) {
+        ArrayList arrayList;
+        List list = (List) j8g.g(obj2, j);
+        int size = list.size();
+        List list2 = (List) j8g.g(obj, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof v6g ? new t6g(size) : ((list2 instanceof s7g) && (list2 instanceof g6g)) ? ((g6g) list2).zzg(size) : new ArrayList(size);
+            j8g.i(obj, j, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                j8g.i(obj, j, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof h8g) {
+                h8g h8gVar = (h8g) list2;
+                t6g t6gVar = new t6g(h8gVar.size() + size);
+                t6gVar.addAll(t6gVar.b.size(), h8gVar);
+                j8g.i(obj, j, t6gVar);
+                arrayList = t6gVar;
+            } else if ((list2 instanceof s7g) && (list2 instanceof g6g)) {
+                g6g g6gVar = (g6g) list2;
+                if (!((o4g) g6gVar).a) {
+                    list2 = g6gVar.zzg(list2.size() + size);
+                    j8g.i(obj, j, list2);
+                }
+            }
+            list2 = arrayList;
+        }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        j8g.i(obj, j, list);
     }
 }

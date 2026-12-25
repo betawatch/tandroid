@@ -1,9 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public interface kvb {
-    ovb b(long j);
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-    void f(long j, yx9 yx9Var);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class kvb {
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public aj9 d;
+    public ivb e;
+    public hvb f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public ipb m;
+    public boolean n;
+    public int o;
 }

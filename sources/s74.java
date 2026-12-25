@@ -1,29 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class s74 extends zq {
-    public final /* synthetic */ p94 c;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
 
-    public s74(p94 p94Var) {
-        this.c = p94Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class s74 extends m94 {
+    public final /* synthetic */ n94 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s74(n94 n94Var) {
+        super(n94Var, 1);
+        this.d = n94Var;
     }
 
-    @Override // zq
-    public final int i(int i) {
-        p94 p94Var = this.c;
-        a84 a84Var = p94Var.V;
-        r74 r74Var = p94Var.U;
-        zo9 adapter = p94Var.T.getAdapter();
-        p84 p84Var = p94Var.W;
-        if (adapter == p84Var) {
-            int d = p84Var.d(i);
-            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
-                return r74Var.J;
-            }
-        } else if ((p94Var.h0 && i == 0) || i == a84Var.d || i == a84Var.c || i == a84Var.f || a84Var.r.indexOfKey(i) >= 0 || a84Var.w.indexOfKey(i) >= 0) {
-            return r74Var.J;
+    @Override // m94, lo9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.j0 = false;
         }
-        return 1;
+        super.a(recyclerView, i);
+    }
+
+    @Override // m94, lo9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        n94 n94Var = this.d;
+        p74 p74Var = n94Var.U;
+        n94Var.U(p74Var.H0());
+        super.b(recyclerView, i, i2);
+        n84 n84Var = n94Var.W;
+        if (n84Var == null || n94Var.T.getAdapter() != n84Var) {
+            return;
+        }
+        n84 n84Var2 = n84Var.y.a;
+        if (n84Var2.J.c0.J || n84Var2.I) {
+            return;
+        }
+        if (p74Var.M0() + 20 > n84Var.b()) {
+            m84 m84Var = n84Var.y;
+            Objects.requireNonNull(m84Var);
+            cn.g3(new b24(m84Var, (byte) 11));
+        }
     }
 }

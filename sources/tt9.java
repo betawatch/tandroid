@@ -1,46 +1,28 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.SerializedData;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class tt9 {
-    public static final long[] a;
+public final /* synthetic */ class tt9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yt9 b;
 
-    static {
-        try {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(a.b.getResources().getAssets().open("lottie_meta.bin"));
-            try {
-                int available = bufferedInputStream.available();
-                if (available % 8 != 0) {
-                    throw new IllegalStateException("lottie_meta.bin has invalid size: " + available);
-                }
-                int i = available / 8;
-                long[] jArr = new long[i];
-                SerializedData serializedData = new SerializedData(bufferedInputStream);
-                for (int i2 = 0; i2 < i; i2++) {
-                    jArr[i2] = serializedData.readInt64(true);
-                }
-                bufferedInputStream.close();
-                a = jArr;
-            } catch (Throwable th) {
-                try {
-                    bufferedInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        } catch (IOException e) {
-            w5c.i("Unable to load lottie_meta.bin", e);
-        } catch (RuntimeException e2) {
-            if (g41.a) {
-                tk4.e("Unable to load lottie_meta.bin", e2);
-            }
-            throw e2;
+    public /* synthetic */ tt9(yt9 yt9Var, byte b) {
+        this.a = b;
+        this.b = yt9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yt9 yt9Var = this.b;
+        switch (b) {
+            case 0:
+                yt9Var.U0();
+                break;
+            default:
+                yt9Var.g2.O(true);
+                cn.h3(new tt9(yt9Var, (byte) 0), 150L);
+                break;
         }
     }
 }

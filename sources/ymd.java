@@ -1,41 +1,96 @@
 // default package
 
-import java.io.BufferedOutputStream;
+import android.os.SystemClock;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ymd extends BufferedOutputStream {
-    public final void a(xmd xmdVar) {
-        byte[] bArr;
-        write((xmdVar.a ? 128 : 0) | (xmdVar.b ? 64 : 0) | (xmdVar.c ? 32 : 0) | (xmdVar.d ? 16 : 0) | (xmdVar.e & 15));
-        byte[] bArr2 = xmdVar.g;
-        int length = bArr2 == null ? 0 : bArr2.length;
-        write(length <= 125 ? length | 128 : length <= 65535 ? j38.c4 : 255);
-        byte[] bArr3 = xmdVar.g;
-        int length2 = bArr3 == null ? 0 : bArr3.length;
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & j38.d4), (byte) (length2 & j38.d4)};
-            } else {
-                bArr = new byte[8];
-                for (int i = 7; i >= 0; i--) {
-                    bArr[i] = (byte) (length2 & j38.d4);
-                    length2 >>>= 8;
-                }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class ymd {
+    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public boolean j;
+    public int l;
+    public long f = -4611686018427387904L;
+    public long g = -4611686018427387904L;
+    public long h = -4611686018427387904L;
+    public final long[] k = new long[10];
+
+    public ymd(JSONObject jSONObject) {
+        boolean z = false;
+        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
+        this.a = z2;
+        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
+        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
+            z = true;
+        }
+        this.c = z;
+    }
+
+    public final synchronized boolean a(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z) {
+            long[] jArr = this.k;
+            int i = this.l;
+            if (elapsedRealtime - jArr[i] >= 1000) {
+                jArr[i] = elapsedRealtime;
+                this.l = (i + 1) % jArr.length;
+                return true;
             }
-            write(bArr);
         }
-        byte[] bArr4 = new byte[4];
-        du7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = xmdVar.g;
-        if (bArr5 == null) {
-            return;
+        return false;
+    }
+
+    public final boolean b(long j) {
+        return this.e < this.d && j - this.f <= 10000;
+    }
+
+    public final synchronized boolean c(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!z || !b(elapsedRealtime)) {
+            return false;
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i2 = 0; i2 < bArr5.length; i2++) {
-            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & j38.d4);
+        this.e = this.d;
+        return true;
+    }
+
+    public final synchronized boolean d(String str, boolean z, boolean z2) {
+        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
+            return false;
         }
-        write(bArr6);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z2 && b(elapsedRealtime)) {
+            this.e = this.d;
+            this.h = -4611686018427387904L;
+            this.j = true;
+        } else {
+            if (!this.b || z || elapsedRealtime - this.g < 1000) {
+                return false;
+            }
+            this.g = elapsedRealtime;
+        }
+        this.i = true;
+        return true;
+    }
+
+    public final synchronized boolean e(String str, boolean z) {
+        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (b(elapsedRealtime)) {
+            this.e = this.d;
+        } else if (elapsedRealtime - this.h > 10000) {
+            return false;
+        }
+        this.h = -4611686018427387904L;
+        this.j = true;
+        this.i = true;
+        return true;
     }
 }

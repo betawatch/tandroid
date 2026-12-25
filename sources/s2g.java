@@ -1,36 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class s2g extends h7g {
-    private static final s2g zzb;
-    private int zzd;
-    private ovf zze;
+import java.util.concurrent.Executor;
 
-    static {
-        s2g s2gVar = new s2g();
-        zzb = s2gVar;
-        h7g.e(s2g.class, s2gVar);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class s2g {
+    public static final s2g d = new s2g();
+    public final Runnable a;
+    public final Executor b;
+    public s2g c;
+
+    public s2g() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new e9g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new s2g();
-        }
-        if (i2 == 4) {
-            return new i1g(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public s2g(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

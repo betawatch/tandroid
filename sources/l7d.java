@@ -1,23 +1,53 @@
 // default package
 
-import android.content.Context;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class l7d extends k59 {
-    public final /* synthetic */ r7d c0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class l7d implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l7d(r7d r7dVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.c0 = r7dVar;
+    public /* synthetic */ l7d(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
     }
 
-    @Override // k59
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        r7d r7dVar = this.c0;
-        r7dVar.c0.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], r7dVar.c0.getMeasuredWidth()};
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
+                break;
+            case 1:
+                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
+                break;
+            case 2:
+                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
+                break;
+            case 3:
+                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
+                break;
+            case 4:
+                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
+                break;
+            case 5:
+                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
+                break;
+            case 6:
+                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
+                break;
+            case 7:
+                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                break;
+            default:
+                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                break;
+        }
     }
 }

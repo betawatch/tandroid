@@ -1,15 +1,15 @@
 // default package
 
-import android.app.AlertDialog;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class yvd extends vsf {
-    public final /* synthetic */ AlertDialog a;
-    public final /* synthetic */ l3b b;
+public final class yvd implements yp {
+    public final boolean equals(Object obj) {
+        return obj instanceof yvd;
+    }
 
-    public yvd(l3b l3bVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = l3bVar;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{yvd.class});
     }
 }

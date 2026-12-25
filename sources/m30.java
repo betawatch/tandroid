@@ -9,9 +9,9 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m30 implements o9c {
+public final /* synthetic */ class m30 implements g8c {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -20,12 +20,12 @@ public final /* synthetic */ class m30 implements o9c {
         this.b = obj;
     }
 
-    @Override // o9c
+    @Override // g8c
     public final void a(float f) {
         byte b = this.a;
     }
 
-    @Override // o9c
+    @Override // g8c
     public final void b() {
         byte b = this.a;
         Object obj = this.b;
@@ -34,65 +34,65 @@ public final /* synthetic */ class m30 implements o9c {
                 ((a50) obj).A0();
                 break;
             case 1:
-                rl3 rl3Var = ((da1) obj).d0;
-                if (rl3Var != null) {
-                    rl3Var.o0(l8c.v0(null, l8c.b5, false));
+                pl3 pl3Var = ((ba1) obj).d0;
+                if (pl3Var != null) {
+                    pl3Var.o0(d7c.v0(null, d7c.b5, false));
                     break;
                 }
                 break;
             case 2:
-                ((yx1) obj).Eb();
+                ((wx1) obj).Fb();
                 break;
             case 3:
-                ((h82) obj).e0();
+                ((f82) obj).e0();
                 break;
             case 4:
-                ((rh2) obj).h.f();
+                ((ph2) obj).h.f();
                 break;
             case 5:
                 q qVar = (q) obj;
                 t7 t7Var = qVar.M;
-                t7Var.setIconColor(l8c.u0(l8c.A6, qVar.h0));
-                l8c.B1(l8c.u0(l8c.C5, qVar.h0), t7Var.getBackground());
-                t7Var.O(l8c.u0(l8c.y8, qVar.h0), false);
-                t7Var.O(l8c.u0(l8c.z8, qVar.h0), true);
-                t7Var.I(l8c.u0(l8c.A8, qVar.h0));
+                t7Var.setIconColor(d7c.u0(d7c.A6, qVar.h0));
+                d7c.B1(d7c.u0(d7c.C5, qVar.h0), t7Var.getBackground());
+                t7Var.O(d7c.u0(d7c.y8, qVar.h0), false);
+                t7Var.O(d7c.u0(d7c.z8, qVar.h0), true);
+                t7Var.I(d7c.u0(d7c.A8, qVar.h0));
                 break;
             case 6:
-                gq3 gq3Var = (gq3) obj;
-                np3 np3Var = gq3Var.G0;
-                if (np3Var != null) {
-                    s6 actionMode = np3Var.getActionMode();
+                eq3 eq3Var = (eq3) obj;
+                lp3 lp3Var = eq3Var.G0;
+                if (lp3Var != null) {
+                    s6 actionMode = lp3Var.getActionMode();
                     if (actionMode != null) {
-                        n9c.h(l8c.q8, gq3Var.getResourceProvider(), actionMode);
+                        f8c.h(d7c.q8, eq3Var.getResourceProvider(), actionMode);
                     }
-                    t7 speedItem = gq3Var.G0.getSpeedItem();
+                    t7 speedItem = eq3Var.G0.getSpeedItem();
                     if (speedItem != null) {
-                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(gq3Var.getThemedColor(l8c.s8), PorterDuff.Mode.SRC_IN));
+                        speedItem.getIconView().setColorFilter(new PorterDuffColorFilter(eq3Var.getThemedColor(d7c.s8), PorterDuff.Mode.SRC_IN));
                         break;
                     }
                 }
                 break;
             case 7:
-                ((hd5) obj).F0();
+                ((ed5) obj).F0();
                 break;
             case 8:
-                ((w46) obj).h0(true);
+                ((t46) obj).h0(true);
                 break;
             case 9:
-                ((ev6) obj).g2();
+                ((bv6) obj).g2();
                 break;
             case 10:
-                ((qx6) obj).k0();
+                ((nx6) obj).k0();
                 break;
             case 11:
-                ((qk7) obj).j0();
+                ((bk7) obj).j0();
                 break;
             case 12:
-                ((dl8) obj).R0();
+                ((ck8) obj).R0();
                 break;
             case 13:
-                ((wz8) obj).D0();
+                ((xy8) obj).D0();
                 break;
             case 14:
                 ((PremiumPreviewFragment) obj).H0();
@@ -102,12 +102,12 @@ public final /* synthetic */ class m30 implements o9c {
                 ((ProfileActivity) obj).d4();
                 break;
             case 16:
-                ((gm9) obj).b.f();
+                ((gl9) obj).b.f();
                 break;
             case 17:
-                pfa pfaVar = ((np3) obj).D0;
-                if (pfaVar != null) {
-                    pfaVar.setTextColor(l8c.v0(null, l8c.s8, false));
+                pea peaVar = ((lp3) obj).D0;
+                if (peaVar != null) {
+                    peaVar.setTextColor(d7c.v0(null, d7c.s8, false));
                     break;
                 }
                 break;
@@ -115,10 +115,10 @@ public final /* synthetic */ class m30 implements o9c {
                 ((Runnable) obj).run();
                 break;
             case 19:
-                ((llb) obj).A0();
+                ((mkb) obj).A0();
                 break;
             case 20:
-                ((iob) obj).N0(false);
+                ((jnb) obj).N0(false);
                 break;
             case 21:
                 ThemeActivity themeActivity = (ThemeActivity) obj;
@@ -126,43 +126,43 @@ public final /* synthetic */ class m30 implements o9c {
                     View childAt = themeActivity.b.getChildAt(i);
                     if (childAt instanceof qt) {
                         ((qt) childAt).getAdapter().f();
-                    } else if (childAt instanceof hk8) {
-                        ((hk8) childAt).updateColors();
+                    } else if (childAt instanceof fj8) {
+                        ((fj8) childAt).updateColors();
                     }
                 }
                 for (int i2 = 0; i2 < themeActivity.b.getCachedChildCount(); i2++) {
                     View S = themeActivity.b.S(i2);
                     if (S instanceof qt) {
                         ((qt) S).getAdapter().f();
-                    } else if (S instanceof hk8) {
-                        ((hk8) S).updateColors();
+                    } else if (S instanceof fj8) {
+                        ((fj8) S).updateColors();
                     }
                 }
                 for (int i3 = 0; i3 < themeActivity.b.getHiddenChildCount(); i3++) {
                     View Z = themeActivity.b.Z(i3);
                     if (Z instanceof qt) {
                         ((qt) Z).getAdapter().f();
-                    } else if (Z instanceof hk8) {
-                        ((hk8) Z).updateColors();
+                    } else if (Z instanceof fj8) {
+                        ((fj8) Z).updateColors();
                     }
                 }
                 for (int i4 = 0; i4 < themeActivity.b.getAttachedScrapChildCount(); i4++) {
                     View R = themeActivity.b.R(i4);
                     if (R instanceof qt) {
                         ((qt) R).getAdapter().f();
-                    } else if (R instanceof hk8) {
-                        ((hk8) R).updateColors();
+                    } else if (R instanceof fj8) {
+                        ((fj8) R).updateColors();
                     }
                 }
                 break;
             case 22:
-                ((hbc) obj).a1();
+                ((y9c) obj).a1();
                 break;
             case 23:
-                ((aic) obj).g0();
+                ((qgc) obj).g0();
                 break;
             default:
-                ((jrc) obj).d();
+                ((aqc) obj).d();
                 break;
         }
     }

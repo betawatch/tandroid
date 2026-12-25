@@ -1,367 +1,44 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.TextPaint;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class qw3 implements fa6 {
+    public static final qw3 a = new qw3();
+    public static final u29 b = new u29("kotlin.Double", t29.c);
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class qw3 extends ji0 {
-    @Override // ji0
-    public final void K() {
-        if (ji0.F1) {
-            ArrayList arrayList = this.d;
-            int i = 0;
-            if (((uh6) arrayList.get(0)).n) {
-                super.K();
-                return;
-            }
-            int size = arrayList.size();
-            long j = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                uh6 uh6Var = (uh6) obj;
-                if (uh6Var.n) {
-                    long j2 = uh6Var.a.e;
-                    if (j2 > j) {
-                        j = j2;
-                    }
-                }
-            }
-            if (arrayList.size() > 1) {
-                j = (long) (j * ((pw3) this.l0).l[1]);
-            }
-            if (j > 0) {
-                float f = j;
-                if (f != this.p0) {
-                    this.p0 = f;
-                    Animator animator = this.h0;
-                    if (animator != null) {
-                        animator.cancel();
-                    }
-                    ValueAnimator e = ji0.e(this.n0, this.p0, new xg0(this, (byte) 4));
-                    this.h0 = e;
-                    e.start();
-                }
-            }
+    @Override // fa6
+    public final void b(u50 u50Var, Object obj) {
+        double doubleValue = ((Number) obj).doubleValue();
+        an1 an1Var = (an1) ((l61) u50Var.b).c;
+        if (u50Var.a) {
+            u50Var.k(String.valueOf(doubleValue));
+        } else {
+            an1Var.c(String.valueOf(doubleValue));
+        }
+        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
+            throw new u96("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) pef.b(-1, an1Var.toString())));
         }
     }
 
-    @Override // ji0
-    public final xn1 f(long j, int i, long j2) {
-        float[] fArr = ((pw3) this.l0).l;
-        float f = 1.0f;
-        if (fArr.length >= 2) {
-            f = fArr[fArr[0] == 1.0f ? (char) 1 : (char) 0];
-        }
-        return new xn1(j, j2, this.T0, f, i, this.R, this.S);
-    }
-
-    @Override // ji0
-    public final uh6 h(tn1 tn1Var) {
-        return new uh6(tn1Var, false, this.a1);
-    }
-
-    @Override // ji0
-    public final void n(Canvas canvas) {
-        boolean z;
-        int i;
-        ArrayList arrayList;
-        int i2;
-        int i3;
-        ArrayList arrayList2;
-        int i4;
-        float f;
-        int measuredHeight = getMeasuredHeight();
-        int i5 = ji0.u1;
-        int i6 = measuredHeight - i5;
-        int measuredHeight2 = (getMeasuredHeight() - this.F0) - i5;
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.l0 != null) {
-            int i7 = 0;
-            while (i7 < size) {
-                uh6 uh6Var = (uh6) arrayList3.get(i7);
-                boolean z2 = uh6Var.n;
-                float[] fArr = uh6Var.l;
-                Paint paint = uh6Var.b;
-                float f2 = 0.0f;
-                if (z2 || uh6Var.o != 0.0f) {
-                    uh6Var.e.reset();
-                    int length = ((pw3) this.l0).b.length;
-                    long[] jArr = uh6Var.a.a;
-                    uh6Var.f.reset();
-                    int i8 = 0;
-                    int i9 = 0;
-                    while (true) {
-                        z = ji0.E1;
-                        if (i8 >= length) {
-                            break;
-                        }
-                        float f3 = f2;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i8];
-                        if (j < 0) {
-                            i3 = i6;
-                            arrayList2 = arrayList3;
-                            i4 = measuredHeight2;
-                        } else {
-                            pw3 pw3Var = (pw3) this.l0;
-                            i3 = i6;
-                            float f4 = this.G0 * pw3Var.b[i8];
-                            if (ji0.F1) {
-                                arrayList2 = arrayList3;
-                                f = this.n0;
-                                i4 = measuredHeight2;
-                            } else {
-                                arrayList2 = arrayList3;
-                                i4 = measuredHeight2;
-                                f = pw3Var.e;
-                            }
-                            float f5 = (1.0f - ((j * pw3Var.l[i7]) / f)) * (i3 - i4);
-                            if (z) {
-                                int i10 = i9 + 1;
-                                if (i9 == 0) {
-                                    fArr[i9] = f4;
-                                    i9 += 2;
-                                    fArr[i10] = f5;
-                                } else {
-                                    fArr[i9] = f4;
-                                    fArr[i10] = f5;
-                                    int i11 = i9 + 3;
-                                    fArr[i9 + 2] = f4;
-                                    i9 += 4;
-                                    fArr[i11] = f5;
-                                }
-                            } else {
-                                Path path = uh6Var.e;
-                                if (i8 == 0) {
-                                    path.moveTo(f4, f5);
-                                } else {
-                                    path.lineTo(f4, f5);
-                                }
-                            }
-                        }
-                        i8++;
-                        f2 = f3;
-                        jArr = jArr2;
-                        i6 = i3;
-                        arrayList3 = arrayList2;
-                        measuredHeight2 = i4;
-                    }
-                    i = i6;
-                    arrayList = arrayList3;
-                    i2 = measuredHeight2;
-                    float f6 = f2;
-                    uh6Var.j = i9;
-                    if (uh6Var.n || uh6Var.o != f6) {
-                        paint.setAlpha((int) (uh6Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, uh6Var.j, paint);
-                        } else {
-                            canvas.drawPath(uh6Var.e, paint);
-                        }
-                    }
-                } else {
-                    i = i6;
-                    arrayList = arrayList3;
-                    i2 = measuredHeight2;
-                }
-                i7++;
-                i6 = i;
-                arrayList3 = arrayList;
-                measuredHeight2 = i2;
+    @Override // fa6
+    public final Object c(l7g l7gVar) {
+        rlc rlcVar = (rlc) l7gVar.d;
+        String k = rlcVar.k();
+        try {
+            double parseDouble = Double.parseDouble(k);
+            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
+                return Double.valueOf(parseDouble);
             }
+            rlc.m(rlcVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
+            throw null;
+        } catch (IllegalArgumentException unused) {
+            rlc.m(rlcVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
+            throw null;
         }
     }
 
-    @Override // ji0
-    public final void o(Canvas canvas) {
-        int i = this.w0;
-        if (i < 0 || !this.y0) {
-            return;
-        }
-        int i2 = (int) (this.r * this.z0);
-        float f = this.J0;
-        ao1 ao1Var = this.k0;
-        float f2 = ao1Var.l;
-        float f3 = ao1Var.k;
-        float f4 = f / (f2 - f3);
-        float f5 = (((pw3) this.l0).b[i] * f4) - ((f3 * f4) - ji0.o1);
-        Paint paint = this.Q;
-        paint.setAlpha(i2);
-        canvas.drawLine(f5, 0.0f, f5, this.L0.bottom, paint);
-        ArrayList arrayList = this.d;
-        this.q0 = arrayList.size();
-        int i3 = 0;
-        while (true) {
-            this.r0 = i3;
-            int i4 = this.r0;
-            if (i4 >= this.q0) {
-                return;
-            }
-            uh6 uh6Var = (uh6) arrayList.get(i4);
-            boolean z = uh6Var.n;
-            Paint paint2 = uh6Var.d;
-            if (z || uh6Var.o != 0.0f) {
-                float f6 = uh6Var.a.a[this.w0] * ((pw3) this.l0).l[this.r0];
-                float f7 = this.x;
-                float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - ji0.r1));
-                paint2.setAlpha((int) (uh6Var.o * 255.0f * this.z0));
-                int i5 = (int) (uh6Var.o * 255.0f * this.z0);
-                Paint paint3 = this.W;
-                paint3.setAlpha(i5);
-                canvas.drawPoint(f5, measuredHeight, paint2);
-                canvas.drawPoint(f5, measuredHeight, paint3);
-            }
-            i3 = this.r0 + 1;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x004b  */
-    @Override // ji0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void p(Canvas canvas, xn1 xn1Var) {
-        float f;
-        byte b;
-        int i;
-        int i2;
-        TextPaint textPaint;
-        int i3;
-        int i4;
-        xn1 xn1Var2 = xn1Var;
-        long[] jArr = xn1Var2.a;
-        CharSequence[] charSequenceArr = xn1Var2.c;
-        int length = jArr.length;
-        int i5 = 0;
-        float f2 = 1.0f;
-        int i6 = ((pw3) this.l0).l[0] == 1.0f ? 1 : 0;
-        int i7 = (i6 + 1) % 2;
-        if (length > 2) {
-            float f3 = (jArr[1] - jArr[0]) / (this.w - this.x);
-            if (f3 < 0.1d) {
-                f = f3 / 0.1f;
-                b = this.C0;
-                if (b != 2) {
-                    f2 = 1.0f - this.D0.f;
-                } else if (b == 1) {
-                    f2 = this.D0.f;
-                } else if (b == 3) {
-                    f2 = this.D0.f;
-                }
-                float f4 = f2;
-                this.P.setAlpha((int) (xn1Var2.f * 0.1f * f4));
-                int measuredHeight = getMeasuredHeight() - this.s;
-                int i8 = ji0.r1;
-                int i9 = measuredHeight - i8;
-                TextPaint textPaint2 = this.R;
-                int textSize = (int) (i8 - textPaint2.getTextSize());
-                while (i5 < length) {
-                    float measuredHeight2 = getMeasuredHeight() - this.s;
-                    int i10 = i7;
-                    float f5 = xn1Var2.a[i5];
-                    float f6 = this.x;
-                    int i11 = (int) (measuredHeight2 - (((f5 - f6) / (this.w - f6)) * i9));
-                    CharSequence[] charSequenceArr2 = xn1Var2.b;
-                    ArrayList arrayList = this.d;
-                    if (charSequenceArr2 == null || arrayList.size() <= 0) {
-                        i = i9;
-                        i2 = textSize;
-                        textPaint = textPaint2;
-                        i3 = i10;
-                    } else {
-                        if (charSequenceArr == null || arrayList.size() < 2) {
-                            i4 = i10;
-                            textPaint2.setColor(l8c.u0(l8c.Hj, this.a1));
-                            textPaint2.setAlpha((int) xyb.C(xn1Var2.f, this.f, f4, f));
-                        } else {
-                            i4 = i10;
-                            textPaint2.setColor(((uh6) arrayList.get(i4)).m);
-                            textPaint2.setAlpha((int) xyb.C(xn1Var2.f, ((uh6) arrayList.get(i4)).o, f4, f));
-                        }
-                        i3 = i4;
-                        i2 = textSize;
-                        i = i9;
-                        xn1Var2.a(canvas, 0, i5, ji0.o1, i11 - textSize, textPaint2);
-                        textPaint = textPaint2;
-                    }
-                    if (charSequenceArr != null && arrayList.size() > 1) {
-                        int i12 = ((uh6) arrayList.get(i6)).m;
-                        TextPaint textPaint3 = this.S;
-                        textPaint3.setColor(i12);
-                        textPaint3.setAlpha((int) xyb.C(xn1Var2.f, ((uh6) arrayList.get(i6)).o, f4, f));
-                        xn1Var2.a(canvas, 1, i5, getMeasuredWidth() - ji0.o1, i11 - i2, textPaint3);
-                    }
-                    i5++;
-                    xn1Var2 = xn1Var;
-                    i9 = i;
-                    i7 = i3;
-                    textSize = i2;
-                    textPaint2 = textPaint;
-                }
-            }
-        }
-        f = 1.0f;
-        b = this.C0;
-        if (b != 2) {
-        }
-        float f42 = f2;
-        this.P.setAlpha((int) (xn1Var2.f * 0.1f * f42));
-        int measuredHeight3 = getMeasuredHeight() - this.s;
-        int i82 = ji0.r1;
-        int i92 = measuredHeight3 - i82;
-        TextPaint textPaint22 = this.R;
-        int textSize2 = (int) (i82 - textPaint22.getTextSize());
-        while (i5 < length) {
-        }
-    }
-
-    @Override // ji0
-    public final long r(int i, int i2) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        long j = 0;
-        for (int i3 = 0; i3 < size; i3++) {
-            long t = ((uh6) arrayList.get(i3)).n ? (long) (((tn1) ((pw3) this.l0).d.get(i3)).b.t(i, i2) * ((pw3) this.l0).l[i3]) : 0L;
-            if (t > j) {
-                j = t;
-            }
-        }
-        return j;
-    }
-
-    @Override // ji0
-    public final long s(int i, int i2) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        long j = Long.MAX_VALUE;
-        for (int i3 = 0; i3 < size; i3++) {
-            long v = ((uh6) arrayList.get(i3)).n ? (int) (((tn1) ((pw3) this.l0).d.get(i3)).b.v(i, i2) * ((pw3) this.l0).l[i3]) : 2147483647L;
-            if (v < j) {
-                j = v;
-            }
-        }
-        return j;
-    }
-
-    @Override // ji0
-    public final void t() {
-        this.T0 = true;
-        super.t();
+    @Override // fa6
+    public final fqa d() {
+        return b;
     }
 }

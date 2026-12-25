@@ -1,70 +1,216 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.Color;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class x5c extends ReplacementSpan {
-    public ImageReceiver a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class x5c extends c4 {
+    public static final Parcelable.Creator<x5c> CREATOR = new yge(6);
+    public float a;
     public int b;
     public int c;
-    public final boolean d;
-    public final int e;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public String r;
+    public int s;
+    public int w;
+    public String x;
+    public JSONObject y;
 
-    public x5c(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
+    public x5c(float f, int i, int i2, int i3, int i4, int i5, int i6, int i7, String str, int i8, int i9, String str2) {
+        this.a = f;
         this.b = i;
         this.c = i2;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.N0 = true;
-        imageReceiver.e0(bitmap);
-        imageReceiver.r1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
+        this.d = i3;
         this.e = i4;
-        this.d = true;
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = this.b;
-        int i7 = this.c;
-        ImageReceiver imageReceiver = this.a;
-        canvas.save();
-        if (this.d) {
-            imageReceiver.h0((int) f, i4 - (i7 - this.e), i6, i7);
-        } else {
-            imageReceiver.h0((int) f, j19.h(yz6.y(4.0f, i5, i3), i7, 2, i3), i6, i7);
+        this.f = i5;
+        this.h = i6;
+        this.n = i7;
+        this.r = str;
+        this.s = i8;
+        this.w = i9;
+        this.x = str2;
+        if (str2 == null) {
+            this.y = null;
+            return;
         }
-        imageReceiver.g(canvas);
-        canvas.restore();
+        try {
+            this.y = new JSONObject(this.x);
+        } catch (JSONException unused) {
+            this.y = null;
+            this.x = null;
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3 = this.c;
-        if (fontMetricsInt != null) {
-            if (this.d) {
-                int i4 = this.e;
-                int i5 = -(i3 - i4);
-                fontMetricsInt.ascent = i5;
-                fontMetricsInt.top = i5;
-                fontMetricsInt.descent = i4;
-                fontMetricsInt.bottom = i4;
-            } else {
-                int M = ((-i3) / 2) - cn.M(4.0f);
-                fontMetricsInt.ascent = M;
-                fontMetricsInt.top = M;
-                int M2 = (i3 - (i3 / 2)) - cn.M(4.0f);
-                fontMetricsInt.descent = M2;
-                fontMetricsInt.bottom = M2;
+    public static final int d(String str) {
+        if (str != null && str.length() == 9 && str.charAt(0) == '#') {
+            try {
+                return Color.argb(Integer.parseInt(str.substring(7, 9), 16), Integer.parseInt(str.substring(1, 3), 16), Integer.parseInt(str.substring(3, 5), 16), Integer.parseInt(str.substring(5, 7), 16));
+            } catch (NumberFormatException unused) {
             }
         }
-        return this.b;
+        return 0;
+    }
+
+    public static final String e(int i) {
+        return String.format("#%02X%02X%02X%02X", Integer.valueOf(Color.red(i)), Integer.valueOf(Color.green(i)), Integer.valueOf(Color.blue(i)), Integer.valueOf(Color.alpha(i)));
+    }
+
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("fontScale", this.a);
+            int i = this.b;
+            if (i != 0) {
+                jSONObject.put("foregroundColor", e(i));
+            }
+            int i2 = this.c;
+            if (i2 != 0) {
+                jSONObject.put("backgroundColor", e(i2));
+            }
+            int i3 = this.d;
+            if (i3 == 0) {
+                jSONObject.put("edgeType", "NONE");
+            } else if (i3 == 1) {
+                jSONObject.put("edgeType", "OUTLINE");
+            } else if (i3 == 2) {
+                jSONObject.put("edgeType", "DROP_SHADOW");
+            } else if (i3 == 3) {
+                jSONObject.put("edgeType", "RAISED");
+            } else if (i3 == 4) {
+                jSONObject.put("edgeType", "DEPRESSED");
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                jSONObject.put("edgeColor", e(i4));
+            }
+            int i5 = this.f;
+            if (i5 == 0) {
+                jSONObject.put("windowType", "NONE");
+            } else if (i5 == 1) {
+                jSONObject.put("windowType", "NORMAL");
+            } else if (i5 == 2) {
+                jSONObject.put("windowType", "ROUNDED_CORNERS");
+            }
+            int i6 = this.h;
+            if (i6 != 0) {
+                jSONObject.put("windowColor", e(i6));
+            }
+            if (this.f == 2) {
+                jSONObject.put("windowRoundedCornerRadius", this.n);
+            }
+            String str = this.r;
+            if (str != null) {
+                jSONObject.put("fontFamily", str);
+            }
+            switch (this.s) {
+                case 0:
+                    jSONObject.put("fontGenericFamily", "SANS_SERIF");
+                    break;
+                case 1:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SANS_SERIF");
+                    break;
+                case 2:
+                    jSONObject.put("fontGenericFamily", "SERIF");
+                    break;
+                case 3:
+                    jSONObject.put("fontGenericFamily", "MONOSPACED_SERIF");
+                    break;
+                case 4:
+                    jSONObject.put("fontGenericFamily", "CASUAL");
+                    break;
+                case 5:
+                    jSONObject.put("fontGenericFamily", "CURSIVE");
+                    break;
+                case 6:
+                    jSONObject.put("fontGenericFamily", "SMALL_CAPITALS");
+                    break;
+            }
+            int i7 = this.w;
+            if (i7 == 0) {
+                jSONObject.put("fontStyle", "NORMAL");
+            } else if (i7 == 1) {
+                jSONObject.put("fontStyle", "BOLD");
+            } else if (i7 == 2) {
+                jSONObject.put("fontStyle", "ITALIC");
+            } else if (i7 == 3) {
+                jSONObject.put("fontStyle", "BOLD_ITALIC");
+            }
+            JSONObject jSONObject2 = this.y;
+            if (jSONObject2 != null) {
+                jSONObject.put("customData", jSONObject2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof x5c)) {
+            return false;
+        }
+        x5c x5cVar = (x5c) obj;
+        JSONObject jSONObject = this.y;
+        boolean z = jSONObject == null;
+        JSONObject jSONObject2 = x5cVar.y;
+        if (z != (jSONObject2 == null)) {
+            return false;
+        }
+        return (jSONObject == null || jSONObject2 == null || y96.a(jSONObject, jSONObject2)) && this.a == x5cVar.a && this.b == x5cVar.b && this.c == x5cVar.c && this.d == x5cVar.d && this.e == x5cVar.e && this.f == x5cVar.f && this.h == x5cVar.h && this.n == x5cVar.n && tg1.d(this.r, x5cVar.r) && this.s == x5cVar.s && this.w == x5cVar.w;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Integer.valueOf(this.h), Integer.valueOf(this.n), this.r, Integer.valueOf(this.s), Integer.valueOf(this.w), String.valueOf(this.y)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.y;
+        this.x = jSONObject == null ? null : jSONObject.toString();
+        int r = nlf.r(parcel, 20293);
+        float f = this.a;
+        nlf.q(parcel, 2, 4);
+        parcel.writeFloat(f);
+        int i2 = this.b;
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        int i3 = this.c;
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(i3);
+        int i4 = this.d;
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(i4);
+        int i5 = this.e;
+        nlf.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        int i6 = this.f;
+        nlf.q(parcel, 7, 4);
+        parcel.writeInt(i6);
+        int i7 = this.h;
+        nlf.q(parcel, 8, 4);
+        parcel.writeInt(i7);
+        int i8 = this.n;
+        nlf.q(parcel, 9, 4);
+        parcel.writeInt(i8);
+        nlf.l(parcel, 10, this.r);
+        int i9 = this.s;
+        nlf.q(parcel, 11, 4);
+        parcel.writeInt(i9);
+        int i10 = this.w;
+        nlf.q(parcel, 12, 4);
+        parcel.writeInt(i10);
+        nlf.l(parcel, 13, this.x);
+        nlf.s(parcel, r);
     }
 }

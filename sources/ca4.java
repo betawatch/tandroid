@@ -1,158 +1,78 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ca4 extends FrameLayout {
-    public final h8c a;
-    public final TextView b;
-    public final RadialProgressView c;
-    public final yj9 d;
-    public boolean e;
-    public int f;
+public final class ca4 extends ptc {
+    public final /* synthetic */ byte q3;
 
-    public ca4(Context context, h8c h8cVar) {
-        super(context);
-        this.a = h8cVar;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, mgf.c(-2.0f, -2));
-        this.c = radialProgressView;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setPadding(cn.M(20.0f), 0, cn.M(20.0f), 0);
-        linearLayout.setGravity(1);
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        linearLayout.setOrientation(1);
-        yj9 yj9Var = new yj9(context);
-        this.d = yj9Var;
-        yj9Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        yj9Var.setImportantForAccessibility(2);
-        yj9Var.setVisibility(8);
-        linearLayout.addView(yj9Var, mgf.t(j38.f2, j38.f2, 17, 0, 0, 0, 20));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        n9c.X(textView, l8c.W6, h8cVar);
-        dg9.q(textView, 1, null, 2131747733);
-        linearLayout.addView(textView, mgf.r(-2, -2, 17));
-        addView(linearLayout, mgf.c(-2.0f, -2));
-        cn.X3(textView, false, 2.0f, true, false);
-        cn.X3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new x72((byte) 7));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ca4(Context context, int i, int i2, boolean z, vwc vwcVar, axc axcVar, bxc bxcVar, z6c z6cVar, int i3, int i4) {
+        super(context, i, i2, z, vwcVar, axcVar, bxcVar, z6cVar, i3, i4);
+        this.q3 = (byte) 4;
     }
 
-    public final void a(int i, int i2, int i3) {
-        int i4 = i != 0 ? 0 : 8;
-        yj9 yj9Var = this.d;
-        yj9Var.setVisibility(i4);
-        if (i != 0) {
-            yj9Var.f(i, i2, i3, null);
-            yj9Var.d();
-        }
-    }
-
-    public final void b() {
-        cn.X3(this.b, false, 0.9f, true, true);
-        cn.X3(this.c, true, 1.0f, true, true);
-    }
-
-    public final void c() {
-        cn.X3(this.b, true, 0.9f, true, true);
-        cn.X3(this.c, false, 1.0f, true, true);
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        int paddingTop;
-        this.e = true;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        int childCount = getChildCount();
-        for (int i7 = 0; i7 < childCount; i7++) {
-            View childAt = getChildAt(i7);
-            if (childAt.getVisibility() != 8) {
-                int measuredWidth = (i5 - childAt.getMeasuredWidth()) / 2;
-                int i8 = this.f;
-                if (i8 == 2) {
-                    measuredHeight = (cn.M(100.0f) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else if (i8 == 1) {
-                    measuredHeight = ((i6 / 2) - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
-                } else {
-                    measuredHeight = (i6 - childAt.getMeasuredHeight()) / 2;
-                    paddingTop = getPaddingTop();
+    @Override // un9
+    public final boolean C1(View view) {
+        switch (this.q3) {
+            case 4:
+                if (view instanceof amc) {
+                    amc amcVar = (amc) view;
+                    if (amcVar.N > 0.0f || amcVar.Q.d()) {
+                        return false;
+                    }
                 }
-                int i9 = paddingTop + measuredHeight;
-                childAt.layout(measuredWidth, i9, childAt.getMeasuredWidth() + measuredWidth, childAt.getMeasuredHeight() + i9);
-            }
-        }
-        this.e = false;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.e) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setProgressBarColor(int i) {
-        RadialProgressView radialProgressView = this.c;
-        if (j19.B(radialProgressView)) {
-            radialProgressView.setProgressColor(i);
+                return true;
+            default:
+                return super.C1(view);
         }
     }
 
-    public void setShowAtCenter(boolean z) {
-        this.f = z ? 1 : 0;
-    }
-
-    public void setShowAtTop(boolean z) {
-        this.f = z ? 2 : 0;
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        n9c.q(textView);
-        textView.setTextColor(i);
-    }
-
-    public void setTextSize(int i) {
-        this.b.setTextSize(1, i);
-    }
-
-    public void setTopImage(int i) {
-        TextView textView = this.b;
-        if (i == 0) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-            return;
+    @Override // un9
+    public final Integer d1(int i) {
+        switch (this.q3) {
+            case 0:
+                yrc G = this.j3.G(i);
+                if (G != null && G.d == 2) {
+                    break;
+                } else {
+                    break;
+                }
+                break;
         }
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        if (mutate != null) {
-            n9c.x(this, mutate, l8c.W6, this.a, PorterDuff.Mode.MULTIPLY);
+        return super.d1(i);
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.q3) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cn.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
-        textView.setCompoundDrawablePadding(cn.M(1.0f));
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ca4(Context context, int i, int i2, boolean z, vwc vwcVar, axc axcVar, bxc bxcVar, z6c z6cVar, byte b) {
+        super(context, i, i2, z, vwcVar, axcVar, bxcVar, z6cVar);
+        this.q3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ca4(e eVar, vwc vwcVar, axc axcVar, bxc bxcVar) {
+        super(eVar, vwcVar, axcVar, bxcVar);
+        this.q3 = (byte) 0;
     }
 }

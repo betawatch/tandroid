@@ -1,201 +1,92 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.RoundedCorner;
-import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ne1 extends g14 {
-    public xo0 g0;
-    public io0 h0;
-    public final /* synthetic */ h8c i0;
-    public final /* synthetic */ to0 j0;
-    public final /* synthetic */ te1 k0;
+public final class ne1 extends xe7 {
+    public final /* synthetic */ byte c0;
+    public final /* synthetic */ KeyEvent.Callback d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ne1(te1 te1Var, Context context, i6b i6bVar, int i, cb3 cb3Var, h8c h8cVar, to0 to0Var) {
-        super(context, i6bVar, null, i, true, cb3Var);
-        this.k0 = te1Var;
-        this.i0 = h8cVar;
-        this.j0 = to0Var;
+    public /* synthetic */ ne1(KeyEvent.Callback callback, Context context, long j, e eVar, z6c z6cVar, byte b) {
+        super(context, j, 0L, eVar, z6cVar);
+        this.c0 = b;
+        this.d0 = callback;
     }
 
-    @Override // g14
-    public final void C() {
-        this.k0.P.a();
-    }
-
-    @Override // g14
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        te1 te1Var = this.k0;
-        if ((te1Var instanceof df1) && ((df1) te1Var).R1) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // g14
-    public final void g() {
-        super.g();
-        p94 emojiView = getEmojiView();
-        if (emojiView != null) {
-            te1 te1Var = this.k0;
-            if (te1Var.getEditTextStyle() == 2 || te1Var.getEditTextStyle() == 3) {
-                emojiView.A0 = false;
-                emojiView.z2 = false;
-                emojiView.setShouldDrawBackground(false);
-                if (te1Var instanceof xe1) {
-                    emojiView.setPadding(0, 0, 0, cn.n);
-                    emojiView.c = 3;
-                }
-                emojiView.updateColors();
-            }
-        }
-        if (emojiView != null) {
-            emojiView.N2 = true;
-            emojiView.setClipToOutline(true);
-            emojiView.setOutlineProvider(new tk((byte) 1));
-        }
-    }
-
-    @Override // g14
-    public final void h(Canvas canvas, b14 b14Var) {
-        Bitmap bitmap;
-        int i;
-        int i2;
-        WindowInsets rootWindowInsets;
-        View view = b14Var;
-        te1 te1Var = this.k0;
-        sxb sxbVar = te1Var.d;
-        RectF rectF = te1Var.C0;
-        rectF.set(0.0f, 0.0f, view.getWidth(), cn.M(29.0f) + view.getHeight());
-        if (te1Var.k0 != null) {
-            if (this.h0 == null) {
-                if (Build.VERSION.SDK_INT < 31 || (rootWindowInsets = getRootWindowInsets()) == null) {
-                    i = 0;
-                    i2 = 0;
+    @Override // xe7
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.c0) {
+            case 0:
+                re1 re1Var = (re1) this.d0;
+                Paint paint = re1Var.e;
+                RectF rectF = re1Var.C0;
+                rectF.set(rect);
+                boolean g = re1Var.g();
+                wo0 wo0Var = re1Var.a0;
+                if (!g) {
+                    Paint c = wo0Var.c(1.0f);
+                    if (c != null) {
+                        canvas.drawRoundRect(rectF, f, f, c);
+                        paint.setAlpha(80);
+                        canvas.drawRoundRect(rectF, f, f, paint);
+                        break;
+                    } else {
+                        paint.setAlpha(128);
+                        canvas.drawRoundRect(rectF, f, f, paint);
+                        break;
+                    }
                 } else {
-                    RoundedCorner roundedCorner = rootWindowInsets.getRoundedCorner(3);
-                    RoundedCorner roundedCorner2 = rootWindowInsets.getRoundedCorner(2);
-                    i2 = roundedCorner == null ? 0 : roundedCorner.getRadius();
-                    i = roundedCorner2 == null ? 0 : roundedCorner2.getRadius();
+                    re1Var.h(wo0Var, canvas, re1Var.C0, f, false, -re1Var.Q.getX(), -re1Var.Q.getY(), false);
+                    break;
                 }
-                io0 c = te1Var.k0.c(view, null, false);
-                c.q(fie.i(this.i0));
-                this.h0 = c;
-                c.u(cn.M(29.0f), cn.M(29.0f), i, i2, true);
-                io0 io0Var = this.h0;
-                io0Var.X = true;
-                io0Var.v(cn.M(32.0f));
-                io0 io0Var2 = this.h0;
-                io0Var2.V.g = 0.4f;
-                io0Var2.o();
-            }
-            Rect rect = cn.Q;
-            rectF.round(rect);
-            this.h0.setBounds(rect);
-            this.h0.draw(canvas);
-            return;
+            default:
+                super.f(canvas, rect, f);
+                break;
         }
-        if (te1Var.g()) {
-            xo0 xo0Var = this.g0;
-            if (xo0Var == null) {
-                xo0Var = new xo0(this.j0, view, 7, false);
-                this.g0 = xo0Var;
-            }
-            te1Var.h(xo0Var, canvas, te1Var.C0, cn.M(29.0f), false, 0.0f, -view.getY(), false);
-            sxbVar.m = cn.M(29.0f);
-            sxbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, cn.M(29.0f) + ((int) rectF.bottom));
-            sxbVar.draw(canvas);
-            return;
-        }
-        Paint paint = te1Var.e;
-        FrameLayout frameLayout = te1Var.N;
-        if (te1Var.r0 > 0.0f && te1Var.x0 != null && te1Var.v0 != null && (bitmap = te1Var.u0) != null && !bitmap.isRecycled()) {
-            te1Var.w0.reset();
-            te1Var.w0.postScale(frameLayout.getWidth() / te1Var.u0.getWidth(), frameLayout.getHeight() / te1Var.u0.getHeight());
-            float f = 0.0f;
-            float f2 = 0.0f;
-            for (int i3 = 0; i3 < 8 && view != null; i3++) {
-                f += view.getX();
-                f2 += view.getY();
-                Object parent = view.getParent();
-                view = parent instanceof View ? (View) parent : null;
-            }
-            te1Var.w0.postTranslate(-f, -f2);
-            te1Var.v0.setLocalMatrix(te1Var.w0);
-            te1Var.x0.setAlpha((int) (te1Var.r0 * 255.0f * 0.95f));
-            canvas.drawRoundRect(rectF, 0.0f, 0.0f, te1Var.x0);
-        }
-        paint.setAlpha((int) (te1Var.x0 == null ? 128.0f : cn.Y1(te1Var.r0, 128, j38.i2) * 0.95f));
-        canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
     }
 
-    @Override // g14
-    public final void r() {
-        this.k0.P.a();
+    @Override // xe7
+    public final boolean h() {
+        switch (this.c0) {
+            case 0:
+                return true;
+            default:
+                return super.h();
+        }
     }
 
-    @Override // g14
-    public final void t(int i, int i2) {
-        this.k0.s(i, i2);
+    @Override // xe7
+    public final void i() {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((y42) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.l0();
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // g14
-    public final boolean w(int i) {
-        te1 te1Var = this.k0;
-        ne1 ne1Var = te1Var.f;
-        ObjectAnimator objectAnimator = te1Var.j0;
-        if (objectAnimator != null && objectAnimator.isRunning() && i == te1Var.f0) {
-            return false;
+    @Override // xe7
+    public final void n(boolean z) {
+        switch (this.c0) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((y42) this.d0).s1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.l0();
+                    break;
+                }
+                break;
         }
-        te1Var.invalidate();
-        if (!te1Var.d0) {
-            return true;
-        }
-        te1Var.d0 = false;
-        if (te1Var.e0 == i) {
-            return true;
-        }
-        ObjectAnimator objectAnimator2 = te1Var.j0;
-        if (objectAnimator2 != null && objectAnimator2.isRunning() && i == te1Var.f0) {
-            return true;
-        }
-        ObjectAnimator objectAnimator3 = te1Var.j0;
-        if (objectAnimator3 != null) {
-            objectAnimator3.cancel();
-        }
-        ne1Var.getEditText().setScrollY(te1Var.e0);
-        t04 editText = ne1Var.getEditText();
-        int i2 = te1Var.e0;
-        te1Var.f0 = i;
-        ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", i2, i);
-        te1Var.j0 = ofInt;
-        ofInt.setDuration(240L);
-        te1Var.j0.setInterpolator(m93.h);
-        te1Var.j0.addListener(new q01(this, (byte) 4));
-        te1Var.j0.start();
-        return false;
-    }
-
-    @Override // g14
-    public final void x() {
-        this.k0.P.e = true;
     }
 }

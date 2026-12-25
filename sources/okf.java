@@ -1,22 +1,22 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class okf extends c4 {
-    public static final Parcelable.Creator<okf> CREATOR = new faf((byte) 20);
-    public final byte[] a;
-
-    public okf(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.c(parcel, 2, this.a);
-        umf.s(parcel, r);
+public abstract class okf {
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = ne9.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() == 0) {
+            throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        }
+        byte[] decode = Base64.decode(optString, 11);
+        decode.getClass();
+        return decode;
     }
 }

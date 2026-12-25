@@ -1,39 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class ln1 implements q09 {
-    public static ln1 a(String str) {
-        int length = str.length();
-        if (length != 0) {
-            return length != 1 ? length != 2 ? new gn1(str) : new jn1(str.charAt(0), str.charAt(1)) : new in1(str.charAt(0), (byte) 0);
+public final class ln1 implements Iterable {
+    public final char a;
+    public final char b;
+
+    static {
+        new ln1((char) 1, (char) 0);
+    }
+
+    public ln1(char c, char c2) {
+        this.a = c;
+        this.b = (char) ckf.a(c, c2, 1);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ln1)) {
+            return false;
         }
-        return fn1.f;
-    }
-
-    public static String d(char c) {
-        char[] cArr = new char[6];
-        cArr[0] = '\\';
-        cArr[1] = 'u';
-        cArr[2] = 0;
-        cArr[3] = 0;
-        cArr[4] = 0;
-        cArr[5] = 0;
-        for (int i = 0; i < 4; i++) {
-            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
-            c = (char) (c >> 4);
+        char c = this.a;
+        char c2 = this.b;
+        if (n46.b(c, c2) > 0) {
+            ln1 ln1Var = (ln1) obj;
+            if (n46.b(ln1Var.a, ln1Var.b) > 0) {
+                return true;
+            }
         }
-        return String.copyValueOf(cArr);
+        ln1 ln1Var2 = (ln1) obj;
+        return c == ln1Var2.a && c2 == ln1Var2.b;
     }
 
-    @Override // q09
-    public final boolean apply(Object obj) {
-        return b(((Character) obj).charValue());
+    public final int hashCode() {
+        char c = this.a;
+        char c2 = this.b;
+        if (n46.b(c, c2) > 0) {
+            return -1;
+        }
+        return (c * 31) + c2;
     }
 
-    public abstract boolean b(char c);
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new kn1(this.a, this.b);
+    }
 
-    public ln1 c() {
-        return new gn1(this);
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

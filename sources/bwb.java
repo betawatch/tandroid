@@ -1,15 +1,40 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class bwb {
+    public static final String[] a;
+    public static final byte[] b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class bwb extends ev5 {
-    public final /* synthetic */ lwb V0;
+    static {
+        String[] strArr = new String[93];
+        for (int i = 0; i < 32; i++) {
+            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
+        }
+        strArr[34] = "\\\"";
+        strArr[92] = "\\\\";
+        strArr[9] = "\\t";
+        strArr[8] = "\\b";
+        strArr[10] = "\\n";
+        strArr[13] = "\\r";
+        strArr[12] = "\\f";
+        a = strArr;
+        byte[] bArr = new byte[93];
+        for (int i2 = 0; i2 < 32; i2++) {
+            bArr[i2] = 1;
+        }
+        bArr[34] = 34;
+        bArr[92] = 92;
+        bArr[9] = 116;
+        bArr[8] = 98;
+        bArr[10] = 110;
+        bArr[13] = 114;
+        bArr[12] = 102;
+        b = bArr;
+    }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bwb(lwb lwbVar, int i, Context context, lwb lwbVar2, cb3 cb3Var) {
-        super(i, context, lwbVar2, cb3Var);
-        this.V0 = lwbVar;
+    public static final char a(int i) {
+        int i2 = i & 15;
+        return (char) (i2 < 10 ? i2 + 48 : i2 + 87);
     }
 }

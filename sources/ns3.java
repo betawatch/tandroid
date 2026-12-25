@@ -1,25 +1,122 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_aicompose;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.security.keystore.KeyGenParameterSpec;
+import java.io.File;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyPairGenerator;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class ns3 {
-    public final String a;
-    public final long b;
-    public final TL_aicompose.AiComposeTone c;
-    public final boolean d;
-    public String e;
-    public int f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ns3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
 
-    public ns3(String str, long j, TL_aicompose.AiComposeTone aiComposeTone, boolean z) {
-        this.a = str;
-        this.b = j;
-        this.c = aiComposeTone;
-        this.d = z;
+    public /* synthetic */ ns3(byte b, boolean z) {
+        this.a = b;
+        this.b = z;
     }
 
-    public final String a() {
-        return this.d ? xo6.M0(2131744775, null) : this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        CountDownLatch e;
+        byte b = this.a;
+        KeyPairGenerator keyPairGenerator = null;
+        byte b2 = 2;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (DictationAsr.X()) {
+                    if (hu3.d() && (e = hu3.e()) != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    TLRPC.TL_transcriptionModel f = hu3.f(hu3.a(), "tinypar");
+                    if (f != null) {
+                        DictationAsr.D().mkdirs();
+                        if (hu3.c(f, new File(DictationAsr.D(), "tinypar.tpar"), z, null) > 0) {
+                            for (dt3 dt3Var : DictationAsr.k0()) {
+                                synchronized (dt3Var) {
+                                    DictationAsr.u0(dt3Var);
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                KeyPairGenerator keyPairGenerator2 = o9f.b;
+                if (keyPairGenerator2 == null) {
+                    try {
+                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
+                        o9f.b = keyPairGenerator2;
+                    } catch (Exception e2) {
+                        rk4.g(e2, true);
+                    }
+                }
+                keyPairGenerator = keyPairGenerator2;
+                if (keyPairGenerator != null) {
+                    try {
+                        Locale locale = Locale.getDefault();
+                        Locale locale2 = Locale.ENGLISH;
+                        Locale.setDefault(locale2);
+                        Resources resources = a.b.getResources();
+                        Configuration configuration = resources.getConfiguration();
+                        configuration.setLocale(locale2);
+                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
+                        keyPairGenerator.generateKeyPair();
+                        Locale.setDefault(locale);
+                        Resources resources2 = a.b.getResources();
+                        Configuration configuration2 = resources2.getConfiguration();
+                        configuration2.setLocale(locale);
+                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
+                        cn.g3(new ns3(b2, z));
+                        return;
+                    } catch (InvalidAlgorithmParameterException e3) {
+                        rk4.g(e3, true);
+                        return;
+                    } catch (Exception e4) {
+                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
+                            return;
+                        }
+                        rk4.g(e4, true);
+                        return;
+                    }
+                }
+                return;
+            case 2:
+                v28.e().k(v28.S1, Boolean.valueOf(z));
+                return;
+            case 3:
+                Iterator it = ml6.n.iterator();
+                while (it.hasNext()) {
+                    cxc cxcVar = (cxc) it.next();
+                    if (cxcVar != null) {
+                        cxcVar.a(Boolean.valueOf(z));
+                    }
+                }
+                return;
+            case 4:
+                OpusDred.lambda$loadDocument$9(z);
+                return;
+            default:
+                v28.e().k(v28.w4, Boolean.FALSE, Boolean.valueOf(z));
+                return;
+        }
     }
 }

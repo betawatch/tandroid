@@ -1,70 +1,89 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cm5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ View f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class cm5 extends FrameLayout implements w6c {
+    public yg0 a;
+    public q4b b;
+    public q4b c;
+    public ImageView d;
+    public le0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public /* synthetic */ cm5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        d7c.G1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                dm5 dm5Var = (dm5) view;
-                dm5Var.P = or2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                dm5Var.Q = or2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                dm5Var.J.setColorFilter(new PorterDuffColorFilter(dm5Var.P, PorterDuff.Mode.MULTIPLY));
-                dm5Var.I.setColor(dm5Var.P);
-                dm5Var.r.setColor(dm5Var.Q);
-                dm5Var.N.d(or2.p(dm5Var.Q, 38));
-                dm5Var.invalidate();
-                break;
-            case 1:
-                ym5 ym5Var = (ym5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ym5Var.E0 = or2.f(floatValue, i4, i3);
-                int f = or2.f(floatValue, i2, i);
-                ym5Var.G0 = f;
-                ym5Var.W.setColor(f);
-                if (ym5Var.V > 0.0f) {
-                    ym5Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                rjb rjbVar = (rjb) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rjbVar.r = or2.f(floatValue2, i4, i3);
-                rjbVar.s = or2.f(floatValue2, i2, i);
-                rjbVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{rjbVar.r, rjbVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                rjbVar.invalidate();
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.r) {
+            canvas2 = canvas;
+            canvas2.drawLine(uo6.a0 ? 0.0f : cn.M(68.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(68.0f) : 0), getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
         }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(58.0f), TLObject.FLAG_30));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        int v0;
+        try {
+            this.h.setColor(d7c.v0(null, d7c.Pg, false));
+            if (this.d != null && this.c != null && (v0 = d7c.v0(null, this.n, false)) != this.s) {
+                this.s = v0;
+                a(this.n, v0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

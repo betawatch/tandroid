@@ -1,11 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public interface z0b {
-    c8 D0(String str);
+public final class z0b {
+    public final int a;
+    public final int b;
+    public final y0b c;
+    public final /* synthetic */ a1b d;
 
-    c8 X1(int i, Runnable runnable, String str, boolean z, boolean z2);
-
-    void z0();
+    public z0b(a1b a1bVar, Context context, int i) {
+        this.d = a1bVar;
+        this.b = i;
+        int i2 = a1bVar.d2;
+        a1bVar.d2 = i2 + 1;
+        this.a = (i2 & 65535) | 65536;
+        this.c = new y0b(this, context, i);
+    }
 }

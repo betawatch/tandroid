@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class akf implements y68 {
-    public static final akf a = new akf();
+public final class akf implements jlf {
+    public jlf[] a;
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)));
+    @Override // jlf
+    public final boolean zza(Class cls) {
+        for (jlf jlfVar : this.a) {
+            if (jlfVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // jlf
+    public final wnf zzb(Class cls) {
+        for (jlf jlfVar : this.a) {
+            if (jlfVar.zza(cls)) {
+                return jlfVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

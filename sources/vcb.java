@@ -1,206 +1,134 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class vcb extends View {
-    public final TextPaint a;
-    public final lj6 b;
-    public final Paint c;
-    public final Paint d;
-    public StaticLayout e;
-    public boolean f;
-    public int h;
-    public int n;
-    public BitmapShader r;
-    public Matrix s;
-    public Matrix w;
-    public CharSequence x;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class vcb {
+    public final Runnable a;
+    public ucb b;
+    public ucb c;
+    public ucb d;
+    public int e;
+    public float f;
+    public final ArrayList g;
+    public final ucb h;
+    public final ucb i;
+    public final float j;
+    public final byte k;
+    public int l;
+    public final io m;
+    public int n = -1;
 
-    public vcb(Context context) {
-        super(context);
-        this.h = cn.M(6.0f);
-        this.n = cn.M(2.0f);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(cn.M(13.0f));
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setPathEffect(new CornerPathEffect(cn.M(9.66f)));
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setPathEffect(new CornerPathEffect(cn.M(9.66f)));
-        this.b = new lj6(true);
+    /* JADX WARN: Multi-variable type inference failed */
+    public vcb(Runnable runnable, ArrayList arrayList, ucb ucbVar, ucb ucbVar2, float f, int i) {
+        this.f = 0.0f;
+        this.a = runnable;
+        this.g = arrayList;
+        this.h = ucbVar;
+        this.i = ucbVar2;
+        this.j = f;
+        this.k = i;
+        io ioVar = new io(runnable, 300L, k93.h);
+        this.m = ioVar;
+        ioVar.a(true);
+        this.f = -0.5f;
+        this.e = 1;
+        this.l = i;
+        this.b = ucbVar;
+        this.c = d(false);
+        this.d = d(false);
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        if (i <= 0) {
-            this.x = charSequence;
-            return;
-        }
-        this.e = new StaticLayout(charSequence, this.a, i - cn.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-        lj6 lj6Var = this.b;
-        lj6Var.rewind();
-        int i2 = this.h;
-        int i3 = this.n;
-        lj6Var.e = i2;
-        lj6Var.f = i3;
-        if (this.f) {
-            lj6Var.e(null, 0, 0.0f, 0.0f);
-            float width = this.e.getWidth();
-            float f = Float.MIN_VALUE;
-            float f2 = 0.0f;
-            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
-                width = Math.min(width, this.e.getLineLeft(i4));
-                f = Math.min(f, this.e.getLineTop(i4));
-                f2 = Math.max(f2, this.e.getLineRight(i4));
-                this.e.getLineBottom(i4);
-            }
-            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
-        } else {
-            lj6Var.e(this.e, 0, 0.0f, 0.0f);
-            StaticLayout staticLayout = this.e;
-            staticLayout.getSelectionPath(0, staticLayout.getText().length(), lj6Var);
-            lj6Var.a();
-        }
-        invalidate();
+    public final void a() {
+        this.h.a();
+        this.i.a();
     }
 
-    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
-        if (savedStarGift == null || savedStarGift.from_id == null || !(savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
-            setVisibility(8);
-            return;
-        }
-        setVisibility(0);
-        long e = hwc.h(i).e();
-        long n = km3.n(savedStarGift.from_id);
-        long n2 = km3.n(savedStarGift.gift.owner_id);
-        if (e == n) {
-            set(cn.W2(xo6.a0(null, null, savedStarGift.gift.crafted ? 2131749294 : 2131749295, xo6.r(savedStarGift.date, false))));
-        } else if (e == n2) {
-            set(cn.W2(xo6.a0(null, null, 2131749261, km3.r(i, n), xo6.r(savedStarGift.date, false))));
-        } else {
-            set(cn.W2(xo6.a0(null, null, 2131749260, km3.r(i, n), km3.r(i, n2), xo6.r(savedStarGift.date, false))));
-        }
+    public final boolean b(float f) {
+        return this.c == this.i && this.f + f >= ((float) this.e) + 0.5f;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Matrix matrix;
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.save();
-            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, cn.M(16.0f));
-            Matrix matrix2 = this.s;
-            if (matrix2 != null) {
-                matrix2.reset();
-                this.w.reset();
-                View view = this;
-                while (true) {
-                    matrix = this.w;
-                    if (view == null) {
-                        break;
-                    }
-                    matrix.postConcat(view.getMatrix());
-                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
+    public final boolean c() {
+        return this.c == this.i && this.f >= ((float) this.e) + 0.5f;
+    }
+
+    public final ucb d(boolean z) {
+        ArrayList arrayList;
+        if (z) {
+            ucb ucbVar = this.i;
+            if (ucbVar.b()) {
+                int i = this.l;
+                if (i <= 0) {
+                    return ucbVar;
                 }
-                matrix.invert(this.s);
-                this.s.preTranslate((-this.h) / 2, -cn.M(16.0f));
-                this.s.preScale(12.0f, 12.0f);
-                this.r.setLocalMatrix(this.s);
+                this.l = i - 1;
             }
-            Paint paint = this.c;
-            lj6 lj6Var = this.b;
-            canvas.drawPath(lj6Var, paint);
-            int q1 = l8c.q1(0.35f, -16777216);
-            Paint paint2 = this.d;
-            paint2.setColor(q1);
-            canvas.drawPath(lj6Var, paint2);
-            this.e.draw(canvas);
-            canvas.restore();
         }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.g;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (i2 != this.n && ((ucb) arrayList.get(i2)).b()) {
+                arrayList2.add(Integer.valueOf(i2));
+            }
+            i2++;
+        }
+        if (arrayList2.isEmpty()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (((ucb) arrayList.get(i3)).b()) {
+                    arrayList2.add(Integer.valueOf(i3));
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                return this.h;
+            }
+        }
+        Typeface typeface = cn.a;
+        int intValue = ((Integer) (arrayList2.isEmpty() ? null : arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size())))).intValue();
+        this.n = intValue;
+        return (ucb) arrayList.get(intValue);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        CharSequence charSequence = this.x;
-        if (charSequence != null) {
-            a(size, charSequence);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-        StaticLayout staticLayout = this.e;
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + cn.M(32.0f), TLObject.FLAG_30));
-        setPivotX(getMeasuredWidth() / 2.0f);
-        setPivotY(getMeasuredHeight());
+    public final void e() {
+        this.b = this.c;
+        this.c = this.i;
+        this.d = null;
+        int i = this.e + 1;
+        this.e = i;
+        this.f = i + 0.5f;
     }
 
-    public void set(fi7 fi7Var) {
-        TLRPC.Message message;
-        if (fi7Var == null || (message = fi7Var.k) == null || message.action == null) {
-            setVisibility(8);
-            return;
-        }
-        int i = fi7Var.K1;
-        long e = hwc.h(i).e();
-        TLRPC.MessageAction messageAction = fi7Var.k.action;
-        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-            setVisibility(8);
-            return;
-        }
-        if (!(messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
-            setVisibility(8);
-            return;
-        }
-        TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-        TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
-        if (peer == null) {
-            setVisibility(8);
-            return;
-        }
-        long n = km3.n(peer);
-        long n2 = km3.n(tL_messageActionStarGiftUnique.peer);
-        if (e == n) {
-            set(cn.W2(xo6.a0(null, null, (tL_messageActionStarGiftUnique.craft || tL_messageActionStarGiftUnique.gift.crafted) ? 2131749294 : 2131749295, xo6.r(fi7Var.k.date, false))));
-        } else if (e == n2) {
-            set(cn.W2(xo6.a0(null, null, 2131749261, km3.r(i, n), xo6.r(fi7Var.k.date, false))));
+    public final float f(boolean z, float f) {
+        long j;
+        ucb ucbVar;
+        int i = this.l;
+        byte b = this.k;
+        if (i >= b) {
+            j = 450;
         } else {
-            set(cn.W2(xo6.a0(null, null, 2131749260, km3.r(i, n), km3.r(i, n2), xo6.r(fi7Var.k.date, false))));
+            j = b == 3 ? 4500 : 2500;
         }
-        setVisibility(0);
-    }
-
-    public void setFullRect(boolean z) {
-        this.f = z;
-    }
-
-    public void setRoundRadius(float f) {
-        this.c.setPathEffect(new CornerPathEffect(f));
-        this.d.setPathEffect(new CornerPathEffect(f));
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        invalidate();
-    }
-
-    public void set(CharSequence charSequence) {
-        a(getMeasuredWidth(), charSequence);
+        io ioVar = this.m;
+        ioVar.g = j;
+        float V1 = (f * cn.V1(b == 3 ? 0.75f : 2.0f, 7.5f, ioVar.e(i >= b)) * this.j) + this.f;
+        this.f = V1;
+        ucb ucbVar2 = this.i;
+        if (V1 >= 0.0f) {
+            double d = V1;
+            if (Math.floor(d) + 1.0d > this.e && (ucbVar = this.c) != ucbVar2) {
+                this.b = ucbVar;
+                ucb ucbVar3 = this.d;
+                this.c = ucbVar3;
+                this.d = ucbVar3 == ucbVar2 ? null : d(z);
+                this.e = ((int) Math.floor(d)) + 1;
+            }
+        }
+        return this.c == ucbVar2 ? Math.min(V1, this.e + 0.5f) : V1;
     }
 }

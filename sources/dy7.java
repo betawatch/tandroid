@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class dy7 {
-    public final int a;
-    public final int b;
+import java.io.IOException;
 
-    public dy7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class dy7 extends Exception {
+    public final int a;
+
+    public dy7(String str) {
+        super(str);
+        this.a = 13;
+    }
+
+    public dy7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
     }
 }

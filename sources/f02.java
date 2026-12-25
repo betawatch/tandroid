@@ -1,39 +1,67 @@
 // default package
 
 import android.content.Context;
-import android.widget.ImageView;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class f02 extends ImageView {
-    public float a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class f02 extends k2d {
+    public long n0;
+    public final /* synthetic */ ChatActivityEnterView o0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public f02(ChatActivityEnterView chatActivityEnterView, Context context) {
         super(context);
-        this.b = chatActivityEnterView;
+        this.o0 = chatActivityEnterView;
+    }
+
+    @Override // k2d, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.o0;
+        boolean p3 = chatActivityEnterView.p3();
+        this.a0 = p3;
+        if (p3) {
+            this.b0 = chatActivityEnterView.G2;
+            if (getVideoLength() > 1000) {
+                setMinProgressDiff(1000.0f / getVideoLength());
+            }
+        }
+        if (!this.a0) {
+            this.n0 = 0L;
+            super.onDraw(canvas);
+            return;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        if (this.n0 == 0 || getAlpha() <= 0.0f) {
+            this.n0 = uptimeMillis;
+        }
+        float interpolation = k93.g.getInterpolation(Utilities.i((uptimeMillis - this.n0) / 180.0f, 1.0f, 0.0f));
+        if (interpolation < 1.0f) {
+            canvas2 = canvas;
+            i = canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (interpolation * 255.0f));
+        } else {
+            canvas2 = canvas;
+            i = -1;
+        }
+        super.onDraw(canvas2);
+        chatActivityEnterView.B0(canvas2, this);
+        if (i >= 0) {
+            canvas2.restoreToCount(i);
+            invalidate();
+        }
     }
 
     @Override // android.view.View
-    public final float getTranslationX() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        this.a = f;
-        float M = cn.M(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f2 = M + chatActivityEnterView.H + chatActivityEnterView.y;
-        xz1 xz1Var = chatActivityEnterView.C2;
-        float M2 = cn.M((xz1Var == null || xz1Var.getVisibility() != 0) ? 0.0f : -44.0f);
-        xz1 xz1Var2 = chatActivityEnterView.C2;
-        float alpha = (M2 * (xz1Var2 == null ? 0.0f : xz1Var2.getAlpha())) + f2;
-        xz1 xz1Var3 = chatActivityEnterView.p2;
-        float M3 = cn.M((xz1Var3 == null || xz1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
-        xz1 xz1Var4 = chatActivityEnterView.p2;
-        super.setTranslationX((M3 * (xz1Var4 != null ? xz1Var4.getAlpha() : 0.0f)) + alpha);
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (i != 0) {
+            this.n0 = 0L;
+        }
     }
 }

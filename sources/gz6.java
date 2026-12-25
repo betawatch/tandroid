@@ -1,138 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.View;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class gz6 extends TextView {
-    public final Matrix a;
-    public LinearGradient b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public long h;
-    public final u46 n;
-    public boolean r;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class gz6 {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public int E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public float M;
+    public float N;
+    public float O;
+    public byte[] P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public long U;
+    public long V;
+    public dqc W;
+    public boolean X;
+    public boolean Y;
+    public boolean Z;
+    public boolean a;
+    public boolean a0;
+    public String b;
+    public boolean b0;
+    public String c;
+    public String c0;
+    public int d;
+    public llc d0;
+    public long e;
+    public gx4 e0;
+    public int f;
+    public int f0;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public byte[] k;
+    public klc l;
+    public byte[] m;
+    public by3 n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
     public int s;
+    public int t;
+    public int u;
+    public float v;
+    public float w;
+    public float x;
+    public byte[] y;
+    public int z;
 
-    public gz6(Context context) {
-        super(context);
-        this.a = new Matrix();
-        this.n = new u46(this, (byte) 25);
-    }
-
-    public final void a() {
-        float min = Math.min(cn.M(10.0f) / this.c, 0.49f);
-        int currentTextColor = getCurrentTextColor();
-        int i = 1048575 & currentTextColor;
-        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
-        if (this.d) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
+    public final byte[] a(String str) {
+        byte[] bArr = this.m;
+        if (bArr != null) {
+            return bArr;
         }
-        this.b.setLocalMatrix(this.a);
-        invalidate();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        int measuredWidth = getMeasuredWidth();
-        int M = cn.M(40.0f);
-        float f = this.f;
-        float f2 = measuredWidth;
-        float a = f < f2 ? qhf.a(f / cn.M(10.0f), 0.0f, 1.0f) : 0.0f;
-        Matrix matrix = this.a;
-        matrix.reset();
-        float M2 = cn.M(10.0f);
-        float f3 = this.c;
-        matrix.postScale(rl4.z(1.0f, a, M2 / f3, 1.0f), 1.0f, f3, 0.0f);
-        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
-        matrix.postTranslate(this.f, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        canvas.save();
-        canvas.translate(-this.f, 0.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-        if (measuredWidth > 0) {
-            float f4 = this.f;
-            if (f4 > 0.0f && f4 + getWidth() > f2 && this.d && this.e) {
-                float f5 = -this.f;
-                float f6 = M;
-                matrix.postTranslate(f5 - ((f5 + f2) + f6), 0.0f);
-                this.b.setLocalMatrix(matrix);
-                canvas.save();
-                canvas.translate((-this.f) + f2 + f6, 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
-            }
-        }
-        boolean z2 = ((double) this.f) < 1.0E-4d;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.h;
-        long min = (j == 0 || z2) ? 16L : Math.min(uptimeMillis - j, 120L);
-        this.h = uptimeMillis;
-        boolean z3 = this.d;
-        u46 u46Var = this.n;
-        if ((z3 && this.e) || !z2) {
-            float B = y50.B(min, 1000.0f, cn.M(60.0f), this.f);
-            this.f = B;
-            if (B > measuredWidth + M) {
-                cn.r(u46Var);
-                this.r = false;
-                this.e = false;
-                this.f = 0.0f;
-            }
-            invalidate();
-        }
-        if (!this.d || this.e || (z = this.r) || z) {
-            return;
-        }
-        this.r = true;
-        cn.h3(u46Var, 1500L);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(0, i2);
-        this.c = View.MeasureSpec.getSize(i);
-        this.d = getMeasuredWidth() > this.c - this.s;
-        a();
-    }
-
-    public void setCustomPaddingRight(int i) {
-        this.s = i;
-        boolean z = getMeasuredWidth() > this.c - this.s;
-        this.d = z;
-        if (z) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
-        }
-        invalidate();
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        cn.r(this.n);
-        this.r = false;
-        this.e = false;
-        this.f = 0.0f;
-    }
-
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        a();
+        throw be8.a("Missing CodecPrivate for codec " + str, null);
     }
 }

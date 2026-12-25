@@ -1,97 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayDeque;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class og4 implements Application.ActivityLifecycleCallbacks {
-    public final ArrayDeque a = new ArrayDeque(10);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class og4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ qg4 a;
 
-    public final void a(Intent intent) {
-        ArrayDeque arrayDeque = this.a;
-        Bundle bundle = null;
-        try {
-            Bundle extras = intent.getExtras();
-            if (extras != null) {
-                String string = extras.getString("google.message_id");
-                if (string == null) {
-                    string = extras.getString("message_id");
-                }
-                if (!TextUtils.isEmpty(string)) {
-                    if (arrayDeque.contains(string)) {
-                        return;
-                    } else {
-                        arrayDeque.add(string);
-                    }
-                }
-                bundle = extras.getBundle("gcm.n.analytics_data");
-            }
-        } catch (RuntimeException e) {
-            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
-        }
-        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
-            if (bundle != null) {
-                if ("1".equals(bundle.getString("google.c.a.tc"))) {
-                    if (hr4.c().b(ml.class) != null) {
-                        w5c.o();
-                        return;
-                    } else {
-                        if (Log.isLoggable("FirebaseMessaging", 3)) {
-                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
-                        }
-                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
-                    }
-                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
-                }
-            }
-            fif.c("_no", bundle);
-        }
+    public og4(qg4 qg4Var) {
+        this.a = qg4Var;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        Intent intent = activity.getIntent();
-        if (intent == null) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT <= 25) {
-            new Handler(Looper.getMainLooper()).post(new j34(this, intent, (byte) 16));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        qg4 qg4Var = this.a;
+        r09 r09Var = qg4Var.n;
+        TextView textView = qg4Var.h;
+        mc9 mc9Var = qg4Var.f;
+        if (qg4Var.x) {
+            mc9Var.setVisibility(4);
+            textView.setVisibility(4);
+            r09Var.setVisibility(0);
         } else {
-            a(intent);
+            if (qg4Var.w) {
+                mc9Var.setVisibility(4);
+            } else {
+                textView.setVisibility(4);
+            }
+            r09Var.setVisibility(8);
         }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

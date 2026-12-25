@@ -1,216 +1,98 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class d44 extends i01 implements f38 {
-    public static int B1 = 1;
-    public final ArrayList A1;
-    public String k1;
-    public int l1;
-    public final a34 m1;
-    public final b34 n1;
-    public final gu1 o1;
-    public final c44 p1;
-    public float q1;
-    public final boolean r1;
-    public final boolean s1;
-    public boolean t1;
-    public int u1;
-    public o35 v1;
-    public float w1;
-    public gyc x1;
-    public z61 y1;
-    public lyc z1;
+public final class d44 extends PopupWindow {
+    public static Field f;
+    public static final g8 g = new g8();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final c44 c;
+    public boolean d;
+    public final int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d44(h8c h8cVar, Context context, boolean z, boolean z2) {
-        super(1, h8cVar, context, true);
-        byte b = 1;
-        this.k1 = null;
-        this.l1 = -1;
-        this.m1 = new a34();
-        this.n1 = new b34();
-        this.q1 = -1.0f;
-        this.A1 = new ArrayList();
-        this.r1 = z;
-        this.s1 = z2;
-        this.I = true;
-        F(l8c.u0(l8c.b5, h8cVar));
-        this.u1 = this.I0;
-        this.w = true;
-        byte b2 = 0;
-        w0(false);
-        this.b = new d34(this, context);
-        gu1 gu1Var = new gu1((byte) 2, context, this);
-        this.o1 = gu1Var;
-        gu1Var.b = z ? 0 : B1;
-        gu1Var.setAdapter(new c34(this, z, context));
-        this.b.addView(gu1Var, mgf.e(-1, -1, 87));
-        new sa6(this.b, false, new z24(this, b2));
-        if (!z) {
-            c44 c44Var = new c44(context);
-            this.p1 = c44Var;
-            c44Var.K = new z24(this, b);
-            c44Var.J = gu1Var.b;
-            c44Var.invalidate();
-            this.b.addView(c44Var, mgf.e(-1, -2, 87));
-        }
-        j38.f(this.a).b(this, j38.z0);
-        j38.f(this.a).b(this, j38.D0);
-        boolean z3 = tk4.j;
-        if (!z) {
-            x57.e0(this.a).E(5);
-            x57.e0(this.a).z();
-            x57.e0(this.a).Z0(true, true, false, 0);
-        }
-        x57.e0(this.a).E(0);
-        x57.e0(this.a).Z0(false, true, false, 0);
-        x57.e0(this.a).Z0(false, true, false, 2);
-        x57.e0(this.a).Z0(false, true, false, 7);
+    public d44(c44 c44Var) {
+        super(c44Var);
+        this.e = cn.M(cn.S1() ? 40.0f : 32.0f);
+        this.c = c44Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        c44Var.setFocusableInTouchMode(true);
+        c44Var.setOnKeyListener(new y6(this, (byte) 3));
     }
 
-    @Override // i01
-    public final boolean A() {
-        return this.o1.getTranslationY() >= ((float) ((int) this.q1));
-    }
-
-    public boolean A0(Integer num) {
-        return num.intValue() != 6;
-    }
-
-    public boolean B0(Runnable runnable) {
-        return true;
-    }
-
-    public final void C0() {
-        w34 w34Var;
-        this.d = false;
-        this.c.animate().translationY(0.0f).setDuration(250L).setInterpolator(kb.w).start();
-        for (View view : this.o1.getViewPages()) {
-            if (view instanceof s34) {
-                w34 w34Var2 = ((s34) view).f;
-                if (w34Var2 != null) {
-                    cn.x1(w34Var2.e);
+    public final void a(View view) {
+        if (this.a != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
                 }
-            } else if ((view instanceof m34) && (w34Var = ((m34) view).d) != null) {
-                cn.x1(w34Var.e);
-            }
-        }
-    }
-
-    public final void D0(int i) {
-        if (z0(Integer.valueOf(i))) {
-            if ((i != 1 || B0(new n53((Object) this, i, (byte) 5))) && ((Boolean) this.z1.a(Integer.valueOf(i))).booleanValue()) {
-                dismiss();
-            }
-        }
-    }
-
-    public final void E0() {
-        ArrayList arrayList = this.A1;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            b44 b44Var = (b44) obj;
-            boolean A0 = b44Var.f.A0(6);
-            ArrayList arrayList2 = b44Var.c;
-            int size2 = arrayList2.size();
-            int i2 = -1;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList2.size()) {
-                    break;
-                }
-                byte b = ((x34) arrayList2.get(i3)).a;
-                if (b == 6) {
-                    i2 = i3;
-                }
-                if (size2 == arrayList2.size() && (b == 1 || b == 2 || b == 3)) {
-                    size2 = i3;
-                }
-                i3++;
-            }
-            if (A0 != (i2 >= 0)) {
-                if (A0) {
-                    arrayList2.add(size2, new y34(b44Var, 6, R.drawable.filled_widget_captions, xo6.M0(2131743890, null)));
-                } else {
-                    arrayList2.remove(i2);
-                }
-                b44Var.requestLayout();
-                b44Var.invalidate();
-            }
-        }
-    }
-
-    public final void F0(lyc lycVar) {
-        this.z1 = lycVar;
-        for (View view : this.o1.getViewPages()) {
-            if (view instanceof s34) {
-                r34 r34Var = ((s34) view).c;
-                if (r34Var.L == null) {
-                    r34Var.D(null);
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
                 }
             }
         }
     }
 
-    @Override // i01
-    public final int L() {
-        return this.b.getMeasuredHeight() <= 0 ? cn.q.y : (int) (this.b.getMeasuredHeight() - this.o1.getY());
-    }
-
-    @Override // f38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = j38.z0;
-        int i4 = j38.D0;
-        if (i == i3 || i == i4) {
-            for (View view : this.o1.getViewPages()) {
-                if (view instanceof s34) {
-                    s34 s34Var = (s34) view;
-                    if (i == i4 || ((s34Var.a == 0 && ((Integer) objArr[0]).intValue() == 5) || (s34Var.a == 1 && ((Integer) objArr[0]).intValue() == 0))) {
-                        r34 r34Var = s34Var.c;
-                        if (r34Var.L == null) {
-                            r34Var.D(null);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // i01, android.app.Dialog, android.content.DialogInterface, vi0
+    @Override // android.widget.PopupWindow
     public final void dismiss() {
-        j38.f(this.a).n(this, j38.z0);
-        j38.f(this.a).n(this, j38.D0);
-        C0();
-        super.dismiss();
-        boolean z = tk4.j;
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
+        }
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
     }
 
-    @Override // i01
-    public final void l0() {
-        int u0;
-        super.l0();
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
         try {
-            if (this.H0 >= 0 || this.I0 != this.u1 || (u0 = l8c.u0(l8c.b5, this.K0)) == this.I0) {
-                return;
-            }
-            this.I0 = u0;
-            this.u1 = u0;
-            t0(u0);
+            super.showAsDropDown(view, i, i2);
+            a(view);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
-    public boolean z0(Integer num) {
-        return true;
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

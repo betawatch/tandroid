@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class pt extends LinearLayout implements e8c {
+public final class pt extends LinearLayout implements w6c {
     public static final /* synthetic */ int h = 0;
     public Paint a;
     public Paint b;
@@ -23,11 +23,11 @@ public final class pt extends LinearLayout implements e8c {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int v0 = l8c.v0(null, l8c.A6, false);
-        int i = l8c.C6;
-        textView.setTextColor(or2.f(f, v0, l8c.v0(null, i, false)));
+        int v0 = d7c.v0(null, d7c.A6, false);
+        int i = d7c.C6;
+        textView.setTextColor(mr2.f(f, v0, d7c.v0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(or2.f(f, or2.p(l8c.v0(null, l8c.G6, false), 63), l8c.v0(null, i, false)));
+        paint.setColor(mr2.f(f, mr2.p(d7c.v0(null, d7c.G6, false), 63), d7c.v0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, cn.M(cn.V1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -43,7 +43,7 @@ public final class pt extends LinearLayout implements e8c {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(zz3.e);
+        duration.setInterpolator(xz3.e);
         duration.addUpdateListener(new f0(this, (byte) 8));
         duration.start();
     }
@@ -60,7 +60,7 @@ public final class pt extends LinearLayout implements e8c {
         canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), paint);
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
         try {
             if (!this.f || this.d == null) {
@@ -68,11 +68,11 @@ public final class pt extends LinearLayout implements e8c {
             }
             a(this.e);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
     }
 }

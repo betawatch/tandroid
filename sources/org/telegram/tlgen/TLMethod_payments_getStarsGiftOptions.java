@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class TLMethod_payments_getStarsGiftOptions extends TLMethod<Vector<TL_stars.TL_starsGiftOption>> {
     private int flags;
@@ -16,7 +16,7 @@ public class TLMethod_payments_getStarsGiftOptions extends TLMethod<Vector<TL_st
 
     @Override // org.telegram.tgnet.TLMethod
     public Vector<TL_stars.TL_starsGiftOption> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new i1c((byte) 11));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new b0c((byte) 11));
     }
 
     @Override // org.telegram.tgnet.TLObject

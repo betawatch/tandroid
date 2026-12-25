@@ -1,67 +1,108 @@
 // default package
 
-import java.net.Inet4Address;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import javax.net.SocketFactory;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class k7b {
-    public final SocketFactory a;
-    public final ua b;
-    public final short c;
-    public final int d;
-    public final short e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class k7b extends Drawable implements Drawable.Callback {
+    public final jp a;
+    public final Paint b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public k7b(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
-        this.a = socketFactory;
-        this.b = uaVar;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
+    public k7b() {
+        jp jpVar = new jp(false, true, true);
+        this.a = jpVar;
+        jpVar.setCallback(this);
+        jpVar.n(0.3f, 165L, k93.h);
+        jpVar.b = 1;
+        jpVar.x(cn.o());
+        jpVar.w(cn.M(10.0f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        TextPaint textPaint = jpVar.a;
+        textPaint.setStyle(style);
+        textPaint.setStrokeWidth(cn.O(0.6f));
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Socket a(InetAddress[] inetAddressArr) {
-        int i = 0;
-        qra qraVar = new qra((byte) 16, (boolean) (0 == true ? 1 : 0));
-        ArrayList arrayList = new ArrayList(inetAddressArr.length);
-        re reVar = null;
-        int i2 = 0;
-        for (InetAddress inetAddress : inetAddressArr) {
-            int i3 = this.d;
-            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
-                int i4 = i2 + this.e;
-                re reVar2 = new re(i4, (byte) 15);
-                arrayList.add(new j7b(qraVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, reVar, reVar2));
-                reVar = reVar2;
-                i2 = i4;
-            }
+    public static String a(float f) {
+        float round = Math.round(f * 10.0f) / 10.0f;
+        long j = (long) round;
+        return round == ((float) j) ? String.valueOf(j) : String.valueOf(round);
+    }
+
+    public final void b(boolean z, float f) {
+        String concat = a(f).concat("X");
+        jp jpVar = this.a;
+        if (z && TextUtils.equals(jpVar.i, concat)) {
+            return;
         }
-        qraVar.c = arrayList;
-        qraVar.b = new CountDownLatch(((ArrayList) qraVar.c).size());
-        ArrayList arrayList2 = (ArrayList) qraVar.c;
-        int size = arrayList2.size();
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            ((j7b) obj).start();
+        jpVar.a();
+        jpVar.t(concat, z, true);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        jp jpVar = this.a;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setStrokeWidth(cn.O(1.6f));
+            RectF rectF = cn.P;
+            rectF.set(((cn.M(24.0f) - jpVar.c()) / 2.0f) - cn.O(3.0f), cn.O(0.2f) + ((cn.M(24.0f) - jpVar.e) / 2.0f), cn.O(3.0f) + ((jpVar.c() + cn.M(24.0f)) / 2.0f), (cn.M(24.0f) + jpVar.e) / 2.0f);
+            canvas.drawRoundRect(rectF, cn.O(3.0f), cn.O(3.0f), paint);
         }
-        ((CountDownLatch) qraVar.b).await();
-        Socket socket = (Socket) qraVar.d;
-        if (socket != null) {
-            return socket;
+        jpVar.a.setStrokeWidth(cn.O(0.3f));
+        jpVar.setBounds(0, (int) ((cn.M(24.0f) - jpVar.e) / 2.0f), cn.M(24.0f), (int) ((cn.M(24.0f) + jpVar.e) / 2.0f));
+        jpVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.C = i;
+        Paint paint = this.b;
+        if (paint != null) {
+            paint.setAlpha(i);
         }
-        Exception exc = (Exception) qraVar.e;
-        if (exc != null) {
-            throw exc;
-        }
-        throw new umd(44, "No viable interface to connect");
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

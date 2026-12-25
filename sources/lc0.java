@@ -3,12 +3,12 @@
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class lc0 {
     public final String a;
     public final Integer b;
-    public final ka4 c;
+    public final ia4 c;
     public final long d;
     public final long e;
     public final HashMap f;
@@ -17,10 +17,10 @@ public final class lc0 {
     public final byte[] i;
     public final byte[] j;
 
-    public lc0(String str, Integer num, ka4 ka4Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
+    public lc0(String str, Integer num, ia4 ia4Var, long j, long j2, HashMap hashMap, Integer num2, String str2, byte[] bArr, byte[] bArr2) {
         this.a = str;
         this.b = num;
-        this.c = ka4Var;
+        this.c = ia4Var;
         this.d = j;
         this.e = j2;
         this.f = hashMap;
@@ -47,7 +47,7 @@ public final class lc0 {
         kc0 kc0Var = new kc0();
         String str = this.a;
         if (str == null) {
-            uod.j("Null transportName");
+            pod.j("Null transportName");
             return null;
         }
         kc0Var.a = str;
@@ -56,12 +56,12 @@ public final class lc0 {
         kc0Var.b = this.h;
         kc0Var.i = this.i;
         kc0Var.j = this.j;
-        ka4 ka4Var = this.c;
-        if (ka4Var == null) {
-            uod.j("Null encodedPayload");
+        ia4 ia4Var = this.c;
+        if (ia4Var == null) {
+            pod.j("Null encodedPayload");
             return null;
         }
-        kc0Var.e = ka4Var;
+        kc0Var.e = ia4Var;
         kc0Var.f = Long.valueOf(this.d);
         kc0Var.g = Long.valueOf(this.e);
         kc0Var.h = new HashMap(this.f);

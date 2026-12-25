@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class l95 {
-    public final u95 a;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
 
-    public l95(u95 u95Var, cyf cyfVar) {
-        this.a = u95Var;
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface l95 {
+    s95 B(int i, int i2, int i3);
+
+    EGLSurface D(EGLContext eGLContext, EGLDisplay eGLDisplay);
+
+    void N(EGLDisplay eGLDisplay);
+
+    EGLContext n(EGLDisplay eGLDisplay, int i, int[] iArr);
+
+    EGLSurface s(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
 }

@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface o60 {
     void C();
 
-    void Q(sye syeVar);
+    void Q(jxe jxeVar);
 
     void Y();
 
@@ -13,9 +13,9 @@ public interface o60 {
 
     void d0();
 
-    void h(int i);
+    void g0(jxe jxeVar);
 
-    void h0(sye syeVar);
+    void h(int i);
 
     void j(boolean z);
 
@@ -23,7 +23,7 @@ public interface o60 {
 
     void s0();
 
-    void w0(long j, int i, long j2);
+    void v0(long j, int i, long j2);
 
     void z();
 }

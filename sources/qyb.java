@@ -1,7 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface qyb extends we3 {
-    void b(long j);
+public final class qyb implements oyb {
+    public static final f70 d = new f70(7);
+    public final Object a = new Object();
+    public volatile oyb b;
+    public Object c;
+
+    public qyb(oyb oybVar) {
+        this.b = oybVar;
+    }
+
+    @Override // oyb
+    public final Object get() {
+        oyb oybVar = this.b;
+        f70 f70Var = d;
+        if (oybVar != f70Var) {
+            synchronized (this.a) {
+                if (this.b != f70Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = f70Var;
+                    return obj;
+                }
+            }
+        }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
+    }
 }

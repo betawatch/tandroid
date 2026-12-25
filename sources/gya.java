@@ -1,72 +1,55 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gya implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a2b b;
+public final class gya extends yb9 {
+    public final /* synthetic */ a1b y;
 
-    public /* synthetic */ gya(a2b a2bVar, byte b) {
-        this.a = b;
-        this.b = a2bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gya(a1b a1bVar, Context context, job jobVar, fya fyaVar, z6c z6cVar) {
+        super(context, jobVar, fyaVar, z6cVar);
+        this.y = a1bVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        a2b a2bVar = this.b;
-        switch (b) {
-            case 0:
-                int closestTab = a2bVar.getClosestTab();
-                g76 K = g76.K(a2bVar.k1, view);
-                K.Q = false;
-                if (a2bVar.M(closestTab, new dw8(K, (byte) 18))) {
-                    if (closestTab == 13 || closestTab == 11) {
-                        K.d0(0.0f, -cn.M(52.0f));
-                    } else {
-                        K.q0 = true;
-                    }
-                    K.s = (short) 0;
-                    K.c0();
-                    break;
-                }
-                break;
-            case 1:
-                c5b c5bVar = a2bVar.h;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = c5bVar.b;
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-                }
-                if (a2bVar.M(a2bVar.getClosestTab(), new zp8(a2bVar, (byte) 19))) {
-                    c5bVar.U(null, null);
-                    break;
-                }
-                break;
-            case 2:
-                a2bVar.E(true);
-                break;
-            case 3:
-                if (a2bVar.h0.getAlpha() >= 0.1f) {
-                    dza dzaVar = a2bVar.O;
-                    if (dzaVar != null && dzaVar.h()) {
-                        dzaVar.j();
-                    }
-                    gza gzaVar = a2bVar.P;
-                    if (gzaVar != null && gzaVar.f) {
-                        a2bVar.w1(true);
-                        break;
+    @Override // yb9
+    public final void c() {
+        kya kyaVar;
+        int measuredWidth = getMeasuredWidth();
+        int visualHeight = (int) getVisualHeight();
+        Rect rect = this.w;
+        rect.set(0, 0, measuredWidth, visualHeight);
+        setClipBounds(rect);
+        invalidate();
+        a1b a1bVar = this.y;
+        wza[] wzaVarArr = a1bVar.b0;
+        if (wzaVarArr != null) {
+            for (wza wzaVar : wzaVarArr) {
+                if (wzaVar != null && (kyaVar = wzaVar.h) != null) {
+                    int paddingTop = kyaVar.getPaddingTop();
+                    kya kyaVar2 = wzaVar.h;
+                    int paddingLeft = kyaVar2.getPaddingLeft();
+                    int U = a1bVar.U(wzaVar.y);
+                    int paddingRight = wzaVar.h.getPaddingRight();
+                    kya kyaVar3 = wzaVar.h;
+                    int T = a1bVar.T(a1bVar.y0());
+                    kyaVar3.l3 = T;
+                    kyaVar2.setPadding(paddingLeft, U, paddingRight, T);
+                    int paddingTop2 = paddingTop - wzaVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        cn.K(wzaVar.h, new jxa(wzaVar, paddingTop2, (byte) 2));
                     }
                 }
-                break;
-            default:
-                e eVar = a2bVar.k1;
-                eVar.getMessagesController().d4.edit().putBoolean("story_keep", true).apply();
-                svb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                break;
+                if (wzaVar != null && wzaVar.n != null) {
+                    a1bVar.N1(wzaVar);
+                }
+            }
+        }
+        hq3 hq3Var = a1bVar.G0;
+        if (hq3Var != null) {
+            hq3Var.setTranslationY(a1bVar.B1);
         }
     }
 }

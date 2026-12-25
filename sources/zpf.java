@@ -1,37 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class zpf {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
+public final class zpf implements k68 {
+    public static final zpf a = new zpf();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case j38.u0 /* 58 */:
-                    case j38.v0 /* 59 */:
-                    case j38.w0 /* 60 */:
-                    case j38.x0 /* 61 */:
-                    case j38.y0 /* 62 */:
-                    case j38.z0 /* 63 */:
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case j38.b1 /* 91 */:
-                            case j38.c1 /* 92 */:
-                            case j38.d1 /* 93 */:
-                                break;
-                            default:
-                        }
-                }
-            }
-            return false;
-        }
-        return true;
+        throw null;
     }
 }

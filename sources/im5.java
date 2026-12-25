@@ -1,17 +1,39 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RectF;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class im5 {
-    public int a;
-    public int b;
-    public final RectF c = new RectF();
-    public final Path d = new Path();
-    public final RectF e = new RectF();
-    public final RectF f = new RectF();
-    public final PointF g = new PointF();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class im5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ GroupCallMessagesController b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ GroupCallMessage d;
+
+    public /* synthetic */ im5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
+                break;
+            case 1:
+                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
+                break;
+            default:
+                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
+                break;
+        }
+    }
 }

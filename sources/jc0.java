@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class jc0 {
     public final Integer a;
     public final Object b;
-    public final v39 c;
+    public final v29 c;
     public final dd0 d;
 
-    public jc0(Integer num, Object obj, v39 v39Var, dd0 dd0Var) {
+    public jc0(Integer num, Object obj, v29 v29Var, dd0 dd0Var) {
         this.a = num;
         if (obj == null) {
-            uod.j("Null payload");
+            pod.j("Null payload");
             throw null;
         }
         this.b = obj;
-        this.c = v39Var;
+        this.c = v29Var;
         this.d = dd0Var;
     }
 
     public static jc0 a(Object obj) {
-        return new jc0(null, obj, v39.a, null);
+        return new jc0(null, obj, v29.a, null);
     }
 
     public final boolean equals(Object obj) {

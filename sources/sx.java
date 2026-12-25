@@ -7,17 +7,17 @@ import android.view.View;
 import android.widget.HorizontalScrollView;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class sx extends HorizontalScrollView {
-    public final /* synthetic */ iv5 a;
+    public final /* synthetic */ ev5 a;
     public final /* synthetic */ tx b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sx(tx txVar, Activity activity, iv5 iv5Var) {
+    public sx(tx txVar, Activity activity, ev5 ev5Var) {
         super(activity);
         this.b = txVar;
-        this.a = iv5Var;
+        this.a = ev5Var;
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
@@ -31,25 +31,25 @@ public final class sx extends HorizontalScrollView {
 
     @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        k3c k3cVar = this.b.e;
-        k3cVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), k3cVar.getMeasuredHeight());
+        e2c e2cVar = this.b.e;
+        e2cVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), e2cVar.getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
-        iv5 iv5Var = this.a;
-        if (iv5Var.d != null) {
-            iv5Var.d = null;
-            iv5Var.f = null;
+        ev5 ev5Var = this.a;
+        if (ev5Var.d != null) {
+            ev5Var.d = null;
+            ev5Var.f = null;
         }
         this.b.a();
-        m6c m6cVar = ((o) iv5Var).T0;
-        if (m6cVar == null || !m6cVar.w()) {
+        f5c f5cVar = ((o) ev5Var).T0;
+        if (f5cVar == null || !f5cVar.w()) {
             return;
         }
-        m6cVar.v();
+        f5cVar.v();
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.View

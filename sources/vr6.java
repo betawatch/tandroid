@@ -1,32 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vr6 implements we {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ev6 b;
+public final /* synthetic */ class vr6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ bv6 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ vr6(ev6 ev6Var, byte b) {
-        this.a = b;
-        this.b = ev6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ vr6(bv6 bv6Var, int i, boolean z, boolean z2) {
+        this.b = bv6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ev6 ev6Var = this.b;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        bv6 bv6Var = this.b;
         switch (b) {
             case 0:
-                ev6Var.b[ev6Var.a].d();
-                ev6Var.O1(true, true);
+                bv6Var.c2(z3, z2, z);
                 break;
             default:
-                ev6Var.r0 = true;
-                if (ev6Var.a != 0) {
-                    ev6Var.a2(0, true, null, true);
-                    break;
-                }
+                boolean z4 = bv6Var.N;
+                bv6Var.N = z3;
+                bv6Var.c2(z2, z, true);
+                bv6Var.N = z4;
                 break;
         }
+    }
+
+    public /* synthetic */ vr6(bv6 bv6Var, boolean z, boolean z2, boolean z3) {
+        this.b = bv6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

@@ -1,176 +1,49 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class avc {
-    public static final avc f = new avc(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class avc implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UserInfoActivity b;
 
-    public avc(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
+    public /* synthetic */ avc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
-            }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
-        }
-    }
-
-    public final int b() {
-        int g;
-        int i;
-        int g2;
-        int i2 = this.d;
-        if (i2 != -1) {
-            return i2;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.a; i4++) {
-            int i5 = this.b[i4];
-            int i6 = i5 >>> 3;
-            int i7 = i5 & 7;
-            if (i7 != 0) {
-                if (i7 == 1) {
-                    ((Long) this.c[i4]).getClass();
-                    g2 = op2.g(i6) + 8;
-                } else if (i7 == 2) {
-                    q81 q81Var = (q81) this.c[i4];
-                    int g3 = op2.g(i6);
-                    int size = q81Var.size();
-                    i3 = yz6.d(size, size, g3, i3);
-                } else if (i7 == 3) {
-                    g = op2.g(i6) << 1;
-                    i = ((avc) this.c[i4]).b();
-                } else {
-                    if (i7 != 5) {
-                        vga.q(z46.b());
-                        return 0;
+    @Override // cxc
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.N = (TL_account.TL_birthday) obj;
+                za zaVar = userInfoActivity.y;
+                if (zaVar != null) {
+                    zaVar.j3.O(true);
+                }
+                userInfoActivity.m0(true);
+                break;
+            default:
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.O != chat) {
+                    userInfoActivity.O = chat;
+                    if (chat != null) {
+                        yw2.v(null, 2131751156, b61.b0(userInfoActivity), R.raw.contact_check, 36);
                     }
-                    ((Integer) this.c[i4]).getClass();
-                    g2 = op2.g(i6) + 4;
-                }
-                i3 = g2 + i3;
-            } else {
-                long longValue = ((Long) this.c[i4]).longValue();
-                g = op2.g(i6);
-                i = op2.i(longValue);
-            }
-            i3 = i + g + i3;
-        }
-        this.d = i3;
-        return i3;
-    }
-
-    public final void c(int i, Object obj) {
-        if (!this.e) {
-            uod.b();
-            return;
-        }
-        a(this.a + 1);
-        int[] iArr = this.b;
-        int i2 = this.a;
-        iArr[i2] = i;
-        this.c[i2] = obj;
-        this.a = i2 + 1;
-    }
-
-    public final void d(fxd fxdVar) {
-        if (this.a != 0) {
-            fxdVar.getClass();
-            op2 op2Var = (op2) fxdVar.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    op2Var.D(i3, ((Long) obj).longValue());
-                } else if (i4 == 1) {
-                    op2Var.s(i3, ((Long) obj).longValue());
-                } else if (i4 == 2) {
-                    op2Var.o(i3, (q81) obj);
-                } else if (i4 == 3) {
-                    op2Var.A(i3, 3);
-                    ((avc) obj).d(fxdVar);
-                    op2Var.A(i3, 4);
-                } else {
-                    if (i4 != 5) {
-                        w5c.m(z46.b());
-                        return;
+                    userInfoActivity.m0(true);
+                    za zaVar2 = userInfoActivity.y;
+                    if (zaVar2 != null) {
+                        zaVar2.j3.O(true);
+                        break;
                     }
-                    op2Var.q(i3, ((Integer) obj).intValue());
                 }
-            }
+                break;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof avc)) {
-            return false;
-        }
-        avc avcVar = (avc) obj;
-        int i = this.a;
-        if (i == avcVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = avcVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = avcVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (527 + i) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
     }
 }

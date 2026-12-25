@@ -1,47 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e59 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k59 b;
+public enum e59 {
+    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
+    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
+    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
+    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
+    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
+    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
+    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
+    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
+    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
+    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
+    H(R.drawable.leave, R.drawable.leave, "LEAVE"),
+    I(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
+    J(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
+    K(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
+    L(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
+    M(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
+    N(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
+    O(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
 
-    public /* synthetic */ e59(k59 k59Var, byte b) {
-        this.a = b;
-        this.b = k59Var;
-    }
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        k59 k59Var = this.b;
-        switch (b) {
-            case 0:
-                k59Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k59Var.invalidate();
-                break;
-            case 1:
-                k59Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = k59Var.M + cn.M(28.0f);
-                float M2 = k59Var.N + cn.M(52.0f);
-                float f = k59Var.H;
-                k59Var.K = M - (M * f);
-                k59Var.L = M2 - (f * M2);
-                k59Var.invalidate();
-                break;
-            case 2:
-                k59Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (cn.q.x - cn.M(36.0f)) - cn.M(52.0f);
-                h59 h59Var = k59Var.c;
-                h59Var.getLayoutParams().width = cn.M(52.0f) + ((int) (M3 * k59Var.I));
-                h59Var.requestLayout();
-                break;
-            default:
-                k59Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                k59Var.e();
-                break;
-        }
+    e59(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

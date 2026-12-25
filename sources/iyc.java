@@ -1,9 +1,47 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public interface iyc {
-    void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class iyc extends c4 {
+    public static final Parcelable.Creator<iyc> CREATOR = new ha7((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
+
+    public iyc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof iyc)) {
+            return false;
+        }
+        iyc iycVar = (iyc) obj;
+        return this.a == iycVar.a && n46.a(this.b, iycVar.b) && this.c == iycVar.c;
+    }
+
+    public final int hashCode() {
+        return yw2.k(this.a * 31, 31, this.b) + this.c;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.l(parcel, 2, this.b);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        nlf.s(parcel, r);
+    }
 }

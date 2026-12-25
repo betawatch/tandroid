@@ -1,122 +1,308 @@
 // default package
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.TreeMap;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class uwf {
-    public static final g8f a(v8f v8fVar) {
-        try {
-            uzc e = v8fVar.e();
-            if (e == null) {
-                throw new d7f("Parser being asked to parse an empty input stream");
-            }
-            try {
-                byte b = e.b;
-                byte b2 = e.a;
-                int i = 0;
-                if (b2 == Byte.MIN_VALUE) {
-                    long a = v8fVar.a();
-                    if (a > 1000) {
-                        throw new d7f("Parser being asked to read a large CBOR array");
-                    }
-                    b(b, a);
-                    g8f[] g8fVarArr = new g8f[(int) a];
-                    while (i < a) {
-                        g8fVarArr[i] = a(v8fVar);
-                        i++;
-                    }
-                    return new l6f(oae.B(g8fVarArr));
-                }
-                if (b2 != -96) {
-                    if (b2 == -64) {
-                        throw new d7f("Tags are currently unsupported");
-                    }
-                    if (b2 == -32) {
-                        return new q6f(v8fVar.f());
-                    }
-                    if (b2 == 0 || b2 == 32) {
-                        long b3 = v8fVar.b();
-                        b(b, b3 > 0 ? b3 : ~b3);
-                        return new i7f(b3);
-                    }
-                    if (b2 == 64) {
-                        v8fVar.l((byte) 64);
-                        byte[] n = v8fVar.n();
-                        int length = n.length;
-                        b(b, length);
-                        return new r6f(e3f.o(length, n));
-                    }
-                    if (b2 != 96) {
-                        throw new d7f("Unidentifiable major type: " + ((b2 >> 5) & 7));
-                    }
-                    v8fVar.l((byte) 96);
-                    String str = new String(v8fVar.n(), StandardCharsets.UTF_8);
-                    b(b, str.length());
-                    return new v7f(str);
-                }
-                long d = v8fVar.d();
-                if (d > 1000) {
-                    throw new d7f("Parser being asked to read a large CBOR map");
-                }
-                b(b, d);
-                int i2 = (int) d;
-                s8b[] s8bVarArr = new s8b[i2];
-                g8f g8fVar = null;
-                int i3 = 0;
-                while (i3 < d) {
-                    g8f a2 = a(v8fVar);
-                    if (g8fVar != null && a2.compareTo(g8fVar) <= 0) {
-                        throw new np2("Keys in CBOR Map not in strictly ascending natural order:\nPrevious key: " + g8fVar.toString() + "\nCurrent key: " + a2.toString());
-                    }
-                    s8bVarArr[i3] = new s8b(a2, a(v8fVar), (byte) 22);
-                    i3++;
-                    g8fVar = a2;
-                }
-                TreeMap treeMap = new TreeMap();
-                while (i < i2) {
-                    s8b s8bVar = s8bVarArr[i];
-                    if (treeMap.containsKey((g8f) s8bVar.b)) {
-                        throw new np2("Attempted to add duplicate key to canonical CBOR Map.");
-                    }
-                    treeMap.put((g8f) s8bVar.b, (g8f) s8bVar.c);
-                    i++;
-                }
-                return new r7f(ece.c(treeMap));
-            } catch (IOException | RuntimeException e2) {
-                throw new d7f(e2);
-            }
-        } catch (IOException e3) {
-            throw new d7f(e3);
-        }
+public enum uwf implements b9e {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(11),
+    n(12),
+    r(13),
+    s(14),
+    w(21),
+    x(22),
+    y(23),
+    H(24),
+    I(v28.W1),
+    J(v28.X1),
+    K(v28.Y1),
+    L(v28.Z1),
+    M(v28.g2),
+    N(v28.h2),
+    O(v28.i2),
+    P(v28.j2),
+    Q(v28.k2),
+    R(v28.q2),
+    S(v28.r2),
+    T(v28.t2),
+    U(v28.s2),
+    V(v28.A2),
+    W(v28.B2),
+    X(v28.C2),
+    Y(v28.D2),
+    Z(v28.E2),
+    a0(241),
+    b0(v28.Q3),
+    c0(v28.R3),
+    d0(v28.S3),
+    e0(v28.T3),
+    f0(v28.U2),
+    g0(v28.V2),
+    h0(v28.W2),
+    i0(v28.X2),
+    j0(v28.h5),
+    k0(v28.i5),
+    l0(v28.j5),
+    m0(v28.k5),
+    n0(v28.l5),
+    o0(v28.r5),
+    p0(v28.s5),
+    q0(v28.t5),
+    r0(v28.u5),
+    s0(v28.v5),
+    t0(v28.B5),
+    u0(v28.C5),
+    v0(v28.D5),
+    w0(v28.E5),
+    x0(v28.L5),
+    y0(v28.M5),
+    z0(v28.N5),
+    A0(v28.O5),
+    B0(v28.V5),
+    C0(v28.W5),
+    D0(v28.X5),
+    E0(v28.Y5),
+    F0(31),
+    G0(32),
+    H0(33),
+    I0(41),
+    J0(42),
+    K0(43),
+    L0(51),
+    M0(52),
+    N0(53),
+    O0(61),
+    P0(62),
+    Q0(63),
+    R0(71),
+    S0(72),
+    T0(73),
+    U0(81),
+    V0(82),
+    W0(83),
+    X0(91),
+    Y0(92),
+    Z0(93),
+    a1(v28.v1),
+    b1(v28.w1),
+    c1(v28.x1),
+    d1(v28.F1),
+    e1(v28.G1),
+    f1(123),
+    g1(v28.O1),
+    h1(v28.P1),
+    i1(v28.Q1),
+    j1(v28.m1),
+    k1(v28.n1),
+    l1(v28.o1),
+    m1(v28.p1),
+    n1(v28.K2),
+    o1(v28.L2),
+    p1(v28.M2),
+    q1(v28.N2),
+    r1(100),
+    s1(101),
+    t1(v28.Z3),
+    u1(v28.a4),
+    v1(v28.i4),
+    w1(v28.j4),
+    x1(v28.d3),
+    y1(v28.e3),
+    z1(v28.f3),
+    A1(203),
+    B1(v28.h3),
+    C1(v28.i3),
+    D1(v28.j3),
+    E1(v28.k3),
+    F1(v28.l3),
+    G1(v28.m3),
+    H1(v28.n3),
+    I1(v28.o3),
+    J1(v28.p3),
+    K1(v28.q3),
+    L1(v28.r3),
+    M1(215),
+    N1(v28.s3),
+    O1(v28.t3),
+    P1(v28.u3),
+    Q1(v28.v3),
+    R1(v28.w3),
+    S1(v28.t4),
+    T1(v28.u4),
+    U1(v28.v4),
+    V1(v28.D4),
+    W1(v28.N4),
+    X1(v28.O4),
+    Y1(v28.P4),
+    Z1(v28.X4),
+    a2(v28.Y4),
+    b2(361),
+    c2(371),
+    d2(381),
+    e2(391),
+    f2(401),
+    g2(402),
+    h2(403),
+    i2(404),
+    j2(405),
+    k2(411),
+    l2(412),
+    m2(413),
+    n2(414),
+    o2(415),
+    p2(421),
+    q2(422),
+    r2(423),
+    s2(424),
+    t2(441),
+    u2(461),
+    v2(462),
+    w2(463),
+    x2(464),
+    y2(431),
+    z2(432),
+    A2(442),
+    B2(443),
+    C2(471),
+    D2(472),
+    E2(473),
+    F2(474),
+    G2(475),
+    H2(451),
+    I2(452),
+    J2(453),
+    K2(454),
+    L2(481),
+    M2(482),
+    N2(483),
+    O2(484),
+    P2(491),
+    Q2(492),
+    R2(501),
+    S2(502),
+    T2(503),
+    U2(504),
+    V2(511),
+    W2(512),
+    X2(513),
+    Y2(514),
+    Z2(521),
+    a3(522),
+    b3(523),
+    c3(524),
+    d3(531),
+    e3(532),
+    f3(533),
+    g3(534),
+    h3(541),
+    i3(542),
+    j3(543),
+    k3(544),
+    l3(551),
+    m3(552),
+    n3(553),
+    o3(554),
+    p3(561),
+    q3(562),
+    r3(563),
+    s3(564),
+    t3(571),
+    u3(572),
+    v3(573),
+    w3(574),
+    x3(581),
+    y3(582),
+    z3(583),
+    A3(584),
+    B3(591),
+    C3(592),
+    D3(593),
+    E3(594),
+    F3(601),
+    G3(602),
+    H3(603),
+    I3(604),
+    J3(605),
+    K3(611),
+    L3(612),
+    M3(613),
+    N3(614),
+    O3(621),
+    P3(622),
+    Q3(623),
+    R3(624),
+    S3(631),
+    T3(632),
+    U3(633),
+    V3(634),
+    W3(641),
+    X3(642),
+    Y3(643),
+    Z3(644),
+    a4(651),
+    b4(652),
+    c4(659),
+    d4(653),
+    e4(654),
+    f4(655),
+    g4(656),
+    h4(657),
+    i4(658),
+    j4(671),
+    k4(672),
+    l4(673),
+    m4(681),
+    n4(682),
+    o4(683),
+    p4(684),
+    q4(691),
+    r4(692),
+    s4(693),
+    t4(694),
+    u4(701),
+    v4(702),
+    w4(703),
+    x4(704),
+    y4(711),
+    z4(712),
+    A4(713),
+    B4(714),
+    C4(721),
+    D4(722),
+    E4(723),
+    F4(724),
+    G4(725),
+    H4(731),
+    I4(732),
+    J4(733),
+    K4(734),
+    L4(735),
+    M4(741),
+    N4(742),
+    O4(743),
+    P4(744),
+    Q4(745),
+    R4(751),
+    S4(752),
+    T4(753),
+    U4(754),
+    V4(761),
+    W4(762),
+    X4(763),
+    Y4(764);
+
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    uwf(int i) {
+        this.a = i;
     }
 
-    public static final void b(byte b, long j) {
-        switch (b) {
-            case 24:
-                if (j < 24) {
-                    throw new np2(j19.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
-                }
-                return;
-            case 25:
-                if (j < 256) {
-                    throw new np2(j19.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
-                }
-                return;
-            case 26:
-                if (j < 65536) {
-                    throw new np2(j19.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
-                }
-                return;
-            case 27:
-                if (j < 4294967296L) {
-                    throw new np2(j19.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
-                }
-                return;
-            default:
-                return;
-        }
+    @Override // b9e
+    public final int zza() {
+        return this.a;
     }
 }

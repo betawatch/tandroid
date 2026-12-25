@@ -1,17 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t86 extends c25 implements s15 {
-    public static final t86 a = new t86(3, v86.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-    @Override // s15
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = v86.c;
-        ((v86) obj).getClass();
-        if (obj3 instanceof ru2) {
-            throw ((ru2) obj3).a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t86 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k5 b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ t86(k5 k5Var, int i, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.c = i;
+    }
+
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
+            default:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
         }
-        return obj3;
     }
 }

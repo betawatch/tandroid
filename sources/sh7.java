@@ -1,194 +1,304 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseBooleanArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class sh7 {
-    public static final char[] a;
+public final class sh7 {
+    public final Boolean a;
+    public final byte b;
+    public final long c;
+    public final ArrayList e;
+    public final SparseBooleanArray g;
+    public final boolean i;
+    public final boolean j;
+    public final /* synthetic */ uh7 k;
+    public final LongSparseArray d = new LongSparseArray();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                b(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                b(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        a(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
-                }
-                sb2.append(Character.toLowerCase(charAt));
-            }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            q81 q81Var = q81.c;
-            sb.append(ipf.a(new q81(((String) obj).getBytes(l46.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof q81) {
-            sb.append(": \"");
-            sb.append(ipf.a((q81) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof h45) {
-            sb.append(" {");
-            c((h45) obj, sb, i + 2);
-            sb.append("\n");
-            a(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        int i3 = i + 2;
-        b(sb, i3, "key", entry.getKey());
-        b(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        a(i, sb);
-        sb.append("}");
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
-    
-        r13 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
-    
-        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
-    
-        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
-     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0147  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x0155  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void c(h45 h45Var, StringBuilder sb, int i) {
+    public sh7(uh7 uh7Var, Boolean bool, int i, ArrayList arrayList, long j, SparseBooleanArray sparseBooleanArray) {
+        LongSparseArray longSparseArray;
         int i2;
-        boolean booleanValue;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = h45Var.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i3++;
+        long j2;
+        TLRPC.MessageFwdHeader messageFwdHeader;
+        qh7 qh7Var;
+        this.k = uh7Var;
+        this.g = new SparseBooleanArray();
+        this.a = bool;
+        this.b = i;
+        this.c = j;
+        this.e = arrayList;
+        if (sparseBooleanArray != null) {
+            this.g = sparseBooleanArray;
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                b(sb, i, ax2.n(4, 0, substring), h45.e(method2, h45Var, new Object[0]));
-            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                b(sb, i, ax2.n(3, 0, substring), h45.e(method, h45Var, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object e = h45.e(method4, h45Var, new Object[0]);
-                    if (method5 == null) {
-                        booleanValue = true;
-                        if (e instanceof Boolean) {
-                            equals = !((Boolean) e).booleanValue();
-                        } else if (!(e instanceof Integer)) {
-                            if (!(e instanceof Float)) {
-                                if (!(e instanceof Double)) {
-                                    equals = e instanceof String ? e.equals("") : e instanceof q81 ? e.equals(q81.c) : !(e instanceof p3) ? false : false;
-                                }
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            qh7 qh7Var2 = (qh7) arrayList.get(i3);
+            if (i == 0 && sparseBooleanArray == null) {
+                this.g.put(qh7Var2.i1(), true);
+            }
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            if (i != 1) {
+                tL_message.date = ConnectionsManager.getInstance(qh7Var2.K1).getCurrentTime();
+            } else {
+                tL_message.date = qh7Var2.k.date;
+            }
+            TLRPC.Message message = qh7Var2.k;
+            int i4 = qh7Var2.K1;
+            tL_message.id = message.id;
+            int i5 = i3;
+            tL_message.grouped_id = message.grouped_id;
+            tL_message.peer_id = message.peer_id;
+            tL_message.from_id = message.from_id;
+            tL_message.message = message.message;
+            tL_message.rich_message = message.rich_message;
+            tL_message.media = message.media;
+            tL_message.action = message.action;
+            tL_message.edit_date = 0;
+            ArrayList<TLRPC.MessageEntity> arrayList2 = message.entities;
+            if (arrayList2 != null) {
+                tL_message.entities.addAll(arrayList2);
+            }
+            boolean booleanValue = bool == null ? qh7Var2.k.out : bool.booleanValue();
+            tL_message.out = booleanValue;
+            if (booleanValue) {
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                tL_peerUser.user_id = yuc.h(i4).e();
+            }
+            tL_message.unread = false;
+            TLRPC.Message message2 = qh7Var2.k;
+            tL_message.via_bot_id = message2.via_bot_id;
+            tL_message.reply_markup = message2.reply_markup;
+            tL_message.post = message2.post;
+            tL_message.legacy = message2.legacy;
+            tL_message.restriction_reason = message2.restriction_reason;
+            TLRPC.Message message3 = message2.replyMessage;
+            tL_message.replyMessage = message3;
+            if (message3 == null && (qh7Var = qh7Var2.C) != null) {
+                tL_message.replyMessage = qh7Var.k;
+            }
+            tL_message.reply_to = message2.reply_to;
+            tL_message.invert_media = message2.invert_media;
+            if (i == 0) {
+                long e = yuc.h(i4).e();
+                j2 = 0;
+                if (uh7Var.i) {
+                    i2 = i4;
+                } else {
+                    TLRPC.Message message4 = qh7Var2.k;
+                    messageFwdHeader = message4.fwd_from;
+                    if (messageFwdHeader != null) {
+                        if (qh7Var2.f3()) {
+                            uh7Var.m = true;
+                        } else {
+                            uh7Var.h = true;
+                        }
+                        i2 = i4;
+                    } else {
+                        i2 = i4;
+                        long j3 = message4.from_id.user_id;
+                        if (j3 == 0 || message4.dialog_id != e || j3 != e) {
+                            messageFwdHeader = new TLRPC.TL_messageFwdHeader();
+                            messageFwdHeader.from_id = qh7Var2.k.from_id;
+                            if (qh7Var2.f3()) {
+                                uh7Var.m = true;
+                            } else {
+                                uh7Var.h = true;
                             }
                         }
-                        if (equals) {
-                            booleanValue = false;
-                        }
-                    } else {
-                        booleanValue = ((Boolean) h45.e(method5, h45Var, new Object[0])).booleanValue();
                     }
-                    if (booleanValue) {
-                        b(sb, i, substring, e);
+                    if (messageFwdHeader != null) {
+                        tL_message.fwd_from = messageFwdHeader;
+                        tL_message.flags |= 4;
+                    }
+                    if (qh7Var2.n5()) {
+                        tL_message.id = qh7Var2.T0();
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = tL_message.fwd_from;
+                        if (messageFwdHeader2 != null && messageFwdHeader2.from_id != null) {
+                            messageFwdHeader2.from_id = (TLRPC.Peer) TLObject.deepCopy(qh7Var2.k.peer_id, new zb7((byte) 26));
+                            long n = im3.n(qh7Var2.k.from_id);
+                            if (n > 0) {
+                                tL_message.via_bot_id = n;
+                            }
+                        }
+                    }
+                }
+                messageFwdHeader = null;
+                if (messageFwdHeader != null) {
+                }
+                if (qh7Var2.n5()) {
+                }
+            } else {
+                i2 = i4;
+                j2 = 0;
+            }
+            rh7 rh7Var = new rh7(uh7Var, i2, tL_message, i);
+            rh7Var.u1 = i == 0;
+            rh7Var.t1 = true;
+            if (!this.i) {
+                ArrayList<TLRPC.MessageEntity> arrayList3 = rh7Var.k.entities;
+                int size = arrayList3.size();
+                int i6 = 0;
+                while (true) {
+                    if (i6 >= size) {
+                        break;
+                    }
+                    TLRPC.MessageEntity messageEntity = arrayList3.get(i6);
+                    i6++;
+                    if (messageEntity instanceof TLRPC.TL_messageEntitySpoiler) {
+                        this.i = true;
+                        break;
                     }
                 }
             }
-            i2 = 3;
-        }
-        avc avcVar = h45Var.unknownFields;
-        if (avcVar != null) {
-            for (int i4 = 0; i4 < avcVar.a; i4++) {
-                b(sb, i, String.valueOf(avcVar.b[i4] >>> 3), avcVar.c[i4]);
+            rh7Var.k.dialog_id = j;
+            if (rh7Var.g1() != j2) {
+                lh7 lh7Var = (lh7) this.d.get(rh7Var.g1(), null);
+                if (lh7Var == null) {
+                    lh7Var = new lh7();
+                    this.d.put(rh7Var.g1(), lh7Var);
+                }
+                lh7Var.d.add(rh7Var);
             }
+            this.f.add(0, rh7Var);
+            if (qh7Var2.e4()) {
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) qh7Var2.k.media;
+                th7 th7Var = new th7();
+                th7Var.poll = tL_messageMediaPoll.poll;
+                th7Var.provider = tL_messageMediaPoll.provider;
+                TLRPC.TL_pollResults tL_pollResults = new TLRPC.TL_pollResults();
+                th7Var.results = tL_pollResults;
+                int i7 = tL_messageMediaPoll.results.total_voters;
+                tL_pollResults.total_voters = i7;
+                th7Var.a = i7;
+                rh7Var.k.media = th7Var;
+                if (qh7Var2.D()) {
+                    int size2 = tL_messageMediaPoll.results.results.size();
+                    for (int i8 = 0; i8 < size2; i8++) {
+                        TLRPC.PollAnswerVoters pollAnswerVoters = tL_messageMediaPoll.results.results.get(i8);
+                        if (pollAnswerVoters.chosen) {
+                            TLRPC.PollAnswerVoters pollAnswerVoters2 = new TLRPC.PollAnswerVoters();
+                            pollAnswerVoters2.chosen = pollAnswerVoters.chosen;
+                            pollAnswerVoters2.correct = pollAnswerVoters.correct;
+                            pollAnswerVoters2.flags = pollAnswerVoters.flags;
+                            pollAnswerVoters2.option = pollAnswerVoters.option;
+                            pollAnswerVoters2.voters = pollAnswerVoters.voters;
+                            this.h.add(pollAnswerVoters2);
+                            th7Var.results.results.add(pollAnswerVoters2);
+                        } else {
+                            th7Var.results.results.add(pollAnswerVoters);
+                        }
+                    }
+                }
+            }
+            i3 = i5 + 1;
+        }
+        qh7 qh7Var3 = null;
+        int i9 = 0;
+        while (true) {
+            int size3 = this.d.size();
+            longSparseArray = this.d;
+            if (i9 >= size3) {
+                break;
+            }
+            ((lh7) longSparseArray.valueAt(i9)).a();
+            i9++;
+        }
+        if (longSparseArray == null || longSparseArray.size() <= 0) {
+            if (arrayList.size() == 1) {
+                int i10 = ((qh7) arrayList.get(0)).D;
+                if (i10 == 0 || i10 == 19) {
+                    this.j = !TextUtils.isEmpty(r1.v);
+                    return;
+                } else {
+                    this.j = !TextUtils.isEmpty(r1.z);
+                    return;
+                }
+            }
+            return;
+        }
+        lh7 lh7Var2 = (lh7) this.d.valueAt(0);
+        ArrayList arrayList4 = lh7Var2.d;
+        if (!arrayList4.isEmpty() && lh7Var2.f.isEmpty()) {
+            lh7Var2.a();
+        }
+        qh7 qh7Var4 = null;
+        int i11 = 0;
+        while (true) {
+            if (i11 >= arrayList4.size()) {
+                qh7Var3 = qh7Var4;
+                break;
+            }
+            qh7 qh7Var5 = (qh7) arrayList4.get(i11);
+            if (!TextUtils.isEmpty(qh7Var5.z)) {
+                if (qh7Var4 != null) {
+                    break;
+                } else {
+                    qh7Var4 = qh7Var5;
+                }
+            }
+            i11++;
+        }
+        this.j = qh7Var3 != null;
+    }
+
+    public final sh7 a(ArrayList arrayList) {
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 == null || arrayList2.size() > 1 || arrayList == null) {
+            return null;
+        }
+        boolean z = false;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            qh7 qh7Var = (qh7) arrayList2.get(i);
+            if (qh7Var != null) {
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= arrayList.size()) {
+                        break;
+                    }
+                    qh7 qh7Var2 = (qh7) arrayList.get(i2);
+                    if (qh7Var2 != null && qh7Var.i1() == qh7Var2.i1() && qh7.E0(qh7Var.k) == qh7.E0(qh7Var2.k)) {
+                        arrayList2.set(i, qh7Var2);
+                        z = true;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+        }
+        if (!z) {
+            return null;
+        }
+        return new sh7(this.k, this.a, this.b, arrayList2, this.c, null);
+    }
+
+    public final void b(ArrayList arrayList) {
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                return;
+            }
+            qh7 qh7Var = (qh7) arrayList2.get(i);
+            if (this.g.get(qh7Var.i1(), false)) {
+                arrayList.add(qh7Var);
+            }
+            i++;
         }
     }
 }

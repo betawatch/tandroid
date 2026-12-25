@@ -1,70 +1,63 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.RectF;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class mjb extends AnimatorListenerAdapter {
-    public final /* synthetic */ nm9 a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ qm6[] c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ RectF e;
-    public final /* synthetic */ ugb f;
-    public final /* synthetic */ ujb h;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class mjb extends g4d {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ mkb e;
 
-    public mjb(ujb ujbVar, nm9 nm9Var, View view, qm6[] qm6VarArr, boolean[] zArr, RectF rectF, ugb ugbVar) {
-        this.h = ujbVar;
-        this.a = nm9Var;
-        this.b = view;
-        this.c = qm6VarArr;
-        this.d = zArr;
-        this.e = rectF;
-        this.f = ugbVar;
+    public mjb(mkb mkbVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
+        this.e = mkbVar;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = frameLayout;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        df6 df6Var;
-        ujb ujbVar = this.h;
-        xg4 xg4Var = ujbVar.D1;
-        xg4Var.setVisibility(4);
-        xg4Var.setPaused(true);
-        nm9 nm9Var = this.a;
-        if (nm9Var != null) {
-            nm9Var.k = true;
+    @Override // g4d
+    public final View d(int i) {
+        mkb mkbVar = this.e;
+        if (mkbVar.r0) {
+            return mkbVar.m0;
         }
-        View view = this.b;
-        if (view != null) {
-            view.invalidate();
-        }
-        qm6 qm6Var = this.c[0];
-        if (qm6Var != null) {
-            qm6Var.setDrawStar(true);
-        }
-        super/*i01*/.D();
-        boolean[] zArr = this.d;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            RectF rectF = this.e;
-            LaunchActivity.b0(rectF.centerX(), rectF.centerY(), 1.5f);
-            try {
-                ujbVar.c.performHapticFeedback(0, 1);
-            } catch (Exception unused) {
+        if (this.a) {
+            if (i != 0) {
+                i--;
             }
-            ugb ugbVar = this.f;
-            if (ugbVar != null) {
-                ugbVar.run();
+            return this.d;
+        }
+        if (this.b) {
+            if (i == 0) {
+                return mkbVar.m0;
             }
+            i--;
         }
-        LaunchActivity launchActivity = LaunchActivity.O1;
-        if (launchActivity == null || (df6Var = launchActivity.z0) == null) {
-            return;
+        if (this.c && i == 0) {
+            return mkbVar.n0;
         }
-        df6Var.c(true);
+        return this.d;
+    }
+
+    @Override // g4d
+    public final int e() {
+        if (this.e.r0) {
+            return 1;
+        }
+        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
+    }
+
+    @Override // g4d
+    public final int h(int i) {
+        return i;
+    }
+
+    @Override // g4d
+    public final void b(View view, int i, int i2) {
     }
 }

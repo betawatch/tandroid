@@ -6,7 +6,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.utils.twidget.WidgetEngineService;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class q50 implements ThreadFactory {
     public final /* synthetic */ byte a;
@@ -33,9 +33,9 @@ public final /* synthetic */ class q50 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + vj9.R0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + vi9.R0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + vj9.S0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + vi9.S0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:

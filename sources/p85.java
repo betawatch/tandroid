@@ -1,21 +1,29 @@
 // default package
 
-import android.content.Context;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class p85 extends nna {
-    public final /* synthetic */ c95 t2;
+public final class p85 extends zt9 {
+    public final /* synthetic */ ViewTreeObserver W;
+    public final /* synthetic */ h85 X;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p85(c95 c95Var, Context context, int i, v75 v75Var, long j, i85 i85Var) {
-        super(context, i, null, v75Var, j, i85Var, false, false);
-        this.t2 = c95Var;
+    public p85(long j, String str, long j2, z6c z6cVar, ViewTreeObserver viewTreeObserver, h85 h85Var) {
+        super(j, str, j2, z6cVar);
+        this.W = viewTreeObserver;
+        this.X = h85Var;
     }
 
-    @Override // nna
-    public final d61 V0() {
-        c95 c95Var = this.t2;
-        return new d61(c95Var.c, c95Var.K0);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.W.removeOnPreDrawListener(this.X);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.W.addOnPreDrawListener(this.X);
     }
 }

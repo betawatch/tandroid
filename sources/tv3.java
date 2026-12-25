@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class tv3 implements Runnable {
-    public final boolean a;
-    public final lz5 b;
+import sun.misc.Unsafe;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tv3(int i, lz5 lz5Var) {
-        this.a = i;
-        this.b = lz5Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class tv3 extends nba {
+    public static final /* synthetic */ long f = ez.a.objectFieldOffset(tv3.class.getDeclaredField("_decision$volatile"));
+    private volatile /* synthetic */ int _decision$volatile;
+
+    @Override // nba, s86
+    public final void f(Object obj) {
+        g(obj);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.b.run();
+    @Override // nba, s86
+    public final void g(Object obj) {
+        while (true) {
+            Unsafe unsafe = ez.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1) {
+                    nrc.c(fdf.a(this.e), s0f.a(obj));
+                    return;
+                } else {
+                    qac.g("Already resumed");
+                    return;
+                }
+            }
+            tv3 tv3Var = this;
+            if (unsafe.compareAndSwapInt(tv3Var, j, 0, 2)) {
+                return;
+            } else {
+                this = tv3Var;
+            }
+        }
     }
 }

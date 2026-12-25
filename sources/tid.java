@@ -1,97 +1,216 @@
 // default package
 
 import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
+import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class tid extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public ofd c;
-    public float d;
-    public float e;
-    public boolean f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class tid extends tn9 {
+    public l9d H;
+    public final /* synthetic */ WallpapersListActivity I;
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public boolean f = true;
+    public String h;
+    public String n;
+    public String r;
+    public int s;
+    public int w;
+    public boolean x;
+    public String y;
 
-    public tid(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setSingleLine(true);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(21);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(cn.r1("fonts/rmedium.ttf"));
-        addView(textView);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setImportantForAccessibility(2);
-        addView(imageView, mgf.c(16.0f, 16));
+    public tid(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.I = wallpapersListActivity;
+        this.c = context;
     }
 
-    public final void a() {
-        float height = (((getHeight() * 0.5f) - cn.M(19.0f)) * this.d) + cn.M(19.0f);
-        float width = getWidth() - (c() * 0.5f);
-        TextView textView = this.a;
-        textView.setPivotX(textView.getWidth());
-        textView.setPivotY(textView.getHeight() * 0.5f);
-        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
-        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
-        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
-        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
-        ImageView imageView = this.b;
-        imageView.setTranslationX(width - cn.M(8.0f));
-        imageView.setTranslationY(height - cn.M(8.0f));
-        imageView.setAlpha(1.0f - this.d);
-        ofd ofdVar = this.c;
-        if (ofdVar != null) {
-            ofdVar.setTranslationX(width - cn.M(20.0f));
-            this.c.setTranslationY(height - cn.M(20.0f));
-            this.c.setPivotX(cn.M(20.0f));
-            this.c.setPivotY(cn.M(20.0f));
-            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
-            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
-            this.c.setAlpha(this.f ? 0.0f : this.d);
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        return vo9Var.f != 2;
+    }
+
+    public final void E(String str, boolean z) {
+        int i;
+        if (str != null && this.n != null) {
+            str = jz6.p(this.n, " ", str, new StringBuilder("#color"));
+        }
+        l9d l9dVar = this.H;
+        if (l9dVar != null) {
+            cn.r(l9dVar);
+            this.H = null;
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        HashMap hashMap = this.e;
+        ArrayList arrayList = this.d;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (isEmpty) {
+            arrayList.clear();
+            hashMap.clear();
+            this.f = true;
+            this.h = null;
+            if (this.s != 0) {
+                i = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
+                this.s = 0;
+            }
+            wallpapersListActivity.O.c();
+        } else {
+            wallpapersListActivity.O.b();
+            if (z) {
+                arrayList.clear();
+                hashMap.clear();
+                this.f = true;
+                F(str, "", true);
+                this.h = str;
+                f();
+            } else {
+                l9d l9dVar2 = new l9d(this, str, (byte) 25);
+                this.H = l9dVar2;
+                cn.h3(l9dVar2, 500L);
+            }
+        }
+        f();
+    }
+
+    public final void F(String str, String str2, boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10 = this.s;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        if (i10 != 0) {
+            i9 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
+            this.s = 0;
+        }
+        this.y = str;
+        i = ((e) wallpapersListActivity).currentAccount;
+        cq7 w1 = cq7.w1(i);
+        i2 = ((e) wallpapersListActivity).currentAccount;
+        TLObject g2 = w1.g2(cq7.w1(i2).v3);
+        if (!(g2 instanceof TLRPC.User)) {
+            if (!z || this.x) {
+                return;
+            }
+            this.x = true;
+            TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
+            i7 = ((e) wallpapersListActivity).currentAccount;
+            tLMethod_contacts_resolveUsername.username = cq7.w1(i7).v3;
+            i8 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i8).sendRequest(tLMethod_contacts_resolveUsername, new aja(this, (byte) 26));
+            return;
+        }
+        TLMethod_messages_getInlineBotResults tLMethod_messages_getInlineBotResults = new TLMethod_messages_getInlineBotResults();
+        tLMethod_messages_getInlineBotResults.query = y50.i("#wallpaper ", str);
+        i3 = ((e) wallpapersListActivity).currentAccount;
+        tLMethod_messages_getInlineBotResults.bot = cq7.w1(i3).u1((TLRPC.User) g2);
+        tLMethod_messages_getInlineBotResults.offset = str2;
+        tLMethod_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        int i11 = this.w + 1;
+        this.w = i11;
+        i4 = ((e) wallpapersListActivity).currentAccount;
+        this.s = ConnectionsManager.getInstance(i4).sendRequest(tLMethod_messages_getInlineBotResults, new l52(this, i11, (byte) 10));
+        i5 = ((e) wallpapersListActivity).currentAccount;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+        int i12 = this.s;
+        i6 = ((e) wallpapersListActivity).classGuid;
+        connectionsManager.bindRequestToGuid(i12, i6);
+    }
+
+    @Override // zn9
+    public final int b() {
+        if (TextUtils.isEmpty(this.h)) {
+            return 2;
+        }
+        return (int) Math.ceil(this.d.size() / this.I.R);
+    }
+
+    @Override // zn9
+    public final int d(int i) {
+        if (TextUtils.isEmpty(this.h)) {
+            return i == 0 ? 2 : 1;
+        }
+        return 0;
+    }
+
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        int i2 = vo9Var.f;
+        View view = vo9Var.a;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                ((rh5) view).setText(uo6.M0(2131745377, null));
+                return;
+            }
+            return;
+        }
+        shd shdVar = (shd) view;
+        WallpapersListActivity wallpapersListActivity = this.I;
+        int i3 = i * wallpapersListActivity.R;
+        ArrayList arrayList = this.d;
+        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.R);
+        byte b = wallpapersListActivity.R;
+        shdVar.d(b, i3 == 0, i3 / b == ceil - 1);
+        for (int i4 = 0; i4 < wallpapersListActivity.R; i4++) {
+            int i5 = i3 + i4;
+            shdVar.e(i5 < arrayList.size() ? arrayList.get(i5) : null, wallpapersListActivity.r ? 1 : 0, i4, "");
         }
     }
 
-    public final float b() {
-        return ((cn.M(7.0f) - cn.M(2.0f)) * this.d) + cn.M(2.0f);
-    }
-
-    public final float c() {
-        return ((cn.M(23.0f) - cn.M(16.0f)) * this.d) + cn.M(16.0f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextView textView = this.a;
-        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
-        this.b.layout(0, 0, cn.M(16.0f), cn.M(16.0f));
-        ofd ofdVar = this.c;
-        if (ofdVar != null) {
-            ofdVar.layout(0, 0, cn.M(40.0f), cn.M(40.0f));
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v10 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.view.View, android.view.ViewGroup, androidx.recyclerview.widget.RecyclerView, t7c, un9] */
+    /* JADX WARN: Type inference failed for: r6v5, types: [rh5] */
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        v52 v52Var;
+        byte b = 2;
+        Context context = this.c;
+        if (i != 0) {
+            v52Var = null;
+            if (i == 1) {
+                ?? t7cVar = new t7c(context, 0 == true ? 1 : 0, (byte) 14);
+                t7cVar.setItemAnimator(null);
+                t7cVar.setLayoutAnimation(null);
+                au auVar = new au((byte) 20);
+                t7cVar.setPadding(cn.M(7.0f), 0, cn.M(7.0f), 0);
+                t7cVar.setClipToPadding(false);
+                auVar.i1(0);
+                t7cVar.setLayoutManager(auVar);
+                t7cVar.setAdapter(new i01(this, (byte) 12));
+                t7cVar.setOnItemClickListener(new xqc(this, b));
+                v52Var = t7cVar;
+            } else if (i == 2) {
+                v52Var = new rh5(context, null);
+            }
+        } else {
+            v52Var = new v52(this, context, b);
+            v52Var.setTag(-33024);
         }
-        a();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30);
-        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30));
-        ofd ofdVar = this.c;
-        if (ofdVar != null) {
-            ofdVar.measure(View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30));
+        if (i == 1) {
+            v52Var.setLayoutParams(new ho9(-1, cn.M(60.0f)));
+        } else {
+            v52Var.setLayoutParams(new ho9(-1, -2));
         }
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + xyb.A(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(cn.M(40.0f), i2));
+        return new en9(v52Var);
     }
 }

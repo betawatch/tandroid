@@ -1,110 +1,76 @@
 // default package
 
-import android.text.Editable;
-import java.io.File;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q82 implements Runnable {
+public final /* synthetic */ class q82 implements cxc {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ f92 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ q82(gz5 gz5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = gz5Var;
-        this.e = file;
-        this.f = str;
-        this.b = i;
-        this.h = obj;
-        this.c = i2;
+    public /* synthetic */ q82(w82 w82Var, boolean z, boolean z2, int i) {
+        this.e = w82Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b;
-        al4 G;
-        byte b2 = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        switch (b2) {
+    @Override // cxc
+    public final void a(Object obj) {
+        byte b = this.a;
+        f92 f92Var = this.e;
+        switch (b) {
             case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj4;
-                e eVar = (e) obj3;
-                List list = (List) obj2;
-                yx1 yx1Var = (yx1) obj;
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                a52 a52Var = chatAttachAlertPhotoLayout.d;
-                if (!a52Var.J0 || a52Var.K0) {
-                    b = this.c;
-                } else {
-                    PhotoViewer.r0().U1(null, eVar, null);
-                    PhotoViewer r0 = PhotoViewer.r0();
-                    r0.h = 0;
-                    r0.n = false;
-                    b = 3;
+                Long l = (Long) obj;
+                y42 y42Var = ((y82) f92Var).b.d;
+                if (y42Var != null) {
+                    y42Var.P2 = true;
                 }
-                if (a52Var.L0) {
-                    b = 13;
-                }
-                PhotoViewer.r0().p1(list, this.b, b, false, chatAttachAlertPhotoLayout.F1, a52Var.L0 ? null : yx1Var);
-                PhotoViewer.r0().H1(a52Var.U0);
-                if (a52Var.J0 && !a52Var.K0) {
-                    PhotoViewer.r0().S = false;
-                } else if (a52Var.c2 != 0) {
-                    PhotoViewer.r0().S = true;
-                    PhotoViewer.r0().T = a52Var.d2 != null;
-                }
-                if (a52Var.K0) {
-                    PhotoViewer.r0().V(null, null, false, a52Var.N0);
-                }
-                if (ChatAttachAlertPhotoLayout.j0()) {
-                    PhotoViewer r02 = PhotoViewer.r0();
-                    Editable text = a52Var.i0().getText();
-                    r02.z7 = true;
-                    r02.A7 = text;
-                    r02.K1(null, text, false, false);
-                    r02.F2(null);
-                    break;
-                }
+                y42Var.g3.I0(7, true, this.b, this.d, 0, 0L, y42Var.w0(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.V1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.U1.clear();
+                ChatAttachAlertPhotoLayout.W1.clear();
+                hashMap.clear();
+                PhotoViewer.r0();
+                PhotoViewer.r0().C(PhotoViewer.r0().T, false);
+                PhotoViewer.r0().y2 = true;
                 break;
             default:
-                gz5 gz5Var = (gz5) obj4;
-                File file = (File) obj3;
-                String str = (String) obj2;
-                gz5Var.getClass();
-                int i = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (G = ok4.G(obj)) != null)) {
-                    fi7 fi7Var = obj instanceof fi7 ? (fi7) obj : null;
-                    long j = G.a;
-                    if (xmf.d(j >= 0 ? 1 : hh2.V(pq7.v1(i).N0(Long.valueOf(-j))) ? 4 : 2, G, fi7Var, i)) {
-                        cn.e(file.toString());
-                    }
-                }
-                j38.f(i).k(j38.a2, str, file);
-                wz5 wz5Var = gz5Var.b;
-                wz5Var.s.b(new zz2(wz5Var, str, this.c, file, (byte) 1));
+                Long l2 = (Long) obj;
+                PhotoViewer.r0();
+                PhotoViewer.r0().S = false;
+                PhotoViewer.r0().y2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w82) f92Var).c;
+                y42 y42Var2 = chatAttachAlertPhotoLayout.d;
+                y42Var2.x4 = true;
+                y42Var2.P2 = true;
+                chatAttachAlertPhotoLayout.q0(false);
+                s42 s42Var = y42Var2.g3;
+                boolean z = this.b;
+                s42Var.I0(z ? 4 : 8, true, this.c, this.d, 0, 0L, y42Var2.w0(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.U1.clear();
+                ChatAttachAlertPhotoLayout.W1.clear();
+                ChatAttachAlertPhotoLayout.V1.clear();
+                chatAttachAlertPhotoLayout.V.f();
+                chatAttachAlertPhotoLayout.P.f();
+                y42Var2.V(true);
+                PhotoViewer.r0();
+                PhotoViewer.r0().C(PhotoViewer.r0().T, false);
+                PhotoViewer.r0().y2 = true;
                 break;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ q82(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, int i, e eVar, List list, int i2, yx1 yx1Var) {
-        this.d = chatAttachAlertPhotoLayout;
-        this.c = i;
-        this.e = eVar;
-        this.f = list;
-        this.b = i2;
-        this.h = yx1Var;
+    public /* synthetic */ q82(y82 y82Var, boolean z, int i, boolean z2) {
+        this.e = y82Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

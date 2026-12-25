@@ -12,12 +12,12 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class n9 extends FrameLayout {
     public final jp a;
     public final Paint b;
-    public final z23 c;
+    public final x23 c;
     public final Drawable d;
     public final int e;
     public int f;
@@ -26,7 +26,7 @@ public final class n9 extends FrameLayout {
         super(activity);
         Paint paint = new Paint(1);
         this.b = paint;
-        this.c = new z23(new l0(this, (byte) 4));
+        this.c = new x23(new l0(this, (byte) 4));
         this.e = i;
         this.d = activity.getResources().getDrawable(R.drawable.filled_gift_sell_24).mutate();
         jp jpVar = new jp(false, false, false);
@@ -52,7 +52,7 @@ public final class n9 extends FrameLayout {
     public final void b(long j) {
         jp jpVar = this.a;
         if (j == 0) {
-            jpVar.t(xo6.M0(2131750217, null), true, true);
+            jpVar.t(uo6.M0(2131750216, null), true, true);
         } else {
             int i = (int) j;
             jpVar.t(j > 3600 ? cn.h0(i, false, false) : cn.i0(i, false), isAttachedToWindow(), true);

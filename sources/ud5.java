@@ -1,134 +1,594 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import android.util.Base64;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_getTmpPassword;
-import org.telegram.tlgen.TLMethod_payments_getStarsTransactions;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class ud5 {
-    public static final boolean[] a = new boolean[4];
-    public static final td5[] b = new td5[4];
-    public static final HashSet[] c = new HashSet[4];
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ud5 implements Runnable {
+    public final /* synthetic */ cxc H;
+    public final /* synthetic */ ah5 I;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ cxc d;
+    public final /* synthetic */ TL_wallet.nftItem e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ String h;
+    public final /* synthetic */ byte[] n;
+    public final /* synthetic */ long r;
+    public final /* synthetic */ se5 s;
+    public final /* synthetic */ ah5 w;
+    public final /* synthetic */ TLRPC.User x;
+    public final /* synthetic */ String y;
 
-    public static void a(int i, long j, long j2, int i2, st2 st2Var) {
-        c F = c.F(i);
-        if (F.C() >= j) {
-            st2Var.a(Boolean.TRUE);
-        } else {
-            if (System.currentTimeMillis() > j2) {
-                st2Var.a(Boolean.FALSE);
-                return;
-            }
-            if (i2 % 5 == 0) {
-                F.O();
-            }
-            cn.h3(new sd5(i, j, j2, i2, st2Var), 2000L);
-        }
+    public /* synthetic */ ud5(c cVar, String str, cxc cxcVar, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, se5 se5Var, ah5 ah5Var, TLRPC.User user, String str4, cxc cxcVar2, ah5 ah5Var2, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = str;
+        this.d = cxcVar;
+        this.e = nftitem;
+        this.f = str2;
+        this.h = str3;
+        this.n = bArr;
+        this.r = j;
+        this.s = se5Var;
+        this.w = ah5Var;
+        this.x = user;
+        this.y = str4;
+        this.H = cxcVar2;
+        this.I = ah5Var2;
     }
 
-    public static void b(e eVar, long j, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, nv0 nv0Var, m10 m10Var) {
-        int currentAccount = eVar.getCurrentAccount();
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(currentAccount);
-        TLMethod_account_getTmpPassword tLMethod_account_getTmpPassword = new TLMethod_account_getTmpPassword();
-        tLMethod_account_getTmpPassword.password = tL_inputCheckPasswordSRP != null ? tL_inputCheckPasswordSRP : new TLRPC.TL_inputCheckPasswordEmpty();
-        tLMethod_account_getTmpPassword.period = 60;
-        connectionsManager.sendRequest(tLMethod_account_getTmpPassword, new md5(connectionsManager, twoStepVerificationActivity, eVar, j, nv0Var, m10Var, currentAccount, tL_inputCheckPasswordSRP));
-    }
-
-    public static boolean c(int i) {
-        return pq7.v1(i).r4.B0.f;
-    }
-
-    public static void d(td5 td5Var) {
-        int i = td5Var.a;
-        td5[] td5VarArr = b;
-        if (td5VarArr[i] != td5Var || td5Var.h) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                c cVar = this.b;
+                String str = this.c;
+                cxc cxcVar = this.d;
+                ud5 ud5Var = new ud5(cVar, str, cxcVar, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y, this.H, this.I, (byte) 1);
+                if (cVar.Y() && !cVar.X()) {
+                    c.V("send " + str + ": asking passcode");
+                    e T = LaunchActivity.T();
+                    if (T != null) {
+                        wi0 wi0Var = new wi0();
+                        wi0Var.a = true;
+                        boolean[] zArr = {false};
+                        je5 je5Var = new je5(zArr, cxcVar);
+                        je5Var.Z = new jn4(zArr, ud5Var, (byte) 29);
+                        T.showAsSheet(je5Var, wi0Var);
+                        break;
+                    } else {
+                        cxcVar.a("PASSCODE_FAILED");
+                        break;
+                    }
+                } else {
+                    ud5Var.run();
+                    break;
+                }
+                break;
+            default:
+                StringBuilder sb = new StringBuilder("send ");
+                final String str2 = this.c;
+                sb.append(str2);
+                sb.append(": ready, get secret phrase");
+                c.V(sb.toString());
+                final c cVar2 = this.b;
+                final cxc cxcVar2 = this.d;
+                final TL_wallet.nftItem nftitem = this.e;
+                final String str3 = this.f;
+                final String str4 = this.h;
+                final byte[] bArr = this.n;
+                final long j = this.r;
+                final se5 se5Var = this.s;
+                final ah5 ah5Var = this.w;
+                final TLRPC.User user = this.x;
+                final String str5 = this.y;
+                final cxc cxcVar3 = this.H;
+                final ah5 ah5Var2 = this.I;
+                cVar2.H(false, true, true, new vwc() { // from class: wd5
+                    /* JADX WARN: Removed duplicated region for block: B:103:0x0305  */
+                    /* JADX WARN: Removed duplicated region for block: B:46:0x013a  */
+                    /* JADX WARN: Removed duplicated region for block: B:69:0x0218  */
+                    /* JADX WARN: Removed duplicated region for block: B:72:0x0236  */
+                    /* JADX WARN: Removed duplicated region for block: B:77:0x0303  */
+                    /* JADX WARN: Removed duplicated region for block: B:80:0x0311  */
+                    /* JADX WARN: Removed duplicated region for block: B:83:0x031c  */
+                    /* JADX WARN: Removed duplicated region for block: B:87:0x032a  */
+                    /* JADX WARN: Removed duplicated region for block: B:90:0x034c  */
+                    /* JADX WARN: Removed duplicated region for block: B:96:0x037a  */
+                    @Override // vwc
+                    /*
+                        Code decompiled incorrectly, please refer to instructions dump.
+                    */
+                    public final void a(Object obj, Object obj2) {
+                        TL_wallet.nftItem nftitem2;
+                        b bVar;
+                        TL_wallet.nftItem nftitem3;
+                        b bVar2;
+                        se5 se5Var2;
+                        qh7 qh7Var;
+                        cxc cxcVar4;
+                        TL_update.TL_updateWalletGaslessInfo tL_updateWalletGaslessInfo;
+                        String str6;
+                        TL_update.TL_updateWalletGaslessInfo tL_updateWalletGaslessInfo2;
+                        byte[] bArr2;
+                        String textCommentFromBody;
+                        int i;
+                        String str7;
+                        long j2;
+                        ue5 ue5Var = (ue5) obj;
+                        String str8 = (String) obj2;
+                        c cVar3 = c.this;
+                        int i2 = cVar3.a;
+                        cxc cxcVar5 = cxcVar2;
+                        if (str8 != null) {
+                            cxcVar5.a(str8);
+                            return;
+                        }
+                        if (ue5Var == null) {
+                            cxcVar5.a("NULL_ERROR");
+                            return;
+                        }
+                        if (cVar3.b == null) {
+                            cxcVar5.a("NULL_ENGINE");
+                            return;
+                        }
+                        TL_wallet.nftItem nftitem4 = nftitem;
+                        if (nftitem4 != null) {
+                            if (!c.b(str3, cVar3.A())) {
+                                cxcVar5.a("WALLET_CHANGED");
+                                return;
+                            }
+                        }
+                        b J = cVar3.J();
+                        TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
+                        wallettransaction.incoming = false;
+                        wallettransaction.pending = true;
+                        String str9 = str4;
+                        wallettransaction.comment = str9;
+                        wallettransaction.comment_encrypted = false;
+                        byte[] bArr3 = bArr;
+                        wallettransaction.comment_encrypted_preparing = (nftitem4 != null || bArr3 == null || TextUtils.isEmpty(str9)) ? false : true;
+                        wallettransaction.date = ConnectionsManager.getInstance(i2).getCurrentTime();
+                        long j3 = j;
+                        wallettransaction.amount = j3;
+                        wallettransaction.nft = nftitem4;
+                        se5 se5Var3 = se5Var;
+                        String str10 = str2;
+                        ah5 ah5Var3 = ah5Var;
+                        TLRPC.User user2 = user;
+                        if (se5Var3 != null) {
+                            if (se5Var3.h != null) {
+                                TL_wallet.walletTransactionPeerOnchainGift wallettransactionpeeronchaingift = new TL_wallet.walletTransactionPeerOnchainGift();
+                                TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = se5Var3.h;
+                                wallettransactionpeeronchaingift.action = walletOnchainGiftAction;
+                                wallettransactionpeeronchaingift.address = c98.a(walletOnchainGiftAction);
+                                wallettransaction.peer = wallettransactionpeeronchaingift;
+                                wallettransaction.nft = cVar3.i0(se5Var3.i);
+                                TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction2 = wallettransactionpeeronchaingift.action;
+                                if ((walletOnchainGiftAction2 instanceof TL_wallet.walletOnchainGiftActionOfferAccept) || (walletOnchainGiftAction2 instanceof TL_wallet.walletOnchainGiftActionOfferCancel)) {
+                                    nftitem2 = nftitem4;
+                                    bVar = J;
+                                    j2 = 0;
+                                } else {
+                                    nftitem2 = nftitem4;
+                                    bVar = J;
+                                    j2 = -Math.abs(j3);
+                                }
+                                wallettransaction.amount = j2;
+                            } else {
+                                nftitem2 = nftitem4;
+                                bVar = J;
+                                if (se5Var3.k != null) {
+                                    TL_wallet.walletTransactionPeerStaking wallettransactionpeerstaking = new TL_wallet.walletTransactionPeerStaking();
+                                    wallettransactionpeerstaking.action = se5Var3.k;
+                                    wallettransactionpeerstaking.address = str10;
+                                    wallettransaction.peer = wallettransactionpeerstaking;
+                                    wallettransaction.amount = se5Var3.l;
+                                }
+                            }
+                            TL_wallet.nftItem nftitem5 = nftitem2;
+                            b bVar3 = bVar;
+                            br1 br1Var = new br1(cVar3, wallettransaction, nftitem5, bVar3, (byte) 23);
+                            long nextLong = Utilities.b.nextLong();
+                            wallettransaction.random_id = nextLong;
+                            if (se5Var3 != null && se5Var3.j && se5Var3.i != null && (bArr2 = se5Var3.c) != null) {
+                                textCommentFromBody = WalletEngine2.textCommentFromBody(Base64.encodeToString(bArr2, 2));
+                                if (!TextUtils.isEmpty(textCommentFromBody)) {
+                                    cVar3.U();
+                                    if (!cVar3.T.containsKey(textCommentFromBody)) {
+                                        cVar3.S.add(textCommentFromBody);
+                                    }
+                                    cVar3.T.put(textCommentFromBody, se5Var3.i);
+                                    while (cVar3.S.size() > 50) {
+                                        cVar3.T.remove(cVar3.S.remove(0));
+                                    }
+                                    try {
+                                        JSONArray jSONArray = new JSONArray();
+                                        ArrayList arrayList = cVar3.S;
+                                        int size = arrayList.size();
+                                        nftitem3 = nftitem5;
+                                        int i3 = 0;
+                                        while (i3 < size) {
+                                            try {
+                                                Object obj3 = arrayList.get(i3);
+                                                i = i3 + 1;
+                                                str7 = (String) obj3;
+                                                bVar2 = bVar3;
+                                            } catch (Exception e) {
+                                                e = e;
+                                                bVar2 = bVar3;
+                                                se5Var2 = se5Var3;
+                                                c.p("failed to save top-ups", e);
+                                                cVar3.p.add(0, wallettransaction);
+                                                if (nftitem3 != null) {
+                                                }
+                                                bVar2.l();
+                                                bVar2.j();
+                                                cVar3.g0();
+                                                epa B = epa.B(i2);
+                                                if (user2 == null) {
+                                                }
+                                                qh7Var = null;
+                                                wallettransaction.localMessageId = qh7Var != null ? 0 : qh7Var.i1();
+                                                cxcVar4 = cxcVar3;
+                                                if (cxcVar4 != null) {
+                                                }
+                                                cxcVar5.a(null);
+                                                tL_updateWalletGaslessInfo = cVar3.f;
+                                                if (tL_updateWalletGaslessInfo != null) {
+                                                }
+                                                str6 = null;
+                                                c.V("prepare sending");
+                                                TL_wallet.nftItem nftitem6 = nftitem3;
+                                                final byte b = 1;
+                                                final be5 be5Var = new be5(cVar3, br1Var, B, qh7Var, wallettransaction, str10, bVar2, nextLong, user2, se5Var2);
+                                                WalletEngine2 walletEngine2 = cVar3.b;
+                                                if (ah5Var3 == null) {
+                                                }
+                                            }
+                                            try {
+                                                TL_stars.StarGift starGift = (TL_stars.StarGift) cVar3.T.get(str7);
+                                                ArrayList arrayList2 = arrayList;
+                                                se5Var2 = se5Var3;
+                                                try {
+                                                    SerializedData serializedData = new SerializedData(starGift.getObjectSize());
+                                                    starGift.serializeToStream(serializedData);
+                                                    jSONArray.put(new JSONObject().put("comment", str7).put("gift", Base64.encodeToString(serializedData.toByteArray(), 2)));
+                                                    serializedData.cleanup();
+                                                    bVar3 = bVar2;
+                                                    i3 = i;
+                                                    arrayList = arrayList2;
+                                                    se5Var3 = se5Var2;
+                                                } catch (Exception e2) {
+                                                    e = e2;
+                                                    c.p("failed to save top-ups", e);
+                                                    cVar3.p.add(0, wallettransaction);
+                                                    if (nftitem3 != null) {
+                                                    }
+                                                    bVar2.l();
+                                                    bVar2.j();
+                                                    cVar3.g0();
+                                                    epa B2 = epa.B(i2);
+                                                    if (user2 == null) {
+                                                    }
+                                                    qh7Var = null;
+                                                    wallettransaction.localMessageId = qh7Var != null ? 0 : qh7Var.i1();
+                                                    cxcVar4 = cxcVar3;
+                                                    if (cxcVar4 != null) {
+                                                    }
+                                                    cxcVar5.a(null);
+                                                    tL_updateWalletGaslessInfo = cVar3.f;
+                                                    if (tL_updateWalletGaslessInfo != null) {
+                                                    }
+                                                    str6 = null;
+                                                    c.V("prepare sending");
+                                                    TL_wallet.nftItem nftitem62 = nftitem3;
+                                                    final byte b2 = 1;
+                                                    final be5 be5Var2 = new be5(cVar3, br1Var, B2, qh7Var, wallettransaction, str10, bVar2, nextLong, user2, se5Var2);
+                                                    WalletEngine2 walletEngine22 = cVar3.b;
+                                                    if (ah5Var3 == null) {
+                                                    }
+                                                }
+                                            } catch (Exception e3) {
+                                                e = e3;
+                                                se5Var2 = se5Var3;
+                                                c.p("failed to save top-ups", e);
+                                                cVar3.p.add(0, wallettransaction);
+                                                if (nftitem3 != null) {
+                                                }
+                                                bVar2.l();
+                                                bVar2.j();
+                                                cVar3.g0();
+                                                epa B22 = epa.B(i2);
+                                                if (user2 == null) {
+                                                }
+                                                qh7Var = null;
+                                                wallettransaction.localMessageId = qh7Var != null ? 0 : qh7Var.i1();
+                                                cxcVar4 = cxcVar3;
+                                                if (cxcVar4 != null) {
+                                                }
+                                                cxcVar5.a(null);
+                                                tL_updateWalletGaslessInfo = cVar3.f;
+                                                if (tL_updateWalletGaslessInfo != null) {
+                                                }
+                                                str6 = null;
+                                                c.V("prepare sending");
+                                                TL_wallet.nftItem nftitem622 = nftitem3;
+                                                final byte b22 = 1;
+                                                final be5 be5Var22 = new be5(cVar3, br1Var, B22, qh7Var, wallettransaction, str10, bVar2, nextLong, user2, se5Var2);
+                                                WalletEngine2 walletEngine222 = cVar3.b;
+                                                if (ah5Var3 == null) {
+                                                }
+                                            }
+                                        }
+                                        bVar2 = bVar3;
+                                        se5Var2 = se5Var3;
+                                        c.E().getSharedPreferences("gram_wallet_topups" + i2, 0).edit().putString("list", jSONArray.toString()).apply();
+                                    } catch (Exception e4) {
+                                        e = e4;
+                                        nftitem3 = nftitem5;
+                                    }
+                                    cVar3.p.add(0, wallettransaction);
+                                    if (nftitem3 != null) {
+                                        pe5 D = cVar3.D();
+                                        D.c.add(wallettransaction);
+                                        D.k();
+                                        D.h();
+                                    }
+                                    bVar2.l();
+                                    bVar2.j();
+                                    cVar3.g0();
+                                    epa B222 = epa.B(i2);
+                                    if (user2 == null && user2.id != yuc.h(i2).e() && nftitem3 == null) {
+                                        String str11 = wallettransaction.comment;
+                                        boolean z = wallettransaction.comment_encrypted;
+                                        boolean z2 = wallettransaction.comment_encrypted_preparing;
+                                        TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
+                                        int i4 = B222.getUserConfig().i();
+                                        tL_messageService.id = i4;
+                                        tL_messageService.local_id = i4;
+                                        tL_messageService.random_id = nextLong;
+                                        tL_messageService.dialog_id = user2.id;
+                                        tL_messageService.out = true;
+                                        tL_messageService.unread = true;
+                                        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                        tL_messageService.from_id = tL_peerUser;
+                                        tL_peerUser.user_id = B222.getUserConfig().e();
+                                        tL_messageService.flags |= 256;
+                                        TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
+                                        tL_messageService.peer_id = tL_peerUser2;
+                                        tL_peerUser2.user_id = user2.id;
+                                        tL_messageService.date = B222.getConnectionsManager().getCurrentTime();
+                                        tL_messageService.send_state = 1;
+                                        TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = new TLRPC.TL_messageActionGramTransfer();
+                                        tL_messageActionGramTransfer.amount = j3;
+                                        tL_messageActionGramTransfer.peer_address = str10;
+                                        tL_messageActionGramTransfer.transaction_id = "";
+                                        tL_messageActionGramTransfer.comment = str11;
+                                        tL_messageActionGramTransfer.comment_encrypted = z;
+                                        tL_messageActionGramTransfer.comment_encrypted_preparing = z2;
+                                        tL_messageService.action = tL_messageActionGramTransfer;
+                                        B222.getUserConfig().u(false);
+                                        qh7 qh7Var2 = new qh7(B222.currentAccount, tL_messageService, false, true);
+                                        qh7Var2.Y1 = true;
+                                        ArrayList arrayList3 = new ArrayList();
+                                        arrayList3.add(tL_messageService);
+                                        B222.getMessagesStorage().n1(arrayList3, false, true, false, 0, false, 0, 0L);
+                                        B222.getMessagesController().F5(0, user2.id, jz6.s(qh7Var2));
+                                        B222.getNotificationCenter().k(3, new Object[0]);
+                                        B222.e0(tL_messageService, false);
+                                        qh7Var = qh7Var2;
+                                    } else {
+                                        qh7Var = null;
+                                    }
+                                    wallettransaction.localMessageId = qh7Var != null ? 0 : qh7Var.i1();
+                                    cxcVar4 = cxcVar3;
+                                    if (cxcVar4 != null) {
+                                        cxcVar4.a(wallettransaction);
+                                    }
+                                    cxcVar5.a(null);
+                                    tL_updateWalletGaslessInfo = cVar3.f;
+                                    if (tL_updateWalletGaslessInfo != null && !TextUtils.isEmpty(tL_updateWalletGaslessInfo.relayer_address)) {
+                                        tL_updateWalletGaslessInfo2 = cVar3.f;
+                                        if (tL_updateWalletGaslessInfo2.available) {
+                                            str6 = tL_updateWalletGaslessInfo2.relayer_address;
+                                            c.V("prepare sending");
+                                            TL_wallet.nftItem nftitem6222 = nftitem3;
+                                            final byte b222 = 1;
+                                            final be5 be5Var222 = new be5(cVar3, br1Var, B222, qh7Var, wallettransaction, str10, bVar2, nextLong, user2, se5Var2);
+                                            WalletEngine2 walletEngine2222 = cVar3.b;
+                                            if (ah5Var3 == null) {
+                                                if (nftitem6222 == null) {
+                                                    walletEngine2222.prepareSend(ue5Var, str10, j3, str9, bArr3, str6, be5Var222);
+                                                    return;
+                                                } else {
+                                                    final byte b3 = 2;
+                                                    walletEngine2222.prepareSendNFT(ue5Var, str10, nftitem6222.address, str9, new vwc() { // from class: ce5
+                                                        @Override // vwc
+                                                        public final void a(Object obj4, Object obj5) {
+                                                            byte b4 = b3;
+                                                            be5 be5Var3 = be5Var222;
+                                                            TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = (TLMethod_wallet_sendTransfer) obj4;
+                                                            String str12 = (String) obj5;
+                                                            switch (b4) {
+                                                                case 0:
+                                                                    be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                    break;
+                                                                case 1:
+                                                                    be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                    break;
+                                                                default:
+                                                                    be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                    break;
+                                                            }
+                                                        }
+                                                    });
+                                                    return;
+                                                }
+                                            }
+                                            ah5 ah5Var4 = ah5Var2;
+                                            if (ah5Var4 == null) {
+                                                walletEngine2222.prepareTonConnectTransfer(ue5Var, ah5Var3, jz6.m(nextLong, "deposit:"), new vwc() { // from class: ce5
+                                                    @Override // vwc
+                                                    public final void a(Object obj4, Object obj5) {
+                                                        byte b4 = b222;
+                                                        be5 be5Var3 = be5Var222;
+                                                        TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = (TLMethod_wallet_sendTransfer) obj4;
+                                                        String str12 = (String) obj5;
+                                                        switch (b4) {
+                                                            case 0:
+                                                                be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                break;
+                                                            case 1:
+                                                                be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                break;
+                                                            default:
+                                                                be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                break;
+                                                        }
+                                                    }
+                                                });
+                                                return;
+                                            } else {
+                                                final byte b4 = 0;
+                                                walletEngine2222.prepareTonConnectTransferPair(ue5Var, ah5Var3, ah5Var4, jz6.m(nextLong, "prepared:"), new vwc() { // from class: ce5
+                                                    @Override // vwc
+                                                    public final void a(Object obj4, Object obj5) {
+                                                        byte b42 = b4;
+                                                        be5 be5Var3 = be5Var222;
+                                                        TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = (TLMethod_wallet_sendTransfer) obj4;
+                                                        String str12 = (String) obj5;
+                                                        switch (b42) {
+                                                            case 0:
+                                                                be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                break;
+                                                            case 1:
+                                                                be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                break;
+                                                            default:
+                                                                be5Var3.a(tLMethod_wallet_sendTransfer, null, str12);
+                                                                break;
+                                                        }
+                                                    }
+                                                });
+                                                return;
+                                            }
+                                        }
+                                    }
+                                    str6 = null;
+                                    c.V("prepare sending");
+                                    TL_wallet.nftItem nftitem62222 = nftitem3;
+                                    final byte b2222 = 1;
+                                    final be5 be5Var2222 = new be5(cVar3, br1Var, B222, qh7Var, wallettransaction, str10, bVar2, nextLong, user2, se5Var2);
+                                    WalletEngine2 walletEngine22222 = cVar3.b;
+                                    if (ah5Var3 == null) {
+                                    }
+                                }
+                            }
+                            nftitem3 = nftitem5;
+                            bVar2 = bVar3;
+                            se5Var2 = se5Var3;
+                            cVar3.p.add(0, wallettransaction);
+                            if (nftitem3 != null) {
+                            }
+                            bVar2.l();
+                            bVar2.j();
+                            cVar3.g0();
+                            epa B2222 = epa.B(i2);
+                            if (user2 == null) {
+                            }
+                            qh7Var = null;
+                            wallettransaction.localMessageId = qh7Var != null ? 0 : qh7Var.i1();
+                            cxcVar4 = cxcVar3;
+                            if (cxcVar4 != null) {
+                            }
+                            cxcVar5.a(null);
+                            tL_updateWalletGaslessInfo = cVar3.f;
+                            if (tL_updateWalletGaslessInfo != null) {
+                                tL_updateWalletGaslessInfo2 = cVar3.f;
+                                if (tL_updateWalletGaslessInfo2.available) {
+                                }
+                            }
+                            str6 = null;
+                            c.V("prepare sending");
+                            TL_wallet.nftItem nftitem622222 = nftitem3;
+                            final byte b22222 = 1;
+                            final be5 be5Var22222 = new be5(cVar3, br1Var, B2222, qh7Var, wallettransaction, str10, bVar2, nextLong, user2, se5Var2);
+                            WalletEngine2 walletEngine222222 = cVar3.b;
+                            if (ah5Var3 == null) {
+                            }
+                        } else {
+                            nftitem2 = nftitem4;
+                            bVar = J;
+                        }
+                        if (ah5Var3 == null || nftitem2 == null) {
+                            wallettransaction.peer = c.i(user2, str10, str5);
+                        } else {
+                            TL_wallet.walletTransactionPeerTelegramGift wallettransactionpeertelegramgift = new TL_wallet.walletTransactionPeerTelegramGift();
+                            wallettransactionpeertelegramgift.own_profile = user2 != null && user2.id == yuc.h(i2).e();
+                            wallettransaction.peer = wallettransactionpeertelegramgift;
+                        }
+                        TL_wallet.nftItem nftitem52 = nftitem2;
+                        b bVar32 = bVar;
+                        br1 br1Var2 = new br1(cVar3, wallettransaction, nftitem52, bVar32, (byte) 23);
+                        long nextLong2 = Utilities.b.nextLong();
+                        wallettransaction.random_id = nextLong2;
+                        if (se5Var3 != null) {
+                            textCommentFromBody = WalletEngine2.textCommentFromBody(Base64.encodeToString(bArr2, 2));
+                            if (!TextUtils.isEmpty(textCommentFromBody)) {
+                            }
+                        }
+                        nftitem3 = nftitem52;
+                        bVar2 = bVar32;
+                        se5Var2 = se5Var3;
+                        cVar3.p.add(0, wallettransaction);
+                        if (nftitem3 != null) {
+                        }
+                        bVar2.l();
+                        bVar2.j();
+                        cVar3.g0();
+                        epa B22222 = epa.B(i2);
+                        if (user2 == null) {
+                        }
+                        qh7Var = null;
+                        wallettransaction.localMessageId = qh7Var != null ? 0 : qh7Var.i1();
+                        cxcVar4 = cxcVar3;
+                        if (cxcVar4 != null) {
+                        }
+                        cxcVar5.a(null);
+                        tL_updateWalletGaslessInfo = cVar3.f;
+                        if (tL_updateWalletGaslessInfo != null) {
+                        }
+                        str6 = null;
+                        c.V("prepare sending");
+                        TL_wallet.nftItem nftitem6222222 = nftitem3;
+                        final byte b222222 = 1;
+                        final be5 be5Var222222 = new be5(cVar3, br1Var2, B22222, qh7Var, wallettransaction, str10, bVar2, nextLong2, user2, se5Var2);
+                        WalletEngine2 walletEngine2222222 = cVar3.b;
+                        if (ah5Var3 == null) {
+                        }
+                    }
+                });
+                break;
         }
-        if (System.currentTimeMillis() - td5Var.e > 600000) {
-            td5VarArr[i] = null;
-            j38.f(i).k(j38.F3, new Object[0]);
-        } else {
-            TLMethod_payments_getStarsTransactions tLMethod_payments_getStarsTransactions = new TLMethod_payments_getStarsTransactions();
-            tLMethod_payments_getStarsTransactions.ton = true;
-            tLMethod_payments_getStarsTransactions.peer = new TLRPC.TL_inputPeerSelf();
-            tLMethod_payments_getStarsTransactions.offset = "";
-            tLMethod_payments_getStarsTransactions.limit = 10;
-            ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getStarsTransactions, new ug(td5Var, (byte) 28));
-        }
-    }
-
-    public static HashSet e(int i) {
-        HashSet[] hashSetArr = c;
-        if (hashSetArr[i] == null) {
-            hashSetArr[i] = new HashSet(pq7.v1(i).d4.getStringSet("gram_earnings_wallet_withdraws", Collections.EMPTY_SET));
-        }
-        return hashSetArr[i];
-    }
-
-    public static void f(SpannableStringBuilder spannableStringBuilder, String str, int i, int i2) {
-        while (true) {
-            int indexOf = spannableStringBuilder.toString().indexOf(str);
-            if (indexOf < 0) {
-                return;
-            }
-            pr2 pr2Var = new pr2(i, 0);
-            pr2Var.c(cn.M(16.0f));
-            if (i2 >= 0) {
-                pr2Var.a(i2);
-            }
-            spannableStringBuilder.replace(indexOf, str.length() + indexOf, "x");
-            spannableStringBuilder.setSpan(pr2Var, indexOf, indexOf + 1, 33);
-        }
-    }
-
-    public static void g(e eVar, long j, nv0 nv0Var) {
-        if (eVar.getContext() == null) {
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, eVar.getResourceProvider(), eVar.getContext());
-        String a0 = xo6.a0(null, null, 2131749153, c.y(j, false));
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = a0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xo6.M0(2131749154, null));
-        f(spannableStringBuilder, "⚙", R.drawable.msg_settings, -1);
-        f(spannableStringBuilder, "💎", R.drawable.mini_gram_16, l8c.p6);
-        efVar.X = spannableStringBuilder;
-        alertDialog$Builder.g(xo6.M0(2131752532, null), null);
-        alertDialog$Builder.j(xo6.M0(2131749161, null), new mv0((Object) eVar, j, (Object) nv0Var, (byte) 3));
-        alertDialog$Builder.o();
-    }
-
-    public static boolean h(TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity) {
-        String str;
-        if (tL_error == null || (str = tL_error.text) == null || !(str.startsWith("PASSWORD_TOO_FRESH_") || tL_error.text.startsWith("SESSION_TOO_FRESH_"))) {
-            return false;
-        }
-        if (twoStepVerificationActivity.getParentActivity() == null) {
-            return true;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) xo6.M0(2131742207, null));
-        spannableStringBuilder.append((CharSequence) "\n\n• ").append((CharSequence) cn.W2(xo6.M0(2131751223, null)));
-        spannableStringBuilder.append((CharSequence) "\n• ").append((CharSequence) cn.W2(xo6.M0(2131751222, null)));
-        spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) xo6.M0(2131751221, null));
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, twoStepVerificationActivity.getResourceProvider(), twoStepVerificationActivity.getParentActivity());
-        String M0 = xo6.M0(2131751220, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        efVar.X = spannableStringBuilder;
-        alertDialog$Builder.j(xo6.M0(2131747393, null), null);
-        twoStepVerificationActivity.showDialog(efVar);
-        return true;
     }
 }

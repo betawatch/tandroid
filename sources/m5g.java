@@ -1,47 +1,29 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class m5g extends z4g implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class m5g {
+    public static WeakReference b;
+    public final fj4 a;
 
-    public m5g(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public m5g(Context context) {
+        this.a = new fj4(context, lke.a, yp.g, new twf((byte) 20));
     }
 
-    @Override // z4g, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        q5g q5gVar = new q5g(Executors.callable(runnable, null));
-        return new b5g(q5gVar, this.b.schedule(q5gVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        l5g l5gVar = new l5g(runnable);
-        return new b5g(l5gVar, this.b.scheduleAtFixedRate(l5gVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        l5g l5gVar = new l5g(runnable);
-        return new b5g(l5gVar, this.b.scheduleWithFixedDelay(l5gVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        q5g q5gVar = new q5g(callable);
-        return new b5g(q5gVar, this.b.schedule(q5gVar, j, timeUnit));
+    public static synchronized m5g a(LaunchActivity launchActivity) {
+        m5g m5gVar;
+        synchronized (m5g.class) {
+            WeakReference weakReference = b;
+            m5gVar = weakReference == null ? null : (m5g) weakReference.get();
+            if (m5gVar == null) {
+                m5gVar = new m5g(launchActivity.getApplicationContext());
+                b = new WeakReference(m5gVar);
+            }
+        }
+        return m5gVar;
     }
 }

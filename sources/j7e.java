@@ -1,77 +1,49 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class j7e extends fvc implements ListIterator {
-    public final int b;
-    public int c;
-    public final v7e d;
+public final class j7e implements o9e {
+    public final short a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j7e(v7e v7eVar, int i) {
-        super((byte) 9);
-        int size = v7eVar.size();
-        otf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = v7eVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j7e(int i) {
+        this.a = i;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return o9e.class;
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ff5.o();
-            return null;
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ff5.o();
-            return null;
+        if (!(obj instanceof o9e)) {
+            return false;
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+        o9e o9eVar = (o9e) obj;
+        return this.a == o9eVar.zza() && i9e.a.equals(o9eVar.zzb());
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (i9e.a.hashCode() ^ 2041407134);
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + i9e.a + ')';
+    }
+
+    @Override // o9e
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // o9e
+    public final i9e zzb() {
+        return i9e.a;
     }
 }

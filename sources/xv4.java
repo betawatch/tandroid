@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xv4 implements jv4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fq9 b;
+public final class xv4 extends w13 {
+    public fp9 a;
+    public vv4 b;
+    public /* synthetic */ Object c;
+    public int d;
 
-    public /* synthetic */ xv4(fq9 fq9Var, byte b) {
-        this.a = b;
-        this.b = fq9Var;
-    }
-
-    @Override // jv4
-    public final Object c(Object obj, x13 x13Var) {
-        byte b = this.a;
-        fq9 fq9Var = this.b;
-        switch (b) {
-            case 0:
-                fq9Var.a = obj;
-                throw new i1(this);
-            default:
-                fq9Var.a = obj;
-                throw new i1(this);
-        }
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return gaf.b(null, this);
     }
 }

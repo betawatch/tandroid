@@ -1,111 +1,48 @@
 // default package
 
-import android.hardware.camera2.CameraDevice;
-import android.os.HandlerThread;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class c5a extends CameraDevice.StateCallback {
-    public final CameraDevice.StateCallback a;
-    public final boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public final /* synthetic */ d5a f;
+public final class c5a extends lf0 {
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public c5a(d5a d5aVar, CameraDevice.StateCallback stateCallback, boolean z) {
-        this.f = d5aVar;
-        this.a = stateCallback;
-        this.b = z;
-        d5aVar.z0++;
-    }
-
-    public final void a() {
-        boolean z = this.b;
-        d5a d5aVar = this.f;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public c5a(boolean z, boolean z2) {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
+        String replace;
+        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
+        if (z2) {
+            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
+        } else {
+            replace = str.replace("sampleOldMip", "texture2D");
+        }
+        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
+        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
+        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
+        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
+        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
+        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
+        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
+        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
+        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
+        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
+        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
+        GLES20.glUseProgram(this.a);
+        GLES20.glUniform1i(glGetUniformLocation, 1);
+        GLES20.glUniform1i(glGetUniformLocation2, 2);
+        GLES20.glUniform1i(glGetUniformLocation3, 3);
         if (z) {
-            if (d5aVar.y0 == this) {
-                d5aVar.y0 = null;
-            }
-        } else if (d5aVar.x0 == this) {
-            d5aVar.x0 = null;
+            GLES20.glUniform1i(glGetUniformLocation4, 4);
+            GLES20.glUniform1i(glGetUniformLocation5, 5);
+            GLES20.glUniform1i(glGetUniformLocation6, 6);
         }
-    }
-
-    public final boolean b() {
-        if (this.f.w0) {
-            return false;
-        }
-        boolean z = this.b;
-        d5a d5aVar = this.f;
-        return (z ? d5aVar.y0 : d5aVar.x0) == this;
-    }
-
-    public final void c() {
-        if (this.c) {
-            return;
-        }
-        this.c = true;
-        d5a d5aVar = this.f;
-        int i = d5aVar.z0 - 1;
-        d5aVar.z0 = i;
-        HandlerThread handlerThread = d5aVar.A0;
-        if (i > 0 || handlerThread == null) {
-            return;
-        }
-        d5aVar.A0 = null;
-        d5aVar.j.b("camera open results settled after release; quitting thread");
-        handlerThread.quitSafely();
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onClosed(CameraDevice cameraDevice) {
-        if (!this.e || this.f.w0) {
-            return;
-        }
-        this.a.onClosed(cameraDevice);
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onDisconnected(CameraDevice cameraDevice) {
-        boolean b = b();
-        c();
-        if (this.f.w0 || !(this.d || b)) {
-            cameraDevice.close();
-            return;
-        }
-        a();
-        this.e = true;
-        this.a.onDisconnected(cameraDevice);
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onError(CameraDevice cameraDevice, int i) {
-        boolean b = b();
-        c();
-        if (!this.f.w0 && (this.d || b)) {
-            a();
-            this.e = true;
-            this.a.onError(cameraDevice, i);
-            return;
-        }
-        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + d5a.e(i) + ", warm=" + this.b);
-        cameraDevice.close();
-    }
-
-    @Override // android.hardware.camera2.CameraDevice.StateCallback
-    public final void onOpened(CameraDevice cameraDevice) {
-        boolean b = b();
-        a();
-        c();
-        if (b) {
-            this.d = true;
-            this.e = true;
-            this.f.u0.add(cameraDevice);
-            this.a.onOpened(cameraDevice);
-            return;
-        }
-        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.w0);
-        cameraDevice.close();
     }
 }

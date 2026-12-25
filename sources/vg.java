@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vg implements we {
     public final /* synthetic */ byte a;
@@ -26,11 +26,11 @@ public final /* synthetic */ class vg implements we {
             case 0:
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", j03.r(eVar.getCurrentAccount()).s(1));
+                    intent.putExtra("sms_body", h03.r(eVar.getCurrentAccount()).s(1));
                     eVar.getParentActivity().startActivityForResult(intent, 500);
                     break;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             default:
@@ -38,7 +38,7 @@ public final /* synthetic */ class vg implements we {
                     eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     break;
                 } catch (Exception e2) {
-                    tk4.g(e2, true);
+                    rk4.g(e2, true);
                 }
         }
     }

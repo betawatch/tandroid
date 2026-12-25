@@ -11,58 +11,58 @@ import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class a implements kyc {
-    public final /* synthetic */ pdc a;
+public final /* synthetic */ class a implements cxc {
+    public final /* synthetic */ fcc a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ qdc c;
-    public final /* synthetic */ sld d;
-    public final /* synthetic */ kyc e;
+    public final /* synthetic */ gcc c;
+    public final /* synthetic */ jkd d;
+    public final /* synthetic */ cxc e;
 
-    public /* synthetic */ a(pdc pdcVar, boolean[] zArr, qdc qdcVar, sld sldVar, kyc kycVar) {
-        this.a = pdcVar;
+    public /* synthetic */ a(fcc fccVar, boolean[] zArr, gcc gccVar, jkd jkdVar, cxc cxcVar) {
+        this.a = fccVar;
         this.b = zArr;
-        this.c = qdcVar;
-        this.d = sldVar;
-        this.e = kycVar;
+        this.c = gccVar;
+        this.d = jkdVar;
+        this.e = cxcVar;
     }
 
-    @Override // kyc
+    @Override // cxc
     public final void a(Object obj) {
-        pdc pdcVar = this.a;
+        fcc fccVar = this.a;
         boolean[] zArr = this.b;
-        qdc qdcVar = this.c;
-        sld sldVar = this.d;
-        kyc kycVar = this.e;
+        gcc gccVar = this.c;
+        jkd jkdVar = this.d;
+        cxc cxcVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        qdc.a(pdcVar);
+        gcc.a(fccVar);
         if (zArr[0]) {
             return;
         }
-        pdc d = qdc.d(qdcVar, "readHTML");
-        String str = sldVar.a;
-        final dx0 dx0Var = new dx0(d, zArr, qdcVar, sldVar, kycVar, (byte) 9);
+        fcc d = gcc.d(gccVar, "readHTML");
+        String str = jkdVar.a;
+        final cx0 cx0Var = new cx0(d, zArr, gccVar, jkdVar, cxcVar, (byte) 9);
         if (inputStream == null) {
-            dx0Var.a(null);
+            cx0Var.a(null);
             return;
         }
-        Context context = LaunchActivity.O1;
+        Context context = LaunchActivity.N1;
         if (context == null) {
             context = org.telegram.messenger.a.b;
         }
         Activity X = cn.X(context);
         if (X == null) {
-            dx0Var.a(null);
+            cx0Var.a(null);
             return;
         }
         View rootView = X.findViewById(R.id.content).getRootView();
         if (!(rootView instanceof ViewGroup)) {
-            dx0Var.a(null);
+            cx0Var.a(null);
             return;
         }
-        final p89 p89Var = new p89(context, (byte) 23);
-        ((ViewGroup) rootView).addView(p89Var);
+        final s79 s79Var = new s79(context, (byte) 23);
+        ((ViewGroup) rootView).addView(s79Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -74,14 +74,14 @@ public final /* synthetic */ class a implements kyc {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new nld(sldVar, inputStream));
-        webView.setWebChromeClient(new old());
-        p89Var.addView(webView, mgf.c(-1.0f, -1));
+        webView.setWebViewClient(new ekd(jkdVar, inputStream));
+        webView.setWebChromeClient(new fkd());
+        s79Var.addView(webView, eff.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() { // from class: org.telegram.ui.web.WebInstantView$4
             @JavascriptInterface
             public void done(String str2) {
-                cn.g3(new vfb(zArr2, webView, p89Var, str2, dx0Var));
+                cn.g3(new web(zArr2, webView, s79Var, str2, cx0Var));
             }
         }, "Instant");
         webView.loadUrl(str);

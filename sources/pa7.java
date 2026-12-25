@@ -1,186 +1,87 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.SystemClock;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class pa7 extends Binder implements yw5 {
-    public static final /* synthetic */ int b = 0;
-    public final WeakReference a;
+public final class pa7 implements c25 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ s97 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ta7 d;
 
-    public pa7(qa7 qa7Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaSession");
-        this.a = new WeakReference(qa7Var);
+    public pa7(ta7 ta7Var, s97 s97Var, boolean z) {
+        this.d = ta7Var;
+        this.b = s97Var;
+        this.c = z;
     }
 
-    public final void a(uw5 uw5Var) {
-        qa7 qa7Var = (qa7) this.a.get();
-        if (qa7Var == null || uw5Var == null) {
-            return;
-        }
-        qa7Var.f.register(uw5Var, new bc7("android.media.session.MediaController", Binder.getCallingPid(), Binder.getCallingUid()));
-        synchronized (qa7Var.d) {
+    @Override // c25
+    public final void g(Throwable th) {
+        switch (this.a) {
+            case 0:
+                b2e.e("MediaSessionImpl", "Failed calling onPlayRequested", th);
+                break;
+            default:
+                if (th instanceof UnsupportedOperationException) {
+                    b2e.h("MediaSessionImpl", "UnsupportedOperationException: Make sure to implement MediaSession.Callback.onPlaybackResumption() if you add a media button receiver to your manifest or if you implement the recent media item contract with your MediaLibraryService.", th);
+                } else {
+                    b2e.e("MediaSessionImpl", "Failure calling MediaSession.Callback.onPlaybackResumption(): " + th.getMessage(), th);
+                }
+                ta7 ta7Var = this.d;
+                swc.N(ta7Var.t);
+                if (this.c) {
+                    ta7Var.n(this.b);
+                    break;
+                }
+                break;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v8, types: [uw5] */
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        int i3;
-        Bundle bundle;
-        uw5 uw5Var = null;
-        r5 = null;
-        Bundle bundle2 = null;
-        sw8 sw8Var = null;
-        sw5 sw5Var = null;
-        if (i == 3) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            if (readStrongBinder != null) {
-                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (queryLocalInterface == null || !(queryLocalInterface instanceof uw5)) {
-                    sw5 sw5Var2 = new sw5();
-                    sw5Var2.a = readStrongBinder;
-                    uw5Var = sw5Var2;
-                } else {
-                    uw5Var = (uw5) queryLocalInterface;
-                }
-            }
-            a(uw5Var);
-            parcel2.getClass();
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i == 4) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            if (readStrongBinder2 != null) {
-                IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (queryLocalInterface2 == null || !(queryLocalInterface2 instanceof uw5)) {
-                    sw5 sw5Var3 = new sw5();
-                    sw5Var3.a = readStrongBinder2;
-                    sw5Var = sw5Var3;
-                } else {
-                    sw5Var = (uw5) queryLocalInterface2;
-                }
-            }
-            qa7 qa7Var = (qa7) this.a.get();
-            if (qa7Var != null && sw5Var != null) {
-                qa7Var.f.unregister(sw5Var);
-                Binder.getCallingPid();
-                Binder.getCallingUid();
-                synchronized (qa7Var.d) {
-                }
-            }
-            parcel2.getClass();
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i == 28) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            qa7 qa7Var2 = (qa7) this.a.get();
-            if (qa7Var2 != null) {
-                sw8Var = qa7Var2.g;
-                b77 b77Var = qa7Var2.i;
-                if (sw8Var != null) {
-                    float f = sw8Var.d;
-                    long j = sw8Var.n;
-                    int i4 = sw8Var.a;
-                    long j2 = sw8Var.b;
-                    long j3 = -1;
-                    if (j2 != -1 && ((i4 == 3 || i4 == 4 || i4 == 5) && j > 0)) {
-                        long elapsedRealtime = SystemClock.elapsedRealtime();
-                        long j4 = ((long) (f * (elapsedRealtime - j))) + j2;
-                        if (b77Var != null) {
-                            Bundle bundle3 = b77Var.a;
-                            if (bundle3.containsKey("android.media.metadata.DURATION")) {
-                                j3 = bundle3.getLong("android.media.metadata.DURATION", 0L);
-                            }
+    @Override // c25
+    public final void onSuccess(Object obj) {
+        byte b = this.a;
+        ta7 ta7Var = this.d;
+        boolean z = this.c;
+        s97 s97Var = this.b;
+        switch (b) {
+            case 0:
+                if (((Boolean) obj).booleanValue()) {
+                    boolean z2 = ta7Var.t.m0(16) && ta7Var.t.u() != null;
+                    boolean z3 = ta7Var.t.m0(31) || ta7Var.t.m0(20);
+                    s97 q = ta7Var.q(s97Var);
+                    zv8 zv8Var = new zv8();
+                    zv8Var.a.b(1);
+                    aw8 b2 = zv8Var.b();
+                    if (!z2) {
+                        if (z3) {
+                            ta7Var.e.getClass();
+                            l06 b3 = vaf.b(new UnsupportedOperationException());
+                            b3.b(new d25(b3, new pa7(ta7Var, q, z, b2), (byte) 0), new bj2(ta7Var, (byte) 2));
+                            break;
+                        } else {
+                            b2e.g("MediaSessionImpl", "Play requested without current MediaItem, but playback resumption prevented by missing available commands");
                         }
-                        long j5 = (j3 < 0 || j4 <= j3) ? j4 < 0 ? 0L : j4 : j3;
-                        ArrayList arrayList = new ArrayList();
-                        long j6 = sw8Var.c;
-                        long j7 = sw8Var.e;
-                        int i5 = sw8Var.f;
-                        CharSequence charSequence = sw8Var.h;
-                        List list = sw8Var.r;
-                        if (list != null) {
-                            arrayList.addAll(list);
-                        }
-                        sw8Var = new sw8(sw8Var.a, j5, j6, sw8Var.d, j7, i5, charSequence, elapsedRealtime, arrayList, sw8Var.s, sw8Var.w);
+                    }
+                    swc.N(ta7Var.t);
+                    if (z) {
+                        ta7Var.n(q);
+                        break;
                     }
                 }
-            }
-            parcel2.getClass();
-            parcel2.writeNoException();
-            if (sw8Var == null) {
-                parcel2.writeInt(0);
-                return true;
-            }
-            parcel2.writeInt(1);
-            sw8Var.writeToParcel(parcel2, 1);
-            return true;
+                break;
+            default:
+                wgf.b(ta7Var.t, (t97) obj);
+                swc.N(ta7Var.t);
+                if (z) {
+                    ta7Var.n(s97Var);
+                    break;
+                }
+                break;
         }
-        if (i == 37) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            qa7 qa7Var3 = (qa7) this.a.get();
-            i3 = qa7Var3 != null ? qa7Var3.j : -1;
-            parcel2.getClass();
-            parcel2.writeNoException();
-            parcel2.writeInt(i3);
-            return true;
-        }
-        if (i == 45) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            parcel2.getClass();
-            parcel2.writeNoException();
-            parcel2.writeInt(0);
-            return true;
-        }
-        if (i == 47) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            qa7 qa7Var4 = (qa7) this.a.get();
-            i3 = qa7Var4 != null ? qa7Var4.k : -1;
-            parcel2.getClass();
-            parcel2.writeNoException();
-            parcel2.writeInt(i3);
-            return true;
-        }
-        if (i != 50) {
-            if (i != 1598968902) {
-                return super.onTransact(i, parcel, parcel2, i2);
-            }
-            parcel2.getClass();
-            parcel2.writeString("android.support.v4.media.session.IMediaSession");
-            return true;
-        }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-        qa7 qa7Var5 = (qa7) this.a.get();
-        if (qa7Var5 != null && (bundle = qa7Var5.e) != null) {
-            bundle2 = new Bundle(bundle);
-        }
-        parcel2.getClass();
-        parcel2.writeNoException();
-        if (bundle2 == null) {
-            parcel2.writeInt(0);
-            return true;
-        }
-        parcel2.writeInt(1);
-        bundle2.writeToParcel(parcel2, 1);
-        return true;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public pa7(ta7 ta7Var, s97 s97Var, boolean z, aw8 aw8Var) {
+        this.d = ta7Var;
+        this.b = s97Var;
+        this.c = z;
     }
 }

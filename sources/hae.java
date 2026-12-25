@@ -1,51 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class hae extends oae {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ oae w;
+public abstract /* synthetic */ class hae {
+    public static final /* synthetic */ int a = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hae(oae oaeVar, int i, int i2) {
-        super((byte) 4);
-        this.w = oaeVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        int i = mae.G;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        vtf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public static String a(Exception exc) {
+        if (exc == null) {
+            return null;
+        }
+        try {
+            String simpleName = exc.getClass().getSimpleName();
+            String message = exc.getMessage();
+            if (message == null) {
+                message = "";
+            }
+            String str = simpleName + ":" + message;
+            int i = f8e.a;
+            return str.length() > 40 ? str.substring(0, 40) : str;
+        } catch (Throwable th) {
+            f8e.i("BillingLogger", "Unable to get truncated exception info", th);
+            return null;
+        }
     }
 
-    @Override // esd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    public static k8f b(int i, int i2, bl0 bl0Var, String str, ibf ibfVar) {
+        try {
+            r9f s = kaf.s();
+            int i3 = bl0Var.a;
+            s.b();
+            kaf.r((kaf) s.b, i3);
+            String str2 = bl0Var.c;
+            s.b();
+            kaf.o((kaf) s.b, str2);
+            int i4 = bl0Var.b;
+            if (i4 != 0) {
+                s.b();
+                kaf.p((kaf) s.b, i4);
+            }
+            if (i != 0) {
+                s.b();
+                kaf.q((kaf) s.b, i);
+            }
+            if (str != null) {
+                s.b();
+                kaf.n((kaf) s.b, str);
+            }
+            y7f u = k8f.u();
+            u.c(s);
+            u.b();
+            k8f.t((k8f) u.b, i2);
+            if (!ibfVar.equals(ibf.b)) {
+                u.b();
+                k8f.p((k8f) u.b, ibfVar);
+            }
+            return (k8f) u.a();
+        } catch (Throwable th) {
+            f8e.i("BillingLogger", "Unable to create logging payload", th);
+            return null;
+        }
     }
 
-    @Override // esd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // esd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // oae, java.util.List
-    /* renamed from: z */
-    public final oae subList(int i, int i2) {
-        vtf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public static k9f c(int i, ibf ibfVar) {
+        try {
+            s8f s = k9f.s();
+            s.b();
+            k9f.r((k9f) s.b, i);
+            if (!ibfVar.equals(ibf.b)) {
+                s.b();
+                k9f.o((k9f) s.b, ibfVar);
+            }
+            return (k9f) s.a();
+        } catch (Exception e) {
+            f8e.i("BillingLogger", "Unable to create logging payload", e);
+            return null;
+        }
     }
 }

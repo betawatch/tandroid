@@ -1,22 +1,93 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class co4 extends ao4 {
-    public final /* synthetic */ do4 I;
+public class co4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final int h;
+    public boolean n;
+    public int r;
+    public z6c s;
+    public String w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public co4(do4 do4Var, Context context, e eVar, int i, int i2) {
-        super(context, eVar, i, i2);
-        this.I = do4Var;
+    public co4(int i) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        this.h = i;
+        textPaint.setTypeface(cn.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(cn.M(i < 0 ? 12.0f : i));
     }
 
-    @Override // ao4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        this.I.e.z0(tL_exportedChatlistInvite);
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(this.w, this.a, cn.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
+        }
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a();
+        if (this.n) {
+            this.f = d7c.u0(this.r, this.s);
+        }
+        int i6 = this.f;
+        if (i6 == 0) {
+            i6 = paint.getColor();
+        }
+        Paint paint2 = this.b;
+        paint2.setColor(i6);
+        int i7 = cn.B(i6) > 0.721f ? -16777216 : -1;
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i7);
+        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
+        float M = f + cn.M(2.0f);
+        float M2 = (i4 - this.e) + cn.M(1.0f);
+        RectF rectF = cn.P;
+        rectF.set(M, M2, this.d + M, this.e + M2);
+        float M3 = cn.M(4.4f);
+        rectF.inset(cn.M(-4.0f), cn.M(this.h == 8 ? -3.66f : -2.33f));
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        canvas.save();
+        canvas.translate(M, M2);
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (cn.M(10.0f) + this.d);
+    }
+
+    public co4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        textPaint.setTypeface(cn.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(cn.M(10.0f));
     }
 }

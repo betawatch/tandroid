@@ -23,7 +23,7 @@ import android.view.View;
 import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class jp extends Drawable {
     public static final LinearInterpolator d0 = new LinearInterpolator();
@@ -79,7 +79,7 @@ public class jp extends Drawable {
     public CharSequence u;
     public boolean v;
     public short w;
-    public m93 x;
+    public k93 x;
     public float y;
     public float z;
 
@@ -92,11 +92,11 @@ public class jp extends Drawable {
         this.r = 0.0f;
         this.s = true;
         this.w = (short) 320;
-        this.x = m93.h;
+        this.x = k93.h;
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
-        this.C = j38.d4;
+        this.C = v28.d4;
         this.D = new Rect();
         this.T = true;
         this.U = true;
@@ -211,8 +211,8 @@ public class jp extends Drawable {
                 f3 = f4 - f3;
             }
             float s = cn.s(this.q, f5 + f3, max, textSize);
-            m93 m93Var = this.x;
-            return m93Var == null ? s : m93Var.getInterpolation(s);
+            k93 k93Var = this.x;
+            return k93Var == null ? s : k93Var.getInterpolation(s);
         }
         gp[] gpVarArr = this.h;
         float f6 = Float.MAX_VALUE;
@@ -243,8 +243,8 @@ public class jp extends Drawable {
             return this.r;
         }
         float s2 = cn.s(this.q, Math.max(0.0f, gpVar.c - f6), f2 - f6, textSize);
-        m93 m93Var2 = this.x;
-        return m93Var2 == null ? s2 : m93Var2.getInterpolation(s2);
+        k93 k93Var2 = this.x;
+        return k93Var2 == null ? s2 : k93Var2.getInterpolation(s2);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:42:0x0100, code lost:
@@ -275,7 +275,7 @@ public class jp extends Drawable {
             RectF rectF = cn.P;
             rectF.set(rect);
             rectF.right -= this.O;
-            canvas.saveLayerAlpha(rectF, j38.d4, 31);
+            canvas.saveLayerAlpha(rectF, v28.d4, 31);
         }
         canvas.save();
         canvas.translate(rect.left, rect.top);
@@ -330,7 +330,7 @@ public class jp extends Drawable {
                     if ((i3 | (-4)) != -1) {
                         if ((i3 | (-6)) != -1) {
                             if ((i3 | (-2)) == -1) {
-                                f7 = ds1.x(width, f17, 2.0f, f7);
+                                f7 = bs1.x(width, f17, 2.0f, f7);
                             } else if (this.c) {
                             }
                         }
@@ -392,7 +392,7 @@ public class jp extends Drawable {
                                 f4 = width;
                                 f5 = this.j;
                             } else if ((i5 | (-2)) == -1) {
-                                f22 = ds1.x(width, this.j, 2.0f, f22);
+                                f22 = bs1.x(width, this.j, 2.0f, f22);
                             } else if (z2 && !this.L) {
                                 f4 = width;
                                 f5 = this.j;
@@ -457,7 +457,7 @@ public class jp extends Drawable {
                         f = width;
                         f2 = this.d;
                     } else if ((i7 | (-2)) == -1) {
-                        f26 = ds1.x(width, this.d, 2.0f, f26);
+                        f26 = bs1.x(width, this.d, 2.0f, f26);
                     } else if (z3 && !this.L) {
                         f = width;
                         f2 = this.d;
@@ -540,15 +540,15 @@ public class jp extends Drawable {
     }
 
     /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public final void m(float f, long j, float f2, m93 m93Var) {
+    public final void m(float f, long j, float f2, k93 k93Var) {
         this.z = f;
         this.w = (int) j;
         this.y = f2;
-        this.x = m93Var;
+        this.x = k93Var;
     }
 
-    public final void n(float f, long j, m93 m93Var) {
-        m(f, j, 1.0f, m93Var);
+    public final void n(float f, long j, k93 k93Var) {
+        m(f, j, 1.0f, k93Var);
     }
 
     public final void o(float f, float f2, float f3, float f4) {
@@ -988,7 +988,7 @@ public class jp extends Drawable {
         ofFloat.addUpdateListener(new ep(this, color, i, b));
         this.Z.addListener(new fp(this, i, b));
         this.Z.setDuration(240L);
-        this.Z.setInterpolator(m93.h);
+        this.Z.setInterpolator(k93.h);
         this.Z.start();
     }
 

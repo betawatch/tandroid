@@ -1,213 +1,169 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.AbstractSet;
+import android.media.AudioDescriptor;
+import android.media.AudioDeviceInfo;
+import android.media.AudioProfile;
+import android.os.Build;
+import j$.util.Comparator$-CC;
+import j$.util.Comparator$-EL;
+import j$.util.List;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.TreeMap;
+import java.util.TreeSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class z6b extends AbstractMap {
-    public static final /* synthetic */ int f = 0;
-    public List a;
-    public Map b;
-    public boolean c;
-    public volatile nu d;
-    public Map e;
+public abstract class z6b {
+    public static final zp9 a = x06.u(12);
 
-    public static z6b g() {
-        z6b z6bVar = new z6b();
-        z6bVar.a = Collections.EMPTY_LIST;
-        Map map = Collections.EMPTY_MAP;
-        z6bVar.b = map;
-        z6bVar.e = map;
-        return z6bVar;
-    }
-
-    public final int b(Comparable comparable) {
-        int i;
-        int size = this.a.size();
-        int i2 = size - 1;
-        if (i2 >= 0) {
-            int compareTo = comparable.compareTo(((a7b) this.a.get(i2)).a);
-            if (compareTo > 0) {
-                i = size + 1;
-                return -i;
-            }
-            if (compareTo == 0) {
-                return i2;
-            }
-        }
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) / 2;
-            int compareTo2 = comparable.compareTo(((a7b) this.a.get(i4)).a);
-            if (compareTo2 < 0) {
-                i2 = i4 - 1;
-            } else {
-                if (compareTo2 <= 0) {
-                    return i4;
-                }
-                i3 = i4 + 1;
-            }
-        }
-        i = i3 + 1;
-        return -i;
-    }
-
-    public final void c() {
-        if (this.c) {
-            uod.b();
-        }
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        if (!this.a.isEmpty()) {
-            this.a.clear();
-        }
-        if (this.b.isEmpty()) {
-            return;
-        }
-        this.b.clear();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean containsKey(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        return b(comparable) >= 0 || this.b.containsKey(comparable);
-    }
-
-    public final Map.Entry d(int i) {
-        return (Map.Entry) this.a.get(i);
-    }
-
-    public final Set e() {
-        return this.b.isEmpty() ? Collections.EMPTY_SET : this.b.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        if (this.d == null) {
-            this.d = new nu(this, (byte) 1);
-        }
-        return this.d;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z6b)) {
-            return super.equals(obj);
-        }
-        z6b z6bVar = (z6b) obj;
-        int size = size();
-        if (size == z6bVar.size()) {
-            int size2 = this.a.size();
-            if (size2 != z6bVar.a.size()) {
-                return ((AbstractSet) entrySet()).equals(z6bVar.entrySet());
-            }
-            for (int i = 0; i < size2; i++) {
-                if (d(i).equals(z6bVar.d(i))) {
+    public static x06 a(AudioDeviceInfo audioDeviceInfo) {
+        List<AudioProfile> audioProfiles = audioDeviceInfo.getAudioProfiles();
+        TreeSet treeSet = new TreeSet(Comparator$-EL.reversed(Comparator$-CC.comparing(new m20((byte) 0))));
+        for (AudioProfile audioProfile : audioProfiles) {
+            if (audioProfile.getEncapsulationType() != 1 && swc.P(audioProfile.getFormat())) {
+                for (int i : audioProfile.getChannelMasks()) {
+                    treeSet.add(Integer.valueOf(i));
                 }
             }
-            if (size2 != size) {
-                return this.b.equals(z6bVar.b);
+        }
+        return x06.q(treeSet);
+    }
+
+    public static x06 b(AudioDeviceInfo audioDeviceInfo) {
+        int type;
+        x06 x06Var;
+        int speakerLayoutChannelMask;
+        boolean a2 = v5f.a(audioDeviceInfo.getType());
+        zp9 zp9Var = a;
+        if (!a2) {
+            if (audioDeviceInfo.getType() == 1) {
+                return x06.u(4);
             }
-            return true;
+            int type2 = audioDeviceInfo.getType();
+            int i = Build.VERSION.SDK_INT;
+            if (type2 == 2) {
+                if (i >= 36 && (speakerLayoutChannelMask = audioDeviceInfo.getSpeakerLayoutChannelMask()) != 0 && speakerLayoutChannelMask != 1) {
+                    return x06.u(Integer.valueOf(speakerLayoutChannelMask));
+                }
+                b2e.g("SpeakerLayoutUtil", "Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.");
+                return zp9Var;
+            }
+            if (i >= 31) {
+                if (audioDeviceInfo.getType() == 10) {
+                    x06 a3 = a(audioDeviceInfo);
+                    if (!a3.isEmpty()) {
+                        return a3;
+                    }
+                    x06 n = m00.n(audioDeviceInfo.getAudioDescriptors());
+                    if (!n.isEmpty()) {
+                        return n;
+                    }
+                } else {
+                    int type3 = audioDeviceInfo.getType();
+                    if (i >= 31 && type3 == 29) {
+                        x06 a4 = a(audioDeviceInfo);
+                        if (!a4.isEmpty()) {
+                            return a4;
+                        }
+                        List<AudioDescriptor> audioDescriptors = audioDeviceInfo.getAudioDescriptors();
+                        if (i >= 34) {
+                            if (i < 34 || audioDescriptors == null) {
+                                zv4 zv4Var = x06.b;
+                                x06Var = zp9.e;
+                            } else {
+                                ArrayList arrayList = new ArrayList();
+                                Iterator<AudioDescriptor> it = audioDescriptors.iterator();
+                                while (it.hasNext()) {
+                                    AudioDescriptor b = a00.b(it.next());
+                                    if (b.getStandard() == 2) {
+                                        byte[] descriptor = b.getDescriptor();
+                                        if (descriptor.length != 3) {
+                                            b2e.g("AudioDescriptorUtil", "Invalid SADB length: " + descriptor.length);
+                                        } else {
+                                            if (Build.VERSION.SDK_INT >= 34 && descriptor.length == 3) {
+                                                byte b2 = descriptor[0];
+                                                r10 = (b2 & 1) != 0 ? 12 : 0;
+                                                if ((b2 & 2) != 0) {
+                                                    r10 |= 32;
+                                                }
+                                                if ((b2 & 4) != 0) {
+                                                    r10 |= 16;
+                                                }
+                                                if ((b2 & 8) != 0) {
+                                                    r10 |= v28.V2;
+                                                }
+                                                if ((b2 & 16) != 0) {
+                                                    r10 |= 1024;
+                                                }
+                                                if ((b2 & 32) != 0) {
+                                                    r10 |= 768;
+                                                }
+                                                if ((b2 & 128) != 0) {
+                                                    r10 |= 201326592;
+                                                }
+                                                byte b3 = descriptor[1];
+                                                if ((b3 & 1) != 0) {
+                                                    r10 |= 81920;
+                                                }
+                                                if ((b3 & 2) != 0) {
+                                                    r10 |= TLObject.FLAG_13;
+                                                }
+                                                if ((b3 & 4) != 0) {
+                                                    r10 |= 32768;
+                                                }
+                                                if ((b3 & 8) != 0) {
+                                                    r10 |= 6144;
+                                                }
+                                                if ((b3 & 16) != 0) {
+                                                    r10 |= 33554432;
+                                                }
+                                                if ((b3 & 32) != 0) {
+                                                    r10 |= 262144;
+                                                }
+                                                if ((b3 & 64) != 0) {
+                                                    r10 |= 6144;
+                                                }
+                                                if ((b3 & 128) != 0) {
+                                                    r10 |= 3145728;
+                                                }
+                                                byte b4 = descriptor[2];
+                                                if ((b4 & 1) != 0) {
+                                                    r10 |= 655360;
+                                                }
+                                                if ((b4 & 2) != 0) {
+                                                    r10 |= TLObject.FLAG_23;
+                                                }
+                                                if ((b4 & 4) != 0) {
+                                                    r10 |= 20971520;
+                                                }
+                                            }
+                                            arrayList.add(Integer.valueOf(r10));
+                                        }
+                                    }
+                                }
+                                List.-EL.sort(arrayList, new wa((byte) 3));
+                                x06Var = x06.q(arrayList);
+                            }
+                            if (!x06Var.isEmpty()) {
+                                return x06Var;
+                            }
+                        }
+                        x06 n2 = m00.n(audioDescriptors);
+                        if (!n2.isEmpty()) {
+                            return n2;
+                        }
+                    }
+                }
+            }
+            if (i >= 31 && ((type = audioDeviceInfo.getType()) == 11 || type == 12 || (i >= 31 && type == 22))) {
+                x06 a5 = a(audioDeviceInfo);
+                if (!a5.isEmpty()) {
+                    return a5;
+                }
+            }
         }
-        return false;
-    }
-
-    public final SortedMap f() {
-        c();
-        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
-            TreeMap treeMap = new TreeMap();
-            this.b = treeMap;
-            this.e = treeMap.descendingMap();
-        }
-        return (SortedMap) this.b;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        return b >= 0 ? ((a7b) this.a.get(b)).b : this.b.get(comparable);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public final Object put(Comparable comparable, Object obj) {
-        c();
-        int b = b(comparable);
-        if (b >= 0) {
-            return ((a7b) this.a.get(b)).setValue(obj);
-        }
-        c();
-        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
-            this.a = new ArrayList(16);
-        }
-        int i = -(b + 1);
-        if (i >= 16) {
-            return f().put(comparable, obj);
-        }
-        if (this.a.size() == 16) {
-            a7b a7bVar = (a7b) this.a.remove(15);
-            f().put(a7bVar.a, a7bVar.b);
-        }
-        this.a.add(i, new a7b(this, comparable, obj));
-        return null;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int size = this.a.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += ((a7b) this.a.get(i2)).hashCode();
-        }
-        return this.b.size() > 0 ? this.b.hashCode() + i : i;
-    }
-
-    public final Object i(int i) {
-        c();
-        Object obj = ((a7b) this.a.remove(i)).b;
-        if (!this.b.isEmpty()) {
-            Iterator it = f().entrySet().iterator();
-            List list = this.a;
-            Map.Entry entry = (Map.Entry) it.next();
-            list.add(new a7b(this, (Comparable) entry.getKey(), entry.getValue()));
-            it.remove();
-        }
-        return obj;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        if (b >= 0) {
-            return i(b);
-        }
-        if (this.b.isEmpty()) {
-            return null;
-        }
-        return this.b.remove(comparable);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int size() {
-        return this.b.size() + this.a.size();
+        return zp9Var;
     }
 }

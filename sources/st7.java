@@ -1,11 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class st7 extends bf3 {
-    public long r;
+public final class st7 extends Exception {
+    public final byte a;
 
-    public st7() {
-        super(1, 0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public st7(String str, Throwable th) {
+        super(str, th);
+        rjf.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public st7(String str, int i) {
+        super(str);
+        rjf.g(str, "Provided message must not be empty.");
+        this.a = i;
     }
 }

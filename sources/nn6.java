@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.net.Uri;
+import java.util.Map;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class nn6 {
-    public final jx8 a;
-    public final wcc b;
-    public final fd7 c;
-    public final long d;
-    public final float e;
+    public long a;
+    public qc3 b;
+    public long c;
+    public Uri d;
+    public Map e = eq9.h;
+    public long f;
+    public long g;
 
-    public nn6(jx8 jx8Var, wcc wccVar, fd7 fd7Var, long j, float f, boolean z, long j2) {
-        this.a = jx8Var;
-        this.b = wccVar;
-        this.c = fd7Var;
-        this.d = j;
-        this.e = f;
+    public nn6(long j, qc3 qc3Var, long j2) {
+        this.a = j;
+        this.b = qc3Var;
+        this.d = qc3Var.a;
+        this.c = j2;
     }
 }

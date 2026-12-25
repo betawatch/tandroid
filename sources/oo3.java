@@ -1,71 +1,123 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class oo3 extends ChatActivityEnterView {
-    public final /* synthetic */ gq3 A9;
+public final class oo3 extends e22 {
+    public final /* synthetic */ byte C0 = 0;
+    public final /* synthetic */ Object D0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oo3(gq3 gq3Var, Activity activity, zp3 zp3Var) {
-        super(activity, zp3Var, null, false, null);
-        this.A9 = gq3Var;
+    public oo3(fz9 fz9Var, Context context, z6c z6cVar) {
+        super(R.drawable.send_plane_24, z6cVar, context, true);
+        this.D0 = fz9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            gq3 gq3Var = this.A9;
-            Activity parentActivity = gq3Var.getParentActivity();
-            i = ((e) gq3Var).classGuid;
-            cn.Z2(parentActivity, i);
+    @Override // e22
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+                return false;
+            case 2:
+                return ((kx9) this.D0).p0();
+            default:
+                return super.b();
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final int getMessagesCount() {
-        gq3 gq3Var = this.A9;
-        int i = gq3Var.X0;
-        oo3 oo3Var = gq3Var.G1;
-        return Math.max(1, i + (!TextUtils.isEmpty(oo3Var == null ? "" : oo3Var.getFieldText()) ? 1 : 0));
-    }
-
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final long getStarsPrice() {
-        gq3 gq3Var = this.A9;
-        ArrayList arrayList = gq3Var.N2;
-        if (arrayList == null) {
-            return 0L;
+    @Override // e22
+    public final boolean f() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 2:
+                if (((kx9) obj).P0 || this.w > 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if (((fz9) obj).d0 || this.w > 0) {
+                    break;
+                }
+                break;
         }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long P1 = gq3Var.getMessagesController().P1(longValue);
-            if (P1 <= 0 && longValue > 0) {
-                P1 = km3.j(gq3Var.getMessagesController().S2(longValue));
-            }
-            j += P1;
-        }
-        return j;
+        return true;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void l1(float f) {
-        gq3 gq3Var = this.A9;
-        gq3Var.D1.setInputBubbleHeight(f);
-        gq3Var.V2();
-        gq3Var.W2();
+    @Override // e22
+    public final int getFillColor() {
+        byte b = this.C0;
+        Object obj = this.D0;
+        switch (b) {
+            case 1:
+                int i = d7c.ig;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                return ((PhotoViewer) obj).z0(i);
+            case 4:
+                return d7c.u0(d7c.M5, ((jwa) obj).K0);
+            default:
+                return super.getFillColor();
+        }
+    }
+
+    @Override // e22
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+            case 1:
+            case 4:
+                return true;
+            case 2:
+            case 3:
+            default:
+                return super.j();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.C0) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(uo6.G(((eq3) this.D0).N2.size(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oo3(kx9 kx9Var, Context context, int i, z6c z6cVar) {
+        super(i, z6cVar, context, true);
+        this.D0 = kx9Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oo3(jwa jwaVar, Context context, z6c z6cVar) {
+        super(R.drawable.send_plane_24, z6cVar, context, false);
+        this.D0 = jwaVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oo3(eq3 eq3Var, Context context, z6c z6cVar) {
+        super(R.drawable.send_plane_24, z6cVar, context, false);
+        this.D0 = eq3Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oo3(PhotoViewer photoViewer, Context context, z6c z6cVar) {
+        super(R.drawable.send_plane_24, z6cVar, context, false);
+        this.D0 = photoViewer;
     }
 }

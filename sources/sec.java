@@ -1,24 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class sec extends j76 {
-    public final StringBuilder e;
-    public final StringBuilder f;
-    public final StringBuilder g;
-
+public enum sec extends hgc {
     public sec() {
-        super(1, (byte) 2);
-        this.e = new StringBuilder();
-        this.f = new StringBuilder();
-        this.g = new StringBuilder();
+        super("BeforeAttributeName", 33);
     }
 
-    @Override // j76
-    public final j76 s() {
-        j76.t(this.e);
-        j76.t(this.f);
-        j76.t(this.g);
-        return this;
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        tec tecVar = hgc.b0;
+        if (d == 0) {
+            rdcVar.m(this);
+            rdcVar.i.A();
+            mn1Var.q();
+            rdcVar.c = tecVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    rdcVar.c = hgc.i0;
+                    return;
+                }
+                cec cecVar = hgc.a;
+                if (d == 65535) {
+                    rdcVar.l(this);
+                    rdcVar.c = cecVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case v28.w0 /* 60 */:
+                    case v28.x0 /* 61 */:
+                        break;
+                    case v28.y0 /* 62 */:
+                        rdcVar.k();
+                        rdcVar.c = cecVar;
+                        break;
+                    default:
+                        rdcVar.i.A();
+                        mn1Var.q();
+                        rdcVar.c = tecVar;
+                        break;
+                }
+                return;
+            }
+            rdcVar.m(this);
+            rdcVar.i.A();
+            rdcVar.i.u(d);
+            rdcVar.c = tecVar;
+        }
     }
 }

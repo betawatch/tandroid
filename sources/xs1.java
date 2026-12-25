@@ -1,52 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xs1 extends o8 {
-    public final /* synthetic */ bm9 p;
-    public final /* synthetic */ yx1 q;
+public final class xs1 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ bl9 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ pl9 n;
+    public final /* synthetic */ qh7 r;
+    public final /* synthetic */ wx1 s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xs1(yx1 yx1Var, mi1 mi1Var, bm9 bm9Var) {
-        super(mi1Var, -2, -2);
-        this.q = yx1Var;
-        this.p = bm9Var;
+    public xs1(wx1 wx1Var, boolean z, boolean z2, int i, boolean z3, bl9 bl9Var, float f, float f2, pl9 pl9Var, qh7 qh7Var) {
+        this.s = wx1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = i;
+        this.d = z3;
+        this.e = bl9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = pl9Var;
+        this.r = qh7Var;
     }
 
-    @Override // o8
-    public final void d(boolean z) {
-        super.d(z);
-        bm9 bm9Var = this.p;
-        if (bm9Var != null) {
-            bm9Var.a(z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a) {
+            return;
         }
-    }
-
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        yx1 yx1Var = this.q;
-        if (yx1Var.o9 == this) {
-            w51 w51Var = w51.x;
-            w51 w51Var2 = yx1Var.G1;
-            if (w51Var == w51Var2 && w51Var2 != null) {
-                w51Var2.b();
-                yx1Var.G1 = null;
-            }
-            yx1Var.o9 = null;
-            yx1Var.t9 = null;
-            yx1Var.s9 = null;
-            yx1Var.G0.R = true;
-            if (yx1Var.p9) {
-                yx1Var.E6(false, true, 0.0f);
+        wx1 wx1Var = this.s;
+        if (wx1Var.rd != null) {
+            wx1Var.rd = null;
+            if (this.b) {
+                wx1Var.F6(new ws1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
             } else {
-                yx1Var.p9 = true;
+                wx1Var.F6(new bl1(this, this.r, (byte) 21));
             }
-            lu1 lu1Var = yx1Var.e0;
-            if (lu1Var == null || lu1Var.getEditField() == null) {
-                return;
-            }
-            yx1Var.e0.getEditField().setAllowDrawCursor(true);
+            wx1Var.S5(true);
         }
     }
 }

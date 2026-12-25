@@ -10,10 +10,10 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public abstract class kb {
-    public static final m93 w = gf2.V;
+    public static final k93 w = ff2.V;
     public final FrameLayout a;
     public FrameLayout b;
     public ViewGroup c;
@@ -66,7 +66,7 @@ public abstract class kb {
             while (true) {
                 view2 = null;
                 if (view != null) {
-                    if (!(view.getParent() instanceof by3)) {
+                    if (!(view.getParent() instanceof zx3)) {
                         if (!(view.getParent() instanceof View)) {
                             break;
                         } else {
@@ -135,7 +135,7 @@ public abstract class kb {
         this.d.requestLayout();
         boolean z = this.s;
         e(0.0f, z ? 1.0f : 0.0f, z);
-        if (!(this instanceof rc2)) {
+        if (!(this instanceof pc2)) {
             this.a.setTranslationY(0.0f);
         }
         f();

@@ -1,71 +1,46 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class y91 extends na {
-    public final int c;
-    public String d;
-    public String e;
-    public int f;
-    public long g;
-    public int h;
-    public boolean i;
-    public boolean j;
+public final class y91 extends a91 {
+    public final /* synthetic */ z91 i0;
 
-    public y91(int i, String str) {
-        super(i, true);
-        this.c = -1;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y91(z91 z91Var, Context context) {
+        super(context, 11, a91.d0, 0, a91.e0);
+        this.i0 = z91Var;
     }
 
-    public static y91 b(int i, long j, String str, int i2) {
-        y91 y91Var = new y91(11);
-        y91Var.f = i;
-        y91Var.d = str;
-        y91Var.g = j;
-        y91Var.h = i2;
-        y91Var.j = false;
-        return y91Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj == null || y91.class != obj.getClass()) {
-                return false;
-            }
-            y91 y91Var = (y91) obj;
-            int i = this.a;
-            if (i != y91Var.a) {
-                return false;
-            }
-            if (i != 9 && i != 10 && i != 8 && i != 4 && i != 2 && i != 0 && i != 13) {
-                if (i == 3) {
-                    return Objects.equals(this.d, y91Var.d);
+    @Override // a91
+    public final void c(int i, boolean z) {
+        ba1 ba1Var = (ba1) this.i0.f;
+        if (!z) {
+            ba1Var.b.u1();
+            return;
+        }
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
+        }
+        int i3 = 0;
+        while (true) {
+            if (i3 < ba1Var.j0.size()) {
+                w91 w91Var = (w91) ba1Var.j0.get(i3);
+                if (w91Var != null && w91Var.a == 11 && w91Var.f == i) {
+                    i2 = i3;
+                    break;
                 }
-                if (i == 1) {
-                    return Objects.equals(this.e, y91Var.e);
-                }
-                if (i == 11) {
-                    if (this.f != y91Var.f || this.g != y91Var.g) {
-                        return false;
-                    }
-                } else if (i != 7 || this.c != y91Var.c) {
-                    return false;
-                }
+                i3++;
+            } else {
+                break;
             }
         }
-        return true;
-    }
-
-    public y91(int i, int i2) {
-        super(7, true);
-        this.c = i;
-    }
-
-    public y91(int i) {
-        super(i, true);
-        this.c = -1;
+        if (i2 >= 0) {
+            ba1Var.b.l1(new vf(i2, (byte) 3), 0, true);
+        } else {
+            ba1Var.b.u1();
+        }
     }
 }

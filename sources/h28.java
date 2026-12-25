@@ -1,51 +1,29 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class h28 {
-    public static final h28[] g = new h28[4];
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public g28 f;
-    public final z05 b = new z05(64, 0.75f, true, (byte) 2);
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class h28 extends c4 {
+    public static final Parcelable.Creator<h28> CREATOR = new a7g((byte) 9);
+    public final String a;
+    public final int b;
+    public final String c;
 
-    public h28(int i) {
-        this.a = i;
+    public h28(String str, int i, String str2) {
+        this.a = str;
+        this.b = i;
+        this.c = str2;
     }
 
-    public static h28 b(int i) {
-        h28[] h28VarArr = g;
-        if (h28VarArr[i] == null) {
-            h28VarArr[i] = new h28(i);
-        }
-        return h28VarArr[i];
-    }
-
-    public final File a() {
-        return new File(a.h(), xyb.i(new StringBuilder("news_translations_"), this.a, ".dat"));
-    }
-
-    public final void c(Runnable runnable) {
-        if (this.c) {
-            if (runnable != null) {
-                runnable.run();
-            }
-        } else {
-            if (runnable != null) {
-                this.e.add(runnable);
-            }
-            if (this.d) {
-                return;
-            }
-            this.d = true;
-            Utilities.e.b(new g28(this, (byte) 1));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        nlf.l(parcel, 4, this.c);
+        nlf.s(parcel, r);
     }
 }

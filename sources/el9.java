@@ -1,25 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class el9 extends pt4 {
-    public final /* synthetic */ jl9 b0;
+public final class el9 extends oia {
+    public final /* synthetic */ gl9 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public el9(jl9 jl9Var, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.b0 = jl9Var;
+    public el9(gl9 gl9Var, dl9 dl9Var) {
+        super(dl9Var);
+        this.e = gl9Var;
     }
 
-    @Override // pt4
-    public final int getAdditionalHeight() {
-        bh7 bh7Var;
-        jl9 jl9Var = this.b0;
-        if (jl9Var.L.isEmpty() || (bh7Var = jl9Var.N) == null) {
-            return 0;
-        }
-        return cn.M(8.0f) + bh7Var.getMeasuredHeight();
+    @Override // oia, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

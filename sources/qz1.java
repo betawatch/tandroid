@@ -1,112 +1,84 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import android.util.Property;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qz1 extends AnimatorListenerAdapter {
+public final class qz1 extends Property {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ChatActivityEnterView c;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public /* synthetic */ qz1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qz1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        super(Float.class, "attach_scale");
         this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
+        switch (b) {
+            case 1:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_alpha");
+                break;
             case 2:
-                this.b = true;
+                this.b = chatActivityEnterView;
+                super(Float.class, "attach_layout_translation_x");
                 break;
             case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.k3 = null;
-                    break;
-                }
+                this.b = chatActivityEnterView;
+                super(Float.class, "message_text_translation_x");
+                break;
+            case 4:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_scale");
                 break;
             default:
-                super.onAnimationCancel(animator);
+                this.b = chatActivityEnterView;
                 break;
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        f02 f02Var;
+    @Override // android.util.Property
+    public final Object get(Object obj) {
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                chatActivityEnterView.A0 = this.b ? 1.0f : 0.0f;
-                q12 q12Var = chatActivityEnterView.Y0;
-                if (q12Var != null) {
-                    q12Var.Y();
-                    break;
-                }
-                break;
+                return Float.valueOf(chatActivityEnterView.I);
             case 1:
-                if (chatActivityEnterView.o9) {
-                    chatActivityEnterView.o2.setVisibility(this.b ? 0 : 8);
-                    break;
-                }
-                break;
+                return Float.valueOf(chatActivityEnterView.n);
             case 2:
-                if (!this.b) {
-                    float f = ChatActivityEnterView.s9;
-                    chatActivityEnterView.u(1.0f);
-                }
-                chatActivityEnterView.U0.setRotation(0.0f);
-                chatActivityEnterView.a6 = false;
-                j22 j22Var = chatActivityEnterView.c1;
-                if (j22Var != null) {
-                    j22Var.setScaleX(1.0f);
-                    chatActivityEnterView.c1.setScaleY(1.0f);
-                }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.S = false;
-                    recordCircle.invalidate();
-                }
-                bfb bfbVar = chatActivityEnterView.O5;
-                if (bfbVar != null) {
-                    bfbVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.R5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.R5 = null;
-                    break;
-                }
-                break;
+                return Float.valueOf(chatActivityEnterView.y);
             case 3:
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.h2.setVisibility(8);
-                    if (this.b && (f02Var = chatActivityEnterView.B2) != null) {
-                        f02Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.k3 = null;
-                    break;
-                }
-                break;
+                return Float.valueOf(chatActivityEnterView.K);
             default:
-                chatActivityEnterView.E2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.B2.setVisibility(8);
-                    break;
-                }
-                break;
+                return Float.valueOf(chatActivityEnterView.h);
         }
     }
 
-    public qz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
-        this.c = chatActivityEnterView;
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                chatActivityEnterView.I = ((Float) obj2).floatValue();
+                chatActivityEnterView.z2();
+                break;
+            case 1:
+                chatActivityEnterView.n = ((Float) obj2).floatValue();
+                chatActivityEnterView.E2();
+                break;
+            case 2:
+                chatActivityEnterView.y = ((Float) obj2).floatValue();
+                chatActivityEnterView.z2();
+                break;
+            case 3:
+                chatActivityEnterView.K = ((Float) obj2).floatValue();
+                chatActivityEnterView.I2();
+                break;
+            default:
+                chatActivityEnterView.h = ((Float) obj2).floatValue();
+                chatActivityEnterView.E2();
+                break;
+        }
     }
 }

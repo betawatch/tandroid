@@ -2,23 +2,23 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa implements we, iyc {
+public final /* synthetic */ class xa implements we, axc {
     public final /* synthetic */ ib a;
 
     public /* synthetic */ xa(ib ibVar) {
         this.a = ibVar;
     }
 
-    @Override // iyc
+    @Override // axc
     public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         wu wuVar;
-        htc htcVar = (htc) obj;
-        boolean J = htcVar.J(ab.class);
+        yrc yrcVar = (yrc) obj;
+        boolean J = yrcVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = htcVar.m.toString();
+            String charSequence = yrcVar.m.toString();
             se seVar = ibVar.P;
             if (seVar != null) {
                 seVar.a(charSequence);
@@ -26,13 +26,13 @@ public final /* synthetic */ class xa implements we, iyc {
             }
             return;
         }
-        if (!htcVar.J(eb.class) || (wuVar = ibVar.R) == null) {
+        if (!yrcVar.J(eb.class) || (wuVar = ibVar.R) == null) {
             return;
         }
         try {
-            wuVar.a(ib.a((fi7) htcVar.I));
+            wuVar.a(ib.a((qh7) yrcVar.I));
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 

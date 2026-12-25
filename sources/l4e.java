@@ -1,7 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class l4e {
-    public static final e36 a = new e36("NULL", (byte) 2);
+public abstract /* synthetic */ class l4e {
+    public static final /* synthetic */ int[] a;
+
+    static {
+        int[] iArr = new int[TimeUnit.values().length];
+        a = iArr;
+        try {
+            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[TimeUnit.SECONDS.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[TimeUnit.MINUTES.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[TimeUnit.HOURS.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[TimeUnit.DAYS.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+    }
 }

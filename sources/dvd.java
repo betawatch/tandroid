@@ -1,20 +1,19 @@
 // default package
 
+import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class dvd extends g4c {
-    public final /* synthetic */ f4c d;
+public final class dvd extends nx5 {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dvd(f4c f4cVar, pg4[] pg4VarArr, boolean z, int i) {
-        super(pg4VarArr, z, i);
-        this.d = f4cVar;
+    public dvd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    @Override // g4c
-    public final void c(yb5 yb5Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(yb5Var, taskCompletionSource);
+    @Override // nx5
+    public final void T(Status status) {
+        fnf.a(status, null, this.b);
     }
 }

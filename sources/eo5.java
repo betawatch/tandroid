@@ -1,384 +1,79 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.os.SystemClock;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class eo5 {
-    public final vj9 a = new vj9(R.raw.voice_mini, cn.M(24.0f), cn.M(24.0f), true, null);
-    public final vj9 b = new vj9(R.raw.hand_2, cn.M(15.0f), cn.M(15.0f), true, null);
-    public yj9 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public do5 g;
-    public TLRPC.GroupCallParticipant h;
-    public final co5 i;
-    public final co5 j;
-    public boolean k;
-    public final co5 l;
-    public final co5 m;
+public final class eo5 extends RadialProgressView {
+    public final /* synthetic */ byte R = 0;
+    public final Paint S;
+    public final /* synthetic */ Object T;
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [co5] */
-    /* JADX WARN: Type inference failed for: r0v1, types: [co5] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [co5] */
-    /* JADX WARN: Type inference failed for: r0v3, types: [co5] */
-    public eo5() {
-        final byte b = 0;
-        this.i = new Runnable(this) { // from class: co5
-            public final /* synthetic */ eo5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                int i = 0;
-                eo5 eo5Var = this.b;
-                switch (b2) {
-                    case 0:
-                        eo5Var.b.O(0, null);
-                        vj9 vj9Var = eo5Var.a;
-                        vj9Var.O(0, null);
-                        yj9 yj9Var = eo5Var.c;
-                        if (yj9Var != null) {
-                            yj9Var.setAnimation(vj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vj9 vj9Var2 = eo5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = j38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        vj9Var2.L(i2);
-                        vj9Var2.O(i2 - 1, eo5Var.i);
-                        vj9Var2.I(i);
-                        yj9 yj9Var2 = eo5Var.c;
-                        if (yj9Var2 != null) {
-                            yj9Var2.setAnimation(vj9Var2);
-                            eo5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        eo5Var.e = false;
-                        do5 do5Var = eo5Var.g;
-                        if (do5Var != null) {
-                            do5Var.a();
-                        }
-                        eo5Var.d = false;
-                        break;
-                    default:
-                        eo5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.j = new Runnable(this) { // from class: co5
-            public final /* synthetic */ eo5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                int i = 0;
-                eo5 eo5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        eo5Var.b.O(0, null);
-                        vj9 vj9Var = eo5Var.a;
-                        vj9Var.O(0, null);
-                        yj9 yj9Var = eo5Var.c;
-                        if (yj9Var != null) {
-                            yj9Var.setAnimation(vj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vj9 vj9Var2 = eo5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = j38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        vj9Var2.L(i2);
-                        vj9Var2.O(i2 - 1, eo5Var.i);
-                        vj9Var2.I(i);
-                        yj9 yj9Var2 = eo5Var.c;
-                        if (yj9Var2 != null) {
-                            yj9Var2.setAnimation(vj9Var2);
-                            eo5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        eo5Var.e = false;
-                        do5 do5Var = eo5Var.g;
-                        if (do5Var != null) {
-                            do5Var.a();
-                        }
-                        eo5Var.d = false;
-                        break;
-                    default:
-                        eo5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b3 = 2;
-        this.l = new Runnable(this) { // from class: co5
-            public final /* synthetic */ eo5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                int i = 0;
-                eo5 eo5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        eo5Var.b.O(0, null);
-                        vj9 vj9Var = eo5Var.a;
-                        vj9Var.O(0, null);
-                        yj9 yj9Var = eo5Var.c;
-                        if (yj9Var != null) {
-                            yj9Var.setAnimation(vj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vj9 vj9Var2 = eo5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = j38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        vj9Var2.L(i2);
-                        vj9Var2.O(i2 - 1, eo5Var.i);
-                        vj9Var2.I(i);
-                        yj9 yj9Var2 = eo5Var.c;
-                        if (yj9Var2 != null) {
-                            yj9Var2.setAnimation(vj9Var2);
-                            eo5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        eo5Var.e = false;
-                        do5 do5Var = eo5Var.g;
-                        if (do5Var != null) {
-                            do5Var.a();
-                        }
-                        eo5Var.d = false;
-                        break;
-                    default:
-                        eo5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b4 = 3;
-        this.m = new Runnable(this) { // from class: co5
-            public final /* synthetic */ eo5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b4;
-                int i = 0;
-                eo5 eo5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        eo5Var.b.O(0, null);
-                        vj9 vj9Var = eo5Var.a;
-                        vj9Var.O(0, null);
-                        yj9 yj9Var = eo5Var.c;
-                        if (yj9Var != null) {
-                            yj9Var.setAnimation(vj9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vj9 vj9Var2 = eo5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = j38.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        vj9Var2.L(i2);
-                        vj9Var2.O(i2 - 1, eo5Var.i);
-                        vj9Var2.I(i);
-                        yj9 yj9Var2 = eo5Var.c;
-                        if (yj9Var2 != null) {
-                            yj9Var2.setAnimation(vj9Var2);
-                            eo5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        eo5Var.e = false;
-                        do5 do5Var = eo5Var.g;
-                        if (do5Var != null) {
-                            do5Var.a();
-                        }
-                        eo5Var.d = false;
-                        break;
-                    default:
-                        eo5Var.c(true);
-                        break;
-                }
-            }
-        };
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eo5(io5 io5Var, Context context) {
+        super(context, null);
+        this.T = io5Var;
+        Paint paint = new Paint(1);
+        this.S = paint;
+        paint.setColor(1426063360);
     }
 
-    public final void a(double d) {
-        if (d > 1.5d) {
-            boolean z = this.d;
-            co5 co5Var = this.l;
-            if (z) {
-                cn.r(co5Var);
-            }
-            if (!this.e) {
-                this.e = true;
-                do5 do5Var = this.g;
-                if (do5Var != null) {
-                    do5Var.a();
+    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.R;
+        Object obj = this.T;
+        Paint paint = this.S;
+        switch (b) {
+            case 0:
+                io5 io5Var = (io5) obj;
+                yg0 yg0Var = io5Var.b;
+                if (yg0Var.getImageReceiver().D() && yg0Var.getAlpha() > 0.0f) {
+                    paint.setAlpha((int) (yg0Var.getAlpha() * yg0Var.getImageReceiver().l1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
                 }
-            }
-            cn.h3(co5Var, 500L);
-            this.d = true;
+                io5Var.y.setProgressColor(mr2.p(-1, (int) (yg0Var.getAlpha() * yg0Var.getImageReceiver().l1 * 255.0f)));
+                super.onDraw(canvas);
+                break;
+            case 1:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                t69 t69Var = profileActivity.i0;
+                if (t69Var != null && t69Var.getImageReceiver().D()) {
+                    paint.setAlpha((int) (profileActivity.i0.getImageReceiver().l1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                break;
+            default:
+                rta rtaVar = (rta) obj;
+                yg0 yg0Var2 = rtaVar.K;
+                if (yg0Var2 != null && yg0Var2.getImageReceiver().D()) {
+                    paint.setAlpha((int) (rtaVar.K.getImageReceiver().l1 * 85.0f));
+                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
+                }
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    public final void b() {
-        this.g = null;
-        this.e = false;
-        cn.r(this.l);
-        cn.r(this.j);
-        cn.r(this.m);
-        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eo5(rta rtaVar, Context context) {
+        super(context, null);
+        this.T = rtaVar;
+        Paint paint = new Paint(1);
+        this.S = paint;
+        paint.setColor(1426063360);
     }
 
-    public final void c(boolean z) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        vj9 vj9Var;
-        int i;
-        boolean L;
-        if (this.c == null || (groupCallParticipant = this.h) == null || (vj9Var = this.a) == null) {
-            return;
-        }
-        boolean z2 = groupCallParticipant.muted_by_you && !groupCallParticipant.self;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        TLRPC.GroupCallParticipant groupCallParticipant2 = this.h;
-        boolean z3 = elapsedRealtime - groupCallParticipant2.lastVoiceUpdateTime < 500 ? groupCallParticipant2.hasVoiceDelayed : groupCallParticipant2.hasVoice;
-        boolean z4 = !groupCallParticipant2.self ? (!groupCallParticipant2.muted || (this.e && z3)) && !z2 : VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3);
-        TLRPC.GroupCallParticipant groupCallParticipant3 = this.h;
-        boolean z5 = (((!groupCallParticipant3.muted || this.e) && !z2) || groupCallParticipant3.can_self_unmute || groupCallParticipant3.raise_hand_rating == 0) ? false : true;
-        if (z5) {
-            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            long j = this.h.lastRaiseHandDate;
-            long j2 = elapsedRealtime2 - j;
-            if (j != 0 && j2 <= 5000) {
-                cn.h3(this.m, 5000 - j2);
-            }
-            L = vj9Var.L(136);
-        } else {
-            this.c.setAnimation(vj9Var);
-            vj9Var.O(0, null);
-            if (!z4) {
-                i = 69;
-            } else if (this.f) {
-                L = vj9Var.L(36);
-            } else {
-                i = 99;
-            }
-            L = vj9Var.L(i);
-        }
-        if (!z) {
-            vj9Var.J(vj9Var.f - 1, false, true);
-            this.c.invalidate();
-        } else if (L) {
-            if (z5) {
-                vj9Var.I(99);
-                vj9Var.L(136);
-            } else if (z4 && this.f && !z5) {
-                vj9Var.I(0);
-                vj9Var.L(36);
-            } else if (z4) {
-                vj9Var.I(69);
-                vj9Var.L(99);
-            } else {
-                vj9Var.I(36);
-                vj9Var.L(69);
-            }
-            this.c.d();
-            this.c.invalidate();
-        }
-        this.c.setAnimation(vj9Var);
-        this.f = z5;
-        if (this.k != z2) {
-            this.k = z2;
-            do5 do5Var = this.g;
-            if (do5Var != null) {
-                do5Var.a();
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eo5(ProfileActivity profileActivity, Context context) {
+        super(context, null);
+        this.T = profileActivity;
+        Paint paint = new Paint(1);
+        this.S = paint;
+        paint.setColor(1426063360);
     }
 }

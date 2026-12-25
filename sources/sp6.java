@@ -1,48 +1,45 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sp6 extends d6 {
-    public final /* synthetic */ eq6 a;
+public final class sp6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    public sp6(eq6 eq6Var) {
-        this.a = eq6Var;
+    public sp6(aq6 aq6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
+        le0 le0Var = new le0((z6c) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        le0Var.q(aq6Var.getUserConfig().f());
+        imageReceiver.T(aq6Var.getUserConfig().f(), le0Var, null);
     }
 
-    @Override // d6
-    public final void b(int i) {
-        eq6 eq6Var = this.a;
-        if (i == -1) {
-            eq6Var.finishFragment();
-            return;
-        }
-        if (i != 1) {
-            if (i == 5) {
-                eq6Var.K0(false);
-                return;
-            }
-            if (i == 6) {
-                eq6Var.J0(null);
-                return;
-            }
-            if ((i == 2 || i == 3 || i == 4) && eq6Var.I != null) {
-                eq6Var.L0();
-                eq6Var.I.j(i != 3 ? i == 4 ? 2 : 0 : 1);
-                return;
-            }
-            return;
-        }
-        try {
-            TLRPC.GeoPoint geoPoint = eq6Var.M0.k.media.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            eq6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = cn.M(62.0f);
+        int M2 = cn.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = cn.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.p0(M3);
+        imageReceiver.h0(cn.M(6.0f), cn.M(6.0f), cn.M(50.0f), cn.M(50.0f));
+        imageReceiver.g(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(85.0f), TLObject.FLAG_30));
     }
 }

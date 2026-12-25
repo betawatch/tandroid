@@ -1,13 +1,67 @@
 // default package
 
-import android.os.Build;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class wfe {
-    public static final int a;
+public final class wfe {
+    public static final pr6 j = new pr6("ConnectivityMonitor", null);
+    public final q3g a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final pfe b = new pfe(this);
 
-    static {
-        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
+    public wfe(Context context, q3g q3gVar) {
+        this.a = q3gVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
+    }
+
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d == null || this.e == null) {
+                return;
+            }
+            j.b("a new network is available", new Object[0]);
+            if (this.d.containsKey(network)) {
+                this.e.remove(network);
+            }
+            this.d.put(network, linkProperties);
+            this.e.add(network);
+            b();
+        }
+    }
+
+    public final void b() {
+        if (this.a == null) {
+            return;
+        }
+        synchronized (this.i) {
+            Iterator it = this.i.iterator();
+            while (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                if (!this.a.a.isShutdown()) {
+                    this.a.execute(new w3e((Object) this, (byte) 2));
+                }
+            }
+        }
     }
 }

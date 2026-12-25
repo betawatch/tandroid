@@ -1,33 +1,27 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.database.ContentObserver;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sg1 implements mn8 {
+public final class sg1 extends ContentObserver {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ sg1(byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sg1(Handler handler, byte b) {
+        super(handler);
         this.a = b;
     }
 
-    @Override // mn8
-    public final void a(Status status) {
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
         switch (this.a) {
             case 0:
-                hq.b.decrementAndGet();
-                break;
-            case 1:
-                hq.b.decrementAndGet();
-                break;
-            case 2:
-                hq.b.decrementAndGet();
-                break;
-            case 3:
-                hq.b.decrementAndGet();
+                hq.C(hq.g());
                 break;
             default:
-                hq.b.decrementAndGet();
+                t8g.e.set(true);
                 break;
         }
     }

@@ -1,122 +1,128 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fr2 extends r5d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class fr2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public float d;
+    public float e;
+    public final Drawable f;
+    public final float[] h;
+    public final /* synthetic */ kr2 n;
 
-    public /* synthetic */ fr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fr2(kr2 kr2Var, Context context) {
+        super(context);
+        this.n = kr2Var;
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.h = new float[3];
+        setPadding(cn.M(14.0f), cn.M(3.0f), cn.M(14.0f), cn.M(3.0f));
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(cn.M(3.0f));
+        this.f = context.getDrawable(R.drawable.knob_shadow);
     }
 
-    @Override // r5d
-    public final void b(View view, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ((ot2) view).getClass();
-                break;
-            case 2:
-                ce3 ce3Var = (ce3) view;
-                ce3Var.j3 = i;
-                ce3Var.q3.clear();
-                ce3Var.x3 = ce3Var.H1(6) + ce3Var.J1(6) <= 0;
-                ce3Var.K1();
-                ce3Var.L1(false);
-                ce3Var.B0(0);
-                break;
+    public final void a(MotionEvent motionEvent) {
+        float f;
+        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
+        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
+        this.e = y;
+        float[] fArr = this.h;
+        fArr[0] = y * 360.0f;
+        float f2 = this.d;
+        if (f2 <= 0.22f) {
+            f = 1.0f - (f2 / 0.22f);
+        } else {
+            if (f2 < 0.78f) {
+                fArr[1] = 1.0f;
+                fArr[2] = 1.0f;
+                int HSVToColor = Color.HSVToColor(fArr);
+                kr2 kr2Var = this.n;
+                kr2Var.o1 = HSVToColor;
+                kr2Var.A0(HSVToColor, 0);
+                invalidate();
+            }
+            f = (f2 - 0.78f) / 0.22000003f;
         }
+        fArr[1] = cn.V1(1.0f, 0.0f, f);
+        float f3 = this.d;
+        fArr[2] = f3 > 0.22f ? cn.V1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
+        int HSVToColor2 = Color.HSVToColor(fArr);
+        kr2 kr2Var2 = this.n;
+        kr2Var2.o1 = HSVToColor2;
+        kr2Var2.A0(HSVToColor2, 0);
+        invalidate();
     }
 
-    @Override // r5d
-    public final View d(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                il2 il2Var = (il2) obj;
-                return i != 1 ? i != 2 ? (ir2) il2Var.b : (lr2) il2Var.d : (hr2) il2Var.c;
-            case 1:
-                qt2 qt2Var = (qt2) obj;
-                return i == 2 ? qt2Var.v1 : i == 0 ? qt2Var.t1 : qt2Var.u1;
-            case 2:
-                fe3 fe3Var = (fe3) obj;
-                ce3 ce3Var = new ce3(fe3Var, fe3Var.getParentActivity());
-                fe3Var.e.add(ce3Var);
-                return ce3Var;
-            case 3:
-                return (View) ((xy7) obj).l1.get(i);
-            default:
-                dl8 dl8Var = (dl8) obj;
-                if (i == 1) {
-                    return dl8Var.h;
-                }
-                if (i == 0) {
-                    return dl8Var.n;
-                }
-                return null;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = cn.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.a);
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.b);
+        float M = cn.M(13.0f);
+        Paint paint = this.c;
+        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
+        float M2 = cn.M(16.0f);
+        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+        float f = width;
+        float a = igf.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float f2 = height;
+        float a2 = igf.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        Rect rect = cn.Q;
+        Drawable drawable = this.f;
+        drawable.getPadding(rect);
+        int i = (int) ((a - M) - rect.left);
+        int i2 = (int) ((a2 - M) - rect.top);
+        float f3 = rect.bottom;
+        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
+        drawable.draw(canvas);
+        canvas.drawCircle(a, a2, M, paint);
+        ya8.J1(a, a2, strokeWidth, mr2.p(this.n.o1, v28.d4), canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
+        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+            a(motionEvent);
+        } else if (actionMasked == 1) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+            a(motionEvent);
+        } else if (actionMasked == 2) {
+            a(motionEvent);
+        } else if (actionMasked == 3) {
+            getParent().requestDisallowInterceptTouchEvent(false);
         }
-    }
-
-    @Override // r5d
-    public final int e() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return 3;
-            case 1:
-                return ((qt2) obj).G1 ? 1 : 3;
-            case 2:
-                return 4;
-            case 3:
-                return ((xy7) obj).l1.size();
-            default:
-                return 2;
-        }
-    }
-
-    @Override // r5d
-    public final CharSequence g(int i) {
-        switch (this.a) {
-            case 0:
-                return i != 1 ? i != 2 ? xo6.M0(2131747231, null).toUpperCase() : xo6.M0(2131747230, null).toUpperCase() : xo6.M0(2131747225, null).toUpperCase();
-            case 1:
-            default:
-                return super.g(i);
-            case 2:
-                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : xo6.M0(2131747926, null) : xo6.M0(2131747924, null) : xo6.M0(2131747927, null) : xo6.M0(2131747928, null);
-        }
-    }
-
-    @Override // r5d
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                return i;
-            case 1:
-                if (((qt2) this.b).G1 || i == 2) {
-                    return 2;
-                }
-                return i == 0 ? 0 : 1;
-            case 2:
-            default:
-                return super.h(i);
-            case 3:
-            case 4:
-                return i;
-        }
-    }
-
-    private final void i(View view, int i, int i2) {
-    }
-
-    private final void j(View view, int i, int i2) {
-    }
-
-    private final void k(View view, int i, int i2) {
+        return true;
     }
 }

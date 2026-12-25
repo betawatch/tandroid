@@ -1,95 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class d04 extends EdgeEffect {
-    public final byte a;
-    public final c04 b;
-    public final RecyclerView c;
-    public final kg3 d;
-    public boolean e;
-    public boolean f;
+public final class d04 {
+    public static final d04 a;
+    public static final d04 b;
+    public static final d04 c;
+    public static final /* synthetic */ d04[] d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d04(RecyclerView recyclerView, int i, c04 c04Var) {
-        super(recyclerView.getContext());
-        this.d = new kg3((Object) this, (byte) 22);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = c04Var;
+    static {
+        d04 d04Var = new d04("NONE", 0);
+        a = d04Var;
+        d04 d04Var2 = new d04("VERTICAL", 1);
+        b = d04Var2;
+        d04 d04Var3 = new d04("FULL", 2);
+        c = d04Var3;
+        d = new d04[]{d04Var, d04Var2, d04Var3};
     }
 
-    public final void a() {
-        boolean b;
-        if (this.f || this.e == (b = b())) {
-            return;
-        }
-        this.e = b;
-        c04 c04Var = this.b;
-        if (c04Var != null) {
-            c04Var.a(this.a, b);
-        }
+    public static d04 valueOf(String str) {
+        return (d04) Enum.valueOf(d04.class, str);
     }
 
-    public final boolean b() {
-        if (isFinished()) {
-            return false;
-        }
-        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void finish() {
-        super.finish();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
+    public static d04[] values() {
+        return (d04[]) d.clone();
     }
 }

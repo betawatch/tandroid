@@ -2,130 +2,133 @@
 
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class am5 extends ViewGroup {
-    public int a;
-    public int b;
-    public final LinkedHashMap c;
+public final class am5 extends tn9 {
+    public dh2 c;
+    public final int d;
+    public ArrayList h;
+    public pj5 n;
+    public final ul5 r;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public boolean s = false;
 
-    public am5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.c = new LinkedHashMap(16);
+    public am5(dh2 dh2Var, int i, ul5 ul5Var) {
+        this.c = dh2Var;
+        this.d = i;
+        this.r = ul5Var;
     }
 
-    public final void a(u9d u9dVar) {
-        addView(u9dVar);
-        this.c.put(u9dVar, new zl5(u9dVar, new rb5(this, (byte) 11)));
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        return false;
     }
 
-    public final void b(boolean z, boolean z2) {
-        int min;
-        int i;
-        ig4 ig4Var;
-        int measuredWidth;
-        int i2;
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        boolean z3 = measuredWidth2 <= measuredHeight;
-        if (measuredWidth2 <= 0 || measuredHeight <= 0) {
-            return;
-        }
-        LinkedHashMap linkedHashMap = this.c;
-        Iterator it = linkedHashMap.values().iterator();
-        int i3 = 0;
-        while (it.hasNext()) {
-            if (((zl5) it.next()).h) {
-                i3++;
+    public final void E(ArrayList arrayList, pj5 pj5Var) {
+        this.h = arrayList;
+        this.n = pj5Var;
+    }
+
+    public final void F(lj5 lj5Var, boolean z) {
+        this.s = z;
+        for (int i = 0; i < lj5Var.getChildCount(); i++) {
+            View childAt = lj5Var.getChildAt(i);
+            if (childAt instanceof zl5) {
+                zl5 zl5Var = (zl5) childAt;
+                if (zl5Var.getVideoParticipant() != null) {
+                    zl5Var.b(z);
+                }
             }
         }
-        if (i3 == 0) {
-            i3 = 1;
+    }
+
+    public final void G(un9 un9Var, boolean z) {
+        if (this.c == null) {
+            return;
         }
-        if (z3) {
-            min = Math.min(cn.M(50.0f) + Math.max((int) ((measuredHeight - (cn.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredHeight / i3);
-            i = (measuredHeight - (i3 * min)) / 2;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.f;
+        if (!z) {
+            arrayList2.clear();
+            dh2 dh2Var = this.c;
+            if (!dh2Var.b.rtmp_stream) {
+                arrayList2.addAll(dh2Var.g);
+            }
+            arrayList.clear();
+            dh2 dh2Var2 = this.c;
+            if (!dh2Var2.b.rtmp_stream) {
+                arrayList.addAll(dh2Var2.f);
+            }
+            f();
+            return;
+        }
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        ArrayList arrayList4 = new ArrayList(arrayList);
+        arrayList2.clear();
+        dh2 dh2Var3 = this.c;
+        if (!dh2Var3.b.rtmp_stream) {
+            arrayList2.addAll(dh2Var3.g);
+        }
+        arrayList.clear();
+        dh2 dh2Var4 = this.c;
+        if (!dh2Var4.b.rtmp_stream) {
+            arrayList.addAll(dh2Var4.f);
+        }
+        wd8.a(new xl5(this, arrayList4, arrayList3), true).c(this);
+        cn.Z3(un9Var);
+    }
+
+    @Override // zn9
+    public final int b() {
+        return this.f.size() + this.e.size();
+    }
+
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        TLRPC.GroupCallParticipant groupCallParticipant;
+        eh2 eh2Var;
+        zl5 zl5Var = (zl5) vo9Var.a;
+        eh2 eh2Var2 = zl5Var.f;
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            eh2Var = (eh2) arrayList.get(i);
+            groupCallParticipant = ((eh2) arrayList.get(i)).a;
         } else {
-            int min2 = Math.min(cn.M(50.0f) + Math.max((int) ((measuredWidth2 - (cn.M(50.0f) * i3)) / (i3 + 0.333f)), 0), measuredWidth2 / i3);
-            min = cn.M(76.0f);
-            i = (measuredWidth2 - (i3 * min2)) / 2;
-            measuredWidth2 = min2;
-        }
-        Iterator it2 = linkedHashMap.entrySet().iterator();
-        int i4 = 0;
-        while (it2.hasNext()) {
-            zl5 zl5Var = (zl5) ((Map.Entry) it2.next()).getValue();
-            boolean z4 = zl5Var.h;
-            u9d u9dVar = zl5Var.e;
-            ig4 ig4Var2 = zl5Var.b;
-            fp0 fp0Var = zl5Var.c;
-            ig4 ig4Var3 = zl5Var.a;
-            if (z4) {
-                if (z3) {
-                    measuredWidth = ((measuredWidth2 - u9dVar.getMeasuredWidth()) / 2) + (getMeasuredWidth() - measuredWidth2);
-                    i2 = (min * i4) + i;
-                } else {
-                    measuredWidth = ((measuredWidth2 - u9dVar.getMeasuredWidth()) / 2) + (measuredWidth2 * i4) + i;
-                    i2 = getMeasuredHeight() - cn.M(76.0f);
-                }
-                if (z2 || !((z || ig4Var3.h) && fp0Var.f)) {
-                    ig4Var3.c(measuredWidth);
-                } else {
-                    ig4Var3.a(measuredWidth);
-                }
-                if (z2 || !((z || ig4Var2.h) && fp0Var.f)) {
-                    ig4Var2.c(i2);
-                } else {
-                    ig4Var2.a(i2);
-                }
-                i4++;
+            int size = i - arrayList.size();
+            ArrayList arrayList2 = this.f;
+            if (size >= arrayList2.size()) {
+                return;
             }
-            fp0Var.a(zl5Var.h, !z2 && (z || ((ig4Var = fp0Var.h) != null && ig4Var.h)));
+            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
+            eh2Var = null;
         }
-        invalidate();
-    }
-
-    public final void c(u9d u9dVar, boolean z, boolean z2) {
-        zl5 zl5Var = (zl5) this.c.get(u9dVar);
-        if (zl5Var == null || zl5Var.h == z) {
+        zl5Var.e(eh2Var, groupCallParticipant);
+        if (eh2Var2 != null && !eh2Var2.equals(eh2Var) && zl5Var.O && zl5Var.getRenderer() != null) {
+            zl5Var.b(false);
+            if (eh2Var != null) {
+                zl5Var.b(true);
+                return;
+            }
             return;
         }
-        zl5Var.h = z;
-        b(z2, false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        if (zl5Var.O) {
+            if (zl5Var.getRenderer() == null && eh2Var != null && this.s) {
+                zl5Var.b(true);
+            } else {
+                if (zl5Var.getRenderer() == null || eh2Var != null) {
+                    return;
+                }
+                zl5Var.b(false);
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(cn.M(76.0f), TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(cn.M(76.0f), TLObject.FLAG_30);
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.a == size && this.b == size2) {
-            b(true, false);
-            return;
-        }
-        b(false, true);
-        this.a = size;
-        this.b = size2;
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        return new en9(new zl5(this, viewGroup.getContext()));
     }
 }

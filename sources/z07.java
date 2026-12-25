@@ -1,30 +1,29 @@
 // default package
 
-import android.os.Trace;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class z07 implements i3d {
-    public final /* synthetic */ k07 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ c17 c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ float c;
 
-    public z07(c17 c17Var, k07 k07Var, int i, long j) {
-        this.c = c17Var;
-        this.a = k07Var;
-        this.b = i;
+    public /* synthetic */ z07(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
     }
 
-    @Override // i3d
-    public final void a(long j) {
-        this.c.S0(this.a, this.b, j);
-    }
-
-    @Override // i3d
-    public final void b() {
-        Trace.beginSection("dropVideoBuffer");
-        this.a.f(this.b);
-        Trace.endSection();
-        this.c.Y0(0, 1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
+            default:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
+        }
     }
 }

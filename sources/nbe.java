@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nbe implements y68 {
-    public static final nbe a = new nbe();
+public final class nbe {
+    public static final nbe a;
+    public static final /* synthetic */ nbe[] b;
 
     static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+        nbe nbeVar = new nbe("DEFAULT", 0);
+        a = nbeVar;
+        b = new nbe[]{nbeVar, new nbe("SIGNED", 1), new nbe("FIXED", 2)};
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static nbe[] values() {
+        return (nbe[]) b.clone();
     }
 }

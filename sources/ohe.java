@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ohe implements y68 {
-    public static final ohe a = new ohe();
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public abstract class ohe {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
+
+    public static ArrayList a(cxc cxcVar) {
+        boolean z;
+        if (cxcVar == null || b) {
+            z = false;
+        } else {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(cxcVar);
+            z = true;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b() {
+        if (a || b) {
+            return;
         }
-        throw null;
+        a = true;
+        c = new ArrayList();
+        d = new LongSparseArray();
+        Utilities.e.b(new wd((byte) 12));
+    }
+
+    public static void c(l31 l31Var) {
+        if (l31Var == null || l31Var.d == null) {
+            return;
+        }
+        b();
+        l31 l31Var2 = (l31) d.get(l31Var.a);
+        if (l31Var2 != null) {
+            l31Var2.d = l31Var.d;
+        } else {
+            c.add(l31Var);
+            d.put(l31Var.a, l31Var);
+        }
+        byte b2 = 11;
+        cn.r(new wd(b2));
+        cn.h3(new wd(b2), 1000L);
     }
 }

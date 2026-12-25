@@ -1,27 +1,103 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p5b b;
+import android.net.Uri;
 
-    public /* synthetic */ t4b(p5b p5bVar, byte b) {
-        this.a = b;
-        this.b = p5bVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class t4b extends lbc {
+    public static final Object r = new Object();
+    public final long e;
+    public final long f;
+    public final long g = -9223372036854775807L;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final mqf o;
+    public final d67 p;
+    public final x57 q;
+
+    static {
+        q57 q57Var = new q57();
+        q57Var.b = "SinglePeriodTimeline";
+        q57Var.e = Uri.EMPTY;
+        q57Var.a();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p5b p5bVar = this.b;
-        switch (b) {
-            case 0:
-                p5bVar.setVisibility(8);
-                break;
-            default:
-                p5bVar.setVisibility(8);
-                break;
+    public t4b(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, mqf mqfVar, d67 d67Var, x57 x57Var) {
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z;
+        this.m = z2;
+        this.n = z3;
+        this.o = mqfVar;
+        d67Var.getClass();
+        this.p = d67Var;
+        this.q = x57Var;
+    }
+
+    @Override // lbc
+    public final int b(Object obj) {
+        return r != obj ? -1 : 0;
+    }
+
+    @Override // lbc
+    public final ibc f(int i, ibc ibcVar, boolean z) {
+        tjf.j(i, 1);
+        Object obj = z ? r : null;
+        long j = -this.j;
+        ha haVar = ha.c;
+        ibcVar.h(null, obj, 0, this.h, j, false);
+        return ibcVar;
+    }
+
+    @Override // lbc
+    public final int h() {
+        return 1;
+    }
+
+    @Override // lbc
+    public final Object l(int i) {
+        tjf.j(i, 1);
+        return r;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
+    
+        if (r1 > r3) goto L12;
+     */
+    @Override // lbc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final kbc m(int i, kbc kbcVar, long j) {
+        long j2;
+        tjf.j(i, 1);
+        long j3 = this.k;
+        boolean z = this.m;
+        if (z && !this.n && j != 0) {
+            long j4 = this.i;
+            if (j4 != -9223372036854775807L) {
+                j3 += j;
+            }
+            j2 = -9223372036854775807L;
+            kbcVar.b(kbc.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
+            return kbcVar;
         }
+        j2 = j3;
+        kbcVar.b(kbc.p, this.p, this.o, this.e, this.f, this.g, this.l, z, this.q, j2, this.i, 0, 0, this.j);
+        return kbcVar;
+    }
+
+    @Override // lbc
+    public final int o() {
+        return 1;
     }
 }

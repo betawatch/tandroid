@@ -1,23 +1,27 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xpf {
-    public final Float a;
+public final class xpf implements tof {
+    public final kf6 a;
+    public final lnf b;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public xpf(Context context, lnf lnfVar) {
+        this.b = lnfVar;
+        r81 r81Var = r81.e;
+        fpc.b(context);
+        dpc c = fpc.a().c(r81Var);
+        if (r81.d.contains(new pa4("json"))) {
+            new kf6(new opf(c, (byte) 0));
         }
-        if (obj instanceof xpf) {
-            return tjf.a(null, null) && tjf.a(this.a, ((xpf) obj).a) && tjf.a(null, null);
-        }
-        return false;
+        this.a = new kf6(new opf(c, (byte) 1));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, this.a, null});
+    @Override // tof
+    public final void a(tz tzVar) {
+        this.b.getClass();
+        ((epc) this.a.get()).a(tzVar.b ? jc0.a(tzVar.l()) : new jc0(null, tzVar.l(), v29.b, null), new qac((byte) 10));
     }
 }

@@ -1,40 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class gh2 {
-    public TLRPC.GroupCallParticipant a;
-    public boolean b;
-    public float c;
-
-    public gh2(TLRPC.GroupCallParticipant groupCallParticipant, boolean z) {
-        this.a = groupCallParticipant;
-        this.b = z;
+public final class gh2 extends gc2 {
+    @Override // gc2, hc2, do1
+    public ImageReceiver getAvatarImage() {
+        return null;
     }
 
-    public final void a(int i, int i2, fh2 fh2Var) {
-        float f = i / i2;
-        if (this.c != f) {
-            this.c = f;
-            if (yl5.t5 || fh2Var.f.size() % 2 != 1) {
-                return;
-            }
-            fh2Var.D();
-        }
+    @Override // gc2, hc2, do1, ww5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && gh2.class == obj.getClass()) {
-            gh2 gh2Var = (gh2) obj;
-            if (this.b == gh2Var.b && fi7.F1(this.a.peer) == fi7.F1(gh2Var.a.peer)) {
-                return true;
-            }
-        }
-        return false;
+    @Override // gc2, hc2, do1
+    public ih7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // do1
+    public ee2 getItemType() {
+        return ee2.I;
+    }
+
+    @Override // gc2, hc2, do1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // gc2, hc2, do1, ww5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // do1
+    public TextPaint getTextLayoutPaint() {
+        int i;
+        qh7 messageObject = getMessageObject();
+        return (this.i0 && messageObject != null && ((i = messageObject.D) == 34 || i == 35)) ? (TextPaint) Q("paintChatActionText3") : super.getTextLayoutPaint();
+    }
+
+    @Override // gc2
+    public final w71 k0() {
+        return new s68(this, getCurrentAccount(), getResourcesProvider());
     }
 }

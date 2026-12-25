@@ -11,9 +11,9 @@ import org.telegram.tlgen.TLMethod_help_getSupport;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i6 implements x78, we, ha5 {
+public final /* synthetic */ class i6 implements a78, we, fa5 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -22,12 +22,7 @@ public final /* synthetic */ class i6 implements x78, we, ha5 {
         this.b = eVar;
     }
 
-    @Override // x78
-    public final rqd A1(View view, rqd rqdVar) {
-        return this.b.onInsetsInternal(view, rqdVar);
-    }
-
-    @Override // ha5
+    @Override // fa5
     public final int i() {
         e eVar = this.b;
         return eVar.getThemedColor(eVar.getSimpleGlassBackgroundColorKey());
@@ -46,15 +41,15 @@ public final /* synthetic */ class i6 implements x78, we, ha5 {
         e eVar = this.b;
         switch (b) {
             case 1:
-                pq7.v1(eVar.getCurrentAccount()).M3("spambot", eVar, 1, null);
+                cq7.w1(eVar.getCurrentAccount()).N3("spambot", eVar, 1, null);
                 break;
             case 2:
                 e eVar2 = this.b;
                 int currentAccount = eVar2.getCurrentAccount();
-                SharedPreferences sharedPreferences = pq7.v1(currentAccount).d4;
+                SharedPreferences sharedPreferences = cq7.w1(currentAccount).d4;
                 long e1 = cn.e1(sharedPreferences, "support_id2", 0L);
                 if (e1 != 0) {
-                    user = pq7.v1(currentAccount).a2(Long.valueOf(e1));
+                    user = cq7.w1(currentAccount).b2(Long.valueOf(e1));
                     if (user == null && (string = sharedPreferences.getString("support_user", null)) != null) {
                         try {
                             byte[] decode = Base64.decode(string, 0);
@@ -68,14 +63,14 @@ public final /* synthetic */ class i6 implements x78, we, ha5 {
                                 user = TLdeserialize;
                             }
                         } catch (Exception e) {
-                            tk4.g(e, true);
+                            rk4.g(e, true);
                         }
                     }
                     if (user == null) {
-                        pq7.v1(currentAccount).n4(user, true, false);
+                        cq7.w1(currentAccount).o4(user, true, false);
                         Bundle bundle = new Bundle();
                         bundle.putLong("user_id", user.id);
-                        eVar2.presentFragment(new yx1(bundle));
+                        eVar2.presentFragment(new wx1(bundle));
                         break;
                     } else {
                         ef efVar2 = new ef(3, null, eVar2.getParentActivity());
@@ -91,15 +86,20 @@ public final /* synthetic */ class i6 implements x78, we, ha5 {
                 break;
             case 3:
             default:
-                e4b.o0(eVar);
+                e3b.o0(eVar);
                 break;
             case 4:
-                String str = LaunchActivity.J1;
-                e4b.o0(eVar);
+                String str = LaunchActivity.I1;
+                e3b.o0(eVar);
                 break;
             case 5:
-                eVar.presentFragment(new usc(6, null));
+                eVar.presentFragment(new lrc(6, null));
                 break;
         }
+    }
+
+    @Override // a78
+    public final ipd z1(View view, ipd ipdVar) {
+        return this.b.onInsetsInternal(view, ipdVar);
     }
 }

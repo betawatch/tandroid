@@ -1,49 +1,31 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class gkf {
-    public static int a(Context context, String str, int i, int i2, String str2) {
-        int noteProxyOpNoThrow;
-        if (context.checkPermission(str, i, i2) != -1) {
-            String permissionToOp = AppOpsManager.permissionToOp(str);
-            if (permissionToOp != null) {
-                if (str2 == null) {
-                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
-                    if (packagesForUid != null && packagesForUid.length > 0) {
-                        str2 = packagesForUid[0];
-                    }
-                }
-                int myUid = Process.myUid();
-                String packageName = context.getPackageName();
-                if (myUid != i2 || !Objects.equals(packageName, str2)) {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                } else if (Build.VERSION.SDK_INT >= 29) {
-                    AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
-                    noteProxyOpNoThrow = appOpsManager == null ? 1 : appOpsManager.checkOpNoThrow(permissionToOp, Binder.getCallingUid(), str2);
-                    if (noteProxyOpNoThrow == 0) {
-                        noteProxyOpNoThrow = appOpsManager != null ? appOpsManager.checkOpNoThrow(permissionToOp, i2, ue.m(context)) : 1;
-                    }
-                } else {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                }
-                if (noteProxyOpNoThrow != 0) {
-                    return -2;
-                }
-            }
-            return 0;
-        }
-        return -1;
-    }
+public final class gkf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final v8g e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public static int b(Context context, String str) {
-        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
+    public /* synthetic */ gkf(ujf ujfVar) {
+        this.a = ujfVar.a;
+        this.b = ujfVar.b;
+        this.c = ujfVar.c;
+        this.d = ujfVar.d;
+        this.e = (v8g) ujfVar.k;
+        this.f = ujfVar.e;
+        this.g = ujfVar.f;
+        this.h = ujfVar.g;
+        this.i = ujfVar.h;
+        this.j = ujfVar.i;
+        this.k = ujfVar.j;
     }
 }

@@ -1,17 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class b7g {
-    public static final a7g a = new a7g();
-    public static final a7g b;
+    public static final x6g a = new x6g();
+    public static final z6g b = new z6g();
 
-    static {
-        a7g a7gVar = null;
-        try {
-            a7gVar = (a7g) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) j8g.g(obj, j);
+        if (list instanceof v6g) {
+            unmodifiableList = ((v6g) list).zzd();
+        } else {
+            if (x6g.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof s7g) && (list instanceof g6g)) {
+                o4g o4gVar = (o4g) ((g6g) list);
+                boolean z = o4gVar.a;
+                if (z && z) {
+                    o4gVar.a = false;
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        b = a7gVar;
+        j8g.i(obj, j, unmodifiableList);
     }
+
+    public abstract void b(long j, Object obj, Object obj2);
 }

@@ -1,60 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class f7e extends c4 implements Parcelable {
-    public static final Parcelable.Creator<f7e> CREATOR = new d2e(25);
-    public final String a;
-    public final String b;
-    public final String c;
+public abstract class f7e extends v5e implements Set, j$.util.Set {
+    public transient m6e b;
 
-    public f7e(String str, String str2, String str3) {
-        zkf.h(str);
-        this.a = str;
-        zkf.h(str2);
-        this.b = str2;
-        zkf.h(str3);
-        this.c = str3;
-    }
-
+    @Override // java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        if (obj == this) {
+        if (obj == this || obj == this) {
             return true;
         }
-        if (!(obj instanceof f7e)) {
-            return false;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        f7e f7eVar = (f7e) obj;
-        return this.a.equals(f7eVar.a) && tjf.a(f7eVar.b, this.b) && tjf.a(f7eVar.c, this.c);
+        return false;
     }
 
+    @Override // java.util.Collection, java.util.Set
     public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
+        Iterator it = iterator();
         int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return y50.k(xyb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+        return i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.l(parcel, 4, this.c);
-        umf.s(parcel, r);
+    @Override // v5e
+    public m6e k() {
+        m6e m6eVar = this.b;
+        if (m6eVar != null) {
+            return m6eVar;
+        }
+        m6e n = n();
+        this.b = n;
+        return n;
+    }
+
+    public m6e n() {
+        Object[] array = toArray(v5e.a);
+        a6e a6eVar = m6e.b;
+        return m6e.o(array.length, array);
     }
 }

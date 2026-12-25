@@ -1,33 +1,64 @@
 // default package
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class yfd implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+    public final /* synthetic */ kgd b;
 
-    public /* synthetic */ yfd(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+    public /* synthetic */ yfd(kgd kgdVar, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+        this.b = kgdVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        kgd kgdVar = this.b;
         switch (b) {
             case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                if (kgdVar.M && (editTextBoldCursor = kgdVar.L) != null && editTextBoldCursor.isAttachedToWindow() && kgdVar.L.hasWindowFocus()) {
+                    kgdVar.L.requestFocus();
+                    if (cn.I3(kgdVar.L)) {
+                        kgdVar.M = false;
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                float f = kgdVar.f0;
+                if (f < 1.0f && kgdVar.e0 == null) {
+                    h8b h8bVar = new h8b(new rt4(f));
+                    kgdVar.e0 = h8bVar;
+                    i8b i8bVar = new i8b(1.0f);
+                    i8bVar.a(0.55f);
+                    i8bVar.b(65.0f);
+                    h8bVar.m = i8bVar;
+                    kgdVar.e0.f(0.001f);
+                    kgdVar.e0.b(new a40(kgdVar, (byte) 20));
+                    kgdVar.e0.a(new cz0(kgdVar, (byte) 15));
+                    kgdVar.e0.h();
+                    break;
+                }
+                break;
+            case 2:
+                kgdVar.h0.setLoading(false);
+                break;
+            case 3:
+                kgdVar.h0.setLoading(false);
+                break;
+            case 4:
+                kgdVar.D0();
+                break;
+            case 5:
+                kgdVar.presentFragment(wx1.oa(kgdVar.f.id));
                 break;
             default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                yw2.v(null, 2131742645, b61.b0(kgdVar), R.raw.copy, 36);
                 break;
         }
     }

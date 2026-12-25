@@ -13,7 +13,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class g0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -63,7 +63,7 @@ public final class g0 extends AnimatorListenerAdapter {
                 break;
             case 1:
                 s1 s1Var = (s1) obj;
-                ((y89) s1Var).i0.e.c.r = false;
+                ((b89) s1Var).i0.e.c.r = false;
                 FrameLayout frameLayout = s1Var.N;
                 if (frameLayout.getBackground() == null) {
                     frameLayout.setBackground(s1Var.O);
@@ -88,7 +88,7 @@ public final class g0 extends AnimatorListenerAdapter {
                 }
                 break;
             case 4:
-                ((a03) obj).run();
+                ((yz2) obj).run();
                 break;
             case 5:
                 kb kbVar = (kb) obj;
@@ -159,12 +159,12 @@ public final class g0 extends AnimatorListenerAdapter {
             case 12:
                 fu fuVar = (fu) obj;
                 Button button = fuVar.n;
-                md9 md9Var = fuVar.f;
-                if (button == md9Var) {
+                mc9 mc9Var = fuVar.f;
+                if (button == mc9Var) {
                     fuVar.e.setVisibility(4);
                     break;
                 } else {
-                    md9Var.setVisibility(4);
+                    mc9Var.setVisibility(4);
                     break;
                 }
             case 13:
@@ -200,7 +200,7 @@ public final class g0 extends AnimatorListenerAdapter {
                     o00Var.H = (byte) 0;
                     cn.g3(new h00(this, null == true ? 1 : 0));
                 }
-                j38.e().k(j38.m1, 512);
+                v28.e().k(v28.m1, 512);
                 break;
             case 17:
                 l00 l00Var = (l00) obj;
@@ -208,7 +208,7 @@ public final class g0 extends AnimatorListenerAdapter {
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     l00Var.c = null;
                 }
-                j38.e().k(j38.m1, 512);
+                v28.e().k(v28.m1, 512);
                 break;
             case 18:
                 yg0 yg0Var = (yg0) obj;
@@ -256,27 +256,27 @@ public final class g0 extends AnimatorListenerAdapter {
                 ji0Var.j0 = false;
                 break;
             case 24:
-                mp0 mp0Var = (mp0) obj;
-                mp0Var.b = 1.0f;
-                mp0Var.invalidate();
+                lp0 lp0Var = (lp0) obj;
+                lp0Var.b = 1.0f;
+                lp0Var.invalidate();
                 break;
             case 25:
-                ((kr0) obj).l0.setVisibility(8);
+                ((jr0) obj).l0.setVisibility(8);
                 break;
             case 26:
                 super.onAnimationEnd(animator);
-                ((vr0) obj).x = null;
+                ((ur0) obj).x = null;
                 break;
             case 27:
-                zr0 zr0Var = (zr0) obj;
-                zr0Var.setVisibility(8);
-                zr0Var.a = null;
+                yr0 yr0Var = (yr0) obj;
+                yr0Var.setVisibility(8);
+                yr0Var.a = null;
                 break;
             case 28:
-                ((my0) obj).s.setVisibility(8);
+                ((ly0) obj).s.setVisibility(8);
                 break;
             default:
-                ((sz0) obj).I.setVisibility(8);
+                ((rz0) obj).I.setVisibility(8);
                 break;
         }
     }
@@ -287,7 +287,7 @@ public final class g0 extends AnimatorListenerAdapter {
         Object obj = this.b;
         switch (b) {
             case 1:
-                ((y89) ((s1) obj)).i0.e.c.r = true;
+                ((b89) ((s1) obj)).i0.e.c.r = true;
                 break;
             case 20:
                 ((me0) obj).setVisibility(0);

@@ -1,26 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class z5b implements iha {
-    @Override // iha
-    public final boolean c() {
-        return true;
+public final class z5b implements at7 {
+    public final ArrayList a;
+
+    public z5b(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((y5b) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                if (((y5b) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((y5b) arrayList.get(i)).b;
+                    i++;
+                }
+            }
+        }
+        tjf.f(!z);
     }
 
-    @Override // iha
-    public final boolean e() {
-        return false;
+    @Override // at7
+    public final gx4 a() {
+        return null;
     }
 
-    @Override // iha
-    public final hha f(long j) {
-        kha khaVar = new kha(j, 0L);
-        return new hha(khaVar, khaVar);
+    @Override // at7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // iha
-    public final long h() {
-        return -9223372036854775807L;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || z5b.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((z5b) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override // at7
+    public final void b(j67 j67Var) {
     }
 }

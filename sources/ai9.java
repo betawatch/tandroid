@@ -1,14 +1,29 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ai9 {
-    public pn a;
-    public long b;
-    public Bitmap c;
-    public Paint d;
-    public int e;
+public final /* synthetic */ class ai9 implements Interpolator {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Interpolator d;
+
+    public /* synthetic */ ai9(boolean z, float f, float f2, Interpolator interpolator) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = interpolator;
+    }
+
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        boolean z = this.a;
+        float f2 = this.b;
+        float f3 = this.c;
+        Interpolator interpolator = this.d;
+        float f4 = (f - f2) / (f3 - f2);
+        return z ? 1.0f - interpolator.getInterpolation(1.0f - igf.a(f4, 0.0f, 1.0f)) : interpolator.getInterpolation(igf.a(f4, 0.0f, 1.0f));
+    }
 }

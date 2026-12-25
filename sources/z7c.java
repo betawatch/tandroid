@@ -1,84 +1,64 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class z7c extends fh7 {
-    public final /* synthetic */ byte U;
-    public final /* synthetic */ Object V;
+public final class z7c {
+    public int a;
+    public int b = -1;
+    public byte c;
+    public float d;
+    public WeakReference e;
+    public z6c f;
+    public int g;
+    public PorterDuff.Mode h;
+    public PorterDuffColorFilter i;
+    public WeakReference j;
+    public boolean k;
+    public byte l;
+    public boolean m;
+    public c8c n;
+    public d8c o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z7c(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
+    public final boolean a() {
+        WeakReference weakReference = this.e;
+        return weakReference != null && weakReference.get() == null;
     }
 
-    @Override // fh7
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : l8c.Zl[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
+    public final int b() {
+        int i = this.a;
+        int i2 = this.b;
+        byte b = this.c;
+        float f = this.d;
+        z6c z6cVar = this.f;
+        if (z6cVar == null) {
+            WeakReference weakReference = this.e;
+            z6cVar = weakReference != null ? (z6c) weakReference.get() : null;
         }
+        return f8c.P(i, i2, b, f, z6cVar);
     }
 
-    @Override // fh7
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void c(int i, int i2, int i3, float f, z6c z6cVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
+        if (z6cVar == null) {
+            this.e = null;
+            this.f = null;
+            return;
         }
-    }
-
-    @Override // fh7
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((hbc) this.V).i2) {
-                    super.o(i, i2, i3);
-                    break;
-                }
-                break;
-            default:
-                super.o(i, i2, i3);
-                break;
+        Class<?> cls = z6cVar.getClass();
+        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
+            this.e = null;
+            this.f = z6cVar;
+        } else {
+            this.e = new WeakReference(z6cVar);
+            this.f = null;
         }
-    }
-
-    @Override // fh7
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((hbc) this.V).i2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    break;
-                }
-                break;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z7c(hbc hbcVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = hbcVar;
     }
 }

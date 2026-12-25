@@ -1,21 +1,17 @@
 // default package
 
-import android.os.Bundle;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class by4 {
-    public final /* synthetic */ ey4 a;
-
-    public by4(ey4 ey4Var) {
-        this.a = ey4Var;
-    }
-
-    public final void a() {
-        ey4 ey4Var = this.a;
-        ey4Var.k0.f();
-        p5e.b(ey4Var);
-        Bundle bundle = ey4Var.b;
-        ey4Var.k0.g(bundle != null ? bundle.getBundle("registryState") : null);
-    }
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public Object f;
+    public Object g;
+    public Object h;
+    public View i;
 }

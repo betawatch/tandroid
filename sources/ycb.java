@@ -1,83 +1,15 @@
 // default package
 
-import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ycb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ldb b;
+public final class ycb extends ucb {
+    public final TL_stars.starGiftAttributePattern c;
 
-    public /* synthetic */ ycb(ldb ldbVar, byte b) {
-        this.a = b;
-        this.b = ldbVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        jdb jdbVar;
-        byte b = this.a;
-        ldb ldbVar = this.b;
-        switch (b) {
-            case 0:
-                if (ldbVar.T.getAlpha() >= 1.0f) {
-                    ldbVar.k0.run();
-                    break;
-                }
-                break;
-            case 1:
-                if (ldbVar.T.getAlpha() >= 1.0f) {
-                    ldbVar.k0.run();
-                    break;
-                }
-                break;
-            case 2:
-                ldbVar.c((bdb) view);
-                break;
-            case 3:
-                ldbVar.c((bdb) view);
-                break;
-            default:
-                jdb jdbVar2 = (jdb) view;
-                if (!jdbVar2.n) {
-                    TL_stars.StarGift starGift = jdbVar2.r;
-                    if (starGift == null) {
-                        starGift = null;
-                    }
-                    boolean z = true;
-                    if (starGift != null && !jdbVar2.s) {
-                        jdbVar2.a(null, true);
-                        ldbVar.e(true);
-                        break;
-                    } else {
-                        int i = 0;
-                        while (true) {
-                            jdb[] jdbVarArr = ldbVar.n;
-                            if (i < jdbVarArr.length && (jdbVar = jdbVarArr[i]) != view) {
-                                if (jdbVar != null) {
-                                    TL_stars.StarGift starGift2 = jdbVar.r;
-                                    if (starGift2 == null) {
-                                        starGift2 = null;
-                                    }
-                                    if (starGift2 != null) {
-                                        z = false;
-                                    }
-                                }
-                                i++;
-                            }
-                        }
-                        ldbVar.j0.a(new vh9(ldbVar, jdbVar2, (byte) 19), Boolean.valueOf(z));
-                        break;
-                    }
-                } else {
-                    Runnable runnable = ldbVar.l0;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
-        }
+    public ycb(TL_stars.starGiftAttributePattern stargiftattributepattern) {
+        this.a = stargiftattributepattern.name;
+        this.b = stargiftattributepattern.getRarityPermille();
+        this.c = stargiftattributepattern;
     }
 }

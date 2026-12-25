@@ -1,678 +1,560 @@
 // default package
 
-import android.content.res.AssetFileDescriptor;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.Arrays;
-import java.util.zip.DataFormatException;
-import java.util.zip.Inflater;
-import org.telegram.messenger.a;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.FirebaseCommonRegistrar;
+import com.google.firebase.messaging.FirebaseMessagingService;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_updateUsername;
+import org.telegram.tlgen.TLMethod_messages_updateDialogFilter;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LanguageSelectActivity;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class v44 {
-    public final MappedByteBuffer a;
-    public final int b;
-    public final int c;
-    public final Inflater d = new Inflater(true);
-    public final BitmapFactory.Options e = new BitmapFactory.Options();
-    public byte[] f = new byte[TLObject.FLAG_12];
-    public final byte[] g = new byte[4608];
-    public final byte[] h = new byte[TLObject.FLAG_12];
-    public final int[] i = new int[TLObject.FLAG_12];
-    public final int[] j = new int[TLObject.FLAG_12];
-    public final int[] k = new int[256];
-    public final byte[] l = new byte[1024];
-    public final int[] m = new int[8];
-    public final long[] n = new long[8];
-    public final byte[][] o = new byte[8][];
-    public long p;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v44 implements kn9, OnCompleteListener, jn9, we, xz5, yp3, w1b, kv2, xp6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: Removed duplicated region for block: B:122:0x0211 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x01c9  */
-    /* JADX WARN: Removed duplicated region for block: B:126:0x01c4  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x01c2  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x01c7  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01cc  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public v44() {
-        int i;
-        int o;
-        Throwable th;
-        int o2;
-        int o3;
-        int p;
-        MappedByteBuffer mappedByteBuffer;
-        int i2;
-        int i3;
-        AssetFileDescriptor openFd = a.b.getAssets().openFd("emoji.pack");
-        try {
-            FileInputStream createInputStream = openFd.createInputStream();
-            try {
-                long length = openFd.getLength();
-                if (length < 32 || length > 2147483647L) {
-                    throw new IOException("Invalid emoji pack length: " + length);
-                }
-                MappedByteBuffer map = createInputStream.getChannel().map(FileChannel.MapMode.READ_ONLY, openFd.getStartOffset(), length);
-                this.a = map;
-                createInputStream.close();
-                openFd.close();
-                map.order(ByteOrder.LITTLE_ENDIAN);
-                Throwable th2 = null;
-                if (map.getInt(0) != 860573765 || ((o(4) != 2 && o(4) != 3) || o(6) != 20 || map.getInt(8) != 64 || map.getInt(12) != 64 || map.getInt(24) != map.capacity() || map.getInt(28) != 0)) {
-                    wo6.o("Unsupported or damaged EPK3 header");
-                    throw null;
-                }
-                int i4 = map.getInt(16);
-                this.b = i4;
-                int i5 = map.getInt(20);
-                this.c = i5;
-                if (i4 >= 1) {
-                    int i6 = 65535;
-                    if (i4 <= 65535 && i5 >= 0 && i5 <= i4 && (i4 * 20) + 32 <= map.capacity()) {
-                        int i7 = (i4 * 20) + 32;
-                        int i8 = 0;
-                        while (i8 < i4) {
-                            int f = f(i8);
-                            if (i8 != 0 && i8 != i5 && o(f) <= o(f - 20)) {
-                                wo6.o("Unsorted EPK3 IDs");
-                                throw th2;
-                            }
-                            int o4 = o(f + 2);
-                            if (i8 < i5) {
-                                if (o4 != i6 && g(o4, i5, i4) < 0) {
-                                    wo6.o(dg9.m(i8, "Invalid mask reference at record "));
-                                    throw th2;
-                                }
-                                i = map.getInt(f + 4);
-                                o = o(f + 8);
-                                th = th2;
-                                o2 = o(f + 10);
-                                int o5 = o(f + 12);
-                                o3 = o(f + 14);
-                                p = p(f + 16);
-                                int p2 = p(f + 17);
-                                int i9 = f + 18;
-                                int p3 = p(i9) & j38.K1;
-                                if (i >= i7) {
-                                    mappedByteBuffer = map;
-                                    i2 = i7;
-                                    if (i + o <= mappedByteBuffer.capacity()) {
-                                        if (p != 2) {
-                                        }
-                                        if (o3 == 0) {
-                                            i3 = 65535;
-                                            if (o2 == 65535) {
-                                                i8++;
-                                                i6 = i3;
-                                                th2 = th;
-                                                i7 = i2;
-                                                map = mappedByteBuffer;
-                                            }
-                                        }
-                                        wo6.o(dg9.m(i8, "Invalid full image record "));
-                                        throw th;
-                                    }
-                                }
-                                wo6.o(dg9.m(i8, "Invalid EPK3 record "));
-                                throw th;
-                            }
-                            if (o4 != i6) {
-                                wo6.o(dg9.m(i8, "Invalid mask reference at record "));
-                                throw th2;
-                            }
-                            i = map.getInt(f + 4);
-                            o = o(f + 8);
-                            th = th2;
-                            o2 = o(f + 10);
-                            int o52 = o(f + 12);
-                            o3 = o(f + 14);
-                            p = p(f + 16);
-                            int p22 = p(f + 17);
-                            int i92 = f + 18;
-                            int p32 = p(i92) & j38.K1;
-                            if (i >= i7 && o != 0) {
-                                mappedByteBuffer = map;
-                                i2 = i7;
-                                if (i + o <= mappedByteBuffer.capacity() && p <= 4 && p22 <= 6) {
-                                    if (p != 2 || p == 3) {
-                                        if (o3 == 0 && p(i92) == 0 && p22 == 0 && (p(f + 19) & j38.K1) == 0) {
-                                            i3 = 65535;
-                                            if (o2 == 65535 && o52 == 65535) {
-                                            }
-                                        }
-                                        wo6.o(dg9.m(i8, "Invalid full image record "));
-                                        throw th;
-                                    }
-                                    if (o3 >= 1 && o3 <= 256 && p32 != 2 && p32 <= 4 && (p32 != 0 || o3 == 256)) {
-                                        if (p == 4) {
-                                            if (j(f) != o) {
-                                            }
-                                            if (p32 == 0 || ((p(f + 19) & 1) == 0 && (p(i92) & 128) == 0)) {
-                                                if ((p != 4) == (p22 != 4)) {
-                                                    wo6.o("Invalid map reference encoding");
-                                                    throw th;
-                                                }
-                                                if (p == 4 && (o2 >= i4 || o3 != o(f(o2) + 14))) {
-                                                    wo6.o("Map reference palette size mismatch");
-                                                    throw th;
-                                                }
-                                                if (p22 != 0) {
-                                                    q(o2, i8);
-                                                    if (p22 == 3 || p22 == 5 || p22 == 6) {
-                                                        q(o52, i8);
-                                                        i3 = 65535;
-                                                    } else {
-                                                        i3 = 65535;
-                                                        if (o52 != 65535) {
-                                                            wo6.o("Unexpected second root");
-                                                            throw th;
-                                                        }
-                                                    }
-                                                } else {
-                                                    if (o2 != 65535 || o52 != 65535) {
-                                                        wo6.o("Unexpected root reference");
-                                                        throw th;
-                                                    }
-                                                    i3 = 65535;
-                                                }
-                                            }
-                                        } else {
-                                            if (j(f) >= o) {
-                                            }
-                                            if (p32 == 0) {
-                                            }
-                                            if ((p != 4) == (p22 != 4)) {
-                                            }
-                                        }
-                                    }
-                                    wo6.o(dg9.m(i8, "Invalid palette at record "));
-                                    throw th;
-                                    i8++;
-                                    i6 = i3;
-                                    th2 = th;
-                                    i7 = i2;
-                                    map = mappedByteBuffer;
-                                }
-                            }
-                            wo6.o(dg9.m(i8, "Invalid EPK3 record "));
-                            throw th;
-                        }
-                        Arrays.fill(this.m, -1);
-                        BitmapFactory.Options options = this.e;
-                        options.inScaled = false;
-                        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-                        options.inPremultiplied = true;
-                        return;
-                    }
-                }
-                wo6.o("Invalid EPK3 record count");
-                throw null;
-            } finally {
-            }
-        } finally {
-        }
+    public /* synthetic */ v44(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static IllegalStateException a(String str) {
-        return new IllegalStateException("Damaged emoji.pack: ".concat(str));
+    @Override // xz5
+    public final void A(int i, Drawable drawable) {
+        byte b = this.a;
     }
 
-    public static int f(int i) {
-        return (i * 20) + 32;
+    @Override // jn9
+    public final boolean G(View view) {
+        return false;
     }
 
-    public static int n(int i, int i2) {
-        int i3 = i & 63;
-        int i4 = i >>> 6;
-        if ((i2 & 1) != 0) {
-            i3 = 63 - i3;
-        }
-        if ((i2 & 2) != 0) {
-            i4 = 63 - i4;
-        }
-        return (i2 & 4) != 0 ? (i3 << 6) | i4 : (i4 << 6) | i3;
+    @Override // yp3
+    public final boolean J() {
+        byte b = this.a;
+        return false;
     }
 
-    public final Bitmap b(int i, int i2) {
-        Bitmap decodeByteArray = BitmapFactory.decodeByteArray(this.f, i, i2, this.e);
-        if (decodeByteArray == null) {
-            throw a("Bitmap decoder rejected image");
-        }
-        if (decodeByteArray.getWidth() == 64 && decodeByteArray.getHeight() == 64) {
-            return decodeByteArray;
-        }
-        decodeByteArray.recycle();
-        throw a("Unexpected bitmap dimensions");
+    @Override // w1b
+    public final void a(oq6 oq6Var) {
+        LaunchActivity launchActivity = (LaunchActivity) this.b;
+        int[] iArr = (int[]) this.c;
+        String str = LaunchActivity.I1;
+        int i = oq6Var.h.K1;
+        iArr[0] = i;
+        launchActivity.P0(i);
+        bq6 bq6Var = new bq6(2);
+        bq6Var.O0(oq6Var.h);
+        bq6Var.P0 = new j32((Object) iArr, qh7.E0(oq6Var.h.k), (byte) 8);
+        launchActivity.u0(bq6Var);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0104, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x002e, code lost:
     
-        if (r3 == 6) goto L50;
+        r3 = r0.M;
      */
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0030, code lost:
+    
+        r2.y = r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0032, code lost:
+    
+        if (r3 != null) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0034, code lost:
+    
+        r3 = "";
+        r2.y = "";
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0038, code lost:
+    
+        r0 = r2.e;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x003a, code lost:
+    
+        if (r0 == null) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x003c, code lost:
+    
+        r2.c = true;
+        r0.setText(r3);
+        r0 = r2.e;
+        r0.setSelection(r0.getText().length());
+        r2.c = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0051, code lost:
+    
+        r2.k0();
+        r2.a.j3.O(true);
+        r2.g0(true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x005e, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0026, code lost:
+    
+        if (r2.H != false) goto L12;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:7:0x0022, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r1 != null ? r1.M : null) != false) goto L10;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0028, code lost:
+    
+        r2.H = true;
+        r0 = r0.T;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x002c, code lost:
+    
+        if (r0 == null) goto L15;
+     */
+    @Override // xp6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void c(int i, byte[] bArr) {
-        byte[] bArr2;
-        byte[] bArr3;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int f = f(i);
-        int p = p(f + 17);
-        if (p != 0) {
-            int o = o(f + 10);
-            bArr2 = m(o);
-            i3 = o(f(o) + 14);
-            if (p == 3 || p == 5 || p == 6) {
-                int o2 = o(f + 12);
-                bArr3 = m(o2);
-                i2 = o(f(o2) + 14);
-            } else {
-                bArr3 = null;
-                i2 = 0;
-            }
-        } else {
-            bArr2 = null;
-            bArr3 = null;
-            i2 = 0;
-            i3 = 0;
-        }
-        int i7 = f + 19;
-        int p2 = (p(i7) >>> 1) & 7;
-        int p3 = (p(i7) >>> 4) & 7;
-        if (p == 4) {
-            for (int i8 = 0; i8 < 4096; i8++) {
-                bArr[i8] = bArr2[n(i8, p2)];
-            }
-            return;
-        }
-        int i9 = i3 + i2;
-        int j = j(f);
-        int i10 = this.a.getInt(f + 4) + j;
-        int o3 = o(f + 8) - j;
-        if (p == 5 || p == 6) {
-            if (o3 < 2) {
-                throw a("Truncated split record");
-            }
-            int i11 = i10 + 1;
-            int p4 = p(i10);
-            o3--;
-            if (p4 < 1 || p4 >= 64) {
-                throw a("Invalid split position");
-            }
-            i4 = p4;
-            i10 = i11;
-        } else {
-            i4 = 32;
-        }
-        l(i10, o3);
-        int p5 = p(f + 16);
-        byte[] bArr4 = this.g;
-        if (p5 == 0) {
-            i(o3, i9 + TLObject.FLAG_12);
-            i5 = 0;
-            System.arraycopy(bArr4, i9, bArr, 0, TLObject.FLAG_12);
-            i6 = f;
-        } else {
-            i5 = 0;
-            if (o3 <= i9) {
-                throw a("Truncated index WebP");
-            }
-            i6 = f;
-            System.arraycopy(this.f, 20, bArr4, 0, i9);
-            Bitmap e = e(i9 + 20, o3 - i9);
-            try {
-                e.getPixels(this.i, 0, 64, 0, 0, 64, 64);
-                for (int i12 = 0; i12 < 4096; i12++) {
-                    bArr[i12] = (byte) this.i[i12];
-                }
-            } finally {
-                e.recycle();
-            }
-        }
-        if (p == 1 || p == 2) {
-            for (int i13 = i5; i13 < 4096; i13++) {
-                int i14 = bArr2[n(i13, p2)] & 255;
-                if (i14 >= i3) {
-                    throw a("Root index out of range");
-                }
-                int i15 = bArr4[i14] & 255;
-                bArr[i13] = (byte) (p == 1 ? (bArr[i13] & 255) ^ i15 : (bArr[i13] & 255) + i15);
-            }
-        } else {
-            int i16 = (p == 3 || p == 5) ? 6 : 6;
-            int i17 = i5;
-            while (i17 < 4096) {
-                int i18 = (p != i16 ? (i17 & 63) >= i4 : (i17 >>> 6) >= i4) ? i5 : 1;
-                int i19 = (i18 != 0 ? bArr2[n(i17, p2)] : bArr3[n(i17, p3)]) & 255;
-                if (i19 >= (i18 != 0 ? i3 : i2)) {
-                    throw a("Half root index out of range");
-                }
-                bArr[i17] = (byte) ((bArr[i17] & 255) + (bArr4[(i18 != 0 ? i5 : i3) + i19] & 255));
-                i17++;
-                i16 = 6;
-            }
-        }
-        int o4 = o(i6 + 14);
-        if (o4 < 256) {
-            int length = bArr.length;
-            for (int i20 = i5; i20 < length; i20++) {
-                if ((bArr[i20] & 255) >= o4) {
-                    throw a("Decoded index out of range");
-                }
-            }
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        aq6 aq6Var = (aq6) this.b;
+        bq6 bq6Var = (bq6) this.c;
+        aq6Var.x = messageMedia.geo;
+        String str = null;
+        if (TextUtils.isEmpty(aq6Var.y)) {
+            rp6 rp6Var = bq6Var.T;
         }
     }
 
-    public final void d(int[] iArr, int i) {
-        int[] iArr2;
-        int i2;
-        int f = f(i);
-        MappedByteBuffer mappedByteBuffer = this.a;
-        int i3 = mappedByteBuffer.getInt(f + 4);
-        int o = o(f + 8);
-        int p = p(f + 16);
-        if (p != 2) {
-            int i4 = 3;
-            if (p != 3) {
-                byte[] bArr = this.h;
-                c(i, bArr);
-                int o2 = o(f + 14);
-                int i5 = f + 18;
-                int p2 = p(i5) & j38.K1;
-                int i6 = o2 * p2;
-                boolean z = (p(i5) & 128) != 0;
-                if (z) {
-                    int j = j(f) - 2;
-                    l(i3 + 2, j);
-                    i(j, (p(f + 19) & 1) != 0 ? ((i6 * 7) + 7) / 8 : i6);
-                }
-                int p3 = p(f + 19) & 1;
-                byte[] bArr2 = this.g;
-                byte[] bArr3 = this.l;
-                if (p3 != 0) {
-                    int i7 = 0;
-                    while (i7 < i6) {
-                        int i8 = i7 * 7;
-                        int i9 = i8 & 7;
-                        int i10 = i8 >>> i4;
-                        int p4 = (z ? bArr2[i10] & 255 : p(i3 + i10)) >>> i9;
-                        if (i9 > 1) {
-                            p4 |= (z ? bArr2[i10 + 1] & 255 : p((i10 + i3) + 1)) << (8 - i9);
-                        }
-                        int i11 = p4 & j38.K1;
-                        bArr3[i7] = (byte) ((i11 << 1) | (i11 >>> 6));
-                        i7++;
-                        i4 = 3;
-                    }
-                } else if (z) {
-                    System.arraycopy(bArr2, 0, bArr3, 0, i6);
+    @Override // kn9
+    public final boolean d(int i, View view) {
+        co coVar;
+        byte b = this.a;
+        byte b2 = 9;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                m54 m54Var = (m54) obj2;
+                Context context = (Context) obj;
+                if (!(view instanceof f54) || (coVar = ((f54) view).a) == null) {
+                    break;
                 } else {
-                    for (int i12 = 0; i12 < i6; i12++) {
-                        bArr3[i12] = mappedByteBuffer.get(i3 + i12);
+                    c8 c8Var = new c8(m54Var.getContext(), true, true);
+                    c8Var.setItemHeight(48);
+                    c8Var.setPadding(cn.M(26.0f), 0, cn.M(26.0f), 0);
+                    c8Var.setText(uo6.M0(2131751690, null));
+                    c8Var.getTextView().setTextSize(1, 14.4f);
+                    c8Var.getTextView().setTypeface(cn.o());
+                    c8Var.setOnClickListener(new wk3(m54Var, coVar, b2));
+                    LinearLayout linearLayout = new LinearLayout(context);
+                    Drawable mutate = m54Var.getContext().getDrawable(R.drawable.popup_fixed_alert).mutate();
+                    f8c.x(linearLayout, mutate, d7c.A8, m54Var.K0, PorterDuff.Mode.MULTIPLY);
+                    linearLayout.setBackground(mutate);
+                    linearLayout.addView(c8Var);
+                    o8 o8Var = new o8(linearLayout, -2, -2);
+                    m54Var.z1 = o8Var;
+                    o8Var.setClippingEnabled(true);
+                    m54Var.z1.g();
+                    m54Var.z1.setInputMethodMode(2);
+                    m54Var.z1.setSoftInputMode(0);
+                    m54Var.z1.setOutsideTouchable(true);
+                    m54Var.z1.setAnimationStyle(R.style.PopupAnimation);
+                    int[] iArr = new int[2];
+                    view.getLocationInWindow(iArr);
+                    m54Var.z1.showAtLocation(view, 51, (view.getMeasuredWidth() / 2) + (iArr[0] - cn.M(49.0f)), iArr[1] - cn.M(52.0f));
+                    try {
+                        view.performHapticFeedback(0, 1);
+                        break;
+                    } catch (Exception unused) {
+                        return true;
                     }
                 }
-                int i13 = 0;
-                int i14 = 0;
-                while (true) {
-                    iArr2 = this.k;
-                    if (i13 >= o2) {
+            default:
+                bq6 bq6Var = (bq6) obj2;
+                Context context2 = (Context) obj;
+                if (bq6Var.Q0 == 2) {
+                    Object I = bq6Var.T.I(i);
+                    if (I instanceof wp6) {
+                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(context2, null);
+                        c8 c8Var2 = new c8(0, bq6Var.getResourceProvider(), bq6Var.getParentActivity(), true, true);
+                        c8Var2.setMinimumWidth(cn.M(200.0f));
+                        c8Var2.k(uo6.M0(2131750353, null), R.drawable.filled_directions, null);
+                        c8Var2.setOnClickListener(new o46(bq6Var, (wp6) I, b2));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var2);
+                        vp6 vp6Var = new vp6(bq6Var, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                        bq6Var.S0 = vp6Var;
+                        vp6Var.setOutsideTouchable(true);
+                        bq6Var.S0.setClippingEnabled(true);
+                        bq6Var.S0.setInputMethodMode(2);
+                        bq6Var.S0.setSoftInputMode(0);
+                        int[] iArr2 = new int[2];
+                        view.getLocationInWindow(iArr2);
+                        bq6Var.S0.showAtLocation(view, 48, 0, iArr2[1] - cn.M(52.0f));
+                        bq6Var.S0.b();
                         break;
                     }
-                    if (p2 == 0) {
-                        iArr2[i13] = (65793 * i13) | (-16777216);
-                    } else if (p2 == 1) {
-                        iArr2[i13] = ((bArr3[i14] & 255) * 65793) | (-16777216);
-                        i14++;
-                    } else {
-                        int i15 = bArr3[i14] & 255;
-                        int i16 = bArr3[i14 + 1] & 255;
-                        int i17 = i14 + 3;
-                        int i18 = bArr3[i14 + 2] & 255;
-                        if (p2 == 4) {
-                            i14 += 4;
-                            i2 = bArr3[i17] & 255;
-                        } else {
-                            i14 = i17;
-                            i2 = 255;
+                }
+                break;
+        }
+        return false;
+    }
+
+    @Override // jn9
+    public final void f(float f, float f2, int i, View view) {
+        ((FiltersSetupActivity) this.b).l0((Context) this.c, view, i);
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 1:
+                ((FirebaseMessagingService) obj2).a((Intent) obj);
+                break;
+            case 25:
+                fj4 fj4Var = (fj4) obj;
+                bv6 bv6Var = ((ns6) obj2).d0;
+                if (bv6Var.getParentActivity() != null) {
+                    bv6Var.getParentActivity().startActivityForResult(fj4Var.h(), v28.d3);
+                    break;
+                }
+                break;
+            default:
+                fj4 fj4Var2 = (fj4) obj;
+                bv6 bv6Var2 = ((qt6) obj2).I;
+                if (bv6Var2.getParentActivity() != null && !bv6Var2.getParentActivity().isFinishing()) {
+                    bv6Var2.getParentActivity().startActivityForResult(fj4Var2.h(), v28.d3);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // xz5
+    public final void r(ImageReceiver imageReceiver) {
+        byte b = this.a;
+    }
+
+    @Override // xz5
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        vi9 x;
+        Bitmap p0;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 5:
+                m55 m55Var = (m55) obj2;
+                yd2 yd2Var = (yd2) obj;
+                if (z && (x = m55Var.e.x()) != null) {
+                    qh7 qh7Var = m55Var.i;
+                    byte b2 = 0;
+                    if (qh7Var != null && !qh7Var.o1) {
+                        qh7Var.o1 = true;
+                        x.J(0, false, false);
+                        cn.g3(new l55(x, b2));
+                        if (qh7Var.n1 || m55Var.i0) {
+                            qh7Var.n1 = false;
+                            m55Var.i0 = false;
+                            try {
+                                yd2Var.performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
+                            }
+                            if (yd2Var.getContext() instanceof LaunchActivity) {
+                                ((LaunchActivity) yd2Var.getContext()).z0.c(false);
+                            }
+                            ao1 delegate = yd2Var.getDelegate();
+                            TLRPC.VideoSize videoSize = m55Var.h0;
+                            if (videoSize != null && delegate != null) {
+                                delegate.C0(yd2Var, m55Var.g0, videoSize);
+                                break;
+                            }
                         }
-                        iArr2[i13] = (i2 << 24) | (i15 << 16) | (i16 << 8) | i18;
+                    } else if (x.e0 < 1) {
+                        x.stop();
+                        x.J(x.e[0] - 1, false, false);
+                        break;
                     }
-                    i13++;
                 }
-                for (int i19 = 0; i19 < 4096; i19++) {
-                    int i20 = bArr[i19] & 255;
-                    if (i20 >= o2) {
-                        throw a("Palette index out of range");
-                    }
-                    iArr[i19] = iArr2[i20];
+                break;
+            default:
+                bq6 bq6Var = (bq6) obj2;
+                wp6 wp6Var = (wp6) obj;
+                if (z && !z2 && wp6Var.e != null && (p0 = bq6Var.p0(wp6Var)) != null) {
+                    wp6Var.e.a.a(kge.a(p0));
+                    break;
                 }
-                return;
-            }
-        }
-        l(i3, o);
-        BitmapFactory.Options options = this.e;
-        options.inPremultiplied = false;
-        Bitmap bitmap = null;
-        try {
-            Bitmap e = p == 2 ? e(20, o) : b(20, o);
-            try {
-                e.getPixels(iArr, 0, 64, 0, 0, 64, 64);
-                options.inPremultiplied = true;
-                e.recycle();
-            } catch (Throwable th) {
-                th = th;
-                bitmap = e;
-                options.inPremultiplied = true;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                }
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
+                break;
         }
     }
 
-    public final Bitmap e(int i, int i2) {
-        int i3 = i - 20;
-        int i4 = i2 & 1;
-        k(i3, 1179011410);
-        k(i - 16, i2 + 12 + i4);
-        k(i - 12, 1346520407);
-        k(i - 8, 1278758998);
-        k(i - 4, i2);
-        if (i4 != 0) {
-            this.f[i + i2] = 0;
-        }
-        return b(i3, i2 + 20 + i4);
-    }
-
-    public final int g(int i, int i2, int i3) {
-        int i4 = i3 - 1;
-        while (i2 <= i4) {
-            int i5 = (i2 + i4) >>> 1;
-            int o = o(f(i5));
-            if (o < i) {
-                i2 = i5 + 1;
-            } else {
-                if (o <= i) {
-                    return i5;
-                }
-                i4 = i5 - 1;
-            }
-        }
-        return -1;
-    }
-
-    public final synchronized Bitmap h(int i, int i2) {
-        int i3;
-        Bitmap e;
-        int i4 = 0;
-        if (i < 0 || i > 15 || i2 < 0 || i2 >= 4096) {
-            i3 = -1;
-        } else {
-            i3 = g((i << 12) + i2, 0, this.c);
-        }
-        if (i3 < 0) {
-            return null;
-        }
-        int o = o(f(i3) + 2);
-        if (o == 65535) {
-            int[] iArr = this.i;
-            int f = f(i3);
-            int i5 = this.a.getInt(f + 4);
-            int o2 = o(f + 8);
-            int p = p(f + 16);
-            if (p == 2 || p == 3) {
-                l(i5, o2);
-                e = p == 2 ? e(20, o2) : b(20, o2);
-            } else {
-                d(iArr, i3);
-                e = Bitmap.createBitmap(iArr, 64, 64, Bitmap.Config.ARGB_8888);
-            }
-            return e;
-        }
-        d(this.j, i3);
-        d(this.i, g(o, this.c, this.b));
-        while (true) {
-            int[] iArr2 = this.j;
-            if (i4 >= 4096) {
-                return Bitmap.createBitmap(iArr2, 64, 64, Bitmap.Config.ARGB_8888);
-            }
-            int i6 = iArr2[i4];
-            iArr2[i4] = (i6 & 16777215) | (((((i6 >>> 24) * (this.i[i4] & j38.d4)) + j38.K1) / j38.d4) << 24);
-            i4++;
-        }
-    }
-
-    public final void i(int i, int i2) {
-        Inflater inflater = this.d;
-        inflater.reset();
-        inflater.setInput(this.f, 20, i);
+    @Override // yp3
+    public final boolean t(eq3 eq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, gjc gjcVar) {
+        byte b = this.a;
         int i3 = 0;
-        while (i3 < i2) {
-            try {
-                int inflate = inflater.inflate(this.g, i3, i2 - i3);
-                if (inflate == 0) {
-                    throw a("Truncated DEFLATE stream");
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 6:
+                r55 r55Var = (r55) obj2;
+                String str = (String) obj;
+                r55Var.getClass();
+                long j = 0;
+                while (i3 < arrayList.size()) {
+                    j = ((ps7) arrayList.get(i3)).a;
+                    r55Var.e.getSendMessagesHelper().q0(cpa.b(str, j, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                    i3++;
                 }
-                i3 += inflate;
-            } catch (DataFormatException e) {
-                hv3.f("Damaged EPK3 DEFLATE stream", e);
-                return;
-            }
+                eq3Var.finishFragment();
+                wp0.h(j);
+                break;
+            default:
+                ma6 ma6Var = (ma6) obj2;
+                eq3 eq3Var2 = (eq3) obj;
+                v81 v81Var = null;
+                while (i3 < arrayList.size()) {
+                    ArrayList arrayList2 = ma6Var.j0;
+                    v81 v81Var2 = new v81(((ps7) arrayList.get(i3)).a, 3);
+                    arrayList2.add(v81Var2);
+                    i3++;
+                    v81Var = v81Var2;
+                }
+                ma6Var.h0.h(ma6Var.g0, ma6Var.j0);
+                Bundle bundle = new Bundle();
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, ma6Var.g0);
+                ia6 ia6Var = new ia6(bundle, eq3Var2);
+                ia6Var.d = ma6Var.j0;
+                ia6Var.g0();
+                ma6Var.k0.presentFragment(ia6Var);
+                cn.h3(new af5(ia6Var, v81Var, (byte) 28), 150L);
+                break;
         }
-        if (!inflater.finished() && (inflater.inflate(this.h, 0, 1) != 0 || !inflater.finished())) {
-            throw a("Oversized DEFLATE stream");
-        }
-        if (inflater.getRemaining() != 0) {
-            throw a("Trailing DEFLATE bytes");
-        }
+        return true;
     }
 
-    public final int j(int i) {
-        int i2;
-        int i3 = i + 18;
-        if ((p(i3) & 128) == 0) {
-            int o = o(i + 14) * (p(i3) & j38.K1);
-            return (p(i + 19) & 1) != 0 ? ((o * 7) + 7) / 8 : o;
-        }
-        int i4 = i + 8;
-        if (o(i4) < 3) {
-            throw a("Truncated compressed palette");
-        }
-        int o2 = o(this.a.getInt(i + 4));
-        if (o2 == 0 || (i2 = o2 + 2) > o(i4)) {
-            throw a("Invalid compressed palette");
-        }
-        return i2;
+    @Override // yp3
+    public final boolean v(eq3 eq3Var) {
+        byte b = this.a;
+        return false;
     }
 
-    public final void k(int i, int i2) {
-        byte[] bArr = this.f;
-        bArr[i] = (byte) i2;
-        bArr[i + 1] = (byte) (i2 >>> 8);
-        bArr[i + 2] = (byte) (i2 >>> 16);
-        bArr[i + 3] = (byte) (i2 >>> 24);
-    }
-
-    public final void l(int i, int i2) {
-        byte[] bArr = this.f;
-        int i3 = i2 + 21;
-        if (bArr.length < i3) {
-            int length = bArr.length;
-            while (length < i3) {
-                length <<= 1;
-            }
-            this.f = new byte[length];
+    @Override // kv2
+    public final Object w(pq2 pq2Var) {
+        String str = (String) this.b;
+        hr4 hr4Var = (hr4) this.c;
+        Context context = (Context) pq2Var.a(Context.class);
+        String str2 = "";
+        switch (hr4Var.a) {
+            case 1:
+                ApplicationInfo applicationInfo = context.getApplicationInfo();
+                if (applicationInfo != null) {
+                    str2 = String.valueOf(applicationInfo.targetSdkVersion);
+                    break;
+                }
+                break;
+            case 2:
+                str2 = FirebaseCommonRegistrar.a(context);
+                break;
+            case 3:
+                if (!context.getPackageManager().hasSystemFeature("android.hardware.type.television")) {
+                    if (!context.getPackageManager().hasSystemFeature("android.hardware.type.watch")) {
+                        if (!context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
+                            if (Build.VERSION.SDK_INT >= 26 && context.getPackageManager().hasSystemFeature("android.hardware.type.embedded")) {
+                                str2 = "embedded";
+                                break;
+                            }
+                        } else {
+                            str2 = CallAudioDevice.NAME_AUTO;
+                            break;
+                        }
+                    } else {
+                        str2 = "watch";
+                        break;
+                    }
+                } else {
+                    str2 = "tv";
+                    break;
+                }
+                break;
+            default:
+                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
+                if (installerPackageName != null) {
+                    str2 = FirebaseCommonRegistrar.b(installerPackageName);
+                    break;
+                }
+                break;
         }
-        MappedByteBuffer mappedByteBuffer = this.a;
-        mappedByteBuffer.position(i);
-        mappedByteBuffer.get(this.f, 20, i2);
+        return new uc0(str, str2);
     }
 
-    public final byte[] m(int i) {
+    @Override // we
+    public final void y(ef efVar, int i) {
+        ConferenceCall conferenceCall;
+        byte b = this.a;
+        ef efVar2 = null;
+        byte b2 = 1;
         int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            long[] jArr = this.n;
-            byte[][] bArr = this.o;
-            int[] iArr = this.m;
-            if (i2 >= 8) {
-                if (bArr[i3] == null) {
-                    bArr[i3] = new byte[TLObject.FLAG_12];
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 4:
+                eq4 eq4Var = (eq4) obj2;
+                ip7 ip7Var = (ip7) obj;
+                FiltersSetupActivity filtersSetupActivity = eq4Var.e;
+                if (filtersSetupActivity.getParentActivity() != null) {
+                    ef efVar3 = new ef(3, null, filtersSetupActivity.getParentActivity());
+                    efVar3.m0 = false;
+                    efVar3.show();
+                    efVar2 = efVar3;
                 }
-                iArr[i3] = -1;
-                c(i, bArr[i3]);
-                iArr[i3] = i;
-                long j = this.p + 1;
-                this.p = j;
-                jArr[i3] = j;
-                return bArr[i3];
-            }
-            if (iArr[i2] == i) {
-                long j2 = this.p + 1;
-                this.p = j2;
-                jArr[i2] = j2;
-                return bArr[i2];
-            }
-            if (jArr[i2] < jArr[i3]) {
-                i3 = i2;
-            }
-            i2++;
+                TLMethod_messages_updateDialogFilter tLMethod_messages_updateDialogFilter = new TLMethod_messages_updateDialogFilter();
+                tLMethod_messages_updateDialogFilter.id = ip7Var.a;
+                filtersSetupActivity.getConnectionsManager().sendRequest(tLMethod_messages_updateDialogFilter, new dq0((Object) eq4Var, (Object) efVar2, (Object) ip7Var, (byte) 25));
+                break;
+            case 7:
+                ul5 ul5Var = (ul5) obj2;
+                TLObject tLObject = (TLObject) obj;
+                k5 k5Var = ul5Var.m1;
+                if (!ul5Var.c1()) {
+                    if (!(tLObject instanceof TLRPC.User)) {
+                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                        cq7.w1(k5Var.a).f0(ul5Var.V0(), null, chat, false, false);
+                        ul5Var.Y0().k(0L, 32, chat, null, null, null);
+                        break;
+                    } else {
+                        TLRPC.User user = (TLRPC.User) tLObject;
+                        cq7.w1(k5Var.a).e0(ul5Var.V0(), user);
+                        ul5Var.Y0().k(0L, 32, user, null, null, null);
+                        break;
+                    }
+                } else {
+                    VoIPService sharedInstance = VoIPService.getSharedInstance();
+                    if (sharedInstance != null && (conferenceCall = sharedInstance.conference) != null && (tLObject instanceof TLRPC.User)) {
+                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                        conferenceCall.kick(user2.id);
+                        dh2 dh2Var = ul5Var.S2;
+                        long j = user2.id;
+                        ArrayList arrayList = dh2Var.o;
+                        if (!arrayList.contains(Long.valueOf(j))) {
+                            arrayList.add(Long.valueOf(j));
+                            dh2Var.B();
+                            v28.f(dh2Var.C.a).k(v28.x2, Long.valueOf(dh2Var.c), Long.valueOf(dh2Var.b.id), Boolean.FALSE);
+                        }
+                        ul5Var.Y0().k(0L, v28.m1, user2, null, null, null);
+                        break;
+                    }
+                }
+                break;
+            case 8:
+                ap5 ap5Var = (ap5) obj2;
+                ap5Var.y.e((TLRPC.User) obj);
+                if (ap5Var.f.r.length() > 0) {
+                    ap5Var.f.r.setText((CharSequence) null);
+                    break;
+                }
+                break;
+            case 9:
+                ap5 ap5Var2 = (ap5) obj2;
+                hl2 hl2Var = ((hl2[]) obj)[0];
+                if (hl2Var != null && hl2Var.b()) {
+                    i2 = 100;
+                }
+                ap5Var2.y0(i2);
+                break;
+            case 10:
+                dr5 dr5Var = (dr5) obj2;
+                kr5 a = kr5.a(dr5Var.a);
+                ArrayList arrayList2 = a.f;
+                int indexOf = arrayList2.indexOf((String) obj);
+                if (indexOf != -1) {
+                    arrayList2.remove(indexOf);
+                    a.d();
+                }
+                dr5Var.f.O(true);
+                break;
+            case 13:
+                ((LanguageSelectActivity) obj2).q0((ro6) obj);
+                break;
+            case 15:
+                String str = LaunchActivity.I1;
+                ((LaunchActivity) obj2).u0((bv6) obj);
+                break;
+            case 16:
+                LaunchActivity launchActivity = (LaunchActivity) obj2;
+                String str2 = LaunchActivity.I1;
+                uo6.D0().d(((ro6[]) obj)[0], true, false, launchActivity.S);
+                launchActivity.z0(true);
+                break;
+            case 20:
+                ph6 ph6Var = (ph6) obj2;
+                ArrayList arrayList3 = (ArrayList) obj;
+                ph6Var.dismiss();
+                while (i2 < arrayList3.size()) {
+                    TLMethod_channels_updateUsername tLMethod_channels_updateUsername = new TLMethod_channels_updateUsername();
+                    tLMethod_channels_updateUsername.channel = cq7.k1((TLRPC.Chat) arrayList3.get(i2));
+                    tLMethod_channels_updateUsername.username = "";
+                    ConnectionsManager.getInstance(ph6Var.a).sendRequest(tLMethod_channels_updateUsername, new yg6(ph6Var, b2), 64);
+                    i2++;
+                }
+                break;
+            case 26:
+                ((ss6) obj2).K.S1((TLRPC.TL_auth_authorization) ((TLObject) obj), false);
+                break;
+            case 27:
+                vs6 vs6Var = (vs6) obj2;
+                Bundle bundle = new Bundle();
+                bundle.putString("email_unconfirmed_pattern", ((TLRPC.TL_auth_passwordRecovery) obj).email_pattern);
+                bundle.putString("password", vs6Var.r);
+                bundle.putString("requestPhone", vs6Var.s);
+                bundle.putString("phoneHash", vs6Var.w);
+                bundle.putString("phoneCode", vs6Var.x);
+                vs6Var.H.a2(7, true, bundle, false);
+                break;
+            default:
+                ((fu6) obj2).u((Context) obj);
+                break;
         }
     }
 
-    public final int o(int i) {
-        return this.a.getShort(i) & 65535;
+    private final void g(ImageReceiver imageReceiver) {
     }
 
-    public final int p(int i) {
-        return this.a.get(i) & 255;
+    private final void h(ImageReceiver imageReceiver) {
     }
 
-    public final void q(int i, int i2) {
-        if (i >= this.b || i == i2) {
-            wo6.o("Invalid root reference");
-            return;
-        }
-        int f = f(i);
-        if (p(f + 16) <= 1 && p(f + 17) == 0 && o(f + 10) == 65535 && o(f + 12) == 65535) {
-            return;
-        }
-        wo6.o("EPK3 dependency chains are forbidden");
+    private final void c(int i, Drawable drawable) {
+    }
+
+    private final void e(int i, Drawable drawable) {
+    }
+
+    @Override // jn9
+    public final void x(View view, float f, float f2) {
     }
 }

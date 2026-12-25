@@ -1,66 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class w42 {
-    public int a = 1;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-    public final boolean a() {
-        int i = this.a;
-        int i2 = 2;
-        if ((i & 7) != 0) {
-            int i3 = this.d;
-            int i4 = this.b;
-            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & j38.w1) != 0) {
-            int i5 = this.d;
-            int i6 = this.c;
-            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 1792) != 0) {
-            int i7 = this.e;
-            int i8 = this.b;
-            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 28672) != 0) {
-            int i9 = this.e;
-            int i10 = this.c;
-            if (i9 > i10) {
-                i2 = 1;
-            } else if (i9 != i10) {
-                i2 = 4;
-            }
-            if ((i & (i2 << 12)) == 0) {
-                return false;
-            }
-        }
-        return true;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class w42 extends View {
+    public final oa5 a;
+    public final v42 b;
+
+    public w42(Context context, y42 y42Var, v42 v42Var) {
+        super(context);
+        this.b = v42Var;
+        oa5 a = zi0.a(y42Var.e, y42Var.L4, y42Var.M4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        y42Var.j1.add(a);
+        setVisibility(4);
     }
 
-    public final void b(int i, int i2, int i3, int i4) {
-        int max = Math.max(1, i3);
-        int max2 = Math.max(0, i4);
-        int max3 = Math.max(i2, max2);
-        int max4 = Math.max(0, i - (max3 << 1));
-        int i5 = (max - 1) * max2;
-        int max5 = Math.max(0, (max4 - i5) / max);
-        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
-        int i6 = max6 / 2;
-        this.a = max;
-        this.b = max2;
-        this.c = max5;
-        this.d = max3 + i6;
-        this.e = ((max6 - i6) + max3) - max2;
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + cn.M(5.33f)));
+        oa5 oa5Var = this.a;
+        Rect bounds = oa5Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            oa5Var.setBounds(0, 0, getWidth(), min);
+        }
+        oa5Var.draw(canvas);
+    }
+
+    public void setFadeAlpha(float f) {
+        int i = (int) (f * 255.0f);
+        oa5 oa5Var = this.a;
+        if (oa5Var.c != i) {
+            oa5Var.setAlpha(i);
+        }
+        setVisibility(i > 0 ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

@@ -1,26 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class y9a extends y13 {
-    public qra a;
-    public wx7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ qra d;
-    public int e;
+public final class y9a {
+    public final gx4 a;
+    public final iy3 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y9a(qra qraVar, y13 y13Var) {
-        super(y13Var);
-        this.d = qraVar;
-    }
-
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.a0(this);
+    public y9a(gx4 gx4Var, iy3 iy3Var) {
+        this.a = gx4Var;
+        this.b = iy3Var;
     }
 }

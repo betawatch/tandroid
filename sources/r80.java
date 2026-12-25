@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class r80 implements y68 {
+public final class r80 implements k68 {
     public static final r80 a = new r80();
-    public static final jj4 b = jj4.c("trigger");
+    public static final hj4 b = hj4.c("trigger");
 
-    @Override // na4
+    @Override // la4
     public final void a(Object obj, Object obj2) {
-        ((z68) obj2).e(b, ((fb0) ((e43) obj)).a);
+        ((l68) obj2).e(b, ((fb0) ((c43) obj)).a);
     }
 }

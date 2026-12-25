@@ -1,66 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nue extends bgf {
-    private static final nue zzi;
-    private static volatile qof zzj;
-    private int zzc;
-    private ute zzd;
-    private iue zze;
-    private eue zzf;
-    private int zzg;
-    private boolean zzh;
+public final class nue implements k68 {
+    public static final nue a = new nue();
+    public static final hj4 b = new hj4("errorCode", y50.o(u9e.h(o9e.class, new j7e(1))));
+    public static final hj4 c = new hj4("isColdCall", y50.o(u9e.h(o9e.class, new j7e(2))));
+    public static final hj4 d = new hj4("imageInfo", y50.o(u9e.h(o9e.class, new j7e(3))));
+    public static final hj4 e = new hj4("subjectSegmenterOptions", y50.o(u9e.h(o9e.class, new j7e(4))));
 
-    static {
-        nue nueVar = new nue();
-        zzi = nueVar;
-        bgf.g(nue.class, nueVar);
-    }
-
-    public static mue k() {
-        return (mue) ((xff) zzi.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, qof] */
-    @Override // bgf
-    public final Object d(int i) {
-        qof qofVar;
-        switch (bve.a[i - 1]) {
-            case 1:
-                return new nue();
-            case 2:
-                return new mue(zzi);
-            case 3:
-                return new fpf(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
-            case 4:
-                return zzi;
-            case 5:
-                qof qofVar2 = zzj;
-                if (qofVar2 != null) {
-                    return qofVar2;
-                }
-                synchronized (nue.class) {
-                    qof qofVar3 = zzj;
-                    qofVar = qofVar3;
-                    if (qofVar3 == null) {
-                        ?? wffVar = new wff();
-                        zzj = wffVar;
-                        qofVar = wffVar;
-                    }
-                }
-                return qofVar;
-            case 6:
-                return (byte) 1;
-            default:
-                uod.b();
-            case 7:
-                return null;
-        }
-    }
-
-    public final void j(eue eueVar) {
-        this.zzf = eueVar;
-        this.zzc |= 4;
+    @Override // la4
+    public final void a(Object obj, Object obj2) {
+        qje qjeVar = (qje) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, qjeVar.a);
+        l68Var.a(c, qjeVar.b);
+        l68Var.a(d, null);
+        l68Var.a(e, qjeVar.c);
     }
 }

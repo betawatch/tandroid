@@ -1,63 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gt6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ it6 b;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    public /* synthetic */ gt6(it6 it6Var, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gt6 implements we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nt6 b;
+
+    public /* synthetic */ gt6(nt6 nt6Var, byte b) {
         this.a = b;
-        this.b = it6Var;
+        this.b = nt6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // we
+    public final void y(ef efVar, int i) {
         byte b = this.a;
-        int i = 0;
-        it6 it6Var = this.b;
+        nt6 nt6Var = this.b;
         switch (b) {
             case 0:
-                yj9 yj9Var = it6Var.e;
-                yj9Var.getAnimatedDrawable().J(0, false, false);
-                yj9Var.d();
-                ms6 ms6Var = it6Var.a;
-                if (ms6Var != null) {
-                    ms6Var.f[0].requestFocus();
-                    break;
-                }
+                nt6Var.c(true);
+                nt6Var.U.a2(0, true, null, true);
+                nt6Var.n();
                 break;
             case 1:
-                it6Var.x = false;
-                while (true) {
-                    ep2[] ep2VarArr = it6Var.a.f;
-                    if (i >= ep2VarArr.length) {
-                        break;
-                    } else {
-                        ep2VarArr[i].B(0.0f);
-                        i++;
-                    }
-                }
+                nt6Var.U.y0.popup = false;
+                nt6Var.h(null);
+                break;
             case 2:
-                it6Var.postDelayed(new gt6(it6Var, (byte) 3), 150L);
-                gt6 gt6Var = it6Var.y;
-                it6Var.removeCallbacks(gt6Var);
-                it6Var.postDelayed(gt6Var, 3000L);
-                it6Var.x = true;
+                bv6 bv6Var = nt6Var.U;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bv6Var.getParentActivity());
+                String M0 = uo6.M0(2131743647, "TermsOfService");
+                ef efVar2 = alertDialog$Builder.a;
+                efVar2.V = M0;
+                efVar2.X = uo6.M0(2131743426, "TosDecline");
+                alertDialog$Builder.j(uo6.M0(2131744876, "SignUp"), new gt6(nt6Var, (byte) 3));
+                alertDialog$Builder.g(uo6.M0(2131751527, "Decline"), new gt6(nt6Var, (byte) 4));
+                bv6Var.showDialog(efVar2);
+                break;
+            case 3:
+                nt6Var.U.y0.popup = false;
+                nt6Var.h(null);
                 break;
             default:
-                ms6 ms6Var2 = it6Var.a;
-                ms6Var2.e = false;
-                ms6Var2.f[0].requestFocus();
-                while (true) {
-                    ep2[] ep2VarArr2 = ms6Var2.f;
-                    if (i >= ep2VarArr2.length) {
-                        break;
-                    } else {
-                        ep2VarArr2[i].B(0.0f);
-                        i++;
-                    }
-                }
+                nt6Var.c(true);
+                nt6Var.U.a2(0, true, null, true);
+                break;
         }
     }
 }

@@ -1,24 +1,17 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class uua {
+    public double a;
+    public double b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class uua extends y13 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ vua b;
-    public int c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uua(vua vuaVar, y13 y13Var) {
-        super(y13Var);
-        this.b = vuaVar;
+    public uua(double d, double d2) {
+        this.a = d;
+        this.b = d2;
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.c(null, this);
+    public final double a(double d, double d2) {
+        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
     }
 }

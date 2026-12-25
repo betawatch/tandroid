@@ -1,20 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class kc6 {
-    public final gqf a;
-    public final tye b;
-    public final sc4 c;
+import java.util.Comparator;
+import java.util.List;
 
-    public kc6(tye tyeVar, sc4 sc4Var) {
-        gqf e;
-        this.b = tyeVar;
-        this.c = sc4Var;
-        tyeVar.getClass();
-        synchronized (rrf.class) {
-            e = rrf.e(new uof("language-id"));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kc6 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ro6 b;
+
+    public /* synthetic */ kc6(ro6 ro6Var, byte b) {
+        this.a = b;
+        this.b = ro6Var;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        ro6 ro6Var = this.b;
+        ro6 ro6Var2 = (ro6) obj;
+        ro6 ro6Var3 = (ro6) obj2;
+        switch (b) {
+            case 0:
+                if (ro6Var2 != ro6Var) {
+                    if (ro6Var3 != ro6Var) {
+                        int i = ro6Var2.k;
+                        int i2 = ro6Var3.k;
+                        if (i == i2) {
+                            break;
+                        } else if (i <= i2) {
+                            if (i >= i2) {
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
+            default:
+                if (ro6Var2 != ro6Var) {
+                    if (ro6Var3 != ro6Var) {
+                        List list = yoc.R;
+                        int indexOf = list.indexOf(ro6Var2.f);
+                        int indexOf2 = list.indexOf(ro6Var3.f);
+                        if (indexOf >= 0) {
+                            if (indexOf2 >= 0) {
+                                break;
+                            }
+                        } else if (indexOf2 < 0) {
+                            int i3 = ro6Var2.k;
+                            int i4 = ro6Var3.k;
+                            if (i3 == i4) {
+                                break;
+                            } else if (i3 <= i4) {
+                                if (i3 >= i4) {
+                                }
+                            }
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        this.a = e;
+        return -1;
     }
 }

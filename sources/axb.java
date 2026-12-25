@@ -1,25 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class axb implements ia6 {
-    public static final axb a = new axb();
-    public static final u39 b = new u39("kotlin.String", t39.f);
+public final class axb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-    @Override // ia6
-    public final void b(u50 u50Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        u50Var.k(str);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public axb(int i, int i2) {
+        super(r0);
+        String p;
+        if (i == 0) {
+            p = pl4.p(i2, "Player stuck buffering and not loading for ", " ms");
+        } else if (i == 1) {
+            p = pl4.p(i2, "Player stuck buffering with no progress for ", " ms");
+        } else if (i == 2) {
+            p = pl4.p(i2, "Player stuck playing with no progress for ", " ms");
+        } else if (i == 3) {
+            p = pl4.p(i2, "Player stuck playing without ending for ", " ms");
+        } else {
+            if (i != 4) {
+                qac.e();
+                throw null;
+            }
+            p = pl4.p(i2, "Player stuck suppressed for ", " ms");
+        }
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // ia6
-    public final Object c(u8g u8gVar) {
-        return u8gVar.m();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || axb.class != obj.getClass()) {
+            return false;
+        }
+        axb axbVar = (axb) obj;
+        return this.a == axbVar.a && this.b == axbVar.b;
     }
 
-    @Override // ia6
-    public final fra d() {
-        return b;
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

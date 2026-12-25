@@ -1,76 +1,101 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class b9b extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ c9b c;
-    public final /* synthetic */ on0 d;
+public final class b9b implements TextWatcher {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ da8 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ TextView f;
 
-    public b9b(on0 on0Var, View view, ArrayList arrayList, c9b c9bVar) {
-        this.d = on0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = c9bVar;
+    public b9b(int i, EditTextBoldCursor editTextBoldCursor, da8 da8Var, int[] iArr, TextView textView) {
+        this.b = i;
+        this.c = editTextBoldCursor;
+        this.d = da8Var;
+        this.e = iArr;
+        this.f = textView;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        View view = this.a;
-        int scrollY = view.getScrollY() + y;
-        int paddingLeft = x - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        on0 on0Var = this.d;
-        int i = paddingLeft - on0Var.b;
-        int i2 = paddingTop - on0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((y8b) obj).getBounds().contains(i, i2)) {
-                on0Var.a = true;
-                return true;
-            }
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        double d;
+        if (this.a) {
+            return;
         }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        on0 on0Var = this.d;
-        if (on0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            on0Var.a = false;
-            int x = (int) motionEvent.getX();
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int paddingLeft = x - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = paddingLeft - on0Var.b;
-            int i2 = paddingTop - on0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                y8b y8bVar = (y8b) obj;
-                if (y8bVar.getBounds().contains(i, i2)) {
-                    this.c.g(y8bVar, i, i2);
-                    return true;
+        try {
+            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
+            try {
+                if (d > cq7.w1(this.b).r4.c3.f() / 1.0E9d) {
+                    this.a = true;
+                    d = cq7.w1(this.b).r4.c3.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
+                    da8 da8Var = this.d;
+                    int[] iArr = this.e;
+                    int i = -iArr[0];
+                    iArr[0] = i;
+                    cn.E3(i, da8Var, null);
+                } else if (d > 0.0d && d < cq7.w1(this.b).r4.b3.f() / 1.0E9d) {
+                    this.a = true;
+                    d = cq7.w1(this.b).r4.b3.f() / 1.0E9d;
+                    this.c.setText(Double.toString(d));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    da8 da8Var2 = this.d;
+                    int[] iArr2 = this.e;
+                    int i2 = -iArr2[0];
+                    iArr2[0] = i2;
+                    cn.E3(i2, da8Var2, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
+                this.a = false;
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.f;
+                if (d != 0.0d) {
                 }
             }
+        } catch (Exception unused2) {
+            d = 0.0d;
         }
-        return false;
+        this.a = false;
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.f;
+        if (d != 0.0d) {
+            textView2.animate().alpha(0.0f).start();
+            this.f.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        TextView textView3 = this.f;
+        StringBuilder sb = new StringBuilder("≈");
+        yk0.h();
+        sb.append(yk0.f("USD", 2, (long) (d * cq7.w1(this.b).r4.k.i * 100.0d), false));
+        textView3.setText(sb.toString());
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

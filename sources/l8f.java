@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class l8f extends IllegalArgumentException {
-    public l8f(int i, int i2) {
-        super(y50.h(i, i2, "Unpaired surrogate at index ", " of "));
+public abstract class l8f {
+    public static void a(we4 we4Var, zp9 zp9Var, String str, String str2) {
+        we4Var.a.d(zp9Var);
+        if (str != null) {
+            we4Var.g = str;
+        }
+        if (str2 != null) {
+            we4Var.n = str2;
+        }
     }
 }

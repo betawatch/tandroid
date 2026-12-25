@@ -1,79 +1,42 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_editMessage;
-import org.telegram.ui.ProfileActivity;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kp1 implements il9, we {
+public final /* synthetic */ class kp1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yx1 b;
-    public final /* synthetic */ fi7 c;
+    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ kp1(yx1 yx1Var, fi7 fi7Var, byte b) {
+    public /* synthetic */ kp1(wx1 wx1Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = yx1Var;
-        this.c = fi7Var;
+        this.b = wx1Var;
+        this.c = arrayList;
     }
 
-    @Override // il9
-    public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
-        byte b = this.a;
-        fi7 fi7Var = this.c;
-        yx1 yx1Var = this.b;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                yx1Var.getClass();
-                Bundle bundle = new Bundle();
-                if (j > 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
+                wx1 wx1Var = this.b;
+                if (wx1Var.getParentActivity() != null && wx1Var.getParentActivity() != null) {
+                    new m54(wx1Var, wx1Var.getParentActivity(), wx1Var.Ma, this.c).show();
+                    wx1Var.S5(true);
+                    break;
                 }
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle.putInt("report_reaction_message_id", fi7Var.i1());
-                    bundle.putLong("report_reaction_from_dialog_id", yx1Var.p6);
-                }
-                yx1Var.presentFragment(new ProfileActivity(bundle, null));
-                yx1Var.S5(true);
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                if (j > 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle2.putInt("report_reaction_message_id", fi7Var.i1());
-                    bundle2.putLong("report_reaction_from_dialog_id", yx1Var.p6);
-                }
-                yx1Var.presentFragment(new ProfileActivity(bundle2, null));
-                yx1Var.S5(true);
+                wx1 wx1Var2 = this.b;
+                us1 us1Var = new us1(wx1Var2, wx1Var2, wx1Var2.getParentActivity(), wx1Var2.Ma, this.c);
+                boolean d8 = wx1Var2.d8();
+                us1Var.j0 = d8;
+                us1Var.h = d8;
+                us1Var.q0 = false;
+                wx1Var2.S5(false);
+                wx1Var2.showDialog(us1Var);
                 break;
         }
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        yx1 yx1Var = this.b;
-        ef[] efVarArr = {new ef(3, yx1Var.Ma, yx1Var.getParentActivity())};
-        TLMethod_messages_editMessage tLMethod_messages_editMessage = new TLMethod_messages_editMessage();
-        fi7 fi7Var = this.c;
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) fi7Var.k.media;
-        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-        tL_inputMediaPoll.poll = tL_poll;
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        tL_poll.id = poll.id;
-        tL_poll.question = poll.question;
-        tL_poll.answers = poll.answers;
-        tL_poll.closed = true;
-        tLMethod_messages_editMessage.media = tL_inputMediaPoll;
-        tLMethod_messages_editMessage.peer = yx1Var.getMessagesController().m1(yx1Var.p6);
-        tLMethod_messages_editMessage.id = fi7Var.i1();
-        cn.h3(new zp1(yx1Var, efVarArr, yx1Var.getConnectionsManager().sendRequest(tLMethod_messages_editMessage, new eq0((Object) yx1Var, (Object) efVarArr, (Object) tLMethod_messages_editMessage, (byte) 16)), (byte) 2), 500L);
     }
 }

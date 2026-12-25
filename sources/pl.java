@@ -2,29 +2,29 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class pl {
     public final long a;
-    public final wcc b;
+    public final lbc b;
     public final int c;
-    public final fd7 d;
+    public final qc7 d;
     public final long e;
-    public final wcc f;
+    public final lbc f;
     public final int g;
-    public final fd7 h;
+    public final qc7 h;
     public final long i;
     public final long j;
 
-    public pl(long j, wcc wccVar, int i, fd7 fd7Var, long j2, wcc wccVar2, int i2, fd7 fd7Var2, long j3, long j4) {
+    public pl(long j, lbc lbcVar, int i, qc7 qc7Var, long j2, lbc lbcVar2, int i2, qc7 qc7Var2, long j3, long j4) {
         this.a = j;
-        this.b = wccVar;
+        this.b = lbcVar;
         this.c = i;
-        this.d = fd7Var;
+        this.d = qc7Var;
         this.e = j2;
-        this.f = wccVar2;
+        this.f = lbcVar2;
         this.g = i2;
-        this.h = fd7Var2;
+        this.h = qc7Var2;
         this.i = j3;
         this.j = j4;
     }

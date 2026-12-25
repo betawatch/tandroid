@@ -1,69 +1,223 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.RandomAccess;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ote extends bgf {
-    private static final ote zzf;
-    private static volatile qof zzg;
-    private int zzc;
-    private String zzd = "";
-    private String zze = "";
+public final class ote extends jje implements RandomAccess, due {
+    public static final int[] d;
+    public static final ote e;
+    public int[] b;
+    public int c;
 
     static {
-        ote oteVar = new ote();
-        zzf = oteVar;
-        bgf.g(ote.class, oteVar);
+        int[] iArr = new int[0];
+        d = iArr;
+        e = new ote(iArr, 0, false);
     }
 
-    public static nte k() {
-        return (nte) ((xff) zzf.d(5));
+    public ote(int[] iArr, int i, boolean z) {
+        super(z);
+        this.b = iArr;
+        this.c = i;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, qof] */
-    @Override // bgf
-    public final Object d(int i) {
-        qof qofVar;
-        switch (bve.a[i - 1]) {
-            case 1:
-                return new ote();
-            case 2:
-                return new nte(zzf);
-            case 3:
-                return new fpf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                qof qofVar2 = zzg;
-                if (qofVar2 != null) {
-                    return qofVar2;
-                }
-                synchronized (ote.class) {
-                    qof qofVar3 = zzg;
-                    qofVar = qofVar3;
-                    if (qofVar3 == null) {
-                        ?? wffVar = new wff();
-                        zzg = wffVar;
-                        qofVar = wffVar;
-                    }
-                }
-                return qofVar;
-            case 6:
-                return (byte) 1;
-            default:
-                uod.b();
-            case 7:
-                return null;
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        int intValue = ((Integer) obj).intValue();
+        c();
+        if (i < 0 || i > (i2 = this.c)) {
+            fv3.g(y50.h(i, this.c, "Index:", ", Size:"));
+            return;
+        }
+        int i3 = i + 1;
+        int[] iArr = this.b;
+        int length = iArr.length;
+        if (i2 < length) {
+            System.arraycopy(iArr, i, iArr, i3, i2 - i);
+        } else {
+            int[] iArr2 = new int[Math.max(((length * 3) / 2) + 1, 10)];
+            System.arraycopy(this.b, 0, iArr2, 0, i);
+            System.arraycopy(this.b, i, iArr2, i3, this.c - i);
+            this.b = iArr2;
+        }
+        this.b[i] = intValue;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // jje, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        c();
+        Charset charset = oue.a;
+        collection.getClass();
+        if (!(collection instanceof ote)) {
+            return super.addAll(collection);
+        }
+        ote oteVar = (ote) collection;
+        int i = oteVar.c;
+        if (i == 0) {
+            return false;
+        }
+        int i2 = this.c;
+        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
+            throw new OutOfMemoryError();
+        }
+        int i3 = i2 + i;
+        int[] iArr = this.b;
+        if (i3 > iArr.length) {
+            iArr = Arrays.copyOf(iArr, i3);
+            this.b = iArr;
+        }
+        System.arraycopy(oteVar.b, 0, iArr, this.c, oteVar.c);
+        this.c = i3;
+        ((AbstractList) this).modCount++;
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) != -1;
+    }
+
+    @Override // jje, java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ote)) {
+            return super.equals(obj);
+        }
+        ote oteVar = (ote) obj;
+        if (this.c != oteVar.c) {
+            return false;
+        }
+        int[] iArr = oteVar.b;
+        for (int i = 0; i < this.c; i++) {
+            if (this.b[i] != iArr[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final int g(int i) {
+        k(i);
+        return this.b[i];
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        k(i);
+        return Integer.valueOf(this.b[i]);
+    }
+
+    public final void h(int i) {
+        c();
+        int i2 = this.c;
+        int[] iArr = this.b;
+        int length = iArr.length;
+        if (i2 == length) {
+            iArr = new int[Math.max(((length * 3) / 2) + 1, 10)];
+            System.arraycopy(this.b, 0, iArr, 0, this.c);
+            this.b = iArr;
+        }
+        int i3 = this.c;
+        this.c = i3 + 1;
+        iArr[i3] = i;
+    }
+
+    @Override // jje, java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            i = (i * 31) + this.b[i2];
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (!(obj instanceof Integer)) {
+            return -1;
+        }
+        int intValue = ((Integer) obj).intValue();
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (this.b[i2] == intValue) {
+                return i2;
+            }
+        }
+        return -1;
+    }
+
+    public final void k(int i) {
+        if (i < 0 || i >= this.c) {
+            fv3.g(y50.h(i, this.c, "Index:", ", Size:"));
         }
     }
 
-    public final void j(String str) {
-        str.getClass();
-        this.zzc |= 1;
-        this.zzd = str;
+    @Override // jje, java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object remove(int i) {
+        c();
+        k(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return Integer.valueOf(i2);
     }
 
-    public final void m(String str) {
-        this.zzc |= 2;
-        this.zze = str;
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        c();
+        if (i2 < i) {
+            fv3.g("toIndex < fromIndex");
+            return;
+        }
+        int[] iArr = this.b;
+        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
+        this.c -= i2 - i;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
+        int intValue = ((Integer) obj).intValue();
+        c();
+        k(i);
+        int[] iArr = this.b;
+        int i2 = iArr[i];
+        iArr[i] = intValue;
+        return Integer.valueOf(i2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // hue
+    public final /* bridge */ /* synthetic */ hue zzd(int i) {
+        if (i >= this.c) {
+            return new ote(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
+        }
+        qe8.d();
+        return null;
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
+        h(((Integer) obj).intValue());
+        return true;
     }
 }

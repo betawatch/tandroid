@@ -1,57 +1,100 @@
 // default package
 
-import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class eae extends v7e {
-    public static final eae e = new eae(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public abstract class eae extends r0e {
+    private static Map<Object, eae> zzjr = new ConcurrentHashMap();
+    protected kpe zzjp;
+    private int zzjq;
 
-    public eae(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public eae() {
+        this.zzex = 0;
+        this.zzjp = kpe.e;
+        this.zzjq = -1;
     }
 
-    @Override // v7e, e7e
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public static Object b(Method method, eae eaeVar, Object... objArr) {
+        Throwable e;
+        String str;
+        try {
+            return method.invoke(eaeVar, objArr);
+        } catch (IllegalAccessException e2) {
+            e = e2;
+            str = "Couldn't use Java reflection to implement protocol message reflection.";
+            qac.h(str, e);
+            return null;
+        } catch (InvocationTargetException e3) {
+            e = e3.getCause();
+            if (e instanceof RuntimeException) {
+                throw ((RuntimeException) e);
+            }
+            if (e instanceof Error) {
+                throw ((Error) e);
+            }
+            str = "Unexpected exception thrown by generated accessor method.";
+            qac.h(str, e);
+            return null;
+        }
     }
 
-    @Override // e7e
-    public final int g() {
-        return this.d;
+    public static void c(Class cls, eae eaeVar) {
+        zzjr.put(cls, eaeVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        otf.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public static eae d(Class cls) {
+        eae eaeVar = zzjr.get(cls);
+        if (eaeVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                eaeVar = zzjr.get(cls);
+            } catch (ClassNotFoundException e) {
+                fv3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (eaeVar != null) {
+            return eaeVar;
+        }
+        String name = cls.getName();
+        throw new IllegalStateException(name.length() != 0 ? "Unable to get default instance for: ".concat(name) : new String("Unable to get default instance for: "));
     }
 
-    @Override // e7e
-    public final int h() {
-        return 0;
+    public abstract Object a(int i);
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!((eae) a(6)).getClass().isInstance(obj)) {
+            return false;
+        }
+        ble bleVar = ble.c;
+        bleVar.getClass();
+        return bleVar.a(getClass()).f(this, (eae) obj);
     }
 
-    @Override // e7e
-    public final boolean l() {
-        return false;
+    public final int hashCode() {
+        int i = this.zzex;
+        if (i != 0) {
+            return i;
+        }
+        ble bleVar = ble.c;
+        bleVar.getClass();
+        int e = bleVar.a(getClass()).e(this);
+        this.zzex = e;
+        return e;
     }
 
-    @Override // e7e
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final String toString() {
+        String obj = super.toString();
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        e6e.b(this, sb, 0);
+        return sb.toString();
     }
 }

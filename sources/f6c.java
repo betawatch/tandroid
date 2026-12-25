@@ -1,87 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class f6c extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class f6c extends k5d implements TextureView.SurfaceTextureListener {
+    public g6c P;
+    public final Object Q;
+    public boolean R;
+    public boolean S;
+    public int T;
+    public int U;
+    public int V;
 
-    public f6c(Context context) {
-        super(context);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        j19.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((xo6.a0 ? 5 : 3) | 16);
-        addView(textView, mgf.d(-2, -1.0f, (xo6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(cn.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((xo6.a0 ? 3 : 5) | 16);
-        addView(textView2, mgf.d(-2, -1.0f, (xo6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    public f6c(String str) {
+        super(str);
+        this.Q = new Object();
     }
 
-    public final void a(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
+    @Override // k5d
+    public final void g(float f) {
+        synchronized (this.Q) {
+            this.R = f == 0.0f;
         }
-        if (z) {
-            int i = l8c.A6;
-            setTag(Integer.valueOf(i));
-            n9c.X(textView, i, null);
-            n9c.X(textView2, i, null);
-            textView.setTypeface(cn.o());
-            textView2.setTypeface(cn.o());
-        } else {
-            int i2 = l8c.t6;
-            setTag(Integer.valueOf(i2));
-            n9c.X(textView, i2, null);
-            n9c.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
+        super.g(f);
+    }
+
+    @Override // k5d, org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.Q) {
+            if (!this.R) {
+                if (this.T != videoFrame.getRotatedWidth() || this.U != videoFrame.getRotatedHeight() || this.V != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    g6c g6cVar = this.P;
+                    if (g6cVar != null) {
+                        g6cVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.T = videoFrame.getRotatedWidth();
+                    this.U = videoFrame.getRotatedHeight();
+                    this.V = videoFrame.getRotation();
+                }
+            }
         }
-        requestLayout();
+        super.onFrame(videoFrame);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cn.M(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - cn.M(8.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new eu3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
+        return true;
     }
 
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class UserAddress extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<UserAddress> CREATOR = new d2e(11);
+    public static final Parcelable.Creator<UserAddress> CREATOR = new u0e(11);
     public String H;
     public String I;
     public String a;
@@ -26,24 +26,24 @@ public final class UserAddress extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.l(parcel, 4, this.c);
-        umf.l(parcel, 5, this.d);
-        umf.l(parcel, 6, this.e);
-        umf.l(parcel, 7, this.f);
-        umf.l(parcel, 8, this.h);
-        umf.l(parcel, 9, this.n);
-        umf.l(parcel, 10, this.r);
-        umf.l(parcel, 11, this.s);
-        umf.l(parcel, 12, this.w);
-        umf.l(parcel, 13, this.x);
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.l(parcel, 4, this.c);
+        nlf.l(parcel, 5, this.d);
+        nlf.l(parcel, 6, this.e);
+        nlf.l(parcel, 7, this.f);
+        nlf.l(parcel, 8, this.h);
+        nlf.l(parcel, 9, this.n);
+        nlf.l(parcel, 10, this.r);
+        nlf.l(parcel, 11, this.s);
+        nlf.l(parcel, 12, this.w);
+        nlf.l(parcel, 13, this.x);
         boolean z = this.y;
-        umf.q(parcel, 14, 4);
+        nlf.q(parcel, 14, 4);
         parcel.writeInt(z ? 1 : 0);
-        umf.l(parcel, 15, this.H);
-        umf.l(parcel, 16, this.I);
-        umf.s(parcel, r);
+        nlf.l(parcel, 15, this.H);
+        nlf.l(parcel, 16, this.I);
+        nlf.s(parcel, r);
     }
 }

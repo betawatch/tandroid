@@ -15,190 +15,190 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import org.json.JSONException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class CredentialProviderPlayServicesImpl implements m73 {
-    public static final f83 Companion = new f83();
+public final class CredentialProviderPlayServicesImpl implements k73 {
+    public static final d83 Companion = new d83();
     public static final int MIN_GMS_APK_VERSION = 230815045;
     public static final int MIN_GMS_APK_VERSION_DIGITAL_CRED = 243100000;
     public static final int MIN_GMS_APK_VERSION_RESTORE_CRED = 242200000;
     public static final int PRE_U_MIN_GMS_APK_VERSION = 252400000;
     private static final String TAG = "PlayServicesImpl";
     private final Context context;
-    private cc5 googleApiAvailability;
+    private zb5 googleApiAvailability;
 
     public CredentialProviderPlayServicesImpl(Context context) {
         context.getClass();
         this.context = context;
-        this.googleApiAvailability = cc5.e;
+        this.googleApiAvailability = zb5.e;
     }
 
     private final int isGooglePlayServicesAvailable(Context context, int i) {
         return this.googleApiAvailability.c(context, i);
     }
 
-    private static final nuc onClearCredential$lambda$10(CancellationSignal cancellationSignal, Executor executor, i73 i73Var, Boolean bool) {
+    private static final etc onClearCredential$lambda$10(CancellationSignal cancellationSignal, Executor executor, g73 g73Var, Boolean bool) {
         Companion.getClass();
-        if (!f83.a(cancellationSignal)) {
-            onClearCredential$lambda$10$lambda$9(executor, i73Var);
+        if (!d83.a(cancellationSignal)) {
+            onClearCredential$lambda$10$lambda$9(executor, g73Var);
         }
-        return nuc.a;
+        return etc.a;
     }
 
-    private static final nuc onClearCredential$lambda$10$lambda$9(Executor executor, i73 i73Var) {
+    private static final etc onClearCredential$lambda$10$lambda$9(Executor executor, g73 g73Var) {
         Log.i(TAG, "Cleared restore credential successfully!");
-        executor.execute(new k63(i73Var, (byte) 2));
-        return nuc.a;
+        executor.execute(new i63(g73Var, (byte) 2));
+        return etc.a;
     }
 
-    private static final void onClearCredential$lambda$14(CancellationSignal cancellationSignal, Executor executor, i73 i73Var, Exception exc) {
+    private static final void onClearCredential$lambda$14(CancellationSignal cancellationSignal, Executor executor, g73 g73Var, Exception exc) {
         exc.getClass();
         Log.w(TAG, "Clearing restore credential failed", exc);
-        fq9 fq9Var = new fq9();
-        fq9Var.a = new hn2("Clear restore credential failed for unknown reason.");
+        fp9 fp9Var = new fp9();
+        fp9Var.a = new fn2("Clear restore credential failed for unknown reason.");
         if ((exc instanceof cq) && ((cq) exc).getStatusCode() == 40201) {
-            fq9Var.a = new hn2("The restore credential internal service had a failure.");
+            fp9Var.a = new fn2("The restore credential internal service had a failure.");
         }
         Companion.getClass();
-        if (f83.a(cancellationSignal)) {
+        if (d83.a(cancellationSignal)) {
             return;
         }
-        onClearCredential$lambda$14$lambda$13(executor, i73Var, fq9Var);
+        onClearCredential$lambda$14$lambda$13(executor, g73Var, fp9Var);
     }
 
-    private static final nuc onClearCredential$lambda$14$lambda$13(Executor executor, i73 i73Var, fq9 fq9Var) {
-        executor.execute(new a03((Object) i73Var, (Object) fq9Var, (byte) 21));
-        return nuc.a;
+    private static final etc onClearCredential$lambda$14$lambda$13(Executor executor, g73 g73Var, fp9 fp9Var) {
+        executor.execute(new yz2((Object) g73Var, (Object) fp9Var, (byte) 21));
+        return etc.a;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onClearCredential$lambda$14$lambda$13$lambda$12(i73 i73Var, fq9 fq9Var) {
-        i73Var.b(fq9Var.a);
+    public static final void onClearCredential$lambda$14$lambda$13$lambda$12(g73 g73Var, fp9 fp9Var) {
+        g73Var.b(fp9Var.a);
     }
 
-    private static final nuc onClearCredential$lambda$17(CancellationSignal cancellationSignal, Executor executor, i73 i73Var, jn2 jn2Var) {
+    private static final etc onClearCredential$lambda$17(CancellationSignal cancellationSignal, Executor executor, g73 g73Var, hn2 hn2Var) {
         Companion.getClass();
-        if (!f83.a(cancellationSignal)) {
-            onClearCredential$lambda$17$lambda$16(executor, i73Var);
+        if (!d83.a(cancellationSignal)) {
+            onClearCredential$lambda$17$lambda$16(executor, g73Var);
         }
-        return nuc.a;
+        return etc.a;
     }
 
-    private static final nuc onClearCredential$lambda$17$lambda$16(Executor executor, i73 i73Var) {
+    private static final etc onClearCredential$lambda$17$lambda$16(Executor executor, g73 g73Var) {
         Log.i(TAG, "During clear credential, signed out successfully!");
-        executor.execute(new k63(i73Var, (byte) 6));
-        return nuc.a;
+        executor.execute(new i63(g73Var, (byte) 6));
+        return etc.a;
     }
 
-    private static final void onClearCredential$lambda$19(CredentialProviderPlayServicesImpl credentialProviderPlayServicesImpl, in2 in2Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var, Exception exc) {
+    private static final void onClearCredential$lambda$19(CredentialProviderPlayServicesImpl credentialProviderPlayServicesImpl, gn2 gn2Var, CancellationSignal cancellationSignal, Executor executor, g73 g73Var, Exception exc) {
         exc.getClass();
         Log.e(TAG, "GMS Clear credential flow failed, calling fallback");
-        credentialProviderPlayServicesImpl.runFallbackClearCredFlow(in2Var, cancellationSignal, executor, i73Var);
+        credentialProviderPlayServicesImpl.runFallbackClearCredFlow(gn2Var, cancellationSignal, executor, g73Var);
     }
 
-    private static final nuc onClearCredential$lambda$7(Executor executor, i73 i73Var) {
-        executor.execute(new k63(i73Var, (byte) 7));
-        return nuc.a;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void onClearCredential$lambda$7$lambda$6(i73 i73Var) {
-        i73Var.b(new hn2("androidx.credentials.TYPE_CLEAR_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION", "clearCredentialStateAsync no provider dependencies found - please ensure the desired provider dependencies are added"));
-    }
-
-    private static final nuc onCreateCredential$lambda$5(Executor executor, i73 i73Var) {
-        executor.execute(new k63(i73Var, (byte) 3));
-        return nuc.a;
+    private static final etc onClearCredential$lambda$7(Executor executor, g73 g73Var) {
+        executor.execute(new i63(g73Var, (byte) 7));
+        return etc.a;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onCreateCredential$lambda$5$lambda$4(i73 i73Var) {
-        i73Var.b(new u53("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
+    public static final void onClearCredential$lambda$7$lambda$6(g73 g73Var) {
+        g73Var.b(new fn2("androidx.credentials.TYPE_CLEAR_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION", "clearCredentialStateAsync no provider dependencies found - please ensure the desired provider dependencies are added"));
     }
 
-    private static final nuc onGetCredential$lambda$1(Executor executor, i73 i73Var) {
-        executor.execute(new k63(i73Var, (byte) 5));
-        return nuc.a;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void onGetCredential$lambda$1$lambda$0(i73 i73Var) {
-        i73Var.b(new v45("this device requires a Google Play Services update for the given feature to be supported", (byte) 1));
-    }
-
-    private static final nuc onGetCredential$lambda$3(Executor executor, i73 i73Var) {
-        executor.execute(new k63(i73Var, (byte) 4));
-        return nuc.a;
+    private static final etc onCreateCredential$lambda$5(Executor executor, g73 g73Var) {
+        executor.execute(new i63(g73Var, (byte) 3));
+        return etc.a;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onGetCredential$lambda$3$lambda$2(i73 i73Var) {
-        i73Var.b(new v45("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
+    public static final void onCreateCredential$lambda$5$lambda$4(g73 g73Var) {
+        g73Var.b(new s53("createCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
     }
 
-    private final void runFallbackClearCredFlow(in2 in2Var, final CancellationSignal cancellationSignal, final Executor executor, final i73 i73Var) {
-        nwd a = aef.a(this.context);
+    private static final etc onGetCredential$lambda$1(Executor executor, g73 g73Var) {
+        executor.execute(new i63(g73Var, (byte) 5));
+        return etc.a;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void onGetCredential$lambda$1$lambda$0(g73 g73Var) {
+        g73Var.b(new t45("this device requires a Google Play Services update for the given feature to be supported", (byte) 1));
+    }
+
+    private static final etc onGetCredential$lambda$3(Executor executor, g73 g73Var) {
+        executor.execute(new i63(g73Var, (byte) 4));
+        return etc.a;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final void onGetCredential$lambda$3$lambda$2(g73 g73Var) {
+        g73Var.b(new t45("getCredentialAsync no provider dependencies found - please ensure the desired provider dependencies are added", (byte) 1));
+    }
+
+    private final void runFallbackClearCredFlow(gn2 gn2Var, final CancellationSignal cancellationSignal, final Executor executor, final g73 g73Var) {
+        evd a = scf.a(this.context);
         a.a.getSharedPreferences("com.google.android.gms.signin", 0).edit().clear().apply();
-        Set set = gc5.a;
+        Set set = dc5.a;
         synchronized (set) {
         }
         Iterator it = set.iterator();
         while (it.hasNext()) {
-            ((gc5) it.next()).b();
+            ((dc5) it.next()).b();
         }
-        hc5.a();
-        f4c b = g4c.b();
-        b.c = new pg4[]{w6e.a};
-        b.a = new tld((Object) a, (byte) 3);
+        ec5.a();
+        z2c b = a3c.b();
+        b.c = new ng4[]{p5e.a};
+        b.a = new kkd((Object) a, (byte) 3);
         b.b = false;
         b.d = (char) 1554;
-        a.e(1, b.a()).addOnSuccessListener(new wq2(new c15() { // from class: e83
-            @Override // c15
+        a.e(1, b.a()).addOnSuccessListener(new uq2(new a15() { // from class: c83
+            @Override // a15
             public final Object invoke(Object obj) {
-                nuc runFallbackClearCredFlow$lambda$22;
-                runFallbackClearCredFlow$lambda$22 = CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$22(cancellationSignal, executor, i73Var, (Void) obj);
+                etc runFallbackClearCredFlow$lambda$22;
+                runFallbackClearCredFlow$lambda$22 = CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$22(cancellationSignal, executor, g73Var, (Void) obj);
                 return runFallbackClearCredFlow$lambda$22;
             }
-        }, (byte) 12)).addOnFailureListener(new ov((Object) this, (Object) cancellationSignal, (Object) executor, (Object) i73Var, (byte) 10));
+        }, (byte) 12)).addOnFailureListener(new ov((Object) this, (Object) cancellationSignal, (Object) executor, (Object) g73Var, (byte) 10));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final nuc runFallbackClearCredFlow$lambda$22(CancellationSignal cancellationSignal, Executor executor, i73 i73Var, Void r3) {
+    public static final etc runFallbackClearCredFlow$lambda$22(CancellationSignal cancellationSignal, Executor executor, g73 g73Var, Void r3) {
         Companion.getClass();
-        if (!f83.a(cancellationSignal)) {
-            runFallbackClearCredFlow$lambda$22$lambda$21(executor, i73Var);
+        if (!d83.a(cancellationSignal)) {
+            runFallbackClearCredFlow$lambda$22$lambda$21(executor, g73Var);
         }
-        return nuc.a;
+        return etc.a;
     }
 
-    private static final nuc runFallbackClearCredFlow$lambda$22$lambda$21(Executor executor, i73 i73Var) {
+    private static final etc runFallbackClearCredFlow$lambda$22$lambda$21(Executor executor, g73 g73Var) {
         Log.i(TAG, "During clear credential, signed out successfully!");
-        executor.execute(new k63(i73Var, (byte) 8));
-        return nuc.a;
+        executor.execute(new i63(g73Var, (byte) 8));
+        return etc.a;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void runFallbackClearCredFlow$lambda$27(CredentialProviderPlayServicesImpl credentialProviderPlayServicesImpl, CancellationSignal cancellationSignal, Executor executor, i73 i73Var, Exception exc) {
+    public static final void runFallbackClearCredFlow$lambda$27(CredentialProviderPlayServicesImpl credentialProviderPlayServicesImpl, CancellationSignal cancellationSignal, Executor executor, g73 g73Var, Exception exc) {
         exc.getClass();
         Companion.getClass();
-        if (f83.a(cancellationSignal)) {
+        if (d83.a(cancellationSignal)) {
             return;
         }
-        runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25(exc, executor, i73Var);
+        runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25(exc, executor, g73Var);
     }
 
-    private static final nuc runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25(Exception exc, Executor executor, i73 i73Var) {
+    private static final etc runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25(Exception exc, Executor executor, g73 g73Var) {
         Log.w(TAG, "During clear credential sign out failed with " + exc);
-        executor.execute(new a03((Object) i73Var, (Object) exc, (byte) 20));
-        return nuc.a;
+        executor.execute(new yz2((Object) g73Var, (Object) exc, (byte) 20));
+        return etc.a;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25$lambda$24(i73 i73Var, Exception exc) {
-        i73Var.b(new hn2(exc.getMessage()));
+    public static final void runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25$lambda$24(g73 g73Var, Exception exc) {
+        g73Var.b(new fn2(exc.getMessage()));
     }
 
-    public final cc5 getGoogleApiAvailability() {
+    public final zb5 getGoogleApiAvailability() {
         return this.googleApiAvailability;
     }
 
@@ -206,110 +206,110 @@ public final class CredentialProviderPlayServicesImpl implements m73 {
         int isGooglePlayServicesAvailable = isGooglePlayServicesAvailable(this.context, i);
         boolean z = isGooglePlayServicesAvailable == 0;
         if (!z) {
-            Log.w(TAG, "Connection with Google Play Services was not successful. Connection result is: " + new vx2(isGooglePlayServicesAvailable, null, null));
+            Log.w(TAG, "Connection with Google Play Services was not successful. Connection result is: " + new tx2(isGooglePlayServicesAvailable, null, null));
         }
         return z;
     }
 
-    public void onClearCredential(in2 in2Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var) {
+    public void onClearCredential(gn2 gn2Var, CancellationSignal cancellationSignal, Executor executor, g73 g73Var) {
         throw null;
     }
 
-    @Override // m73
-    public void onCreateCredential(Context context, b63 b63Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var) {
+    @Override // k73
+    public void onCreateCredential(Context context, z53 z53Var, CancellationSignal cancellationSignal, Executor executor, g73 g73Var) {
         context.getClass();
-        b63Var.getClass();
+        z53Var.getClass();
         executor.getClass();
-        i73Var.getClass();
-        f83 f83Var = Companion;
-        f83Var.getClass();
-        if (f83.a(cancellationSignal)) {
+        g73Var.getClass();
+        d83 d83Var = Companion;
+        d83Var.getClass();
+        if (d83.a(cancellationSignal)) {
             return;
         }
-        if (!(b63Var instanceof t63)) {
-            yid.d("Create Credential request is unsupported, not password or publickeycredential");
+        if (!(z53Var instanceof r63)) {
+            bid.c("Create Credential request is unsupported, not password or publickeycredential");
             return;
         }
         boolean isAvailableOnDevice = isAvailableOnDevice(PRE_U_MIN_GMS_APK_VERSION);
         byte b = 1;
         xp xpVar = yp.g;
         if (isAvailableOnDevice) {
-            r63 r63Var = new r63(context);
-            t63 t63Var = (t63) b63Var;
-            r63Var.h = cancellationSignal;
-            r63Var.f = i73Var;
-            r63Var.g = executor;
-            f83Var.getClass();
-            if (f83.a(cancellationSignal)) {
+            p63 p63Var = new p63(context);
+            r63 r63Var = (r63) z53Var;
+            p63Var.h = cancellationSignal;
+            p63Var.f = g73Var;
+            p63Var.g = executor;
+            d83Var.getClass();
+            if (d83.a(cancellationSignal)) {
                 return;
             }
-            a63 a63Var = new a63("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", t63Var.a, t63Var.b, null, t63Var.d, null);
-            hj4 hj4Var = new hj4(context, hj4.m, xpVar, ac5.c);
-            f4c b2 = g4c.b();
-            b2.c = new pg4[]{n7e.b};
-            b2.a = new hee((Object) a63Var, (byte) 3);
+            y53 y53Var = new y53("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r63Var.a, r63Var.b, null, r63Var.d, null);
+            fj4 fj4Var = new fj4(context, fj4.m, xpVar, xb5.c);
+            z2c b2 = a3c.b();
+            b2.c = new ng4[]{f6e.b};
+            b2.a = new yce((Object) y53Var, (byte) 3);
             b2.d = (char) 32704;
-            Task e = hj4Var.e(1, b2.a());
+            Task e = fj4Var.e(1, b2.a());
             e.getClass();
-            e.addOnSuccessListener(new wq2(new m63(cancellationSignal, r63Var, executor, i73Var, (byte) 0), (byte) 8)).addOnFailureListener(new ov((Object) cancellationSignal, (Object) r63Var, (Object) executor, (Object) i73Var, (byte) 9));
+            e.addOnSuccessListener(new uq2(new k63(cancellationSignal, p63Var, executor, g73Var, (byte) 0), (byte) 8)).addOnFailureListener(new ov((Object) cancellationSignal, (Object) p63Var, (Object) executor, (Object) g73Var, (byte) 9));
             return;
         }
-        t63 t63Var2 = (t63) b63Var;
-        x73 x73Var = new x73(context);
-        x73Var.h = cancellationSignal;
-        x73Var.f = i73Var;
-        x73Var.g = executor;
+        r63 r63Var2 = (r63) z53Var;
+        v73 v73Var = new v73(context);
+        v73Var.h = cancellationSignal;
+        v73Var.f = g73Var;
+        v73Var.g = executor;
         try {
-            nf9 d = x73Var.d(t63Var2);
-            f83Var.getClass();
-            if (f83.a(cancellationSignal)) {
+            oe9 d = v73Var.d(r63Var2);
+            d83Var.getClass();
+            if (d83.a(cancellationSignal)) {
                 return;
             }
             byte b3 = 14;
-            hj4 hj4Var2 = new hj4(context, hj4.l, xpVar, new ho2(b3));
-            f4c b4 = g4c.b();
-            b4.a = new r39(hj4Var2, d);
+            fj4 fj4Var2 = new fj4(context, fj4.l, xpVar, new fo2(b3));
+            z2c b4 = a3c.b();
+            b4.a = new r29(fj4Var2, d);
             b4.d = (char) 5407;
-            hj4Var2.e(0, b4.a()).addOnSuccessListener(new wq2(new o73(cancellationSignal, x73Var, b), (byte) 10)).addOnFailureListener(new lb2(x73Var, cancellationSignal, b3));
+            fj4Var2.e(0, b4.a()).addOnSuccessListener(new uq2(new m73(cancellationSignal, v73Var, b), (byte) 10)).addOnFailureListener(new jb2(v73Var, cancellationSignal, b3));
         } catch (JSONException e2) {
             Companion.getClass();
-            if (f83.a(cancellationSignal)) {
+            if (d83.a(cancellationSignal)) {
                 return;
             }
-            Executor executor2 = x73Var.g;
+            Executor executor2 = v73Var.g;
             if (executor2 != null) {
-                executor2.execute(new t73(x73Var, e2, b));
+                executor2.execute(new r73(v73Var, e2, b));
             } else {
-                q46.e("executor");
+                n46.e("executor");
                 throw null;
             }
         } catch (Throwable th) {
             Companion.getClass();
-            if (f83.a(cancellationSignal)) {
+            if (d83.a(cancellationSignal)) {
                 return;
             }
-            Executor executor3 = x73Var.g;
+            Executor executor3 = v73Var.g;
             if (executor3 != null) {
-                executor3.execute(new u73(x73Var, th, b));
+                executor3.execute(new s73(v73Var, th, b));
             } else {
-                q46.e("executor");
+                n46.e("executor");
                 throw null;
             }
         }
     }
 
-    @Override // m73
-    public void onGetCredential(Context context, y45 y45Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var) {
+    @Override // k73
+    public void onGetCredential(Context context, w45 w45Var, CancellationSignal cancellationSignal, Executor executor, g73 g73Var) {
         xp xpVar;
-        bq bqVar = hj4.m;
+        bq bqVar = fj4.m;
         context.getClass();
-        y45Var.getClass();
-        boolean z = y45Var.b;
-        List<l73> list = y45Var.a;
+        w45Var.getClass();
+        boolean z = w45Var.b;
+        List<j73> list = w45Var.a;
         executor.getClass();
-        i73Var.getClass();
+        g73Var.getClass();
         Companion.getClass();
-        if (f83.a(cancellationSignal)) {
+        if (d83.a(cancellationSignal)) {
             return;
         }
         Iterator it = list.iterator();
@@ -318,59 +318,59 @@ public final class CredentialProviderPlayServicesImpl implements m73 {
             xpVar = yp.g;
             if (!hasNext) {
                 Companion.getClass();
-                for (l73 l73Var : list) {
+                for (j73 j73Var : list) {
                 }
                 if (!isAvailableOnDevice(PRE_U_MIN_GMS_APK_VERSION)) {
                     Companion.getClass();
-                    for (l73 l73Var2 : list) {
+                    for (j73 j73Var2 : list) {
                     }
-                    new q73(context).g(y45Var, cancellationSignal, executor, i73Var);
+                    new o73(context).g(w45Var, cancellationSignal, executor, g73Var);
                     return;
                 }
-                u45 u45Var = new u45(context);
-                u45Var.h = cancellationSignal;
-                u45Var.f = i73Var;
-                u45Var.g = executor;
+                s45 s45Var = new s45(context);
+                s45Var.h = cancellationSignal;
+                s45Var.f = g73Var;
+                s45Var.g = executor;
                 Companion.getClass();
-                if (f83.a(cancellationSignal)) {
+                if (d83.a(cancellationSignal)) {
                     return;
                 }
                 Bundle bundle = new Bundle();
                 bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IDENTITY_DOC_UI", false);
                 bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", z);
                 bundle.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
-                List<l73> list2 = list;
-                ArrayList arrayList = new ArrayList(lq2.c(list2, 10));
-                for (l73 l73Var3 : list2) {
-                    arrayList.add(new k73(l73Var3.a, l73Var3.b, l73Var3.c, "", "", ""));
+                List<j73> list2 = list;
+                ArrayList arrayList = new ArrayList(jq2.c(list2, 10));
+                for (j73 j73Var3 : list2) {
+                    arrayList.add(new i73(j73Var3.a, j73Var3.b, j73Var3.c, "", "", ""));
                 }
                 GetCredentialRequest getCredentialRequest = new GetCredentialRequest(arrayList, bundle, null, new ResultReceiver(null));
-                Context context2 = u45Var.e;
+                Context context2 = s45Var.e;
                 context2.getClass();
-                new hj4(context2, bqVar, xpVar, ac5.c).g(getCredentialRequest).addOnSuccessListener(new ay3((Object) new m63(cancellationSignal, u45Var, executor, i73Var, (byte) 1), (byte) 29)).addOnFailureListener(new si(y45Var, u45Var, i73Var, executor, cancellationSignal));
+                new fj4(context2, bqVar, xpVar, xb5.c).g(getCredentialRequest).addOnSuccessListener(new yx3((Object) new k63(cancellationSignal, s45Var, executor, g73Var, (byte) 1), (byte) 29)).addOnFailureListener(new si(w45Var, s45Var, g73Var, executor, cancellationSignal));
                 return;
             }
-        } while (!(((l73) it.next()) instanceof a55));
+        } while (!(((j73) it.next()) instanceof y45));
         if (!isAvailableOnDevice(MIN_GMS_APK_VERSION_DIGITAL_CRED)) {
             Companion.getClass();
-            if (f83.a(cancellationSignal)) {
+            if (d83.a(cancellationSignal)) {
                 return;
             }
-            onGetCredential$lambda$1(executor, i73Var);
+            onGetCredential$lambda$1(executor, g73Var);
             return;
         }
-        c83 c83Var = new c83(context);
-        c83Var.h = cancellationSignal;
-        c83Var.f = i73Var;
-        c83Var.g = executor;
+        a83 a83Var = new a83(context);
+        a83Var.h = cancellationSignal;
+        a83Var.f = g73Var;
+        a83Var.g = executor;
         Companion.getClass();
-        if (f83.a(cancellationSignal)) {
+        if (d83.a(cancellationSignal)) {
             return;
         }
         ArrayList arrayList2 = new ArrayList();
-        for (l73 l73Var4 : list) {
-            if (l73Var4 instanceof a55) {
-                arrayList2.add(new k73(l73Var4.a, l73Var4.b, l73Var4.c, ((a55) l73Var4).e, "", ""));
+        for (j73 j73Var4 : list) {
+            if (j73Var4 instanceof y45) {
+                arrayList2.add(new i73(j73Var4.a, j73Var4.b, j73Var4.c, ((y45) j73Var4).e, "", ""));
             }
         }
         Bundle bundle2 = new Bundle();
@@ -378,35 +378,35 @@ public final class CredentialProviderPlayServicesImpl implements m73 {
         bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", z);
         bundle2.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
         GetCredentialRequest getCredentialRequest2 = new GetCredentialRequest(arrayList2, bundle2, null, new ResultReceiver(null));
-        Context context3 = c83Var.e;
+        Context context3 = a83Var.e;
         context3.getClass();
-        new hj4(context3, bqVar, xpVar, ac5.c).g(getCredentialRequest2).addOnSuccessListener(new wq2(new o73(cancellationSignal, c83Var, (byte) 2), (byte) 11)).addOnFailureListener(new ez2(c83Var, cancellationSignal, executor, i73Var));
+        new fj4(context3, bqVar, xpVar, xb5.c).g(getCredentialRequest2).addOnSuccessListener(new uq2(new m73(cancellationSignal, a83Var, (byte) 2), (byte) 11)).addOnFailureListener(new cz2(a83Var, cancellationSignal, executor, g73Var));
     }
 
-    @Override // m73
-    public /* bridge */ /* synthetic */ void onPrepareCredential(y45 y45Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var) {
-        super.onPrepareCredential(y45Var, cancellationSignal, executor, i73Var);
+    @Override // k73
+    public /* bridge */ /* synthetic */ void onPrepareCredential(w45 w45Var, CancellationSignal cancellationSignal, Executor executor, g73 g73Var) {
+        super.onPrepareCredential(w45Var, cancellationSignal, executor, g73Var);
     }
 
-    public void onSignalCredentialState(y3b y3bVar, Executor executor, i73 i73Var) {
+    public void onSignalCredentialState(y2b y2bVar, Executor executor, g73 g73Var) {
         throw null;
     }
 
-    public final void setGoogleApiAvailability(cc5 cc5Var) {
-        cc5Var.getClass();
-        this.googleApiAvailability = cc5Var;
+    public final void setGoogleApiAvailability(zb5 zb5Var) {
+        zb5Var.getClass();
+        this.googleApiAvailability = zb5Var;
     }
 
     public static /* synthetic */ void getGoogleApiAvailability$annotations() {
     }
 
-    @Override // m73
+    @Override // k73
     public boolean isAvailableOnDevice() {
         return isAvailableOnDevice(MIN_GMS_APK_VERSION);
     }
 
-    @Override // m73
-    public /* bridge */ /* synthetic */ void onGetCredential(Context context, j39 j39Var, CancellationSignal cancellationSignal, Executor executor, i73 i73Var) {
-        super.onGetCredential(context, j39Var, cancellationSignal, executor, i73Var);
+    @Override // k73
+    public /* bridge */ /* synthetic */ void onGetCredential(Context context, j29 j29Var, CancellationSignal cancellationSignal, Executor executor, g73 g73Var) {
+        super.onGetCredential(context, j29Var, cancellationSignal, executor, g73Var);
     }
 }

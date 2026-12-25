@@ -1,54 +1,46 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zb2 extends hqb {
-    public final /* synthetic */ byte S = 0;
-    public final /* synthetic */ View T;
+public final class zb2 implements t90 {
+    public final /* synthetic */ o8[] a;
+    public final /* synthetic */ cc2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zb2(ewc ewcVar) {
-        super(null, false);
-        this.T = ewcVar;
+    public zb2(cc2 cc2Var, o8[] o8VarArr) {
+        this.b = cc2Var;
+        this.a = o8VarArr;
     }
 
-    @Override // hqb
-    public final void f(long j) {
-        byte b = this.S;
-        View view = this.T;
-        switch (b) {
-            case 0:
-                ac2 ac2Var = (ac2) view;
-                ac2Var.L.getOrCreateStoryViewer().H(ac2Var.getContext(), j, new af1(this, (byte) 23));
-                break;
-            case 1:
-                ((zk9) view).b(j);
-                break;
-            default:
-                ewc ewcVar = (ewc) view;
-                e R = LaunchActivity.R();
-                if (R != null) {
-                    R.getOrCreateStoryViewer().getClass();
-                    R.getOrCreateStoryViewer().H(ewcVar.getContext(), j, cqb.a((uo9) ewcVar.getParent()));
-                    break;
-                }
-                break;
+    @Override // t90
+    public final void dismiss() {
+        o8 o8Var = this.a[0];
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zb2(zk9 zk9Var, h8c h8cVar) {
-        super(h8cVar, false);
-        this.T = zk9Var;
+    @Override // t90
+    public final void f(int i, int i2) {
+        wx1 wx1Var = this.b.K;
+        if (wx1Var != null) {
+            wx1Var.getMessagesController().b5(i, wx1Var.a());
+            TLRPC.ChatFull chatFull = wx1Var.x8;
+            TLRPC.UserFull userFull = wx1Var.y8;
+            if (userFull == null && chatFull == null) {
+                return;
+            }
+            wx1Var.o6();
+            UndoView undoView = wx1Var.R3;
+            if (undoView != null) {
+                undoView.k(wx1Var.a(), i2, wx1Var.j(), Integer.valueOf(userFull != null ? userFull.ttl_period : chatFull.ttl_period), null, null);
+            }
+        }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zb2(ac2 ac2Var) {
-        super(null, true);
-        this.T = ac2Var;
+    @Override // t90
+    public final void l() {
     }
 }

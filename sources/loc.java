@@ -1,22 +1,27 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class loc extends voc {
-    public final /* synthetic */ Runnable S1;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class loc implements ec6, dc6 {
+    public final /* synthetic */ yoc a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+    public final /* synthetic */ woc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public loc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.S1 = runnable;
+    public /* synthetic */ loc(yoc yocVar, TL_stories.StoryItem storyItem, woc wocVar) {
+        this.a = yocVar;
+        this.b = storyItem;
+        this.c = wocVar;
     }
 
-    @Override // voc, i01, android.app.Dialog, android.content.DialogInterface, vi0
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    @Override // ec6
+    public final void a(String str) {
+        cn.g3(new bab(this.a, this.b, str, this.c, (byte) 20));
+    }
+
+    @Override // dc6
+    public final void j(Exception exc) {
+        cn.g3(new gob(this.a, this.b, this.c, (byte) 20));
     }
 }

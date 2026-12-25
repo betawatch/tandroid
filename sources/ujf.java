@@ -1,47 +1,19 @@
 // default package
 
-import java.nio.BufferUnderflowException;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
+import java.util.AbstractCollection;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class ujf {
-    public static int a(ByteBuffer byteBuffer) {
-        int i = 0;
-        for (int i2 = 0; i2 < 8; i2++) {
-            byte b = byteBuffer.get();
-            i |= (b & Byte.MAX_VALUE) << (i2 * 7);
-            if ((b & 128) == 0) {
-                return i;
-            }
-        }
-        return i;
-    }
-
-    public static ArrayList b(ByteBuffer byteBuffer) {
-        ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-        ArrayList arrayList = new ArrayList();
-        while (asReadOnlyBuffer.hasRemaining()) {
-            ByteBuffer duplicate = asReadOnlyBuffer.duplicate();
-            try {
-                byte b = asReadOnlyBuffer.get();
-                int i = (b >> 3) & 15;
-                if (((b >> 2) & 1) != 0) {
-                    asReadOnlyBuffer.get();
-                }
-                int a = ((b >> 1) & 1) != 0 ? a(asReadOnlyBuffer) : asReadOnlyBuffer.remaining();
-                if (asReadOnlyBuffer.position() + a > asReadOnlyBuffer.limit()) {
-                    break;
-                }
-                duplicate.limit(asReadOnlyBuffer.position());
-                ByteBuffer duplicate2 = asReadOnlyBuffer.duplicate();
-                duplicate2.limit(asReadOnlyBuffer.position() + a);
-                arrayList.add(new d78(i, duplicate2));
-                asReadOnlyBuffer.position(asReadOnlyBuffer.position() + a);
-            } catch (BufferUnderflowException unused) {
-            }
-        }
-        return arrayList;
-    }
+public final class ujf {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

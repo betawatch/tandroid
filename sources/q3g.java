@@ -1,77 +1,84 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class q3g {
-    public final int a;
-    public final TaskCompletionSource b = new TaskCompletionSource();
-    public final byte c;
-    public final Bundle d;
-    public final /* synthetic */ byte e;
+public class q3g extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q3g(int i, int i2, Bundle bundle, byte b) {
-        this.e = b;
-        this.a = i;
-        this.c = i2;
-        this.d = bundle;
+    public q3g(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    public final boolean a() {
-        switch (this.e) {
-            case 0:
-                return true;
-            default:
-                return false;
-        }
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    public final void b(Bundle bundle) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String q3gVar = toString();
-            String valueOf = String.valueOf(bundle);
-            StringBuilder sb = new StringBuilder(q3gVar.length() + 16 + valueOf.length());
-            sb.append("Finishing ");
-            sb.append(q3gVar);
-            sb.append(" with ");
-            sb.append(valueOf);
-            Log.d("MessengerIpcClient", sb.toString());
-        }
-        this.b.setResult(bundle);
+    public /* synthetic */ void close() {
+        a3.i(this);
     }
 
-    public final void c(p60 p60Var) {
-        if (Log.isLoggable("MessengerIpcClient", 3)) {
-            String q3gVar = toString();
-            String obj = p60Var.toString();
-            StringBuilder sb = new StringBuilder(q3gVar.length() + 14 + obj.length());
-            sb.append("Failing ");
-            sb.append(q3gVar);
-            sb.append(" with ");
-            sb.append(obj);
-            Log.d("MessengerIpcClient", sb.toString());
-        }
-        this.b.setException(p60Var);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new h4g(Executors.callable(runnable, obj));
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final /* synthetic */ Future submit(Runnable runnable) {
+        return (bl6) super.submit(runnable);
     }
 
     public final String toString() {
-        byte b = this.c;
-        int length = String.valueOf((int) b).length();
-        int i = this.a;
-        int length2 = String.valueOf(i).length();
-        boolean a = a();
-        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
-        sb.append("Request { what=");
-        sb.append((int) b);
-        sb.append(" id=");
-        sb.append(i);
-        sb.append(" oneWay=");
-        sb.append(a);
-        sb.append("}");
-        return sb.toString();
+        return super.toString() + "[" + String.valueOf(this.a) + "]";
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final /* synthetic */ Future submit(Runnable runnable, Object obj) {
+        return (bl6) super.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final /* synthetic */ Future submit(Callable callable) {
+        return (bl6) super.submit(callable);
+    }
+
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new h4g(callable);
     }
 }

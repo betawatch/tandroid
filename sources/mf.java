@@ -8,9 +8,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mf implements we, yf8 {
+public final /* synthetic */ class mf implements we, ye8 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -19,10 +19,10 @@ public final /* synthetic */ class mf implements we, yf8 {
         this.b = launchActivity;
     }
 
-    @Override // yf8
-    public final void b(ag8 ag8Var) {
-        String str = LaunchActivity.J1;
-        yxa.A = false;
+    @Override // ye8
+    public final void b(af8 af8Var) {
+        String str = LaunchActivity.I1;
+        xwa.A = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.N0;
         if (intent != null) {
@@ -50,11 +50,11 @@ public final /* synthetic */ class mf implements we, yf8 {
                 launchActivity.u0.getView().setVisibility(0);
             }
         }
-        j38.e().k(j38.q0, ag8Var);
+        v28.e().k(v28.q0, af8Var);
         try {
-            h58.n(hwc.w0).Y();
+            t48.n(yuc.w0).Y();
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
@@ -70,18 +70,18 @@ public final /* synthetic */ class mf implements we, yf8 {
                     launchActivity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
             case 1:
                 launchActivity.u0(new LanguageSelectActivity());
                 break;
             case 2:
-                launchActivity.u0(new da1());
+                launchActivity.u0(new ba1());
                 break;
             default:
-                String str = LaunchActivity.J1;
-                pq7.v1(launchActivity.S).O3(2);
+                String str = LaunchActivity.I1;
+                cq7.w1(launchActivity.S).P3(2);
                 break;
         }
     }

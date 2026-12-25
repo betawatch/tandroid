@@ -1,57 +1,56 @@
 // default package
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.Charset;
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class ou5 {
-    public static final Map a;
-    public static final Pattern b;
+public final class ou5 extends qu5 {
+    public final ou5 e;
+    public ArrayList f;
 
-    static {
-        HashMap hashMap = new HashMap();
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(ou5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
-            while (true) {
-                try {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        bufferedReader.close();
-                        hashMap.put("NewLine", "\n");
-                        a = hashMap;
-                        b = Pattern.compile("^&#[Xx]?");
-                        return;
-                    }
-                    if (readLine.length() != 0) {
-                        int indexOf = readLine.indexOf("=");
-                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
-                    }
-                } finally {
-                }
+    public ou5(String str, int i, Map map, ou5 ou5Var) {
+        super(i, str, map);
+        this.e = ou5Var;
+    }
+
+    @Override // qu5
+    public final Map a() {
+        return this.c;
+    }
+
+    public final void b(int i) {
+        if (this.d > -1) {
+            return;
+        }
+        this.d = i;
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((ou5) obj).b(i);
             }
-        } catch (IOException e) {
-            hv3.f("Failed reading data for HTML named character references", e);
         }
     }
 
-    public static String a(String str) {
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            String str2 = (String) a.get(ax2.n(1, 1, str));
-            return str2 != null ? str2 : str;
-        }
-        try {
-            int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), matcher.end() == 2 ? 10 : 16);
-            return parseInt == 0 ? "�" : new String(Character.toChars(parseInt));
-        } catch (IllegalArgumentException unused) {
-            return "�";
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("BlockImpl{name='");
+        sb.append(this.a);
+        sb.append("', start=");
+        sb.append(this.b);
+        sb.append(", end=");
+        sb.append(this.d);
+        sb.append(", attributes=");
+        sb.append(this.c);
+        sb.append(", parent=");
+        ou5 ou5Var = this.e;
+        sb.append(ou5Var != null ? ou5Var.a : null);
+        sb.append(", children=");
+        sb.append(this.f);
+        sb.append('}');
+        return sb.toString();
     }
 }

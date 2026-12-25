@@ -1,31 +1,114 @@
 // default package
 
 import java.io.Serializable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class m4e extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public final class m4e implements Serializable, Iterable {
+    public static final m4e c = new m4e(nae.b);
+    public static final z3e d;
+    public int a = 0;
+    public final byte[] b;
 
-    public m4e(Object obj, m3 m3Var) {
-        super((byte) 1, false);
-        this.b = obj;
-        this.c = m3Var;
+    static {
+        d = u1e.a() ? new fwd() : new uud();
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    public m4e(byte[] bArr) {
+        this.b = bArr;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
+    public static m4e g(int i, int i2, byte[] bArr) {
+        return new m4e(d.c(i, i2, bArr));
     }
 
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int c() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof m4e) || size() != ((m4e) obj).size()) {
+            return false;
+        }
+        if (size() == 0) {
+            return true;
+        }
+        if (!(obj instanceof m4e)) {
+            return obj.equals(this);
+        }
+        m4e m4eVar = (m4e) obj;
+        int i = this.a;
+        int i2 = m4eVar.a;
+        if (i != 0 && i2 != 0 && i != i2) {
+            return false;
+        }
+        int size = size();
+        if (size > m4eVar.size()) {
+            int size2 = size();
+            StringBuilder sb = new StringBuilder(40);
+            sb.append("Length too large: ");
+            sb.append(size);
+            sb.append(size2);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        if (size > m4eVar.size()) {
+            int size3 = m4eVar.size();
+            StringBuilder sb2 = new StringBuilder(59);
+            sb2.append("Ran off end of other: 0, ");
+            sb2.append(size);
+            sb2.append(", ");
+            sb2.append(size3);
+            throw new IllegalArgumentException(sb2.toString());
+        }
+        byte[] bArr = m4eVar.b;
+        int c2 = c() + size;
+        int c3 = c();
+        int c4 = m4eVar.c();
+        while (c3 < c2) {
+            if (this.b[c3] != bArr[c4]) {
+                return false;
+            }
+            c3++;
+            c4++;
+        }
+        return true;
+    }
+
+    public final byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int size = size();
+        int c2 = c();
+        int i2 = size;
+        for (int i3 = c2; i3 < c2 + size; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new l81(this);
+    }
+
+    public final int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
     }
 }

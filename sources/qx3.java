@@ -1,270 +1,98 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import java.util.ArrayList;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class qx3 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final byte d;
-    public boolean e;
-    public final RenderNode[] f;
-    public long g;
-    public final RectF h = new RectF();
-    public final zyb i = new zyb();
-    public final ArrayList j = new ArrayList();
-    public int k;
-    public int l;
-    public Rect m;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class qx3 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public final StaticLayout c;
+    public final float d;
+    public final float e;
+    private final Path f;
+    public hg3 h;
+    public boolean n;
+    public final io r;
 
-    public qx3(boolean z) {
-        boolean e = ol6.e(262144);
-        this.a = e;
-        this.c = true;
-        this.d = (e || z) ? (byte) 1 : (byte) 8;
-        this.b = z;
-        this.f = new RenderNode[e ? 2 : 1];
-        int i = 0;
-        while (true) {
-            RenderNode[] renderNodeArr = this.f;
-            if (i >= renderNodeArr.length) {
-                return;
-            }
-            renderNodeArr[i] = ay1.k();
-            i++;
+    public qx3(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        this.f = new Path();
+        io ioVar = new io(this);
+        this.r = ioVar;
+        paint.setColor(-869783512);
+        paint.setPathEffect(new CornerPathEffect(cn.M(6.0f)));
+        textPaint.setTextSize(cn.M(14.0f));
+        textPaint.setColor(-1);
+        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(uo6.N0("StoryDraftSaved"), textPaint, r1.x, TextUtils.TruncateAt.END), textPaint, cn.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.c = staticLayout;
+        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        ioVar.f(true, 0.0f);
+    }
+
+    public final void a(boolean z) {
+        hg3 hg3Var;
+        if (!z && (hg3Var = this.h) != null) {
+            cn.r(hg3Var);
+            this.h = null;
         }
+        this.n = z;
+        invalidate();
     }
 
-    public static float a(float f, float f2) {
-        float f3 = (f > 0.0f ? (f * 0.57735f) + 0.5f : 0.0f) / f2;
-        return Math.max(1.0f, f3 > 0.5f ? (f3 - 0.5f) / 0.57735f : 0.0f);
-    }
-
-    public final void b(Canvas canvas, int i) {
-        if (!canvas.isHardwareAccelerated()) {
-            w5c.e();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float e = this.r.e(this.n);
+        if (e <= 0.0f) {
             return;
         }
-        boolean z = this.a;
-        if (!z && this.c) {
-            canvas.drawRenderNode(this.f[0]);
-            return;
-        }
-        if (i == -2) {
-            canvas.drawRenderNode(this.f[!z ? 1 : 0]);
-        } else if (i == -4) {
-            canvas.drawRenderNode(this.f[0]);
-        } else if (i == -3) {
-            canvas.drawRenderNode(this.f[1]);
-        }
+        canvas.save();
+        canvas.translate(0.0f, (this.n ? k93.k.getInterpolation(e) : 1.0f) * cn.M(12.0f));
+        float interpolation = k93.h.getInterpolation(e);
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        float M = cn.M(22.0f) + this.d;
+        float min = (measuredWidth / 2.0f) - Math.min(cn.M(135.0f), 0.35f * measuredWidth);
+        float v = bs1.v(M, 2.0f, min, cn.M(8.0f));
+        this.f.rewind();
+        this.f.moveTo(v, 0.0f);
+        float f = M + v;
+        this.f.lineTo(f, 0.0f);
+        this.f.lineTo(f, measuredHeight - cn.M(18.0f));
+        this.f.lineTo(cn.M(7.0f) + min, measuredHeight - cn.M(18.0f));
+        this.f.lineTo(cn.M(1.0f) + min, measuredHeight - cn.M(12.0f));
+        this.f.lineTo(min - cn.M(1.0f), measuredHeight - cn.M(12.0f));
+        this.f.lineTo(min - cn.M(7.0f), measuredHeight - cn.M(18.0f));
+        this.f.lineTo(v, measuredHeight - cn.M(18.0f));
+        this.f.close();
+        Paint paint = this.a;
+        paint.setAlpha((int) (204.0f * interpolation));
+        canvas.drawPath(this.f, paint);
+        canvas.save();
+        StaticLayout staticLayout = this.c;
+        canvas.translate((v + cn.M(11.0f)) - this.e, ((measuredHeight - cn.M(18.0f)) - staticLayout.getHeight()) / 2.0f);
+        this.b.setAlpha((int) (interpolation * 255.0f));
+        staticLayout.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final void c(Canvas canvas, int i) {
-        int i2;
-        boolean z = this.a;
-        if (!z && this.c) {
-            i2 = 0;
-        } else if (i == -2) {
-            i2 = !z ? 1 : 0;
-        } else if (i == -4) {
-            i2 = 3;
-        } else if (i != -3) {
-            return;
-        } else {
-            i2 = 1;
-        }
-        for (int i3 = 0; i3 < this.k; i3++) {
-            px3 px3Var = (px3) this.j.get(i3);
-            Rect rect = px3Var.d;
-            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
-                canvas.save();
-                Rect rect2 = px3Var.d;
-                canvas.translate(rect2.left, rect2.top);
-                RenderNode d = d(i2, i3);
-                if (!d.hasDisplayList()) {
-                    this.e = true;
-                }
-                canvas.drawRenderNode(d);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final RenderNode d(int i, int i2) {
-        ox3 ox3Var;
-        px3 px3Var = (px3) this.j.get(i2);
-        if (!this.a || (ox3Var = px3Var.c) == null) {
-            return px3Var.b.c[Math.min(i, r2.length - 1)];
-        }
-        if (i == 3) {
-            return ox3Var.c[0];
-        }
-        if (i != 0) {
-            return px3Var.b.c[0];
-        }
-        return ox3Var.c[r2.length - 1];
-    }
-
-    public final void e(jv5 jv5Var, int i, int i2) {
-        int i3 = 0;
-        int i4 = 0;
-        while (true) {
-            int i5 = this.k;
-            ArrayList arrayList = this.j;
-            if (i3 < i5) {
-                px3 px3Var = (px3) arrayList.get(i3);
-                Rect rect = px3Var.d;
-                RectF rectF = this.h;
-                rectF.set(rect);
-                zyb zybVar = this.i;
-                zybVar.a = 0L;
-                zybVar.b = false;
-                jv5Var.a(zybVar, rectF);
-                boolean z = zybVar.b;
-                long j = z ? -1L : zybVar.a;
-                if (z || px3Var.e != j || !px3Var.a.hasDisplayList()) {
-                    px3Var.e = j;
-                    if (this.m != null) {
-                        w5c.e();
-                        return;
-                    }
-                    px3 px3Var2 = (px3) arrayList.get(i3);
-                    Rect rect2 = px3Var2.d;
-                    this.m = rect2;
-                    this.l = i3;
-                    int width = rect2.width();
-                    byte b = this.d;
-                    int i6 = width / b;
-                    int height = rect2.height() / b;
-                    px3Var2.a.setPosition(0, 0, i6, height);
-                    RecordingCanvas beginRecording = px3Var2.a.beginRecording(i6, height);
-                    float f = 1.0f / b;
-                    beginRecording.scale(f, f);
-                    beginRecording.save();
-                    beginRecording.translate(-rect.left, -rect.top);
-                    jv5Var.e(beginRecording, rectF);
-                    beginRecording.restore();
-                    if (this.m == null) {
-                        w5c.e();
-                        return;
-                    }
-                    px3 px3Var3 = (px3) arrayList.get(this.l);
-                    px3Var3.a.endRecording();
-                    ox3 ox3Var = px3Var3.b;
-                    ox3 ox3Var2 = px3Var3.c;
-                    RenderNode renderNode = px3Var3.a;
-                    if (ox3Var2 != null) {
-                        ox3Var2.a(renderNode);
-                        ox3Var.a(ox3Var2.c[0]);
-                    } else {
-                        ox3Var.a(renderNode);
-                    }
-                    this.m = null;
-                    i4++;
-                }
-                i3++;
-            } else {
-                if (i4 <= 0) {
-                    return;
-                }
-                long s = x57.s(x57.s(0L, i), i2);
-                int i7 = 0;
-                boolean z2 = false;
-                while (true) {
-                    RenderNode[] renderNodeArr = this.f;
-                    if (i7 >= renderNodeArr.length) {
-                        break;
-                    }
-                    RenderNode renderNode2 = renderNodeArr[i7];
-                    s = x57.s(s, renderNode2.getUniqueId());
-                    for (int i8 = 0; i8 < this.k; i8++) {
-                        px3 px3Var4 = (px3) arrayList.get(i8);
-                        RenderNode d = d(i7, i8);
-                        Rect rect3 = px3Var4.d;
-                        s = x57.s(x57.s(x57.s(x57.s(x57.s(s, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
-                    }
-                    if (!renderNode2.hasDisplayList()) {
-                        z2 = true;
-                    }
-                    i7++;
-                }
-                if (s == this.g && !z2) {
-                    return;
-                }
-                this.g = s;
-                int i9 = 0;
-                while (true) {
-                    RenderNode[] renderNodeArr2 = this.f;
-                    if (i9 >= renderNodeArr2.length) {
-                        return;
-                    }
-                    RenderNode renderNode3 = renderNodeArr2[i9];
-                    renderNode3.setPosition(0, 0, i, i2);
-                    RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
-                    for (int i10 = 0; i10 < this.k; i10++) {
-                        px3 px3Var5 = (px3) arrayList.get(i10);
-                        beginRecording2.save();
-                        Rect rect4 = px3Var5.d;
-                        beginRecording2.translate(rect4.left, rect4.top);
-                        beginRecording2.drawRenderNode(d(i9, i10));
-                        beginRecording2.restore();
-                    }
-                    renderNode3.endRecording();
-                    i9++;
-                }
-            }
-        }
-    }
-
-    public final void f(float f, float f2) {
-        for (int i = 0; i < this.k; i++) {
-            px3 px3Var = (px3) this.j.get(i);
-            px3Var.b.b(f, f2);
-            ox3 ox3Var = px3Var.c;
-            if (ox3Var != null) {
-                ox3Var.b(f, f2);
-            }
-        }
-    }
-
-    public final void g(int i, ArrayList arrayList) {
-        ArrayList arrayList2;
-        this.k = i;
-        while (true) {
-            int i2 = this.k;
-            arrayList2 = this.j;
-            if (i2 <= arrayList2.size()) {
-                break;
-            } else {
-                arrayList2.add(new px3(this));
-            }
-        }
-        for (int i3 = 0; i3 < this.k; i3++) {
-            ((px3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
-        }
-    }
-
-    public final void h(ua5 ua5Var) {
-        ArrayList arrayList;
-        this.k = ua5Var.b;
-        while (true) {
-            int i = this.k;
-            arrayList = this.j;
-            if (i <= arrayList.size()) {
-                break;
-            } else {
-                arrayList.add(new px3(this));
-            }
-        }
-        for (int i2 = 0; i2 < this.k; i2++) {
-            ((px3) arrayList.get(i2)).a(ua5Var.c(i2));
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(50.0f));
     }
 }

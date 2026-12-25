@@ -1,38 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class ned extends FrameLayout {
-    private final Path a;
+public final /* synthetic */ class ned implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ FutureTask c;
 
-    public ned(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+    public /* synthetic */ ned(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                break;
+        }
     }
 }

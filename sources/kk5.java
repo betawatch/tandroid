@@ -1,50 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kk5 extends TextView {
-    public final RectF a;
-    public final Paint b;
+public final class kk5 implements zt8 {
+    public final /* synthetic */ ul5 a;
 
-    public kk5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+    public kk5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.b);
-        super.dispatchDraw(canvas);
+    @Override // zt8
+    public final TextureView J() {
+        return null;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), paint);
-        super.onDraw(canvas);
+    @Override // zt8
+    public final void Y(qh7 qh7Var) {
+        this.a.b.invalidate();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    @Override // zt8
+    public final void t(qh7 qh7Var) {
+        ul5 ul5Var = this.a;
+        ul5Var.I1.P0(true);
+        ul5Var.U3.f.q0(cn.M(13.0f), cn.M(13.0f), 0, 0);
+        ul5Var.b.invalidate();
     }
 }

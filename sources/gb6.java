@@ -1,64 +1,149 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gb6 implements lz3 {
+public final /* synthetic */ class gb6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ wb6 b;
+    public final /* synthetic */ hb4 c;
 
-    public /* synthetic */ gb6(FrameLayout frameLayout, boolean z, byte b) {
+    public /* synthetic */ gb6(wb6 wb6Var, hb4 hb4Var, byte b) {
         this.a = b;
-        this.b = frameLayout;
-        this.c = z;
+        this.b = wb6Var;
+        this.c = hb4Var;
     }
 
-    @Override // lz3
-    public final void a(g9b g9bVar, boolean z, float f, float f2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z2 = this.c;
-        FrameLayout frameLayout = this.b;
+        final byte b2 = 1;
+        final hb4 hb4Var = this.c;
+        final wb6 wb6Var = this.b;
         switch (b) {
             case 0:
-                zb6 zb6Var = (zb6) frameLayout;
-                pc8 pc8Var = zb6Var.Z0;
-                if (g9bVar == zb6Var.k1) {
-                    zb6Var.k1 = null;
-                    if (!z2) {
-                        pc8Var.setVisibility(8);
-                    }
-                    pc8Var.setMaskProvider(null);
-                    break;
-                }
+                wb6Var.n0(hb4Var);
                 break;
             case 1:
-                zb6 zb6Var2 = (zb6) frameLayout;
-                lb6 lb6Var = zb6Var2.l1;
-                if (g9bVar == zb6Var2.r1) {
-                    zb6Var2.r1 = null;
-                    if (!z2) {
-                        lb6Var.setVisibility(8);
-                        vn8.e(zb6Var2.u1).g();
-                        lb6Var.getAdapter().f();
-                        break;
-                    }
-                }
+                hb4Var.m();
+                wb6Var.o0(hb4Var, true);
                 break;
             default:
-                mf7 mf7Var = (mf7) frameLayout;
-                if (!z) {
-                    mf7Var.P = null;
-                    mf7Var.setVisibility(z2 ? 8 : 0);
-                    if (mf7Var.S && z2) {
-                        mf7Var.S = false;
-                        mf7Var.b.setLayoutManager(mf7Var.getNeededLayoutManager());
-                        mf7Var.N = true;
-                        mf7Var.o(true);
-                        break;
+                LinearLayout linearLayout = new LinearLayout(wb6Var.getContext());
+                final byte b3 = 0;
+                linearLayout.setOrientation(0);
+                TextView textView = new TextView(wb6Var.getContext());
+                int i = d7c.y8;
+                wa6 wa6Var = wb6Var.v1;
+                f8c.X(textView, i, wa6Var);
+                textView.setBackground(d7c.L0(false));
+                textView.setGravity(16);
+                textView.setPadding(cn.M(16.0f), 0, cn.M(14.0f), 0);
+                textView.setTextSize(1, 14.0f);
+                textView.setTag(0);
+                textView.setText(uo6.M0(2131747237, null));
+                TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+                textView.setEllipsize(truncateAt);
+                textView.setOnClickListener(new View.OnClickListener() { // from class: bb6
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b4 = b3;
+                        hb4 hb4Var2 = hb4Var;
+                        wb6 wb6Var2 = wb6Var;
+                        switch (b4) {
+                            case 0:
+                                wb6Var2.n0(hb4Var2);
+                                o8 o8Var = wb6Var2.w1;
+                                if (o8Var != null && o8Var.isShowing()) {
+                                    wb6Var2.w1.d(true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                ((nmb) hb4Var2).r(true);
+                                o8 o8Var2 = wb6Var2.w1;
+                                if (o8Var2 != null && o8Var2.isShowing()) {
+                                    wb6Var2.w1.d(true);
+                                    break;
+                                }
+                                break;
+                        }
                     }
+                });
+                linearLayout.addView(textView, eff.o(-2, 48));
+                if (hb4Var instanceof w4c) {
+                    TextView textView2 = new TextView(wb6Var.getContext());
+                    f8c.X(textView2, i, wa6Var);
+                    textView2.setBackground(d7c.L0(false));
+                    textView2.setGravity(16);
+                    textView2.setPadding(cn.M(16.0f), 0, cn.M(16.0f), 0);
+                    textView2.setTextSize(1, 14.0f);
+                    textView2.setEllipsize(truncateAt);
+                    textView2.setTag(1);
+                    textView2.setText(uo6.M0(2131747235, null));
+                    textView2.setOnClickListener(new va6(wb6Var, (byte) 2));
+                    linearLayout.addView(textView2, eff.o(-2, 48));
                 }
+                if (hb4Var instanceof nmb) {
+                    TextView textView3 = new TextView(wb6Var.getContext());
+                    f8c.X(textView3, i, wa6Var);
+                    textView3.setBackgroundDrawable(d7c.L0(false));
+                    textView3.setGravity(16);
+                    textView3.setEllipsize(truncateAt);
+                    textView3.setPadding(cn.M(14.0f), 0, cn.M(16.0f), 0);
+                    textView3.setTextSize(1, 14.0f);
+                    textView3.setTag(2);
+                    textView3.setText(uo6.M0(2131750608, null));
+                    textView3.setOnClickListener(new View.OnClickListener() { // from class: bb6
+                        @Override // android.view.View.OnClickListener
+                        public final void onClick(View view) {
+                            byte b4 = b2;
+                            hb4 hb4Var2 = hb4Var;
+                            wb6 wb6Var2 = wb6Var;
+                            switch (b4) {
+                                case 0:
+                                    wb6Var2.n0(hb4Var2);
+                                    o8 o8Var = wb6Var2.w1;
+                                    if (o8Var != null && o8Var.isShowing()) {
+                                        wb6Var2.w1.d(true);
+                                        break;
+                                    }
+                                    break;
+                                default:
+                                    ((nmb) hb4Var2).r(true);
+                                    o8 o8Var2 = wb6Var2.w1;
+                                    if (o8Var2 != null && o8Var2.isShowing()) {
+                                        wb6Var2.w1.d(true);
+                                        break;
+                                    }
+                                    break;
+                            }
+                        }
+                    });
+                    linearLayout.addView(textView3, eff.o(-2, 48));
+                }
+                if (!(hb4Var instanceof sp8) && !(hb4Var instanceof nf1)) {
+                    TextView textView4 = new TextView(wb6Var.getContext());
+                    f8c.X(textView4, i, wa6Var);
+                    textView4.setBackgroundDrawable(d7c.L0(false));
+                    textView4.setGravity(16);
+                    textView4.setEllipsize(truncateAt);
+                    textView4.setPadding(cn.M(14.0f), 0, cn.M(16.0f), 0);
+                    textView4.setTextSize(1, 14.0f);
+                    textView4.setTag(2);
+                    textView4.setText(uo6.M0(2131747236, null));
+                    textView4.setOnClickListener(new va6(wb6Var, (byte) 3));
+                    linearLayout.addView(textView4, eff.o(-2, 48));
+                }
+                wb6Var.x1.addView(linearLayout);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
+                layoutParams.width = -2;
+                layoutParams.height = -2;
+                linearLayout.setLayoutParams(layoutParams);
                 break;
         }
     }

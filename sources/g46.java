@@ -1,20 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class g46 {
-    public volatile boolean a;
-    public volatile int b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface g46 {
+    Object a(qd3 qd3Var);
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = xua.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
-    }
+    Object b(v13 v13Var);
+
+    Object c(a15 a15Var, v13 v13Var);
+
+    gv4 d();
+
+    Object e(o15 o15Var, v13 v13Var);
 }

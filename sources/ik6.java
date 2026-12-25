@@ -1,10 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class ik6 extends in0 {
-    @Override // lw6
-    public void a(lee leeVar) {
-        leeVar.k(this);
+public final class ik6 extends x1 {
+    public final gk6 a;
+    public boolean b;
+    public int c;
+
+    public ik6(gk6 gk6Var) {
+        this.a = gk6Var;
+    }
+
+    @Override // x1
+    public final boolean b(hn0 hn0Var) {
+        if (!(hn0Var instanceof nk6)) {
+            return false;
+        }
+        if (this.b && this.c == 1) {
+            this.b = false;
+        }
+        return true;
+    }
+
+    @Override // x1
+    public final hn0 e() {
+        return this.a;
+    }
+
+    @Override // x1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // x1
+    public final fp2 h(gw3 gw3Var) {
+        if (gw3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return fp2.a(gw3Var.b);
     }
 }

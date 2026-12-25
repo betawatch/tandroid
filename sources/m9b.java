@@ -1,81 +1,17 @@
 // default package
 
-import android.graphics.Color;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
 public final class m9b {
-    public final String a;
-    public final int b;
-    public final Integer c;
-    public final Integer d;
-    public final float e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final int j;
+    public final TL_stars.starGiftAttributeBackdrop a;
+    public final TL_stars.starGiftAttributePattern b;
+    public final TL_stars.starGiftAttributeModel c;
 
-    public m9b(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = num;
-        this.d = num2;
-        this.e = f;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
-        this.j = i2;
-    }
-
-    public static int a(String str) {
-        boolean z;
-        try {
-            int parseInt = Integer.parseInt(str.trim());
-            switch (parseInt) {
-                case 1:
-                case 2:
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                    z = true;
-                    break;
-                default:
-                    z = false;
-                    break;
-            }
-            if (z) {
-                return parseInt;
-            }
-        } catch (NumberFormatException unused) {
-        }
-        ds1.s("Ignoring unknown alignment: ", str, "SsaStyle");
-        return -1;
-    }
-
-    public static boolean b(String str) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            return parseInt == 1 || parseInt == -1;
-        } catch (NumberFormatException e) {
-            j3e.h("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
-            return false;
-        }
-    }
-
-    public static Integer c(String str) {
-        try {
-            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
-            alf.f(parseLong <= 4294967295L);
-            return Integer.valueOf(Color.argb(oef.b(((parseLong >> 24) & 255) ^ 255), oef.b(parseLong & 255), oef.b((parseLong >> 8) & 255), oef.b((parseLong >> 16) & 255)));
-        } catch (IllegalArgumentException e) {
-            j3e.h("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
-            return null;
-        }
+    public m9b(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributebackdrop;
+        this.b = stargiftattributepattern;
+        this.c = stargiftattributemodel;
     }
 }

@@ -5,12 +5,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class TLJsonParser {
     private final JSONObject jsonObject;
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public interface Deserializable {
         void deserializeFromJson(TLJsonParser tLJsonParser);
     }
@@ -19,11 +19,11 @@ public class TLJsonParser {
         this.jsonObject = jSONObject;
     }
 
-    private static <T extends Deserializable> T parse(TLJsonParser tLJsonParser, lyc lycVar) {
+    private static <T extends Deserializable> T parse(TLJsonParser tLJsonParser, dxc dxcVar) {
         try {
-            return (T) lycVar.a(tLJsonParser);
+            return (T) dxcVar.a(tLJsonParser);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
             return null;
         }
     }
@@ -32,7 +32,7 @@ public class TLJsonParser {
         try {
             return obj instanceof Boolean ? ((Boolean) obj).booleanValue() : obj instanceof String ? Boolean.parseBoolean((String) obj) : z;
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
             return z;
         }
     }
@@ -41,7 +41,7 @@ public class TLJsonParser {
         try {
             return obj instanceof Number ? ((Number) obj).intValue() : obj instanceof String ? Integer.parseInt((String) obj, 10) : i;
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
             return i;
         }
     }
@@ -50,7 +50,7 @@ public class TLJsonParser {
         try {
             return obj instanceof Number ? ((Number) obj).intValue() : obj instanceof String ? Long.parseLong((String) obj, 10) : j;
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
             return j;
         }
     }
@@ -71,10 +71,10 @@ public class TLJsonParser {
         return parseInt64(this.jsonObject.opt(str), i);
     }
 
-    public <T extends Deserializable> T readObject(String str, lyc lycVar) {
+    public <T extends Deserializable> T readObject(String str, dxc dxcVar) {
         JSONObject optJSONObject = this.jsonObject.optJSONObject(str);
         if (optJSONObject != null) {
-            return (T) parse(new TLJsonParser(optJSONObject), lycVar);
+            return (T) parse(new TLJsonParser(optJSONObject), dxcVar);
         }
         return null;
     }
@@ -83,23 +83,23 @@ public class TLJsonParser {
         return parseString(this.jsonObject.opt(str), str2);
     }
 
-    public <T extends Deserializable> ArrayList<T> readVector(String str, lyc lycVar) {
-        ze8 ze8Var = (ArrayList<T>) new ArrayList();
+    public <T extends Deserializable> ArrayList<T> readVector(String str, dxc dxcVar) {
+        zd8 zd8Var = (ArrayList<T>) new ArrayList();
         JSONArray optJSONArray = this.jsonObject.optJSONArray(str);
         if (optJSONArray != null) {
             int length = optJSONArray.length();
             for (int i = 0; i < length; i++) {
                 try {
-                    Deserializable parse = parse(new TLJsonParser(optJSONArray.getJSONObject(i)), lycVar);
+                    Deserializable parse = parse(new TLJsonParser(optJSONArray.getJSONObject(i)), dxcVar);
                     if (parse != null) {
-                        ze8Var.add(parse);
+                        zd8Var.add(parse);
                     }
                 } catch (JSONException e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                 }
             }
         }
-        return ze8Var;
+        return zd8Var;
     }
 
     public String readString(String str) {

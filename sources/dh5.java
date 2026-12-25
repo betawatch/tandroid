@@ -1,55 +1,51 @@
 // default package
 
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class dh5 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final boolean f;
+public final /* synthetic */ class dh5 implements r28 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public dh5(JSONObject jSONObject) {
-        String string = jSONObject.getString("address");
-        this.a = string;
-        if (string.contains(":") || !WalletEngine2.isValidAddress(string)) {
-            wo6.j("Expected a friendly destination address");
-            throw null;
+    public /* synthetic */ dh5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    @Override // r28
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
+        switch (b) {
+            case 0:
+                c cVar = (c) obj3;
+                ah5 ah5Var = (ah5) obj2;
+                Runnable[] runnableArr = (Runnable[]) obj;
+                if (((int[]) obj4)[0] == 2 && cVar.C() >= ah5Var.c) {
+                    runnableArr[0].run();
+                    break;
+                }
+                break;
+            default:
+                v28 v28Var = (v28) obj3;
+                r28[] r28VarArr = (r28[]) obj2;
+                Runnable runnable = (Runnable) obj;
+                if (((hf5) obj4).d() != null) {
+                    v28Var.n(r28VarArr[0], v28.k4);
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        this.f = (Base64.decode(string.replace('-', '+').replace('_', '/'), 2)[0] & Byte.MAX_VALUE) == 17;
-        Object obj = jSONObject.get("amount");
-        if (obj instanceof String) {
-            String str = (String) obj;
-            if (str.matches("[0-9]+")) {
-                long parseLong = Long.parseLong(str);
-                this.e = parseLong;
-                if (jSONObject.has("extra_currency") && jSONObject.getJSONObject("extra_currency").length() != 0) {
-                    wo6.j("Extra currencies are not supported");
-                    throw null;
-                }
-                if (parseLong < 0) {
-                    wo6.j("Transfer amount must not be negative");
-                    throw null;
-                }
-                String string2 = jSONObject.has("payload") ? jSONObject.getString("payload") : null;
-                this.b = string2;
-                String string3 = jSONObject.has("stateInit") ? jSONObject.getString("stateInit") : null;
-                this.c = string3;
-                if ((string2 == null || WalletEngine2.isValidCellBoc(string2)) && (string3 == null || WalletEngine2.isValidCellBoc(string3))) {
-                    this.d = WalletEngine2.textCommentFromBody(string2);
-                    return;
-                } else {
-                    wo6.j("Invalid transaction cell");
-                    throw null;
-                }
-            }
-        }
-        wo6.j("Invalid transfer amount");
-        throw null;
     }
 }

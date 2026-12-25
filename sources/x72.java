@@ -1,52 +1,34 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.PopupNotificationActivity;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x72 implements View.OnTouchListener {
+public final /* synthetic */ class x72 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ f82 b;
+    public final /* synthetic */ ew5 c;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 17:
-                int i = PopupNotificationActivity.f0;
+    public /* synthetic */ x72(f82 f82Var, ew5 ew5Var, byte b) {
+        this.a = b;
+        this.b = f82Var;
+        this.c = ew5Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ew5 ew5Var = this.c;
+        f82 f82Var = this.b;
+        switch (b) {
             case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-                return true;
+                try {
+                    ((pq2) ew5Var).x();
+                } catch (Exception unused) {
+                }
+                cn.g3(new x72(f82Var, ew5Var, (byte) 1));
+                break;
             default:
-                int i2 = UndoView.m0;
-            case 18:
-            case 19:
-            case 20:
-            case 21:
-            case 22:
-            case 23:
-            case 24:
-            case 25:
-            case 26:
-            case 27:
-            case 28:
-                return true;
+                f82Var.i0(ew5Var);
+                break;
         }
     }
 }

@@ -1,44 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class e9g {
-    public final v5g a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public e9g(v5g v5gVar, String str, Object[] objArr) {
-        this.a = v5gVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
-            }
-        }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class e9g extends c4 {
+    public static final Parcelable.Creator<e9g> CREATOR = new jwd((byte) 6);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+
+    public e9g(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return (i & 4) == 4 ? 3 : 2;
+        if (!(obj instanceof e9g)) {
+            return false;
+        }
+        e9g e9gVar = (e9g) obj;
+        return this.a == e9gVar.a && this.b == e9gVar.b && this.c == e9gVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

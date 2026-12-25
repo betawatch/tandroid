@@ -1,8 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class o92 {
-    public int[] a;
-    public float[] b;
+public final /* synthetic */ class o92 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s92 b;
+
+    public /* synthetic */ o92(s92 s92Var, byte b) {
+        this.a = b;
+        this.b = s92Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        s92 s92Var = this.b;
+        switch (b) {
+            case 0:
+                s92Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s92Var.invalidate();
+                break;
+            default:
+                s92Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s92Var.invalidate();
+                break;
+        }
+    }
 }

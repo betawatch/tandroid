@@ -10,11 +10,11 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class pn extends Drawable implements zn {
     public boolean H;
-    public ojb I;
+    public pib I;
     public Integer J;
     public int K;
     public PorterDuffColorFilter L;
@@ -29,7 +29,7 @@ public class pn extends Drawable implements zn {
     public final io e;
     public final Drawable[] f;
     public View h;
-    public xja n;
+    public xia n;
     public final boolean r;
     public final int s;
     public int w;
@@ -40,13 +40,13 @@ public class pn extends Drawable implements zn {
     public pn(int i, int i2, View view, boolean z) {
         this.a = false;
         this.c = new OvershootInterpolator(2.0f);
-        m93 m93Var = m93.g;
-        io ioVar = new io(300L, (View) null, m93Var);
+        k93 k93Var = k93.g;
+        io ioVar = new io(300L, (View) null, k93Var);
         this.d = ioVar;
-        io ioVar2 = new io(300L, (View) null, m93Var);
+        io ioVar2 = new io(300L, (View) null, k93Var);
         this.e = ioVar2;
         this.f = new Drawable[2];
-        this.w = j38.d4;
+        this.w = v28.d4;
         this.O = new Rect();
         this.P = new b1(this, (byte) 19);
         ioVar.a = view;
@@ -106,16 +106,16 @@ public class pn extends Drawable implements zn {
         float e = this.e.e(this.H);
         b1 b1Var = this.P;
         if (e > 0.0f) {
-            ojb ojbVar = this.I;
-            ojbVar.c.set(rect);
-            ojbVar.e();
+            pib pibVar = this.I;
+            pibVar.c.set(rect);
+            pibVar.e();
             this.I.d();
-            ojb ojbVar2 = this.I;
+            pib pibVar2 = this.I;
             Integer num = this.J;
-            ojbVar2.a(canvas, l8c.q1(e, num == null ? -1 : num.intValue()));
-            zl2.e().a(15, b1Var);
+            pibVar2.a(canvas, d7c.q1(e, num == null ? -1 : num.intValue()));
+            xl2.e().a(15, b1Var);
         } else {
-            zl2.e().h(b1Var);
+            xl2.e().h(b1Var);
         }
         Drawable[] drawableArr = this.f;
         Drawable drawable = drawableArr[1];
@@ -269,7 +269,7 @@ public class pn extends Drawable implements zn {
             drawableArr[1] = drawableArr[0];
             if (document != null) {
                 Integer num = this.y;
-                rn l = rn.l(num != null ? num.intValue() : hwc.w0, i, document);
+                rn l = rn.l(num != null ? num.intValue() : yuc.w0, i, document);
                 drawableArr[0] = l;
                 if (this.x) {
                     l.a(this);
@@ -285,7 +285,7 @@ public class pn extends Drawable implements zn {
             }
             if (document != null) {
                 Integer num2 = this.y;
-                drawableArr[0] = rn.l(num2 != null ? num2.intValue() : hwc.w0, i, document);
+                drawableArr[0] = rn.l(num2 != null ? num2.intValue() : yuc.w0, i, document);
             } else {
                 drawableArr[0] = null;
             }
@@ -314,9 +314,9 @@ public class pn extends Drawable implements zn {
                 this.h.invalidate();
             }
         }
-        xja xjaVar = this.n;
-        if (xjaVar != null) {
-            xjaVar.invalidate();
+        xia xiaVar = this.n;
+        if (xiaVar != null) {
+            xiaVar.invalidate();
         }
         invalidateSelf();
     }
@@ -340,7 +340,7 @@ public class pn extends Drawable implements zn {
             }
             drawableArr[1] = drawableArr[0];
             Integer num = this.y;
-            rn m = rn.m(num != null ? num.intValue() : hwc.w0, j, null, b);
+            rn m = rn.m(num != null ? num.intValue() : yuc.w0, j, null, b);
             drawableArr[0] = m;
             if (this.x) {
                 m.a(this);
@@ -352,7 +352,7 @@ public class pn extends Drawable implements zn {
                 b();
             }
             Integer num2 = this.y;
-            drawableArr[0] = rn.m(num2 != null ? num2.intValue() : hwc.w0, j, null, b);
+            drawableArr[0] = rn.m(num2 != null ? num2.intValue() : yuc.w0, j, null, b);
             if (z2) {
                 a();
             }
@@ -401,19 +401,19 @@ public class pn extends Drawable implements zn {
         }
         if (z2) {
             if (this.I == null) {
-                this.I = new ojb(1, 8);
+                this.I = new pib(1, 8);
             }
             this.H = z;
             invalidate();
             return;
         }
         this.H = z;
-        ojb ojbVar = this.I;
+        pib pibVar = this.I;
         if (z) {
-            if (ojbVar == null) {
-                this.I = new ojb(1, 8);
+            if (pibVar == null) {
+                this.I = new pib(1, 8);
             }
-        } else if (ojbVar != null) {
+        } else if (pibVar != null) {
             this.I = null;
         }
         this.e.g(z, true);

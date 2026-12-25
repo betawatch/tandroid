@@ -1,42 +1,43 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lq6 implements oy2 {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lq6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sq6 b;
+    public final /* synthetic */ pq6 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ lq6(sq6 sq6Var, byte b) {
+    public /* synthetic */ lq6(pq6 pq6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = sq6Var;
+        this.b = pq6Var;
+        this.c = arrayList;
     }
 
-    @Override // oy2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        sq6 sq6Var = this.b;
+        ArrayList arrayList = this.c;
+        pq6 pq6Var = this.b;
         switch (b) {
             case 0:
-                sq6Var.m((Location) obj);
+                ArrayList arrayList2 = pq6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    oq6 oq6Var = (oq6) arrayList2.get(i);
+                    pq6Var.a.k(oq6Var.a, oq6Var);
+                }
+                cn.g3(new lq6(pq6Var, arrayList, (byte) 1));
                 break;
             default:
-                Integer num = (Integer) obj;
-                sq6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.b(new gwc((byte) 25, sq6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.b(new mq6(sq6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.b(new jq6(sq6Var, (byte) 3));
-                    break;
+                pq6Var.M.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    oq6 oq6Var2 = (oq6) arrayList.get(i2);
+                    pq6Var.N.k(oq6Var2.a, oq6Var2);
                 }
+                pq6.q();
+                v28.e().k(v28.M4, new Object[0]);
                 break;
         }
     }

@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class wd4 implements kd7 {
-    public final Object a;
-    public final mz6 b;
-    public wcc c;
+public final /* synthetic */ class wd4 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a0c b;
 
-    public wd4(Object obj, mz6 mz6Var) {
-        this.a = obj;
-        this.b = mz6Var;
-        this.c = mz6Var.o;
+    public /* synthetic */ wd4(a0c a0cVar, byte b) {
+        this.a = b;
+        this.b = a0cVar;
     }
 
-    @Override // kd7
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override // kd7
-    public final wcc b() {
-        return this.c;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.f(runnable);
     }
 }

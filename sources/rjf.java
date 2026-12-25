@@ -1,64 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class rjf extends sue {
-    private static final rjf zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
-
-    static {
-        rjf rjfVar = new rjf();
-        zzb = rjfVar;
-        sue.k(rjf.class, rjfVar);
-    }
-
-    public static /* synthetic */ void n(rjf rjfVar, boolean z) {
-        rjfVar.zzd |= 8;
-        rjfVar.zzh = z;
-    }
-
-    public static /* synthetic */ void o(rjf rjfVar) {
-        rjfVar.zzd |= 16;
-        rjfVar.zzi = 0;
-    }
-
-    public static /* synthetic */ void p(rjf rjfVar, long j) {
-        rjfVar.zzd |= 4;
-        rjfVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(rjf rjfVar) {
-        rjfVar.zzd |= 2;
-        rjfVar.zzf = true;
-    }
-
-    public static jjf r() {
-        return (jjf) zzb.f();
-    }
-
-    @Override // sue
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class rjf {
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
         }
-        if (i2 == 2) {
-            return new j3f(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        to6.k(str);
+    }
+
+    public static void b(boolean z) {
+        if (z) {
+            return;
         }
-        if (i2 == 3) {
-            return new rjf();
+        qe8.d();
+    }
+
+    public static void c(boolean z, String str, Object... objArr) {
+        if (!z) {
+            throw new IllegalArgumentException(String.format(str, objArr));
         }
-        if (i2 == 4) {
-            return new jjf(zzb);
+    }
+
+    public static void d(Handler handler) {
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != handler.getLooper()) {
+            String name = myLooper != null ? myLooper.getThread().getName() : "null current looper";
+            String name2 = handler.getLooper().getThread().getName();
+            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + String.valueOf(name2).length() + 35 + 1);
+            jz6.w(sb, "Must be called on ", name2, " thread, but got ", name);
+            qac.i(sb, ".");
         }
-        if (i2 == 5) {
-            return zzb;
+    }
+
+    public static void e(String str) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            return;
         }
-        throw null;
+        qac.g(str);
+    }
+
+    public static void f(String str) {
+        if (TextUtils.isEmpty(str)) {
+            to6.k("Given String is empty or null");
+        }
+    }
+
+    public static void g(String str, String str2) {
+        if (TextUtils.isEmpty(str)) {
+            to6.k(str2);
+        }
+    }
+
+    public static void h(Object obj) {
+        if (obj != null) {
+            return;
+        }
+        pod.j("null reference");
+    }
+
+    public static void i(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        pod.j(str);
+    }
+
+    public static void j(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        qac.g(str);
+    }
+
+    public static void k(boolean z) {
+        if (z) {
+            return;
+        }
+        qac.e();
     }
 }

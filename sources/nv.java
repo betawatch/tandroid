@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nv implements RequestDelegate {
     public final /* synthetic */ byte a = 1;
@@ -18,8 +18,8 @@ public final /* synthetic */ class nv implements RequestDelegate {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public /* synthetic */ nv(l31 l31Var, ef[] efVarArr, int i, Uri uri, Context context, boolean z) {
-        this.d = l31Var;
+    public /* synthetic */ nv(j31 j31Var, ef[] efVarArr, int i, Uri uri, Context context, boolean z) {
+        this.d = j31Var;
         this.e = efVarArr;
         this.b = i;
         this.f = uri;
@@ -36,19 +36,19 @@ public final /* synthetic */ class nv implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                cn.g3(new fv((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (fi7) obj2, this.c, (String) obj));
+                cn.g3(new fv((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (qh7) obj2, this.c, (String) obj));
                 break;
             default:
-                cn.g3(new fv((l31) obj4, (ef[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
+                cn.g3(new fv((j31) obj4, (ef[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
                 break;
         }
     }
 
-    public /* synthetic */ nv(o oVar, int i, TLRPC.WebPage webPage, fi7 fi7Var, boolean z, String str) {
+    public /* synthetic */ nv(o oVar, int i, TLRPC.WebPage webPage, qh7 qh7Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = fi7Var;
+        this.f = qh7Var;
         this.c = z;
         this.g = str;
     }

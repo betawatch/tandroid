@@ -1,55 +1,12 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class mo9 implements Runnable {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ no9 e;
-
-    public mo9(no9 no9Var, View view, int i, float f, float f2) {
-        this.e = no9Var;
-        this.a = view;
-        this.b = i;
-        this.c = f;
-        this.d = f2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        h76 h76Var = this.e.b;
-        uo9 uo9Var = (uo9) h76Var.b;
-        if (this == uo9Var.U1) {
-            uo9Var.U1 = null;
-        }
-        View view = this.a;
-        if (view != null) {
-            uo9Var.s1(view, 0.0f, 0.0f, false);
-            if (((uo9) h76Var.b).T1) {
-                return;
-            }
-            try {
-                view.playSoundEffect(0);
-            } catch (Exception unused) {
-            }
-            view.sendAccessibilityEvent(1);
-            int i = this.b;
-            if (i != -1) {
-                uo9 uo9Var2 = (uo9) h76Var.b;
-                io9 io9Var = uo9Var2.X0;
-                if (io9Var != null) {
-                    io9Var.d(i, view);
-                    return;
-                }
-                jo9 jo9Var = uo9Var2.Y0;
-                if (jo9Var != null) {
-                    jo9Var.f(this.c - view.getX(), this.d - view.getY(), i, view);
-                }
-            }
-        }
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class mo9 {
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

@@ -1,22 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum tte implements pgf {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class tte implements vu9 {
+    public final Status a;
+    public final int b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    tte(int i) {
-        this.a = i;
+    public tte(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + tte.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // vu9
+    public final Status a() {
+        return this.a;
     }
 }

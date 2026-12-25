@@ -1,259 +1,240 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.ClipboardManager;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class byc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class byc {
+    public static final Matrix p = new Matrix();
+    private final Path a;
+    private final Path b;
+    public final Matrix c;
+    public Paint d;
+    public Paint e;
+    public PathMeasure f;
+    public final yxc g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public String m;
+    public Boolean n;
+    public final ru o;
 
-    public /* synthetic */ byc(int i, kyc[] kycVarArr) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = kycVarArr;
+    public byc(byc bycVar) {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = v28.d4;
+        this.m = null;
+        this.n = null;
+        ru ruVar = new ru(0);
+        this.o = ruVar;
+        this.g = new yxc(bycVar.g, ruVar);
+        this.a = new Path(bycVar.a);
+        this.b = new Path(bycVar.b);
+        this.h = bycVar.h;
+        this.i = bycVar.i;
+        this.j = bycVar.j;
+        this.k = bycVar.k;
+        this.l = bycVar.l;
+        this.m = bycVar.m;
+        String str = bycVar.m;
+        if (str != null) {
+            ruVar.put(str, this);
+        }
+        this.n = bycVar.n;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        hbd hbdVar;
-        CharSequence text;
-        byte b = this.a;
-        Object[] objArr = 0;
-        byte b2 = 1;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                Utilities.u(i + 1, (kyc[]) obj);
-                break;
-            case 1:
-                ((y5d) obj).w.E0(i);
-                break;
-            case 2:
-                r7d r7dVar = (r7d) obj;
-                r7dVar.J.setSignalBarCount(i);
-                gad gadVar = r7dVar.w;
-                if (i <= 1) {
-                    if (gadVar.c0 != 3) {
-                        gadVar.c0 = 3;
-                        ValueAnimator ofInt = ValueAnimator.ofInt(gadVar.L, j38.d4);
-                        gadVar.S = ofInt;
-                        ofInt.addUpdateListener(new ead(gadVar, (byte) 2));
-                        gadVar.S.setDuration(500L);
-                        gadVar.S.start();
+    public final void a(yxc yxcVar, Matrix matrix, Canvas canvas, int i, int i2) {
+        int i3;
+        int i4;
+        Matrix matrix2 = yxcVar.a;
+        ArrayList arrayList = yxcVar.b;
+        matrix2.set(matrix);
+        Matrix matrix3 = yxcVar.a;
+        matrix3.preConcat(yxcVar.j);
+        canvas.save();
+        char c = 0;
+        int i5 = 0;
+        while (i5 < arrayList.size()) {
+            zxc zxcVar = (zxc) arrayList.get(i5);
+            if (zxcVar instanceof yxc) {
+                a((yxc) zxcVar, matrix3, canvas, i, i2);
+            } else if (zxcVar instanceof ayc) {
+                ayc aycVar = (ayc) zxcVar;
+                float f = i / this.j;
+                float f2 = i2 / this.k;
+                float min = Math.min(f, f2);
+                Matrix matrix4 = this.c;
+                matrix4.set(matrix3);
+                matrix4.postScale(f, f2);
+                float[] fArr = {0.0f, 1.0f, 1.0f, 0.0f};
+                matrix3.mapVectors(fArr);
+                float hypot = (float) Math.hypot(fArr[c], fArr[1]);
+                boolean z = c;
+                i3 = i5;
+                float hypot2 = (float) Math.hypot(fArr[2], fArr[3]);
+                float f3 = (fArr[z ? 1 : 0] * fArr[3]) - (fArr[1] * fArr[2]);
+                float max = Math.max(hypot, hypot2);
+                float abs = max > 0.0f ? Math.abs(f3) / max : 0.0f;
+                if (abs != 0.0f) {
+                    Path path = this.a;
+                    path.reset();
+                    mh8[] mh8VarArr = aycVar.a;
+                    if (mh8VarArr != null) {
+                        xif.f(mh8VarArr, path);
                     }
-                    r7dVar.J.c(true);
-                    break;
-                } else {
-                    if (gadVar.c0 != 2) {
-                        gadVar.c0 = 2;
-                        gadVar.c();
-                        ValueAnimator valueAnimator = gadVar.S;
-                        if (valueAnimator != null) {
-                            valueAnimator.removeAllUpdateListeners();
-                            gadVar.S.cancel();
-                        }
-                        ValueAnimator ofInt2 = ValueAnimator.ofInt(gadVar.L, 0);
-                        gadVar.S = ofInt2;
-                        ofInt2.addUpdateListener(new ead(gadVar, (byte) 0));
-                        gadVar.S.setDuration(500L);
-                        gadVar.S.start();
-                    }
-                    r7dVar.J.c(false);
-                    break;
-                }
-            case 3:
-                hbd hbdVar2 = (hbd) obj;
-                ebd ebdVar = hbdVar2.a;
-                if (hbdVar2.v0) {
-                    if (i == 0) {
-                        String trim = ebdVar.n.trim();
-                        if (!trim.isEmpty()) {
-                            tk4.b("VoiceLive: Edit: " + trim.length() + " chars → field");
-                            c cVar = ebdVar.b;
-                            ebdVar.j("edit", true);
-                            ChatActivityEnterView chatActivityEnterView = cVar.a;
-                            float f = ChatActivityEnterView.s9;
-                            chatActivityEnterView.p3(trim, null);
-                            break;
-                        }
-                    } else if (i == 1) {
-                        String trim2 = ebdVar.n.trim();
-                        if (!trim2.isEmpty()) {
-                            tk4.b("VoiceLive: Send: " + trim2.length() + " chars as text");
-                            c cVar2 = ebdVar.b;
-                            ebdVar.j("send", true);
-                            ChatActivityEnterView chatActivityEnterView2 = cVar2.a;
-                            float f2 = ChatActivityEnterView.s9;
-                            chatActivityEnterView2.p3(trim2, new my1(chatActivityEnterView2, (byte) 24));
-                            break;
-                        }
-                    } else if (i != 3) {
-                        if (i != 4) {
-                            if (i == 5) {
-                                c cVar3 = ebdVar.b;
-                                if (ebdVar.c == 2) {
-                                    cVar3.e();
-                                    yx1 yx1Var = cVar3.a.H3;
-                                    if (yx1Var != null) {
-                                        yx1Var.presentFragment(new g8b());
-                                        break;
-                                    }
-                                }
+                    Path path2 = this.a;
+                    this.b.reset();
+                    if (aycVar instanceof wxc) {
+                        this.b.setFillType(aycVar.c == 0 ? Path.FillType.WINDING : Path.FillType.EVEN_ODD);
+                        this.b.addPath(path2, matrix4);
+                        canvas.clipPath(this.b);
+                    } else {
+                        xxc xxcVar = (xxc) aycVar;
+                        float f4 = xxcVar.i;
+                        if (f4 != 0.0f || xxcVar.j != 1.0f) {
+                            float f5 = xxcVar.k;
+                            float f6 = (f4 + f5) % 1.0f;
+                            float f7 = (xxcVar.j + f5) % 1.0f;
+                            PathMeasure pathMeasure = this.f;
+                            PathMeasure pathMeasure2 = pathMeasure;
+                            if (pathMeasure == null) {
+                                PathMeasure pathMeasure3 = new PathMeasure();
+                                this.f = pathMeasure3;
+                                pathMeasure2 = pathMeasure3;
+                            }
+                            pathMeasure2.setPath(this.a, z);
+                            float length = this.f.getLength();
+                            float f8 = f6 * length;
+                            float f9 = f7 * length;
+                            path2.reset();
+                            PathMeasure pathMeasure4 = this.f;
+                            if (f8 > f9) {
+                                pathMeasure4.getSegment(f8, length, path2, true);
+                                this.f.getSegment(0.0f, f9, path2, true);
                             } else {
-                                RectF rectF = hbdVar2.l1;
-                                float f3 = rectF.left;
-                                float f4 = rectF.top;
-                                float f5 = hbdVar2.p1;
-                                new RectF(f3, f4 + f5, rectF.right, rectF.bottom + f5);
-                                if (!ebdVar.n.trim().isEmpty() && (hbdVar = ebdVar.h) != null) {
-                                    c cVar4 = ebdVar.b;
-                                    xad xadVar = new xad(ebdVar, b2);
-                                    ChatActivityEnterView chatActivityEnterView3 = cVar4.a;
-                                    if (chatActivityEnterView3.H3 != null) {
-                                        RectF rectF2 = new RectF();
-                                        hbdVar.l(rectF2);
-                                        fbd fbdVar = new fbd(hbdVar, hbdVar.getContext(), b2);
-                                        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams((int) rectF2.width(), (int) rectF2.height());
-                                        layoutParams.gravity = 51;
-                                        layoutParams.leftMargin = (int) (rectF2.left + hbdVar.getLeft());
-                                        layoutParams.topMargin = (int) (rectF2.top + hbdVar.getTop());
-                                        fbdVar.setAlpha(0.0f);
-                                        chatActivityEnterView3.e2.addView(fbdVar, layoutParams);
-                                        fbdVar.post(new fo7((Object) cVar4, (Object) fbdVar, (Object) new n4a((Object) hbdVar, (byte) 20), (Object) xadVar, (Object) hbdVar, (byte) 21));
-                                        break;
-                                    }
-                                }
+                                pathMeasure4.getSegment(f8, f9, path2, true);
                             }
-                        } else if (ebdVar.h != null && ebdVar.c == 2) {
-                            String[] c0 = DictationAsr.c0();
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(xo6.M0(2131744786, null));
-                            boolean M = DictationAsr.M();
-                            int i2 = M ? 0 : -1;
-                            for (int i3 = 0; i3 < c0.length; i3++) {
-                                arrayList.add(ut3.t(c0[i3]));
-                                if (!M && i2 < 0 && DictationAsr.Q(c0[i3])) {
-                                    i2 = i3 + 1;
-                                }
-                            }
-                            yad yadVar = new yad(ebdVar, c0, b2);
-                            c cVar5 = ebdVar.b;
-                            hbd hbdVar3 = ebdVar.h;
-                            ArrayList z = ebd.z(c0, M, yadVar);
-                            ChatActivityEnterView chatActivityEnterView4 = cVar5.a;
-                            if (chatActivityEnterView4.H3 != null) {
-                                RectF rectF3 = new RectF();
-                                rectF3.set(hbdVar3.W);
-                                if (!rectF3.isEmpty()) {
-                                    fbd fbdVar2 = new fbd(hbdVar3, hbdVar3.getContext(), objArr == true ? 1 : 0);
-                                    FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams((int) rectF3.width(), (int) rectF3.height());
-                                    layoutParams2.gravity = 51;
-                                    layoutParams2.leftMargin = (int) (rectF3.left + hbdVar3.getLeft());
-                                    layoutParams2.topMargin = (int) (rectF3.top + hbdVar3.getTop());
-                                    fbdVar2.setAlpha(0.0f);
-                                    chatActivityEnterView4.e2.addView(fbdVar2, layoutParams2);
-                                    fbdVar2.post(new rv(cVar5, fbdVar2, new qb5(hbdVar3), arrayList, z, i2, yadVar));
-                                    break;
-                                }
-                            }
+                            path2.rLineTo(0.0f, 0.0f);
                         }
-                    } else if (ebdVar.c == 3 && ebdVar.h != null && ebdVar.N != null) {
-                        tk4.b("VoiceLive: review: back to the text before the style");
-                        ebdVar.n = ebdVar.N;
-                        ebdVar.N = null;
-                        ebdVar.h.setStyleIcon(null);
-                        ebdVar.h.setStyleLabel(null);
-                        ebdVar.h.r(ebdVar.n);
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                ked kedVar = (ked) obj;
-                cn.g3(new fec((Object) kedVar, i, (Object) ked.k(kedVar.R, i), (byte) 7));
-                break;
-            case 5:
-                ofd ofdVar = (ofd) obj;
-                if (ofdVar.r && !ofdVar.y && i == ofdVar.o0) {
-                    ofdVar.postDelayed(ofdVar.p0, 500L);
-                    break;
-                }
-                break;
-            case 6:
-                pgd pgdVar = (pgd) obj;
-                ArrayList arrayList2 = pgdVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) pgdVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i4 = 0; i < arrayList2.size() && i4 < split.length; i4++) {
-                            ((wid) arrayList2.get(i)).setText(split[i4]);
-                            i++;
+                        this.b.addPath(path2, matrix4);
+                        lr lrVar = xxcVar.f;
+                        if (((Shader) lrVar.c) == null && lrVar.b == 0) {
+                            i4 = 16777215;
+                        } else {
+                            if (this.e == null) {
+                                Paint paint = new Paint(1);
+                                this.e = paint;
+                                paint.setStyle(Paint.Style.FILL);
+                            }
+                            Paint paint2 = this.e;
+                            Shader shader = (Shader) lrVar.c;
+                            if (shader != null) {
+                                shader.setLocalMatrix(matrix4);
+                                paint2.setShader(shader);
+                                paint2.setAlpha(Math.round(xxcVar.h * 255.0f));
+                                i4 = 16777215;
+                            } else {
+                                paint2.setShader(null);
+                                paint2.setAlpha(v28.d4);
+                                int i6 = lrVar.b;
+                                float f10 = xxcVar.h;
+                                PorterDuff.Mode mode = eyc.w;
+                                i4 = 16777215;
+                                paint2.setColor((i6 & 16777215) | (((int) (Color.alpha(i6) * f10)) << 24));
+                            }
+                            paint2.setColorFilter(null);
+                            this.b.setFillType(xxcVar.c == 0 ? Path.FillType.WINDING : Path.FillType.EVEN_ODD);
+                            canvas.drawPath(this.b, paint2);
                         }
-                        pgdVar.k0();
-                        break;
+                        lr lrVar2 = xxcVar.d;
+                        if (((Shader) lrVar2.c) != null || lrVar2.b != 0) {
+                            if (this.d == null) {
+                                Paint paint3 = new Paint(1);
+                                this.d = paint3;
+                                paint3.setStyle(Paint.Style.STROKE);
+                            }
+                            Paint paint4 = this.d;
+                            Paint.Join join = xxcVar.m;
+                            if (join != null) {
+                                paint4.setStrokeJoin(join);
+                            }
+                            Paint.Cap cap = xxcVar.l;
+                            if (cap != null) {
+                                paint4.setStrokeCap(cap);
+                            }
+                            paint4.setStrokeMiter(xxcVar.n);
+                            Shader shader2 = (Shader) lrVar2.c;
+                            if (shader2 != null) {
+                                shader2.setLocalMatrix(matrix4);
+                                paint4.setShader(shader2);
+                                paint4.setAlpha(Math.round(xxcVar.g * 255.0f));
+                            } else {
+                                paint4.setShader(null);
+                                paint4.setAlpha(v28.d4);
+                                int i7 = lrVar2.b;
+                                float f11 = xxcVar.g;
+                                PorterDuff.Mode mode2 = eyc.w;
+                                paint4.setColor((i7 & i4) | (((int) (Color.alpha(i7) * f11)) << 24));
+                            }
+                            paint4.setColorFilter(null);
+                            paint4.setStrokeWidth(xxcVar.e * min * abs);
+                            canvas.drawPath(this.b, paint4);
+                        }
                     }
-                } catch (Exception unused) {
-                    return;
                 }
-                break;
-            case 7:
-                cid cidVar = (cid) obj;
-                if (!cidVar.r && i == cidVar.N) {
-                    cidVar.P = false;
-                    cidVar.a.j3.O(true);
-                    break;
-                }
-                break;
-            case 8:
-                kmd kmdVar = (kmd) obj;
-                m2d m2dVar = kmdVar.a;
-                if (i == -1) {
-                    if (m2dVar.c0()) {
-                        m2dVar.f0();
-                        kmdVar.n();
-                    }
-                    kmdVar.N = false;
-                    break;
-                } else if (i == 1) {
-                    if (kmdVar.O) {
-                        kmdVar.O = false;
-                        m2dVar.g0();
-                        break;
-                    }
-                } else if (i != -3 && i == -2 && m2dVar.c0()) {
-                    kmdVar.O = true;
-                    m2dVar.f0();
-                    kmdVar.n();
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ((z) obj).h(i);
-                    break;
-                } catch (Exception unused2) {
-                    return;
-                }
+                i5 = i3 + 1;
+                c = 0;
+            }
+            i3 = i5;
+            i5 = i3 + 1;
+            c = 0;
         }
+        canvas.restore();
     }
 
-    public /* synthetic */ byc(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public float getAlpha() {
+        return getRootAlpha() / 255.0f;
+    }
+
+    public int getRootAlpha() {
+        return this.l;
+    }
+
+    public void setAlpha(float f) {
+        setRootAlpha((int) (f * 255.0f));
+    }
+
+    public void setRootAlpha(int i) {
+        this.l = i;
+    }
+
+    public byc() {
+        this.c = new Matrix();
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = 0.0f;
+        this.l = v28.d4;
+        this.m = null;
+        this.n = null;
+        this.o = new ru(0);
+        this.g = new yxc();
+        this.a = new Path();
+        this.b = new Path();
     }
 }

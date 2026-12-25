@@ -1,86 +1,57 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s18 implements RequestDelegate {
+public final /* synthetic */ class s18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ kyc c;
+    public final /* synthetic */ u18 b;
 
-    public /* synthetic */ s18(int i, kyc kycVar, byte b) {
+    public /* synthetic */ s18(u18 u18Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = kycVar;
+        this.b = u18Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final kyc kycVar = this.c;
-        final int i = this.b;
+        byte b2 = 0;
+        u18 u18Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                cn.g3(new Runnable() { // from class: t18
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        kyc kycVar2 = kycVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? u18.p((TL_feed.FeedMessages) tLObject2) : null;
-                                u18.a(i2, p);
-                                kycVar2.a(Boolean.valueOf(p != null));
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    u18.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (kycVar2 != null) {
-                                    kycVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                u18Var.f = null;
+                Utilities.e.b(new t18(u18Var, new ArrayList(u18Var.b.entrySet()), b2));
                 break;
             default:
-                final byte b3 = 1;
-                cn.g3(new Runnable() { // from class: t18
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        kyc kycVar2 = kycVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? u18.p((TL_feed.FeedMessages) tLObject2) : null;
-                                u18.a(i2, p);
-                                kycVar2.a(Boolean.valueOf(p != null));
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    u18.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (kycVar2 != null) {
-                                    kycVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                byte b3 = 1;
+                try {
+                    File a = u18Var.a();
+                    if (a.exists()) {
+                        SerializedData serializedData = new SerializedData(a);
+                        int readInt32 = serializedData.readInt32(false) == 1 ? serializedData.readInt32(false) : 0;
+                        for (int i = 0; i < readInt32; i++) {
+                            String readString = serializedData.readString(false);
+                            v18 v18Var = new v18();
+                            v18Var.a = serializedData.readString(false);
+                            TLRPC.TL_textWithEntities TLdeserialize = TLRPC.TL_textWithEntities.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                            v18Var.b = TLdeserialize;
+                            if (readString != null && TLdeserialize != null) {
+                                linkedHashMap.put(readString, v18Var);
+                            }
                         }
+                        serializedData.cleanup();
                     }
-                });
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                }
+                cn.g3(new t18(u18Var, linkedHashMap, b3));
                 break;
         }
     }

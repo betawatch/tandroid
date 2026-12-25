@@ -1,65 +1,30 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fk2 implements jk2 {
-    public final /* synthetic */ qk2 a;
+public final class fk2 implements uo5 {
+    public final /* synthetic */ ap5 a;
+    public final /* synthetic */ ok2 b;
 
-    public fk2(qk2 qk2Var) {
-        this.a = qk2Var;
+    public fk2(ok2 ok2Var, ap5 ap5Var) {
+        this.b = ok2Var;
+        this.a = ap5Var;
     }
 
-    @Override // jk2
-    public final void c(long j, TLObject tLObject) {
-        qk2 qk2Var = this.a;
-        mv6 mv6Var = qk2Var.N;
-        ArrayList arrayList = qk2Var.I;
-        if (mv6Var.f(j) == null) {
-            kk2 I0 = qk2Var.I0();
-            arrayList.add(tLObject);
-            qk2Var.N.k(j, tLObject);
-            Collections.sort(arrayList, new wj2(qk2Var, qk2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            qk2Var.L0(I0);
+    @Override // uo5
+    public final void e(TLRPC.User user) {
+        this.b.F0(user.id, null, null, null, "", true, 0, false);
+    }
+
+    @Override // uo5
+    public final void f(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
-    }
-
-    @Override // jk2
-    public final void d(long j) {
-        qk2 qk2Var = this.a;
-        mv6 mv6Var = qk2Var.N;
-        ArrayList arrayList = qk2Var.I;
-        if (mv6Var.f(j) == null) {
-            kk2 I0 = qk2Var.I0();
-            TLRPC.TL_channelParticipantBanned tL_channelParticipantBanned = new TLRPC.TL_channelParticipantBanned();
-            if (j > 0) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_channelParticipantBanned.peer = tL_peerUser;
-                tL_peerUser.user_id = j;
-            } else {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                tL_channelParticipantBanned.peer = tL_peerChannel;
-                tL_peerChannel.channel_id = -j;
-            }
-            tL_channelParticipantBanned.date = qk2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantBanned.kicked_by = hwc.h(qk2Var.getAccountInstance().a).n;
-            qk2Var.r.kicked_count++;
-            arrayList.add(tL_channelParticipantBanned);
-            qk2Var.N.k(j, tL_channelParticipantBanned);
-            Collections.sort(arrayList, new wj2(qk2Var, qk2Var.getConnectionsManager().getCurrentTime(), (byte) 0));
-            qk2Var.L0(I0);
-        }
-    }
-
-    @Override // jk2
-    public final void a(TLRPC.User user) {
-    }
-
-    @Override // jk2
-    public final void b(long j) {
+        ok2 ok2Var = this.b;
+        ok2Var.getMessagesController().l(ok2Var.n, ok2Var, arrayList, i, new gy(this, (byte) 6), new g82((byte) 1), null);
     }
 }

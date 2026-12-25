@@ -1,226 +1,574 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import android.util.Base64;
+import android.util.LongSparseArray;
+import java.util.Arrays;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_messages_getDefaultHistoryTTL;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public class yuc extends uo9 {
-    public di6 i3;
-    public final suc j3;
-    public m76 k3;
-    public boolean l3;
-    public boolean m3;
-    public boolean n3;
-    public vp9 o3;
-    public boolean p3;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class yuc extends li0 {
+    public static int w0;
+    public static volatile yuc[] x0 = new yuc[4];
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public boolean L;
+    public boolean M;
+    public int N;
+    public int O;
+    public long P;
+    public long Q;
+    public long R;
+    public long S;
+    public boolean T;
+    public int U;
+    public int V;
+    public boolean W;
+    public boolean X;
+    public boolean Y;
+    public boolean Z;
+    public final Object a;
+    public boolean a0;
+    public volatile boolean b;
+    public boolean b0;
+    public TLRPC.User c;
+    public int c0;
+    public boolean d;
+    public TLRPC.TL_help_termsOfService d0;
+    public int e;
+    public long e0;
+    public int f;
+    public String f0;
+    public String g0;
+    public int h;
+    public String h0;
+    public String i0;
+    public long j0;
+    public long k0;
+    public long l0;
+    public long m0;
+    public long n;
+    public volatile byte[] n0;
+    public volatile byte[] o0;
+    public volatile long p0;
+    public LongSparseArray q0;
+    public int r;
+    public LongSparseArray r0;
+    public int s;
+    public LongSparseArray s0;
+    public int t0;
+    public boolean u0;
+    public long v0;
+    public boolean w;
+    public boolean x;
+    public TL_account.tmpPassword y;
 
-    public yuc(Context context, int i, int i2, boolean z, dyc dycVar, iyc iycVar, jyc jycVar, h8c h8cVar, int i3, int i4) {
-        super(context, h8cVar);
-        this.p3 = true;
-        byte b = 0;
-        if (i3 == -1) {
-            dk2 dk2Var = new dk2(this, i4);
-            this.i3 = dk2Var;
-            setLayoutManager(dk2Var);
-        } else {
-            vuc vucVar = new vuc(this, i3, b);
-            vucVar.O = new wuc(this, vucVar, b);
-            this.i3 = vucVar;
-            setLayoutManager(vucVar);
-        }
-        suc sucVar = new suc(this, context, i, i2, z, dycVar, h8cVar);
-        this.j3 = sucVar;
-        setAdapter(sucVar);
-        if (iycVar != null) {
-            setOnItemClickListener(new l9a((Object) this, (Object) iycVar, (byte) 23));
-        }
-        if (jycVar != null) {
-            setOnItemLongClickListener(new l9a((Object) this, (Object) jycVar, (byte) 24));
-        }
-        xuc xucVar = new xuc(this);
-        xucVar.m = false;
-        xucVar.C = false;
-        xucVar.o(m93.h);
-        xucVar.n(350L);
-        setItemAnimator(xucVar);
+    public yuc(int i) {
+        super(i);
+        this.a = new Object();
+        this.e = -210000;
+        this.f = -1;
+        this.x = true;
+        this.N = -1;
+        this.O = -1;
+        this.P = -1L;
+        this.Q = -1L;
+        this.R = -1L;
+        this.S = -1L;
+        this.Y = true;
+        this.Z = true;
+        this.t0 = 0;
+        this.u0 = false;
     }
 
-    @Override // uo9
-    public final void A1(int i, float f, boolean z) {
-        B1(new c52(this, (byte) 12), new vb((byte) 13), i, f, z);
-    }
-
-    public final void H1(boolean z) {
-        if (this.n3 == z) {
-            return;
-        }
-        this.n3 = z;
-        this.j3.R = z;
-        cn.e0(this, new fz9(this, (byte) 27));
-    }
-
-    public final int I1(int i) {
-        int i2 = 0;
-        while (true) {
-            suc sucVar = this.j3;
-            if (i2 >= sucVar.H.size()) {
-                return -1;
-            }
-            htc G = sucVar.G(i2);
-            if (G != null && G.d == i) {
-                return i2;
-            }
-            i2++;
-        }
-    }
-
-    public final View J1(int i) {
-        int i2 = 0;
-        while (true) {
-            suc sucVar = this.j3;
-            if (i2 >= sucVar.H.size()) {
-                i2 = -1;
-                break;
-            }
-            htc G = sucVar.G(i2);
-            if (G != null && G.d == i) {
-                break;
-            }
-            i2++;
-        }
-        return b1(i2);
-    }
-
-    public final View K1(Object obj) {
+    public static int c() {
         int i = 0;
-        while (true) {
-            suc sucVar = this.j3;
-            if (i >= sucVar.H.size()) {
-                i = -1;
-                break;
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (h(k5.a(i2).a).o()) {
+                i++;
             }
-            htc G = sucVar.G(i);
-            if (G != null && G.H == obj) {
-                break;
+        }
+        return i;
+    }
+
+    public static yuc h(int i) {
+        yuc yucVar;
+        yuc yucVar2 = x0[i];
+        if (yucVar2 != null) {
+            return yucVar2;
+        }
+        synchronized (yuc.class) {
+            yucVar = x0[i];
+            if (yucVar == null) {
+                yuc[] yucVarArr = x0;
+                yuc yucVar3 = new yuc(i);
+                yucVarArr[i] = yucVar3;
+                yucVar = yucVar3;
+            }
+        }
+        return yucVar;
+    }
+
+    public static int k() {
+        int i = -1;
+        while (i < 4) {
+            int i2 = i < 0 ? w0 : i;
+            if (h(i2).o() && !ConnectionsManager.getInstance(i2).isTestBackend()) {
+                return i2;
             }
             i++;
         }
-        return b1(i);
+        return w0;
     }
 
-    public boolean L1() {
+    public static boolean n() {
+        for (int i = 0; i < 4; i++) {
+            if (h(k5.a(i).a).o() && h(k5.a(i).a).getUserConfig().p()) {
+                return true;
+            }
+        }
         return false;
     }
 
-    public final void M1(dyc dycVar, boolean z) {
-        this.m3 = z;
-        m76 m76Var = new m76(new k40(this, (byte) 8));
-        this.k3 = m76Var;
-        m76Var.h(this);
-        this.j3.Q = dycVar;
+    public static boolean q(int i) {
+        return i >= 0 && i < 4 && h(i).o();
     }
 
-    @Override // uo9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        if (!h1()) {
-            suc sucVar = this.j3;
-            ArrayList arrayList = sucVar.K;
-            for (int i = 0; i < arrayList.size(); i++) {
-                puc pucVar = (puc) arrayList.get(i);
-                int i2 = pucVar.b;
-                if (i2 >= 0) {
-                    int i3 = pucVar.a;
-                    int u0 = l8c.u0(sucVar.n ? l8c.b5 : l8c.X5, sucVar.x);
-                    if (i2 >= i3 && i3 >= 0 && i2 >= 0) {
-                        int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        int i5 = TLObject.FLAG_31;
-                        for (int i6 = 0; i6 < getChildCount(); i6++) {
-                            View childAt = getChildAt(i6);
-                            if (childAt != null) {
-                                int U = RecyclerView.U(childAt);
-                                int top = childAt.getTop();
-                                if (U >= i3 && U <= i2) {
-                                    i4 = Math.min(top, i4);
-                                    i5 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i5);
-                                }
-                            }
-                        }
-                        if (i4 < i5) {
-                            Paint paint = this.w2;
-                            if (paint == null) {
-                                paint = new Paint(1);
-                                this.w2 = paint;
-                            }
-                            paint.setColor(u0);
-                            canvas.drawRect(0.0f, i4, getWidth(), i5, this.w2);
-                        }
+    public final void a(TLRPC.User user, final TLRPC.User user2) {
+        if (user != null && user2 != null && user.premium != user2.premium) {
+            final byte b = 0;
+            cn.g3(new Runnable(this) { // from class: wuc
+                public final /* synthetic */ yuc b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    TLRPC.User user3 = user2;
+                    yuc yucVar = this.b;
+                    switch (b2) {
+                        case 0:
+                            yucVar.getMessagesController().G5(user3.premium);
+                            v28.f(yucVar.currentAccount).k(v28.o5, new Object[0]);
+                            v28.e().k(v28.q5, new Object[0]);
+                            yucVar.getMediaDataController().V0(false);
+                            yucVar.getMediaDataController().W0(false, null);
+                            uob S1 = yucVar.getMessagesController().S1();
+                            S1.R = false;
+                            S1.S = null;
+                            break;
+                        default:
+                            yucVar.getMessagesController().G5(user3.premium);
+                            v28.f(yucVar.currentAccount).k(v28.o5, new Object[0]);
+                            yucVar.getMediaDataController().V0(true);
+                            break;
                     }
                 }
+            });
+        } else if (user == null) {
+            final byte b2 = 1;
+            cn.g3(new Runnable(this) { // from class: wuc
+                public final /* synthetic */ yuc b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b22 = b2;
+                    TLRPC.User user3 = user2;
+                    yuc yucVar = this.b;
+                    switch (b22) {
+                        case 0:
+                            yucVar.getMessagesController().G5(user3.premium);
+                            v28.f(yucVar.currentAccount).k(v28.o5, new Object[0]);
+                            v28.e().k(v28.q5, new Object[0]);
+                            yucVar.getMediaDataController().V0(false);
+                            yucVar.getMediaDataController().W0(false, null);
+                            uob S1 = yucVar.getMessagesController().S1();
+                            S1.R = false;
+                            S1.S = null;
+                            break;
+                        default:
+                            yucVar.getMessagesController().G5(user3.premium);
+                            v28.f(yucVar.currentAccount).k(v28.o5, new Object[0]);
+                            yucVar.getMediaDataController().V0(true);
+                            break;
+                    }
+                }
+            });
+        }
+    }
+
+    public final void b() {
+        j().edit().clear().apply();
+        this.U = 0;
+        this.V = 0;
+        this.c = null;
+        this.n = 0L;
+        this.d = false;
+        this.h = 0;
+        this.e = -210000;
+        this.f = -1;
+        this.W = false;
+        this.X = false;
+        this.N = -1;
+        this.O = -1;
+        this.P = -1L;
+        this.Q = -1L;
+        this.R = -1L;
+        this.S = -1L;
+        this.H = 0;
+        this.I = 0;
+        this.J = 0;
+        this.K = 0;
+        this.w = false;
+        this.L = true;
+        this.Y = true;
+        this.a0 = false;
+        this.Z = true;
+        this.x = true;
+        this.M = true;
+        this.d0 = null;
+        this.T = false;
+        this.b0 = false;
+        this.c0 = (int) (System.currentTimeMillis() / 1000);
+        this.r = ((int) (System.currentTimeMillis() / 1000)) - 82800;
+        this.s = ((int) (System.currentTimeMillis() / 1000)) - 90000;
+        t();
+        int i = 0;
+        while (true) {
+            if (i >= 4) {
+                xwa.x = false;
+                xwa.v = false;
+                xwa.p = 0;
+                xwa.r = 0L;
+                xwa.s = 0L;
+                xwa.t = 0;
+                xwa.q = "";
+                xwa.u = new byte[0];
+                xwa.w = 3600;
+                xwa.z = 0;
+                xwa.B = true;
+                xwa.b0 = true;
+                xwa.A = false;
+                xwa.y = false;
+                xwa.H = 0;
+                xwa.I = 0;
+                xwa.J = 0L;
+                xwa.K = 0;
+                xwa.L = 0L;
+                xwa.M = 0;
+                xwa.N = false;
+                xwa.O = false;
+                xwa.Y0 = 3;
+                xwa.Z0 = 3;
+                xwa.a1 = 3;
+                xwa.Z = 2;
+                xwa.Q = 0;
+                xwa.z();
+                break;
+            }
+            if (h(k5.a(i).a).o()) {
+                break;
+            } else {
+                i++;
             }
         }
-        super.dispatchDraw(canvas);
+        u(true);
     }
 
-    public int getSpanCount() {
-        di6 di6Var = this.i3;
-        if (di6Var instanceof df4) {
-            return ((df4) di6Var).J;
+    public final String d() {
+        String str;
+        synchronized (this.a) {
+            TLRPC.User user = this.c;
+            if (user == null || (str = user.phone) == null) {
+                str = "";
+            }
         }
-        return -1;
+        return str;
     }
 
-    public void setReorderLongPressEnabled(boolean z) {
-        this.p3 = z;
+    public final long e() {
+        long j;
+        synchronized (this.a) {
+            TLRPC.User user = this.c;
+            j = user != null ? user.id : 0L;
+        }
+        return j;
     }
 
-    public void setSpanCount(int i) {
-        di6 di6Var = this.i3;
-        if (di6Var instanceof df4) {
-            ((df4) di6Var).x1(i);
+    public final TLRPC.User f() {
+        TLRPC.User user;
+        synchronized (this.a) {
+            user = this.c;
+        }
+        return user;
+    }
+
+    public final long[] g(int i) {
+        SharedPreferences j = j();
+        StringBuilder sb = new StringBuilder("2dialogsLoadOffsetId");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        int i2 = j.getInt(sb.toString(), this.M ? 0 : -1);
+        StringBuilder sb2 = new StringBuilder("2dialogsLoadOffsetDate");
+        sb2.append(i == 0 ? "" : Integer.valueOf(i));
+        int i3 = j.getInt(sb2.toString(), this.M ? 0 : -1);
+        StringBuilder sb3 = new StringBuilder("2dialogsLoadOffsetUserId");
+        sb3.append(i == 0 ? "" : Integer.valueOf(i));
+        long e1 = cn.e1(j, sb3.toString(), this.M ? 0L : -1L);
+        StringBuilder sb4 = new StringBuilder("2dialogsLoadOffsetChatId");
+        sb4.append(i == 0 ? "" : Integer.valueOf(i));
+        long e12 = cn.e1(j, sb4.toString(), this.M ? 0L : -1L);
+        StringBuilder sb5 = new StringBuilder("2dialogsLoadOffsetChannelId");
+        sb5.append(i == 0 ? "" : Integer.valueOf(i));
+        long e13 = cn.e1(j, sb5.toString(), this.M ? 0L : -1L);
+        StringBuilder sb6 = new StringBuilder("2dialogsLoadOffsetAccess");
+        sb6.append(i != 0 ? Integer.valueOf(i) : "");
+        return new long[]{i2, i3, e1, e12, e13, j.getLong(sb6.toString(), this.M ? 0L : -1L)};
+    }
+
+    public final int i() {
+        int i;
+        synchronized (this.a) {
+            i = this.e;
+            this.e = i - 1;
+        }
+        return i;
+    }
+
+    public final SharedPreferences j() {
+        if (this.currentAccount == 0) {
+            return a.b.getSharedPreferences("userconfing", 0);
+        }
+        return bs1.l(new StringBuilder("userconfig"), this.currentAccount, a.b, 0);
+    }
+
+    public final LongSparseArray l(int i) {
+        if (i == 1) {
+            LongSparseArray longSparseArray = this.q0;
+            if (longSparseArray != null) {
+                return longSparseArray;
+            }
+            LongSparseArray c = plf.c(a.b.getSharedPreferences("users_save_gallery_exceptions_" + this.currentAccount, 0));
+            this.q0 = c;
+            return c;
+        }
+        if (i == 2) {
+            LongSparseArray longSparseArray2 = this.s0;
+            if (longSparseArray2 != null) {
+                return longSparseArray2;
+            }
+            LongSparseArray c2 = plf.c(a.b.getSharedPreferences("groups_save_gallery_exceptions_" + this.currentAccount, 0));
+            this.s0 = c2;
+            return c2;
+        }
+        if (i != 4) {
+            return null;
+        }
+        LongSparseArray longSparseArray3 = this.r0;
+        if (longSparseArray3 != null) {
+            return longSparseArray3;
+        }
+        LongSparseArray c3 = plf.c(a.b.getSharedPreferences("channels_save_gallery_exceptions_" + this.currentAccount, 0));
+        this.r0 = c3;
+        return c3;
+    }
+
+    public final int m(int i) {
+        SharedPreferences j = j();
+        StringBuilder sb = new StringBuilder("2totalDialogsLoadCount");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        return j.getInt(sb.toString(), 0);
+    }
+
+    public final boolean o() {
+        boolean z;
+        synchronized (this.a) {
+            z = this.c != null;
+        }
+        return z;
+    }
+
+    public final boolean p() {
+        TLRPC.User user = this.c;
+        if (user == null) {
+            return false;
+        }
+        return user.premium;
+    }
+
+    public final void r() {
+        byte[] decode;
+        byte[] decode2;
+        byte[] decode3;
+        synchronized (this.a) {
+            if (this.b) {
+                return;
+            }
+            SharedPreferences j = j();
+            if (this.currentAccount == 0) {
+                w0 = j.getInt("selectedAccount", 0);
+            }
+            this.d = j.getBoolean("registeredForPush", false);
+            this.e = j.getInt("lastSendMessageId", -210000);
+            this.h = j.getInt("contactsSavedCount", 0);
+            this.f = j.getInt("lastBroadcastId", -1);
+            this.r = j.getInt("lastContactsSyncTime", ((int) (System.currentTimeMillis() / 1000)) - 82800);
+            this.s = j.getInt("lastHintsSyncTime", ((int) (System.currentTimeMillis() / 1000)) - 90000);
+            this.w = j.getBoolean("draftsLoaded", false);
+            this.x = j.getBoolean("unreadDialogsLoaded", false);
+            this.L = j.getBoolean("contactsReimported", false);
+            this.H = j.getInt("ratingLoadTime", 0);
+            this.I = j.getInt("botRatingLoadTime", 0);
+            this.J = j.getInt("botGuestRatingLoadTime", 0);
+            this.K = j.getInt("webappRatingLoadTime", 0);
+            this.c0 = j.getInt("loginTime", this.currentAccount);
+            this.Y = j.getBoolean("syncContacts", true);
+            this.a0 = j.getBoolean("showCallsTab", false);
+            this.Z = j.getBoolean("suggestContacts", true);
+            this.b0 = j.getBoolean("hasSecureData", false);
+            this.W = j.getBoolean("notificationsSettingsLoaded4", false);
+            this.X = j.getBoolean("notificationsSignUpSettingsLoaded", false);
+            this.e0 = j.getLong("autoDownloadConfigLoadTime", 0L);
+            this.M = j.contains("2dialogsLoadOffsetId") || j.getBoolean("hasValidDialogLoadIds", false);
+            this.U = j.getInt("sharingMyLocationUntil", 0);
+            this.V = j.getInt("lastMyLocationShareTime", 0);
+            this.T = j.getBoolean("filtersLoaded", false);
+            this.f0 = j.getString("premiumGiftsStickerPack", null);
+            this.j0 = j.getLong("lastUpdatedPremiumGiftsStickerPack", 0L);
+            this.h0 = j.getString("genericAnimationsStickerPack", null);
+            this.l0 = j.getLong("lastUpdatedGenericAnimations", 0L);
+            try {
+                String string = j.getString("terms", null);
+                if (string != null && (decode3 = Base64.decode(string, 0)) != null) {
+                    SerializedData serializedData = new SerializedData(decode3);
+                    this.d0 = TLRPC.TL_help_termsOfService.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    serializedData.cleanup();
+                }
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
+            int i = j.getInt("6migrateOffsetId", 0);
+            this.N = i;
+            if (i != -1) {
+                this.O = j.getInt("6migrateOffsetDate", 0);
+                this.P = cn.e1(j, "6migrateOffsetUserId", 0L);
+                this.Q = cn.e1(j, "6migrateOffsetChatId", 0L);
+                this.R = cn.e1(j, "6migrateOffsetChannelId", 0L);
+                this.S = j.getLong("6migrateOffsetAccess", 0L);
+            }
+            String string2 = j.getString("tmpPassword", null);
+            if (string2 != null && (decode2 = Base64.decode(string2, 0)) != null) {
+                SerializedData serializedData2 = new SerializedData(decode2);
+                this.y = TL_account.tmpPassword.TLdeserialize(serializedData2, serializedData2.readInt32(false), false);
+                serializedData2.cleanup();
+            }
+            String string3 = j.getString("user", null);
+            if (string3 != null && (decode = Base64.decode(string3, 0)) != null) {
+                SerializedData serializedData3 = new SerializedData(decode);
+                this.c = TLRPC.User.TLdeserialize(serializedData3, serializedData3.readInt32(false), false);
+                serializedData3.cleanup();
+            }
+            TLRPC.User user = this.c;
+            if (user != null) {
+                a(null, user);
+                this.n = this.c.id;
+            }
+            this.b = true;
+        }
+    }
+
+    public final void s() {
+        if (this.u0 || System.currentTimeMillis() - this.v0 < 60000) {
             return;
         }
-        if (di6Var == null || i == -1) {
-            return;
+        this.u0 = true;
+        getConnectionsManager().sendRequest(new TLMethod_messages_getDefaultHistoryTTL(), new aja(this, (byte) 20));
+    }
+
+    public final void t() {
+        this.p0 = 0L;
+        if (this.n0 != null) {
+            Arrays.fill(this.n0, (byte) 0);
+            this.n0 = null;
         }
-        getContext();
-        byte b = 1;
-        vuc vucVar = new vuc(this, i, b);
-        vucVar.O = new wuc(this, vucVar, b);
-        this.i3 = vucVar;
-        setLayoutManager(vucVar);
+        if (this.o0 != null) {
+            Arrays.fill(this.o0, (byte) 0);
+            this.o0 = null;
+        }
     }
 
-    public void N1() {
+    public final void u(boolean z) {
+        v28.f(this.currentAccount).d(new xuc((byte) 0, this, z));
     }
 
-    public void O1() {
+    public final void v(TLRPC.User user) {
+        synchronized (this.a) {
+            TLRPC.User user2 = this.c;
+            this.c = user;
+            this.n = user.id;
+            a(user2, user);
+        }
     }
 
-    public void S1() {
+    public final void w(int i, int i2, int i3, long j, long j2, long j3, long j4) {
+        SharedPreferences.Editor edit = j().edit();
+        StringBuilder sb = new StringBuilder("2dialogsLoadOffsetId");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putInt(sb.toString(), i2);
+        StringBuilder sb2 = new StringBuilder("2dialogsLoadOffsetDate");
+        sb2.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putInt(sb2.toString(), i3);
+        StringBuilder sb3 = new StringBuilder("2dialogsLoadOffsetUserId");
+        sb3.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putLong(sb3.toString(), j);
+        StringBuilder sb4 = new StringBuilder("2dialogsLoadOffsetChatId");
+        sb4.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putLong(sb4.toString(), j2);
+        StringBuilder sb5 = new StringBuilder("2dialogsLoadOffsetChannelId");
+        sb5.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putLong(sb5.toString(), j3);
+        StringBuilder sb6 = new StringBuilder("2dialogsLoadOffsetAccess");
+        sb6.append(i != 0 ? Integer.valueOf(i) : "");
+        edit.putLong(sb6.toString(), j4);
+        edit.putBoolean("hasValidDialogLoadIds", true);
+        edit.commit();
     }
 
-    public void P1(vp9 vp9Var) {
+    public final void x(int i, boolean z) {
+        j().edit().putBoolean("2pinnedDialogsLoaded" + i, z).commit();
     }
 
-    public void Q1(vp9 vp9Var) {
+    public final void y(int i, int i2) {
+        SharedPreferences.Editor edit = j().edit();
+        StringBuilder sb = new StringBuilder("2totalDialogsLoadCount");
+        sb.append(i == 0 ? "" : Integer.valueOf(i));
+        edit.putInt(sb.toString(), i2).commit();
     }
 
-    public void R1(vp9 vp9Var) {
-    }
-
-    public yuc(Context context, int i, int i2, boolean z, dyc dycVar, iyc iycVar, jyc jycVar, h8c h8cVar) {
-        this(context, i, i2, z, dycVar, iycVar, jycVar, h8cVar, -1, 1);
-    }
-
-    public yuc(e eVar, dyc dycVar, iyc iycVar, jyc jycVar) {
-        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, dycVar, iycVar, jycVar, eVar.getResourceProvider());
+    public final void z(int i, LongSparseArray longSparseArray) {
+        if (i == 1) {
+            this.q0 = longSparseArray;
+            plf.e(bs1.l(new StringBuilder("users_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.q0);
+        } else if (i == 2) {
+            this.s0 = longSparseArray;
+            plf.e(bs1.l(new StringBuilder("groups_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.s0);
+        } else if (i == 4) {
+            this.r0 = longSparseArray;
+            plf.e(bs1.l(new StringBuilder("channels_save_gallery_exceptions_"), this.currentAccount, a.b, 0), this.r0);
+        }
     }
 }

@@ -1,179 +1,144 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class tq7 extends to9 implements f38 {
-    public hpb H;
-    public final Context c;
-    public final yx1 f;
-    public int h;
-    public int n;
-    public final h8c s;
-    public final int w;
-    public final boolean x;
-    public String y;
-    public final HashSet d = new HashSet();
-    public final ArrayList e = new ArrayList();
-    public final int r = hwc.w0;
-    public final j57 I = new j57(this, 11);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tq7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qs7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
 
-    public tq7(Context context, yx1 yx1Var, h8c h8cVar, int i, boolean z) {
-        this.s = h8cVar;
-        this.c = context;
-        this.f = yx1Var;
-        this.w = i;
-        this.x = z;
+    public /* synthetic */ tq7(qs7 qs7Var, int i, long j, byte b) {
+        this.a = b;
+        this.b = qs7Var;
+        this.c = i;
+        this.d = j;
     }
 
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        int i = vp9Var.f;
-        return i == 0 || i == 2;
-    }
-
-    public final Object E(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            return arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // zo9
-    public final int b() {
-        return this.e.size() + this.n;
-    }
-
-    @Override // zo9
-    public final int d(int i) {
-        return i < this.e.size() ? 0 : 1;
-    }
-
-    @Override // f38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.G5 && objArr[0] == this.H) {
-            f();
-        }
-    }
-
-    @Override // zo9
-    public final void f() {
-        int b = b();
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        HashSet hashSet = this.d;
-        hashSet.clear();
-        int i = this.w;
-        int i2 = this.r;
-        ArrayList arrayList2 = i == 0 ? x57.e0(i2).c1 : or5.a(i2).b(i).a;
-        int i3 = 0;
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            fi7 fi7Var = (fi7) arrayList2.get(i4);
-            if ((!fi7Var.J2() || fi7Var.V2) && !hashSet.contains(Integer.valueOf(fi7Var.i1()))) {
-                arrayList.add(fi7Var);
-                hashSet.add(Integer.valueOf(fi7Var.i1()));
-            }
-        }
-        int i5 = this.n;
-        this.h = arrayList.size();
-        if (i != 0) {
-            if (!or5.a(i2).b(i).n && this.h != 0) {
-                i3 = Utilities.j(or5.a(i2).b(i).m - this.h, 3, 0);
-            }
-            this.n = i3;
-        } else {
-            if (!x57.e0(i2).a2() && this.h != 0) {
-                i3 = Utilities.j(x57.e0(i2).l0() - this.h, 3, 0);
-            }
-            this.n = i3;
-        }
-        int b2 = b();
-        if (b >= b2) {
-            super.f();
-            return;
-        }
-        if (i5 > 0) {
-            m(b - i5, i5);
-        }
-        p(b, b2 - b);
-    }
-
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        boolean z;
-        int i2;
-        int i3 = vp9Var.f;
-        View view = vp9Var.a;
-        if (i3 != 0) {
-            if (i3 == 2) {
-                ((sq7) view).a(this.H);
-                return;
-            }
-            return;
-        }
-        cm3 cm3Var = (cm3) view;
-        cm3Var.v2 = true;
-        fi7 fi7Var = (fi7) E(i);
-        long E0 = fi7.E0(fi7Var.k);
-        int i4 = fi7Var.k.date;
-        if (this.x) {
-            cm3Var.u0 = true;
-            long W1 = fi7Var.W1();
-            TLRPC.Message message = fi7Var.k;
-            TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-            if (messageFwdHeader != null) {
-                i2 = messageFwdHeader.date;
-                if (i2 == 0) {
-                    int i5 = messageFwdHeader.saved_date;
-                    if (i5 != 0) {
-                        i2 = i5;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        long j = this.d;
+        int i = this.c;
+        qs7 qs7Var = this.b;
+        try {
+            try {
+                try {
+                    switch (b) {
+                        case 0:
+                            qs7Var.C0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = qs7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                qs7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = qs7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e2) {
+                                qs7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = qs7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e3) {
+                                qs7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                        case 4:
+                            qs7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = qs7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                qs7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = qs7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                qs7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = qs7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                qs7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = qs7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e7) {
+                                qs7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
                     }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
                 }
-                z = false;
-                E0 = W1;
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th2;
             }
-            i2 = message.date;
-            z = false;
-            E0 = W1;
-        } else {
-            if (fi7Var.a4() || hh2.o0(this.r, E0)) {
-                E0 = fi7Var.d1();
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
             }
-            z = true;
-            i2 = i4;
+            throw th3;
         }
-        cm3Var.b0(E0, fi7Var, i2, z, false);
-        cm3Var.setDialogCellDelegate(new qq7(this));
-    }
-
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View cm3Var;
-        Context context = this.c;
-        if (i != 0) {
-            h8c h8cVar = this.s;
-            if (i != 1) {
-                cm3Var = i != 2 ? null : new sq7(context, h8cVar);
-            } else {
-                pt4 pt4Var = new pt4(context, h8cVar);
-                pt4Var.setIsSingleCell(true);
-                pt4Var.setViewType(7);
-                cm3Var = pt4Var;
-            }
-        } else {
-            cm3Var = new cm3(null, context, true, this.r, this.s);
-        }
-        return yz6.g(cm3Var, cm3Var, -1, -2);
     }
 }

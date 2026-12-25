@@ -15,7 +15,7 @@ import org.webrtc.EglBase;
 import org.webrtc.EglBase10;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public class EglBase10Impl implements EglBase10 {
     private static final int EGL_CONTEXT_CLIENT_VERSION = 12440;
@@ -25,7 +25,7 @@ public class EglBase10Impl implements EglBase10 {
     private EGLSurface eglSurface = EGL10.EGL_NO_SURFACE;
     private boolean detachSurfaceOnRelease = false;
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     private static class Context implements EglBase10.Context {
         private final EGL10 egl;
         private final EGLContext eglContext;
@@ -69,7 +69,7 @@ public class EglBase10Impl implements EglBase10 {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     interface Natives {
         long getCurrentNativeEGLContext();
     }
@@ -82,14 +82,14 @@ public class EglBase10Impl implements EglBase10 {
         if (this.eglConnection != EGL_NO_CONNECTION) {
             return;
         }
-        jr4.h("This object has been released");
+        hr4.g("This object has been released");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static EGLContext createEglContext(EGL10 egl10, EGLContext eGLContext, EGLDisplay eGLDisplay, EGLConfig eGLConfig, int i) {
         EGLContext eglCreateContext;
         if (eGLContext != null && eGLContext == EGL10.EGL_NO_CONTEXT) {
-            jr4.h("Invalid sharedContext");
+            hr4.g("Invalid sharedContext");
             return null;
         }
         int[] iArr = {EGL_CONTEXT_CLIENT_VERSION, i, 12344};
@@ -107,14 +107,14 @@ public class EglBase10Impl implements EglBase10 {
 
     private void createSurfaceInternal(Object obj) {
         if (!(obj instanceof SurfaceHolder) && !(obj instanceof SurfaceTexture)) {
-            w5c.h("Input must be either a SurfaceHolder or SurfaceTexture");
+            qac.g("Input must be either a SurfaceHolder or SurfaceTexture");
             return;
         }
         checkIsNotReleased();
         EGLSurface eGLSurface = this.eglSurface;
         EGLSurface eGLSurface2 = EGL10.EGL_NO_SURFACE;
         if (eGLSurface != eGLSurface2) {
-            jr4.h("Already has an EGLSurface");
+            hr4.g("Already has an EGLSurface");
             return;
         }
         EGL10 egl = this.eglConnection.getEgl();
@@ -134,14 +134,14 @@ public class EglBase10Impl implements EglBase10 {
             throw new GLException(egl10.eglGetError(), "eglChooseConfig failed: 0x" + Integer.toHexString(egl10.eglGetError()));
         }
         if (iArr2[0] <= 0) {
-            jr4.h("Unable to find any matching EGL config");
+            hr4.g("Unable to find any matching EGL config");
             return null;
         }
         EGLConfig eGLConfig = eGLConfigArr[0];
         if (eGLConfig != null) {
             return eGLConfig;
         }
-        jr4.h("eglChooseConfig returned null");
+        hr4.g("eglChooseConfig returned null");
         return null;
     }
 
@@ -168,7 +168,7 @@ public class EglBase10Impl implements EglBase10 {
         EGLSurface eGLSurface = this.eglSurface;
         EGLSurface eGLSurface2 = EGL10.EGL_NO_SURFACE;
         if (eGLSurface != eGLSurface2) {
-            jr4.h("Already has an EGLSurface");
+            hr4.g("Already has an EGLSurface");
             return;
         }
         EGL10 egl = this.eglConnection.getEgl();
@@ -177,7 +177,7 @@ public class EglBase10Impl implements EglBase10 {
         if (eglCreatePbufferSurface == null || eglCreatePbufferSurface == eGLSurface2) {
             this.eglSurface = eGLSurface2;
             int eglGetError = egl.eglGetError();
-            StringBuilder p = ax2.p("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
+            StringBuilder p = yw2.p("Failed to create pixel buffer surface with size ", i, "x", i2, ": 0x");
             p.append(Integer.toHexString(egl.eglGetError()));
             throw new GLException(eglGetError, p.toString());
         }
@@ -274,7 +274,7 @@ public class EglBase10Impl implements EglBase10 {
         if (eGLSurface != EGL10.EGL_NO_SURFACE) {
             this.eglConnection.makeCurrent(eGLSurface);
         } else {
-            jr4.h("No EGLSurface - can't make current");
+            hr4.g("No EGLSurface - can't make current");
         }
     }
 
@@ -324,7 +324,7 @@ public class EglBase10Impl implements EglBase10 {
     public void swapBuffers() {
         checkIsNotReleased();
         if (this.eglSurface == EGL10.EGL_NO_SURFACE) {
-            jr4.h("No EGLSurface - can't swap buffers");
+            hr4.g("No EGLSurface - can't swap buffers");
             return;
         }
         synchronized (EglBase.lock) {
@@ -347,7 +347,7 @@ public class EglBase10Impl implements EglBase10 {
         swapBuffers();
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class EglConnection implements EglBase10.EglConnection {
         private EGLSurface currentSurface;
         private final EGL10 egl;
@@ -367,7 +367,7 @@ public class EglBase10Impl implements EglBase10 {
             int b = c.b(iArr);
             Logging.d(EglBase10Impl.TAG, "Using OpenGL ES version " + b);
             this.eglContext = EglBase10Impl.createEglContext(egl10, eGLContext, eglDisplay, eglConfig, b);
-            this.refCountDelegate = new RefCountDelegate(new kg3((Object) this, (byte) 26));
+            this.refCountDelegate = new RefCountDelegate(new hg3((Object) this, (byte) 27));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -453,7 +453,7 @@ public class EglBase10Impl implements EglBase10 {
             this.eglContext = EGL10.EGL_NO_CONTEXT;
             this.eglDisplay = EGL10.EGL_NO_DISPLAY;
             this.eglConfig = null;
-            this.refCountDelegate = new RefCountDelegate(new xs3((byte) 3));
+            this.refCountDelegate = new RefCountDelegate(new vs3((byte) 3));
         }
     }
 }

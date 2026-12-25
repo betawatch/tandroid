@@ -1,7 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.location.Location;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class wv5 extends xrd implements xv5 {
-    public static final /* synthetic */ int b = 0;
+public interface wv5 {
+    void onLocationChanged(Location location);
 }

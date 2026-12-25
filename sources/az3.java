@@ -1,14 +1,17 @@
 // default package
 
-import androidx.car.app.model.DurationSpan;
-import j$.time.Duration;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class az3 {
-    public static DurationSpan a(Duration duration) {
-        Objects.requireNonNull(duration);
-        return new DurationSpan(duration.getSeconds());
+public final class az3 {
+    public final int a;
+    public final int[] b;
+    public final int[] c;
+    public final int[] d;
+
+    public az3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
+        this.a = i;
+        this.b = iArr;
+        this.c = iArr2;
+        this.d = iArr3;
     }
 }

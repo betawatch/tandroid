@@ -4,24 +4,24 @@ import android.app.Activity;
 import android.content.Context;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 final class at {
-    private final psd a;
-    private final psd b;
+    private final grd a;
+    private final grd b;
 
-    public at(psd psdVar, psd psdVar2) {
-        this.a = psdVar;
-        this.b = psdVar2;
+    public at(grd grdVar, grd grdVar2) {
+        this.a = grdVar;
+        this.b = grdVar2;
     }
 
-    public final as a(Activity activity, TaskCompletionSource taskCompletionSource, bsd bsdVar) {
+    public final as a(Activity activity, TaskCompletionSource taskCompletionSource, sqd sqdVar) {
         Context context = (Context) this.a.a();
         context.getClass();
         k kVar = (k) this.b.a();
         kVar.getClass();
         activity.getClass();
-        bsdVar.getClass();
-        return new as(context, kVar, activity, taskCompletionSource, bsdVar);
+        sqdVar.getClass();
+        return new as(context, kVar, activity, taskCompletionSource, sqdVar);
     }
 }

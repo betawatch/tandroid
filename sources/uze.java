@@ -1,95 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uze extends gxe {
-    public static final Object[] I;
-    public static final uze J;
-    public final transient int H;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+public final class uze implements k68 {
+    public static final uze a = new uze();
 
     static {
-        Object[] objArr = new Object[0];
-        I = objArr;
-        J = new uze(0, 0, 0, objArr, objArr);
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
     }
 
-    public uze(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 5);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.H = i3;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int a = fvf.a(obj.hashCode());
-                while (true) {
-                    int i = a & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    a = i + 1;
-                }
-            }
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // gxe, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        kwe kweVar = this.n;
-        if (kweVar == null) {
-            kweVar = kwe.z(this.H, this.s);
-            this.n = kweVar;
-        }
-        return kweVar.listIterator(0);
-    }
-
-    @Override // esd
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.H;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // esd
-    public final int q() {
-        return this.H;
-    }
-
-    @Override // esd
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.H;
-    }
-
-    @Override // esd
-    public final Object[] x() {
-        return this.s;
+        throw null;
     }
 }

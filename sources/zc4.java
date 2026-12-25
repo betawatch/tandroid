@@ -1,34 +1,20 @@
 // default package
 
-import java.io.InputStream;
-import org.telegram.tgnet.ConnectionsManager;
+import android.system.Os;
+import java.io.FileDescriptor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zc4 extends vc4 {
-    public zc4(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        } else {
-            wo6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+public abstract class zc4 {
+    public static void a(FileDescriptor fileDescriptor) {
+        Os.close(fileDescriptor);
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
+    public static FileDescriptor b(FileDescriptor fileDescriptor) {
+        return Os.dup(fileDescriptor);
     }
 
-    public zc4(byte[] bArr) {
-        super(bArr);
-        this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+    public static long c(FileDescriptor fileDescriptor, long j, int i) {
+        return Os.lseek(fileDescriptor, j, i);
     }
 }

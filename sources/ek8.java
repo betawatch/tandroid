@@ -1,53 +1,48 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ek8 implements dyc {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ek8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ f38 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ MediaStream c;
 
-    public /* synthetic */ ek8(f38 f38Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+    public /* synthetic */ ek8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
         this.a = b;
-        this.d = f38Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
-    @Override // dyc
-    public final void a(Object obj, Object obj2) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        f38 f38Var = this.d;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                ((dl8) f38Var).P0((boolean[]) obj4, this.b, this.c, (bk8) obj3, (pdb) obj, (l31) obj2);
+                peerConnection.lambda$removeStream$19(mediaStream);
                 break;
             default:
-                meb mebVar = (meb) f38Var;
-                m75 m75Var = (m75) obj3;
-                ((l31) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    wcb wcbVar = mebVar.O2;
-                    if (wcbVar != null) {
-                        wcbVar.a(this.b, this.c, m75Var != null);
-                    }
-                    if (m75Var != null) {
-                        cn.g3(new e75(m75Var, (byte) 3));
-                        mebVar.P0 = true;
-                    }
-                    mebVar.dismiss();
-                    break;
-                }
+                peerConnection.lambda$dispose$47(mediaStream);
                 break;
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

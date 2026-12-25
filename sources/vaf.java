@@ -1,17 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class vaf {
-    public final plf a;
-    public final x9f b;
-    public final j9f c;
-    public final vgf d;
+import java.util.concurrent.Future;
 
-    public /* synthetic */ vaf(omd omdVar) {
-        this.a = (plf) omdVar.b;
-        this.b = (x9f) omdVar.c;
-        this.c = (j9f) omdVar.d;
-        this.d = (vgf) omdVar.e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class vaf {
+    public static Object a(Future future) {
+        Object obj;
+        tjf.s(future.isDone(), "Future was expected to be done: %s", future);
+        boolean z = false;
+        while (true) {
+            try {
+                obj = future.get();
+                break;
+            } catch (InterruptedException unused) {
+                z = true;
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
+                }
+                throw th;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+        return obj;
+    }
+
+    public static l06 b(Exception exc) {
+        l06 l06Var = new l06();
+        l06Var.m(exc);
+        return l06Var;
+    }
+
+    public static m06 c(Object obj) {
+        return obj == null ? m06.b : new m06(obj);
     }
 }

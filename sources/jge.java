@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class jge implements y68 {
-    public static final jge a = new jge();
+import java.util.Arrays;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class jge {
+    public final dkf a;
+    public final Boolean b;
+    public final oof c;
+
+    public /* synthetic */ jge(x3e x3eVar) {
+        this.a = (dkf) x3eVar.b;
+        this.b = (Boolean) x3eVar.c;
+        this.c = (oof) x3eVar.d;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof jge)) {
+            return false;
+        }
+        jge jgeVar = (jge) obj;
+        return lif.a(this.a, jgeVar.a) && lif.a(this.b, jgeVar.b) && lif.a(null, null) && lif.a(this.c, jgeVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

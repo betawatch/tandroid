@@ -1,107 +1,51 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class vxd extends xrd implements IInterface {
-    public vxd() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+public final class vxd extends dyd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ dyd w;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vxd(dyd dydVar, int i, int i2) {
+        super((byte) 2);
+        this.w = dydVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public void T(s5f s5fVar) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.List
+    public final Object get(int i) {
+        wxf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    public void U() {
-        throw new UnsupportedOperationException();
+    @Override // vqd
+    public final int q() {
+        return this.w.s() + this.r + this.s;
     }
 
-    @Override // xrd
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw xyb.m(parcel);
-            case 3:
-                throw xyb.m(parcel);
-            case 4:
-                throw xyb.m(parcel);
-            case 5:
-                throw xyb.m(parcel);
-            case 6:
-                throw xyb.m(parcel);
-            case 7:
-                s5f s5fVar = (s5f) s9e.a(parcel, s5f.CREATOR);
-                s9e.b(parcel);
-                T(s5fVar);
-                break;
-            case 8:
-                throw xyb.m(parcel);
-            case 9:
-                throw xyb.m(parcel);
-            case 10:
-                throw xyb.m(parcel);
-            case 11:
-                s9e.b(parcel);
-                U();
-                break;
-            case 12:
-                throw xyb.m(parcel);
-            case 13:
-                throw xyb.m(parcel);
-            case 14:
-                throw xyb.m(parcel);
-            case 15:
-                throw xyb.m(parcel);
-            case 16:
-                throw xyb.m(parcel);
-            case 17:
-                throw xyb.m(parcel);
-            case 18:
-                throw xyb.m(parcel);
-            case 19:
-                throw xyb.m(parcel);
-            case 20:
-                throw xyb.m(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                throw xyb.m(parcel);
-            case 23:
-                throw xyb.m(parcel);
-            case 26:
-                throw xyb.m(parcel);
-            case 27:
-                throw xyb.m(parcel);
-            case 28:
-                throw xyb.m(parcel);
-            case 29:
-                throw xyb.m(parcel);
-            case j38.S /* 30 */:
-                throw xyb.m(parcel);
-            case 34:
-                throw xyb.m(parcel);
-            case 35:
-                throw xyb.m(parcel);
-            case 36:
-                throw xyb.m(parcel);
-            case 37:
-                throw xyb.m(parcel);
-            case 38:
-                throw xyb.m(parcel);
-            case 39:
-                throw xyb.m(parcel);
-            case 40:
-                throw xyb.m(parcel);
-        }
-        parcel2.writeNoException();
-        return true;
+    @Override // vqd
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // vqd
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override // dyd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final dyd subList(int i, int i2) {
+        wxf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

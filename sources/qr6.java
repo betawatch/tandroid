@@ -1,41 +1,45 @@
 // default package
 
-import android.util.Log;
-import java.io.Writer;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class qr6 extends Writer {
-    public final StringBuilder b = new StringBuilder(128);
-    public final String a = "FragmentManager";
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qr6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bv6 b;
 
-    public final void a() {
-        StringBuilder sb = this.b;
-        if (sb.length() > 0) {
-            Log.d(this.a, sb.toString());
-            sb.delete(0, sb.length());
-        }
+    public /* synthetic */ qr6(bv6 bv6Var, byte b) {
+        this.a = b;
+        this.b = bv6Var;
     }
 
-    @Override // java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        a();
-    }
-
-    @Override // java.io.Writer, java.io.Flushable
-    public final void flush() {
-        a();
-    }
-
-    @Override // java.io.Writer
-    public final void write(char[] cArr, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3++) {
-            char c = cArr[i + i3];
-            if (c == '\n') {
-                a();
-            } else {
-                this.b.append(c);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bv6 bv6Var = this.b;
+        switch (b) {
+            case 0:
+                bv6Var.g0 = false;
+                break;
+            case 1:
+                bv6Var.E0 = false;
+                bv6Var.e2(true, true);
+                break;
+            case 2:
+                if (bv6Var.getParentActivity() != null && !bv6Var.getParentActivity().isFinishing() && bv6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bv6Var.getParentActivity());
+                    String M0 = uo6.M0(2131745632, null);
+                    ef efVar = alertDialog$Builder.a;
+                    efVar.V = M0;
+                    efVar.X = uo6.M0(2131745511, null);
+                    alertDialog$Builder.j(uo6.M0(2131747396, null), new sr6(bv6Var, (byte) 1));
+                    alertDialog$Builder.o();
+                    break;
+                }
+                break;
+            default:
+                bv6Var.finishFragment();
+                break;
         }
     }
 }

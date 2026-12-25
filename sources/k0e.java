@@ -1,37 +1,8 @@
 // default package
 
-import android.util.Log;
-
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class k0e extends bzd {
-    public final /* synthetic */ byte i;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k0e(xh8 xh8Var, String str, Object obj, byte b) {
-        super(xh8Var, str, obj);
-        this.i = b;
-    }
-
-    @Override // bzd
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (cag.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (cag.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
-    }
+public abstract class k0e {
+    public static final a36 a = new a36("REMOVED_TASK", (byte) 2);
+    public static final a36 b = new a36("CLOSED_EMPTY", (byte) 2);
 }

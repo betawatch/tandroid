@@ -1,18 +1,32 @@
 // default package
 
-import android.os.Build;
-import android.view.animation.Interpolator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class cqd {
-    public bqd a;
+    public static final cqd b;
+    public zl0 a;
 
-    public cqd(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new aqd(si3.b(i, interpolator, j));
-        } else {
-            this.a = new ypd(i, interpolator, j);
+    static {
+        cqd cqdVar = new cqd();
+        cqdVar.a = null;
+        b = cqdVar;
+    }
+
+    public static zl0 a(Context context) {
+        zl0 zl0Var;
+        cqd cqdVar = b;
+        synchronized (cqdVar) {
+            zl0Var = cqdVar.a;
+            if (zl0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                zl0Var = new zl0(context, false);
+                cqdVar.a = zl0Var;
+            }
         }
+        return zl0Var;
     }
 }

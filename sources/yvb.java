@@ -1,58 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class yvb implements s41 {
-    public final float[] a = new float[2];
-    public final /* synthetic */ zvb b;
-
-    public yvb(zvb zvbVar) {
-        this.b = zvbVar;
-    }
-
-    @Override // s41
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // s41
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // s41
-    public final int e(int i) {
-        lwb lwbVar = this.b.m0;
-        jn8 w = lwbVar.w();
-        if (w == null) {
-            return 0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class yvb implements cl3 {
+    @Override // cl3
+    public final void a(u3c u3cVar, u3c u3cVar2, int i) {
+        xvb xvbVar = new xvb();
+        iw6 iw6Var = (iw6) u3cVar.f;
+        while (iw6Var != null && iw6Var != u3cVar2) {
+            iw6 iw6Var2 = (iw6) iw6Var.f;
+            xvbVar.b(iw6Var);
+            iw6Var = iw6Var2;
         }
-        qm8 qm8Var = w.G0;
-        zvb zvbVar = lwbVar.s;
-        float[] fArr = this.a;
-        cn.t1(qm8Var, zvbVar, fArr);
-        return (int) (r3.getMeasuredHeight() - (fArr[1] + qm8Var.getMeasuredHeight()));
+        xvbVar.g();
+        iw6 iw6Var3 = (iw6) u3cVar.f;
+        xvbVar.f = iw6Var3;
+        if (iw6Var3 != null) {
+            iw6Var3.e = xvbVar;
+        }
+        xvbVar.e = u3cVar;
+        u3cVar.f = xvbVar;
+        iw6 iw6Var4 = (iw6) u3cVar.b;
+        xvbVar.b = iw6Var4;
+        if (((iw6) xvbVar.f) == null) {
+            iw6Var4.d = xvbVar;
+        }
     }
 
-    @Override // s41
-    public final boolean f(int i) {
-        return false;
+    @Override // cl3
+    public final char b() {
+        return '~';
     }
 
-    @Override // s41
-    public final int h(int i) {
-        return 0;
+    @Override // cl3
+    public final int c() {
+        return 2;
     }
 
-    @Override // s41
-    public final void b(float f) {
+    @Override // cl3
+    public final int d(bl3 bl3Var, bl3 bl3Var2) {
+        return (bl3Var.g < 2 || bl3Var2.g < 2) ? 0 : 2;
     }
 
-    @Override // s41
-    public final void c(w51 w51Var) {
-    }
-
-    @Override // s41
-    public final void g(w51 w51Var) {
+    @Override // cl3
+    public final char e() {
+        return '~';
     }
 }

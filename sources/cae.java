@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class cae implements y68 {
-    public static final cae a = new cae();
+public abstract class cae implements Cloneable {
+    public final eae a;
+    public eae b;
+    public boolean c = false;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+    public cae(eae eaeVar) {
+        this.a = eaeVar;
+        this.b = (eae) eaeVar.a(4);
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a(eae eaeVar) {
+        b();
+        eae eaeVar2 = this.b;
+        ble bleVar = ble.c;
+        bleVar.getClass();
+        bleVar.a(eaeVar2.getClass()).d(eaeVar2, eaeVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            eae eaeVar = (eae) this.b.a(4);
+            eae eaeVar2 = this.b;
+            ble bleVar = ble.c;
+            bleVar.getClass();
+            bleVar.a(eaeVar.getClass()).d(eaeVar, eaeVar2);
+            this.b = eaeVar;
+            this.c = false;
         }
-        throw null;
+    }
+
+    public final eae c() {
+        boolean z = this.c;
+        eae eaeVar = this.b;
+        if (z) {
+            return eaeVar;
+        }
+        ble bleVar = ble.c;
+        bleVar.getClass();
+        bleVar.a(eaeVar.getClass()).b(eaeVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final /* synthetic */ Object clone() {
+        cae caeVar = (cae) this.a.a(5);
+        caeVar.a(c());
+        return caeVar;
     }
 }

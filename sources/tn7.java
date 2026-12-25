@@ -1,29 +1,30 @@
 // default package
 
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.function.Consumer;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tn7 implements Consumer {
-    public final /* synthetic */ pq7 a;
-    public final /* synthetic */ long b;
+public final /* synthetic */ class tn7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ my2 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ tn7(pq7 pq7Var, long j) {
-        this.a = pq7Var;
-        this.b = j;
+    public /* synthetic */ tn7(my2 my2Var, int i, byte b) {
+        this.a = b;
+        this.b = my2Var;
+        this.c = i;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        pq7 pq7Var = this.a;
-        pq7Var.getClass();
-        cn.g3(new jl7(pq7Var, (ArrayList) obj, this.b, (byte) 2));
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        my2 my2Var = this.b;
+        switch (b) {
+            case 0:
+                my2Var.accept(Integer.valueOf(i));
+                break;
+            default:
+                my2Var.accept(Integer.valueOf(i));
+                break;
+        }
     }
 }

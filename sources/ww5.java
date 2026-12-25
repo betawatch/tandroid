@@ -1,14 +1,43 @@
 // default package
 
-import android.os.IBinder;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ww5 implements yw5 {
-    public IBinder a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public interface ww5 {
+    boolean a();
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void b(boolean z, boolean z2);
+
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    boolean f();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    qh7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean h();
+
+    boolean j();
 }

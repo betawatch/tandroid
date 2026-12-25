@@ -26,16 +26,16 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class dw extends FrameLayout implements l6c, e8c {
+public final class dw extends FrameLayout implements e5c, w6c {
     public AnimatorSet H;
     public final boolean I;
     public TL_iv.pageBlockChannel J;
     public int a;
-    public final iv5 b;
+    public final ev5 b;
     public final dz c;
-    public final u13 d;
+    public final s13 d;
     public final TextView e;
     public final ImageView f;
     public byte h;
@@ -47,11 +47,11 @@ public final class dw extends FrameLayout implements l6c, e8c {
     public final Paint y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public dw(Context context, iv5 iv5Var, dz dzVar, int i) {
+    public dw(Context context, ev5 ev5Var, dz dzVar, int i) {
         super(context);
         this.s = cn.M(18.0f);
         this.w = cn.M(11.0f);
-        this.b = iv5Var;
+        this.b = ev5Var;
         this.c = dzVar;
         setWillNotDraw(false);
         this.y = new Paint();
@@ -60,18 +60,18 @@ public final class dw extends FrameLayout implements l6c, e8c {
         this.e = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(cn.o());
-        textView.setText(xo6.M0(2131752328, null));
+        textView.setText(uo6.M0(2131752328, null));
         textView.setGravity(19);
-        addView(textView, mgf.e(-2, 39, 53));
-        textView.setOnClickListener(new s(this, iv5Var, (byte) 18));
+        addView(textView, eff.e(-2, 39, 53));
+        textView.setOnClickListener(new s(this, ev5Var, (byte) 18));
         ImageView imageView = new ImageView(context);
         this.f = imageView;
         imageView.setImageResource(R.drawable.list_check);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, mgf.e(39, 39, 53));
-        u13 u13Var = new u13(context, 0);
-        this.d = u13Var;
-        addView(u13Var, mgf.e(39, 39, 53));
+        addView(imageView, eff.e(39, 39, 53));
+        s13 s13Var = new s13(context, 0);
+        this.d = s13Var;
+        addView(s13Var, eff.e(39, 39, 53));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -82,15 +82,15 @@ public final class dw extends FrameLayout implements l6c, e8c {
         }
         this.h = i;
         ImageView imageView = this.f;
-        u13 u13Var = this.d;
+        s13 s13Var = this.d;
         TextView textView = this.e;
         if (!z) {
             textView.setAlpha(i == 0 ? 1.0f : 0.0f);
             textView.setScaleX(i == 0 ? 1.0f : 0.1f);
             textView.setScaleY(i == 0 ? 1.0f : 0.1f);
-            u13Var.setAlpha(i == 1 ? 1.0f : 0.0f);
-            u13Var.setScaleX(i == 1 ? 1.0f : 0.1f);
-            u13Var.setScaleY(i == 1 ? 1.0f : 0.1f);
+            s13Var.setAlpha(i == 1 ? 1.0f : 0.0f);
+            s13Var.setScaleX(i == 1 ? 1.0f : 0.1f);
+            s13Var.setScaleY(i == 1 ? 1.0f : 0.1f);
             imageView.setAlpha(i == 2 ? 1.0f : 0.0f);
             imageView.setScaleX(i == 2 ? 1.0f : 0.1f);
             imageView.setScaleY(i == 2 ? 1.0f : 0.1f);
@@ -106,19 +106,19 @@ public final class dw extends FrameLayout implements l6c, e8c {
         ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, fArr2);
         float f = i == 0 ? 1.0f : 0.1f;
         Property property3 = View.SCALE_Y;
-        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(u13Var, (Property<u13, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(u13Var, (Property<u13, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(u13Var, (Property<u13, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
+        animatorSet2.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, f), ObjectAnimator.ofFloat(s13Var, (Property<s13, Float>) property, i == 1 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(s13Var, (Property<s13, Float>) property2, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(s13Var, (Property<s13, Float>) property3, i == 1 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property, i == 2 ? 1.0f : 0.0f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property2, i == 2 ? 1.0f : 0.1f), ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) property3, i == 2 ? 1.0f : 0.1f));
         this.H.setDuration(150L);
         this.H.start();
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.G6));
-        hashSet.add(Integer.valueOf(l8c.D6));
-        hashSet.add(Integer.valueOf(l8c.s6));
+        hashSet.add(Integer.valueOf(d7c.G6));
+        hashSet.add(Integer.valueOf(d7c.D6));
+        hashSet.add(Integer.valueOf(d7c.s6));
     }
 
-    @Override // l6c
+    @Override // e5c
     public final void g(ArrayList arrayList) {
         ay ayVar = this.n;
         if (ayVar != null) {
@@ -205,7 +205,7 @@ public final class dw extends FrameLayout implements l6c, e8c {
             String str = pageblockchannel.channel.title;
             int M = (size - cn.M(52.0f)) - this.r;
             TL_iv.pageBlockChannel pageblockchannel2 = this.J;
-            Layout.Alignment[] alignmentArr = ekb.a;
+            Layout.Alignment[] alignmentArr = fjb.a;
             this.n = o.n(this.b, this, str, null, M, this.w, pageblockchannel2, alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL, 1, this.c);
             int i3 = this.s;
             dz dzVar = this.c;
@@ -237,43 +237,43 @@ public final class dw extends FrameLayout implements l6c, e8c {
         ImageView imageView = this.f;
         Paint paint = this.y;
         TextView textView = this.e;
-        iv5 iv5Var = this.b;
+        ev5 ev5Var = this.b;
         if (z) {
             textView.setTextColor(-1);
             paint.setColor(2130706432);
             imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
         } else {
-            int i = l8c.G6;
-            o oVar = (o) iv5Var;
+            int i = d7c.G6;
+            o oVar = (o) ev5Var;
             oVar.getClass();
-            int v0 = l8c.v0(null, i, false);
+            int v0 = d7c.v0(null, i, false);
             int red = Color.red(v0);
             int green = Color.green(v0);
             int blue = Color.blue(v0);
             oVar.getClass();
-            textView.setTextColor(l8c.v0(null, l8c.D6, false));
+            textView.setTextColor(d7c.v0(null, d7c.D6, false));
             paint.setColor(Color.argb(34, red, green, blue));
             oVar.getClass();
-            this.a = l8c.v0(null, l8c.s6, false);
+            this.a = d7c.v0(null, d7c.s6, false);
             imageView.setColorFilter(new PorterDuffColorFilter(this.a, PorterDuff.Mode.MULTIPLY));
         }
-        TLRPC.Chat N0 = pq7.v1(((o) iv5Var).b0).N0(Long.valueOf(pageblockchannel.channel.id));
-        if (N0 == null || N0.min) {
+        TLRPC.Chat O0 = cq7.w1(((o) ev5Var).b0).O0(Long.valueOf(pageblockchannel.channel.id));
+        if (O0 == null || O0.min) {
             TLRPC.Chat chat = pageblockchannel.channel;
-            if (iv5Var.r || !hh2.t0(chat)) {
+            if (ev5Var.r || !fh2.t0(chat)) {
                 dwVar = this;
             } else {
-                iv5Var.r = true;
-                int i2 = ((o) iv5Var).b0;
+                ev5Var.r = true;
+                int i2 = ((o) ev5Var).b0;
                 TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
                 tLMethod_contacts_resolveUsername.username = chat.username;
                 dwVar = this;
-                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_contacts_resolveUsername, new gj((Object) iv5Var, (Object) this.c, i2, (Object) dwVar, (byte) 1));
+                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_contacts_resolveUsername, new gj((Object) ev5Var, (Object) this.c, i2, (Object) dwVar, (byte) 1));
             }
             dwVar.a(1, false);
         } else {
-            iv5Var.n = N0;
-            if (!N0.left || N0.kicked) {
+            ev5Var.n = O0;
+            if (!O0.left || O0.kicked) {
                 a(4, false);
             } else {
                 a(0, false);
@@ -283,7 +283,7 @@ public final class dw extends FrameLayout implements l6c, e8c {
         dwVar.requestLayout();
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
         TextView textView;
         ImageView imageView;
@@ -292,17 +292,17 @@ public final class dw extends FrameLayout implements l6c, e8c {
             if (this.I || this.J == null || this.b == null || (textView = this.e) == null || (imageView = this.f) == null || (paint = this.y) == null) {
                 return;
             }
-            int v0 = l8c.v0(null, l8c.G6, false);
-            textView.setTextColor(l8c.v0(null, l8c.D6, false));
+            int v0 = d7c.v0(null, d7c.G6, false);
+            textView.setTextColor(d7c.v0(null, d7c.D6, false));
             paint.setColor(Color.argb(34, Color.red(v0), Color.green(v0), Color.blue(v0)));
-            int v02 = l8c.v0(null, l8c.s6, false);
+            int v02 = d7c.v0(null, d7c.s6, false);
             if (v02 != this.a) {
                 this.a = v02;
                 imageView.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
             }
             invalidate();
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 }

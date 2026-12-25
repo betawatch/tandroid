@@ -1,79 +1,41 @@
 // default package
 
-import android.util.Log;
-import java.lang.Thread;
-import java.util.concurrent.atomic.AtomicBoolean;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class f53 implements Thread.UncaughtExceptionHandler {
-    public final n4a a;
-    public final lf1 b;
-    public final Thread.UncaughtExceptionHandler c;
-    public final y33 d;
-    public final AtomicBoolean e = new AtomicBoolean(false);
+public final /* synthetic */ class f53 extends a25 implements y05 {
+    public final /* synthetic */ byte a;
 
-    public f53(n4a n4aVar, lf1 lf1Var, Thread.UncaughtExceptionHandler uncaughtExceptionHandler, y33 y33Var) {
-        this.a = n4aVar;
-        this.b = lf1Var;
-        this.c = uncaughtExceptionHandler;
-        this.d = y33Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ f53(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
-    public final boolean a(Thread thread, Throwable th) {
-        if (thread == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null thread", null);
-            return false;
+    @Override // y05
+    public final Object invoke() {
+        byte b = this.a;
+        etc etcVar = etc.a;
+        switch (b) {
+            case 0:
+                ((g53) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                break;
+            case 1:
+                ((g53) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                break;
+            case 2:
+                ((g53) this.receiver).getClass();
+                break;
+            case 3:
+                ((i78) this.receiver).c();
+                break;
+            default:
+                ((i78) this.receiver).c();
+                break;
         }
-        if (th == null) {
-            Log.e("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; null throwable", null);
-            return false;
-        }
-        if (!this.d.b()) {
-            return true;
-        }
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", "Crashlytics will not record uncaught exception; native crash exists for session.", null);
-        }
-        return false;
-    }
-
-    @Override // java.lang.Thread.UncaughtExceptionHandler
-    public final void uncaughtException(Thread thread, Throwable th) {
-        Thread.UncaughtExceptionHandler uncaughtExceptionHandler = this.c;
-        AtomicBoolean atomicBoolean = this.e;
-        atomicBoolean.set(true);
-        try {
-            try {
-                if (a(thread, th)) {
-                    this.a.a0(this.b, thread, th);
-                } else if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Uncaught exception will not be recorded by Crashlytics.", null);
-                }
-            } catch (Exception e) {
-                vrf vrfVar = vrf.d;
-                if (vrfVar.D1(6)) {
-                    Log.e("FirebaseCrashlytics", "An error occurred in the uncaught exception handler", e);
-                }
-                if (uncaughtExceptionHandler != null) {
-                    vrfVar.F1("Completed exception processing. Invoking default exception handler.");
-                } else {
-                    vrfVar.F1("Completed exception processing, but no default exception handler.");
-                }
-            }
-        } finally {
-            if (uncaughtExceptionHandler != null) {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing. Invoking default exception handler.", null);
-                }
-                uncaughtExceptionHandler.uncaughtException(thread, th);
-            } else {
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", "Completed exception processing, but no default exception handler.", null);
-                }
-                System.exit(1);
-            }
-            atomicBoolean.set(false);
-        }
+        return etcVar;
     }
 }

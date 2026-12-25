@@ -4,9 +4,9 @@ import android.animation.ValueAnimator;
 import android.widget.LinearLayout;
 import org.telegram.messenger.Intro;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kx implements h5d {
+public final class kx implements w3d {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final class kx implements h5d {
         this.b = obj;
     }
 
-    @Override // h5d
+    @Override // w3d
     public final void a(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -26,14 +26,14 @@ public final class kx implements h5d {
                 oxVar.d.invalidate();
                 break;
             case 1:
-                ((w46) obj).L = i;
+                ((t46) obj).L = i;
                 break;
             case 2:
-                pb8 pb8Var = (pb8) obj;
-                LinearLayout linearLayout = pb8Var.d;
-                h5d h5dVar = pb8Var.c;
-                if (h5dVar != null) {
-                    h5dVar.a(i);
+                qa8 qa8Var = (qa8) obj;
+                LinearLayout linearLayout = qa8Var.d;
+                w3d w3dVar = qa8Var.c;
+                if (w3dVar != null) {
+                    w3dVar.a(i);
                 }
                 int i2 = 0;
                 while (i2 < linearLayout.getChildCount()) {
@@ -45,12 +45,12 @@ public final class kx implements h5d {
             case 4:
                 break;
             default:
-                ((hbc) obj).f0.invalidate();
+                ((y9c) obj).f0.invalidate();
                 break;
         }
     }
 
-    @Override // h5d
+    @Override // w3d
     public final void b(float f, int i, int i2) {
         float f2;
         byte b = this.a;
@@ -66,77 +66,77 @@ public final class kx implements h5d {
                 }
                 break;
             case 1:
-                w46 w46Var = (w46) obj;
-                uz0 uz0Var = w46Var.e;
-                uz0Var.b = f;
-                uz0Var.c = i;
-                uz0Var.invalidate();
-                float measuredWidth2 = w46Var.d.getMeasuredWidth();
+                t46 t46Var = (t46) obj;
+                tz0 tz0Var = t46Var.e;
+                tz0Var.b = f;
+                tz0Var.c = i;
+                tz0Var.invalidate();
+                float measuredWidth2 = t46Var.d.getMeasuredWidth();
                 if (measuredWidth2 != 0.0f) {
-                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (w46Var.L * measuredWidth2)) / measuredWidth2);
+                    Intro.setScrollOffset((((i * measuredWidth2) + i2) - (t46Var.L * measuredWidth2)) / measuredWidth2);
                     break;
                 }
                 break;
             case 2:
-                pb8 pb8Var = (pb8) obj;
-                pb8Var.h = i;
-                pb8Var.n = f;
-                if (pb8Var.d.getChildAt(i) != null) {
-                    pb8Var.d(i, (int) (r0.getChildAt(i).getWidth() * f));
-                    pb8Var.invalidate();
-                    h5d h5dVar = pb8Var.c;
-                    if (h5dVar != null) {
-                        h5dVar.b(f, i, i2);
+                qa8 qa8Var = (qa8) obj;
+                qa8Var.h = i;
+                qa8Var.n = f;
+                if (qa8Var.d.getChildAt(i) != null) {
+                    qa8Var.d(i, (int) (r0.getChildAt(i).getWidth() * f));
+                    qa8Var.invalidate();
+                    w3d w3dVar = qa8Var.c;
+                    if (w3dVar != null) {
+                        w3dVar.b(f, i, i2);
                         break;
                     }
                 }
                 break;
             case 3:
-                ha9 ha9Var = (ha9) obj;
-                if (!ha9Var.a && Math.abs(i - ha9Var.x) == 1) {
-                    int i3 = ha9Var.x;
+                i99 i99Var = (i99) obj;
+                if (!i99Var.a && Math.abs(i - i99Var.x) == 1) {
+                    int i3 = i99Var.x;
                     if (i > i3) {
-                        ha9Var.i(0, 1, 1);
+                        i99Var.i(0, 1, 1);
                     } else if (i < i3) {
-                        ha9Var.i(1, 0, 0);
-                        ha9Var.i(2, 0, -1);
+                        i99Var.i(1, 0, 0);
+                        i99Var.i(2, 0, -1);
                     }
                 }
-                int i4 = ha9Var.x;
-                int i5 = ha9Var.y;
-                ha9Var.x = i;
-                ha9Var.y = i2;
+                int i4 = i99Var.x;
+                int i5 = i99Var.y;
+                i99Var.x = i;
+                i99Var.y = i2;
                 if (i4 != i || i5 != i2) {
-                    ha9Var.L = true;
-                    ha9Var.postInvalidateOnAnimation();
+                    i99Var.L = true;
+                    i99Var.postInvalidateOnAnimation();
                     break;
                 }
                 break;
             case 4:
-                tma tmaVar = (tma) obj;
-                if (tmaVar.x) {
-                    nma nmaVar = tmaVar.h;
-                    nmaVar.d.abortAnimation();
+                tla tlaVar = (tla) obj;
+                if (tlaVar.x) {
+                    nla nlaVar = tlaVar.h;
+                    nlaVar.d.abortAnimation();
                     if (Math.abs(f) <= 1.0f) {
-                        ValueAnimator valueAnimator = nmaVar.Q;
+                        ValueAnimator valueAnimator = nlaVar.Q;
                         if (valueAnimator != null) {
                             valueAnimator.cancel();
-                            nmaVar.Q = null;
+                            nlaVar.Q = null;
                         }
-                        float f3 = (nmaVar.s / 2.0f) + ((-nmaVar.getMeasuredWidth()) / 2.0f) + ((r4 + nmaVar.n) * i);
+                        float f3 = (nlaVar.s / 2.0f) + ((-nlaVar.getMeasuredWidth()) / 2.0f) + ((r4 + nlaVar.n) * i);
                         if (f > 0.0f) {
-                            f2 = (nmaVar.s / 2.0f) + ((-nmaVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (r4 + nmaVar.n));
+                            f2 = (nlaVar.s / 2.0f) + ((-nlaVar.getMeasuredWidth()) / 2.0f) + ((i + 1) * (r4 + nlaVar.n));
                         } else {
-                            f2 = (nmaVar.s / 2.0f) + ((-nmaVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (r4 + nmaVar.n));
+                            f2 = (nlaVar.s / 2.0f) + ((-nlaVar.getMeasuredWidth()) / 2.0f) + ((i - 1) * (r4 + nlaVar.n));
                             f = -f;
                         }
                         if (f == 0.0f) {
-                            nmaVar.e = f3;
+                            nlaVar.e = f3;
                         } else {
-                            nmaVar.e = cn.V1(f3, f2, f);
+                            nlaVar.e = cn.V1(f3, f2, f);
                         }
-                        nmaVar.P = false;
-                        nmaVar.invalidate();
+                        nlaVar.P = false;
+                        nlaVar.invalidate();
                         break;
                     }
                 }
@@ -144,45 +144,45 @@ public final class kx implements h5d {
         }
     }
 
-    @Override // h5d
+    @Override // w3d
     public final void c(int i) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 1:
-                w46 w46Var = (w46) obj;
+                t46 t46Var = (t46) obj;
                 if (i != 1) {
                     if (i == 0 || i == 2) {
-                        if (w46Var.O) {
-                            w46Var.O = false;
+                        if (t46Var.O) {
+                            t46Var.O = false;
                         }
-                        if (w46Var.x != w46Var.d.getCurrentItem()) {
-                            w46Var.x = w46Var.d.getCurrentItem();
+                        if (t46Var.x != t46Var.d.getCurrentItem()) {
+                            t46Var.x = t46Var.d.getCurrentItem();
                             break;
                         }
                     }
                 } else {
-                    w46Var.O = true;
-                    w46Var.d.getCurrentItem();
-                    w46Var.d.getMeasuredWidth();
+                    t46Var.O = true;
+                    t46Var.d.getCurrentItem();
+                    t46Var.d.getMeasuredWidth();
                     break;
                 }
                 break;
             case 2:
-                pb8 pb8Var = (pb8) obj;
+                qa8 qa8Var = (qa8) obj;
                 if (i == 0) {
-                    pb8Var.d(pb8Var.e.getCurrentItem(), 0);
+                    qa8Var.d(qa8Var.e.getCurrentItem(), 0);
                 }
-                h5d h5dVar = pb8Var.c;
-                if (h5dVar != null) {
-                    h5dVar.c(i);
+                w3d w3dVar = qa8Var.c;
+                if (w3dVar != null) {
+                    w3dVar.c(i);
                     break;
                 }
                 break;
             case 4:
-                tma tmaVar = (tma) obj;
+                tla tlaVar = (tla) obj;
                 if (i == 1) {
-                    tmaVar.x = true;
+                    tlaVar.x = true;
                     break;
                 }
                 break;

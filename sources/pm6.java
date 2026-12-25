@@ -1,31 +1,53 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class pm6 extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final class pm6 extends TextView {
+    public int a;
+    public final z63 b;
 
-    static {
-        gtc.h(new pm6());
+    public pm6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new z63((byte) 13);
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((qm6) view).set((vm6) htcVar.H);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
+            this.a = i;
+        }
+        if (i <= cn.M(100.0f)) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v28.d4, 31);
+        super.onDraw(canvas);
+        canvas.save();
+        RectF rectF = cn.P;
+        rectF.set(getWidth() - cn.M(15.0f), 0.0f, getWidth(), getHeight());
+        this.b.l(canvas, rectF, 2, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        qm6 qm6Var = new qm6(i, context, false);
-        qm6Var.setLayoutParams(new hp9(-2, -2));
-        return qm6Var;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(100.0f), TLObject.FLAG_31), i2);
     }
 
-    @Override // gtc
-    public final boolean e(htc htcVar, htc htcVar2) {
-        return htcVar.H == htcVar2.H;
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

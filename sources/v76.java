@@ -1,29 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class v76 {
-    public static final Integer a;
+import java.util.regex.Pattern;
 
-    static {
-        Integer num;
-        Object obj;
-        Integer num2 = null;
-        try {
-            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
-        } catch (Throwable unused) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class v76 extends g26 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
+
+    @Override // g26
+    public final iw6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        if (obj instanceof Integer) {
-            num = (Integer) obj;
-            if (num != null && num.intValue() > 0) {
-                num2 = num;
-            }
-            a = num2;
-        }
-        num = null;
-        if (num != null) {
-            num2 = num;
-        }
-        a = num2;
+        w76 w76Var = new w76();
+        w76Var.g = yw2.n(2, 2, a);
+        return w76Var;
+    }
+
+    @Override // g26
+    public final char c() {
+        return '$';
     }
 }

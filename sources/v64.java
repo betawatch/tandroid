@@ -1,36 +1,64 @@
 // default package
 
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class v64 extends fp9 {
-    public final /* synthetic */ p94 a;
+public final class v64 extends FrameLayout {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ n94 b;
 
-    public v64(p94 p94Var) {
-        this.a = p94Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v64(n94 n94Var, Context context, boolean z) {
+        super(context);
+        this.b = n94Var;
+        this.a = z;
     }
 
-    @Override // fp9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, sp9 sp9Var) {
-        int U = RecyclerView.U(view);
-        p94 p94Var = this.a;
-        zo9 adapter = p94Var.l0.getAdapter();
-        u84 u84Var = p94Var.r0;
-        if (adapter == u84Var && U == u84Var.M) {
-            rect.set(0, 0, 0, 0);
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        n94 n94Var = this.b;
+        b74 b74Var = n94Var.F0;
+        x64 x64Var = n94Var.H0;
+        a74 a74Var = n94Var.K0;
+        if (this.a || !(view == x64Var || view == a74Var)) {
+            return super.drawChild(canvas, view, j);
         }
-        if (U == 0) {
-            u84Var.getClass();
+        canvas.save();
+        float y = b74Var.getY() + b74Var.getMeasuredHeight() + 1.0f;
+        if (view == x64Var) {
+            y = Math.max(y, a74Var.getY() + a74Var.getMeasuredHeight() + 1.0f);
         }
-        rect.left = 0;
-        rect.bottom = 0;
-        rect.top = cn.M(2.0f);
-        v84 v84Var = p94Var.m0;
-        u84Var.getClass();
-        rect.right = v84Var.C1(U) ? 0 : cn.M(2.0f);
+        canvas.clipRect(0.0f, y - (cn.M(16.0f) * n94Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        n94 n94Var = this.b;
+        n94Var.O0 = true;
+        n94Var.Y();
+        h74 h74Var = n94Var.X0;
+        if (h74Var != null) {
+            h74Var.a();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        n94 n94Var = this.b;
+        n94Var.O0 = false;
+        n94Var.Y();
+        h74 h74Var = n94Var.X0;
+        if (h74Var != null) {
+            h74Var.a();
+        }
     }
 }

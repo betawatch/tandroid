@@ -1,42 +1,46 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class fw9 extends ua8 implements Serializable {
-    public final ua8 a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class fw9 extends View implements w6c {
+    public final z6c a;
+    public final Paint b;
+    public mn0 c;
 
-    public fw9(ua8 ua8Var) {
-        this.a = ua8Var;
+    public fw9(Context context, z6c z6cVar) {
+        super(context);
+        this.b = new Paint();
+        this.a = z6cVar;
+        updateColors();
     }
 
-    @Override // ua8
-    public final ua8 a() {
-        return this.a;
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.ol));
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
+    public mn0 getRow() {
+        return this.c;
     }
 
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof fw9) {
-            return this.a.equals(((fw9) obj).a);
-        }
-        return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, cn.M(6.0f), getMeasuredWidth(), cn.M(6.0f) + 1, this.b);
     }
 
-    public final int hashCode() {
-        return -this.a.hashCode();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(6.0f) + 1);
     }
 
-    public final String toString() {
-        return this.a + ".reverse()";
+    @Override // w6c
+    public final void updateColors() {
+        this.b.setColor(d7c.u0(d7c.ol, this.a));
     }
 }

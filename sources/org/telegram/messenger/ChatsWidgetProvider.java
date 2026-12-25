@@ -15,7 +15,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class ChatsWidgetProvider extends AppWidgetProvider {
     public static void a(Context context, AppWidgetManager appWidgetManager, int i) {
@@ -35,12 +35,12 @@ public class ChatsWidgetProvider extends AppWidgetProvider {
             int i5 = sharedPreferences.getInt("account" + i, -1);
             if (i5 == -1) {
                 SharedPreferences.Editor edit = sharedPreferences.edit();
-                edit.putInt(dg9.m(i, "account"), hwc.w0);
+                edit.putInt(bxb.i(i, "account"), yuc.w0);
                 edit.putInt(TeXSymbolParser.TYPE_ATTR + i, 0).commit();
             }
             ArrayList arrayList = new ArrayList();
             if (i5 >= 0) {
-                et7.a0(k5.a(i5).a).p0(i, 0, arrayList, null, null, false);
+                qs7.a0(k5.a(i5).a).p0(i, 0, arrayList, null, null, false);
             }
             if (i3 != 1 && arrayList.size() > 1) {
                 i4 = (i3 == 2 || arrayList.size() <= 2) ? R.layout.shortcut_widget_layout_2 : (i3 == 3 || arrayList.size() <= 3) ? R.layout.shortcut_widget_layout_3 : R.layout.shortcut_widget_layout_4;
@@ -73,8 +73,8 @@ public class ChatsWidgetProvider extends AppWidgetProvider {
         for (int i = 0; i < iArr.length; i++) {
             int i2 = sharedPreferences.getInt("account" + iArr[i], -1);
             if (i2 >= 0) {
-                et7 a0 = et7.a0(k5.a(i2).a);
-                a0.a.b(new wq7(a0, iArr[i], (byte) 1));
+                qs7 a0 = qs7.a0(k5.a(i2).a);
+                a0.a.b(new jq7(a0, iArr[i], (byte) 1));
             }
             edit.remove("account" + iArr[i]);
             edit.remove(TeXSymbolParser.TYPE_ATTR + iArr[i]);

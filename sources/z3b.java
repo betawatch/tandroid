@@ -1,16 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z3b implements bk6, o7 {
+    public final /* synthetic */ b4b a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class z3b extends c4 {
-    public static final Parcelable.Creator<z3b> CREATOR = new wa7((byte) 19);
+    public /* synthetic */ z3b(b4b b4bVar) {
+        this.a = b4bVar;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        umf.s(parcel, umf.r(parcel, 20293));
+    @Override // bk6
+    public final void I() {
+        b4b b4bVar = this.a;
+        b4bVar.d();
+        b4bVar.a.invalidate();
+    }
+
+    @Override // o7
+    public final void h(int i) {
+        d6 d6Var = this.a.a.n0;
+        if (d6Var != null) {
+            d6Var.b(i);
+        }
+    }
+
+    @Override // bk6
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // bk6
+    public final boolean k(float f) {
+        return false;
+    }
+
+    @Override // bk6
+    public final void c() {
+    }
+
+    @Override // bk6
+    public final void o() {
+    }
+
+    @Override // bk6
+    public final void i(boolean z) {
     }
 }

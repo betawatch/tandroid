@@ -1,38 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class kha {
-    public static final kha c = new kha(0, 0);
-    public final long a;
-    public final long b;
+import android.content.Context;
 
-    public kha(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class kha extends zha {
+    public final /* synthetic */ xia o3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kha(xia xiaVar, Context context) {
+        super(xiaVar, context);
+        this.o3 = xiaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && kha.class == obj.getClass()) {
-            kha khaVar = (kha) obj;
-            if (this.a == khaVar.a && this.b == khaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[timeUs=");
-        sb.append(this.a);
-        sb.append(", position=");
-        return yz6.p(sb, this.b, "]");
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        this.o3.f();
     }
 }

@@ -1,10 +1,23 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public interface qfe extends Future {
-    void c(Runnable runnable, Executor executor);
+public final class qfe {
+    public static final bae b = new bae((byte) 1);
+    public final ege a;
+
+    public qfe() {
+        whe wheVar;
+        try {
+            wheVar = (whe) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            wheVar = b;
+        }
+        whe[] wheVarArr = {bae.b, wheVar};
+        ege egeVar = new ege();
+        egeVar.a = wheVarArr;
+        Charset charset = nae.a;
+        this.a = egeVar;
+    }
 }

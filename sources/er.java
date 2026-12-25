@@ -13,9 +13,9 @@ import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class er extends kv2 {
+public abstract class er extends iv2 {
     public cr d;
     public final dr e;
 
@@ -34,8 +34,8 @@ public abstract class er extends kv2 {
         } else {
             i2 = i;
         }
-        this.e = new qa6() { // from class: dr
-            @Override // qa6
+        this.e = new na6() { // from class: dr
+            @Override // na6
             public final boolean i(KeyEvent keyEvent) {
                 return er.this.d(keyEvent);
             }
@@ -50,7 +50,7 @@ public abstract class er extends kv2 {
         c.a();
     }
 
-    @Override // kv2, android.app.Dialog
+    @Override // iv2, android.app.Dialog
     public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         cr crVar = (cr) c();
         crVar.k();
@@ -98,7 +98,7 @@ public abstract class er extends kv2 {
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return cgf.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return wef.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override // android.app.Dialog
@@ -117,7 +117,7 @@ public abstract class er extends kv2 {
         }
     }
 
-    @Override // kv2, android.app.Dialog
+    @Override // iv2, android.app.Dialog
     public void onCreate(Bundle bundle) {
         cr crVar = (cr) c();
         LayoutInflater from = LayoutInflater.from(crVar.e);
@@ -130,18 +130,18 @@ public abstract class er extends kv2 {
         c().a();
     }
 
-    @Override // kv2, android.app.Dialog
+    @Override // iv2, android.app.Dialog
     public final void onStop() {
-        f6d f6dVar;
+        u4d u4dVar;
         super.onStop();
-        vpd q = ((cr) c()).q();
-        if (q == null || (f6dVar = q.s) == null) {
+        lod q = ((cr) c()).q();
+        if (q == null || (u4dVar = q.s) == null) {
             return;
         }
-        f6dVar.a();
+        u4dVar.a();
     }
 
-    @Override // kv2, android.app.Dialog
+    @Override // iv2, android.app.Dialog
     public final void setContentView(int i) {
         cr crVar = (cr) c();
         crVar.k();
@@ -163,8 +163,8 @@ public abstract class er extends kv2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        vpd vpdVar = crVar.n;
-        if (vpdVar == null) {
+        lod lodVar = crVar.n;
+        if (lodVar == null) {
             TextView textView = crVar.O;
             if (textView != null) {
                 textView.setText(string);
@@ -172,21 +172,21 @@ public abstract class er extends kv2 {
             }
             return;
         }
-        jic jicVar = (jic) vpdVar.e;
-        if (jicVar.g) {
+        zgc zgcVar = (zgc) lodVar.e;
+        if (zgcVar.g) {
             return;
         }
-        Toolbar toolbar = jicVar.a;
-        jicVar.h = string;
-        if ((jicVar.b & 8) != 0) {
+        Toolbar toolbar = zgcVar.a;
+        zgcVar.h = string;
+        if ((zgcVar.b & 8) != 0) {
             toolbar.setTitle(string);
-            if (jicVar.g) {
-                m4d.m(toolbar.getRootView(), string);
+            if (zgcVar.g) {
+                b3d.m(toolbar.getRootView(), string);
             }
         }
     }
 
-    @Override // kv2, android.app.Dialog
+    @Override // iv2, android.app.Dialog
     public final void setContentView(View view) {
         cr crVar = (cr) c();
         crVar.k();
@@ -196,7 +196,7 @@ public abstract class er extends kv2 {
         crVar.h.a(crVar.f.getCallback());
     }
 
-    @Override // kv2, android.app.Dialog
+    @Override // iv2, android.app.Dialog
     public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         cr crVar = (cr) c();
         crVar.k();
@@ -216,18 +216,18 @@ public abstract class er extends kv2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        vpd vpdVar = crVar.n;
-        if (vpdVar != null) {
-            jic jicVar = (jic) vpdVar.e;
-            if (jicVar.g) {
+        lod lodVar = crVar.n;
+        if (lodVar != null) {
+            zgc zgcVar = (zgc) lodVar.e;
+            if (zgcVar.g) {
                 return;
             }
-            Toolbar toolbar = jicVar.a;
-            jicVar.h = charSequence;
-            if ((jicVar.b & 8) != 0) {
+            Toolbar toolbar = zgcVar.a;
+            zgcVar.h = charSequence;
+            if ((zgcVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (jicVar.g) {
-                    m4d.m(toolbar.getRootView(), charSequence);
+                if (zgcVar.g) {
+                    b3d.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

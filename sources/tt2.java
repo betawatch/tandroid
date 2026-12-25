@@ -1,48 +1,64 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tt2 implements ys7, vs7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ f38 d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tt2 implements vwc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wt2 b;
 
-    public /* synthetic */ tt2(ef efVar, e eVar, int i, long j, boolean z) {
-        this.d = efVar;
-        this.e = eVar;
-        this.a = i;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ tt2(wt2 wt2Var, byte b) {
+        this.a = b;
+        this.b = wt2Var;
     }
 
-    @Override // vs7
-    public final void p(boolean z) {
-        gq3 gq3Var = (gq3) this.d;
-        TLRPC.Chat chat = (TLRPC.Chat) this.e;
-        gq3Var.h4(this.a, this.b, chat, this.c, z);
-    }
-
-    @Override // ys7
-    public final void run(long j) {
-        ef efVar = (ef) this.d;
-        e eVar = (e) this.e;
-        efVar.dismiss();
-        if (j == 0) {
-            return;
+    @Override // vwc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        wt2 wt2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                wt2Var.q.dismiss();
+                wt2Var.q = null;
+                wt2Var.r = 0;
+                if (tL_error == null) {
+                    vt2 vt2Var = wt2Var.h;
+                    if (vt2Var != null) {
+                        vt2Var.close();
+                        break;
+                    }
+                } else {
+                    wt2Var.c.g0(tL_error, false);
+                    break;
+                }
+                break;
+            case 1:
+                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
+                wt2Var.m = false;
+                if (peerLinkRequests != null) {
+                    wt2Var.j.addAll(peerLinkRequests.requests);
+                    String str = peerLinkRequests.next_offset;
+                    wt2Var.k = str;
+                    wt2Var.l = peerLinkRequests.total_count;
+                    wt2Var.n = str == null;
+                    wt2Var.a();
+                    vt2 vt2Var2 = wt2Var.h;
+                    if (vt2Var2 != null) {
+                        vt2Var2.y();
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    wt2Var.c.g0(tL_error2, false);
+                    break;
+                }
+                break;
         }
-        pq7.v1(this.a).c3(-j, this.b, false, this.c, new a10((Object) eVar, j, (byte) 1));
-    }
-
-    public /* synthetic */ tt2(gq3 gq3Var, int i, TLRPC.Chat chat, long j, boolean z) {
-        this.d = gq3Var;
-        this.a = i;
-        this.e = chat;
-        this.b = j;
-        this.c = z;
     }
 }

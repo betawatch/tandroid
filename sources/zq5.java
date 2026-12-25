@@ -1,29 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class zq5 extends c4 {
-    public static final Parcelable.Creator<zq5> CREATOR = new z8e(3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class zq5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ br5 b;
 
-    public zq5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
+    public /* synthetic */ zq5(br5 br5Var, byte b) {
+        this.a = b;
+        this.b = br5Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.c(parcel, 3, this.b);
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        umf.s(parcel, r);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ey1 ey1Var;
+        ew ewVar;
+        byte b = this.a;
+        br5 br5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                br5Var.x = floatValue;
+                br5Var.e.setTranslationY(floatValue * cn.M(48.0f));
+                br5Var.e.setPadding(0, 0, 0, (int) (br5Var.x * cn.M(48.0f)));
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                br5Var.I = floatValue2;
+                br5Var.n.setScaleX(cn.V1(0.95f, 1.0f, floatValue2));
+                br5Var.n.setScaleY(cn.V1(0.95f, 1.0f, br5Var.I));
+                fu1 fu1Var = br5Var.f;
+                if (fu1Var != null && (ey1Var = fu1Var.a) != null && (ewVar = ey1Var.e4) != null) {
+                    ewVar.setScaleX(cn.V1(1.0f, 0.95f, br5Var.I));
+                    br5Var.f.a.e4.setScaleY(cn.V1(1.0f, 0.95f, br5Var.I));
+                }
+                br5Var.h.setAlpha(br5Var.I);
+                break;
+        }
     }
 }

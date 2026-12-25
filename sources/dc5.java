@@ -1,77 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class dc5 {
-    public static final int a;
-    public static final dc5 b;
+public abstract class dc5 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
 
-    static {
-        int i = xc5.e;
-        a = 12451000;
-        b = new dc5();
+    public boolean a(jvd jvdVar) {
+        throw new UnsupportedOperationException();
     }
 
-    public Intent a(int i, Context context, String str) {
-        if (i != 1 && i != 2) {
-            if (i != 3) {
-                return null;
-            }
-            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(fromParts);
-            return intent;
-        }
-        if (context != null && y6f.a(context)) {
-            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
-            intent2.setPackage("com.google.android.wearable.app");
-            return intent2;
-        }
-        StringBuilder sb = new StringBuilder("gcore_");
-        sb.append(a);
-        sb.append("-");
-        if (!TextUtils.isEmpty(str)) {
-            sb.append(str);
-        }
-        sb.append("-");
-        if (context != null) {
-            sb.append(context.getPackageName());
-        }
-        sb.append("-");
-        if (context != null) {
-            try {
-                sb.append(lrd.a(context).c(0, context.getPackageName()).versionCode);
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
-        }
-        String sb2 = sb.toString();
-        Intent intent3 = new Intent("android.intent.action.VIEW");
-        Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
-        if (!TextUtils.isEmpty(sb2)) {
-            appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
-        }
-        intent3.setData(appendQueryParameter.build());
-        intent3.setPackage("com.android.vending");
-        intent3.addFlags(TLObject.FLAG_19);
-        return intent3;
-    }
-
-    public int b(Context context) {
-        return c(context, a);
-    }
-
-    public final int c(Context context, int i) {
-        int c = xc5.c(context, i);
-        if (c != 18 ? c == 1 ? xc5.d(context) : false : true) {
-            return 18;
-        }
-        return c;
+    public void b() {
+        throw new UnsupportedOperationException();
     }
 }

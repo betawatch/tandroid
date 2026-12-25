@@ -1,27 +1,28 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class o56 extends lp9 {
-    public final /* synthetic */ di6 a;
-    public final /* synthetic */ a66 b;
+public final class o56 extends ni6 {
+    public final /* synthetic */ s56 Q;
 
-    public o56(a66 a66Var, di6 di6Var) {
-        this.b = a66Var;
-        this.a = di6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o56(s56 s56Var, Context context, e eVar, h01 h01Var, boolean z) {
+        super(context, eVar, h01Var, false, z);
+        this.Q = s56Var;
     }
 
-    @Override // lp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        a66 a66Var = this.b;
-        a66Var.E0();
-        if (!a66Var.K1 || a66Var.J1) {
-            return;
-        }
-        if (a66Var.L1 - this.a.M0() < 10) {
-            a66Var.A0();
-        }
+    @Override // ni6
+    public final void f(SpannableStringBuilder spannableStringBuilder) {
+        x56 x56Var = this.Q.c;
+        yz0 yz0Var = x56Var.c;
+        int i = x56.g2;
+        u51 Q = new b61(yz0Var, x56Var.K0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

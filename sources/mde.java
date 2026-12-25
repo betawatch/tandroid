@@ -1,192 +1,141 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
-import java.util.Iterator;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class mde {
-    public static final String a(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
-        }
-        return sb.toString();
+public final class mde extends o1e implements xde, RandomAccess {
+    public final ArrayList b;
+
+    static {
+        new mde(10).a = false;
     }
 
-    public static final void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                b(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                b(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            gbf gbfVar = gbf.c;
-            sb.append(iyf.a(new gbf(((String) obj).getBytes(ugf.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof gbf) {
-            sb.append(": \"");
-            sb.append(iyf.a((gbf) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof bgf) {
-            sb.append(" {");
-            c((bgf) obj, sb, i + 2);
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj.toString());
-            return;
-        }
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        int i4 = i + 2;
-        b(sb, i4, "key", entry.getKey());
-        b(sb, i4, "value", entry.getValue());
-        sb.append("\n");
-        while (i2 < i) {
-            sb.append(' ');
-            i2++;
-        }
-        sb.append("}");
+    public mde(int i) {
+        this(new ArrayList(i));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x01f7, code lost:
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ void add(int i, Object obj) {
+        c();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // o1e, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        c();
+        if (collection instanceof xde) {
+            collection = ((xde) collection).d();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override // o1e, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        c();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // xde
+    public final List d() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
     
-        if (((java.lang.Double) r4).doubleValue() == 0.0d) goto L115;
+        if (sre.a.b(r0, 0, r0.length) != false) goto L17;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:81:0x01c5, code lost:
-    
-        if (((java.lang.Boolean) r4).booleanValue() == false) goto L115;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x0230, code lost:
-    
-        r6 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x01d4, code lost:
-    
-        if (((java.lang.Integer) r4).intValue() == 0) goto L115;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x01e5, code lost:
-    
-        if (((java.lang.Float) r4).floatValue() == 0.0f) goto L115;
-     */
+    @Override // java.util.AbstractList, java.util.List
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void c(bgf bgfVar, StringBuilder sb, int i) {
-        boolean equals;
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        TreeSet treeSet = new TreeSet();
-        for (Method method : bgfVar.getClass().getDeclaredMethods()) {
-            hashMap2.put(method.getName(), method);
-            if (method.getParameterTypes().length == 0) {
-                hashMap.put(method.getName(), method);
-                if (method.getName().startsWith("get")) {
-                    treeSet.add(method.getName());
-                }
-            }
+    public final Object get(int i) {
+        String str;
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
         }
-        Iterator it = treeSet.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            String substring = str.startsWith("get") ? str.substring(3) : str;
-            boolean z = true;
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List")) {
-                String valueOf = String.valueOf(substring.substring(0, 1).toLowerCase());
-                String n = ax2.n(4, 1, substring);
-                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
-                Method method2 = (Method) hashMap.get(str);
-                if (method2 != null && method2.getReturnType().equals(List.class)) {
-                    b(sb, i, a(concat), bgf.e(method2, bgfVar, new Object[0]));
-                }
+        if (obj instanceof m4e) {
+            m4e m4eVar = (m4e) obj;
+            str = m4eVar.size() == 0 ? "" : new String(m4eVar.b, m4eVar.c(), m4eVar.size(), nae.a);
+            int c = m4eVar.c();
+            if (!sre.a.b(m4eVar.b, c, m4eVar.size() + c)) {
+                return str;
             }
-            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
-                String valueOf2 = String.valueOf(substring.substring(0, 1).toLowerCase());
-                String n2 = ax2.n(3, 1, substring);
-                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
-                Method method3 = (Method) hashMap.get(str);
-                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
-                    b(sb, i, a(concat2), bgf.e(method3, bgfVar, new Object[0]));
-                }
-            }
-            if (((Method) hashMap2.get(substring.length() != 0 ? "set".concat(substring) : new String("set"))) != null) {
-                if (substring.endsWith("Bytes")) {
-                    String n3 = ax2.n(5, 0, substring);
-                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
-                    }
-                }
-                String valueOf3 = String.valueOf(substring.substring(0, 1).toLowerCase());
-                String substring2 = substring.substring(1);
-                String concat3 = substring2.length() != 0 ? valueOf3.concat(substring2) : new String(valueOf3);
-                Method method4 = (Method) hashMap.get(substring.length() != 0 ? "get".concat(substring) : new String("get"));
-                Method method5 = (Method) hashMap.get(substring.length() != 0 ? "has".concat(substring) : new String("has"));
-                if (method4 != null) {
-                    Object e = bgf.e(method4, bgfVar, new Object[0]);
-                    if (method5 == null) {
-                        if (!(e instanceof Boolean)) {
-                            if (!(e instanceof Integer)) {
-                                if (!(e instanceof Float)) {
-                                    if (!(e instanceof Double)) {
-                                        equals = e instanceof String ? e.equals("") : e instanceof gbf ? e.equals(gbf.c) : !(e instanceof e6f) ? false : false;
-                                    }
-                                }
-                            }
-                        }
-                        if (equals) {
-                            z = false;
-                        }
-                    } else {
-                        z = ((Boolean) bgf.e(method5, bgfVar, new Object[0])).booleanValue();
-                    }
-                    if (z) {
-                        b(sb, i, a(concat3), e);
-                    }
-                }
-            }
+        } else {
+            byte[] bArr = (byte[]) obj;
+            str = new String(bArr, nae.a);
         }
-        dsf dsfVar = bgfVar.zzb;
-        if (dsfVar != null) {
-            for (int i2 = 0; i2 < dsfVar.a; i2++) {
-                b(sb, i, String.valueOf(dsfVar.b[i2] >>> 3), dsfVar.c[i2]);
-            }
+        arrayList.set(i, str);
+        return str;
+    }
+
+    @Override // vbe
+    public final vbe i(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            qe8.d();
+            return null;
         }
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new mde(arrayList2);
+    }
+
+    @Override // xde
+    public final xde j() {
+        return this.a ? new lqe(this) : this;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        c();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (!(remove instanceof m4e)) {
+            return new String((byte[]) remove, nae.a);
+        }
+        m4e m4eVar = (m4e) remove;
+        return m4eVar.size() == 0 ? "" : new String(m4eVar.b, m4eVar.c(), m4eVar.size(), nae.a);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        c();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (!(obj2 instanceof m4e)) {
+            return new String((byte[]) obj2, nae.a);
+        }
+        m4e m4eVar = (m4e) obj2;
+        return m4eVar.size() == 0 ? "" : new String(m4eVar.b, m4eVar.c(), m4eVar.size(), nae.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
+    }
+
+    public mde(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // o1e, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

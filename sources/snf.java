@@ -1,16 +1,23 @@
 // default package
 
-import android.text.Spannable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class snf {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
-        }
-        spannable.setSpan(obj, i, i2, 33);
+public final class snf extends c4 {
+    public static final Parcelable.Creator<snf> CREATOR = new grf((byte) 3);
+    public final int a;
+
+    public snf(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.s(parcel, r);
     }
 }

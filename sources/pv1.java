@@ -1,34 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class pv1 extends a7c {
-    public final /* synthetic */ yx1 O;
+public final class pv1 extends ws8 {
+    public final /* synthetic */ Bitmap a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ wx1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pv1(yx1 yx1Var, h8c h8cVar, Activity activity) {
-        super(activity, h8cVar);
-        this.O = yx1Var;
+    public pv1(wx1 wx1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = wx1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
-    public final void d() {
-        int i = -(cn.M(16.0f) + getMeasuredHeight());
-        yx1 yx1Var = this.O;
-        setTranslationY((yx1Var.e0.getTop() - yx1Var.q1.getMeasuredHeight()) - ((1.0f - getPrepareProgress()) * (r2 + i)));
+    @Override // ws8, ct8
+    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.L((l17) this.b.get(0), bzcVar, z, i2, z2, 0L);
     }
 
-    @Override // a7c, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
-    }
-
-    @Override // a7c, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    @Override // ws8, ct8
+    public final vz5 k(int i) {
+        return new vz5(this.a, null, 0);
     }
 }

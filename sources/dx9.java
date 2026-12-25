@@ -1,123 +1,188 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
+import android.text.SpannableString;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class dx9 extends FrameLayout implements e8c, l6c {
-    public final h8c a;
-    public final x79 b;
-    public final AnimatedArrowDrawable c;
-    public final px9 d;
-    public final Paint e;
-    public nn0 f;
-    public kz9 h;
-    public boolean n;
+public final class dx9 implements o84 {
+    public final /* synthetic */ kx9 a;
 
-    public dx9(Context context, h8c h8cVar) {
-        super(context);
-        this.e = new Paint();
-        this.a = h8cVar;
-        setClipToPadding(false);
-        setWillNotDraw(false);
-        AnimatedArrowDrawable animatedArrowDrawable = new AnimatedArrowDrawable(l8c.u0(l8c.ml, h8cVar));
-        this.c = animatedArrowDrawable;
-        animatedArrowDrawable.setCallback(new lp(this, (byte) 9));
-        x79 x79Var = new x79((byte) 2, context, this);
-        this.b = x79Var;
-        x79Var.setOnClickListener(new h29(this, (byte) 14));
-        addView(x79Var, mgf.e(53, -1, 51));
-        px9 px9Var = new px9(context, h8cVar);
-        this.d = px9Var;
-        px9Var.setAllowNewlines(false);
-        px9Var.setTextSize(1, yxa.S0);
-        px9Var.setHint(xo6.M0(2131753971, null));
-        px9Var.setPadding(0, cn.M(14.0f), 0, cn.M(12.66f));
-        px9Var.setListener(new ax9(this));
-        px9Var.setDelegate(new jk9((Object) this, (byte) 6));
-        addView(px9Var, mgf.d(-1, -2.0f, 51, 53.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public dx9(kx9 kx9Var) {
+        this.a = kx9Var;
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.ml));
-        hashSet.add(Integer.valueOf(l8c.ol));
+    @Override // o84
+    public final boolean A() {
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        kz9 kz9Var = this.h;
-        m6c textSelectionHelper = kz9Var != null ? kz9Var.a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            if (this.d.getLayout() != null) {
-                canvas.save();
-                canvas.translate(r1.getPaddingLeft() + r1.getLeft(), r1.getPaddingTop() + r1.getTop());
-                textSelectionHelper.Y(canvas, this, 0);
-                canvas.restore();
+    @Override // o84
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // o84
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // o84
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // o84
+    public final int f() {
+        return 0;
+    }
+
+    @Override // o84
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // o84
+    public final void j(int i) {
+        pw9 focusedEditTextOrNull;
+        kx9 kx9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = kx9Var.T.getFocusedEditTextOrNull()) != null) {
+            kx9Var.V0 = focusedEditTextOrNull;
+            kx9Var.W0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+        }
+        boolean z = i != 0;
+        kx9Var.G0 = z;
+        kx9Var.i0(z);
+    }
+
+    @Override // o84
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // o84
+    public final boolean l() {
+        pw9 B0 = this.a.B0();
+        if (B0 == null || B0.length() == 0) {
+            return false;
+        }
+        B0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override // o84
+    public final void m(String str) {
+        kx9 kx9Var = this.a;
+        pw9 B0 = kx9Var.B0();
+        if (B0 != null) {
+            int C0 = kx9Var.C0(B0);
+            try {
+                CharSequence m = s24.m(str, B0.getPaint().getFontMetricsInt(), false, null, 0);
+                B0.setText(B0.getText().insert(C0, m));
+                int length = C0 + m.length();
+                B0.setSelection(length, length);
+                if (B0 == kx9Var.V0) {
+                    kx9Var.W0 = length;
+                }
+            } catch (Exception unused) {
             }
         }
-        super.dispatchDraw(canvas);
     }
 
-    @Override // l6c
-    public final void g(ArrayList arrayList) {
-        px9 px9Var = this.d;
-        Layout layout = px9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new bx9(this, layout, px9Var.getPaddingLeft() + px9Var.getLeft(), px9Var.getPaddingTop() + px9Var.getTop()));
+    @Override // o84
+    public final float o() {
+        return 0.0f;
     }
 
-    public px9 getEditText() {
-        return this.d;
+    @Override // o84
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
     }
 
-    public nn0 getRow() {
-        return this.f;
+    @Override // o84
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        nn0 nn0Var = this.f;
-        if (nn0Var != null) {
-            TL_iv.PageBlock pageBlock = nn0Var.b;
-            if ((pageBlock instanceof TL_iv.pageBlockDetails) && ((TL_iv.pageBlockDetails) pageBlock).open) {
-                return;
+    @Override // o84
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        kx9 kx9Var = this.a;
+        pw9 B0 = kx9Var.B0();
+        if (B0 != null) {
+            int C0 = kx9Var.C0(B0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                co coVar = document != null ? new co(document, B0.getPaint().getFontMetricsInt()) : new co(j, B0.getPaint().getFontMetricsInt());
+                coVar.cacheType = rn.f();
+                spannableString.setSpan(coVar, 0, spannableString.length(), 33);
+                B0.setText(B0.getText().insert(C0, spannableString));
+                int length = C0 + spannableString.length();
+                B0.setSelection(length, length);
+                if (B0 == kx9Var.V0) {
+                    kx9Var.W0 = length;
+                }
+            } catch (Exception unused) {
             }
         }
-        canvas.drawRect(0.0f, r0 - 1, getMeasuredWidth(), getMeasuredHeight(), this.e);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // o84
+    public final boolean z() {
+        return this.a.G0;
     }
 
-    public void setLocked(boolean z) {
-        this.d.setLocked(z);
+    @Override // o84
+    public final void n() {
     }
 
-    @Override // e8c
-    public final void updateColors() {
-        this.d.updateColors();
-        int i = l8c.ml;
-        h8c h8cVar = this.a;
-        int u0 = l8c.u0(i, h8cVar);
-        AnimatedArrowDrawable animatedArrowDrawable = this.c;
-        animatedArrowDrawable.a.setColor(u0);
-        animatedArrowDrawable.invalidateSelf();
-        this.e.setColor(l8c.u0(l8c.ol, h8cVar));
+    @Override // o84
+    public final void p() {
+    }
+
+    @Override // o84
+    public final void t() {
+    }
+
+    @Override // o84
+    public final void g(aqc aqcVar) {
+    }
+
+    @Override // o84
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // o84
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // o84
+    public final void r(int i) {
+    }
+
+    @Override // o84
+    public final void y(long j) {
+    }
+
+    @Override // o84
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // o84
+    public final void c(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // o84
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // o84
+    public final void x(View view, TLRPC.Document document, String str, Object obj, mh7 mh7Var, boolean z, int i) {
     }
 }

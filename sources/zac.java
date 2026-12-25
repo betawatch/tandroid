@@ -1,11 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public interface zac {
-    boolean a();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    boolean o();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class zac extends c4 {
+    public static final Parcelable.Creator<zac> CREATOR = new w8f(23);
+    public long a;
+    public long b;
 
-    void u(boolean z);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        long j = this.a;
+        nlf.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        nlf.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        nlf.s(parcel, r);
+    }
 }

@@ -1,38 +1,48 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rt2 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final /* synthetic */ class rt2 implements ks7, hs7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ r28 d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ rt2(int i, int i2, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = obj;
+    public /* synthetic */ rt2(ef efVar, e eVar, int i, long j, boolean z) {
+        this.d = efVar;
+        this.e = eVar;
+        this.a = i;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        Object obj = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((ef[]) obj)[0] = null;
-                break;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                ((dyc) obj).a(null, "CANCELLED");
-                break;
+    @Override // hs7
+    public final void p(boolean z) {
+        eq3 eq3Var = (eq3) this.d;
+        TLRPC.Chat chat = (TLRPC.Chat) this.e;
+        eq3Var.h4(this.a, this.b, chat, this.c, z);
+    }
+
+    @Override // ks7
+    public final void run(long j) {
+        ef efVar = (ef) this.d;
+        e eVar = (e) this.e;
+        efVar.dismiss();
+        if (j == 0) {
+            return;
         }
+        cq7.w1(this.a).d3(-j, this.b, false, this.c, new a10((Object) eVar, j, (byte) 1));
+    }
+
+    public /* synthetic */ rt2(eq3 eq3Var, int i, TLRPC.Chat chat, long j, boolean z) {
+        this.d = eq3Var;
+        this.a = i;
+        this.e = chat;
+        this.b = j;
+        this.c = z;
     }
 }

@@ -1,69 +1,88 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import android.view.View;
+import com.google.firebase.components.ComponentRegistrar;
+import java.nio.charset.Charset;
+import java.util.List;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class es2 implements dyc {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class es2 implements bxc, lv2, we, NativeLifecycleLock.NativeDisposer, pmc, o95, fl6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ js2 b;
 
-    public /* synthetic */ es2(js2 js2Var, byte b) {
-        this.a = b;
-        this.b = js2Var;
+    @Override // pmc
+    public final Object apply(Object obj) {
+        sd3.b.getClass();
+        return a53.a.H0((y43) obj).getBytes(Charset.forName("UTF-8"));
     }
 
-    @Override // dyc
-    public final void a(Object obj, Object obj2) {
-        String M0;
+    @Override // o95
+    public final void c(jzc jzcVar) {
+        b2e.e("DebugViewShaderProgram", "Exception caught by errorListener.", jzcVar);
+    }
+
+    @Override // lv2
+    public final List d(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override // bxc
+    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
-        js2 js2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                arrayList.add(htc.l(0, js2Var.h));
-                htc c = htc.c(1, R.drawable.msg_groups_create, xo6.M0(2131751862, null));
-                c.r = true;
-                arrayList.add(c);
-                arrayList.add(htc.G(2, cn.M(14.0f)));
-                ArrayList arrayList2 = js2Var.n;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(htc.u(3, xo6.M0(2131751892, null)));
-                    ArrayList arrayList3 = js2Var.n;
-                    int size = arrayList3.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj3 = arrayList3.get(i);
-                        i++;
-                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                        TLRPC.ChatFull O0 = js2Var.getMessagesController().O0(chat.id);
-                        htc x = htc.x(chat);
-                        long j = chat.id;
-                        x.d = (int) (j ^ (j >>> 32));
-                        if (O0 != null) {
-                            ArrayList<TL_communities.CommunityPeer> arrayList4 = O0.linked_peers;
-                            M0 = xo6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
-                        } else {
-                            M0 = xo6.M0(2131748415, null);
-                        }
-                        x.n = M0;
-                        arrayList.add(x);
-                    }
-                    break;
-                }
+        return Boolean.FALSE;
+    }
+
+    @Override // fl6
+    public final void invoke(Object obj) {
+        ql qlVar = (ql) obj;
+        switch (this.a) {
+            case 21:
+                qlVar.getClass();
+                break;
+            case 22:
+                qlVar.getClass();
+                break;
+            case 23:
+                qlVar.getClass();
+                break;
+            case 24:
+                qlVar.getClass();
+                break;
+            case 25:
+                qlVar.getClass();
+                break;
+            case 26:
+                qlVar.getClass();
+                break;
+            case 27:
+                qlVar.getClass();
+                break;
+            case 28:
+                qlVar.getClass();
                 break;
             default:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    zt2.d(0, js2Var.b, js2Var);
-                    break;
-                } else {
-                    d61.b0(js2Var).g0(tL_error, false);
-                    break;
-                }
+                qlVar.getClass();
+                break;
         }
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        efVar.dismiss();
+    }
+
+    public /* synthetic */ es2(byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ es2(pl plVar, String str, long j, long j2) {
+        this.a = (byte) 27;
     }
 }

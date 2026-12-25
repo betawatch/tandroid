@@ -4,7 +4,7 @@ import android.media.AudioManager;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class n20 implements AudioManager.OnAudioFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -26,31 +26,31 @@ public final /* synthetic */ class n20 implements AudioManager.OnAudioFocusChang
                 p20Var.getClass();
                 if (i != -3 && i != -2) {
                     if (i == -1) {
-                        ke4 ke4Var = p20Var.c;
-                        if (ke4Var != null) {
-                            ke4Var.h.b(33, -1, 0).b();
+                        ie4 ie4Var = p20Var.c;
+                        if (ie4Var != null) {
+                            ie4Var.h.b(33, -1, 0).b();
                         }
                         p20Var.a();
                         p20Var.b(1);
                         break;
                     } else if (i == 1) {
                         p20Var.b(2);
-                        ke4 ke4Var2 = p20Var.c;
-                        if (ke4Var2 != null) {
-                            ke4Var2.h.b(33, 1, 0).b();
+                        ie4 ie4Var2 = p20Var.c;
+                        if (ie4Var2 != null) {
+                            ie4Var2.h.b(33, 1, 0).b();
                             break;
                         }
                     } else {
-                        j19.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                        k09.q(i, "Unknown focus change type: ", "AudioFocusManager");
                         break;
                     }
                 } else if (i != -2 && ((e20Var = p20Var.d) == null || e20Var.a != 1)) {
                     p20Var.b(4);
                     break;
                 } else {
-                    ke4 ke4Var3 = p20Var.c;
-                    if (ke4Var3 != null) {
-                        ke4Var3.h.b(33, 0, 0).b();
+                    ie4 ie4Var3 = p20Var.c;
+                    if (ie4Var3 != null) {
+                        ie4Var3.h.b(33, 0, 0).b();
                     }
                     p20Var.b(3);
                     break;

@@ -1,22 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class atf {
-    public static String a(int i) {
-        if (i == 100) {
-            return "HIGH_ACCURACY";
+    public static /* synthetic */ boolean a(Unsafe unsafe, jbe jbeVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(jbeVar, j, obj, obj2)) {
+            if (unsafe.getObject(jbeVar, j) != obj && unsafe.getObject(jbeVar, j) != obj) {
+                return false;
+            }
         }
-        if (i == 102) {
-            return "BALANCED_POWER_ACCURACY";
-        }
-        if (i == 104) {
-            return "LOW_POWER";
-        }
-        if (i == 105) {
-            return "PASSIVE";
-        }
-        qf8.d();
-        return null;
+        return true;
     }
 }

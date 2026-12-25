@@ -1,200 +1,43 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class h5b implements zf7 {
-    public final e5b a;
-    public final zi0 b;
-    public final h8c c;
-    public final no0 d;
-    public View e;
-    public boolean f;
-    public boolean n;
-    public RectF r;
-    public int s;
-    public int w;
-    public int h = 0;
-    public final int[] x = new int[2];
-    public final Rect y = new Rect();
+public final class h5b extends FrameLayout {
+    public final g5b a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ j5b e;
 
-    public h5b(e5b e5bVar, zi0 zi0Var, h8c h8cVar) {
-        this.a = e5bVar;
-        this.b = zi0Var;
-        this.c = h8cVar;
-        this.d = fie.m(h8cVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h5b(j5b j5bVar, Context context) {
+        super(context);
+        this.e = j5bVar;
+        setVisibility(4);
+        g5b g5bVar = new g5b(j5bVar, context, (byte) 1);
+        this.a = g5bVar;
+        addView(g5bVar, new FrameLayout.LayoutParams(0, 0, 51));
     }
 
-    @Override // zf7
-    public final boolean a() {
-        return false;
-    }
-
-    @Override // zf7
-    public final void b(e5b e5bVar, t7 t7Var) {
-        boolean z = e5bVar != null;
-        if (this.f != z) {
-            this.f = z;
-            View view = this.e;
-            if (z) {
-                this.h = view.getVisibility();
-                this.e.setVisibility(4);
-            } else if (view.getVisibility() == 4) {
-                this.e.setVisibility(this.h);
-            }
+    public final void a() {
+        if (this.e.P == null) {
+            return;
         }
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
     }
 
-    @Override // zf7
-    public final boolean c(t7 t7Var, RectF rectF) {
-        RectF rectF2 = this.r;
-        if (rectF2 != null) {
-            rectF.set(rectF2);
-            return true;
-        }
-        rectF.set(0.0f, 0.0f, this.e.getWidth(), this.e.getHeight());
-        return true;
+    public final void b() {
+        g5b g5bVar;
+        setVisibility(((!this.d || (g5bVar = this.e.P) == null) ? 4 : g5bVar.getVisibility()) == 0 ? 0 : 4);
     }
 
-    @Override // zf7
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // zf7
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // zf7
-    public final boolean g(t7 t7Var) {
-        return false;
-    }
-
-    @Override // zf7
-    public final int getButtonsGlassBackgroundColor() {
-        no0 no0Var = this.d;
-        return no0Var.a(no0Var.e);
-    }
-
-    @Override // zf7
-    public final ao0 getButtonsGlassColorProvider() {
-        return this.d;
-    }
-
-    @Override // zf7
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // zf7
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override // zf7
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override // zf7
-    public final ao0 getMenuGlassColorProvider() {
-        return this.d;
-    }
-
-    @Override // zf7
-    public final View getMenuHostView() {
-        return this.e;
-    }
-
-    @Override // zf7
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override // zf7
-    public final h8c getMenuResourcesProvider() {
-        return this.c;
-    }
-
-    @Override // zf7
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override // zf7
-    public final int getMenuShiftX() {
-        return this.s;
-    }
-
-    @Override // zf7
-    public final int getMenuShiftY() {
-        return this.w;
-    }
-
-    @Override // zf7
-    public final View getMenuView() {
-        return this.e;
-    }
-
-    @Override // zf7
-    public final e5b getOpenMenuOverlay() {
-        if (this.f) {
-            return this.a;
-        }
-        return null;
-    }
-
-    @Override // zf7
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // zf7
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // zf7
-    public final boolean j() {
-        View view = this.e;
-        if (view == null || this.n) {
-            return false;
-        }
-        int[] iArr = this.x;
-        view.getLocationOnScreen(iArr);
-        View view2 = this.e;
-        Rect rect = this.y;
-        view2.getWindowVisibleDisplayFrame(rect);
-        return (this.e.getHeight() / 2) + iArr[1] > (rect.height() > 0 ? rect.centerY() : cn.q.y / 2);
-    }
-
-    @Override // zf7
-    public final boolean k(t7 t7Var) {
-        return true;
-    }
-
-    @Override // zf7
-    public final io0 l(e5b e5bVar) {
-        io0 c = this.b.e.c(e5bVar, null, false);
-        c.q(this.d);
-        j19.s(c, cn.M(21.0f), 6.0f);
-        return c;
-    }
-
-    @Override // zf7
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // zf7
-    public final void setMenuGlassFrostedProgress(float f) {
-        ib5 ib5Var = this.b.f;
-        if (ib5Var != null) {
-            ib5Var.l(f);
-        }
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

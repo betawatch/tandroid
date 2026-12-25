@@ -1,40 +1,33 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class yub extends wy3 {
-    public final /* synthetic */ svb f0;
+public final /* synthetic */ class yub implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bvb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yub(svb svbVar, Context context, boolean z) {
-        super(context, z);
-        this.f0 = svbVar;
+    public /* synthetic */ yub(bvb bvbVar, byte b) {
+        this.a = b;
+        this.b = bvbVar;
     }
 
-    @Override // wy3
-    public final void k0(boolean z) {
-        svb svbVar = this.f0;
-        svbVar.s1.b(svbVar.g1.getText());
-        svbVar.s1.a(false, z, svbVar.o0);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        nn9 nn9Var = this.f0.S0;
-        if (nn9Var != null) {
-            nn9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bvb bvbVar = this.b;
+        switch (b) {
+            case 0:
+                nvb nvbVar = bvbVar.m0;
+                nvbVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nvbVar.V();
+                break;
+            default:
+                nvb nvbVar2 = bvbVar.m0;
+                nvbVar2.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nvbVar2.V();
+                break;
         }
-    }
-
-    @Override // wy3, org.telegram.messenger.camera.CameraView
-    public final void toggleDual() {
-        super.toggleDual();
-        svb svbVar = this.f0;
-        svbVar.J0.setValue(isDual());
-        svbVar.J0.setContentDescription(xo6.M0(isDual() ? 2131754882 : 2131754883, null));
-        svbVar.e0(svbVar.B());
     }
 }

@@ -6,7 +6,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class in extends ImageReceiver {
     public final /* synthetic */ byte Q1;
@@ -45,15 +45,15 @@ public final class in extends ImageReceiver {
                 return super.g0(drawable, str, i, z, i2);
             case 3:
                 if (drawable != null && i != 1) {
-                    j19.u(((dq6) ((ge0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), m93.k, 250L);
+                    k09.u(((aq6) ((ge0) obj).L).h.animate().alpha(1.0f).translationY(0.0f), k93.k, 250L);
                 }
                 return super.g0(drawable, str, i, z, i2);
             case 4:
-                jn8 jn8Var = (jn8) obj;
+                jm8 jm8Var = (jm8) obj;
                 boolean g03 = super.g0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = jn8Var.M0) != null) {
+                if (i == 1 && (runnable = jm8Var.M0) != null) {
                     runnable.run();
-                    jn8Var.M0 = null;
+                    jm8Var.M0 = null;
                 }
                 return g03;
             case 5:
@@ -73,7 +73,7 @@ public final class in extends ImageReceiver {
                 super.invalidate();
                 break;
             case 2:
-                View view = ((fc2) obj).b;
+                View view = ((dc2) obj).b;
                 if (view != null) {
                     view.invalidate();
                     break;
@@ -81,9 +81,9 @@ public final class in extends ImageReceiver {
                 break;
             case 6:
                 super.invalidate();
-                mgd mgdVar = ((lgd) obj).d0;
-                int i = mgd.M1;
-                mgdVar.h0();
+                dfd dfdVar = ((cfd) obj).d0;
+                int i = dfd.M1;
+                dfdVar.h0();
                 break;
             default:
                 super.invalidate();

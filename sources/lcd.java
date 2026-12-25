@@ -1,61 +1,37 @@
 // default package
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class lcd extends ifd {
-    public final /* synthetic */ byte H = 0;
-    public final /* synthetic */ Object I;
+public final class lcd extends kdd {
+    public final /* synthetic */ ycd q0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lcd(ygd ygdVar, Context context, g8d g8dVar) {
-        super(context, g8dVar, 0);
-        this.I = ygdVar;
+    public lcd(ycd ycdVar, Context context) {
+        super(context);
+        this.q0 = ycdVar;
     }
 
-    @Override // ifd
-    public final void a() {
-        byte b = this.H;
-        Object obj = this.I;
-        switch (b) {
-            case 0:
-                mcd mcdVar = (mcd) obj;
-                mcdVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                mcdVar.a.invalidate();
-                break;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((ygd) obj).a.setVisibility(0);
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        ycd ycdVar = this.q0;
+        if (ycdVar.r <= 0 || getMeasuredHeight() <= ycdVar.r) {
+            return;
         }
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ycdVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
     }
 
-    @Override // ifd, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.H) {
-            case 1:
-                ImageView imageView = ((ygd) this.I).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lcd(mcd mcdVar, Context context, icd icdVar) {
-        super(context, icdVar, 2);
-        this.I = mcdVar;
+    @Override // kdd
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        ycd ycdVar = this.q0;
+        ycdVar.n1(ycdVar.I0);
+        ycdVar.o1(fArr);
     }
 }

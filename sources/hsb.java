@@ -1,46 +1,28 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class hsb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final /* synthetic */ ksb c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class hsb extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hsb(ksb ksbVar, Context context) {
+    public hsb(z6c z6cVar, Context context, boolean z) {
         super(context);
-        this.c = ksbVar;
-        this.a = new Path();
-        this.b = new RectF();
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        this.a.addRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), Path.Direction.CW);
-        isb isbVar = this.c.f;
-        if (isbVar != null) {
-            isbVar.setMaxWidth(getMeasuredWidth() - cn.M(32.0f));
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        pl4.w(textView, d7c.d5, z6cVar, 1, 20.0f);
+        addView(textView, eff.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        f8c.X(textView2, d7c.k5, z6cVar);
+        textView2.setTextSize(1, 14.0f);
+        if (z) {
+            addView(textView2, eff.t(-1, -2, 55, 27, 0, 27, 13));
         }
     }
 }

@@ -1,24 +1,47 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nkf extends c4 {
-    public static final Parcelable.Creator<nkf> CREATOR = new faf((byte) 5);
-    public int a;
-    public boolean b;
+public final class nkf {
+    public static fkf a(Object obj, Object obj2) {
+        fkf fkfVar = (fkf) obj;
+        fkf fkfVar2 = (fkf) obj2;
+        if (!fkfVar2.isEmpty()) {
+            if (!fkfVar.a) {
+                if (fkfVar.isEmpty()) {
+                    fkfVar = new fkf();
+                } else {
+                    fkf fkfVar3 = new fkf(fkfVar);
+                    fkfVar3.a = true;
+                    fkfVar = fkfVar3;
+                }
+            }
+            fkfVar.c();
+            if (!fkfVar2.isEmpty()) {
+                fkfVar.putAll(fkfVar2);
+            }
+        }
+        return fkfVar;
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        int i2 = this.a;
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        umf.s(parcel, r);
+    public static void b(Object obj, Object obj2) {
+        fkf fkfVar = (fkf) obj;
+        if (obj2 != null) {
+            qac.n();
+            return;
+        }
+        if (fkfVar.isEmpty()) {
+            return;
+        }
+        Iterator it = fkfVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
+        }
     }
 }

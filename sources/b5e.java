@@ -1,51 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class b5e extends e5e {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ e5e r;
+public abstract class b5e {
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b5e(e5e e5eVar, int i, int i2) {
-        super((byte) 1);
-        this.r = e5eVar;
-        this.h = i;
-        this.n = i2;
+    public static boolean a(vg3 vg3Var) {
+        yd8 yd8Var = new yd8(8);
+        int i = yid.a(vg3Var, yd8Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
+        }
+        vg3Var.h(yd8Var.a, 0, 4, false);
+        yd8Var.N(0);
+        int m = yd8Var.m();
+        if (m == 1463899717) {
+            return true;
+        }
+        b2e.d("WavHeaderReader", "Unsupported form type: " + m);
+        return false;
     }
 
-    @Override // r1e
-    public final int g() {
-        return this.r.h() + this.h + this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        czf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // r1e
-    public final int h() {
-        return this.r.h() + this.h;
-    }
-
-    @Override // r1e
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // e5e, java.util.List
-    /* renamed from: l */
-    public final e5e subList(int i, int i2) {
-        czf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static yid b(int i, vg3 vg3Var, yd8 yd8Var) {
+        yid a2 = yid.a(vg3Var, yd8Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 == i) {
+                return a2;
+            }
+            k09.q(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+            long j = a2.b;
+            long j2 = 8 + j;
+            if (j % 2 != 0) {
+                j2 = 9 + j;
+            }
+            if (j2 > 2147483647L) {
+                throw be8.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+            }
+            vg3Var.i((int) j2, false);
+            a2 = yid.a(vg3Var, yd8Var);
+        }
     }
 }

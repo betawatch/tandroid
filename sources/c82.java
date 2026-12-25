@@ -1,28 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c82 extends ei6 {
-    public final /* synthetic */ c62 r;
+public final class c82 extends dq6 {
+    public final /* synthetic */ byte H = 1;
+    public final /* synthetic */ r28 I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c82(c62 c62Var, Context context) {
-        super(context);
-        this.r = c62Var;
+    public c82(bq6 bq6Var, Context context, z6c z6cVar, boolean z) {
+        super(z6cVar, context, false, z);
+        this.I = bq6Var;
     }
 
-    @Override // ei6
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        h82 h82Var = (h82) this.r.V;
-        return k - (h82Var.j0.getPaddingTop() - (h82Var.L0 - h82Var.K0));
+    @Override // zn9
+    public final void f() {
+        byte b = this.H;
+        r28 r28Var = this.I;
+        switch (b) {
+            case 0:
+                f82 f82Var = (f82) r28Var;
+                c82 c82Var = f82Var.l0;
+                c4b c4bVar = f82Var.Q;
+                if (c4bVar != null) {
+                    c4bVar.setShowSearchProgress(c82Var.w);
+                }
+                TextView textView = f82Var.P;
+                if (textView != null) {
+                    textView.setText(uo6.a0(null, null, 2131747734, c82Var.h));
+                }
+                super.f();
+                break;
+            default:
+                bq6 bq6Var = (bq6) r28Var;
+                c4b c4bVar2 = bq6Var.r;
+                if (c4bVar2 != null) {
+                    c4bVar2.setShowSearchProgress(bq6Var.W.w);
+                }
+                TextView textView2 = bq6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(uo6.a0(null, null, 2131747734, bq6Var.W.h));
+                }
+                super.f();
+                break;
+        }
     }
 
-    @Override // ei6
-    public final int m(int i) {
-        return super.m(i) << 2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c82(f82 f82Var, Context context, z6c z6cVar, boolean z) {
+        super(z6cVar, context, z, false);
+        this.I = f82Var;
     }
 }

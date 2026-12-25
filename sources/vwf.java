@@ -1,59 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vwf extends h7g {
+public final class vwf extends y5g {
     private static final vwf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
+    private long zzf;
+    private long zzg;
+    private int zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zze = "";
+    private g6g zzh = u7g.d;
+    private String zzk = "";
 
     static {
         vwf vwfVar = new vwf();
         zzb = vwfVar;
-        h7g.e(vwf.class, vwfVar);
+        y5g.e(vwf.class, vwfVar);
     }
 
-    public static twf l() {
-        return (twf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(vwf vwfVar, int i) {
-        vwfVar.zzd |= 2;
-        vwfVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(vwf vwfVar, int i) {
-        vwfVar.zzd |= 4;
-        vwfVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(vwf vwfVar, boolean z) {
-        vwfVar.zzd |= 8;
-        vwfVar.zzh = z;
-    }
-
-    public static /* synthetic */ void p(vwf vwfVar, int i) {
-        vwfVar.zze = i - 1;
-        vwfVar.zzd |= 1;
-    }
-
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new e9g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", nu7.w, "zzf", "zzg", "zzh"});
+            return new v7g(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", swf.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
         }
         if (i2 == 3) {
             return new vwf();
         }
         if (i2 == 4) {
-            return new twf(zzb);
+            return new a0f(zzb);
         }
         if (i2 != 5) {
             return null;

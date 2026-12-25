@@ -1,57 +1,64 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class vrd {
-    public static final String[] a = {"bluestacks", "memuhyperv", "virtualbox"};
+public final class vrd extends vb5 {
+    @Override // dj0
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = esd.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        return queryLocalInterface instanceof gsd ? (gsd) queryLocalInterface : new csd(iBinder);
+    }
 
-    public static boolean a() {
-        File file = new File("/proc/bus/input/devices");
-        ArrayList arrayList = null;
-        if (file.canRead()) {
-            try {
-                ArrayList arrayList2 = new ArrayList();
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    if (readLine.startsWith("N: Name=\"")) {
-                        String substring = readLine.substring(9, readLine.length() - 1);
-                        if (!TextUtils.isEmpty(substring)) {
-                            arrayList2.add(substring);
-                        }
-                    }
-                }
-                bufferedReader.close();
-                arrayList = arrayList2;
-            } catch (IOException e) {
-                tk4.g(e, true);
-            }
+    @Override // dj0
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor == null || strArr == null) {
+            return;
         }
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                String str = (String) obj;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    if (str.toLowerCase().contains(a[i2])) {
-                        return true;
-                    }
-                }
-            }
+        super.e(str, fileDescriptor, printWriter, strArr);
+    }
+
+    @Override // dj0
+    public final ng4[] f() {
+        return j5e.b;
+    }
+
+    @Override // dj0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // dj0
+    public final void j(dv5 dv5Var, Set set) {
+        if (set != null) {
+            super.j(dv5Var, set);
         }
-        return false;
+    }
+
+    @Override // dj0
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override // dj0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // dj0
+    public final boolean x() {
+        return true;
     }
 }

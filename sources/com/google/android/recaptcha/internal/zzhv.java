@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-final class zzhv extends i0c implements q15 {
+final class zzhv extends bzb implements o15 {
     int zza;
     final /* synthetic */ zzib zzb;
     final /* synthetic */ zzxn zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhv(zzib zzibVar, zzxn zzxnVar, x13 x13Var) {
-        super(2, x13Var);
+    public zzhv(zzib zzibVar, zzxn zzxnVar, v13 v13Var) {
+        super(2, v13Var);
         this.zzb = zzibVar;
         this.zzc = zzxnVar;
     }
 
     @Override // ki0
-    public final x13 create(Object obj, x13 x13Var) {
-        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, x13Var);
+    public final v13 create(Object obj, v13 v13Var) {
+        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, v13Var);
         zzhvVar.zzd = obj;
         return zzhvVar;
     }
 
-    @Override // q15
+    @Override // o15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhv) create((zzhk) obj, (x13) obj2)).invokeSuspend(nuc.a);
+        return ((zzhv) create((zzhk) obj, (v13) obj2)).invokeSuspend(etc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0045, code lost:
@@ -46,10 +46,10 @@ final class zzhv extends i0c implements q15 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        t23 t23Var = t23.a;
+        r23 r23Var = r23.a;
         try {
             if (i == 0) {
-                jmf.b(obj);
+                blf.b(obj);
                 zzhkVar = (zzhk) this.zzd;
                 zzib zzibVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -60,11 +60,11 @@ final class zzhv extends i0c implements q15 {
                 obj = new zzhg(new zzhw(zzibVar, zzN, zzM, null));
             } else {
                 if (i != 1) {
-                    jmf.b(obj);
-                    return lxb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
+                    blf.b(obj);
+                    return nwb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
                 }
                 zzhkVar = (zzhk) this.zzd;
-                jmf.b(obj);
+                blf.b(obj);
             }
             this.zzd = null;
             this.zza = 2;

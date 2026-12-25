@@ -1,92 +1,45 @@
 // default package
 
-import android.util.Base64;
+import android.graphics.BlendMode;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pmd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ smd b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public abstract class pmd {
+    public static final BlendMode[] a;
 
-    public /* synthetic */ pmd(smd smdVar, byte b) {
-        this.a = b;
-        this.b = smdVar;
+    static {
+        BlendMode blendMode;
+        BlendMode blendMode2;
+        BlendMode blendMode3;
+        BlendMode blendMode4;
+        BlendMode blendMode5;
+        BlendMode blendMode6;
+        BlendMode blendMode7;
+        BlendMode blendMode8;
+        BlendMode blendMode9;
+        blendMode = BlendMode.SRC_OVER;
+        blendMode2 = BlendMode.SRC_IN;
+        blendMode3 = BlendMode.DST_IN;
+        blendMode4 = BlendMode.PLUS;
+        blendMode5 = BlendMode.SCREEN;
+        blendMode6 = BlendMode.OVERLAY;
+        blendMode7 = BlendMode.COLOR_DODGE;
+        blendMode8 = BlendMode.COLOR_BURN;
+        blendMode9 = BlendMode.SOFT_LIGHT;
+        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
     }
 
-    private final void a() {
-        smd smdVar = this.b;
-        smdVar.g();
-        synchronized (smdVar.a) {
-            if (smdVar.u) {
-                return;
+    public static void a(int i, Paint paint) {
+        BlendMode blendMode;
+        if (i > 0) {
+            BlendMode[] blendModeArr = a;
+            if (i < blendModeArr.length) {
+                blendMode = blendModeArr[i];
+                paint.setBlendMode(blendMode);
             }
-            cn.h3(new pmd(smdVar, (byte) 2), 1000L);
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
-    
-        return;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                smd smdVar = this.b;
-                f86 f86Var = smdVar.p;
-                if (f86Var != null) {
-                    try {
-                        if (!end.c.b()) {
-                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                        }
-                        f86Var.a.postMessage("{\"t\":\"close\"}");
-                    } catch (Exception unused) {
-                    }
-                }
-                smdVar.g();
-                return;
-            case 1:
-                this.b.c();
-                return;
-            case 2:
-                this.b.e();
-                return;
-            case 3:
-                a();
-                return;
-            default:
-                smd smdVar2 = this.b;
-                while (true) {
-                    synchronized (smdVar2.a) {
-                        f86 f86Var2 = smdVar2.p;
-                        if (!smdVar2.u && f86Var2 != null && smdVar2.r && !smdVar2.n.isEmpty()) {
-                            byte[] bArr = (byte[]) smdVar2.n.removeFirst();
-                            smdVar2.w -= bArr.length;
-                            try {
-                                if (!smdVar2.q) {
-                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
-                                    if (!end.c.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    f86Var2.a.postMessage(str);
-                                } else {
-                                    if (!end.a.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    f86Var2.a.postMessageWithPayload(new l11(new uld(bArr)));
-                                }
-                            } catch (Exception e) {
-                                tk4.g(e, true);
-                                smdVar2.h();
-                                return;
-                            }
-                        }
-                    }
-                }
-                break;
-        }
+        blendMode = null;
+        paint.setBlendMode(blendMode);
     }
 }

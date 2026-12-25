@@ -1,23 +1,24 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class tra implements View.OnClickListener {
-    public final /* synthetic */ bsa a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class tra extends w13 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ ura b;
+    public int c;
 
-    public tra(bsa bsaVar) {
-        this.a = bsaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tra(ura uraVar, w13 w13Var) {
+        super(w13Var);
+        this.b = uraVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        yj9 yj9Var = this.a.m1;
-        if (yj9Var.b() || yj9Var.getAnimatedDrawable() == null) {
-            return;
-        }
-        yj9Var.getAnimatedDrawable().I(40);
-        yj9Var.d();
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

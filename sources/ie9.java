@@ -1,265 +1,83 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ie9 implements z68 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final jj4 f = new jj4("key", y50.o(y50.n(fe9.class, new yz(1))));
-    public static final jj4 g = new jj4("value", y50.o(y50.n(fe9.class, new yz(2))));
-    public static final t96 h = new t96((byte) 1);
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final ke9 d = new ke9(this, (byte) 0);
+public final class ie9 {
+    public final /* synthetic */ byte a;
+    public final kcc b;
+    public final yd8 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-    public ie9(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int k(jj4 jj4Var) {
-        fe9 fe9Var = (fe9) jj4Var.b(fe9.class);
-        if (fe9Var != null) {
-            return fe9Var.tag();
-        }
-        throw new sa4("Field has no @Protobuf config");
-    }
-
-    @Override // z68
-    public final z68 a(jj4 jj4Var, Object obj) {
-        i(jj4Var, obj, true);
-        return this;
-    }
-
-    public final void b(jj4 jj4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((k(jj4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(jj4 jj4Var, int i, boolean z) {
-        if (z && i == 0) {
-            return;
-        }
-        fe9 fe9Var = (fe9) jj4Var.b(fe9.class);
-        if (fe9Var == null) {
-            throw new sa4("Field has no @Protobuf config");
-        }
-        int ordinal = fe9Var.intEncoding().ordinal();
-        if (ordinal == 0) {
-            l(fe9Var.tag() << 3);
-            l(i);
-        } else if (ordinal == 1) {
-            l(fe9Var.tag() << 3);
-            l((i << 1) ^ (i >> 31));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((fe9Var.tag() << 3) | 5);
-            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+    public ie9(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new kcc(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new yd8();
+                break;
+            default:
+                this.b = new kcc(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new yd8();
+                break;
         }
     }
 
-    @Override // z68
-    public final z68 d(jj4 jj4Var, boolean z) {
-        c(jj4Var, z ? 1 : 0, true);
-        return this;
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    @Override // z68
-    public final z68 e(jj4 jj4Var, int i) {
-        c(jj4Var, i, true);
-        return this;
-    }
-
-    @Override // z68
-    public final z68 f(jj4 jj4Var, double d) {
-        b(jj4Var, d, true);
-        return this;
-    }
-
-    @Override // z68
-    public final z68 g(jj4 jj4Var, long j) {
-        h(jj4Var, j, true);
-        return this;
-    }
-
-    public final void h(jj4 jj4Var, long j, boolean z) {
-        if (z && j == 0) {
-            return;
+    public static long c(yd8 yd8Var) {
+        int i = yd8Var.b;
+        if (yd8Var.a() < 9) {
+            return -9223372036854775807L;
         }
-        fe9 fe9Var = (fe9) jj4Var.b(fe9.class);
-        if (fe9Var == null) {
-            throw new sa4("Field has no @Protobuf config");
+        byte[] bArr = new byte[9];
+        yd8Var.k(0, 9, bArr);
+        yd8Var.N(i);
+        byte b = bArr[0];
+        if ((b & 196) != 68) {
+            return -9223372036854775807L;
         }
-        int ordinal = fe9Var.intEncoding().ordinal();
-        if (ordinal == 0) {
-            l(fe9Var.tag() << 3);
-            m(j);
-        } else if (ordinal == 1) {
-            l(fe9Var.tag() << 3);
-            m((j << 1) ^ (j >> 63));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((fe9Var.tag() << 3) | 1);
-            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        byte b2 = bArr[2];
+        if ((b2 & 4) != 4) {
+            return -9223372036854775807L;
         }
+        byte b3 = bArr[4];
+        if ((b3 & 4) != 4 || (bArr[5] & 1) != 1 || (bArr[8] & 3) != 3) {
+            return -9223372036854775807L;
+        }
+        long j = b;
+        long j2 = b2;
+        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
     }
 
-    public final void i(jj4 jj4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (z && charSequence.length() == 0) {
-                    return;
-                }
-                l((k(jj4Var) << 3) | 2);
-                byte[] bytes = charSequence.toString().getBytes(e);
-                l(bytes.length);
-                this.a.write(bytes);
-                return;
-            }
-            if (obj instanceof Collection) {
-                Iterator it = ((Collection) obj).iterator();
-                while (it.hasNext()) {
-                    i(jj4Var, it.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Map) {
-                Iterator it2 = ((Map) obj).entrySet().iterator();
-                while (it2.hasNext()) {
-                    j(h, jj4Var, (Map.Entry) it2.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Double) {
-                b(jj4Var, ((Double) obj).doubleValue(), z);
-                return;
-            }
-            if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (z && floatValue == 0.0f) {
-                    return;
-                }
-                l((k(jj4Var) << 3) | 5);
-                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                return;
-            }
-            if (obj instanceof Number) {
-                h(jj4Var, ((Number) obj).longValue(), z);
-                return;
-            }
-            if (obj instanceof Boolean) {
-                c(jj4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-                return;
-            }
-            if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((k(jj4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-                return;
-            }
-            y68 y68Var = (y68) this.b.get(obj.getClass());
-            if (y68Var != null) {
-                j(y68Var, jj4Var, obj, z);
-                return;
-            }
-            tyc tycVar = (tyc) this.c.get(obj.getClass());
-            if (tycVar != null) {
-                ke9 ke9Var = this.d;
-                ke9Var.b = false;
-                ke9Var.d = jj4Var;
-                ke9Var.c = z;
-                tycVar.a(obj, ke9Var);
-                return;
-            }
-            if (obj instanceof de9) {
-                c(jj4Var, ((de9) obj).a(), true);
-            } else if (obj instanceof Enum) {
-                c(jj4Var, ((Enum) obj).ordinal(), true);
-            } else {
-                j(k5e.a, jj4Var, obj, z);
-            }
-        }
-    }
-
-    public final void j(y68 y68Var, jj4 jj4Var, Object obj, boolean z) {
-        wf6 wf6Var = new wf6((byte) 0);
-        wf6Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = wf6Var;
-            try {
-                y68Var.a(obj, this);
-                this.a = outputStream;
-                long j = wf6Var.b;
-                wf6Var.close();
-                if (z && j == 0) {
-                    return;
-                }
-                l((k(jj4Var) << 3) | 2);
-                m(j);
-                y68Var.a(obj, this);
-            } catch (Throwable th) {
-                this.a = outputStream;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            try {
-                wf6Var.close();
-            } catch (Throwable th3) {
-                th2.addSuppressed(th3);
-            }
-            throw th2;
-        }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            long j = i & (-128);
-            OutputStream outputStream = this.a;
-            if (j == 0) {
-                outputStream.write(i & j38.K1);
-                return;
-            } else {
-                outputStream.write((i & j38.K1) | 128);
-                i >>>= 7;
-            }
-        }
-    }
-
-    public final void m(long j) {
-        while (true) {
-            long j2 = (-128) & j;
-            OutputStream outputStream = this.a;
-            if (j2 == 0) {
-                outputStream.write(((int) j) & j38.K1);
-                return;
-            } else {
-                outputStream.write((((int) j) & j38.K1) | 128);
-                j >>>= 7;
-            }
+    public final void a(vg3 vg3Var) {
+        byte b = this.a;
+        yd8 yd8Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = swc.b;
+                yd8Var.L(bArr.length, bArr);
+                this.d = true;
+                vg3Var.f = 0;
+                break;
+            default:
+                byte[] bArr2 = swc.b;
+                yd8Var.L(bArr2.length, bArr2);
+                this.d = true;
+                vg3Var.f = 0;
+                break;
         }
     }
 }

@@ -1,41 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class b3c extends y2c {
+    public final Runnable c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public class b3c {
-    public int a;
-    public int b;
-    public int c;
-
-    public b3c() {
-        c();
+    public b3c(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
     }
 
-    public int a(k3c k3cVar, d3c d3cVar, w2c w2cVar, int i, boolean z) {
-        return this.a - w2cVar.a(d3cVar, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
     }
 
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            w2c w2cVar = k3c.a0;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
-        }
-        return this.a + this.b;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(oe3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        sb.append(this.b ? "Blocking" : "Non-blocking");
+        sb.append(']');
+        return sb.toString();
     }
 }

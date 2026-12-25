@@ -7,10 +7,10 @@ import android.os.Parcelable;
 import android.util.Log;
 import java.io.Closeable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class DataHolder extends c4 implements Closeable {
-    public static final Parcelable.Creator<DataHolder> CREATOR = new vtd((byte) 7);
+    public static final Parcelable.Creator<DataHolder> CREATOR = new msd((byte) 7);
     public final int a;
     public final String[] b;
     public Bundle c;
@@ -57,7 +57,7 @@ public final class DataHolder extends c4 implements Closeable {
                 if (!z) {
                     close();
                     String obj = toString();
-                    StringBuilder sb = new StringBuilder(String.valueOf(obj).length() + j38.H2);
+                    StringBuilder sb = new StringBuilder(String.valueOf(obj).length() + v28.H2);
                     sb.append("Internal data leak within a DataBuffer object detected!  Be sure to explicitly call release() on all DataBuffer extending objects when you are done with them. (internal object: ");
                     sb.append(obj);
                     sb.append(")");
@@ -71,15 +71,15 @@ public final class DataHolder extends c4 implements Closeable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.m(parcel, 1, this.b);
-        umf.o(parcel, 2, this.d, i);
-        umf.q(parcel, 3, 4);
+        int r = nlf.r(parcel, 20293);
+        nlf.m(parcel, 1, this.b);
+        nlf.o(parcel, 2, this.d, i);
+        nlf.q(parcel, 3, 4);
         parcel.writeInt(this.e);
-        umf.b(parcel, 4, this.f);
-        umf.q(parcel, 1000, 4);
+        nlf.b(parcel, 4, this.f);
+        nlf.q(parcel, 1000, 4);
         parcel.writeInt(this.a);
-        umf.s(parcel, r);
+        nlf.s(parcel, r);
         if ((i & 1) != 0) {
             close();
         }

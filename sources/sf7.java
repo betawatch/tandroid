@@ -1,201 +1,90 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.content.Context;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.animation.DecelerateInterpolator;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import androidx.appcompat.view.menu.ListMenuItemView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public class sf7 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public boolean c;
-    public long d;
-    public float e;
-    public float f;
-    public int g;
-    public boolean h;
-    public final DecelerateInterpolator i;
-    public int j;
-    public int k;
-    public boolean l;
-    public float m;
-    public boolean n;
-    public int o;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class sf7 extends py3 {
+    public final byte H;
+    public ef7 I;
+    public ff7 J;
+    public final byte y;
 
-    public sf7() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.h = true;
-        this.i = new DecelerateInterpolator();
-        this.o = j38.d4;
-        paint.setStrokeWidth(cn.M(2.0f));
-        paint2.setStrokeWidth(cn.p * 1.66f);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStyle(Paint.Style.STROKE);
-        this.m = 1.0f;
-    }
-
-    public final void a(boolean z, float f) {
-        this.d = 0L;
-        float f2 = this.f;
-        if (f2 == 1.0f) {
-            this.c = true;
-        } else if (f2 == 0.0f) {
-            this.c = false;
-        }
-        this.d = 0L;
-        if (z) {
-            if (f2 < f) {
-                this.g = (int) (f2 * 200.0f);
-            } else {
-                this.g = (int) ((1.0f - f2) * 200.0f);
-            }
-            this.d = SystemClock.elapsedRealtime();
-            this.e = f;
+    public sf7(Context context, boolean z) {
+        super(context, z);
+        if (1 == rf7.a(context.getResources().getConfiguration())) {
+            this.y = (byte) 21;
+            this.H = (byte) 22;
         } else {
-            this.f = f;
-            this.e = f;
+            this.y = (byte) 22;
+            this.H = (byte) 21;
         }
-        invalidateSelf();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float abs;
-        float M;
-        float abs2;
-        float abs3;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.d;
-        long j2 = elapsedRealtime - j;
-        float f = this.f;
-        float f2 = this.e;
-        if (f != f2) {
-            if (j != 0) {
-                int i = (int) (this.g + j2);
-                this.g = i;
-                if (i >= 200) {
-                    this.f = f2;
-                } else {
-                    DecelerateInterpolator decelerateInterpolator = this.i;
-                    float f3 = i / 200.0f;
-                    if (f < f2) {
-                        this.f = decelerateInterpolator.getInterpolation(f3) * this.e;
-                    } else {
-                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f3);
-                    }
+    @Override // py3, android.view.View
+    public final boolean onHoverEvent(MotionEvent motionEvent) {
+        ye7 ye7Var;
+        int i;
+        int pointToPosition;
+        int i2;
+        if (this.I != null) {
+            ListAdapter adapter = getAdapter();
+            if (adapter instanceof HeaderViewListAdapter) {
+                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
+                i = headerViewListAdapter.getHeadersCount();
+                ye7Var = (ye7) headerViewListAdapter.getWrappedAdapter();
+            } else {
+                ye7Var = (ye7) adapter;
+                i = 0;
+            }
+            ff7 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= ye7Var.getCount()) ? null : ye7Var.getItem(i2);
+            ff7 ff7Var = this.J;
+            if (ff7Var != item) {
+                bf7 bf7Var = ye7Var.a;
+                if (ff7Var != null) {
+                    this.I.i(bf7Var, ff7Var);
+                }
+                this.J = item;
+                if (item != null) {
+                    this.I.G(bf7Var, item);
                 }
             }
-            invalidateSelf();
         }
-        float f4 = this.m;
-        if (f4 < 1.0f) {
-            float f5 = (j2 / 200.0f) + f4;
-            this.m = f5;
-            if (f5 > 1.0f) {
-                this.m = 1.0f;
+        return super.onHoverEvent(motionEvent);
+    }
+
+    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
+        if (listMenuItemView != null) {
+            if (i == this.y) {
+                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
+                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
+                }
+                return true;
             }
-            invalidateSelf();
-        }
-        this.d = elapsedRealtime;
-        canvas.save();
-        canvas.translate(((cn.M(24.0f) / 2) - cn.M(9.0f)) - (cn.M(1.0f) * this.f), cn.M(24.0f) / 2);
-        int i2 = this.j;
-        if (i2 == 0) {
-            i2 = l8c.v0(null, l8c.p8, false);
-        }
-        int i3 = this.k;
-        if (i3 == 0) {
-            i3 = l8c.v0(null, l8c.m8, false);
-        }
-        boolean z = this.h;
-        float f6 = this.f;
-        boolean z2 = this.c;
-        Paint paint = this.a;
-        if (z) {
-            canvas.rotate(f6 * (z2 ? -180 : j38.J2), cn.M(9.0f), 0.0f);
-            paint.setColor(i2);
-            paint.setAlpha(this.o);
-            canvas.drawLine(this.l ? rl4.z(1.0f, this.f, paint.getStrokeWidth() / 2.0f, cn.M(0.5f) * this.f) : 0.0f, 0.0f, ((cn.M(18.0f) - (cn.M(3.0f) * this.f)) - 0.0f) - (this.l ? (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f) : 0.0f), 0.0f, paint);
-            abs = ((1.0f - Math.abs(this.f)) * cn.M(5.0f)) - (Math.abs(this.f) * cn.M(0.5f));
-            M = cn.M(18.0f) - (Math.abs(this.f) * cn.M(2.5f));
-            abs2 = (Math.abs(this.f) * cn.M(2.0f)) + cn.M(5.0f);
-            abs3 = Math.abs(this.f) * cn.M(7.5f);
-            if (this.l) {
-                abs3 = rl4.z(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
-                float M2 = (cn.M(0.5f) * this.f) + abs;
-                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (cn.M(0.5f) * this.f);
-                abs2 -= cn.M(0.25f) * this.f;
-                abs = (cn.M(0.25f) * this.f) + M2;
-            }
-        } else {
-            canvas.rotate(f6 * (z2 ? -225 : j38.S1), cn.M(9.0f), 0.0f);
-            if (this.n) {
-                paint.setColor(i2);
-                paint.setAlpha(this.o);
-                canvas.drawLine((cn.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * cn.O(2.0f)), 0.0f, ((cn.M(17.0f) * this.f) + ((1.0f - this.f) * cn.O(16.0f))) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * cn.O(5.0f)) - (Math.abs(this.f) * cn.O(0.5f));
-                M = (Math.abs(this.f) * cn.O(9.0f)) + ((1.0f - Math.abs(this.f)) * cn.O(16.0f));
-                abs2 = (Math.abs(this.f) * cn.O(3.0f)) + cn.O(5.0f);
-                abs3 = (Math.abs(this.f) * cn.O(7.0f)) + cn.O(2.0f);
-            } else {
-                int v0 = l8c.v0(null, l8c.s8, false);
-                cn.U0(this.f, 1.0f, i3, l8c.v0(null, l8c.q8, false));
-                paint.setColor(cn.U0(this.f, 1.0f, i2, v0));
-                paint.setAlpha(this.o);
-                canvas.drawLine(this.f * cn.M(1.0f), 0.0f, (cn.M(18.0f) - (cn.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
-                abs = ((1.0f - Math.abs(this.f)) * cn.M(5.0f)) - (Math.abs(this.f) * cn.M(0.5f));
-                M = cn.M(18.0f) - (Math.abs(this.f) * cn.M(9.0f));
-                abs2 = (Math.abs(this.f) * cn.M(3.0f)) + cn.M(5.0f);
-                abs3 = Math.abs(this.f) * cn.M(9.0f);
+            if (i == this.H) {
+                setSelection(-1);
+                ListAdapter adapter = getAdapter();
+                (adapter instanceof HeaderViewListAdapter ? (ye7) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (ye7) adapter).a.c(false);
+                return true;
             }
         }
-        float f7 = abs3;
-        float f8 = abs2;
-        float f9 = abs;
-        float f10 = M;
-        if (this.n) {
-            canvas.drawLine(f7, -f8, f10, -f9, paint);
-            canvas.drawLine(f7, f8, f10, f9, paint);
-        } else {
-            canvas.drawLine(f7, -f8, f10 - 0.0f, -f9, paint);
-            canvas.drawLine(f7, f8, f10, f9, paint);
-        }
-        canvas.restore();
+        return super.onKeyDown(i, keyEvent);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cn.M(24.0f);
+    public void setHoverListener(ef7 ef7Var) {
+        this.I = ef7Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cn.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.o != i) {
-            this.o = i;
-            this.a.setAlpha(i);
-            this.b.setAlpha(i);
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // py3, android.widget.AbsListView
+    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
+        super.setSelector(drawable);
     }
 }

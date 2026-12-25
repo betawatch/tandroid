@@ -1,23 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public abstract class ev5 extends oqb {
-    @Override // android.view.View
-    public final void invalidate() {
-        if (dv5.c) {
-            dv5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (dv5.c) {
-            dv5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class ev5 {
+    public String J;
+    public int K;
+    public o8 L;
+    public h01 M;
+    public uj6 b;
+    public ay d;
+    public int e;
+    public View f;
+    public boolean h;
+    public TLRPC.Chat n;
+    public boolean r;
+    public View s;
+    public ao6 w;
+    public VideoPlayerHolderBase x;
+    public wx y;
+    public int a = 0;
+    public final qj6 c = new qj6();
+    public final jv6 H = new jv6();
+    public ArrayList I = new ArrayList();
+
+    public abstract void a(dz dzVar, t4c t4cVar);
+
+    public abstract boolean b(dz dzVar, TL_iv.PageBlock pageBlock);
 }

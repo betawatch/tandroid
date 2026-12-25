@@ -13,18 +13,18 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zh implements f68, xk0, eyc, we, OnFailureListener, u57 {
+public final /* synthetic */ class zh implements r58, xk0, wwc, we, OnFailureListener, f57 {
     public final /* synthetic */ int a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ zh(int i, h68 h68Var, gk gkVar, hk hkVar, TextView textView) {
+    public /* synthetic */ zh(int i, t58 t58Var, gk gkVar, hk hkVar, TextView textView) {
         this.a = i;
-        this.b = h68Var;
+        this.b = t58Var;
         this.c = gkVar;
         this.d = hkVar;
         this.e = textView;
@@ -32,179 +32,179 @@ public final /* synthetic */ class zh implements f68, xk0, eyc, we, OnFailureLis
 
     @Override // xk0
     public final void b(bl0 bl0Var, List list) {
-        cn.g3(new rv((nu6) this.b, (String) this.c, bl0Var, list, (String) this.d, (String) this.e, this.a));
+        cn.g3(new rv((ku6) this.b, (String) this.c, bl0Var, list, (String) this.d, (String) this.e, this.a));
     }
 
-    @Override // u57
+    @Override // f57
     public final void c(String str, ArrayList arrayList) {
-        izb izbVar = (izb) this.b;
+        cyb cybVar = (cyb) this.b;
         String str2 = (String) this.c;
         HashSet hashSet = (HashSet) this.d;
         ArrayList arrayList2 = (ArrayList) this.e;
-        if (this.a == izbVar.O) {
-            izbVar.M = (byte) 1;
-            izbVar.N = str2;
+        if (this.a == cybVar.O) {
+            cybVar.M = (byte) 1;
+            cybVar.N = str2;
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                t57 t57Var = (t57) obj;
-                if (!hashSet.contains(t57Var.a)) {
-                    hashSet.add(t57Var.a);
-                    arrayList2.add(t57Var);
+                e57 e57Var = (e57) obj;
+                if (!hashSet.contains(e57Var.a)) {
+                    hashSet.add(e57Var.a);
+                    arrayList2.add(e57Var);
                 }
             }
             if (arrayList2.isEmpty()) {
-                izbVar.x = null;
-                izbVar.y = true;
-                izbVar.f();
+                cybVar.x = null;
+                cybVar.y = true;
+                cybVar.f();
                 return;
             }
-            izbVar.y = false;
-            izbVar.w = false;
-            izbVar.b();
-            gsb gsbVar = izbVar.d;
-            if (gsbVar != null) {
-                gsbVar.setVisibility(0);
+            cybVar.y = false;
+            cybVar.w = false;
+            cybVar.b();
+            irb irbVar = cybVar.d;
+            if (irbVar != null) {
+                irbVar.setVisibility(0);
             }
-            izbVar.d0 = cn.M(10.0f);
-            izbVar.x = arrayList;
-            izbVar.e0 = 0;
-            izbVar.f0 = Integer.valueOf(str2.length());
-            gsb gsbVar2 = izbVar.d;
-            if (gsbVar2 != null) {
-                gsbVar2.invalidate();
+            cybVar.d0 = cn.M(10.0f);
+            cybVar.x = arrayList;
+            cybVar.e0 = 0;
+            cybVar.f0 = Integer.valueOf(str2.length());
+            irb irbVar2 = cybVar.d;
+            if (irbVar2 != null) {
+                irbVar2.invalidate();
             }
-            ta2 ta2Var = izbVar.f;
-            if (ta2Var != null) {
-                ta2Var.f();
+            ra2 ra2Var = cybVar.f;
+            if (ra2Var != null) {
+                ra2Var.f();
             }
         }
     }
 
-    @Override // f68
-    public final void g(h68 h68Var, int i) {
-        h68 h68Var2 = (h68) this.b;
+    @Override // r58
+    public final void g(t58 t58Var, int i) {
+        t58 t58Var2 = (t58) this.b;
         gk gkVar = (gk) this.c;
         hk hkVar = (hk) this.d;
         TextView textView = (TextView) this.e;
-        el.g(null, null, 0L, this.a, 3, h68Var2, gkVar, hkVar);
-        el.e(textView, h68Var2, gkVar, hkVar);
+        el.g(null, null, 0L, this.a, 3, t58Var2, gkVar, hkVar);
+        el.e(textView, t58Var2, gkVar, hkVar);
     }
 
-    @Override // eyc
+    @Override // wwc
     public final Object i(Integer num, Object obj) {
         int i;
         TL_stars.TL_starGiftCollection tL_starGiftCollection;
-        dza dzaVar = (dza) this.b;
+        dya dyaVar = (dya) this.b;
         e eVar = (e) this.c;
         Context context = (Context) this.d;
-        h8c h8cVar = (h8c) this.e;
+        z6c z6cVar = (z6c) this.e;
         View view = (View) obj;
-        ogb ogbVar = dzaVar.e;
-        if (num.intValue() == -1 || num.intValue() == -2 || num.intValue() == 0 || dzaVar.T) {
+        pfb pfbVar = dyaVar.e;
+        if (num.intValue() == -1 || num.intValue() == -2 || num.intValue() == 0 || dyaVar.T) {
             return Boolean.FALSE;
         }
         int i2 = 0;
         while (true) {
-            if (i2 >= ogbVar.d().size()) {
+            if (i2 >= pfbVar.d().size()) {
                 i = -1;
                 tL_starGiftCollection = null;
                 break;
             }
-            if (((TL_stars.TL_starGiftCollection) ogbVar.d().get(i2)).collection_id == num.intValue()) {
+            if (((TL_stars.TL_starGiftCollection) pfbVar.d().get(i2)).collection_id == num.intValue()) {
                 i = i2;
-                tL_starGiftCollection = (TL_stars.TL_starGiftCollection) ogbVar.d().get(i2);
+                tL_starGiftCollection = (TL_stars.TL_starGiftCollection) pfbVar.d().get(i2);
                 break;
             }
             i2++;
         }
         int i3 = this.a;
-        String q = km3.q(pq7.v1(i3).e2(dzaVar.c));
-        boolean h = ogbVar.h();
+        String q = im3.q(cq7.w1(i3).f2(dyaVar.c));
+        boolean h = pfbVar.h();
         if (TextUtils.isEmpty(q) && !h) {
             return Boolean.FALSE;
         }
-        g76 K = g76.K(eVar, view);
-        K.Z(new cb9(dzaVar));
-        K.l(R.drawable.menu_gift_add, xo6.M0(2131750117, null), new ua9(dzaVar, (byte) 2), h);
+        d76 K = d76.K(eVar, view);
+        K.Z(new da9(dyaVar));
+        K.l(R.drawable.menu_gift_add, uo6.M0(2131750116, null), new v99(dyaVar, (byte) 2), h);
         byte b = 1;
-        K.l(R.drawable.msg_share, xo6.M0(2131750113, null), new rv(dzaVar, i3, q, tL_starGiftCollection, context, h8cVar, eVar), !TextUtils.isEmpty(q));
-        K.l(R.drawable.msg_edit, xo6.M0(2131750115, null), new l49(dzaVar, tL_starGiftCollection, (byte) 23), h);
-        K.l(R.drawable.tabs_reorder, xo6.M0(2131750114, null), new ua9(dzaVar, b), h);
-        K.m(R.drawable.msg_delete, new s89(dzaVar, i, tL_starGiftCollection, b), xo6.M0(2131750116, null), h, true);
-        dzaVar.N = K;
+        K.l(R.drawable.msg_share, uo6.M0(2131750112, null), new rv(dyaVar, i3, q, tL_starGiftCollection, context, z6cVar, eVar), !TextUtils.isEmpty(q));
+        K.l(R.drawable.msg_edit, uo6.M0(2131750114, null), new x39(dyaVar, tL_starGiftCollection, (byte) 20), h);
+        K.l(R.drawable.tabs_reorder, uo6.M0(2131750113, null), new v99(dyaVar, b), h);
+        K.m(R.drawable.msg_delete, new v79(dyaVar, i, tL_starGiftCollection, b), uo6.M0(2131750115, null), h, true);
+        dyaVar.N = K;
         K.c0();
         return Boolean.TRUE;
     }
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        bnb bnbVar = (bnb) this.b;
+        cmb cmbVar = (cmb) this.b;
         Bitmap bitmap = (Bitmap) this.c;
         int i = this.a;
-        br8 br8Var = (br8) this.d;
-        l91 l91Var = (l91) this.e;
-        bnbVar.y = false;
-        tk4.g(exc, true);
-        if ((exc instanceof gu7) && exc.getMessage() != null && exc.getMessage().contains("segmentation optional module to be downloaded") && bnbVar.isAttachedToWindow()) {
-            cn.h3(new qxa((Object) bnbVar, (Object) bitmap, i, (Object) br8Var, (byte) 7), 2000L);
+        bq8 bq8Var = (bq8) this.d;
+        j91 j91Var = (j91) this.e;
+        cmbVar.y = false;
+        rk4.g(exc, true);
+        if ((exc instanceof st7) && exc.getMessage() != null && exc.getMessage().contains("segmentation optional module to be downloaded") && cmbVar.isAttachedToWindow()) {
+            cn.h3(new qwa((Object) cmbVar, (Object) bitmap, i, (Object) bq8Var, (byte) 7), 2000L);
         } else {
-            l91Var.a(new ArrayList());
+            j91Var.a(new ArrayList());
         }
     }
 
     @Override // we
     public final void y(ef efVar, int i) {
-        rdb rdbVar = (rdb) this.b;
+        scb scbVar = (scb) this.b;
         Context context = (Context) this.c;
-        h8c h8cVar = (h8c) this.d;
-        dyc dycVar = (dyc) this.e;
-        rv0 rv0Var = rdbVar.k;
+        z6c z6cVar = (z6c) this.d;
+        vwc vwcVar = (vwc) this.e;
+        qv0 qv0Var = scbVar.k;
         kl klVar = kl.b;
-        if (rv0Var != null && rdbVar.t == klVar) {
+        if (qv0Var != null && scbVar.t == klVar) {
             efVar.dismiss();
-            rdbVar.k.run();
+            scbVar.k.run();
             return;
         }
-        pdb pdbVar = (pdb) rdbVar.r.get(rdbVar.t);
-        if (pdbVar != null) {
-            jl jlVar = pdbVar.c;
-            ygb u = ygb.u(this.a, rdbVar.t);
+        qcb qcbVar = (qcb) scbVar.r.get(scbVar.t);
+        if (qcbVar != null) {
+            jl jlVar = qcbVar.c;
+            zfb u = zfb.u(this.a, scbVar.t);
             jl m = u.e ? jl.m(u.m()) : null;
             if (m == null || jlVar.b <= m.b) {
-                l31 l31Var = rdbVar.o;
-                if (l31Var != null) {
-                    l31Var.a(false);
-                    rdbVar.o = null;
+                j31 j31Var = scbVar.o;
+                if (j31Var != null) {
+                    j31Var.a(false);
+                    scbVar.o = null;
                 }
-                dycVar.a(pdbVar, efVar.h(i, true, true));
+                vwcVar.a(qcbVar, efVar.h(i, true, true));
                 return;
             }
-            kl klVar2 = rdbVar.t;
+            kl klVar2 = scbVar.t;
             if (klVar2 == kl.a) {
-                new sib(context, h8cVar, jlVar.a(), 14, null, null, 0L).show();
+                new thb(context, z6cVar, jlVar.a(), 14, null, null, 0L).show();
             } else if (klVar2 == klVar) {
-                new c2c(context, h8cVar, jlVar, null).show();
+                new w0c(context, z6cVar, jlVar, null).show();
             }
         }
     }
 
-    public /* synthetic */ zh(nu6 nu6Var, String str, String str2, String str3, int i) {
-        this.b = nu6Var;
+    public /* synthetic */ zh(ku6 ku6Var, String str, String str2, String str3, int i) {
+        this.b = ku6Var;
         this.c = str;
         this.d = str2;
         this.e = str3;
         this.a = i;
     }
 
-    public /* synthetic */ zh(bnb bnbVar, Bitmap bitmap, int i, br8 br8Var, l91 l91Var) {
-        this.b = bnbVar;
+    public /* synthetic */ zh(cmb cmbVar, Bitmap bitmap, int i, bq8 bq8Var, j91 j91Var) {
+        this.b = cmbVar;
         this.c = bitmap;
         this.a = i;
-        this.d = br8Var;
-        this.e = l91Var;
+        this.d = bq8Var;
+        this.e = j91Var;
     }
 
     public /* synthetic */ zh(Object obj, Object obj2, int i, Object obj3, Object obj4) {

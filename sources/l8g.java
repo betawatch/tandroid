@@ -1,209 +1,158 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class l8g extends x5g implements RandomAccess, n7g, b9g {
-    public static final l8g d = new l8g(new long[0], 0, false);
-    public long[] b;
-    public int c;
+public abstract class l8g {
+    public static final rud a;
 
-    public l8g(long[] jArr, int i, boolean z) {
-        super(z);
-        this.b = jArr;
-        this.c = i;
+    static {
+        if (j8g.e && j8g.d) {
+            int i = q4g.a;
+        }
+        a = new rud((byte) 5);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        long longValue = ((Long) obj).longValue();
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            hv3.e(y50.h(i, this.c, "Index:", ", Size:"));
-            return;
-        }
-        int i3 = i + 1;
-        long[] jArr = this.b;
-        if (i2 < jArr.length) {
-            System.arraycopy(jArr, i, jArr, i3, i2 - i);
-        } else {
-            long[] jArr2 = new long[yz6.z(i2, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            System.arraycopy(this.b, i, jArr2, i3, this.c - i);
-            this.b = jArr2;
-        }
-        this.b[i] = longValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // x5g, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        c();
-        Charset charset = q7g.a;
-        collection.getClass();
-        if (!(collection instanceof l8g)) {
-            return super.addAll(collection);
-        }
-        l8g l8gVar = (l8g) collection;
-        int i = l8gVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        long[] jArr = this.b;
-        if (i3 > jArr.length) {
-            jArr = Arrays.copyOf(jArr, i3);
-            this.b = jArr;
-        }
-        System.arraycopy(l8gVar.b, 0, jArr, this.c, l8gVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
-    @Override // x5g, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof l8g)) {
-            return super.equals(obj);
-        }
-        l8g l8gVar = (l8g) obj;
-        if (this.c != l8gVar.c) {
-            return false;
-        }
-        long[] jArr = l8gVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != jArr[i]) {
-                return false;
+    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 == 0) {
+            if (i5 <= -12) {
+                return i5;
             }
-        }
-        return true;
-    }
-
-    public final void g(int i) {
-        if (i < 0 || i >= this.c) {
-            hv3.e(y50.h(i, this.c, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        g(i);
-        return Long.valueOf(this.b[i]);
-    }
-
-    @Override // x5g, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            long j = this.b[i2];
-            Charset charset = q7g.a;
-            i = (i * 31) + ((int) (j ^ (j >>> 32)));
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Long)) {
             return -1;
         }
-        long longValue = ((Long) obj).longValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == longValue) {
-                return i2;
+        if (i4 == 1) {
+            int i6 = bArr[i];
+            if (i5 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i4 != 2) {
+                bf5.i();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i5 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i3 = i8 << 16;
+            i5 ^= i7 << 8;
+        }
+        return i5 ^ i3;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
+    
+        return r11 + r0;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int b(String str, byte[] bArr, int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        char charAt;
+        int length = str.length();
+        int i6 = 0;
+        while (true) {
+            i3 = i + i2;
+            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
+                break;
+            }
+            bArr[i5] = (byte) charAt;
+            i6++;
+        }
+        int i7 = i + i6;
+        while (i6 < length) {
+            char charAt2 = str.charAt(i6);
+            if (charAt2 < 128 && i7 < i3) {
+                bArr[i7] = (byte) charAt2;
+                i7++;
+            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
+                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
+                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
+                i7 += 2;
+            } else {
+                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
+                    if (i7 > i3 - 4) {
+                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
+                            throw new k8g(i6, length);
+                        }
+                        pod.m(charAt2, i7);
+                        return 0;
+                    }
+                    int i8 = i6 + 1;
+                    if (i8 != str.length()) {
+                        char charAt3 = str.charAt(i8);
+                        if (Character.isSurrogatePair(charAt2, charAt3)) {
+                            int i9 = i7 + 3;
+                            int codePoint = Character.toCodePoint(charAt2, charAt3);
+                            bArr[i7] = (byte) ((codePoint >>> 18) | v28.P3);
+                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
+                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
+                            i7 += 4;
+                            bArr[i9] = (byte) ((codePoint & 63) | 128);
+                            i6 = i8;
+                        } else {
+                            i6 = i8;
+                        }
+                    }
+                    throw new k8g(i6 - 1, length);
+                }
+                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
+                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
+                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
+                i7 += 3;
+            }
+            i6++;
+        }
+        return i7;
+    }
+
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new k8g(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
             }
         }
-        return -1;
-    }
-
-    @Override // x5g, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        c();
-        g(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (r3 - i) - 1);
+        if (i2 >= length) {
+            return i2;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Long.valueOf(j);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        c();
-        if (i2 < i) {
-            hv3.e("toIndex < fromIndex");
-            return;
-        }
-        long[] jArr = this.b;
-        System.arraycopy(jArr, i2, jArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        g(i);
-        long[] jArr = this.b;
-        long j = jArr[i];
-        jArr[i] = longValue;
-        return Long.valueOf(j);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // p7g
-    public final /* bridge */ /* synthetic */ p7g zzg(int i) {
-        if (i >= this.c) {
-            return new l8g(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        qf8.d();
-        return null;
-    }
-
-    @Override // x5g, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        long longValue = ((Long) obj).longValue();
-        c();
-        int i = this.c;
-        long[] jArr = this.b;
-        if (i == jArr.length) {
-            long[] jArr2 = new long[yz6.z(i, 3, 2, 1)];
-            System.arraycopy(jArr, 0, jArr2, 0, i);
-            this.b = jArr2;
-            jArr = jArr2;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        jArr[i2] = longValue;
-        return true;
+        pod.i(i2 + 4294967296L);
+        return 0;
     }
 }

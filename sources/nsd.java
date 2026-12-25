@@ -1,31 +1,34 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class nsd extends Binder implements IInterface {
-    public nsd(String str) {
-        attachInterface(this, str);
+public final class nsd extends btd {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nsd(osd osdVar, osd osdVar2) {
+        super(osdVar2);
+        this.c = osdVar;
     }
 
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
+    @Override // btd
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((osd) obj).E(1);
+                break;
+            default:
+                ((bj0) obj).a(new tx2(16, null, null));
+                break;
         }
-        return a(i, parcel, parcel2, i2);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nsd(rsd rsdVar, atd atdVar, bj0 bj0Var) {
+        super(atdVar);
+        this.c = bj0Var;
     }
 }

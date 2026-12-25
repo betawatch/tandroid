@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class mc extends FrameLayout {
     public View[] a;
@@ -16,7 +16,7 @@ public final class mc extends FrameLayout {
     public final void a() {
         View[] viewArr = this.a;
         float measuredWidth = getMeasuredWidth() > 0 ? getMeasuredWidth() : cn.q.x;
-        float f = xo6.a0 ? -1.0f : 1.0f;
+        float f = uo6.a0 ? -1.0f : 1.0f;
         View view = viewArr[0];
         if (view != null) {
             view.setTranslationX((-this.c) * measuredWidth * f);
@@ -48,7 +48,7 @@ public final class mc extends FrameLayout {
         ofFloat.addUpdateListener(new f0(this, (byte) 5));
         this.d.addListener(new g0(this, (byte) 6));
         this.d.setDuration(320L);
-        this.d.setInterpolator(m93.h);
+        this.d.setInterpolator(k93.h);
         this.d.start();
     }
 

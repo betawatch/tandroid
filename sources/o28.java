@@ -1,25 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.view.View;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class o28 extends fr6 implements v16 {
-    @Override // fr6
-    public final boolean i() {
-        return false;
+public final class o28 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ n28 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ v28 c;
+
+    public o28(v28 v28Var, n28 n28Var, int i) {
+        this.c = v28Var;
+        this.a = n28Var;
+        this.b = i;
     }
 
-    @Override // v16
-    public final boolean isActive() {
-        return true;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.c.a(this.a, this.b);
     }
 
-    @Override // fr6
-    public final String toString() {
-        return super.toString();
-    }
-
-    @Override // v16
-    public final o28 b() {
-        return this;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.c.n(this.a, this.b);
     }
 }

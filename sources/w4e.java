@@ -1,61 +1,57 @@
 // default package
 
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class w4e implements Iterator {
-    public final /* synthetic */ byte a;
-    public Iterator b;
+public abstract class w4e extends BasePendingResult {
+    public awd o;
+    public final boolean p;
+    public final /* synthetic */ lq9 q;
 
-    public w4e(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                break;
-            default:
-                it.getClass();
-                this.b = it;
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w4e(lq9 lq9Var, boolean z) {
+        super(null);
+        this.q = lq9Var;
+        this.p = z;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ vu9 d(Status status) {
+        return new f4e(status, (byte) 1);
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        switch (this.a) {
+    public abstract void n();
+
+    public final q0e o() {
+        awd awdVar = this.o;
+        if (awdVar != null) {
+            return awdVar;
         }
-        return (String) this.b.next();
+        awd awdVar2 = new awd((Object) this, (byte) 2);
+        this.o = awdVar2;
+        return awdVar2;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (it.hasNext()) {
+                throw jz6.k(it);
+            }
+            Iterator it2 = this.q.i.iterator();
+            while (it2.hasNext()) {
+                ((kq9) it2.next()).f();
+            }
         }
-    }
-
-    public w4e(q9g q9gVar) {
-        this.a = (byte) 4;
-        this.b = q9gVar.a.iterator();
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (yzd unused) {
+            a(new f4e(new Status(2100, null, null, null), (byte) 1));
+        }
     }
 }

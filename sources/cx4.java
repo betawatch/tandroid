@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class cx4 implements zw4 {
-    public final sw4 a;
-    public final sw4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+import android.net.Uri;
 
-    public cx4(sw4 sw4Var, sw4 sw4Var2, int i, int i2, String str) {
-        this.a = sw4Var;
-        this.b = sw4Var2;
-        this.d = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class cx4 {
+    public final Uri a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final int e;
+
+    public cx4(Uri uri, int i, int i2, boolean z, int i3) {
+        uri.getClass();
+        this.a = uri;
+        this.b = i;
         this.c = i2;
-        this.e = str;
+        this.d = z;
+        this.e = i3;
     }
 }

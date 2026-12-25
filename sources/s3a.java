@@ -1,133 +1,44 @@
 // default package
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
+import android.os.Handler;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class s3a implements ox9 {
-    public final /* synthetic */ w3a a;
+public final /* synthetic */ class s3a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c4a b;
+    public final /* synthetic */ y5a c;
+    public final /* synthetic */ long d;
 
-    public s3a(w3a w3aVar) {
-        this.a = w3aVar;
+    public /* synthetic */ s3a(c4a c4aVar, y5a y5aVar, long j, byte b) {
+        this.a = b;
+        this.b = c4aVar;
+        this.c = y5aVar;
+        this.d = j;
     }
 
-    @Override // ox9
-    public final void F1(px9 px9Var) {
-        nn0 nn0Var;
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || (nn0Var = w3aVar.y) == null) {
-            return;
-        }
-        ((lz9) t3aVar).a.b4(nn0Var);
-    }
-
-    @Override // ox9
-    public final boolean L(px9 px9Var) {
-        return false;
-    }
-
-    @Override // ox9
-    public final boolean N1(boolean z) {
-        return false;
-    }
-
-    @Override // ox9
-    public final void Y0(CharSequence charSequence) {
-        t3a t3aVar = this.a.H;
-        if (t3aVar != null) {
-            lz9 lz9Var = (lz9) t3aVar;
-            if (charSequence == null || charSequence.length() <= 0) {
-                return;
-            }
-            lz9Var.a.C4(charSequence.toString());
-        }
-    }
-
-    @Override // ox9
-    public final void a(px9 px9Var) {
-        t3a t3aVar = this.a.H;
-        if (t3aVar != null) {
-            b0a b0aVar = ((lz9) t3aVar).a;
-            b0aVar.q4(px9Var);
-            b0aVar.s3.B(px9Var, true);
-        }
-    }
-
-    @Override // ox9
-    public final boolean g() {
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || w3aVar.y == null) {
-            return false;
-        }
-        return ((lz9) t3aVar).a.d5();
-    }
-
-    @Override // ox9
-    public final void t(int i, int i2) {
-        py9 py9Var;
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || w3aVar.y == null || (py9Var = ((lz9) t3aVar).a.U3) == null) {
-            return;
-        }
-        py9Var.f(i, i2);
-    }
-
-    @Override // ox9
-    public final boolean v0(px9 px9Var) {
-        px9 px9Var2 = this.a.f;
-        px9Var2.P();
-        px9Var2.setSelection(px9Var2.length());
-        return true;
-    }
-
-    @Override // ox9
-    public final void v1(Editable editable) {
-        w3a w3aVar = this.a;
-        if (w3aVar.y != null) {
-            w3aVar.v();
-            t3a t3aVar = w3aVar.H;
-            if (t3aVar != null) {
-                b0a b0aVar = ((lz9) t3aVar).a;
-                py9 py9Var = b0aVar.U3;
-                if (py9Var != null) {
-                    py9Var.g();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                c4a c4aVar = this.b;
+                c4aVar.c.post(new s3a(c4aVar, this.c, this.d, (byte) 1));
+                break;
+            default:
+                c4a c4aVar2 = this.b;
+                y5a y5aVar = this.c;
+                long j = this.d;
+                if (c4aVar2.V && c4aVar2.F == y5aVar) {
+                    c4aVar2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + c4a.y(j));
+                    f6a f6aVar = (f6a) c4aVar2.k.b;
+                    Handler handler = f6aVar.i;
+                    mo4 mo4Var = f6aVar.d;
+                    Objects.requireNonNull(mo4Var);
+                    handler.post(new v5a(mo4Var, (byte) 0));
+                    break;
                 }
-                b0aVar.s3.onContentChanged();
-            }
-            TL_iv.PageBlock pageBlock = w3aVar.y.b;
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                w3aVar.invalidate();
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                w3aVar.invalidate();
-                int measuredWidth = w3aVar.getMeasuredWidth();
-                if (measuredWidth > 0) {
-                    if (w3aVar.e(measuredWidth, w3aVar.getPaddingBottom() + w3aVar.h.getMeasuredHeight() + w3aVar.b.getMeasuredHeight() + w3aVar.getPaddingTop()) == w3aVar.S) {
-                        return;
-                    }
-                }
-                w3aVar.requestLayout();
-            }
+                break;
         }
-    }
-
-    @Override // ox9
-    public final void x(px9 px9Var, int i, int i2) {
-        t3a t3aVar;
-        m6c textSelectionHelper;
-        w3a w3aVar = this.a;
-        if (w3aVar.n || i == i2 || (t3aVar = w3aVar.H) == null || (textSelectionHelper = ((lz9) t3aVar).a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        px9Var.post(new g21((Object) this, (Object) px9Var, i2, (Object) textSelectionHelper, i, (byte) 7));
-    }
-
-    @Override // ox9
-    public final void w0() {
     }
 }

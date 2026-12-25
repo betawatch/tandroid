@@ -1,30 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class co6 extends FrameLayout {
-    public final int a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class co6 {
+    public final long a;
+    public final float b;
+    public final long c;
 
-    public co6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, mgf.e(-2, -2, 17));
+    public co6(bo6 bo6Var) {
+        this.a = bo6Var.a;
+        this.b = bo6Var.b;
+        this.c = bo6Var.c;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof co6)) {
+            return false;
+        }
+        co6 co6Var = (co6) obj;
+        return this.a == co6Var.a && this.b == co6Var.b && this.c == co6Var.c;
     }
 
-    public co6(Context context) {
-        this(context, cn.M(40.0f), cn.M(54.0f));
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

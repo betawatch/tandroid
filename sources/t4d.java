@@ -1,67 +1,43 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class t4d extends v4d {
-    public static t4d d;
-    public static final o7g e = new o7g(29);
-    public final Application c;
+public final class t4d extends w4d {
+    public boolean a = false;
+    public int b = 0;
+    public final /* synthetic */ u4d c;
 
-    public t4d(Application application) {
-        super((byte) 0);
-        this.c = application;
+    public t4d(u4d u4dVar) {
+        this.c = u4dVar;
+    }
+
+    @Override // w4d, v4d
+    public final void b() {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        w4d w4dVar = (w4d) this.c.e;
+        if (w4dVar != null) {
+            w4dVar.b();
+        }
     }
 
     @Override // v4d
-    public final r4d a(Class cls) {
-        Application application = this.c;
-        if (application != null) {
-            return b(cls, application);
+    public final void c() {
+        int i = this.b + 1;
+        this.b = i;
+        u4d u4dVar = this.c;
+        if (i == ((ArrayList) u4dVar.c).size()) {
+            w4d w4dVar = (w4d) u4dVar.e;
+            if (w4dVar != null) {
+                w4dVar.c();
+            }
+            this.b = 0;
+            this.a = false;
+            u4dVar.b = false;
         }
-        yid.d("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
-
-    public final r4d b(Class cls, Application application) {
-        if (!dn.class.isAssignableFrom(cls)) {
-            return zff.a(cls);
-        }
-        try {
-            r4d r4dVar = (r4d) cls.getConstructor(Application.class).newInstance(application);
-            r4dVar.getClass();
-            return r4dVar;
-        } catch (IllegalAccessException e2) {
-            ov9.c("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (InstantiationException e3) {
-            ov9.c("Cannot create an instance of ", cls, e3);
-            return null;
-        } catch (NoSuchMethodException e4) {
-            ov9.c("Cannot create an instance of ", cls, e4);
-            return null;
-        } catch (InvocationTargetException e5) {
-            ov9.c("Cannot create an instance of ", cls, e5);
-            return null;
-        }
-    }
-
-    @Override // v4d, u4d
-    public final r4d h(Class cls, f73 f73Var) {
-        f73Var.getClass();
-        if (this.c != null) {
-            return a(cls);
-        }
-        Application application = (Application) f73Var.b(e);
-        if (application != null) {
-            return b(cls, application);
-        }
-        if (!dn.class.isAssignableFrom(cls)) {
-            return zff.a(cls);
-        }
-        wo6.j("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
     }
 }

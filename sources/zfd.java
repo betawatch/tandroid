@@ -1,62 +1,46 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class zfd extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class zfd implements ViewTreeObserver.OnWindowFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ltc b;
 
-    static {
-        gtc.h(new zfd());
+    public /* synthetic */ zfd(ltc ltcVar, byte b) {
+        this.a = b;
+        this.b = ltcVar;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        agd agdVar = (agd) view;
-        mgd mgdVar = agdVar.C0;
-        if (mgdVar != null) {
-            mgdVar.h.remove(agdVar);
+    @Override // android.view.ViewTreeObserver.OnWindowFocusChangeListener
+    public final void onWindowFocusChanged(boolean z) {
+        EditTextBoldCursor editTextBoldCursor;
+        EditTextBoldCursor editTextBoldCursor2;
+        byte b = this.a;
+        ltc ltcVar = this.b;
+        switch (b) {
+            case 0:
+                kgd kgdVar = (kgd) ltcVar;
+                Runnable runnable = kgdVar.N;
+                if (z && kgdVar.M && (editTextBoldCursor = kgdVar.L) != null) {
+                    editTextBoldCursor.removeCallbacks(runnable);
+                    kgdVar.L.post(runnable);
+                    break;
+                }
+                break;
+            default:
+                ahd ahdVar = (ahd) ltcVar;
+                if (z) {
+                    z5d z5dVar = ahdVar.Y;
+                    if (ahdVar.X && (editTextBoldCursor2 = ahdVar.h) != null) {
+                        editTextBoldCursor2.removeCallbacks(z5dVar);
+                        ahdVar.h.post(z5dVar);
+                        break;
+                    }
+                }
+                break;
         }
-        ValueAnimator valueAnimator = agdVar.F0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        agdVar.D0 = 1.0f;
-        agdVar.H.setAlpha(1.0f);
-        agdVar.B0 = (TL_wallet.nftItem) htcVar.H;
-        agdVar.C0 = (mgd) htcVar.I;
-        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
-        savedStarGift.gift = agdVar.B0.gift;
-        agdVar.k(false, true, 0.0f);
-        agdVar.i(savedStarGift, true, false);
-        mgd mgdVar2 = agdVar.C0;
-        if (mgdVar2 != null) {
-            mgdVar2.i(agdVar);
-        }
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        agd agdVar = new agd(i, h8cVar, context);
-        agdVar.D0 = 1.0f;
-        agdVar.setStateListAnimator(null);
-        agdVar.setWillNotDraw(false);
-        return agdVar;
-    }
-
-    @Override // gtc
-    public final boolean e(htc htcVar, htc htcVar2) {
-        return TextUtils.equals(((TL_wallet.nftItem) htcVar.H).address, ((TL_wallet.nftItem) htcVar2.H).address);
-    }
-
-    @Override // gtc
-    public final boolean f() {
-        return true;
     }
 }

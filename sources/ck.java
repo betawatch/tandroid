@@ -1,10 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ck extends h68 {
-    @Override // h68
+public final class ck extends t58 {
+    @Override // t58
     public final CharSequence d(int i) {
-        return xo6.G(i, "Minutes", new Object[0]);
+        return uo6.G(i, "Minutes", new Object[0]);
     }
 }

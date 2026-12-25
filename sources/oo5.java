@@ -1,28 +1,45 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import android.widget.FrameLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class oo5 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ FrameLayout a;
-    public final /* synthetic */ qo5 b;
+public final /* synthetic */ class oo5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ap5 b;
 
-    public oo5(qo5 qo5Var, FrameLayout frameLayout) {
-        this.b = qo5Var;
-        this.a = frameLayout;
+    public /* synthetic */ oo5(ap5 ap5Var, byte b) {
+        this.a = b;
+        this.b = ap5Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        qo5 qo5Var = this.b;
-        tk1 tk1Var = qo5Var.D0;
-        if (tk1Var == null) {
-            tk1Var = (tk1) qo5Var.K0(qo5Var.d0);
-            qo5Var.D0 = tk1Var;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ap5 ap5Var = this.b;
+        switch (b) {
+            case 0:
+                ap5Var.b0 = null;
+                ap5Var.d0.b();
+                ap5Var.h.b();
+                ap5Var.t0();
+                ap5Var.E0();
+                ap5Var.F0();
+                break;
+            case 1:
+                ap5Var.f.r.clearFocus();
+                ap5Var.f.r.requestFocus();
+                cn.I3(ap5Var.f.r);
+                break;
+            case 2:
+                ap5Var.A0();
+                break;
+            case 3:
+                ap5Var.z0(ap5Var.w0());
+                break;
+            default:
+                ap5Var.z0(ap5Var.w0());
+                break;
         }
-        tk1Var.f.setOnClickListener(new e95(this, (byte) 8));
     }
 }

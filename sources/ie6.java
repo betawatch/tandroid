@@ -4,7 +4,7 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ie6 implements we {
     public final /* synthetic */ byte a;
@@ -29,24 +29,24 @@ public final /* synthetic */ class ie6 implements we {
                 HashMap hashMap = this.c;
                 boolean z = this.d;
                 boolean z2 = this.e;
-                String str = LaunchActivity.J1;
-                Utilities.e.b(new uz2(j03.r(i2), hashMap, z, z2, false, (byte) 0));
+                String str = LaunchActivity.I1;
+                Utilities.e.b(new sz2(h03.r(i2), hashMap, z, z2, false, (byte) 0));
                 break;
             case 1:
                 int i3 = this.b;
                 HashMap hashMap2 = this.c;
                 boolean z3 = this.d;
                 boolean z4 = this.e;
-                String str2 = LaunchActivity.J1;
-                Utilities.e.b(new uz2(j03.r(i3), hashMap2, z3, z4, true, (byte) 0));
+                String str2 = LaunchActivity.I1;
+                Utilities.e.b(new sz2(h03.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 break;
             default:
                 int i4 = this.b;
                 HashMap hashMap3 = this.c;
                 boolean z5 = this.d;
                 boolean z6 = this.e;
-                String str3 = LaunchActivity.J1;
-                Utilities.e.b(new uz2(j03.r(i4), hashMap3, z5, z6, true, (byte) 0));
+                String str3 = LaunchActivity.I1;
+                Utilities.e.b(new sz2(h03.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 break;
         }
     }

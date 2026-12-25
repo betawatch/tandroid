@@ -1,27 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class fta {
-    public final String a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fta implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rta b;
 
-    public fta(String str) {
-        str.getClass();
-        this.a = str;
+    public /* synthetic */ fta(rta rtaVar, byte b) {
+        this.a = b;
+        this.b = rtaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rta rtaVar = this.b;
+        switch (b) {
+            case 0:
+                rtaVar.j0();
+                break;
+            case 1:
+                k31.u(rtaVar.getParentActivity(), uo6.M0(2131752077, null));
+                break;
+            default:
+                rtaVar.c.j3.O(true);
+                break;
         }
-        return (obj instanceof fta) && q46.a(this.a, ((fta) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

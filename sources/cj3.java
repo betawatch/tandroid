@@ -1,24 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import java.util.HashMap;
+import java.util.Map;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cj3 extends ij3 implements Comparable {
-    public final int e;
-    public final int f;
+public final class cj3 extends plc {
+    public final boolean J;
+    public final boolean K;
+    public final boolean L;
+    public final boolean M;
+    public boolean N;
+    public final boolean O;
+    public final boolean P;
+    public final SparseArray Q;
+    public final SparseBooleanArray R;
 
-    public cj3(int i, rmc rmcVar, int i2, fj3 fj3Var, int i3) {
-        super(i, rmcVar, i2);
-        this.e = dg9.c(i3, fj3Var.B0) ? 1 : 0;
-        this.f = this.d.b();
+    public cj3(dj3 dj3Var) {
+        d(dj3Var);
+        this.J = dj3Var.w0;
+        this.K = dj3Var.x0;
+        this.L = dj3Var.y0;
+        this.M = dj3Var.z0;
+        this.N = dj3Var.A0;
+        this.O = dj3Var.B0;
+        this.P = dj3Var.C0;
+        SparseArray sparseArray = dj3Var.D0;
+        SparseArray sparseArray2 = new SparseArray();
+        for (int i = 0; i < sparseArray.size(); i++) {
+            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+        }
+        this.Q = sparseArray2;
+        this.R = dj3Var.E0.clone();
     }
 
-    @Override // ij3
-    public final int a() {
-        return this.e;
+    @Override // plc
+    public final void a(nlc nlcVar) {
+        this.H.put(nlcVar.a, nlcVar);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((cj3) obj).f);
+    @Override // plc
+    public final qlc b() {
+        return new dj3(this);
+    }
+
+    @Override // plc
+    public final plc c() {
+        super.c();
+        return this;
+    }
+
+    public cj3() {
+        this.Q = new SparseArray();
+        this.R = new SparseBooleanArray();
+        this.J = true;
+        this.K = true;
+        this.L = true;
+        this.M = true;
+        this.N = true;
+        this.O = true;
+        this.P = true;
     }
 }

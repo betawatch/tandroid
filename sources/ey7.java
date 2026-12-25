@@ -1,21 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ey7 {
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int f;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
 
-    public ey7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = i4;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class ey7 {
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public nl2 c;
+
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(ey7.class.getName());
+    }
+
+    public static String a(String str) {
+        try {
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
+        }
+    }
+
+    public static cy7 b(int i, String str, String str2) {
+        byte[] bArr;
+        yx7 yx7Var = new yx7(str);
+        if (str2 == null) {
+            return new cy7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
+        }
+        String str3 = yx7Var.b;
+        try {
+            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
+                yx7Var = new yx7(str + "; charset=UTF-8");
+            }
+            String str4 = yx7Var.b;
+            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
+        }
+        return new cy7(i, yx7Var.a, new ByteArrayInputStream(bArr), bArr.length);
+    }
+
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else {
+                    if (!(obj instanceof ServerSocket)) {
+                        throw new IllegalArgumentException("Unknown object to close");
+                    }
+                    ((ServerSocket) obj).close();
+                }
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
+            }
+        }
+    }
+
+    public static boolean f(cy7 cy7Var) {
+        String str = cy7Var.b;
+        if (str != null) {
+            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
+        }
+        return false;
+    }
+
+    public abstract cy7 d(ay7 ay7Var);
+
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        q6 q6Var = new q6(this);
+        Thread thread = new Thread(q6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!q6Var.b && ((IOException) q6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
+            }
+        }
+        IOException iOException = (IOException) q6Var.c;
+        if (iOException != null) {
+            throw iOException;
+        }
     }
 }

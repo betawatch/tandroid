@@ -5,18 +5,18 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface ISuggestionHost extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$suggestion$ISuggestionHost".replace('$', '.');
 
-    void updateSuggestions(h61 h61Var);
+    void updateSuggestions(f61 f61Var);
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static abstract class Stub extends Binder implements ISuggestionHost {
         static final int TRANSACTION_updateSuggestions = 2;
 
-        /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+        /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
         private static class Proxy implements ISuggestionHost {
             private IBinder mRemote;
 
@@ -34,14 +34,14 @@ public interface ISuggestionHost extends IInterface {
             }
 
             @Override // androidx.car.app.suggestion.ISuggestionHost
-            public void updateSuggestions(h61 h61Var) {
+            public void updateSuggestions(f61 f61Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(ISuggestionHost.DESCRIPTOR);
-                    if (h61Var != null) {
+                    if (f61Var != null) {
                         obtain.writeInt(1);
-                        obtain.writeBundle(h61Var.a);
+                        obtain.writeBundle(f61Var.a);
                     } else {
                         obtain.writeInt(0);
                     }
@@ -79,7 +79,7 @@ public interface ISuggestionHost extends IInterface {
             if (i != 2) {
                 return super.onTransact(i, parcel, parcel2, i2);
             }
-            updateSuggestions(parcel.readInt() != 0 ? h61.CREATOR.createFromParcel(parcel) : null);
+            updateSuggestions(parcel.readInt() != 0 ? f61.CREATOR.createFromParcel(parcel) : null);
             parcel2.writeNoException();
             return true;
         }
@@ -90,7 +90,7 @@ public interface ISuggestionHost extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Default implements ISuggestionHost {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -98,7 +98,7 @@ public interface ISuggestionHost extends IInterface {
         }
 
         @Override // androidx.car.app.suggestion.ISuggestionHost
-        public void updateSuggestions(h61 h61Var) {
+        public void updateSuggestions(f61 f61Var) {
         }
     }
 }

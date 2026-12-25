@@ -5,18 +5,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class d0 extends to9 {
+public final class d0 extends tn9 {
     public Context c;
     public ArrayList d;
 
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
         return true;
     }
 
-    @Override // zo9
+    @Override // zn9
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList.isEmpty()) {
@@ -25,35 +25,35 @@ public final class d0 extends to9 {
         return arrayList.size() + 1;
     }
 
-    @Override // zo9
+    @Override // zn9
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        if (vp9Var.f == 0) {
-            p9c p9cVar = (p9c) ((ArrayList) this.d.get(i - 1)).get(0);
-            int c = p9cVar.e == l8c.ye ? 0 : p9cVar.c();
-            j5c j5cVar = (j5c) vp9Var.a;
-            j5cVar.a.setText(tpf.c(p9cVar.e));
-            j5cVar.b = c;
-            j5cVar.setWillNotDraw(c == 0);
-            j5cVar.invalidate();
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        if (vo9Var.f == 0) {
+            h8c h8cVar = (h8c) ((ArrayList) this.d.get(i - 1)).get(0);
+            int c = h8cVar.e == d7c.ye ? 0 : h8cVar.c();
+            d4c d4cVar = (d4c) vo9Var.a;
+            d4cVar.a.setText(nof.c(h8cVar.e));
+            d4cVar.b = c;
+            d4cVar.setWillNotDraw(c == 0);
+            d4cVar.invalidate();
         }
     }
 
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View j5cVar;
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        View d4cVar;
         Context context = this.c;
         if (i != 0) {
-            j5cVar = new View(context);
-            j5cVar.setLayoutParams(new hp9(-1, cn.M(56.0f)));
+            d4cVar = new View(context);
+            d4cVar.setLayoutParams(new ho9(-1, cn.M(56.0f)));
         } else {
-            j5cVar = new j5c(context);
-            j5cVar.setLayoutParams(new hp9(-1, -2));
+            d4cVar = new d4c(context);
+            d4cVar.setLayoutParams(new ho9(-1, -2));
         }
-        return new eo9(j5cVar);
+        return new en9(d4cVar);
     }
 }

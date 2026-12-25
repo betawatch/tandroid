@@ -1,26 +1,45 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class v1g implements vv9 {
-    public final Status a;
-    public final xt b;
-    public final String c;
-    public final String d;
-    public final boolean e;
+public final class v1g extends y5g {
+    private static final v1g zzb;
+    private int zzd;
+    private int zze;
+    private g6g zzf;
+    private g6g zzg;
+    private int zzh;
 
-    public v1g(Status status, xt xtVar, String str, String str2, boolean z) {
-        this.a = status;
-        this.b = xtVar;
-        this.c = str;
-        this.d = str2;
-        this.e = z;
+    static {
+        v1g v1gVar = new v1g();
+        zzb = v1gVar;
+        y5g.e(v1g.class, v1gVar);
     }
 
-    @Override // vv9
-    public final Status a() {
-        return this.a;
+    public v1g() {
+        u7g u7gVar = u7g.d;
+        this.zzf = u7gVar;
+        this.zzg = u7gVar;
+    }
+
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new v7g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", fo2.y, "zzf", b0g.class, "zzg", b0g.class, "zzh"});
+        }
+        if (i2 == 3) {
+            return new v1g();
+        }
+        if (i2 == 4) {
+            return new zzf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

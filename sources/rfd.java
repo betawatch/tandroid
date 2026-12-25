@@ -1,41 +1,160 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rfd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ byte[] c;
-    public final /* synthetic */ eh5 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ dyc f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class rfd extends FrameLayout {
+    public final ImageView a;
+    public final bbd b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public int h;
+    public float n;
+    public float r;
+    public boolean s;
+    public ValueAnimator w;
+    public h8b x;
 
-    public /* synthetic */ rfd(WalletEngine2 walletEngine2, byte[] bArr, eh5 eh5Var, String str, dyc dycVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = eh5Var;
-        this.e = str;
-        this.f = dycVar;
+    public rfd(Context context) {
+        super(context);
+        this.e = 1.0f;
+        this.h = -1;
+        setClipChildren(false);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setImageResource(R.drawable.mini_gram_72);
+        imageView.setScaleX(0.7407407f);
+        imageView.setScaleY(0.7407407f);
+        addView(imageView, eff.c(-1.0f, -1));
+        bbd bbdVar = new bbd(this, context, new z5d(this, (byte) 18));
+        this.b = bbdVar;
+        addView(bbdVar, eff.c(-1.0f, -1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dyc dycVar = this.f;
-        String str = this.e;
-        eh5 eh5Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$signMessage$14(bArr, eh5Var, str, dycVar);
-                break;
-            default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, eh5Var, str, dycVar);
-                break;
+    public final void a(float f) {
+        if (this.x == null) {
+            h8b h8bVar = new h8b(new rt4(this.e));
+            this.x = h8bVar;
+            i8b i8bVar = new i8b(f);
+            i8bVar.a(0.55f);
+            i8bVar.b(280.0f);
+            h8bVar.m = i8bVar;
+            this.x.f(0.001f);
+            this.x.b(new a40(this, (byte) 19));
         }
+        this.x.c(f);
+    }
+
+    public final void b() {
+        this.h = -1;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+        }
+        this.f = (float) Math.IEEEremainder((this.f + this.c) - c(), 6.283185307179586d);
+        float IEEEremainder = (float) Math.IEEEremainder(this.d, 6.283185307179586d);
+        this.s = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.w = ofFloat;
+        ofFloat.setDuration(350L);
+        this.w.setInterpolator(k93.h);
+        this.w.addUpdateListener(new pp1(this, IEEEremainder, (byte) 10));
+        this.w.start();
+        a(1.0f);
+    }
+
+    public final float c() {
+        return ((float) (((SystemClock.uptimeMillis() / 1000.0d) * 0.5961171984672546d) % 6.283185307179586d)) + this.f;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.setPaused(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        this.b.setPaused(true);
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        h8b h8bVar = this.x;
+        if (h8bVar != null) {
+            h8bVar.d();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        bbd bbdVar = this.b;
+        if (bbdVar.n && bbdVar.getVisibility() == 0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked == 0) {
+                if (!this.s && this.e <= 1.001f) {
+                    this.c = c();
+                    this.d = 0.0f;
+                }
+                ValueAnimator valueAnimator = this.w;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    this.w = null;
+                }
+                this.s = false;
+                this.h = motionEvent.getPointerId(0);
+                this.n = motionEvent.getX();
+                this.r = motionEvent.getY();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                a(3.0f);
+                return true;
+            }
+            if (actionMasked != 1) {
+                if (actionMasked == 2) {
+                    int i = this.h;
+                    if (i != -1) {
+                        int findPointerIndex = motionEvent.findPointerIndex(i);
+                        if (findPointerIndex < 0) {
+                            b();
+                            return true;
+                        }
+                        float f = 0.013962634f / cn.p;
+                        this.c = pl4.z(motionEvent.getX(findPointerIndex), this.n, f, this.c);
+                        this.d = pl4.z(motionEvent.getY(findPointerIndex), this.r, f, this.d);
+                        this.n = motionEvent.getX(findPointerIndex);
+                        this.r = motionEvent.getY(findPointerIndex);
+                        return true;
+                    }
+                } else if (actionMasked != 3) {
+                    if (actionMasked != 6) {
+                        if (this.h != -1) {
+                        }
+                    } else if (motionEvent.getPointerId(motionEvent.getActionIndex()) == this.h) {
+                        int i2 = motionEvent.getActionIndex() == 0 ? 1 : 0;
+                        this.h = motionEvent.getPointerId(i2);
+                        this.n = motionEvent.getX(i2);
+                        this.r = motionEvent.getY(i2);
+                        return true;
+                    }
+                    return true;
+                }
+            }
+            if (this.h != -1) {
+                b();
+            }
+            return true;
+        }
+        return false;
     }
 }

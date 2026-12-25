@@ -1,70 +1,18 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class lx9 {
+    public static final lx9 e = new lx9(-1, 0, 0, -1);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class lx9 implements TextWatcher {
-    public final /* synthetic */ px9 a;
-
-    public lx9(px9 px9Var) {
-        this.a = px9Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        px9 px9Var = this.a;
-        if (px9Var.m2 || px9Var.i2 == null) {
-            return;
-        }
-        if (!px9Var.u2 || editable.length() <= 0) {
-            editable2 = editable;
-        } else {
-            editable2 = editable;
-            y3a.o(editable2, 0, editable.length(), 1, true, px9Var.B2);
-        }
-        if (px9Var.r2 || px9Var.n2 || px9Var.o2) {
-            px9Var.i2.v1(editable2);
-            return;
-        }
-        px9Var.m2 = true;
-        boolean z = false;
-        for (int length = editable2.length() - 1; length >= 0; length--) {
-            if (editable2.charAt(length) == '\n') {
-                editable2.delete(length, length + 1);
-                z = true;
-            }
-        }
-        px9Var.m2 = false;
-        ox9 ox9Var = px9Var.i2;
-        if (z) {
-            ox9Var.F1(px9Var);
-        } else {
-            ox9Var.v1(editable2);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ox9 ox9Var;
-        px9 px9Var = this.a;
-        if (px9Var.m2 || (ox9Var = px9Var.i2) == null) {
-            return;
-        }
-        ox9Var.t(i2, i3);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        px9 px9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            px9Var.C2 = SystemClock.uptimeMillis();
-        }
-        px9Var.z2 = true;
-        px9Var.O();
-        px9Var.setLongClickable(px9Var.length() == 0);
+    public lx9(int i, int i2, int i3, long j) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

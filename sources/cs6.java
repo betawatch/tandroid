@@ -1,48 +1,33 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cs6 implements Runnable {
+public final /* synthetic */ class cs6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qt6 b;
+    public final /* synthetic */ ns6 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ cs6(qt6 qt6Var, byte b) {
+    public /* synthetic */ cs6(ns6 ns6Var, String str, byte b) {
         this.a = b;
-        this.b = qt6Var;
+        this.b = ns6Var;
+        this.c = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        qt6 qt6Var = this.b;
+        String str = this.c;
+        ns6 ns6Var = this.b;
         switch (b) {
             case 0:
-                qt6Var.R.m();
-                break;
-            case 1:
-                qt6Var.S = null;
-                qt6Var.T = null;
-                qt6Var.o(true);
-                qt6Var.e.m(null, null, qt6Var.f, null);
-                hl1 hl1Var = qt6Var.n;
-                vj9 vj9Var = qt6Var.O;
-                hl1Var.setAnimation(vj9Var);
-                vj9Var.I(0);
-                qt6Var.Q = true;
-                break;
-            case 2:
-                qt6Var.Q = true;
+                cn.g3(new es6(ns6Var, tL_error, str, tLObject));
                 break;
             default:
-                EditTextBoldCursor editTextBoldCursor = qt6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    cn.I3(editTextBoldCursor);
-                    break;
-                }
+                cn.g3(new es6(ns6Var, tL_error, tLObject, str));
                 break;
         }
     }

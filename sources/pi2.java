@@ -1,35 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class pi2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ nbc b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ cj2 e;
+public final class pi2 extends y9c {
+    public final /* synthetic */ byte p2;
 
-    public pi2(cj2 cj2Var, nbc nbcVar, float f, boolean z) {
-        this.e = cj2Var;
-        this.b = nbcVar;
-        this.c = f;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pi2(Object obj, Bitmap bitmap, boolean z, byte b) {
+        super(obj, bitmap, z);
+        this.p2 = b;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        cj2 cj2Var = this.e;
-        cj2Var.K1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
-        }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || cj2Var.K1 <= 0.5f) {
-            return;
-        }
-        this.a = true;
+    @Override // y9c
+    public final boolean e1() {
+        byte b = this.p2;
+        return true;
     }
 }

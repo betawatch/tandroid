@@ -1,53 +1,43 @@
 // default package
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class d6d {
-    public final WeakReference a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class d6d extends LinearLayout {
+    public final /* synthetic */ h6d a;
 
-    public d6d(View view) {
-        this.a = new WeakReference(view);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d6d(h6d h6dVar, Activity activity) {
+        super(activity);
+        this.a = h6dVar;
     }
 
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.I.getText();
+        if (sharedState == null || TextUtils.isEmpty(text)) {
+            return;
         }
-    }
-
-    public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
+        StringBuilder sb = new StringBuilder(text);
+        sb.append(", ");
+        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
+            sb.append(uo6.M0(2131742745, null));
+        } else {
+            sb.append(uo6.M0(2131742742, null));
         }
-    }
-
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
+        long callDuration = sharedState.getCallDuration();
+        if (callDuration > 0) {
+            sb.append(", ");
+            sb.append(uo6.z((int) (callDuration / 1000)));
         }
-    }
-
-    public final void d(g6d g6dVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            if (g6dVar != null) {
-                view.animate().setListener(new fh8((Object) g6dVar, view, (byte) 23));
-            } else {
-                view.animate().setListener(null);
-            }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
-        }
+        accessibilityNodeInfo.setText(sb);
     }
 }

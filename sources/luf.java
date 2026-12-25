@@ -1,43 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class luf {
-    public void a(lsf lsfVar, lsf lsfVar2) {
-        lsfVar.b = lsfVar2;
+public final class luf {
+    public final boolean equals(Object obj) {
+        return obj == this || (obj instanceof luf);
     }
 
-    public void b(lsf lsfVar, Thread thread) {
-        lsfVar.a = thread;
+    public final int hashCode() {
+        return -1705342425;
     }
 
-    public boolean c(mxf mxfVar, u4f u4fVar, u4f u4fVar2) {
-        synchronized (mxfVar) {
-            if (mxfVar.b != u4fVar) {
-                return false;
-            }
-            mxfVar.b = u4fVar2;
-            return true;
-        }
-    }
-
-    public boolean d(mxf mxfVar, Object obj, Object obj2) {
-        synchronized (mxfVar) {
-            if (mxfVar.a != obj) {
-                return false;
-            }
-            mxfVar.a = obj2;
-            return true;
-        }
-    }
-
-    public boolean e(mxf mxfVar, lsf lsfVar, lsf lsfVar2) {
-        synchronized (mxfVar) {
-            if (mxfVar.c != lsfVar) {
-                return false;
-            }
-            mxfVar.c = lsfVar2;
-            return true;
-        }
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=play-services-mlkit-image-labeling, enableFirelog=true, firelogEventType=1}";
     }
 }

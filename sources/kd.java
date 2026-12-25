@@ -3,20 +3,20 @@
 import android.graphics.Canvas;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final class kd extends jd {
-    public final ova n;
+    public final oua n;
 
     public kd() {
         super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nhalf4 main(float2 p) {\n    return half4(shaderGradient.eval(p).rgb * shaderPattern.eval(p).a, 1.0);\n}\n");
-        this.n = new ova(Shader.TileMode.CLAMP);
+        this.n = new oua(Shader.TileMode.CLAMP);
     }
 
-    @Override // rjd
-    public final void u0(Canvas canvas, fjd fjdVar) {
-        d(fjdVar);
-        c("shaderGradient", this.n, fjdVar.a(), fjdVar.c, b(fjdVar));
-        a(canvas, fjdVar);
+    @Override // iid
+    public final void t0(Canvas canvas, vhd vhdVar) {
+        d(vhdVar);
+        c("shaderGradient", this.n, vhdVar.a(), vhdVar.c, b(vhdVar));
+        a(canvas, vhdVar);
     }
 }

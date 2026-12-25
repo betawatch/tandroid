@@ -1,24 +1,24 @@
 // default package
 
-import android.graphics.RectF;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class dh4 {
-    public float f;
-    public float g;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public int p;
-    public final RectF a = new RectF();
-    public final RectF b = new RectF();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public RectF[] e = new RectF[0];
-    public float h = 1.0f;
+    public boolean a = true;
+    public byte b = 0;
+    public String c = "Ad";
+    public boolean d = true;
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof dh4)) {
+            return false;
+        }
+        dh4 dh4Var = (dh4) obj;
+        return this.a == dh4Var.a && this.b == dh4Var.b && this.d == dh4Var.d && TextUtils.equals(this.c, dh4Var.c);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b * 7) + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
+    }
 }

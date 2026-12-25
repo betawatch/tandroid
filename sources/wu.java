@@ -5,9 +5,9 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wu implements kyc {
+public final /* synthetic */ class wu implements cxc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class wu implements kyc {
         this.b = oVar;
     }
 
-    @Override // kyc
+    @Override // cxc
     public final void a(Object obj) {
         byte b = this.a;
         o oVar = this.b;
@@ -41,14 +41,14 @@ public final /* synthetic */ class wu implements kyc {
                 String str2 = (String) obj;
                 if (oVar.P != null && str2 != null) {
                     oVar.l0.k(false);
-                    if (!m31.g(Uri.parse(str2), false, null)) {
-                        if (!m31.n(oVar.P, str2, false)) {
+                    if (!k31.g(Uri.parse(str2), false, null)) {
+                        if (!k31.n(oVar.P, str2, false)) {
                             m mVar = oVar.y0[0];
                             if (mVar != null && mVar.getWebView() != null) {
                                 oVar.y0[0].getWebView().loadUrl(str2);
                                 break;
                             } else {
-                                m31.p(str2);
+                                k31.p(str2);
                                 break;
                             }
                         }
@@ -57,21 +57,21 @@ public final /* synthetic */ class wu implements kyc {
                         if (syVar != null) {
                             syVar.a(true);
                         }
-                        m31.m(oVar.P, str2, false, false, null);
+                        k31.m(oVar.P, str2, false, false, null);
                         break;
                     }
                 }
                 break;
             default:
-                n31 n31Var = (n31) obj;
-                if (oVar.P != null && n31Var != null) {
+                l31 l31Var = (l31) obj;
+                if (oVar.P != null && l31Var != null) {
                     oVar.l0.k(false);
                     m mVar2 = oVar.y0[0];
                     if (mVar2 != null && mVar2.getWebView() != null) {
-                        oVar.y0[0].getWebView().d(n31Var.c, n31Var.d);
+                        oVar.y0[0].getWebView().d(l31Var.c, l31Var.d);
                         break;
                     } else {
-                        m31.p(n31Var.c);
+                        k31.p(l31Var.c);
                         break;
                     }
                 }

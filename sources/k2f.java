@@ -1,29 +1,94 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class k2f extends c4 {
-    public static final Parcelable.Creator<k2f> CREATOR = new gre((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
+public final class k2f extends eae {
+    private static volatile ike zzbg;
+    private static final k2f zzbiv;
+    private int zzbb;
+    private String zzbis = "";
+    private long zzbit;
+    private long zzbiu;
+    private int zzya;
 
-    public k2f(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        k2f k2fVar = new k2f();
+        zzbiv = k2fVar;
+        eae.c(k2f.class, k2fVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        umf.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        umf.s(parcel, r);
+    public static j2f j() {
+        return (j2f) ((cae) zzbiv.a(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [ike, java.lang.Object] */
+    @Override // eae
+    public final Object a(int i) {
+        ike ikeVar;
+        switch (v2f.a[i - 1]) {
+            case 1:
+                return new k2f();
+            case 2:
+                return new j2f(zzbiv);
+            case 3:
+                return new nle(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+            case 4:
+                return zzbiv;
+            case 5:
+                ike ikeVar2 = zzbg;
+                if (ikeVar2 != null) {
+                    return ikeVar2;
+                }
+                synchronized (k2f.class) {
+                    ike ikeVar3 = zzbg;
+                    ikeVar = ikeVar3;
+                    if (ikeVar3 == null) {
+                        ?? daeVar = new dae();
+                        zzbg = daeVar;
+                        ikeVar = daeVar;
+                    }
+                }
+                return ikeVar;
+            case 6:
+                return (byte) 1;
+            default:
+                pod.b();
+            case 7:
+                return null;
+        }
+    }
+
+    public final int e() {
+        return this.zzya;
+    }
+
+    public final boolean f() {
+        return (this.zzbb & 1) == 1;
+    }
+
+    public final String g() {
+        return this.zzbis;
+    }
+
+    public final long h() {
+        return this.zzbit;
+    }
+
+    public final long i() {
+        return this.zzbiu;
+    }
+
+    public final void k(String str) {
+        this.zzbb |= 2;
+        this.zzbis = str;
+    }
+
+    public final void l(long j) {
+        this.zzbb |= 4;
+        this.zzbit = j;
+    }
+
+    public final void m(long j) {
+        this.zzbb |= 8;
+        this.zzbiu = j;
     }
 }

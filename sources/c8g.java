@@ -1,172 +1,76 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
 import java.util.List;
-import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class c8g extends x5g implements RandomAccess, e8g {
-    public final List b;
+public final class c8g {
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    static {
-        new c8g();
+    public c8g(Context context) {
+        this.a = context;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c8g(int i) {
-        super(true);
-        ArrayList arrayList = new ArrayList(i);
-        this.b = arrayList;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ void add(int i, Object obj) {
-        c();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // x5g, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        c();
-        if (collection instanceof e8g) {
-            collection = ((e8g) collection).zzh();
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
+    
+        if (r0.isEmpty() == false) goto L23;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized int a() {
+        byte b = this.c;
+        if (b != 0) {
+            return b;
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override // e8g
-    public final Object b(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // x5g, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        c();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    /* renamed from: g, reason: merged with bridge method [inline-methods] */
-    public final String get(int i) {
-        String str;
-        List list = this.b;
-        Object obj = list.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
+        Context context = this.a;
+        PackageManager packageManager = context.getPackageManager();
+        if (cqd.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+            Log.e("Metadata", "Google Play services missing or without correct permission.");
+            return 0;
         }
-        if (!(obj instanceof j6g)) {
-            byte[] bArr = (byte[]) obj;
-            String str2 = new String(bArr, q7g.a);
-            awd awdVar = u9g.a;
-            int length = bArr.length;
-            awdVar.getClass();
-            if (awd.b(length, bArr)) {
-                list.set(i, str2);
+        if (!njf.a()) {
+            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+            intent.setPackage("com.google.android.gms");
+            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+            if (queryIntentServices != null) {
             }
-            return str2;
         }
-        j6g j6gVar = (j6g) obj;
-        Charset charset = q7g.a;
-        if (j6gVar.h() == 0) {
-            str = "";
-        } else {
-            str = new String(j6gVar.b, 0, j6gVar.h(), charset);
+        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+        intent2.setPackage("com.google.android.gms");
+        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
+            r2 = 2;
+            this.c = r2;
+            return r2;
         }
-        int h = j6gVar.h();
-        byte[] bArr2 = j6gVar.b;
-        u9g.a.getClass();
-        if (awd.b(h, bArr2)) {
-            list.set(i, str);
-        }
-        return str;
+        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
+        r2 = true == njf.a() ? (byte) 2 : (byte) 1;
+        this.c = r2;
+        return r2;
     }
 
-    @Override // x5g, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
+            try {
+                packageInfo = cqd.a(this.a).c(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
+            }
         }
-        if (!(remove instanceof j6g)) {
-            return new String((byte[]) remove, q7g.a);
-        }
-        j6g j6gVar = (j6g) remove;
-        Charset charset = q7g.a;
-        if (j6gVar.h() == 0) {
-            return "";
-        }
-        return new String(j6gVar.b, 0, j6gVar.h(), charset);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
-        }
-        if (!(obj2 instanceof j6g)) {
-            return new String((byte[]) obj2, q7g.a);
-        }
-        j6g j6gVar = (j6g) obj2;
-        Charset charset = q7g.a;
-        if (j6gVar.h() == 0) {
-            return "";
-        }
-        return new String(j6gVar.b, 0, j6gVar.h(), charset);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override // e8g
-    public final e8g zzd() {
-        return this.a ? new q9g(this) : this;
-    }
-
-    @Override // p7g
-    public final p7g zzg(int i) {
-        List list = this.b;
-        if (i < list.size()) {
-            qf8.d();
-            return null;
-        }
-        ArrayList arrayList = new ArrayList(i);
-        arrayList.addAll(list);
-        return new c8g(arrayList);
-    }
-
-    @Override // e8g
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    public c8g(ArrayList arrayList) {
-        super(true);
-        this.b = arrayList;
-    }
-
-    public c8g() {
-        super(false);
-        this.b = Collections.EMPTY_LIST;
-    }
-
-    @Override // x5g, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
+        return this.b;
     }
 }

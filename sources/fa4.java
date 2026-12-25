@@ -1,82 +1,201 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.io.Serializable;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fa4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class fa4 extends LinearLayout implements w6c {
+    public final z6c a;
+    public final FrameLayout[] b;
+    public final yg0[] c;
+    public final FrameLayout[] d;
+    public final FrameLayout[] e;
+    public final float[] f;
+    public final int[] h;
+    public cxc n;
+    public yrc r;
+    public int s;
+    public ValueAnimator w;
+    public int x;
+    public static final int[] y = {R.raw.topics_tabs, R.raw.topics_list, R.raw.topics_sidebar};
+    public static final int[] H = {2131743434, 2131743435, 2131743431};
 
-    public /* synthetic */ fa4(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.d = serializable;
-        this.b = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r5v5 */
+    public fa4(Context context, z6c z6cVar) {
+        super(context);
+        int i = 3;
+        this.b = new FrameLayout[3];
+        this.c = new yg0[3];
+        this.d = new FrameLayout[3];
+        this.e = new FrameLayout[3];
+        this.f = new float[3];
+        this.h = new int[3];
+        int i2 = -1;
+        this.s = -1;
+        this.a = z6cVar;
+        ?? r5 = 0;
+        setOrientation(0);
+        setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
+        setClipChildren(false);
+        int i3 = 0;
+        while (i3 < i) {
+            FrameLayout frameLayout = new FrameLayout(context);
+            frameLayout.setClipChildren(r5);
+            slf.b(frameLayout, 0.05f, 1.25f);
+            frameLayout.setOnClickListener(new v0(this, i3, (byte) 6));
+            addView(frameLayout, eff.p(r5, i2, 1.0f, v28.D1));
+            this.b[i3] = frameLayout;
+            yg0 yg0Var = new yg0(context);
+            yg0Var.setImageDrawable(new vi9(y[i3], cn.M(160.0f), cn.M(160.0f)));
+            frameLayout.addView(yg0Var, eff.d(v28.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
+            this.c[i3] = yg0Var;
+            FrameLayout frameLayout2 = new FrameLayout(context);
+            TextView b = eof.b(context, 14.0f, d7c.t6, true, null);
+            int[] iArr = H;
+            b.setText(uo6.M0(iArr[i3], null));
+            b.setSingleLine();
+            b.setPadding(cn.M(10.0f), r5, cn.M(10.0f), r5);
+            frameLayout2.addView(b, eff.e(-2, -2, 17));
+            FrameLayout frameLayout3 = new FrameLayout(context);
+            frameLayout3.setPadding(cn.M(10.0f), r5, cn.M(10.0f), r5);
+            int M = cn.M(13.0f);
+            int i4 = d7c.xi;
+            ShapeDrawable Z = d7c.Z(M, d7c.u0(i4, z6cVar));
+            b8c M2 = f8c.M(i4);
+            frameLayout3.setBackground(Z);
+            f8c.j(frameLayout3, Z, M2, null, z6cVar);
+            frameLayout2.addView(frameLayout3, eff.e(-2, 26, 17));
+            TextView b2 = eof.b(context, 14.0f, d7c.a6, true, null);
+            b2.setText(uo6.M0(iArr[i3], null));
+            b2.setSingleLine();
+            frameLayout3.addView(b2, eff.e(-2, -2, 17));
+            frameLayout.addView(frameLayout2, eff.e(-2, 26, 49));
+            this.d[i3] = frameLayout2;
+            this.e[i3] = frameLayout3;
+            i3++;
+            i = 3;
+            i2 = -1;
+            r5 = 0;
+        }
+        boolean z = r5;
+        b(z ? 1 : 0, z);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.d;
-        int i2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ha4 ha4Var = (ha4) obj2;
-                float[] fArr = (float[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                while (i < 3) {
-                    ha4Var.f[i] = cn.V1(fArr[i], i == i2 ? 1.0f : 0.0f, floatValue);
-                    i++;
-                }
-                ha4Var.a();
-                break;
-            case 1:
-                j65 j65Var = (j65) obj2;
-                int[] iArr = (int[]) obj;
-                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
-                int i3 = iArr[0];
-                if (round != i3) {
-                    j65Var.t1.scrollBy(0, round - i3);
-                    iArr[0] = round;
-                    break;
-                }
-                break;
-            case 2:
-                zb6 zb6Var = (zb6) obj2;
-                zb6Var.p1.a = or2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                vb6 vb6Var = zb6Var.G0;
-                if (vb6Var != null) {
-                    vb6Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                xd8 xd8Var = (xd8) obj2;
-                xd8Var.g1.a = or2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
-                gd8 gd8Var = xd8Var.x0;
-                if (gd8Var != null) {
-                    gd8Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                ((c0b) obj2).e.F1.put(i2, (Float) valueAnimator.getAnimatedValue());
-                ((kza) obj).invalidate();
-                break;
+    public final void a() {
+        for (int i = 0; i < 3; i++) {
+            int i2 = d7c.w6;
+            z6c z6cVar = this.a;
+            int f = mr2.f(this.f[i], d7c.u0(i2, z6cVar), d7c.u0(d7c.xi, z6cVar));
+            int[] iArr = this.h;
+            if (f != iArr[i]) {
+                iArr[i] = f;
+                yg0[] yg0VarArr = this.c;
+                yg0VarArr[i].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
+                yg0VarArr[i].invalidate();
+            }
         }
     }
 
-    public /* synthetic */ fa4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.w6));
+    }
+
+    /* JADX WARN: Type inference failed for: r9v6, types: [float[], java.io.Serializable] */
+    public final void b(int i, boolean z) {
+        if (this.s != i) {
+            this.s = i;
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            byte b = 0;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= 3) {
+                    break;
+                }
+                float f = i2 != i ? 0.0f : 1.0f;
+                FrameLayout[] frameLayoutArr = this.e;
+                if (z) {
+                    k09.u(frameLayoutArr[i2].animate().scaleX(f).scaleY(f).alpha(f), k93.h, 320L);
+                } else {
+                    frameLayoutArr[i2].animate().cancel();
+                    frameLayoutArr[i2].setScaleX(f);
+                    frameLayoutArr[i2].setScaleY(f);
+                    frameLayoutArr[i2].setAlpha(f);
+                }
+                i2++;
+            }
+            float[] fArr = this.f;
+            if (z) {
+                ?? r9 = (float[]) fArr.clone();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                this.w = ofFloat;
+                ofFloat.addUpdateListener(new da4(this, (Serializable) r9, i, b));
+                this.w.addListener(new xi2(this, (byte) 24));
+                this.w.setInterpolator(k93.h);
+                this.w.setDuration(320L);
+                this.w.start();
+            } else {
+                int i3 = 0;
+                while (i3 < 3) {
+                    fArr[i3] = i3 == i ? 1.0f : 0.0f;
+                    i3++;
+                }
+                a();
+            }
+            vi9 x = this.c[i].getImageReceiver().x();
+            if (x != null) {
+                if (x.p() > 0.8f) {
+                    x.P(false, 0.0f);
+                }
+                x.D(true);
+            }
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int max = Math.max(cn.M(48.0f), Math.min(cn.M(160.0f), (int) (((((size - getPaddingLeft()) - getPaddingRight()) / 3) - cn.M(8.0f)) / 0.61f)));
+        if (max != this.x) {
+            this.x = max;
+            for (int i3 = 0; i3 < 3; i3++) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c[i3].getLayoutParams();
+                layoutParams.height = max;
+                layoutParams.width = max;
+                ((FrameLayout.LayoutParams) this.d[i3].getLayoutParams()).topMargin = cn.M(22.0f) + max;
+            }
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(66.0f) + max, TLObject.FLAG_30));
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        try {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator == null || !valueAnimator.isRunning()) {
+                a();
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
     }
 }

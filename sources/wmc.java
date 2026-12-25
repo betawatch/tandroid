@@ -1,108 +1,76 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class wmc {
-    public final nmc a;
-    public final int b;
-    public final long[] c;
-    public final int[] d;
-    public final int e;
-    public final long[] f;
-    public final int[] g;
-    public final int[] h;
-    public final long i;
-    public final boolean j;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wmc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public wmc(nmc nmcVar, long[] jArr, int[] iArr, int i, long[] jArr2, int[] iArr2, int[] iArr3, boolean z, long j, int i2) {
-        alf.f(iArr.length == jArr2.length);
-        alf.f(jArr.length == jArr2.length);
-        alf.f(iArr2.length == jArr2.length);
-        this.a = nmcVar;
-        this.c = jArr;
-        this.d = iArr;
-        this.e = i;
-        this.f = jArr2;
-        this.g = iArr2;
-        this.h = iArr3;
-        this.j = z;
-        this.i = j;
-        this.b = i2;
-        if (iArr2.length > 0) {
-            int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | TLObject.FLAG_29;
-        }
+    public /* synthetic */ wmc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final int a(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        int i = 0;
-        if (this.j) {
-            return ayc.f(jArr, j, false);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i2 = -1;
-        while (i <= length) {
-            int h = j19.h(length, i, 2, i);
-            if (jArr[iArr[h]] <= j) {
-                i = h + 1;
-                i2 = h;
-            } else {
-                length = h - 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 > 0 && jArr[iArr[i2 - 1]] == j2) {
-                i2--;
-            }
-        }
-        return iArr[i2];
-    }
-
-    public final int b(long j) {
-        long[] jArr = this.f;
-        if (jArr.length <= 0) {
-            return -1;
-        }
-        if (this.j) {
-            return ayc.b(jArr, j, true);
-        }
-        int[] iArr = this.h;
-        int length = iArr.length - 1;
-        int i = 0;
-        int i2 = -1;
-        while (i <= length) {
-            int h = j19.h(length, i, 2, i);
-            if (jArr[iArr[h]] >= j) {
-                length = h - 1;
-                i2 = h;
-            } else {
-                i = h + 1;
-            }
-        }
-        if (i2 == -1) {
-            return -1;
-        }
-        long j2 = jArr[iArr[i2]];
-        if (j2 == j) {
-            while (i2 < iArr.length - 1) {
-                int i3 = i2 + 1;
-                if (jArr[iArr[i3]] != j2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        TLRPC.Chat chat;
+        int i;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((onc) obj).dismiss();
+                break;
+            case 1:
+                wx1 wx1Var = ((vu1) obj).H;
+                if (wx1Var.getUserConfig().p() || ((chat = wx1Var.e) != null && chat.autotranslation)) {
+                    wx1Var.getMessagesController().o4.L(wx1Var.a(), !r6.B(r2));
+                } else {
+                    i = ((e) wx1Var).currentAccount;
+                    cq7.w1(i).c4.edit().putInt("dialog_show_translate_count" + wx1Var.a(), 14).commit();
+                    wx1Var.showDialog(new a19((e) wx1Var, 13, false));
+                }
+                wx1Var.Od(true);
+                break;
+            case 2:
+                ((vtc) obj).dismiss();
+                break;
+            case 3:
+                k31.w((Activity) obj, "https://fragment.com/", false);
+                break;
+            case 4:
+                ((vbd) obj).dismiss();
+                break;
+            case 5:
+                ded dedVar = (ded) obj;
+                if (!dedVar.y && dedVar.r && !dedVar.h.b()) {
+                    dedVar.h.setProgress(0.0f);
+                    dedVar.h.d();
                     break;
                 }
-                i2 = i3;
-            }
+                break;
+            case 6:
+                ((ufd) obj).b(!r5.H);
+                break;
+            case 7:
+                fgd fgdVar = ((jgd) obj).c;
+                fgdVar.requestFocus();
+                cn.I3(fgdVar);
+                break;
+            case 8:
+                ((gbd) obj).run();
+                break;
+            default:
+                vjd vjdVar = (vjd) obj;
+                vjdVar.a.c(!r6.b(), true);
+                vjdVar.c.setEnabled(vjdVar.a.b());
+                vjdVar.c.animate().alpha(vjdVar.a.b() ? 1.0f : 0.5f).start();
+                break;
         }
-        return iArr[i2];
     }
 }

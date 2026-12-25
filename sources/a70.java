@@ -5,9 +5,9 @@ import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
 import org.webrtc.TimestampAligner;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a70 implements hl6, ny2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class a70 implements fl6, ly2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
 
@@ -16,9 +16,9 @@ public final /* synthetic */ class a70 implements hl6, ny2, NativeLifecycleLock.
         this.b = j;
     }
 
-    @Override // ny2
+    @Override // ly2
     public final void accept(Object obj) {
-        ((px8) obj).c(this.b);
+        ((pw8) obj).c(this.b);
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
@@ -47,12 +47,12 @@ public final /* synthetic */ class a70 implements hl6, ny2, NativeLifecycleLock.
         }
     }
 
-    @Override // hl6
+    @Override // fl6
     public final void invoke(Object obj) {
         o60 o60Var;
-        uf3 uf3Var = (uf3) obj;
-        wf3 wf3Var = uf3Var.a;
-        if (uf3Var != wf3Var.j || (o60Var = wf3Var.n) == null) {
+        sf3 sf3Var = (sf3) obj;
+        uf3 uf3Var = sf3Var.a;
+        if (sf3Var != uf3Var.j || (o60Var = uf3Var.n) == null) {
             return;
         }
         o60Var.l(this.b);

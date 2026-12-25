@@ -1,25 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class lra {
-    public float[] a;
-    public Bitmap g;
-    public fb5 h;
-    public Bitmap i;
-    public boolean j;
-    public int m;
-    public Bitmap n;
-    public Canvas o;
-    public final gb5 b = new gb5();
-    public final hb5 c = new hb5();
-    public final hb5 d = new hb5();
-    public final Paint e = new Paint(2);
-    public final Paint f = new Paint(5);
-    public float k = 1.0f;
-    public int l = -1;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class lra implements jqa {
+    public final vra a;
+
+    public lra(vra vraVar) {
+        vraVar.getClass();
+        this.a = vraVar;
+    }
+
+    @Override // jqa
+    public final Object c() {
+        return new kra(this.a.a(null), null, null);
+    }
+
+    @Override // jqa
+    public final void e(Object obj, lsc lscVar) {
+        byte[] bytes = o96.d.b(kra.Companion.serializer(), (kra) obj).getBytes(on1.a);
+        bytes.getClass();
+        lscVar.a.write(bytes);
+    }
+
+    @Override // jqa
+    public final Object l(FileInputStream fileInputStream) {
+        try {
+            o96 o96Var = o96.d;
+            String str = new String(eie.b(fileInputStream), on1.a);
+            h5g h5gVar = o96Var.b;
+            return (kra) o96Var.a(kra.Companion.serializer(), str);
+        } catch (Exception e) {
+            throw new v23("Cannot parse session data", e);
+        }
+    }
 }

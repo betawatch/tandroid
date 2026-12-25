@@ -12,10 +12,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class cw extends View implements l6c, dy {
-    public final iv5 a;
+public final class cw extends View implements e5c, dy {
+    public final ev5 a;
     public final dz b;
     public ay c;
     public ay d;
@@ -24,13 +24,13 @@ public final class cw extends View implements l6c, dy {
     public int h;
     public TL_iv.pageBlockBlockquote n;
 
-    public cw(Activity activity, iv5 iv5Var, dz dzVar) {
+    public cw(Activity activity, ev5 ev5Var, dz dzVar) {
         super(activity);
-        this.a = iv5Var;
+        this.a = ev5Var;
         this.b = dzVar;
     }
 
-    @Override // l6c
+    @Override // e5c
     public final void g(ArrayList arrayList) {
         ay ayVar = this.c;
         if (ayVar != null) {
@@ -45,8 +45,8 @@ public final class cw extends View implements l6c, dy {
     @Override // dy
     public int getBoundLeft() {
         int i;
-        iv5 iv5Var = this.a;
-        iv5Var.getClass();
+        ev5 ev5Var = this.a;
+        ev5Var.getClass();
         int M = cn.M(18.0f);
         ay ayVar = this.c;
         if (ayVar != null) {
@@ -61,14 +61,14 @@ public final class cw extends View implements l6c, dy {
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return j19.i(iv5Var, 18.0f, i);
+        return k09.i(ev5Var, 18.0f, i);
     }
 
     @Override // dy
     public int getBoundRight() {
         int i;
-        iv5 iv5Var = this.a;
-        iv5Var.getClass();
+        ev5 ev5Var = this.a;
+        ev5Var.getClass();
         int M = cn.M(18.0f);
         ay ayVar = this.c;
         if (ayVar != null) {
@@ -83,16 +83,16 @@ public final class cw extends View implements l6c, dy {
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return j19.D(iv5Var, 18.0f, i);
+        return k09.D(ev5Var, 18.0f, i);
     }
 
     @Override // dy
     public int getLastLineBoundRight() {
         ay ayVar = this.d;
-        iv5 iv5Var = this.a;
+        ev5 ev5Var = this.a;
         if (ayVar != null) {
             int o = ayVar.o() + ayVar.s;
-            iv5Var.getClass();
+            ev5Var.getClass();
             return cn.M(18.0f) + o;
         }
         ay ayVar2 = this.c;
@@ -100,12 +100,12 @@ public final class cw extends View implements l6c, dy {
             return -1;
         }
         int o2 = ayVar2.o() + ayVar2.s;
-        iv5Var.getClass();
+        ev5Var.getClass();
         return cn.M(18.0f) + o2;
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return j19.a(this);
+        return k09.a(this);
     }
 
     @Override // android.view.View
@@ -140,12 +140,12 @@ public final class cw extends View implements l6c, dy {
             return;
         }
         ay ayVar = this.c;
-        iv5 iv5Var = this.a;
+        ev5 ev5Var = this.a;
         int i = 0;
         if (ayVar != null) {
             canvas.save();
             canvas.translate(this.f, this.h);
-            o.s(iv5Var, canvas, this, 0);
+            o.s(ev5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
             i = 1;
@@ -153,21 +153,21 @@ public final class cw extends View implements l6c, dy {
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.f, this.e);
-            o.s(iv5Var, canvas, this, i);
+            o.s(ev5Var, canvas, this, i);
             this.d.d(canvas, this);
             canvas.restore();
         }
         dz dzVar = this.b;
         if (dzVar == null || !dzVar.K) {
-            iv5Var.getClass();
+            ev5Var.getClass();
             float M = cn.M((this.n.level * 14) + 18);
             float M2 = cn.M(6.0f);
-            iv5Var.getClass();
+            ev5Var.getClass();
             canvas.drawRect(M, M2, cn.M((this.n.level * 14) + 20), getMeasuredHeight() - cn.M(6.0f), o.v1);
         } else {
             canvas.drawRect(getMeasuredWidth() - cn.M(20.0f), cn.M(6.0f), cn.M(2.0f) + r3, getMeasuredHeight() - cn.M(6.0f), o.v1);
         }
-        o.r(canvas, iv5Var, this.n, getMeasuredHeight());
+        o.r(canvas, ev5Var, this.n, getMeasuredHeight());
     }
 
     @Override // android.view.View
@@ -182,12 +182,12 @@ public final class cw extends View implements l6c, dy {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         ay ayVar = this.c;
         dz dzVar = this.b;
-        iv5 iv5Var = this.a;
-        if (ayVar != null && (g2 = o.g(iv5Var, dzVar, ayVar)) != null) {
+        ev5 ev5Var = this.a;
+        if (ayVar != null && (g2 = o.g(ev5Var, dzVar, ayVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         ay ayVar2 = this.d;
-        if (ayVar2 != null && (g = o.g(iv5Var, dzVar, ayVar2)) != null) {
+        if (ayVar2 != null && (g = o.g(ev5Var, dzVar, ayVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -196,7 +196,7 @@ public final class cw extends View implements l6c, dy {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) xo6.M0(2131754868, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) uo6.M0(2131754868, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -205,11 +205,11 @@ public final class cw extends View implements l6c, dy {
         cw cwVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        iv5 iv5Var = this.a;
-        iv5Var.getClass();
+        ev5 ev5Var = this.a;
+        ev5Var.getClass();
         this.h = cn.M(8.0f);
         if (this.n != null) {
-            int i4 = j19.i(iv5Var, 50.0f, size);
+            int i4 = k09.i(ev5Var, 50.0f, size);
             if (this.n.level > 0) {
                 i4 -= cn.M(r2 * 14);
             }
@@ -219,7 +219,7 @@ public final class cw extends View implements l6c, dy {
             ay m = o.m(this.a, cwVar, null, pageblockblockquote.text, i5, this.h, pageblockblockquote, this.b);
             cwVar.c = m;
             if (m != null) {
-                iv5Var.getClass();
+                ev5Var.getClass();
                 i3 = cwVar.c.d.getHeight() + cn.M(8.0f);
             } else {
                 i3 = 0;
@@ -228,27 +228,27 @@ public final class cw extends View implements l6c, dy {
             dz dzVar = cwVar.b;
             if (i6 > 0) {
                 if (dzVar == null || !dzVar.K) {
-                    cwVar.f = j19.D(iv5Var, 32.0f, cn.M(i6 * 14));
+                    cwVar.f = k09.D(ev5Var, 32.0f, cn.M(i6 * 14));
                 } else {
                     cwVar.f = cn.M((i6 * 14) + 14);
                 }
             } else if (dzVar == null || !dzVar.K) {
-                iv5Var.getClass();
+                ev5Var.getClass();
                 cwVar.f = cn.M(32.0f);
             } else {
                 cwVar.f = cn.M(14.0f);
             }
-            int D = j19.D(iv5Var, 8.0f, i3);
+            int D = k09.D(ev5Var, 8.0f, i3);
             cwVar.e = D;
             TL_iv.pageBlockBlockquote pageblockblockquote2 = cwVar.n;
             ay m2 = o.m(cwVar.a, cwVar, null, pageblockblockquote2.caption, i5, D, pageblockblockquote2, cwVar.b);
             cwVar.d = m2;
             if (m2 != null) {
-                iv5Var.getClass();
+                ev5Var.getClass();
                 i3 += cwVar.d.d.getHeight() + cn.M(8.0f);
             }
             if (i3 != 0) {
-                i3 = j19.D(iv5Var, 8.0f, i3);
+                i3 = k09.D(ev5Var, 8.0f, i3);
             }
             ay ayVar = cwVar.c;
             if (ayVar != null) {

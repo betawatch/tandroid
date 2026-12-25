@@ -1,48 +1,25 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yu4 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ fv4 e;
+public final class yu4 extends ImageButton {
+    public final /* synthetic */ dv4 a;
 
-    public /* synthetic */ yu4(fv4 fv4Var, float f, float f2, int i, byte b) {
-        this.a = b;
-        this.e = fv4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yu4(dv4 dv4Var, Context context) {
+        super(context);
+        this.a = dv4Var;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        int i = this.d;
-        fv4 fv4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
-        switch (b) {
-            case 0:
-                float z = rl4.z(f2, f3, f, f3);
-                fv4Var.getClass();
-                fv4Var.i.setX(z + (fv4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                fv4Var.l.setAlpha(f4);
-                fv4Var.j.setAlpha(f4);
-                break;
-            default:
-                float z2 = rl4.z(f2, f3, f, f3);
-                fv4Var.getClass();
-                fv4Var.i.setX(z2 + (fv4Var.f.getWidth() - i));
-                fv4Var.l.setAlpha(f);
-                fv4Var.j.setAlpha(f);
-                break;
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

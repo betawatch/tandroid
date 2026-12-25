@@ -1,47 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class f8g extends c4 {
-    public static final Parcelable.Creator<f8g> CREATOR = new psf(29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
+public final class f8g {
+    public static final f8g e = new f8g(new int[0], new Object[0], false);
+    public final int[] a;
+    public final Object[] b;
+    public int c = -1;
+    public boolean d;
 
-    public f8g(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+    public f8g(int[] iArr, Object[] objArr, boolean z) {
+        this.a = iArr;
+        this.b = objArr;
+        this.d = z;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = umf.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            umf.s(parcel, r2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        umf.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = umf.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            umf.s(parcel, r3);
+        if (obj == null || !(obj instanceof f8g)) {
+            return false;
         }
-        umf.s(parcel, r);
+        return true;
+    }
+
+    public final int hashCode() {
+        return 506991;
     }
 }

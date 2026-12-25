@@ -1,33 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bmc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dmc b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class bmc extends c4 {
+    public static final Parcelable.Creator<bmc> CREATOR = new jwd((byte) 25);
+    public int a;
+    public String b;
+    public String c;
 
-    public /* synthetic */ bmc(dmc dmcVar, byte b) {
-        this.a = b;
-        this.b = dmcVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        dmc dmcVar = this.b;
-        switch (b) {
-            case 0:
-                dd ddVar = dmcVar.f;
-                ddVar.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ddVar.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                ddVar.invalidate();
-                break;
-            default:
-                dmcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dmcVar.h();
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        int i2 = this.a;
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        nlf.l(parcel, 2, this.b);
+        nlf.l(parcel, 3, this.c);
+        nlf.s(parcel, r);
     }
 }

@@ -1,11 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class szc {
-    public final float[] a = new float[20];
-    public final long[] b = new long[20];
-    public float c = 0.0f;
-    public int d = 0;
-    public int e = 0;
+public interface szc {
+    public static final zp9 a = x06.u(new pzc());
 }

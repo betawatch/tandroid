@@ -1,13 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wma extends c25 implements q15 {
-    public static final wma a = new wma(2, yma.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+import org.telegram.tgnet.tl.TL_update;
 
-    @Override // q15
-    public final Object invoke(Object obj, Object obj2) {
-        int i = yma.a;
-        return new zma(((Number) obj).longValue(), (zma) obj2, 0);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wma implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ epa b;
+    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+
+    public /* synthetic */ wma(epa epaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = epaVar;
+        this.c = tL_updateNewMessage;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        epa epaVar = this.b;
+        switch (b) {
+            case 0:
+                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            case 1:
+                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            default:
+                epaVar.getMessagesController().c4(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+        }
     }
 }

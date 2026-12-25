@@ -1,21 +1,20 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class c5g implements IInterface {
-    public final IBinder a;
-    public final String b;
+public abstract class c5g {
+    public static bqf a;
 
-    public c5g(IBinder iBinder, String str) {
-        this.a = iBinder;
-        this.b = str;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public static synchronized k4g a(n3g n3gVar) {
+        k4g k4gVar;
+        synchronized (c5g.class) {
+            bqf bqfVar = a;
+            if (bqfVar == null) {
+                bqfVar = new bqf((byte) 3);
+                a = bqfVar;
+            }
+            k4gVar = (k4g) bqfVar.c(n3gVar);
+        }
+        return k4gVar;
     }
 }

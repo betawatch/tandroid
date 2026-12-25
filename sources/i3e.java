@@ -1,11 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class i3e {
-    public final /* synthetic */ l3e a;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    public i3e(l3e l3eVar) {
-        this.a = l3eVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class i3e implements iq9 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ i6e b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ lq9 d;
+
+    public /* synthetic */ i3e(i6e i6eVar, lq9 lq9Var, String str) {
+        this.b = i6eVar;
+        this.d = lq9Var;
+        this.c = str;
+    }
+
+    @Override // iq9
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        lq9 lq9Var = this.d;
+        String str = this.c;
+        i6e i6eVar = this.b;
+        o8g o8gVar = (o8g) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        switch (b) {
+            case 0:
+                rjf.j("Not active connection", i6eVar.G != 1);
+                if (lq9Var != null) {
+                    jyd jydVar = (jyd) o8gVar.k();
+                    Parcel R = jydVar.R();
+                    R.writeString(str);
+                    jydVar.W(R, 12);
+                }
+                taskCompletionSource.setResult(null);
+                break;
+            default:
+                rjf.j("Not active connection", i6eVar.G != 1);
+                jyd jydVar2 = (jyd) o8gVar.k();
+                Parcel R2 = jydVar2.R();
+                R2.writeString(str);
+                jydVar2.W(R2, 12);
+                if (lq9Var != null) {
+                    jyd jydVar3 = (jyd) o8gVar.k();
+                    Parcel R3 = jydVar3.R();
+                    R3.writeString(str);
+                    jydVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                break;
+        }
+    }
+
+    public /* synthetic */ i3e(i6e i6eVar, String str, lq9 lq9Var) {
+        this.b = i6eVar;
+        this.c = str;
+        this.d = lq9Var;
     }
 }

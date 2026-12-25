@@ -1,87 +1,18 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class zkf {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        wo6.j(str);
-    }
+    public static final nkf a;
+    public static final nkf b;
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    static {
+        nkf nkfVar = null;
+        try {
+            nkfVar = (nkf) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        qf8.d();
-    }
-
-    public static void c(boolean z, String str, Object... objArr) {
-        if (!z) {
-            throw new IllegalArgumentException(String.format(str, objArr));
-        }
-    }
-
-    public static void d(Handler handler) {
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            String name = myLooper != null ? myLooper.getThread().getName() : "null current looper";
-            String name2 = handler.getLooper().getThread().getName();
-            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + String.valueOf(name2).length() + 35 + 1);
-            yz6.v(sb, "Must be called on ", name2, " thread, but got ", name);
-            w5c.k(sb, ".");
-        }
-    }
-
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
-        }
-        w5c.h(str);
-    }
-
-    public static void f(String str) {
-        if (TextUtils.isEmpty(str)) {
-            wo6.j("Given String is empty or null");
-        }
-    }
-
-    public static void g(String str, String str2) {
-        if (TextUtils.isEmpty(str)) {
-            wo6.j(str2);
-        }
-    }
-
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
-        }
-        uod.j("null reference");
-    }
-
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        uod.j(str);
-    }
-
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        w5c.h(str);
-    }
-
-    public static void k(boolean z) {
-        if (z) {
-            return;
-        }
-        w5c.e();
+        a = nkfVar;
+        b = new nkf();
     }
 }

@@ -1,66 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class tv1 extends wt8 {
-    public final /* synthetic */ fi7 a;
-    public final /* synthetic */ a27 b;
-    public final /* synthetic */ yx1 c;
+public final class tv1 extends ss5 {
+    public final /* synthetic */ wx1 o1;
 
-    public tv1(yx1 yx1Var, fi7 fi7Var, a27 a27Var) {
-        this.c = yx1Var;
-        this.a = fi7Var;
-        this.b = a27Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tv1(wx1 wx1Var, Activity activity) {
+        super(activity, 3);
+        this.o1 = wx1Var;
     }
 
-    @Override // wt8, cu8
-    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
-        yx1 yx1Var = this.c;
-        if (yx1Var.L5 != this.a) {
-            return;
-        }
-        a27 a27Var = this.b;
-        if (a27Var.w || a27Var.v || a27Var.u || n0dVar != null) {
-            yx1Var.L(a27Var, n0dVar, z, i2, z2, 0L);
-        } else {
-            yx1Var.e0.x0();
-        }
-    }
-
-    @Override // wt8, cu8
-    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.c.j7(this.a, null, i, z, true);
-    }
-
-    @Override // wt8, cu8
-    public final boolean P() {
-        yx1 yx1Var = this.c;
-        if (yx1Var.e0 == null || !yx1Var.c8()) {
-            return false;
-        }
-        yx1Var.e0.W();
-        return true;
-    }
-
-    @Override // wt8, cu8
-    public final fi7 V() {
-        fi7 fi7Var = this.c.L5;
-        fi7 fi7Var2 = this.a;
-        if (fi7Var == fi7Var2) {
-            return fi7Var2;
-        }
-        return null;
-    }
-
-    @Override // wt8, cu8
-    public final void f(CharSequence charSequence) {
-        this.c.e0.W1(charSequence, false);
-    }
-
-    @Override // wt8, cu8
-    public final boolean h() {
-        return false;
+    @Override // ss5, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        setTranslationY(((-getTop()) - cn.M(120.0f)) + this.o1.V1);
     }
 }

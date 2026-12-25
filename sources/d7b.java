@@ -1,47 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class d7b implements ot7 {
-    public final float a;
-    public final short b;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d7b(float f, int i) {
-        this.a = f;
-        this.b = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class d7b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h7b b;
+
+    public /* synthetic */ d7b(h7b h7bVar, byte b) {
+        this.a = b;
+        this.b = h7bVar;
     }
 
-    @Override // ot7
-    public final ix4 a() {
-        return null;
-    }
-
-    @Override // ot7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        za zaVar;
+        jtc jtcVar;
+        byte b = this.a;
+        h7b h7bVar = this.b;
+        switch (b) {
+            case 0:
+                if (!Arrays.equals(h7bVar.f, DictationAsr.c0()) && h7bVar.getParentActivity() != null && h7bVar.a != null) {
+                    h7bVar.m0(h7bVar.getParentActivity());
+                    h7bVar.a.j3.O(true);
+                    h7bVar.n0();
+                    h7bVar.o0();
+                    break;
+                } else if (h7bVar.y != DictationAsr.s() && (zaVar = h7bVar.a) != null && (jtcVar = zaVar.j3) != null) {
+                    jtcVar.O(true);
+                    h7bVar.o0();
+                    break;
+                } else {
+                    h7bVar.q0();
+                    break;
+                }
+                break;
+            case 1:
+                h7bVar.showDialog(new a19((e) h7bVar, 8, true));
+                break;
+            default:
+                h7bVar.q0();
+                break;
         }
-        if (obj == null || d7b.class != obj.getClass()) {
-            return false;
-        }
-        d7b d7bVar = (d7b) obj;
-        return this.a == d7bVar.a && this.b == d7bVar.b;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // ot7
-    public final void b(y67 y67Var) {
     }
 }

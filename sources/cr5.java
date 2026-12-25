@@ -1,52 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class cr5 extends a2b {
-    public final /* synthetic */ fr5 n2;
+public final /* synthetic */ class cr5 implements axc, bxc {
+    public final /* synthetic */ dr5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cr5(fr5 fr5Var, Context context, s1b s1bVar, fr5 fr5Var2, br5 br5Var, h8c h8cVar) {
-        super(context, 0L, s1bVar, 0, null, null, null, 8, 0, fr5Var2, br5Var, 0, h8cVar, null);
-        this.n2 = fr5Var;
+    public /* synthetic */ cr5(dr5 dr5Var) {
+        this.a = dr5Var;
     }
 
-    @Override // a2b
-    public final int getInitialTab() {
-        return 8;
+    @Override // bxc
+    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
+        int i = yrcVar.d;
+        boolean z = false;
+        if (i != 0) {
+            dr5 dr5Var = this.a;
+            String str = (String) dr5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, dr5Var.b, dr5Var.getContext());
+            String M0 = uo6.M0(2131751977, null);
+            ef efVar = alertDialog$Builder.a;
+            efVar.V = M0;
+            efVar.X = uo6.a0(null, null, 2131751975, str);
+            alertDialog$Builder.j(uo6.M0(2131751978, null), new v44(dr5Var, str, (byte) 10));
+            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+            efVar.show();
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
-    @Override // a2b
-    public final String getStoriesHashtag() {
-        return this.n2.b;
-    }
-
-    @Override // a2b
-    public final String getStoriesHashtagUsername() {
-        return this.n2.c;
-    }
-
-    @Override // a2b
-    public final boolean w0() {
-        return true;
-    }
-
-    @Override // a2b
-    public final void P0(SparseArray sparseArray) {
-    }
-
-    @Override // a2b
-    public final void X0(boolean z) {
-    }
-
-    @Override // a2b
-    public final void Z0(float f) {
-    }
-
-    @Override // a2b
-    public final void r1(boolean z) {
+    @Override // axc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        int i = ((yrc) obj).d;
+        dr5 dr5Var = this.a;
+        if (i == 0) {
+            kr5 a = kr5.a(dr5Var.a);
+            a.f.clear();
+            a.d();
+            dr5Var.f.O(true);
+            return;
+        }
+        cxc cxcVar = dr5Var.h;
+        if (cxcVar != null) {
+            cxcVar.a((String) dr5Var.c.get(i - 1));
+        }
     }
 }

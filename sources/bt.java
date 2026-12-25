@@ -9,19 +9,19 @@ import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.ToggleButton;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class bt extends ToggleButton implements zdc {
-    public final y35 a;
+public final class bt extends ToggleButton implements pcc {
+    public final w35 a;
     public final qs b;
     public jr c;
 
     public bt(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.buttonStyleToggle);
-        ubc.a(getContext(), this);
-        y35 y35Var = new y35(this);
-        this.a = y35Var;
-        y35Var.h(attributeSet, R.attr.buttonStyleToggle);
+        lac.a(getContext(), this);
+        w35 w35Var = new w35(this);
+        this.a = w35Var;
+        w35Var.h(attributeSet, R.attr.buttonStyleToggle);
         qs qsVar = new qs(this);
         this.b = qsVar;
         qsVar.f(attributeSet, R.attr.buttonStyleToggle);
@@ -41,9 +41,9 @@ public final class bt extends ToggleButton implements zdc {
     @Override // android.widget.ToggleButton, android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.b();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.b();
         }
         qs qsVar = this.b;
         if (qsVar != null) {
@@ -52,17 +52,17 @@ public final class bt extends ToggleButton implements zdc {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            return y35Var.f();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            return w35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            return y35Var.g();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            return w35Var.g();
         }
         return null;
     }
@@ -84,18 +84,18 @@ public final class bt extends ToggleButton implements zdc {
     @Override // android.widget.ToggleButton, android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.i();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.j(i);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.j(i);
         }
     }
 
@@ -123,31 +123,31 @@ public final class bt extends ToggleButton implements zdc {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((s8f) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((n7f) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.p(colorStateList);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.q(mode);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.q(mode);
         }
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         qs qsVar = this.b;
         qsVar.l(colorStateList);
         qsVar.b();
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         qs qsVar = this.b;
         qsVar.m(mode);

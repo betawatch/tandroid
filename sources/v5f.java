@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Build;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class v5f implements y68 {
-    public static final v5f a = new v5f();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class v5f {
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
         }
-        throw null;
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 31 || !(i == 26 || i == 27)) {
+            return i2 >= 33 && i == 30;
+        }
+        return true;
     }
 }

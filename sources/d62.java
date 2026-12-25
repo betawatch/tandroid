@@ -1,41 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class d62 {
-    public final int a;
-    public final long b;
+public final /* synthetic */ class d62 implements j62 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e03 b;
 
-    public d62(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ d62(e03 e03Var, byte b) {
+        this.a = b;
+        this.b = e03Var;
     }
 
-    public static d62 a(Object obj) {
-        if (obj instanceof g03) {
-            return new d62(2, ((g03) obj).a);
+    @Override // j62
+    public final String run() {
+        byte b = this.a;
+        e03 e03Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = e03Var.e;
+                return !arrayList.isEmpty() ? an8.g().f((String) arrayList.get(0)) : "";
+            default:
+                ArrayList arrayList2 = e03Var.e;
+                return !arrayList2.isEmpty() ? an8.g().f((String) arrayList2.get(0)) : "";
         }
-        if (obj instanceof TLRPC.User) {
-            return new d62(1, ((TLRPC.User) obj).id);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || d62.class != obj.getClass()) {
-            return false;
-        }
-        d62 d62Var = (d62) obj;
-        return this.b == d62Var.b && this.a == d62Var.a;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(j19.b(this.a), Long.valueOf(this.b));
     }
 }

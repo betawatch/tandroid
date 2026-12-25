@@ -1,158 +1,162 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class mk9 extends FrameLayout {
-    public final yj9 a;
-    public final yj9 b;
-    public final l4a c;
-    public ol8 d;
-    public lk9 e;
-    public int f;
+public final class mk9 extends gb4 {
+    public final /* synthetic */ byte n;
+    public RectF r;
 
-    public mk9(Activity activity) {
-        super(activity);
-        this.f = 0;
-        setWillNotDraw(false);
-        yj9 yj9Var = new yj9(activity);
-        this.a = yj9Var;
-        yj9 yj9Var2 = new yj9(activity);
-        this.b = yj9Var2;
-        yj9Var.f(R.raw.star_stroke, 37, 37, null);
-        yj9Var2.f(R.raw.star_fill, 37, 37, null);
-        yj9Var2.setAlpha(0.0f);
-        addView(yj9Var, mgf.c(37.0f, 37));
-        addView(yj9Var2, mgf.c(37.0f, 37));
-        l4a g0 = l8c.g0(cn.M(37.0f), 0, or2.p(-1, 76));
-        this.c = g0;
-        g0.setCallback(this);
-        setClickable(true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mk9(r6a r6aVar, Context context) {
+        super(r6aVar, context);
+        this.n = (byte) 1;
+        this.r = new RectF();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        lk9 lk9Var;
-        int action = motionEvent.getAction();
-        byte b = 0;
-        if (action == 0) {
-            lk9 lk9Var2 = this.e;
-            if (lk9Var2 != null) {
-                mk9[] mk9VarArr = (mk9[]) ((ir0) ((jk9) lk9Var2).b).d;
-                while (true) {
-                    if (b > this.f) {
-                        break;
+    @Override // gb4
+    public final int a(float f, float f2) {
+        switch (this.n) {
+            case 0:
+                float M = cn.M(1.0f);
+                float M2 = cn.M(19.5f);
+                float f3 = M + M2;
+                float f4 = f3 * 2.0f;
+                float x = bs1.x(getMeasuredHeight(), f4, 2.0f, f3);
+                if (f <= f3 - M2 || f2 <= x - M2 || f >= f3 + M2 || f2 >= x + M2) {
+                    if (f <= ((getMeasuredWidth() - f4) + f3) - M2 || f2 <= x - M2 || f >= (getMeasuredWidth() - f4) + f3 + M2 || f2 >= x + M2) {
+                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                        }
                     }
-                    mk9 mk9Var = mk9VarArr[b];
-                    yj9 yj9Var = mk9Var.a;
-                    yj9 yj9Var2 = mk9Var.b;
-                    yj9Var.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    yj9Var2.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    b++;
                 }
-                for (int i = r7 + 1; i < mk9VarArr.length; i++) {
-                    mk9 mk9Var2 = mk9VarArr[i];
-                    yj9 yj9Var3 = mk9Var2.a;
-                    yj9 yj9Var4 = mk9Var2.b;
-                    yj9Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    yj9Var4.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                break;
+            case 1:
+                float M3 = cn.M(1.0f);
+                float M4 = cn.M(19.5f);
+                float f5 = M3 + M4;
+                float f6 = f5 * 2.0f;
+                float x2 = bs1.x(getMeasuredHeight(), f6, 2.0f, f5);
+                if (f <= f5 - M4 || f2 <= x2 - M4 || f >= f5 + M4 || f2 >= x2 + M4) {
+                    if (f <= ((getMeasuredWidth() - f6) + f5) - M4 || f2 <= x2 - M4 || f >= (getMeasuredWidth() - f6) + f5 + M4 || f2 >= x2 + M4) {
+                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                        }
+                    }
                 }
-            }
-        } else if (action == 1) {
-            lk9 lk9Var3 = this.e;
-            if (lk9Var3 != null) {
-                mk9[] mk9VarArr2 = (mk9[]) ((ir0) ((jk9) lk9Var3).b).d;
-                for (int i2 = 0; i2 <= this.f; i2++) {
-                    mk9 mk9Var3 = mk9VarArr2[i2];
-                    yj9 yj9Var5 = mk9Var3.a;
-                    yj9 yj9Var6 = mk9Var3.b;
-                    yj9Var5.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    yj9Var6.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
+                break;
+            default:
+                float M5 = cn.M(1.0f);
+                float M6 = cn.M(19.5f);
+                float f7 = M5 + M6;
+                float f8 = f7 * 2.0f;
+                float x3 = bs1.x(getMeasuredHeight(), f8, 2.0f, f7);
+                if (f <= f7 - M6 || f2 <= x3 - M6 || f >= f7 + M6 || f2 >= x3 + M6) {
+                    if (f <= ((getMeasuredWidth() - f8) + f7) - M6 || f2 <= x3 - M6 || f >= (getMeasuredWidth() - f8) + f7 + M6 || f2 >= x3 + M6) {
+                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                        }
+                    }
                 }
-            }
-            if (this.d != null) {
-                int[] iArr = new int[2];
-                getLocationOnScreen(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                ol8 ol8Var = this.d;
-                float width = (getWidth() / 2.0f) + i3;
-                float height = (getHeight() / 2.0f) + i4;
-                int i5 = this.f + 1;
-                ir0 ir0Var = (ir0) ol8Var.b;
-                Activity activity = (Activity) ol8Var.c;
-                if (i5 >= 4) {
-                    yj9 yj9Var7 = new yj9(activity);
-                    int M = cn.M(133.0f);
-                    yj9Var7.f(R.raw.rate, j38.Q1, j38.Q1, null);
-                    int[] iArr2 = new int[2];
-                    ir0Var.getLocationOnScreen(iArr2);
-                    int i6 = iArr2[0];
-                    int i7 = iArr2[1];
-                    ir0Var.addView(yj9Var7, mgf.c(133.0f, j38.Q1));
-                    float f = M / 2.0f;
-                    yj9Var7.setTranslationX((width - i6) - f);
-                    yj9Var7.setTranslationY((height - i7) - f);
-                    yj9Var7.setOnAnimationEndListener(new kk9(ir0Var, yj9Var7, b));
-                    yj9Var7.d();
-                }
-                b7d b7dVar = (b7d) ir0Var.e;
-                if (b7dVar != null) {
-                    b7dVar.b.P = i5;
-                }
-            }
-        } else if (action == 3 && (lk9Var = this.e) != null) {
-            for (mk9 mk9Var4 : (mk9[]) ((ir0) ((jk9) lk9Var).b).d) {
-                yj9 yj9Var8 = mk9Var4.a;
-                yj9 yj9Var9 = mk9Var4.b;
-                yj9Var8.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                yj9Var9.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-            }
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        l4a l4aVar = this.c;
-        if (l4aVar != null) {
-            l4aVar.setState(getDrawableState());
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        l4a l4aVar = this.c;
-        if (l4aVar != null) {
-            l4aVar.jumpToCurrentState();
-        }
+        return 0;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        l4a l4aVar = this.c;
-        l4aVar.setBounds(0, 0, width, height);
-        l4aVar.draw(canvas);
+        byte b = this.n;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = this.r;
+                super.onDraw(canvas);
+                int saveCount = canvas.getSaveCount();
+                float showAlpha = getShowAlpha();
+                if (showAlpha > 0.0f) {
+                    if (showAlpha < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
+                    }
+                    float M = cn.M(1.0f);
+                    float O = cn.O(5.66f);
+                    float M2 = M + O + cn.M(15.0f);
+                    float measuredWidth = (getMeasuredWidth() / 2) - M2;
+                    float f = (2.0f * measuredWidth) + M2;
+                    rectF.set(M2, M2, f, f);
+                    Paint paint3 = this.a;
+                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
+                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
+                    float f2 = measuredWidth + M2;
+                    canvas.drawCircle(M2, f2, O, paint);
+                    canvas.drawCircle(M2, f2, O - cn.M(1.0f), paint2);
+                    canvas.drawCircle(f, f2, O, paint);
+                    canvas.drawCircle(f, f2, O - cn.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount);
+                    break;
+                }
+                break;
+            case 1:
+                RectF rectF2 = this.r;
+                super.onDraw(canvas);
+                int saveCount2 = canvas.getSaveCount();
+                float showAlpha2 = getShowAlpha();
+                if (showAlpha2 > 0.0f) {
+                    if (showAlpha2 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
+                    }
+                    float M3 = cn.M(1.0f);
+                    float O2 = cn.O(5.66f);
+                    float M4 = M3 + O2 + cn.M(15.0f);
+                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M4;
+                    float f3 = (2.0f * measuredWidth2) + M4;
+                    rectF2.set(M4, M4, f3, f3);
+                    Paint paint4 = this.a;
+                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
+                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
+                    float f4 = measuredWidth2 + M4;
+                    canvas.drawCircle(M4, f4, O2, paint);
+                    canvas.drawCircle(M4, f4, O2 - cn.M(1.0f), paint2);
+                    canvas.drawCircle(f3, f4, O2, paint);
+                    canvas.drawCircle(f3, f4, O2 - cn.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount2);
+                    break;
+                }
+                break;
+            default:
+                RectF rectF3 = this.r;
+                super.onDraw(canvas);
+                int saveCount3 = canvas.getSaveCount();
+                float showAlpha3 = getShowAlpha();
+                if (showAlpha3 > 0.0f) {
+                    if (showAlpha3 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
+                    }
+                    float M5 = cn.M(1.0f);
+                    float O3 = cn.O(5.66f);
+                    float M6 = M5 + O3 + cn.M(15.0f);
+                    float measuredWidth3 = (getMeasuredWidth() / 2) - M6;
+                    float f5 = (2.0f * measuredWidth3) + M6;
+                    rectF3.set(M6, M6, f5, f5);
+                    Paint paint5 = this.a;
+                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
+                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
+                    float f6 = measuredWidth3 + M6;
+                    canvas.drawCircle(M6, f6, O3, paint);
+                    canvas.drawCircle(M6, f6, O3 - cn.M(1.0f), paint2);
+                    canvas.drawCircle(f5, f6, O3, paint);
+                    canvas.drawCircle(f5, f6, O3 - cn.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount3);
+                    break;
+                }
+                break;
+        }
     }
 
-    public void setAllStarsProvider(lk9 lk9Var) {
-        this.e = lk9Var;
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mk9(hb4 hb4Var, Context context, byte b) {
+        super(hb4Var, context);
+        this.n = b;
     }
 }

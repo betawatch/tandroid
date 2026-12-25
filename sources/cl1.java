@@ -1,39 +1,49 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cl1 implements RequestDelegate {
+public final /* synthetic */ class cl1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ll1 b;
+    public final /* synthetic */ jl1 b;
 
-    public /* synthetic */ cl1(ll1 ll1Var, byte b) {
+    public /* synthetic */ cl1(jl1 jl1Var, byte b) {
         this.a = b;
-        this.b = ll1Var;
+        this.b = jl1Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ll1 ll1Var = this.b;
+        byte b2 = 1;
+        jl1 jl1Var = this.b;
         switch (b) {
             case 0:
-                cn.g3(new h31(ll1Var, tLObject, (byte) 29));
+                jl1Var.m0(view);
                 break;
             case 1:
-                cn.g3(new h31(ll1Var, tL_error, (byte) 28));
+                jl1Var.w.n(jl1Var.y != null, new zk1(jl1Var, b2), new n1(jl1Var, (byte) 11), 0);
+                jl1Var.N.I(0);
+                jl1Var.N.L(43);
+                jl1Var.h.d();
                 break;
             case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    cn.g3(new bl1(ll1Var, (byte) 5));
+                if (!jl1Var.n0) {
+                    jl1Var.r0();
+                    break;
+                } else if (jl1Var.e0) {
+                    jl1Var.e0 = false;
+                    jl1Var.t0();
                     break;
                 }
                 break;
             default:
-                cn.g3(new ky0(ll1Var, tL_error, tLObject, (byte) 19));
+                if (!jl1Var.e0) {
+                    jl1Var.e0 = true;
+                    jl1Var.t0();
+                    break;
+                }
                 break;
         }
     }

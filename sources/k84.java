@@ -1,27 +1,38 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_messages_getEmojiURL;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class k84 extends yuc {
-    public k84(Context context, int i, dyc dycVar, iyc iycVar, h8c h8cVar) {
-        super(context, i, -1, false, dycVar, iycVar, null, h8cVar, -1, 0);
-        this.C2 = true;
-        setOverScrollMode(2);
+public final class k84 implements View.OnClickListener {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ wvd b;
+    public final /* synthetic */ h6 c;
+
+    public k84(h6 h6Var, boolean[] zArr, wvd wvdVar) {
+        this.c = h6Var;
+        this.a = zArr;
+        this.b = wvdVar;
     }
 
-    public final void T1(View view) {
-        if (view != null) {
-            float M = cn.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
-            if (i != 0) {
-                cn.K(this, new us7((Object) this, (Object) view, i, (byte) 29));
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        n84 n84Var = (n84) this.c.b;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        ef[] efVarArr = {new ef(3, null, n84Var.J.getContext())};
+        TLMethod_messages_getEmojiURL tLMethod_messages_getEmojiURL = new TLMethod_messages_getEmojiURL();
+        n94 n94Var = n84Var.J;
+        String str = n84Var.x;
+        if (str == null) {
+            str = n94Var.a1[0];
+        }
+        tLMethod_messages_getEmojiURL.lang_code = str;
+        cn.h3(new gs7((Object) this, (Object) efVarArr, ConnectionsManager.getInstance(n94Var.g1).sendRequest(tLMethod_messages_getEmojiURL, new dq0((Object) this, (Object) efVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

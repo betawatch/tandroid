@@ -1,120 +1,51 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.AsyncTask;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.HashMap;
-import java.util.Map;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class zu5 extends AsyncTask {
-    public final /* synthetic */ byte a = 1;
-    public final HashMap b = new HashMap();
-    public Exception c;
-    public final kyc d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public abstract class zu5 extends FrameLayout {
+    public static final HashSet b = new HashSet();
+    public static boolean c = false;
+    public final boolean a;
 
-    public zu5(kyc kycVar) {
-        this.d = kycVar;
+    public zu5(Context context) {
+        super(context);
+        this.a = xwa.o() == 2;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        byte b = this.a;
-        HashMap hashMap = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry : hashMap.entrySet()) {
-                        if (entry.getKey() != null && entry.getValue() != null) {
-                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-                        }
-                    }
-                    httpURLConnection.setRequestMethod("GET");
-                    httpURLConnection.setDoInput(true);
-                    int responseCode = httpURLConnection.getResponseCode();
-                    if (responseCode < 200 || responseCode >= 300) {
-                        httpURLConnection.disconnect();
-                        break;
-                    } else if (httpURLConnection.getContentType() == null || !httpURLConnection.getContentType().contains("svg")) {
-                        break;
-                    } else {
-                        break;
-                    }
-                } catch (Exception e) {
-                    this.c = e;
-                    return null;
-                }
-                break;
-            default:
-                try {
-                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
-                    for (Map.Entry entry2 : hashMap.entrySet()) {
-                        if (entry2.getKey() != null && entry2.getValue() != null) {
-                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
-                        }
-                    }
-                    httpURLConnection2.setRequestMethod("GET");
-                    httpURLConnection2.setDoInput(true);
-                    int responseCode2 = httpURLConnection2.getResponseCode();
-                    BufferedReader bufferedReader = (responseCode2 < 200 || responseCode2 >= 300) ? new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream())) : new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
-                    StringBuilder sb = new StringBuilder();
-                    while (true) {
-                        String readLine = bufferedReader.readLine();
-                        if (readLine == null) {
-                            bufferedReader.close();
-                            break;
-                        } else {
-                            sb.append(readLine);
-                        }
-                    }
-                } catch (Exception e2) {
-                    this.c = e2;
-                    return null;
-                }
-                break;
+    public final void a(boolean z) {
+        c = false;
+        if (z) {
+            setLayerType(0, null);
         }
-        return null;
+        HashSet hashSet = b;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        hashSet.clear();
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        byte b = this.a;
-        kyc kycVar = this.d;
-        switch (b) {
-            case 0:
-                Bitmap bitmap = (Bitmap) obj;
-                scd scdVar = (scd) kycVar;
-                if (scdVar != null) {
-                    if (this.c != null) {
-                        scdVar.a(null);
-                        break;
-                    } else {
-                        scdVar.a(bitmap);
-                        break;
-                    }
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (kycVar != null) {
-                    if (this.c != null) {
-                        kycVar.a(null);
-                        break;
-                    } else {
-                        kycVar.a(str);
-                        break;
-                    }
-                }
-                break;
+    @Override // android.view.View
+    public final void invalidate() {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
-    public zu5(scd scdVar) {
-        this.d = scdVar;
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

@@ -1,47 +1,63 @@
 // default package
 
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_wallet_disableBackup;
 import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class qe5 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TL_wallet.nftItem d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ dyc f;
-    public final /* synthetic */ c h;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qe5 implements vwc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a b;
 
-    public qe5(c cVar, String str, TL_wallet.nftItem nftitem, String str2, dyc dycVar) {
-        this.h = cVar;
-        this.c = str;
-        this.d = nftitem;
-        this.e = str2;
-        this.f = dycVar;
+    public /* synthetic */ qe5(a aVar, byte b) {
+        this.a = b;
+        this.b = aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final synchronized void run() {
-        try {
-            try {
-                if (this.a) {
-                    return;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v3, types: [org.telegram.tgnet.TLRPC$TL_error] */
+    @Override // vwc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        a aVar = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
+                String str = (String) obj2;
+                c cVar = aVar.d;
+                if (importedWalletProof != null) {
+                    TLMethod_wallet_disableBackup tLMethod_wallet_disableBackup = new TLMethod_wallet_disableBackup();
+                    tLMethod_wallet_disableBackup.new_public_key = aVar.c;
+                    TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
+                    tLMethod_wallet_disableBackup.proof = walletownershipproof;
+                    walletownershipproof.signature = importedWalletProof.signature;
+                    walletownershipproof.timestamp = importedWalletProof.timestamp;
+                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(tLMethod_wallet_disableBackup, new oc((byte) 0), new qe5(aVar, (byte) 1));
+                    break;
+                } else {
+                    c.o("disable backup: failed to prove challenge: ".concat(str != null ? str : "NULL_ERROR"));
+                    break;
                 }
-                WalletEngine2 walletEngine2 = this.h.b;
-                String str = this.c;
-                TL_wallet.nftItem nftitem = this.d;
-                String str2 = nftitem.address;
-                String str3 = this.e;
-                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new jx0((Object) this, (Object) nftitem, (Object) str3, (Object) this.f, (byte) 6));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
+            default:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                ?? r5 = (TLRPC.TL_error) obj2;
+                c cVar2 = aVar.d;
+                if (walletState != null) {
+                    cVar2.G0(walletState);
+                    cVar2.f0();
+                    cn.h3(new vs3((byte) 9), 1000L);
+                    break;
+                } else {
+                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
+                    sb.append((Object) (r5 != 0 ? r5 : "NULL_ERROR"));
+                    c.o(sb.toString());
+                    break;
+                }
         }
     }
 }

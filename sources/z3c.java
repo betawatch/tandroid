@@ -1,444 +1,219 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class z3c implements xf2 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-
-    public z3c(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    @Override // xf2
-    public final boolean A(eg2 eg2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean G() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean G0(eg2 eg2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override // xf2
-    public final cv8 H1() {
-        return null;
-    }
-
-    @Override // xf2
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean J1(long j) {
-        return this.a;
-    }
-
-    @Override // xf2
-    public final int N() {
-        return 0;
-    }
-
-    @Override // xf2
-    public final String O0(eg2 eg2Var) {
-        return null;
-    }
-
-    @Override // xf2
-    public final int P(eg2 eg2Var) {
-        return 0;
-    }
-
-    @Override // xf2
-    public final boolean Q0(eg2 eg2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean Q1(fi7 fi7Var) {
-        return true;
-    }
-
-    @Override // xf2
-    public final iy1 R() {
-        return null;
-    }
-
-    @Override // xf2
-    public final boolean T1(eg2 eg2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean V1(eg2 eg2Var) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // xf2
-    public final CharacterStyle Y(eg2 eg2Var) {
-        return null;
-    }
-
-    @Override // xf2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean b0() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean e1() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean e2(int i) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // xf2
-    public final /* synthetic */ boolean f1(fi7 fi7Var) {
-        return ds1.a(fi7Var);
-    }
-
-    @Override // xf2
-    public final boolean f2(eg2 eg2Var, fi7 fi7Var) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean g1(eg2 eg2Var, int i) {
-        return false;
-    }
-
-    @Override // xf2
-    public final n6c h2() {
-        return null;
-    }
-
-    @Override // xf2
-    public final boolean i0(eg2 eg2Var, boolean z) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean m0(eg2 eg2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean p0(eg2 eg2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // xf2
-    public final void r1(eg2 eg2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m31.u(eg2Var.getContext(), str);
-    }
-
-    @Override // xf2
-    public final String s(long j) {
-        return xo6.M0(this.a ? this.b ? 2131743723 : 2131743731 : 2131743725, null);
-    }
-
-    @Override // xf2
-    public final boolean s0(eg2 eg2Var) {
-        return false;
-    }
-
-    @Override // xf2
-    public final int t0() {
-        return 0;
-    }
-
-    @Override // xf2
-    public final boolean t1() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean x0(long j) {
-        return this.a && this.b;
-    }
-
-    @Override // xf2
-    public final boolean y1(co coVar) {
-        return false;
-    }
-
-    @Override // xf2
-    public final void R0() {
-    }
-
-    @Override // xf2
-    public final void a2() {
-    }
-
-    @Override // xf2
-    public final void g2() {
-    }
-
-    @Override // xf2
-    public final void j() {
-    }
-
-    @Override // xf2
-    public final void o0() {
-    }
-
-    @Override // xf2
-    public final void q() {
-    }
-
-    @Override // xf2
-    public final void x1() {
-    }
-
-    @Override // xf2
-    public final void C0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void E(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void E1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void G1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void L0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void M1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void O(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void P0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void Q(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void S(fi7 fi7Var) {
-    }
-
-    @Override // xf2
-    public final void S0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void V0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void W(int i) {
-    }
-
-    @Override // xf2
-    public final void X0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void b2(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void c0(fi7 fi7Var) {
-    }
-
-    @Override // xf2
-    public final void d0(String str) {
-    }
-
-    @Override // xf2
-    public final void d1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void g0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void i2(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void j1(ci7 ci7Var) {
-    }
-
-    @Override // xf2
-    public final void k(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void s1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void z(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void A0(eg2 eg2Var, boolean z) {
-    }
-
-    @Override // xf2
-    public final void I0(eg2 eg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // xf2
-    public final void I1(String str, String str2) {
-    }
-
-    @Override // xf2
-    public final void S1(eg2 eg2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // xf2
-    public final void T(eg2 eg2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // xf2
-    public final void U(eg2 eg2Var, ad8 ad8Var) {
-    }
-
-    @Override // xf2
-    public final void e0(eg2 eg2Var, int i) {
-    }
-
-    @Override // xf2
-    public final void h1(eg2 eg2Var, boolean z) {
-    }
-
-    @Override // xf2
-    public final void j0(eg2 eg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // xf2
-    public final void o1(eg2 eg2Var, int i) {
-    }
-
-    @Override // xf2
-    public final void r0(eg2 eg2Var, long j) {
-    }
-
-    @Override // xf2
-    public final void u1(eg2 eg2Var, ht0 ht0Var) {
-    }
-
-    @Override // xf2
-    public final void C1(eg2 eg2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // xf2
-    public final void D(eg2 eg2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // xf2
-    public final void H(eg2 eg2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // xf2
-    public final void M0(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void Z1(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void c1(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void d2(eg2 eg2Var, boolean z, boolean z2) {
-    }
-
-    @Override // xf2
-    public final void l0(eg2 eg2Var, int i, int i2) {
-    }
-
-    @Override // xf2
-    public final void p1(eg2 eg2Var, boolean z, boolean z2) {
-    }
-
-    @Override // xf2
-    public final void v(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void V(eg2 eg2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void n0(eg2 eg2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // xf2
-    public final void o(eg2 eg2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // xf2
-    public final void y(eg2 eg2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // xf2
-    public final void F(eg2 eg2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // xf2
-    public final void T0(eg2 eg2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void Z0(eg2 eg2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // xf2
-    public final void R1(eg2 eg2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // xf2
-    public final void q1(fi7 fi7Var, String str, String str2, String str3, String str4, int i, int i2) {
+public final class z3c extends FrameLayout {
+    public int a;
+    public final TextView b;
+    public final TextView c;
+    public final Switch d;
+    public boolean e;
+    public LinearLayout f;
+    public kp h;
+    public View n;
+    public la2 r;
+
+    public z3c(Context context) {
+        super(context);
+        TextView textView = new TextView(context);
+        this.b = textView;
+        f8c.X(textView, d7c.A6, null);
+        k09.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((uo6.a0 ? 5 : 3) | 16);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        boolean z = uo6.a0;
+        addView(textView, eff.d(-2, -1.0f, (z ? 5 : 3) | 48, z ? 64.0f : 21.0f, 0.0f, z ? 21.0f : 64.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        f8c.X(textView2, d7c.t6, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(uo6.a0 ? 5 : 3);
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setPadding(0, 0, 0, 0);
+        textView2.setEllipsize(truncateAt);
+        boolean z2 = uo6.a0;
+        addView(textView2, eff.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 64.0f : 21.0f, 35.0f, z2 ? 21.0f : 64.0f, 0.0f));
+        Switch r2 = new Switch(context, null);
+        this.d = r2;
+        r2.setDrawIconType(1);
+        addView(r2, eff.d(37, 40.0f, (uo6.a0 ? 3 : 5) | 16, 22.0f, 0.0f, 22.0f, 0.0f));
+    }
+
+    public final void a(Runnable runnable, String str, boolean z) {
+        if (this.f == null) {
+            LinearLayout linearLayout = new LinearLayout(getContext());
+            this.f = linearLayout;
+            linearLayout.setOrientation(0);
+            kp kpVar = new kp(getContext(), false, true, true);
+            this.h = kpVar;
+            kpVar.setTextSize(cn.M(14.0f));
+            this.h.getDrawable().K = true;
+            kp kpVar2 = this.h;
+            int i = d7c.A6;
+            f8c.U(kpVar2, i, null);
+            this.h.setTypeface(cn.o());
+            this.h.b(0.4f, 320L, k93.h);
+            this.f.addView(this.h, eff.c(20.0f, -2));
+            this.n = new View(getContext());
+            Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
+            f8c.x(this, mutate, i, null, PorterDuff.Mode.MULTIPLY);
+            this.n.setBackground(mutate);
+            this.f.addView(this.n, eff.r(16, 16, 16));
+            this.f.setClipChildren(false);
+            setClipChildren(false);
+            addView(this.f, eff.e(-2, -2, 16));
+            la2 la2Var = new la2(getContext(), (byte) 27);
+            this.r = la2Var;
+            la2Var.setBackground(d7c.d0(d7c.v0(null, d7c.c6, false), 2, -1));
+            addView(this.r, eff.e(76, -1, uo6.a0 ? 3 : 5));
+        }
+        this.h.setText(str);
+        this.n.animate().cancel();
+        this.n.animate().rotation(z ? 0.0f : 180.0f).setDuration(340L).setInterpolator(k93.h).start();
+        this.r.setOnClickListener(new or3(runnable, (byte) 12));
+    }
+
+    public final void b(boolean z, boolean z2) {
+        super.setEnabled(z);
+        Switch r0 = this.d;
+        TextView textView = this.c;
+        TextView textView2 = this.b;
+        if (z2) {
+            textView2.clearAnimation();
+            textView.clearAnimation();
+            r0.clearAnimation();
+            textView2.animate().alpha(z ? 1.0f : 0.5f).start();
+            textView.animate().alpha(z ? 1.0f : 0.5f).start();
+            r0.animate().alpha(z ? 1.0f : 0.5f).start();
+            return;
+        }
+        if (z) {
+            textView2.setAlpha(1.0f);
+            textView.setAlpha(1.0f);
+            r0.setAlpha(1.0f);
+        } else {
+            r0.setAlpha(0.5f);
+            textView2.setAlpha(0.5f);
+            textView.setAlpha(0.5f);
+        }
+    }
+
+    public final void c(String str, boolean z, boolean z2) {
+        d(str, z, z2, false);
+    }
+
+    public final void d(String str, boolean z, boolean z2, boolean z3) {
+        TextView textView = this.b;
+        textView.setText(str);
+        this.d.c(z, z3);
+        this.e = z2;
+        this.c.setVisibility(8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        layoutParams.height = -1;
+        layoutParams.topMargin = 0;
+        textView.setLayoutParams(layoutParams);
+        setWillNotDraw(!z2);
+    }
+
+    public Switch getCheckBox() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            canvas.drawLine(uo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, d7c.h0);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.d.h);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        LinearLayout linearLayout = this.f;
+        if (linearLayout != null) {
+            boolean z2 = uo6.a0;
+            TextView textView = this.b;
+            if (z2) {
+                linearLayout.setTranslationX((textView.getLeft() - this.f.getMeasuredWidth()) - cn.M(8.0f));
+            } else {
+                linearLayout.setTranslationX(cn.M(8.0f) + textView.getRight());
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(this.c.getVisibility() == 0 ? 64.0f : 50.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setChecked(boolean z) {
+        this.d.c(z, true);
+    }
+
+    @Override // android.view.View
+    public void setEnabled(boolean z) {
+        super.setEnabled(z);
+        TextView textView = this.b;
+        textView.clearAnimation();
+        TextView textView2 = this.c;
+        textView2.clearAnimation();
+        Switch r2 = this.d;
+        r2.clearAnimation();
+        if (z) {
+            textView.setAlpha(1.0f);
+            textView2.setAlpha(1.0f);
+            r2.setAlpha(1.0f);
+            kp kpVar = this.h;
+            if (kpVar != null) {
+                kpVar.setAlpha(1.0f);
+            }
+            View view = this.n;
+            if (view != null) {
+                view.setAlpha(1.0f);
+                return;
+            }
+            return;
+        }
+        r2.setAlpha(0.5f);
+        textView.setAlpha(0.5f);
+        textView2.setAlpha(0.5f);
+        kp kpVar2 = this.h;
+        if (kpVar2 != null) {
+            kpVar2.setAlpha(0.6f);
+        }
+        View view2 = this.n;
+        if (view2 != null) {
+            view2.setAlpha(0.6f);
+        }
+    }
+
+    public void setIcon(int i) {
+        this.d.setIcon(i);
     }
 }

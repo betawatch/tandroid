@@ -1,29 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fad extends Drawable {
-    public final int a = -15130842;
+public final /* synthetic */ class fad implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ had b;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawColor(this.a);
+    public /* synthetic */ fad(had hadVar, byte b) {
+        this.a = b;
+        this.b = hadVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        byte b2 = 2;
+        had hadVar = this.b;
+        switch (b) {
+            case 0:
+                hadVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hadVar.k.invalidate();
+                if (hadVar.n > 1.0f && hadVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(cn.M(12.0f), 0);
+                    hadVar.r = ofInt;
+                    ofInt.addUpdateListener(new fad(hadVar, b2));
+                    hadVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    hadVar.r.start();
+                    break;
+                }
+                break;
+            case 1:
+                hadVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                hadVar.k.invalidate();
+                break;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (hadVar.i <= hadVar.o / 2) {
+                    intValue = -intValue;
+                }
+                hadVar.p = intValue;
+                hadVar.k.invalidate();
+                break;
+        }
     }
 }

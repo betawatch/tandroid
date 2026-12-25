@@ -1,29 +1,62 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class jxc extends ewc {
-    public final h8c f0;
-    public sr2 g0;
-    public boolean h0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class jxc extends c4 {
+    public static final Parcelable.Creator<jxc> CREATOR = new u0e((byte) 22);
+    public final ArrayList a;
 
-    public jxc(Context context, h8c h8cVar) {
-        super(6, 0, h8cVar, context, false, false);
-        this.f0 = h8cVar;
-        this.c.setTextSize(14);
-        this.b.setTranslationY(-cn.O(0.33f));
-        this.c.setTranslationY(-cn.O(0.67f));
+    public jxc(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override // ewc
-    public final void i(int i) {
-        sr2 sr2Var;
-        super.i(i);
-        if (!this.h0 || (sr2Var = this.g0) == null) {
-            return;
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    kxc kxcVar = (kxc) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) kxcVar.c);
+                    jSONArray2.put((int) kxcVar.b);
+                    jSONArray2.put((int) kxcVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            qac.h("Error encoding UvmEntries to JSON object", e);
+            return null;
         }
-        this.a.setImageDrawable(sr2Var);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jxc)) {
+            return false;
+        }
+        ArrayList arrayList = ((jxc) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = this.a;
+        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.p(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

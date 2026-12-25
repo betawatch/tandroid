@@ -1,25 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class rx5 extends xrd {
-    public rx5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public interface rx5 extends IInterface {
+    void A(long j, boolean z);
 
-    public abstract void T(Status status);
+    void D(long j, float f);
 
-    @Override // xrd
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            return false;
-        }
-        Status status = (Status) yud.a(parcel, Status.CREATOR);
-        yud.d(parcel);
-        T(status);
-        return true;
-    }
+    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, tx5 tx5Var);
+
+    void H(long j);
+
+    void K(long j, int i, float f, float f2, int i2);
+
+    void L();
+
+    void M(long j, byte[] bArr);
+
+    void k(long j, float f, boolean z, boolean z2, boolean z3);
+
+    void l(long j, long j2, int i, byte[] bArr);
+
+    void r(long j);
+
+    void s(long j, byte[] bArr);
+
+    void u(long j, byte[] bArr);
+
+    void v(IBinder iBinder);
+
+    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
 }

@@ -1,50 +1,32 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fk8 implements x78, we {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fk8 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dl8 b;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ fk8(dl8 dl8Var, byte b) {
+    public /* synthetic */ fk8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = dl8Var;
+        this.b = peerConnection;
+        this.c = z;
     }
 
-    @Override // x78
-    public final rqd A1(View view, rqd rqdVar) {
-        b36 J0 = cn.J0(rqdVar, false);
-        dl8 dl8Var = this.b;
-        dl8Var.f0 = J0;
-        nk8 nk8Var = dl8Var.h.b;
-        int i = J0.a;
-        int paddingTop = nk8Var.getPaddingTop();
-        b36 b36Var = dl8Var.f0;
-        nk8Var.setPadding(i, paddingTop, b36Var.c, cn.M(72.0f) + b36Var.d);
-        nk8 nk8Var2 = dl8Var.n.b;
-        int i2 = dl8Var.f0.a;
-        int paddingTop2 = nk8Var2.getPaddingTop();
-        b36 b36Var2 = dl8Var.f0;
-        nk8Var2.setPadding(i2, paddingTop2, b36Var2.c, cn.M(72.0f) + b36Var2.d);
-        FrameLayout frameLayout = dl8Var.T;
-        b36 b36Var3 = dl8Var.f0;
-        frameLayout.setPadding(b36Var3.a, 0, b36Var3.c, b36Var3.d);
-        return rqd.b;
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        dl8 dl8Var = this.b;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
-            case 1:
-                dl8Var.finishFragment();
+            case 0:
+                peerConnection.lambda$setAudioRecording$11(z);
                 break;
             default:
-                dl8Var.J0();
+                peerConnection.lambda$setAudioPlayout$10(z);
                 break;
         }
     }

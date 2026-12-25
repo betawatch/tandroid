@@ -1,110 +1,82 @@
 // default package
 
+import java.util.ArrayDeque;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class o76 extends fvc {
-    public int b;
-    public Object c;
-    public final /* synthetic */ byte d;
-    public final Iterator e;
-    public final /* synthetic */ Object f;
+public final class o76 implements Iterator {
+    public Iterator a;
+    public Iterator b;
+    public Iterator c;
+    public ArrayDeque d;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public o76(zta ztaVar) {
-        this();
-        this.d = (byte) 1;
-        this.f = ztaVar;
-        this.e = ztaVar.c.iterator();
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     @Override // java.util.Iterator
     public final boolean hasNext() {
-        Object next;
-        alf.q(this.b != 4);
-        int F = j19.F(this.b);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.b = 4;
-            byte b = this.d;
-            Object obj = null;
-            Object obj2 = this.f;
-            Iterator it = this.e;
-            switch (b) {
-                case 0:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((q09) obj2).apply(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                case 1:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (((zta) obj2).d.contains(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-                default:
-                    while (it.hasNext()) {
-                        next = it.next();
-                        if (!((a6b) ((zta) obj2).d).d.equals(next)) {
-                            obj = next;
-                            break;
-                        }
-                    }
-                    this.b = 3;
-                    break;
-            }
-            this.c = obj;
-            if (this.b != 3) {
-                this.b = 1;
+        Iterator it;
+        while (true) {
+            Iterator it2 = this.b;
+            it2.getClass();
+            if (it2.hasNext()) {
                 return true;
             }
+            while (true) {
+                Iterator it3 = this.c;
+                if (it3 != null && it3.hasNext()) {
+                    it = this.c;
+                    break;
+                }
+                ArrayDeque arrayDeque = this.d;
+                if (arrayDeque == null || arrayDeque.isEmpty()) {
+                    break;
+                }
+                this.c = (Iterator) this.d.removeFirst();
+            }
+            it = null;
+            this.c = it;
+            if (it == null) {
+                return false;
+            }
+            Iterator it4 = (Iterator) it.next();
+            this.b = it4;
+            if (it4 instanceof o76) {
+                o76 o76Var = (o76) it4;
+                this.b = o76Var.b;
+                ArrayDeque arrayDeque2 = this.d;
+                if (arrayDeque2 == null) {
+                    arrayDeque2 = new ArrayDeque();
+                    this.d = arrayDeque2;
+                }
+                arrayDeque2.addFirst(this.c);
+                if (o76Var.d != null) {
+                    while (!o76Var.d.isEmpty()) {
+                        this.d.addFirst((Iterator) o76Var.d.removeLast());
+                    }
+                }
+                this.c = o76Var.c;
+            }
         }
-        return false;
     }
 
     @Override // java.util.Iterator
     public final Object next() {
         if (!hasNext()) {
-            ff5.o();
+            bf5.n();
             return null;
         }
-        this.b = 2;
-        Object obj = this.c;
-        this.c = null;
-        return obj;
+        Iterator it = this.b;
+        this.a = it;
+        return it.next();
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public o76(Iterator it, q09 q09Var) {
-        this();
-        this.d = (byte) 0;
-        this.e = it;
-        this.f = q09Var;
-    }
-
-    public o76() {
-        super((byte) 0);
-        this.b = 2;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public o76(zta ztaVar, byte b) {
-        this();
-        this.d = (byte) 2;
-        this.f = ztaVar;
-        this.e = ztaVar.c.iterator();
+    @Override // java.util.Iterator
+    public final void remove() {
+        Iterator it = this.a;
+        if (it == null) {
+            qac.g("no calls to next() since the last call to remove()");
+        } else {
+            it.remove();
+            this.a = null;
+        }
     }
 }

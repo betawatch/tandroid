@@ -2,26 +2,22 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class p93 {
-    public static final g81 c = new g81(new p61(2), uy7.b);
-    public static final p93 d;
-    public static final String e;
-    public static final String f;
-    public final zq9 a;
+    public final x06 a;
     public final long b;
+    public final long c;
+    public final long d;
 
-    static {
-        bw4 bw4Var = b16.b;
-        d = new p93(0L, zq9.e);
-        String str = ayc.a;
-        e = "0";
-        f = "1";
-    }
-
-    public p93(long j, List list) {
-        this.a = b16.x(c, list);
+    public p93(long j, long j2, List list) {
+        this.a = x06.q(list);
         this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
+        }
+        this.d = j3;
     }
 }

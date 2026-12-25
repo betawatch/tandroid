@@ -1,23 +1,41 @@
 // default package
 
-import android.graphics.Insets;
-import android.view.WindowInsetsAnimation;
-import android.view.animation.Interpolator;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class si3 {
-    public static /* synthetic */ WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
-        return new WindowInsetsAnimation.Bounds(insets, insets2);
+public final class si3 implements ThreadFactory {
+    public final /* synthetic */ byte a;
+    public final Object b;
+
+    public si3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
     }
 
-    public static /* synthetic */ WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
-        return new WindowInsetsAnimation(i, interpolator, j);
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new rc4(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new p9a(runnable, (byte) 4));
+        }
     }
 
-    public static /* synthetic */ void c() {
-    }
-
-    public static /* synthetic */ void d() {
+    public /* synthetic */ si3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

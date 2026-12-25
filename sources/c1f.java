@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class c1f implements y68 {
-    public static final c1f a = new c1f();
+public final class c1f extends y5g {
+    private static final c1f zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private int zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
 
     static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(3)), 4)), 5)));
+        c1f c1fVar = new c1f();
+        zzb = c1fVar;
+        y5g.e(c1f.class, c1fVar);
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        throw null;
+        if (i2 == 2) {
+            return new v7g(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", h5g.h, "zzh", f6g.h, "zzi", ntf.h, "zzj", fo2.h, "zzk", xr5.f, "zzl", mqf.h, "zzm", "zzn", "zzo", "zzp"});
+        }
+        if (i2 == 3) {
+            return new c1f();
+        }
+        if (i2 == 4) {
+            return new a0f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

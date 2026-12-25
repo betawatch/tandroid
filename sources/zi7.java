@@ -1,480 +1,164 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import android.text.style.URLSpan;
-import java.util.ArrayList;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zi7 implements xf2 {
-    public final /* synthetic */ lt a;
+public final class zi7 extends FrameLayout implements r28, w6c {
+    public static final wi7 n;
+    public static final wi7 r;
+    public final int a;
+    public final yg0 b;
+    public final q4b c;
+    public final TextView d;
+    public final le0 e;
+    public final skb f;
+    public TLObject h;
 
-    public zi7(lt ltVar) {
-        this.a = ltVar;
+    static {
+        int i = d7c.s6;
+        n = new wi7(R.drawable.msg_mini_checks, i);
+        r = new wi7(R.drawable.mini_checklist_done_outline, i);
     }
 
-    @Override // xf2
-    public final boolean A(eg2 eg2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean G() {
-        return true;
-    }
-
-    @Override // xf2
-    public final boolean G0(eg2 eg2Var, TLRPC.TodoItem todoItem, boolean z) {
-        return false;
-    }
-
-    @Override // xf2
-    public final void H(eg2 eg2Var, CharacterStyle characterStyle, boolean z) {
-        aj7 aj7Var = (aj7) this.a.d;
-        if (aj7Var.a != 2 || aj7Var.g0.d.w == characterStyle || eg2Var.getMessageObject() == null || !(characterStyle instanceof URLSpan)) {
-            return;
+    public zi7(Context context) {
+        super(context);
+        this.a = yuc.w0;
+        this.e = new le0((z6c) null);
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setRoundRadius(cn.M(18.0f));
+        q4b q4bVar = new q4b(context);
+        this.c = q4bVar;
+        q4bVar.setTextSize(16);
+        q4bVar.setEllipsizeByGradient(!uo6.a0);
+        q4bVar.setImportantForAccessibility(2);
+        f8c.W(q4bVar, d7c.y8, null);
+        q4bVar.setGravity(uo6.a0 ? 5 : 3);
+        this.f = new skb(this);
+        q4bVar.setDrawablePadding(cn.M(3.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        f8c.X(textView, d7c.s6, null);
+        textView.setGravity(uo6.a0 ? 5 : 3);
+        if (uo6.a0) {
+            addView(yg0Var, eff.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+            addView(q4bVar, eff.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
+            addView(textView, eff.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
+        } else {
+            addView(yg0Var, eff.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+            addView(q4bVar, eff.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
+            addView(textView, eff.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
         }
-        URLSpan uRLSpan = (URLSpan) characterStyle;
-        String url = uRLSpan.getURL();
-        gj7 gj7Var = aj7Var.g0;
-        ji7 ji7Var = gj7Var.d;
-        ji7Var.w = uRLSpan;
-        ji7Var.v = null;
-        yx1 yx1Var = gj7Var.c;
-        if (yx1Var != null && url != null) {
-            yx1Var.Bb(url, true);
+    }
+
+    public final void a(TLObject tLObject, int i, boolean z) {
+        this.h = tLObject;
+        pn a = this.f.a(tLObject, d7c.v0(null, d7c.t9, false), false);
+        q4b q4bVar = this.c;
+        q4bVar.i(a);
+        if (tLObject != null) {
+            le0 le0Var = this.e;
+            le0Var.o(tLObject);
+            this.b.m(tz5.m(this.a, 1, tLObject), "50_50", le0Var, tLObject);
+            q4bVar.l(h03.o(tLObject), false);
         }
-        aj7Var.h(eg2Var);
-    }
-
-    @Override // xf2
-    public final cv8 H1() {
-        return null;
-    }
-
-    @Override // xf2
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean J1(long j) {
-        return false;
-    }
-
-    @Override // xf2
-    public final int N() {
-        return 0;
-    }
-
-    @Override // xf2
-    public final String O0(eg2 eg2Var) {
-        return null;
-    }
-
-    @Override // xf2
-    public final int P(eg2 eg2Var) {
-        return 0;
-    }
-
-    @Override // xf2
-    public final boolean Q0(eg2 eg2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean Q1(fi7 fi7Var) {
-        return true;
-    }
-
-    @Override // xf2
-    public final iy1 R() {
-        return null;
-    }
-
-    @Override // xf2
-    public final boolean T1(eg2 eg2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean V1(eg2 eg2Var) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // xf2
-    public final CharacterStyle Y(eg2 eg2Var) {
-        aj7 aj7Var = (aj7) this.a.d;
-        if (aj7Var.a != 2) {
-            return null;
+        TextView textView = this.d;
+        if (i <= 0) {
+            textView.setVisibility(8);
+            q4bVar.setTranslationY(cn.M(9.0f));
+        } else {
+            textView.setText(TextUtils.concat((z ? r : n).a(getContext(), null), uo6.O(i)));
+            textView.setVisibility(0);
+            q4bVar.setTranslationY(0.0f);
         }
-        ji7 ji7Var = aj7Var.g0.d;
-        if (ji7Var.n) {
-            return null;
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.t9));
+    }
+
+    @Override // r28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v28.v5) {
+            TLRPC.User user = (TLRPC.User) objArr[0];
+            TLObject tLObject = this.h;
+            TLRPC.User user2 = tLObject instanceof TLRPC.User ? (TLRPC.User) tLObject : null;
+            if (user2 == null || user == null || user2.id != user.id) {
+                return;
+            }
+            this.h = user;
+            this.c.i(this.f.a(user, d7c.v0(null, d7c.t9, false), true));
         }
-        return ji7Var.w;
     }
 
-    @Override // xf2
-    public final boolean b() {
-        aj7 aj7Var = (aj7) this.a.d;
-        if (aj7Var.a != 2) {
-            return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.a.a();
+        v28.f(this.a).b(this, v28.v5);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a.b();
+        v28.f(this.a).n(this, v28.v5);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        String a0 = uo6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
+        TextView textView = this.d;
+        if (textView.getVisibility() == 0) {
+            StringBuilder l = y50.l(a0, " ");
+            l.append((Object) textView.getText());
+            a0 = l.toString();
         }
-        ji7 ji7Var = aj7Var.g0.d;
-        return (ji7Var.n || ji7Var.i) ? false : true;
+        accessibilityNodeInfo.setText(a0);
     }
 
-    @Override // xf2
-    public final boolean b0() {
-        return b();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), TLObject.FLAG_30));
     }
 
-    @Override // xf2
-    public final boolean e1() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean e2(int i) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // xf2
-    public final /* synthetic */ boolean f1(fi7 fi7Var) {
-        return ds1.a(fi7Var);
-    }
-
-    @Override // xf2
-    public final boolean f2(eg2 eg2Var, fi7 fi7Var) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean g1(eg2 eg2Var, int i) {
-        aj7 aj7Var = (aj7) this.a.d;
-        if (aj7Var.a != 2 || i != 1) {
-            return false;
+    @Override // w6c
+    public final void updateColors() {
+        skb skbVar = this.f;
+        if (skbVar != null) {
+            try {
+                pn pnVar = skbVar.a;
+                if (pnVar != null) {
+                    int v0 = d7c.v0(null, d7c.t9, false);
+                    Integer num = pnVar.J;
+                    if (num == null || num.intValue() == v0) {
+                        return;
+                    }
+                    pnVar.k(Integer.valueOf(v0));
+                    q4b q4bVar = this.c;
+                    if (q4bVar != null) {
+                        q4bVar.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
         }
-        ji7 ji7Var = aj7Var.g0.d;
-        if (ji7Var.n) {
-            return false;
-        }
-        TLRPC.WebPage webPage = ji7Var.v;
-        return webPage == null || (webPage instanceof TLRPC.TL_webPagePending);
-    }
-
-    @Override // xf2
-    public final n6c h2() {
-        return ((aj7) this.a.d).e;
-    }
-
-    @Override // xf2
-    public final boolean i0(eg2 eg2Var, boolean z) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean m0(eg2 eg2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean p0(eg2 eg2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // xf2
-    public final void r1(eg2 eg2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        m31.u(eg2Var.getContext(), str);
-    }
-
-    @Override // xf2
-    public final String s(long j) {
-        return null;
-    }
-
-    @Override // xf2
-    public final boolean s0(eg2 eg2Var) {
-        return false;
-    }
-
-    @Override // xf2
-    public final int t0() {
-        return 0;
-    }
-
-    @Override // xf2
-    public final boolean t1() {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean x0(long j) {
-        return false;
-    }
-
-    @Override // xf2
-    public final boolean y1(co coVar) {
-        return false;
-    }
-
-    @Override // xf2
-    public final void R0() {
-    }
-
-    @Override // xf2
-    public final void a2() {
-    }
-
-    @Override // xf2
-    public final void g2() {
-    }
-
-    @Override // xf2
-    public final void j() {
-    }
-
-    @Override // xf2
-    public final void o0() {
-    }
-
-    @Override // xf2
-    public final void q() {
-    }
-
-    @Override // xf2
-    public final void x1() {
-    }
-
-    @Override // xf2
-    public final void C0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void E(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void E1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void G1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void L0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void M1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void O(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void P0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void Q(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void S(fi7 fi7Var) {
-    }
-
-    @Override // xf2
-    public final void S0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void V0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void W(int i) {
-    }
-
-    @Override // xf2
-    public final void X0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void b2(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void c0(fi7 fi7Var) {
-    }
-
-    @Override // xf2
-    public final void d0(String str) {
-    }
-
-    @Override // xf2
-    public final void d1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void g0(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void i2(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void j1(ci7 ci7Var) {
-    }
-
-    @Override // xf2
-    public final void k(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void s1(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void z(eg2 eg2Var) {
-    }
-
-    @Override // xf2
-    public final void A0(eg2 eg2Var, boolean z) {
-    }
-
-    @Override // xf2
-    public final void I0(eg2 eg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // xf2
-    public final void I1(String str, String str2) {
-    }
-
-    @Override // xf2
-    public final void S1(eg2 eg2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // xf2
-    public final void T(eg2 eg2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // xf2
-    public final void U(eg2 eg2Var, ad8 ad8Var) {
-    }
-
-    @Override // xf2
-    public final void e0(eg2 eg2Var, int i) {
-    }
-
-    @Override // xf2
-    public final void h1(eg2 eg2Var, boolean z) {
-    }
-
-    @Override // xf2
-    public final void j0(eg2 eg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // xf2
-    public final void o1(eg2 eg2Var, int i) {
-    }
-
-    @Override // xf2
-    public final void r0(eg2 eg2Var, long j) {
-    }
-
-    @Override // xf2
-    public final void u1(eg2 eg2Var, ht0 ht0Var) {
-    }
-
-    @Override // xf2
-    public final void C1(eg2 eg2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // xf2
-    public final void D(eg2 eg2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // xf2
-    public final void M0(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void Z1(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void c1(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void d2(eg2 eg2Var, boolean z, boolean z2) {
-    }
-
-    @Override // xf2
-    public final void l0(eg2 eg2Var, int i, int i2) {
-    }
-
-    @Override // xf2
-    public final void p1(eg2 eg2Var, boolean z, boolean z2) {
-    }
-
-    @Override // xf2
-    public final void v(eg2 eg2Var, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void V(eg2 eg2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void n0(eg2 eg2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // xf2
-    public final void o(eg2 eg2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // xf2
-    public final void y(eg2 eg2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // xf2
-    public final void F(eg2 eg2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // xf2
-    public final void T0(eg2 eg2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // xf2
-    public final void Z0(eg2 eg2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // xf2
-    public final void R1(eg2 eg2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // xf2
-    public final void q1(fi7 fi7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

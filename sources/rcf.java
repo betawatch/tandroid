@@ -1,22 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+import java.io.InputStream;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum rcf {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    rcf(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return Integer.toString(this.a);
+public abstract class rcf {
+    public static Icon a(IconCompat iconCompat, Context context) {
+        Icon createWithBitmap;
+        switch (iconCompat.a) {
+            case -1:
+                return (Icon) iconCompat.b;
+            case 0:
+            default:
+                to6.k("Unknown type");
+                return null;
+            case 1:
+                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
+                break;
+            case 2:
+                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
+                break;
+            case 3:
+                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
+                break;
+            case 4:
+                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
+                break;
+            case 5:
+                int i = Build.VERSION.SDK_INT;
+                Object obj = iconCompat.b;
+                if (i < 26) {
+                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
+                    break;
+                } else {
+                    createWithBitmap = b30.b((Bitmap) obj);
+                    break;
+                }
+            case 6:
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 30) {
+                    createWithBitmap = g2b.d(iconCompat.j());
+                    break;
+                } else {
+                    if (context == null) {
+                        zz1.d(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                        return null;
+                    }
+                    InputStream k = iconCompat.k(context);
+                    if (k == null) {
+                        bf5.o(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        return null;
+                    }
+                    if (i2 < 26) {
+                        createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
+                        break;
+                    } else {
+                        createWithBitmap = b30.b(BitmapFactory.decodeStream(k));
+                        break;
+                    }
+                }
+        }
+        ColorStateList colorStateList = iconCompat.g;
+        if (colorStateList != null) {
+            createWithBitmap.setTintList(colorStateList);
+        }
+        PorterDuff.Mode mode = iconCompat.h;
+        if (mode != IconCompat.k) {
+            createWithBitmap.setTintMode(mode);
+        }
+        return createWithBitmap;
     }
 }

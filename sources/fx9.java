@@ -2,45 +2,70 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.HashSet;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class fx9 extends View implements e8c {
-    public final h8c a;
-    public final Paint b;
-    public nn0 c;
+public final class fx9 extends HorizontalScrollView {
+    public final z63 a;
+    public final io b;
+    public final io c;
+    public final /* synthetic */ kx9 d;
 
-    public fx9(Context context, h8c h8cVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fx9(kx9 kx9Var, Context context) {
         super(context);
-        this.b = new Paint();
-        this.a = h8cVar;
-        updateColors();
+        this.d = kx9Var;
+        this.a = new z63((byte) 13);
+        k93 k93Var = k93.h;
+        this.b = new io(300L, this, k93Var);
+        this.c = new io(300L, this, k93Var);
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.ol));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(canScrollHorizontally(-1));
+        float e2 = this.c.e(canScrollHorizontally(1));
+        if (e > 0.0f || e2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), v28.d4, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+        if (e > 0.0f || e2 > 0.0f) {
+            canvas2.save();
+            z63 z63Var = this.a;
+            if (e > 0.0f) {
+                RectF rectF = cn.P;
+                rectF.set(getScrollX(), 0.0f, cn.M(48.0f) + getScrollX(), getHeight());
+                z63Var.l(canvas2, rectF, 0, e);
+            }
+            if (e2 > 0.0f) {
+                RectF rectF2 = cn.P;
+                rectF2.set((getWidth() + getScrollX()) - cn.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                z63Var.l(canvas2, rectF2, 2, e2);
+            }
+            canvas2.restore();
+        }
     }
 
-    public nn0 getRow() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, cn.M(6.0f), getMeasuredWidth(), cn.M(6.0f) + 1, this.b);
-    }
-
-    @Override // android.view.View
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(6.0f) + 1);
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        this.b.setColor(l8c.u0(l8c.ol, this.a));
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
+            return;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.o0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

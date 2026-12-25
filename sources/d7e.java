@@ -1,43 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class d7e extends a0e {
-    public final transient Object[] e;
+public final class d7e implements k68 {
+    public static final d7e a = new d7e();
 
-    public d7e(Object[] objArr) {
-        super((byte) 1);
-        this.e = objArr;
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)), 4)), 5)));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // a0e, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
+            throw new ClassCastException();
         }
-        obj2 = null;
-        if (obj2 != null) {
-        }
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+        throw null;
     }
 }

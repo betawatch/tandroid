@@ -1,36 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public class nca extends b2 implements u23 {
-    public final x13 e;
+import java.util.ArrayList;
 
-    public nca(x13 x13Var, k23 k23Var) {
-        super(k23Var, true);
-        this.e = x13Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class nca implements vca {
+    public final /* synthetic */ ez2 a;
+
+    public nca(ez2 ez2Var) {
+        this.a = ez2Var;
     }
 
-    @Override // v86
-    public final boolean A() {
+    @Override // vca
+    public final jv6 G0() {
+        return null;
+    }
+
+    @Override // vca
+    public final boolean h1(int i) {
         return true;
     }
 
-    @Override // v86
-    public void f(Object obj) {
-        we8.b(jef.a(this.e), v1f.a(obj));
-    }
-
-    @Override // v86
-    public void g(Object obj) {
-        this.e.resumeWith(v1f.a(obj));
-    }
-
-    @Override // u23
-    public final u23 getCallerFrame() {
-        x13 x13Var = this.e;
-        if (x13Var instanceof u23) {
-            return (u23) x13Var;
+    @Override // vca
+    public final void l(int i) {
+        ez2 ez2Var = this.a;
+        ez2Var.f();
+        if (i != 0) {
+            ez2Var.F();
         }
+    }
+
+    @Override // vca
+    public final jv6 t0() {
         return null;
+    }
+
+    @Override // vca
+    public final void k1(ArrayList arrayList) {
     }
 }

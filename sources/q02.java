@@ -1,69 +1,55 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.util.Property;
 import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class q02 implements View.OnTouchListener {
-    public final /* synthetic */ byte a = 2;
-    public final Rect b = new Rect();
-    public final /* synthetic */ f38 c;
+public final class q02 extends Property {
+    public final /* synthetic */ byte a;
 
-    public q02(ro8 ro8Var) {
-        this.c = ro8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ q02(Class cls, String str, byte b) {
+        super(cls, str);
+        this.a = b;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        r02 r02Var;
-        o8 o8Var;
-        o8 o8Var2;
-        byte b = this.a;
-        f38 f38Var = this.c;
-        Rect rect = this.b;
-        switch (b) {
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) f38Var;
-                if (motionEvent.getActionMasked() == 0 && (r02Var = chatActivityEnterView.R0) != null && r02Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        chatActivityEnterView.R0.dismiss();
-                        break;
-                    }
-                }
+                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
+            case 1:
+                return Float.valueOf(((dg2) obj).le);
+            case 2:
+                return Float.valueOf(((it8) obj).a);
+            case 3:
+                return Float.valueOf(((bl9) obj).w);
+            default:
+                return Float.valueOf(((eac) obj).h);
+        }
+    }
+
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setTranslationY(((Integer) obj2).intValue());
                 break;
             case 1:
-                ro8 ro8Var = (ro8) f38Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var = ro8Var.O) != null && o8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        ro8Var.O.d(true);
-                        break;
-                    }
-                }
+                ((dg2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                break;
+            case 2:
+                ((it8) obj).b(((Float) obj2).floatValue());
+                break;
+            case 3:
+                ((bl9) obj).setTransitionProgress(((Float) obj2).floatValue());
                 break;
             default:
-                gq8 gq8Var = (gq8) f38Var;
-                if (motionEvent.getActionMasked() == 0 && (o8Var2 = gq8Var.q0) != null && o8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        gq8Var.q0.d(true);
-                        break;
-                    }
-                }
+                eac eacVar = (eac) obj;
+                eacVar.h = ((Float) obj2).floatValue();
+                eacVar.invalidate();
                 break;
         }
-        return false;
-    }
-
-    public q02(gq8 gq8Var) {
-        this.c = gq8Var;
-    }
-
-    public q02(ChatActivityEnterView chatActivityEnterView) {
-        this.c = chatActivityEnterView;
     }
 }

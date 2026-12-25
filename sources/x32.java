@@ -1,132 +1,302 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MotionEvent;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class x32 extends g14 {
-    public boolean g0;
-    public int h0;
-    public int i0;
-    public ValueAnimator j0;
-    public final /* synthetic */ a52 k0;
+public final class x32 implements ox0 {
+    public ValueAnimator a;
+    public final /* synthetic */ s52 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ y42 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x32(a52 a52Var, Context context, j42 j42Var, h8c h8cVar) {
-        super(context, j42Var, null, 1, true, h8cVar);
-        this.k0 = a52Var;
+    public x32(y42 y42Var, s52 s52Var, String str, long j) {
+        this.e = y42Var;
+        this.b = s52Var;
+        this.c = str;
+        this.d = j;
     }
 
-    @Override // g14
+    @Override // ox0
+    public final su0 A() {
+        return null;
+    }
+
+    @Override // ox0
+    public final void b() {
+        z();
+    }
+
+    @Override // ox0
+    public final String g(boolean z, boolean z2) {
+        return "UNSUPPORTED";
+    }
+
+    @Override // ox0
+    public final boolean h() {
+        int i = this.e.Q2;
+        i57 e0 = i57.e0(i);
+        long j = this.d;
+        return e0.m(j) || cq7.w1(i).Y3.contains(Long.valueOf(j));
+    }
+
+    @Override // ox0
+    public final void i(boolean z) {
+        ImageView backButton = this.e.j2.getBackButton();
+        int i = R.drawable.ic_close_white;
+        cn.P3(backButton, z ? R.drawable.ic_ab_back : R.drawable.ic_close_white);
+        if (z) {
+            i = 0;
+        }
+        this.b.setHeaderBackIcon(i);
+    }
+
+    @Override // ox0
+    public final void j() {
+        z();
+    }
+
+    @Override // ox0
+    public final void k(boolean z) {
+        this.b.setNeedCloseConfirmation(z);
+    }
+
+    @Override // ox0
+    public final void m(int i) {
+        this.b.setCustomBackground(i);
+    }
+
+    @Override // ox0
+    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
+        y42 y42Var = this.e;
+        int i = y42Var.Q2;
+        e eVar = y42Var.n1;
+        boolean z = tLObject instanceof TLRPC.TL_payments_paymentFormStars;
+        s52 s52Var = this.b;
+        p pVar = null;
+        if (z) {
+            ef efVar = new ef(3, null, y42Var.getContext());
+            efVar.r(150L);
+            zfb.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new ge(efVar, (byte) 5), new uw1(s52Var, str, (byte) 5));
+            cn.x1(s52Var);
+            return;
+        }
+        if (tLObject instanceof TLRPC.PaymentForm) {
+            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+            cq7.w1(i).p4(paymentForm.users, false);
+            pVar = new p(paymentForm, null, str, eVar);
+        } else if (tLObject instanceof TLRPC.PaymentReceipt) {
+            pVar = new p((TLRPC.PaymentReceipt) tLObject);
+        }
+        if (pVar != null) {
+            s52Var.V();
+            cn.x1(s52Var);
+            ea8 ea8Var = new ea8(eVar.getParentActivity());
+            ea8Var.show();
+            pVar.d1 = new eg((Object) ea8Var, (Object) s52Var, (Object) str, (byte) 21);
+            pVar.c1 = y42Var.a;
+            ea8Var.c(pVar);
+        }
+    }
+
+    @Override // ox0
+    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
+        float f;
+        float f2;
+        y42 y42Var = this.e;
+        RadialProgressView radialProgressView = y42Var.J2;
+        kp kpVar = y42Var.L2;
+        m42 m42Var = y42Var.K1;
+        s52 s52Var = this.b;
+        if (m42Var == s52Var) {
+            if (s52Var.f0 || this.c != null) {
+                kpVar.setClickable(z2);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                byte b = 1;
+                byte b2 = 0;
+                if (j != 0) {
+                    spannableStringBuilder.append((CharSequence) "* ");
+                    spannableStringBuilder.append((CharSequence) str);
+                    spannableStringBuilder.setSpan(new co(j, 1.4f, kpVar.getPaint().getFontMetricsInt()), 0, 1, 33);
+                    kpVar.setText(spannableStringBuilder);
+                } else {
+                    kpVar.setText(str);
+                }
+                kpVar.setTextColor(i2);
+                kpVar.setEmojiColor(i2);
+                boolean z5 = ly0.U0;
+                kpVar.setBackground(d7c.e0(i, mr2.h(i) >= 0.30000001192092896d ? 301989888 : 385875967));
+                if (y42Var.K2 != z) {
+                    y42Var.K2 = z;
+                    ValueAnimator valueAnimator = this.a;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    if (z) {
+                        f2 = 0.0f;
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                        f2 = 1.0f;
+                    }
+                    ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
+                    this.a = duration;
+                    duration.addUpdateListener(new av1(this, (byte) 3));
+                    this.a.addListener(new n32(this, z, b2));
+                    this.a.start();
+                }
+                radialProgressView.setProgressColor(i2);
+                if (y42Var.I2 != z3) {
+                    radialProgressView.animate().cancel();
+                    if (z3) {
+                        radialProgressView.setAlpha(0.0f);
+                        radialProgressView.setVisibility(0);
+                    }
+                    radialProgressView.animate().alpha(z3 ? 1.0f : 0.0f).scaleX(z3 ? 1.0f : 0.1f).scaleY(z3 ? 1.0f : 0.1f).setDuration(250L).setListener(new n32(this, z3, b)).start();
+                }
+            }
+        }
+    }
+
+    @Override // ox0
+    public final void s() {
+        m42 m42Var = this.e.K1;
+        s52 s52Var = this.b;
+        if (m42Var != s52Var || s52Var.a0.c) {
+            return;
+        }
+        s52Var.V();
+    }
+
+    @Override // ox0
+    public final void t(boolean z) {
+        c8 c8Var = this.b.c0;
+        if (c8Var != null) {
+            c8Var.setVisibility(z ? 0 : 8);
+        }
+    }
+
+    @Override // ox0
+    public final void u(int i, int i2, boolean z) {
+        y42 y42Var = this.e;
+        z6c z6cVar = y42Var.a;
+        if (z) {
+            i = -1;
+        }
+        s52 s52Var = this.b;
+        s52Var.setCustomActionBarColorKey(i);
+        if (y42Var.K1 != s52Var && y42Var.L1 != s52Var) {
+            s52Var.setCustomActionBarBackground(i2);
+            s52Var.setCustomActionBarColorsOverride(z);
+            return;
+        }
+        int i3 = y42Var.M4.b;
+        my0 my0Var = new my0();
+        my0Var.c(my0Var.a, y42Var.e1 ? i3 : 0, z6cVar);
+        y42Var.e1 = z;
+        my0Var.c(my0Var.b, z ? i2 : 0, z6cVar);
+        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
+        duration.setInterpolator(k93.f);
+        duration.addUpdateListener(new m32(this, i3, i2, s52Var, z, my0Var));
+        duration.start();
+    }
+
+    @Override // ox0
+    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
+        boolean isEmpty = arrayList.isEmpty();
+        y42 y42Var = this.e;
+        if (isEmpty) {
+            e eVar = y42Var.n1;
+            if (eVar instanceof wx1) {
+                ((wx1) eVar).e0.setFieldText("@" + lvc.p(user) + " " + str);
+            }
+            y42Var.V(true);
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putInt("dialogsType", 14);
+        bundle.putBoolean("onlySelect", true);
+        bundle.putBoolean("allowGroups", arrayList.contains("groups"));
+        bundle.putBoolean("allowLegacyGroups", arrayList.contains("groups"));
+        bundle.putBoolean("allowMegagroups", arrayList.contains("groups"));
+        bundle.putBoolean("allowUsers", arrayList.contains("users"));
+        bundle.putBoolean("allowChannels", arrayList.contains("channels"));
+        bundle.putBoolean("allowBots", arrayList.contains("bots"));
+        eq3 eq3Var = new eq3(bundle);
+        ea8 ea8Var = new ea8(y42Var.getContext());
+        eq3Var.H2 = new ov((Object) this, (Object) user, (Object) ea8Var, str, (byte) 5);
+        ea8Var.show();
+        ea8Var.c(eq3Var);
+    }
+
+    @Override // ox0
+    public final void y(boolean z) {
+        this.b.setAllowSwipes(z);
+    }
+
+    @Override // ox0
+    public final void z() {
+        y42 y42Var = this.e;
+        if (y42Var.K1 != this.b) {
+            return;
+        }
+        y42Var.u(false, false);
+        y42Var.dismiss();
+        cn.h3(new wd((byte) 10), 150L);
+    }
+
+    @Override // ox0
+    public final void a() {
+    }
+
+    @Override // ox0
     public final void c() {
-        this.k0.P1.invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.g0) {
-            t04 editText = this.k0.Q1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new gm(this, editText, (byte) 8));
-            ValueAnimator valueAnimator = this.j0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.j0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(m93.f);
-            ofFloat.start();
-            this.g0 = false;
-        }
-        super.dispatchDraw(canvas);
+    @Override // ox0
+    public final void d(TLRPC.Document document) {
     }
 
-    @Override // g14
-    public final void f() {
-        super/*o00*/.dismiss();
+    @Override // ox0
+    public final void e(String str) {
     }
 
-    @Override // g14
-    public final void g() {
-        super.g();
-        p94 emojiView = getEmojiView();
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(this.k0.W.e);
-        }
+    @Override // ox0
+    public final void f(ArrayList arrayList) {
     }
 
-    @Override // g14
-    public final void j(ActionMode actionMode, Menu menu) {
-        e eVar = this.k0.n1;
-        if (eVar instanceof yx1) {
-            yx1.L6(menu, ((yx1) eVar).h, true, true, true, true);
-        }
+    @Override // ox0
+    public final void p(boolean z) {
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a52 a52Var = this.k0;
-        x32 x32Var = a52Var.Q1;
-        if (!a52Var.D2) {
-            if (motionEvent.getX() <= x32Var.getEditText().getLeft() || motionEvent.getX() >= x32Var.getEditText().getRight() || motionEvent.getY() <= x32Var.getEditText().getTop() || motionEvent.getY() >= x32Var.getEditText().getBottom()) {
-                a52Var.A0(x32Var.getEditText(), false);
-            } else {
-                a52Var.A0(x32Var.getEditText(), true);
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    @Override // ox0
+    public final void r(int i) {
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.k0.l1();
+    @Override // ox0
+    public final void w(boolean z) {
     }
 
-    @Override // g14
-    public final void r() {
-        this.k0.i1();
+    @Override // ox0
+    public final void x(int i) {
     }
 
-    @Override // g14
-    public final void t(int i, int i2) {
-        a52 a52Var = this.k0;
-        u32 u32Var = a52Var.P1;
-        boolean z = false;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.g0 = false;
-        } else {
-            this.g0 = true;
-            this.h0 = getEditText().getMeasuredHeight();
-            this.i0 = getEditText().getScrollY();
-            invalidate();
-        }
-        if (!a52Var.k1) {
-            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
-                z = true;
-            }
-            a52Var.Z0(z);
-        }
-        a52Var.d3 = u32Var.getTop() + a52Var.r3.a + a52Var.c3;
-        u32Var.invalidate();
-        a52Var.l1();
+    @Override // ox0
+    public final void o(int i, boolean z) {
     }
 
-    @Override // g14
-    public final void x() {
-        this.k0.t3 = true;
+    @Override // ox0
+    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
     }
 }

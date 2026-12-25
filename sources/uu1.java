@@ -1,109 +1,67 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class uu1 implements zu8, ql1 {
-    public final /* synthetic */ yx1 a;
+public final class uu1 extends uda {
+    public final /* synthetic */ wx1 M;
 
-    public /* synthetic */ uu1(yx1 yx1Var) {
-        this.a = yx1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uu1(wx1 wx1Var, Context context, wx1 wx1Var2, int i, long j, z6c z6cVar) {
+        super(context, wx1Var2, i, j, z6cVar);
+        this.M = wx1Var;
     }
 
-    @Override // ql1
-    public final void D(boolean z) {
-        ee2 ee2Var = this.a.Y;
-        ee2Var.e = !z;
-        ee2Var.invalidate();
-    }
-
-    @Override // ql1
-    public final void H(RectF rectF) {
-        rectF.set(this.a.Y.r.V.m);
-    }
-
-    @Override // zu8
-    public final TextureView J() {
-        return this.a.T8;
-    }
-
-    @Override // ql1
-    public final View O() {
-        return this.a.Y;
-    }
-
-    @Override // zu8
-    public final void Z(fi7 fi7Var) {
-        yx1 yx1Var;
-        if (fi7Var == null) {
-            return;
+    @Override // uda
+    public final void b(boolean z) {
+        wx1 wx1Var = this.M;
+        wx1Var.L5();
+        wx1Var.J5();
+        bv1 bv1Var = wx1Var.ec;
+        if (bv1Var != null) {
+            bv1Var.setTranslationY(wx1Var.ba + getCurrentHeight());
         }
-        if (MediaController.x().H(fi7Var)) {
-            int i = 0;
-            while (true) {
-                int childCount = this.a.E0.getChildCount();
-                yx1Var = this.a;
-                if (i >= childCount) {
-                    break;
-                }
-                if (yx1Var.E0.getChildAt(i) instanceof eg2) {
-                    eg2 eg2Var = (eg2) this.a.E0.getChildAt(i);
-                    if (eg2Var.getMessageObject() != null && eg2Var.getMessageObject().i1() == fi7Var.i1()) {
-                        ho l = eg2Var.getPhotoImage().l();
-                        if (l.f0) {
-                            l.stop();
-                        }
-                        Bitmap m = l.m();
-                        if (m != null) {
-                            try {
-                                tu1 tu1Var = this.a.eb;
-                                int width = m.getWidth();
-                                int height = m.getHeight();
-                                bv8 bv8Var = tu1Var.d;
-                                Bitmap bitmap = bv8Var == null ? null : bv8Var.b.getBitmap(width, height);
-                                new Canvas(m).drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
-                                bitmap.recycle();
-                            } catch (Throwable th) {
-                                tk4.g(th, true);
-                            }
-                        }
-                    }
-                }
-                i++;
-            }
-            yx1Var.k6(true);
-            MediaController x = MediaController.x();
-            yx1 yx1Var2 = this.a;
-            x.o0(yx1Var2.T8, yx1Var2.R8, yx1Var2.P8, true);
+        if (z) {
+            wx1Var.la = true;
+            wx1Var.ed();
         }
-        this.a.E0.invalidate();
     }
 
-    @Override // zu8
-    public final void t(fi7 fi7Var) {
-        yx1 yx1Var = this.a;
-        yx1Var.E0.P0(true);
-        yx1Var.E0.I0();
-        if (MediaController.x().H(fi7Var)) {
-            yx1Var.q1.removeView(yx1Var.P8);
-            yx1Var.P8 = null;
-            yx1Var.T8 = null;
-            yx1Var.R8 = null;
+    @Override // uda
+    public final boolean f(pl9 pl9Var) {
+        int i;
+        wx1 wx1Var = this.M;
+        wx1Var.J3 = pl9Var;
+        wx1Var.K3 = pl9Var != null;
+        if (pl9Var == null) {
+            i57 mediaDataController = wx1Var.getMediaDataController();
+            mediaDataController.c1.clear();
+            mediaDataController.d1.clear();
+            mediaDataController.e1.clear();
+            wx1Var.Tb(false);
+            wx1Var.Cd(0, 0, -1);
         }
-        for (int i = 0; i < yx1Var.E0.getChildCount(); i++) {
-            if (yx1Var.E0.getChildAt(i) instanceof eg2) {
-                eg2 eg2Var = (eg2) yx1Var.E0.getChildAt(i);
-                if (eg2Var.getMessageObject() != null && eg2Var.getMessageObject().i1() == fi7Var.i1()) {
-                    eg2Var.getPhotoImage().u0(false, true);
-                }
-            }
-        }
+        wx1Var.Fd();
+        wx1Var.sd();
+        wx1Var.M3 = wx1Var.o0.getSearchField().getText().toString();
+        i57 mediaDataController2 = wx1Var.getMediaDataController();
+        String str = wx1Var.M3;
+        long j = wx1Var.p6;
+        long j2 = wx1Var.h7;
+        i = ((e) wx1Var).classGuid;
+        mediaDataController2.b2(str, j, j2, i, 0, wx1Var.w4, false, wx1Var.H3, wx1Var.I3, (TextUtils.isEmpty(wx1Var.M3) && wx1Var.J3 == null) ? false : true, wx1Var.J3);
+        cn.x1(wx1Var.o0.getSearchField());
+        return true;
+    }
+
+    @Override // uda
+    public final void h(boolean z) {
+        super.h(z);
+        wx1 wx1Var = this.M;
+        t7 t7Var = wx1Var.o0;
+        g(t7Var != null && t7Var.w() && a() && wx1Var.N3 == null);
     }
 }

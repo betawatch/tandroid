@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class y5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -16,9 +16,9 @@ public final class y5 extends AnimatorListenerAdapter {
     public final /* synthetic */ Object d;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public y5(iob iobVar, int i, boolean z) {
+    public y5(jnb jnbVar, int i, boolean z) {
         this.a = (byte) 5;
-        this.d = iobVar;
+        this.d = jnbVar;
         this.b = i;
         this.c = z;
     }
@@ -41,14 +41,14 @@ public final class y5 extends AnimatorListenerAdapter {
                 super.onAnimationCancel(animator);
                 break;
             case 3:
-                a52 a52Var = (a52) obj;
-                if (animator.equals(a52Var.Y1)) {
-                    a52Var.Y1 = null;
+                y42 y42Var = (y42) obj;
+                if (animator.equals(y42Var.Y1)) {
+                    y42Var.Y1 = null;
                     break;
                 }
                 break;
             case 4:
-                AnimatorSet[] animatorSetArr = ((ev6) obj).O;
+                AnimatorSet[] animatorSetArr = ((bv6) obj).O;
                 int i = !this.b ? 1 : 0;
                 AnimatorSet animatorSet = animatorSetArr[i];
                 if (animatorSet != null && animatorSet.equals(animator)) {
@@ -57,7 +57,7 @@ public final class y5 extends AnimatorListenerAdapter {
                 }
                 break;
             case 5:
-                AnimatorSet[] animatorSetArr2 = ((iob) obj).B1;
+                AnimatorSet[] animatorSetArr2 = ((jnb) obj).B1;
                 boolean z = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
@@ -70,19 +70,19 @@ public final class y5 extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        o42 o42Var;
+        m42 m42Var;
         byte b = this.a;
         boolean z = this.c;
         Object obj = this.d;
         switch (b) {
             case 0:
                 a aVar = (a) obj;
-                p5b[] p5bVarArr = aVar.n;
-                p5b p5bVar = p5bVarArr[1];
-                if (p5bVar != null && p5bVar.getParent() != null) {
-                    ((ViewGroup) p5bVarArr[1].getParent()).removeView(p5bVarArr[1]);
+                q4b[] q4bVarArr = aVar.n;
+                q4b q4bVar = q4bVarArr[1];
+                if (q4bVar != null && q4bVar.getParent() != null) {
+                    ((ViewGroup) q4bVarArr[1].getParent()).removeView(q4bVarArr[1]);
                 }
-                p5bVarArr[1] = null;
+                q4bVarArr[1] = null;
                 aVar.B0 = false;
                 if (this.b && z) {
                     aVar.r.setVisibility(8);
@@ -113,45 +113,45 @@ public final class y5 extends AnimatorListenerAdapter {
                 break;
             case 3:
                 boolean z3 = this.b;
-                a52 a52Var = (a52) obj;
-                if (animator.equals(a52Var.Y1)) {
+                y42 y42Var = (y42) obj;
+                if (animator.equals(y42Var.Y1)) {
                     if (!z3) {
-                        if (!a52Var.R0) {
-                            a52Var.P1.setVisibility(4);
+                        if (!y42Var.R0) {
+                            y42Var.P1.setVisibility(4);
                         }
-                        a52Var.T1.setVisibility(4);
-                    } else if (a52Var.e2 && ((o42Var = a52Var.K1) == null || o42Var.X())) {
-                        a52Var.E2.setVisibility(4);
+                        y42Var.T1.setVisibility(4);
+                    } else if (y42Var.e2 && ((m42Var = y42Var.K1) == null || m42Var.X())) {
+                        y42Var.E2.setVisibility(4);
                     }
                     if (z) {
-                        a52Var.w1();
-                        a52Var.a2.setVisibility(z3 ? 0 : 8);
+                        y42Var.w1();
+                        y42Var.a2.setVisibility(z3 ? 0 : 8);
                     }
-                    a52Var.Y1 = null;
+                    y42Var.Y1 = null;
                     break;
                 }
                 break;
             case 4:
-                ev6 ev6Var = (ev6) obj;
-                AnimatorSet[] animatorSetArr = ev6Var.O;
+                bv6 bv6Var = (bv6) obj;
+                AnimatorSet[] animatorSetArr = bv6Var.O;
                 boolean z4 = this.b;
                 AnimatorSet animatorSet = animatorSetArr[!z4 ? 1 : 0];
-                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && ev6Var.Q.getAlpha() != 1.0f) {
-                    ev6Var.Q.setAlpha(1.0f);
-                    ev6Var.Q.setScaleX(1.0f);
-                    ev6Var.Q.setScaleY(1.0f);
-                    ev6Var.Q.setVisibility(0);
+                if (animatorSet != null && animatorSet.equals(animator) && !z && z4 && bv6Var.Q.getAlpha() != 1.0f) {
+                    bv6Var.Q.setAlpha(1.0f);
+                    bv6Var.Q.setScaleX(1.0f);
+                    bv6Var.Q.setScaleY(1.0f);
+                    bv6Var.Q.setVisibility(0);
                     break;
                 }
                 break;
             default:
-                iob iobVar = (iob) obj;
-                AnimatorSet[] animatorSetArr2 = iobVar.B1;
+                jnb jnbVar = (jnb) obj;
+                AnimatorSet[] animatorSetArr2 = jnbVar.B1;
                 boolean z5 = this.b;
                 AnimatorSet animatorSet2 = animatorSetArr2[z5 ? 1 : 0];
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     if (!z) {
-                        iobVar.C1[z5 ? 1 : 0].setVisibility(4);
+                        jnbVar.C1[z5 ? 1 : 0].setVisibility(4);
                     }
                     animatorSetArr2[z5 ? 1 : 0] = null;
                     break;

@@ -1,69 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.Iterator;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class mdd extends EditTextBoldCursor {
-    public int Q1;
-    public final gn R1;
-    public final jp S1;
-    public final /* synthetic */ h8c T1;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class mdd implements SensorEventListener {
+    public static mdd K;
+    public float H;
+    public float I;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final ldd J = new ldd(this);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mdd(Context context, h8c h8cVar) {
-        super(context);
-        this.T1 = h8cVar;
-        this.Q1 = 960;
-        this.R1 = new gn(this);
-        jp jpVar = new jp(false, true, true);
-        this.S1 = jpVar;
-        jpVar.n(0.2f, 160L, m93.h);
-        jpVar.w(cn.M(15.33f));
-        jpVar.b = 5;
-        jpVar.setCallback(this);
+    public mdd(Context context) {
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        Sensor defaultSensor = sensorManager == null ? null : sensorManager.getDefaultSensor(15);
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
+        }
+        this.b = defaultSensor;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.R1.a(l8c.u0(this.Q1 <= 0 ? l8c.j7 : l8c.J5, this.T1), false);
-        jp jpVar = this.S1;
-        jpVar.u(a);
-        int M = cn.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        jpVar.setBounds(M - cn.M(48.0f), height - Math.min(cn.M(44.0f), getHeight()), M, height);
-        jpVar.draw(canvas);
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
+        }
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.J);
+        this.I = 0.0f;
+        this.H = 0.0f;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, x04, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, x04, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        jp jpVar = this.S1;
-        if (jpVar == null) {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
+        } else {
+            rotation = i2;
+        }
+        int i3 = v28.M1;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
+        } else {
+            i = v28.N1;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
+                }
+            }
+        }
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (Float.isNaN(fArr4[1]) || Float.isNaN(fArr4[2])) {
             return;
         }
-        this.Q1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        jpVar.a();
-        int i4 = this.Q1;
-        jpVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
-        invalidate();
+        if (!this.s) {
+            this.w = fArr4[1];
+            this.x = fArr4[2];
+            this.s = true;
+        }
+        float y = jz6.y((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float y2 = jz6.y((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float f = this.H;
+        this.H = pl4.z(y, f, 0.12f, f);
+        float f2 = this.I;
+        this.I = pl4.z(y2, f2, 0.12f, f2);
+        Iterator it = this.e.keySet().iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.S1 || super.verifyDrawable(drawable);
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

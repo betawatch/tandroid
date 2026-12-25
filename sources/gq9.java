@@ -1,82 +1,98 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class gq9 implements Iterator {
-    public int a;
-    public Object b;
-    public final /* synthetic */ hq9 c;
+public final class gq9 extends j16 {
+    public static final Object[] r;
+    public static final gq9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-    public gq9(hq9 hq9Var) {
-        this.c = hq9Var;
-        this.a = hq9Var.b.size();
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new gq9(0, 0, 0, objArr, objArr);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
-                    break;
-                }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
-                    break;
-                }
-            }
-            if (obj == null) {
-                hq9 hq9Var = this.c;
-                if (hq9Var.a) {
-                    ArrayList arrayList2 = hq9Var.b;
-                    ArrayList arrayList3 = hq9Var.d;
-                    ArrayList arrayList4 = hq9Var.c;
-                    if (!hq9Var.e) {
-                        throw new IllegalStateException();
+    public gq9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
+    }
+
+    @Override // s06, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = lbf.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
                     }
-                    hq9Var.e = false;
-                    if (!arrayList4.isEmpty()) {
-                        arrayList2.removeAll(arrayList4);
-                        arrayList4.clear();
+                    if (obj2.equals(obj)) {
+                        return true;
                     }
-                    if (!arrayList3.isEmpty()) {
-                        arrayList2.addAll(arrayList3);
-                        arrayList3.clear();
-                    }
+                    b = i + 1;
                 }
             }
-        }
-        if (this.b != null) {
-            return true;
-        }
-        Semaphore semaphore = this.c.f;
-        if (semaphore != null) {
-            semaphore.release();
         }
         return false;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        if (obj != null) {
-            return obj;
-        }
-        ff5.o();
-        return null;
+    @Override // s06
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // s06
+    public final Object[] h() {
+        return this.d;
+    }
+
+    @Override // j16, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override // s06
+    public final int k() {
+        return this.n;
+    }
+
+    @Override // s06
+    public final int l() {
+        return 0;
+    }
+
+    @Override // s06
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final wtc iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override // j16
+    public final x06 r() {
+        return x06.o(this.n, this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.n;
     }
 }

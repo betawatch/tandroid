@@ -1,179 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class k19 extends h45 {
-    public static final int BOOLEAN_FIELD_NUMBER = 1;
-    public static final int BYTES_FIELD_NUMBER = 8;
-    private static final k19 DEFAULT_INSTANCE;
-    public static final int DOUBLE_FIELD_NUMBER = 7;
-    public static final int FLOAT_FIELD_NUMBER = 2;
-    public static final int INTEGER_FIELD_NUMBER = 3;
-    public static final int LONG_FIELD_NUMBER = 4;
-    private static volatile af8 PARSER = null;
-    public static final int STRING_FIELD_NUMBER = 5;
-    public static final int STRING_SET_FIELD_NUMBER = 6;
-    private int valueCase_ = 0;
-    private Object value_;
+import android.content.Context;
+import java.util.ArrayList;
 
-    static {
-        k19 k19Var = new k19();
-        DEFAULT_INSTANCE = k19Var;
-        h45.j(k19.class, k19Var);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class k19 extends m54 {
+    public final /* synthetic */ n19 P1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k19(n19 n19Var, lx0 lx0Var, Context context, z6c z6cVar, ArrayList arrayList) {
+        super(lx0Var, context, z6cVar, arrayList);
+        this.P1 = n19Var;
     }
 
-    public static k19 n() {
-        return DEFAULT_INSTANCE;
-    }
-
-    public static i19 v() {
-        return (i19) ((f45) DEFAULT_INSTANCE.c(5));
-    }
-
-    public final void A(int i) {
-        this.valueCase_ = 3;
-        this.value_ = Integer.valueOf(i);
-    }
-
-    public final void B(long j) {
-        this.valueCase_ = 4;
-        this.value_ = Long.valueOf(j);
-    }
-
-    public final void C(String str) {
-        this.valueCase_ = 5;
-        this.value_ = str;
-    }
-
-    public final void D(h19 h19Var) {
-        this.value_ = h19Var;
-        this.valueCase_ = 6;
-    }
-
-    @Override // h45
-    public final Object c(int i) {
-        af8 af8Var;
-        switch (j19.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new rk9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", h19.class});
-            case 3:
-                return new k19();
-            case 4:
-                return new i19(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                af8 af8Var2 = PARSER;
-                if (af8Var2 != null) {
-                    return af8Var2;
-                }
-                synchronized (k19.class) {
-                    af8Var = PARSER;
-                    if (af8Var == null) {
-                        af8Var = new g45();
-                        PARSER = af8Var;
-                    }
-                }
-                return af8Var;
-            default:
-                uod.b();
-                return null;
-        }
-    }
-
-    public final boolean l() {
-        if (this.valueCase_ == 1) {
-            return ((Boolean) this.value_).booleanValue();
-        }
-        return false;
-    }
-
-    public final q81 m() {
-        return this.valueCase_ == 8 ? (q81) this.value_ : q81.c;
-    }
-
-    public final double o() {
-        if (this.valueCase_ == 7) {
-            return ((Double) this.value_).doubleValue();
-        }
-        return 0.0d;
-    }
-
-    public final float p() {
-        if (this.valueCase_ == 2) {
-            return ((Float) this.value_).floatValue();
-        }
-        return 0.0f;
-    }
-
-    public final int q() {
-        if (this.valueCase_ == 3) {
-            return ((Integer) this.value_).intValue();
-        }
-        return 0;
-    }
-
-    public final long r() {
-        if (this.valueCase_ == 4) {
-            return ((Long) this.value_).longValue();
-        }
-        return 0L;
-    }
-
-    public final String s() {
-        return this.valueCase_ == 5 ? (String) this.value_ : "";
-    }
-
-    public final h19 t() {
-        return this.valueCase_ == 6 ? (h19) this.value_ : h19.m();
-    }
-
-    public final int u() {
-        switch (this.valueCase_) {
-            case 0:
-                return 9;
-            case 1:
-                return 1;
-            case 2:
-                return 2;
-            case 3:
-                return 3;
-            case 4:
-                return 4;
-            case 5:
-                return 5;
-            case 6:
-                return 6;
-            case 7:
-                return 7;
-            case 8:
-                return 8;
-            default:
-                return 0;
-        }
-    }
-
-    public final void w(boolean z) {
-        this.valueCase_ = 1;
-        this.value_ = Boolean.valueOf(z);
-    }
-
-    public final void x(q81 q81Var) {
-        this.valueCase_ = 8;
-        this.value_ = q81Var;
-    }
-
-    public final void y(double d) {
-        this.valueCase_ = 7;
-        this.value_ = Double.valueOf(d);
-    }
-
-    public final void z(float f) {
-        this.valueCase_ = 2;
-        this.value_ = Float.valueOf(f);
+    @Override // m54
+    public final void C0() {
+        this.P1.dismiss();
     }
 }

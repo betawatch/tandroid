@@ -1,190 +1,105 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import java.util.ArrayList;
+import android.graphics.Point;
+import android.graphics.Rect;
+import java.io.File;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class b1a {
-    public static ColorMatrixColorFilter f;
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    public Bitmap c;
-    public final RadialProgress2 d;
-    public ae7 e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class b1a extends a1a {
+    public final TL_iv.pageBlockPhoto w0;
+    public final TLRPC.Photo x0;
+    public final TLRPC.PhotoSize y0;
+    public final TLRPC.TL_photoStrippedSize z0;
 
-    public b1a(y0a y0aVar, h8c h8cVar) {
-        this.a = new ImageReceiver(y0aVar);
-        this.b = new ImageReceiver(y0aVar);
-        RadialProgress2 radialProgress2 = new RadialProgress2(y0aVar, h8cVar);
-        this.d = radialProgress2;
-        radialProgress2.d = -1;
-        radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        radialProgress2.setIcon(3, false, false);
+    public b1a(s1a s1aVar, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
+        super(s1aVar, rect, i, z);
+        int i2;
+        int i3;
+        this.w0 = pageblockphoto;
+        TLRPC.Photo u = s1aVar.u(pageblockphoto.photo_id);
+        this.x0 = u;
+        TLRPC.PhotoSize photoSize = null;
+        if (u != null) {
+            photoSize = mk4.y(u.sizes, cn.b1(false), false, null, false);
+            this.y0 = photoSize;
+            this.z0 = mk4.T(u.sizes);
+        } else {
+            this.y0 = null;
+            this.z0 = null;
+        }
+        if (photoSize != null) {
+            i2 = photoSize.w;
+            i3 = photoSize.h;
+        } else {
+            i2 = 100;
+            i3 = 100;
+        }
+        int i4 = this.c;
+        int max = (int) ((i4 / Math.max(1, i2)) * i3);
+        Point point = cn.q;
+        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
+        if (max > max2) {
+            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
+            max = max2;
+        }
+        this.h0 = i4;
+        this.i0 = max;
+        n0();
     }
 
-    public final void a() {
-        String sb;
-        TLRPC.Photo photo;
-        TLRPC.Document document;
+    @Override // a1a
+    public final void k0(boolean z) {
         TLRPC.PhotoSize photoSize;
-        int abs;
-        ae7 ae7Var = this.e;
-        TLRPC.PhotoSize photoSize2 = null;
-        ImageReceiver imageReceiver = this.a;
-        if (ae7Var == null) {
-            imageReceiver.f0(null);
+        TLRPC.Photo photo = this.x0;
+        if (photo == null || (photoSize = this.y0) == null) {
             return;
         }
-        int i = cn.q.x;
-        String o = rl4.o(i, i, "_");
-        StringBuilder sb2 = new StringBuilder();
-        ae7 ae7Var2 = this.e;
-        if (ae7Var2 == null) {
-            sb = "null";
+        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.z0;
+        tz5 i = tL_photoStrippedSize != null ? tz5.i(tL_photoStrippedSize, photo) : null;
+        tz5 i2 = tz5.i(photoSize, photo);
+        ImageReceiver imageReceiver = this.d0;
+        imageReceiver.R = i2;
+        s1a s1aVar = this.a;
+        if (z) {
+            imageReceiver.X(null, null, tz5.i(photoSize, photo), null, i, "b1", null, photoSize.size, null, s1aVar.b, 1);
         } else {
-            String str = ae7Var2.b ? "v" : ae7Var2.c ? "a" : "p";
-            if (ae7Var2.e != null) {
-                StringBuilder l = y50.l(str, ":local:");
-                l.append(this.e.e);
-                sb = l.toString();
-            } else {
-                long j = 0;
-                if (ae7Var2.b()) {
-                    ae7 ae7Var3 = this.e;
-                    TLRPC.Document document2 = ae7Var3.h;
-                    if (document2 != null) {
-                        j = document2.id;
-                    } else {
-                        TLRPC.Photo photo2 = ae7Var3.g;
-                        if (photo2 != null) {
-                            j = photo2.id;
-                        }
-                    }
-                }
-                StringBuilder l2 = y50.l(str, ":");
-                l2.append((int) this.e.a);
-                l2.append(":");
-                l2.append(j);
-                sb = l2.toString();
-            }
+            imageReceiver.X(null, null, null, null, i, "b1", null, photoSize.size, null, s1aVar.b, 1);
         }
-        sb2.append(sb);
-        sb2.append("@");
-        sb2.append(o);
-        if (sb2.toString().equals(null)) {
-            return;
-        }
-        this.e.getClass();
-        ae7 ae7Var4 = this.e;
-        boolean z = ae7Var4.b;
-        String str2 = ae7Var4.e;
-        if (!z) {
-            if (str2 != null) {
-                imageReceiver.n0(ae7Var4.l, ae7Var4.m, true);
-                imageReceiver.c0(xz5.g(this.e.e), o, null, null, null, 0);
-                return;
-            } else {
-                if (!ae7Var4.b() || (photo = this.e.g) == null) {
-                    imageReceiver.f0(null);
-                    return;
-                }
-                TLRPC.PhotoSize y = ok4.y(photo.sizes, cn.b1(false), false, null, false);
-                TLRPC.PhotoSize y2 = ok4.y(this.e.g.sizes, 100, false, null, false);
-                imageReceiver.n0(0, 0, false);
-                imageReceiver.Y(xz5.i(y, this.e.g), o, xz5.i(y2, this.e.g), o, null, 0L, null, this.e.g, 0);
-                return;
-            }
-        }
-        if (str2 != null) {
-            imageReceiver.n0(0, 0, false);
-            imageReceiver.X(xz5.o(this.e.e), "g", null, o, null, o, null, 0L, null, null, 0);
-            return;
-        }
-        if (!ae7Var4.b() || (document = this.e.h) == null) {
-            imageReceiver.f0(null);
-            return;
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList = document.thumbs;
-        int b1 = cn.b1(false);
-        if (arrayList == null) {
-            photoSize = null;
-        } else {
-            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            photoSize = null;
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                TLRPC.PhotoSize photoSize3 = arrayList.get(i3);
-                if (!(photoSize3 instanceof TLRPC.TL_photoStrippedSize) && !(photoSize3 instanceof TLRPC.TL_photoPathSize) && (abs = Math.abs(Math.max(photoSize3.w, photoSize3.h) - b1)) < i2) {
-                    photoSize = photoSize3;
-                    i2 = abs;
-                }
-            }
-        }
-        ArrayList<TLRPC.PhotoSize> arrayList2 = this.e.h.thumbs;
-        if (arrayList2 != null) {
-            int i4 = 0;
-            while (true) {
-                if (i4 >= arrayList2.size()) {
-                    break;
-                }
-                if (arrayList2.get(i4) instanceof TLRPC.TL_photoStrippedSize) {
-                    photoSize2 = arrayList2.get(i4);
-                    break;
-                }
-                i4++;
-            }
-        }
-        imageReceiver.n0(0, 0, false);
-        imageReceiver.X(xz5.b(this.e.h), "g", xz5.c(photoSize, this.e.h), o, xz5.c(photoSize2, this.e.h), o, null, 0L, null, this.e.h, 0);
     }
 
-    public final boolean b() {
-        ImageReceiver imageReceiver;
-        Bitmap m;
-        if (c() && (m = (imageReceiver = this.a).m()) != null && !m.isRecycled()) {
-            ImageReceiver imageReceiver2 = this.b;
-            if ((imageReceiver2.m() == null || imageReceiver.l() == null) && (m != this.c || imageReceiver2.m() == null)) {
-                this.c = m;
-                imageReceiver2.e0(Utilities.D(m, false));
-                ColorMatrixColorFilter colorMatrixColorFilter = f;
-                if (colorMatrixColorFilter == null) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    cn.p2(colorMatrix, 0.9f);
-                    cn.i(colorMatrix, 0.6f);
-                    ColorMatrixColorFilter colorMatrixColorFilter2 = new ColorMatrixColorFilter(colorMatrix);
-                    f = colorMatrixColorFilter2;
-                    colorMatrixColorFilter = colorMatrixColorFilter2;
-                }
-                imageReceiver2.r1 = colorMatrixColorFilter;
-            }
-            if (imageReceiver2.m() != null) {
-                return true;
+    @Override // a1a
+    public final boolean m0() {
+        TLRPC.PhotoSize photoSize = this.y0;
+        if (photoSize != null) {
+            s1a s1aVar = this.a;
+            mk4.I(s1aVar.a);
+            File M = mk4.M(photoSize, null, true, true);
+            mk4.I(s1aVar.a);
+            File M2 = mk4.M(photoSize, null, false, true);
+            if (!M.exists() && (M2 == null || !M2.exists())) {
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
-    public final boolean c() {
-        ae7 ae7Var = this.e;
-        if (ae7Var != null) {
-            return ae7Var.e != null || ae7Var.b();
-        }
-        return false;
+    @Override // a1a
+    public final TL_iv.PageBlock o0() {
+        return this.w0;
     }
 
-    public final boolean d() {
-        ae7 ae7Var = this.e;
-        if (ae7Var == null || ae7Var.b || ae7Var.b()) {
-            return false;
-        }
-        int i = this.e.l;
-        return i == 90 || i == 270;
+    @Override // a1a
+    public final String p0() {
+        return mk4.t(null, this.y0);
+    }
+
+    @Override // a1a
+    public final boolean s0() {
+        TL_iv.pageBlockPhoto pageblockphoto = this.w0;
+        return pageblockphoto != null && pageblockphoto.spoiler;
     }
 }

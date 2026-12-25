@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cb0 extends d43 {
+public final class cb0 extends b43 {
     public final List a;
     public final String b;
 
@@ -17,10 +17,10 @@ public final class cb0 extends d43 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof d43)) {
+        if (!(obj instanceof b43)) {
             return false;
         }
-        cb0 cb0Var = (cb0) ((d43) obj);
+        cb0 cb0Var = (cb0) ((b43) obj);
         if (!this.a.equals(cb0Var.a)) {
             return false;
         }

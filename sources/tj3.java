@@ -1,94 +1,38 @@
 // default package
 
-import android.opengl.EGLDisplay;
-import java.util.ArrayList;
-import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tj3 implements z0d {
+public final /* synthetic */ class tj3 implements nzc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ak3 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ tj3(ak3 ak3Var, byte b) {
+    public /* synthetic */ tj3(Object obj, byte b) {
         this.a = b;
-        this.b = ak3Var;
+        this.b = obj;
     }
 
-    @Override // z0d
+    @Override // nzc
     public final void run() {
         byte b = this.a;
-        ak3 ak3Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                sq4 sq4Var = ak3Var.k;
-                qs9 qs9Var = ak3Var.v;
-                String str = ayc.a;
-                boolean z = qs9Var.j == 0;
-                rcc[] rccVarArr = qs9Var.i;
-                long j = z ? -9223372036854775807L : rccVarArr[0].b;
-                ConcurrentLinkedQueue concurrentLinkedQueue = sq4Var.k;
-                sq4Var.A = j;
-                for (int i = 0; i < concurrentLinkedQueue.size(); i++) {
-                    sq4Var.u.Z(((rcc) concurrentLinkedQueue.remove()).a);
-                }
-                if (qs9Var.j != 0) {
-                    rcc rccVar = rccVarArr[0];
-                    qs9Var.c.H0(rccVar.a, rccVar.b);
-                    if (qs9Var.j > 1) {
-                        rcc rccVar2 = rccVarArr[1];
-                        qs9Var.c.H0(rccVar2.a, rccVar2.b);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                ((CountDownLatch) obj).countDown();
+                break;
             case 1:
-                ak3Var.c();
-                return;
+                rlc rlcVar = ((s3c) obj).d;
+                rlcVar.getClass();
+                rlcVar.u();
+                pe3.c();
+                break;
             case 2:
-                EGLDisplay eGLDisplay = ak3Var.e;
-                n95 n95Var = ak3Var.c;
-                boolean z2 = ak3Var.d;
-                ArrayList arrayList = ak3Var.l;
-                try {
-                    try {
-                        ak3Var.f.c();
-                        qs9 qs9Var2 = ak3Var.v;
-                        if (qs9Var2 != null) {
-                            qs9Var2.release();
-                        }
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            ((t95) arrayList.get(i2)).release();
-                        }
-                        ak3Var.k.release();
-                    } catch (Exception e) {
-                        j3e.e("DefaultFrameProcessor", "Error releasing shader program", e);
-                    }
-                    if (z2) {
-                        try {
-                            n95Var.N(eGLDisplay);
-                            return;
-                        } catch (w95 e2) {
-                            j3e.e("DefaultFrameProcessor", "Error releasing GL objects", e2);
-                            return;
-                        }
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (z2) {
-                        try {
-                            n95Var.N(eGLDisplay);
-                        } catch (w95 e3) {
-                            j3e.e("DefaultFrameProcessor", "Error releasing GL objects", e3);
-                        }
-                    }
-                    throw th;
-                }
+                ((rlc) obj).J();
+                break;
             default:
-                int i3 = ak3.z;
-                ak3Var.c();
-                return;
+                ((qv2) obj).e();
+                break;
         }
     }
 }

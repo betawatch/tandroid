@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ut extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -28,11 +28,11 @@ public final class ut extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    ok4.N.b(new gwc((byte) 17, ok4.I(i), p));
+                    mk4.N.b(new xuc((byte) 17, mk4.I(i), p));
                 }
                 break;
             case 1:
-                ol6.h(intent);
+                ml6.h(intent);
                 break;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -42,22 +42,22 @@ public final class ut extends BroadcastReceiver {
                 break;
             case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
-                    if (g41.a) {
-                        tk4.b("screen off");
+                    if (e41.a) {
+                        rk4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(hwc.w0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(yuc.w0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
-                    if (g41.a) {
-                        tk4.b("screen on");
+                    if (e41.a) {
+                        rk4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(hwc.w0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(yuc.w0).setAppPaused(false, true);
                     a.w = true;
                 }
-                j38.e().k(j38.T4, new Object[0]);
+                v28.e().k(v28.T4, new Object[0]);
                 break;
             default:
-                Utilities.d.b(new hz6((byte) 27));
+                Utilities.d.b(new sy6((byte) 27));
                 break;
         }
     }

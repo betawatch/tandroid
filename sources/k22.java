@@ -1,65 +1,39 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class k22 implements ao0 {
-    public final ao0 a;
-    public final boolean b;
+public final class k22 {
+    public static final k22 a;
+    public static final k22 b;
+    public static final k22 c;
+    public static final k22 d;
+    public static final k22 e;
+    public static final k22 f;
+    public static final /* synthetic */ k22[] h;
 
-    public k22(ao0 ao0Var, boolean z) {
-        this.a = ao0Var;
-        this.b = z;
+    static {
+        k22 k22Var = new k22("VOICE", 0);
+        a = k22Var;
+        k22 k22Var2 = new k22("VIDEO", 1);
+        b = k22Var2;
+        k22 k22Var3 = new k22("STICKER", 2);
+        c = k22Var3;
+        k22 k22Var4 = new k22("KEYBOARD", 3);
+        d = k22Var4;
+        k22 k22Var5 = new k22("SMILE", 4);
+        e = k22Var5;
+        k22 k22Var6 = new k22("GIF", 5);
+        f = k22Var6;
+        h = new k22[]{k22Var, k22Var2, k22Var3, k22Var4, k22Var5, k22Var6};
     }
 
-    @Override // ao0
-    public final int B1() {
-        return this.a.B1();
+    public static k22 valueOf(String str) {
+        return (k22) Enum.valueOf(k22.class, str);
     }
 
-    @Override // ao0
-    public final int F0() {
-        return this.a.F0();
-    }
-
-    @Override // ao0
-    public final float J0() {
-        return -1.0f;
-    }
-
-    @Override // ao0
-    public final float K0() {
-        return -1.0f;
-    }
-
-    @Override // ao0
-    public final int i() {
-        int i = this.a.i();
-        float f = ChatActivityEnterView.s9;
-        if (f <= 0.0f) {
-            return i;
-        }
-        return or2.f(Math.min(1.0f, f), i, this.b ? -394624370 : -253104912);
-    }
-
-    @Override // ao0
-    public final int k0() {
-        return this.a.k0();
-    }
-
-    @Override // ao0
-    public final float l1() {
-        return this.a.l1();
-    }
-
-    @Override // ao0
-    public final int m1() {
-        return this.a.m1();
-    }
-
-    @Override // ao0
-    public final int y0() {
-        return this.a.y0();
+    public static k22[] values() {
+        return (k22[]) h.clone();
     }
 }

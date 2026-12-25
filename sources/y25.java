@@ -1,29 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class y25 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cp0 b;
+public final class y25 extends f35 {
+    public final /* synthetic */ g35 y;
 
-    public /* synthetic */ y25(cp0 cp0Var, byte b) {
-        this.a = b;
-        this.b = cp0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y25(g35 g35Var) {
+        super(g35Var);
+        this.y = g35Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cp0 cp0Var = this.b;
-        switch (b) {
-            case 0:
-                ((i35) cp0Var.c).invalidate();
-                break;
-            default:
-                ((i35) cp0Var.c).invalidate();
-                break;
+    @Override // f35
+    public final void F(boolean z) {
+        g35 g35Var = this.y;
+        t7 t7Var = g35Var.K;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
+        g35Var.s.e(z, true);
+    }
+
+    @Override // zn9
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        plb plbVar = this.y.s;
+        if (isEmpty) {
+            plbVar.setStickerType(11);
+            plbVar.d.setText(uo6.M0(2131745322, null));
+        } else {
+            plbVar.setStickerType(1);
+            plbVar.d.setText(uo6.a0(null, null, 2131747735, this.f));
         }
     }
 }

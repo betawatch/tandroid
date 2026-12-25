@@ -1,28 +1,65 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kfa extends lp9 {
+public final /* synthetic */ class kfa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ np3 b;
+    public final /* synthetic */ qfa b;
 
-    public /* synthetic */ kfa(np3 np3Var, byte b) {
+    public /* synthetic */ kfa(qfa qfaVar, byte b) {
         this.a = b;
-        this.b = np3Var;
+        this.b = qfaVar;
     }
 
-    @Override // lp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        np3 np3Var = this.b;
+        qfa qfaVar = this.b;
         switch (b) {
             case 0:
-                np3Var.T();
+                kfa kfaVar = qfaVar.e0;
+                if (qfaVar.x != null) {
+                    qfaVar.f0 = r1.S() / qfaVar.x.U();
+                    pfa pfaVar = qfaVar.R;
+                    if (pfaVar != null) {
+                        pfaVar.Zc = (qfaVar.x.U() - qfaVar.x.S()) / 1000;
+                        qfaVar.R.n4();
+                        gga seekBarWaveform = qfaVar.R.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = qfaVar.f0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            dg2 dg2Var = seekBarWaveform.n;
+                            if (dg2Var != null) {
+                                dg2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (qfaVar.x.c0()) {
+                        cn.r(kfaVar);
+                        cn.h3(kfaVar, 16L);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                qfaVar.c();
+                break;
+            case 2:
+                qfaVar.b();
                 break;
             default:
-                np3Var.T();
+                if (qfaVar.d == null) {
+                    cn.g3(new kfa(qfaVar, (byte) 2));
+                    dg2 dg2Var2 = qfaVar.S;
+                    if (dg2Var2 != null) {
+                        dg2Var2.setVisibility(0);
+                        qfaVar.S.invalidate();
+                    }
+                }
+                MediaController.x().D0();
                 break;
         }
     }

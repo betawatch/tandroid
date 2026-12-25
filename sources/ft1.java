@@ -1,46 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
+import android.app.Activity;
+import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ft1 extends AnimatorListenerAdapter {
-    public int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ yx1 d;
+public final class ft1 extends m54 {
+    public final /* synthetic */ wx1 P1;
 
-    public ft1(yx1 yx1Var, boolean z, Runnable runnable) {
-        this.d = yx1Var;
-        this.b = z;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ft1(wx1 wx1Var, e eVar, Activity activity, z6c z6cVar, ArrayList arrayList) {
+        super(eVar, activity, z6cVar, arrayList);
+        this.P1 = wx1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        yx1 yx1Var = this.d;
-        yx1Var.k6 = true;
-        ((e) yx1Var).fragmentBeginToShow = true;
-        yx1Var.Da = null;
-        if (this.b) {
-            yx1Var.Sa = false;
-        }
-        aVar = ((e) yx1Var).actionBar;
-        aVar.invalidate();
-        yx1Var.q1.invalidate();
-        cn.h3(new zq1(this, (byte) 6), 32L);
-        this.c.run();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = j38.f(i).p(null, this.a, true);
+    @Override // m54, h01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        wx1 wx1Var = this.P1;
+        wx1Var.getClass();
+        wx1Var.E6(false, true, 0.0f);
     }
 }

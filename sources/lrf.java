@@ -1,40 +1,60 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public abstract class lrf {
-    public static y4d a(View view, a5d a5dVar) {
-        y4d y4dVar = a5dVar.b;
-        if (y4dVar != null) {
-            return y4dVar;
-        }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            wo6.j("Cannot add OnPostDrawListener to root view");
-            return null;
-        }
-        if (!(rootView instanceof ViewGroup)) {
-            return null;
-        }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        y4d y4dVar2 = (y4d) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (y4dVar2 == null) {
-            dd ddVar = new dd(viewGroup.getContext());
-            y4d y4dVar3 = new y4d(ddVar);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, y4dVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(ddVar, new FrameLayout.LayoutParams(1, 1, 17));
-            } else {
-                viewGroup.addView(ddVar, new ViewGroup.LayoutParams(1, 1));
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-            y4dVar2 = y4dVar3;
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String n = jz6.n(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(n), (Throwable) e);
+                    j = y50.j("<", n, " threw ", e.getClass().getName(), ">");
+                }
+            }
+            objArr[i2] = j;
+            i2++;
         }
-        a5dVar.b = y4dVar2;
-        return y4dVar2;
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 }

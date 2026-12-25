@@ -1,45 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sh2 extends yg0 {
-    Path K;
-    public final /* synthetic */ y8b L;
-    public final /* synthetic */ th2 M;
+public final /* synthetic */ class sh2 implements we, op7, ks7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bi2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sh2(th2 th2Var, Context context, y8b y8bVar) {
-        super(context);
-        this.M = th2Var;
-        this.L = y8bVar;
-        this.K = new Path();
+    public /* synthetic */ sh2(bi2 bi2Var, byte b) {
+        this.a = b;
+        this.b = bi2Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.M.h) {
-            this.K.rewind();
-            RectF rectF = cn.P;
-            ImageReceiver imageReceiver = this.a;
-            rectF.set(imageReceiver.O0, imageReceiver.P0, imageReceiver.v(), this.a.w());
-            this.K.addRoundRect(rectF, cn.M(2.0f), cn.M(2.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.K);
-            int p = or2.p(-1, 82);
-            y8b y8bVar = this.L;
-            y8bVar.h(p);
-            ImageReceiver imageReceiver2 = this.a;
-            y8bVar.setBounds((int) imageReceiver2.O0, (int) imageReceiver2.P0, (int) imageReceiver2.v(), (int) this.a.w());
-            y8bVar.draw(canvas);
-            invalidate();
-            canvas.restore();
+    @Override // op7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        bi2 bi2Var = this.b;
+        switch (b) {
+            case 2:
+                bi2Var.y0(false);
+                return true;
+            case 3:
+                bi2Var.y0(false);
+                return true;
+            default:
+                return bi2Var.v0(tL_error);
+        }
+    }
+
+    @Override // ks7
+    public final void run(long j) {
+        this.b.t0(j);
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        byte b2 = 0;
+        bi2 bi2Var = this.b;
+        switch (b) {
+            case 0:
+                bi2Var.w0(true);
+                break;
+            case 1:
+                bi2 bi2Var2 = this.b;
+                bi2Var2.y0(true);
+                uh2 uh2Var = new uh2(bi2Var2, b2);
+                if (!bi2Var2.O && !bi2Var2.P) {
+                    bi2Var2.getMessagesController().k(bi2Var2.x.id, bi2Var2.w, bi2Var2.c1, bi2Var2, true, uh2Var, new sh2(bi2Var2, (byte) 3));
+                    break;
+                } else {
+                    bi2Var2.getMessagesController().j5(bi2Var2.x.id, bi2Var2.w, bi2Var2.O ? bi2Var2.Q : bi2.l0(false), bi2Var2.W, false, bi2Var2, bi2Var2.d1, bi2Var2.O, bi2Var2.c1, uh2Var, new sh2(bi2Var2, (byte) 2));
+                    break;
+                }
+            case 2:
+            case 3:
+            default:
+                bi2Var.getClass();
+                bi2Var.presentFragment(new lrc(6, null));
+                break;
+            case 4:
+                bi2Var.finishFragment();
+                break;
+            case 5:
+                bi2Var.getClass();
+                TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+                jb2 jb2Var = new jb2(bi2Var, twoStepVerificationActivity, (byte) 5);
+                twoStepVerificationActivity.c0 = (byte) 0;
+                twoStepVerificationActivity.e0 = jb2Var;
+                bi2Var.presentFragment(twoStepVerificationActivity);
+                break;
         }
     }
 }

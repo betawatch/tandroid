@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n30 implements o7, ko9 {
+public final /* synthetic */ class n30 implements o7, kn9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ a50 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class n30 implements o7, ko9 {
         this.b = a50Var;
     }
 
-    @Override // ko9
+    @Override // kn9
     public final boolean d(int i, View view) {
         if (!(view instanceof b50)) {
             return false;
@@ -45,27 +45,27 @@ public final /* synthetic */ class n30 implements o7, ko9 {
                 break;
             case 1:
                 if (i == 1 || i == 2) {
-                    boolean z = yxa.K0;
-                    if ((z && i == 1) || (yxa.J0 && i == 2)) {
+                    boolean z = xwa.K0;
+                    if ((z && i == 1) || (xwa.J0 && i == 2)) {
                         MediaController.x().j0(0);
                     } else {
                         MediaController.x().j0(i);
                     }
                     a50Var.s1.f();
-                    if (z != yxa.K0) {
+                    if (z != xwa.K0) {
                         a50Var.q1.I0();
                         a50Var.I0(false);
                     }
                 } else if (i == 4) {
-                    if (yxa.O0 == 1) {
-                        yxa.F(0);
+                    if (xwa.O0 == 1) {
+                        xwa.F(0);
                     } else {
-                        yxa.F(1);
+                        xwa.F(1);
                     }
-                } else if (yxa.O0 == 2) {
-                    yxa.F(0);
+                } else if (xwa.O0 == 2) {
+                    xwa.F(0);
                 } else {
-                    yxa.F(2);
+                    xwa.F(2);
                 }
                 a50Var.T0();
                 break;

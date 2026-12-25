@@ -1,99 +1,33 @@
 // default package
 
-import java.math.RoundingMode;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class fhf {
-    public static long a(long j, long j2) {
-        long j3 = j + j2;
-        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
-            return j3;
-        }
-        throw new ArithmeticException(yz6.p(j19.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static long b(long j, long j2, RoundingMode roundingMode) {
-        roundingMode.getClass();
-        long j3 = j / j2;
-        long j4 = j - (j2 * j3);
-        if (j4 == 0) {
-            return j3;
-        }
-        int i = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (jv6.a[roundingMode.ordinal()]) {
-            case 1:
-                ohf.b(j4 == 0);
-                return j3;
-            case 2:
-                return j3;
-            case 3:
-                if (i >= 0) {
-                    return j3;
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((mlc) obj).a.g.t;
+            if (lt7.m(str2)) {
+                return "video/mp4";
+            }
+            if (lt7.i(str2)) {
+                z = true;
+            } else if (lt7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
                 }
-                return j3 + i;
-            case 4:
-                return j3 + i;
-            case 5:
-                if (i <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            case 6:
-            case 7:
-            case 8:
-                long abs = Math.abs(j4);
-                long abs2 = abs - (Math.abs(j2) - abs);
-                if (abs2 == 0) {
-                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
-                        return j3;
-                    }
-                } else if (abs2 <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            default:
-                ff5.i();
-                return 0L;
-        }
-    }
-
-    public static long c(long j, long j2) {
-        ohf.a(j, "a");
-        ohf.a(j2, "b");
-        if (j == 0) {
-            return j2;
-        }
-        if (j2 == 0) {
-            return j;
-        }
-        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
-        long j3 = j >> numberOfTrailingZeros;
-        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
-        long j4 = j2 >> numberOfTrailingZeros2;
-        while (j3 != j4) {
-            long j5 = j3 - j4;
-            long j6 = (j5 >> 63) & j5;
-            long j7 = (j5 - j6) - j6;
-            j4 += j6;
-            j3 = j7 >> Long.numberOfTrailingZeros(j7);
-        }
-        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
-    }
-
-    public static long d(long j, long j2) {
-        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
-        if (numberOfLeadingZeros > 65) {
-            return j * j2;
-        }
-        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
-        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
-            long j4 = j * j2;
-            if (j == 0 || j4 / j == j2) {
-                return j4;
             }
         }
-        return j3;
+        return z ? "audio/mp4" : str != null ? str : "application/mp4";
     }
 }

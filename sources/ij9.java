@@ -1,84 +1,80 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ij9 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
+public final class ij9 {
+    public final long a;
+    public final long b;
+    public final String c;
     public int d;
-    public boolean e;
-    public final io f;
 
-    public ij9(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = j38.d4;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(cn.M(1.0f));
-        this.f = new io(view, 0L, 350L, m93.h);
-        float O = cn.O(4.66f);
-        float O2 = cn.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
+    public ij9(long j, long j2, String str) {
+        this.c = str == null ? "" : str;
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float e = this.f.e(this.e);
-        float O = cn.O(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(cn.V1(-1.0f, 1.0f, e), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(cn.V1(-1.0f, 1.0f, e), 1.0f);
-        canvas.drawPath(this.c, paint);
-        canvas.restore();
-        canvas.restore();
+    public final ij9 a(ij9 ij9Var, String str) {
+        ij9 ij9Var2;
+        long j;
+        String c = tpf.c(str, this.c);
+        if (ij9Var == null) {
+            return null;
+        }
+        long j2 = ij9Var.b;
+        if (!c.equals(tpf.c(str, ij9Var.c))) {
+            return null;
+        }
+        long j3 = this.b;
+        if (j3 != -1) {
+            j = j2;
+            long j4 = this.a;
+            ij9Var2 = null;
+            if (j4 + j3 == ij9Var.a) {
+                return new ij9(j4, j != -1 ? j3 + j : -1L, c);
+            }
+        } else {
+            ij9Var2 = null;
+            j = j2;
+        }
+        if (j != -1) {
+            long j5 = ij9Var.a;
+            if (j5 + j == this.a) {
+                return new ij9(j5, j3 != -1 ? j + j3 : -1L, c);
+            }
+        }
+        return ij9Var2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ij9.class == obj.getClass()) {
+            ij9 ij9Var = (ij9) obj;
+            if (this.a == ij9Var.a && this.b == ij9Var.b && this.c.equals(ij9Var.c)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
+    public final int hashCode() {
+        int i = this.d;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
+        this.d = hashCode;
+        return hashCode;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
+        sb.append(this.c);
+        sb.append(", start=");
+        sb.append(this.a);
+        sb.append(", length=");
+        return jz6.q(sb, this.b, ")");
     }
 }

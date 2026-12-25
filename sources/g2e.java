@@ -1,47 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class g2e extends c4 {
-    public static final Parcelable.Creator<g2e> CREATOR = new d2e((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+public abstract class g2e extends i0e implements Set {
+    public transient l1e f;
 
-    public g2e(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-    }
-
+    @Override // java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this || obj == this) {
             return true;
         }
-        if (!(obj instanceof g2e)) {
-            return false;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
         }
-        g2e g2eVar = (g2e) obj;
-        return this.a == g2eVar.a && this.b == g2eVar.b && this.c == g2eVar.c;
+        return false;
     }
 
+    @Override // java.util.Collection, java.util.Set
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        umf.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        umf.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        umf.s(parcel, r);
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

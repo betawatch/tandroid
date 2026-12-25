@@ -1,99 +1,48 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class oz6 {
-    public static final oz6 j = new oz6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final oz6 k = new oz6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final oz6 l = new oz6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final oz6 m = new oz6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final double h;
-    public final double i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class oz6 implements qza {
+    public final /* synthetic */ qz6 a;
 
-    public oz6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
-        this.a = d5;
-        this.b = d6;
-        this.c = d7;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = d8;
-        this.i = d9;
+    public oz6(qz6 qz6Var) {
+        this.a = qz6Var;
     }
 
-    public static oz6 a(ByteBuffer byteBuffer) {
-        double d = qef.d(byteBuffer);
-        double d2 = qef.d(byteBuffer);
-        double c = qef.c(byteBuffer);
-        return new oz6(d, d2, qef.d(byteBuffer), qef.d(byteBuffer), c, qef.c(byteBuffer), qef.c(byteBuffer), qef.d(byteBuffer), qef.d(byteBuffer));
+    @Override // qza
+    public final void c0() {
+        this.a.m0();
     }
 
-    public final void b(ByteBuffer byteBuffer) {
-        uef.b(byteBuffer, this.d);
-        uef.b(byteBuffer, this.e);
-        uef.a(byteBuffer, this.a);
-        uef.b(byteBuffer, this.f);
-        uef.b(byteBuffer, this.g);
-        uef.a(byteBuffer, this.b);
-        uef.b(byteBuffer, this.h);
-        uef.b(byteBuffer, this.i);
-        uef.a(byteBuffer, this.c);
+    @Override // qza
+    public final un9 d() {
+        return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || oz6.class != obj.getClass()) {
-            return false;
-        }
-        oz6 oz6Var = (oz6) obj;
-        return Double.compare(oz6Var.d, this.d) == 0 && Double.compare(oz6Var.e, this.e) == 0 && Double.compare(oz6Var.f, this.f) == 0 && Double.compare(oz6Var.g, this.g) == 0 && Double.compare(oz6Var.h, this.h) == 0 && Double.compare(oz6Var.i, this.i) == 0 && Double.compare(oz6Var.a, this.a) == 0 && Double.compare(oz6Var.b, this.b) == 0 && Double.compare(oz6Var.c, this.c) == 0;
+    @Override // qza
+    public final TLRPC.Chat e() {
+        return null;
     }
 
-    public final int hashCode() {
-        long doubleToLongBits = Double.doubleToLongBits(this.a);
-        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
-        int i = (((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)));
-        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
-        int i2 = (i * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)));
-        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
-        int i3 = (i2 * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)));
-        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
-        int i4 = (i3 * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)));
-        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
-        int i5 = (i4 * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)));
-        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
-        int i6 = (i5 * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)));
-        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
-        int i7 = (i6 * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)));
-        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
-        return (i7 * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    @Override // qza
+    public final boolean e0() {
+        return false;
     }
 
-    public final String toString() {
-        if (equals(j)) {
-            return "Rotate 0°";
-        }
-        if (equals(k)) {
-            return "Rotate 90°";
-        }
-        if (equals(l)) {
-            return "Rotate 180°";
-        }
-        if (equals(m)) {
-            return "Rotate 270°";
-        }
-        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
+    @Override // qza
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // qza
+    public final boolean x() {
+        return true;
+    }
+
+    @Override // qza
+    public final void N() {
     }
 }

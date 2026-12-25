@@ -1,25 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class uo2 {
-    public final String a;
-    public final String b;
+public class uo2 extends SpannableString {
+    public static final /* synthetic */ int b = 0;
+    public volatile boolean a;
 
-    public uo2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public uo2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof uo2)) {
-            return false;
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
+    }
+
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanEnd(Object obj) {
+        if (this.a) {
+            return super.getSpanEnd(obj);
         }
-        uo2 uo2Var = (uo2) obj;
-        return this.a.equals(uo2Var.a) && this.b.equals(uo2Var.b);
+        return -1;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanFlags(Object obj) {
+        if (this.a) {
+            return super.getSpanFlags(obj);
+        }
+        return 0;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanStart(Object obj) {
+        if (this.a) {
+            return super.getSpanStart(obj);
+        }
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public Object[] getSpans(int i, int i2, Class cls) {
+        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
     }
 }

@@ -3,23 +3,23 @@ package com.google.android.recaptcha.internal;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class zzbo {
-    public nu2 zza;
-    private final mf6 zzb;
+    public lu2 zza;
+    private final jf6 zzb;
     private zzbp zzc;
-    private final mf6 zzd;
+    private final jf6 zzd;
     private long zze;
-    private final ux7 zzf;
+    private final gx7 zzf;
     private boolean zzg;
 
     public zzbo(long j) {
         int i = zzby.zza;
-        this.zzb = ngf.b(zzbk.zza);
+        this.zzb = hff.b(zzbk.zza);
         this.zzc = zzbp.zza;
-        this.zzd = ngf.b(zzbl.zza);
-        this.zzf = new wx7();
+        this.zzd = hff.b(zzbl.zza);
+        this.zzf = new ix7();
     }
 
     public static final /* synthetic */ zzcr zzb(zzbo zzboVar) {
@@ -32,11 +32,11 @@ public final class zzbo {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzl(x13 x13Var) {
+    public final Object zzl(v13 v13Var) {
         zzbc zzbcVar;
         int i;
-        if (x13Var instanceof zzbc) {
-            zzbcVar = (zzbc) x13Var;
+        if (v13Var instanceof zzbc) {
+            zzbcVar = (zzbc) v13Var;
             int i2 = zzbcVar.zzc;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzbcVar.zzc = i2 - TLObject.FLAG_31;
@@ -44,21 +44,21 @@ public final class zzbo {
                 i = zzbcVar.zzc;
                 if (i == 0) {
                     if (i == 1) {
-                        jmf.b(obj);
+                        blf.b(obj);
                         return obj;
                     }
-                    w5c.h("call to 'resume' before 'invoke' with coroutine");
+                    qac.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                jmf.b(obj);
-                gk3 zza = zzdf.zza(((StandardIntegrityManager) this.zzd.getValue()).prepareIntegrityToken(StandardIntegrityManager.PrepareIntegrityTokenRequest.builder().setCloudProjectNumber(this.zze).build()));
+                blf.b(obj);
+                ek3 zza = zzdf.zza(((StandardIntegrityManager) this.zzd.getValue()).prepareIntegrityToken(StandardIntegrityManager.PrepareIntegrityTokenRequest.builder().setCloudProjectNumber(this.zze).build()));
                 zzbcVar.zzc = 1;
                 Object await = zza.await(zzbcVar);
-                t23 t23Var = t23.a;
-                return await == t23Var ? t23Var : await;
+                r23 r23Var = r23.a;
+                return await == r23Var ? r23Var : await;
             }
         }
-        zzbcVar = new zzbc(this, x13Var);
+        zzbcVar = new zzbc(this, v13Var);
         Object obj2 = zzbcVar.zza;
         i = zzbcVar.zzc;
         if (i == 0) {
@@ -83,61 +83,61 @@ public final class zzbo {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzm(String str, x13 x13Var) {
+    public final Object zzm(String str, v13 v13Var) {
         zzbg zzbgVar;
         int i;
-        if (x13Var instanceof zzbg) {
-            zzbgVar = (zzbg) x13Var;
+        if (v13Var instanceof zzbg) {
+            zzbgVar = (zzbg) v13Var;
             int i2 = zzbgVar.zzc;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzbgVar.zzc = i2 - TLObject.FLAG_31;
                 Object obj = zzbgVar.zza;
                 i = zzbgVar.zzc;
-                t23 t23Var = t23.a;
+                r23 r23Var = r23.a;
                 if (i != 0) {
-                    jmf.b(obj);
-                    nu2 zzf = zzf();
+                    blf.b(obj);
+                    lu2 zzf = zzf();
                     zzbgVar.zzd = str;
                     zzbgVar.zzc = 1;
-                    obj = ((ou2) zzf).h(zzbgVar);
+                    obj = ((mu2) zzf).h(zzbgVar);
                 } else {
                     if (i != 1) {
                         if (i == 2) {
-                            jmf.b(obj);
+                            blf.b(obj);
                             return ((StandardIntegrityManager.StandardIntegrityToken) obj).token();
                         }
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
+                        qac.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     str = zzbgVar.zzd;
-                    jmf.b(obj);
+                    blf.b(obj);
                 }
-                gk3 zza = zzdf.zza(((StandardIntegrityManager.StandardIntegrityTokenProvider) obj).request(StandardIntegrityManager.StandardIntegrityTokenRequest.builder().setRequestHash(str).build()));
+                ek3 zza = zzdf.zza(((StandardIntegrityManager.StandardIntegrityTokenProvider) obj).request(StandardIntegrityManager.StandardIntegrityTokenRequest.builder().setRequestHash(str).build()));
                 zzbgVar.zzd = null;
                 zzbgVar.zzc = 2;
                 obj = zza.await(zzbgVar);
             }
         }
-        zzbgVar = new zzbg(this, x13Var);
+        zzbgVar = new zzbg(this, v13Var);
         Object obj2 = zzbgVar.zza;
         i = zzbgVar.zzc;
-        t23 t23Var2 = t23.a;
+        r23 r23Var2 = r23.a;
         if (i != 0) {
         }
-        gk3 zza2 = zzdf.zza(((StandardIntegrityManager.StandardIntegrityTokenProvider) obj2).request(StandardIntegrityManager.StandardIntegrityTokenRequest.builder().setRequestHash(str).build()));
+        ek3 zza2 = zzdf.zza(((StandardIntegrityManager.StandardIntegrityTokenProvider) obj2).request(StandardIntegrityManager.StandardIntegrityTokenRequest.builder().setRequestHash(str).build()));
         zzbgVar.zzd = null;
         zzbgVar.zzc = 2;
         obj2 = zza2.await(zzbgVar);
     }
 
-    public final Object zze(x13 x13Var) {
+    public final Object zze(v13 v13Var) {
         return new zzhg(new zzbn(this, null));
     }
 
-    public final nu2 zzf() {
-        nu2 nu2Var = this.zza;
-        if (nu2Var != null) {
-            return nu2Var;
+    public final lu2 zzf() {
+        lu2 lu2Var = this.zza;
+        if (lu2Var != null) {
+            return lu2Var;
         }
         return null;
     }

@@ -1,258 +1,457 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.text.TextUtils;
 import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getStickers;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i94 implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j94 b;
+public final class i94 extends tn9 {
+    public boolean H;
+    public int P;
+    public int Q;
+    public String R;
+    public final /* synthetic */ n94 U;
+    public final i84 c;
+    public long d;
+    public TLRPC.StickerSet e;
+    public ArrayList f;
+    public final Context h;
+    public int y;
+    public final SparseArray n = new SparseArray();
+    public final SparseArray r = new SparseArray();
+    public final SparseArray s = new SparseArray();
+    public final SparseIntArray w = new SparseIntArray();
+    public final SparseArray x = new SparseArray();
+    public ArrayList I = new ArrayList();
+    public HashMap J = new HashMap();
+    public HashMap K = new HashMap();
+    public HashMap L = new HashMap();
+    public ArrayList M = new ArrayList();
+    public ArrayList N = new ArrayList();
+    public ArrayList O = new ArrayList();
+    public final h94 S = new h94(this);
+    public int T = -1;
 
-    public /* synthetic */ i94(j94 j94Var, byte b) {
-        this.a = b;
-        this.b = j94Var;
+    public i94(n94 n94Var, Context context) {
+        this.U = n94Var;
+        this.h = context;
+        i84 i84Var = new i84(context, n94Var.g1, new nc2(this, (byte) 26), new yx3(this, (byte) 8), n94Var.d2);
+        this.c = i84Var;
+        i84Var.setPadding(cn.M(10.0f), 0, cn.M(10.0f), cn.M(5.0f));
+        i84Var.setClipToPadding(false);
+        i84Var.j3.r = false;
+        i84Var.setNestedScrollingEnabled(false);
+        i84Var.setDrawSelection(false);
+        i84Var.setOnTouchListener(new j84(this, (byte) 2));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x01bd, code lost:
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        return vo9Var.f == 7;
+    }
+
+    @Override // zn9
+    public final int b() {
+        int i = this.y;
+        if (i != 1) {
+            return i + 1;
+        }
+        return 2;
+    }
+
+    @Override // zn9
+    public final int d(int i) {
+        if (this.d != 0 && i == b() - 1) {
+            return 8;
+        }
+        if (i == this.T) {
+            return 7;
+        }
+        if (i == 0) {
+            return 4;
+        }
+        if (i == 1 && this.y == 1) {
+            return 5;
+        }
+        Object obj = this.r.get(i);
+        if (obj == null) {
+            return 1;
+        }
+        if (obj instanceof TLRPC.Document) {
+            return 0;
+        }
+        return obj instanceof TLRPC.StickerSetCovered ? 3 : 2;
+    }
+
+    @Override // zn9
+    public final void f() {
+        int i;
+        int i2;
+        boolean z;
+        boolean z2;
+        int i3;
+        int i4;
+        n94 n94Var = this.U;
+        int i5 = n94Var.g1;
+        f94 f94Var = n94Var.C0;
+        this.T = -1;
+        SparseArray sparseArray = this.n;
+        sparseArray.clear();
+        SparseIntArray sparseIntArray = this.w;
+        sparseIntArray.clear();
+        SparseArray sparseArray2 = this.r;
+        sparseArray2.clear();
+        SparseArray sparseArray3 = this.x;
+        sparseArray3.clear();
+        this.y = 0;
+        int size = this.K.size() + this.I.size();
+        this.c.j3.O(false);
+        long j = this.d;
+        String str = "";
+        SparseArray sparseArray4 = this.s;
+        if (j != 0) {
+            ArrayList arrayList = this.f;
+            int i6 = this.y;
+            this.y = i6 + 1;
+            sparseArray2.put(i6, "search");
+            if (size > 0) {
+                int i7 = this.y;
+                this.y = i7 + 1;
+                this.T = i7;
+                sparseArray2.put(i7, "packs");
+                int i8 = this.y;
+                this.y = i8 + 1;
+                sparseArray2.put(i8, uo6.G(this.e.count, "Stickers", new Object[0]));
+                i4 = 3;
+            } else {
+                i4 = 1;
+            }
+            String str2 = (String) this.L.get(arrayList);
+            if (str2 != null && !"".equals(str2)) {
+                sparseArray3.put(this.y, str2);
+            }
+            int size2 = arrayList.size();
+            int i9 = 0;
+            int i10 = 0;
+            while (i9 < size2) {
+                int i11 = this.y + i10;
+                int i12 = (i10 / f94Var.d) + i4;
+                TLRPC.Document document = (TLRPC.Document) arrayList.get(i9);
+                sparseArray2.put(i11, document);
+                ArrayList arrayList2 = arrayList;
+                int i13 = i9;
+                TLRPC.TL_messages_stickerSet q0 = i57.e0(i5).q0(i57.s0(document));
+                if (q0 != null) {
+                    sparseArray4.put(i11, q0);
+                }
+                sparseIntArray.put(i11, i12);
+                i10++;
+                i9 = i13 + 1;
+                arrayList = arrayList2;
+            }
+            int ceil = (int) Math.ceil(i10 / f94Var.d);
+            for (int i14 = 0; i14 < ceil; i14++) {
+                sparseArray.put(i4 + i14, Integer.valueOf(i10));
+            }
+            this.y = (ceil * f94Var.d) + this.y;
+        } else {
+            boolean isEmpty = this.M.isEmpty();
+            ArrayList arrayList3 = this.O;
+            boolean z3 = (arrayList3 == null || arrayList3.isEmpty()) ? false : true;
+            int i15 = this.y;
+            this.y = i15 + 1;
+            sparseArray2.put(i15, "search");
+            if (size > 0) {
+                int i16 = this.y;
+                this.y = i16 + 1;
+                this.T = i16;
+                sparseArray2.put(i16, "packs");
+                i = 2;
+            } else {
+                i = 1;
+            }
+            if (isEmpty) {
+                i2 = i5;
+                z = isEmpty;
+                z2 = z3;
+                i3 = size;
+            } else {
+                int i17 = this.y;
+                this.y = i17 + 1;
+                sparseArray2.put(i17, uo6.M0(2131744327, null));
+                int i18 = i + 1;
+                int size3 = this.M.size();
+                int i19 = 0;
+                int i20 = 0;
+                while (true) {
+                    i2 = i5;
+                    if (i20 >= size3) {
+                        break;
+                    }
+                    ArrayList arrayList4 = (ArrayList) this.M.get(i20);
+                    boolean z4 = isEmpty;
+                    String str3 = (String) this.L.get(arrayList4);
+                    if (str3 != null && !str.equals(str3)) {
+                        sparseArray3.put(this.y + i19, str3);
+                        str = str3;
+                    }
+                    int size4 = arrayList4.size();
+                    boolean z5 = z3;
+                    int i21 = 0;
+                    while (i21 < size4) {
+                        int i22 = size4;
+                        int i23 = this.y + i19;
+                        int i24 = size;
+                        int i25 = (i19 / f94Var.d) + i18;
+                        ArrayList arrayList5 = arrayList4;
+                        TLRPC.Document document2 = (TLRPC.Document) arrayList4.get(i21);
+                        sparseArray2.put(i23, document2);
+                        String str4 = str;
+                        int i26 = i18;
+                        TLRPC.TL_messages_stickerSet q02 = i57.e0(i2).q0(i57.s0(document2));
+                        if (q02 != null) {
+                            sparseArray4.put(i23, q02);
+                        }
+                        sparseIntArray.put(i23, i25);
+                        i19++;
+                        i21++;
+                        size4 = i22;
+                        size = i24;
+                        arrayList4 = arrayList5;
+                        i18 = i26;
+                        str = str4;
+                    }
+                    i20++;
+                    i5 = i2;
+                    isEmpty = z4;
+                    z3 = z5;
+                }
+                z = isEmpty;
+                z2 = z3;
+                i3 = size;
+                int i27 = i18;
+                int ceil2 = (int) Math.ceil(i19 / f94Var.d);
+                for (int i28 = 0; i28 < ceil2; i28++) {
+                    sparseArray.put(i27 + i28, Integer.valueOf(i19));
+                }
+                this.y = (f94Var.d * ceil2) + this.y;
+                i = i27 + ceil2;
+            }
+            if (z2) {
+                int i29 = this.y;
+                this.y = i29 + 1;
+                sparseArray2.put(i29, uo6.M0(2131744328, null));
+                int i30 = i + 1;
+                String str5 = (String) this.L.get(this.O);
+                if (str5 != null) {
+                    sparseArray3.put(this.y, str5);
+                }
+                int size5 = this.O.size();
+                int i31 = 0;
+                for (int i32 = 0; i32 < size5; i32++) {
+                    int i33 = this.y + i31;
+                    int i34 = (i31 / f94Var.d) + i30;
+                    TLRPC.Document document3 = (TLRPC.Document) this.O.get(i32);
+                    sparseArray2.put(i33, document3);
+                    TLRPC.TL_messages_stickerSet q03 = i57.e0(i2).q0(i57.s0(document3));
+                    if (q03 != null) {
+                        sparseArray4.put(i33, q03);
+                    }
+                    sparseIntArray.put(i33, i34);
+                    i31++;
+                }
+                int ceil3 = (int) Math.ceil(i31 / f94Var.d);
+                for (int i35 = 0; i35 < ceil3; i35++) {
+                    sparseArray.put(i30 + i35, Integer.valueOf(i31));
+                }
+                this.y = (ceil3 * f94Var.d) + this.y;
+            }
+            if (z && !z2 && i3 == 0) {
+                this.y = 1;
+            }
+        }
+        super.f();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0043, code lost:
     
-        if (r7.charAt(r10) <= 57343) goto L76;
+        if (r8 != 0) goto L23;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x01d7, code lost:
-    
-        if (r7.charAt(r10) != 9794) goto L78;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v12, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v16, types: [java.lang.CharSequence] */
-    @Override // kyc
+    @Override // zn9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(Object obj) {
-        LongSparseArray longSparseArray;
-        int C1;
-        int C12;
-        byte b = this.a;
-        int i = 0;
-        j94 j94Var = this.b;
-        switch (b) {
+    public final void t(vo9 vo9Var, int i) {
+        n94 n94Var = this.U;
+        LongSparseArray longSparseArray = n94Var.D1;
+        LongSparseArray longSparseArray2 = n94Var.C1;
+        int i2 = vo9Var.f;
+        View view = vo9Var.a;
+        SparseArray sparseArray = this.r;
+        boolean z = true;
+        z = true;
+        if (i2 == 0) {
+            TLRPC.Document document = (TLRPC.Document) sparseArray.get(i);
+            nlb nlbVar = (nlb) view;
+            nlbVar.d(document, null, this.s.get(i), (String) this.x.get(i), false, false);
+            if (!n94Var.n1.contains(document) && !n94Var.o1.contains(document)) {
+                z = false;
+            }
+            nlbVar.setRecent(z);
+            return;
+        }
+        Integer num = null;
+        if (i2 == 1) {
+            s94 s94Var = (s94) view;
+            if (i != this.y) {
+                s94Var.setHeight(cn.M(82.0f));
+                return;
+            }
+            int i3 = this.w.get(i - 1, TLObject.FLAG_31);
+            if (i3 == Integer.MIN_VALUE) {
+                s94Var.setHeight(1);
+                return;
+            }
+            Object obj = this.n.get(i3);
+            if (obj instanceof TLRPC.TL_messages_stickerSet) {
+                num = Integer.valueOf(((TLRPC.TL_messages_stickerSet) obj).documents.size());
+            } else if (obj instanceof Integer) {
+                num = (Integer) obj;
+            }
+            if (num == null) {
+                s94Var.setHeight(1);
+                return;
+            } else if (num.intValue() == 0) {
+                s94Var.setHeight(cn.M(8.0f));
+                return;
+            } else {
+                int height = n94Var.h.getHeight() - (cn.M(82.0f) * ((int) Math.ceil(num.intValue() / n94Var.C0.d)));
+                s94Var.setHeight(height > 0 ? height : 1);
+                return;
+            }
+        }
+        if (i2 == 2) {
+            lmb lmbVar = (lmb) view;
+            Object obj2 = sparseArray.get(i);
+            if (!(obj2 instanceof TLRPC.TL_messages_stickerSet)) {
+                if (obj2 instanceof String) {
+                    lmbVar.a(0, (String) obj2);
+                    lmbVar.c(0, null);
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj2;
+            if (!TextUtils.isEmpty(this.R) && this.J.containsKey(tL_messages_stickerSet)) {
+                TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                if (stickerSet != null) {
+                    lmbVar.a(0, stickerSet.title);
+                }
+                lmbVar.c(this.R.length(), tL_messages_stickerSet.set.short_name);
+                return;
+            }
+            Integer num2 = (Integer) this.K.get(tL_messages_stickerSet);
+            TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
+            if (stickerSet2 != null && num2 != null) {
+                lmbVar.b(stickerSet2.title, 0, null, num2.intValue(), !TextUtils.isEmpty(this.R) ? this.R.length() : 0);
+            }
+            lmbVar.c(0, null);
+            return;
+        }
+        if (i2 == 3) {
+            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) sparseArray.get(i);
+            ug4 ug4Var = (ug4) view;
+            boolean z2 = longSparseArray2.indexOfKey(stickerSetCovered.set.id) >= 0;
+            char c = longSparseArray.indexOfKey(stickerSetCovered.set.id) < 0 ? (char) 0 : (char) 1;
+            if (z2) {
+                if (ug4Var.r) {
+                    longSparseArray2.remove(stickerSetCovered.set.id);
+                    z2 = false;
+                }
+                if (c != 0 && !ug4Var.r) {
+                    longSparseArray.remove(stickerSetCovered.set.id);
+                }
+            }
+            ug4Var.b(z2, false);
+            int C1 = TextUtils.isEmpty(this.R) ? -1 : cn.C1(stickerSetCovered.set.title, this.R);
+            if (C1 >= 0) {
+                ug4Var.c(stickerSetCovered, false, false, C1, this.R.length(), false);
+                return;
+            }
+            ug4Var.c(stickerSetCovered, false, false, 0, 0, false);
+            if (TextUtils.isEmpty(this.R) || cn.C1(stickerSetCovered.set.short_name, this.R) != 0) {
+                return;
+            }
+            ug4Var.d(this.R.length(), stickerSetCovered.set.short_name);
+        }
+    }
+
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        n94 n94Var = this.U;
+        z6c z6cVar = n94Var.d2;
+        boolean z = true;
+        char c = 1;
+        Context context = this.h;
+        View view = null;
+        switch (i) {
             case 0:
-                j94Var.a((Runnable) obj, true);
+                view = new e94(context, z, z6cVar, c == true ? 1 : 0);
                 break;
             case 1:
-                Runnable runnable = (Runnable) obj;
-                ArrayList arrayList = j94Var.s;
-                LongSparseArray longSparseArray2 = j94Var.w;
-                k94 k94Var = j94Var.x;
-                p94 p94Var = k94Var.U;
-                HashMap hashMap = x57.e0(p94Var.g1).h0;
-                HashSet hashSet = new HashSet();
-                ArrayList arrayList2 = new ArrayList();
-                for (ArrayList arrayList3 : hashMap.values()) {
-                    int size = arrayList3.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj2 = arrayList3.get(i2);
-                        i2++;
-                        TLRPC.Document document = (TLRPC.Document) obj2;
-                        if (!hashSet.contains(Long.valueOf(document.id)) && fi7.i4(document)) {
-                            hashSet.add(Long.valueOf(document.id));
-                            arrayList2.add(document);
-                            longSparseArray2.put(document.id, document);
-                        }
-                    }
-                }
-                ArrayList arrayList4 = x57.e0(p94Var.g1).w0[0];
-                int size2 = arrayList4.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj3 = arrayList4.get(i3);
-                    i3++;
-                    TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) obj3;
-                    TLRPC.Document document2 = stickerSetCovered.cover;
-                    if (document2 != null && !hashSet.contains(Long.valueOf(document2.id)) && fi7.i4(stickerSetCovered.cover)) {
-                        hashSet.add(Long.valueOf(stickerSetCovered.cover.id));
-                        arrayList2.add(stickerSetCovered.cover);
-                        TLRPC.Document document3 = stickerSetCovered.cover;
-                        longSparseArray2.put(document3.id, document3);
-                    }
-                    ArrayList<TLRPC.Document> arrayList5 = stickerSetCovered.covers;
-                    if (arrayList5 != null) {
-                        int size3 = arrayList5.size();
-                        int i4 = i;
-                        while (i4 < size3) {
-                            TLRPC.Document document4 = arrayList5.get(i4);
-                            i4++;
-                            TLRPC.Document document5 = document4;
-                            LongSparseArray longSparseArray3 = longSparseArray2;
-                            if (hashSet.contains(Long.valueOf(document5.id)) || !fi7.i4(document5)) {
-                                longSparseArray = longSparseArray3;
-                            } else {
-                                hashSet.add(Long.valueOf(document5.id));
-                                arrayList2.add(document5);
-                                longSparseArray = longSparseArray3;
-                                longSparseArray.put(document5.id, document5);
-                            }
-                            longSparseArray2 = longSparseArray;
-                        }
-                    }
-                    longSparseArray2 = longSparseArray2;
-                    i = 0;
-                }
-                if (!arrayList2.isEmpty()) {
-                    arrayList.addAll(arrayList2);
-                    j94Var.f.put(arrayList, k94Var.R);
-                    j94Var.h.add(arrayList);
-                }
-                runnable.run();
+                view = new s94(context);
                 break;
             case 2:
-                j94Var.a((Runnable) obj, false);
+                view = new lmb(this.h, false, false, n94Var.d2, n94Var.l2);
                 break;
             case 3:
-                x57.e0(j94Var.x.U.g1).c2(false, j94Var.a, new ww1(j94Var, (Runnable) obj, (byte) 23));
+                ug4 ug4Var = new ug4(17, n94Var.d2, this.h, false, true);
+                ug4Var.setAddOnClickListener(new vk3(this, (byte) 10));
+                view = ug4Var;
                 break;
             case 4:
-                Runnable runnable2 = (Runnable) obj;
-                k94 k94Var2 = j94Var.x;
-                ArrayList arrayList6 = j94Var.s;
-                if (j94Var.a.length() <= 14) {
-                    HashMap hashMap2 = x57.e0(k94Var2.U.g1).h0;
-                    String str = j94Var.a;
-                    int length = str.length();
-                    int i5 = 0;
-                    String str2 = str;
-                    while (i5 < length) {
-                        if (i5 < length - 1) {
-                            if (str2.charAt(i5) == 55356) {
-                                int i6 = i5 + 1;
-                                if (str2.charAt(i6) >= 57339) {
-                                    break;
-                                }
-                            }
-                            if (str2.charAt(i5) == 8205) {
-                                int i7 = i5 + 1;
-                                if (str2.charAt(i7) != 9792) {
-                                    break;
-                                }
-                                length -= 2;
-                                str2 = TextUtils.concat(str2.subSequence(0, i5), str2.subSequence(i5 + 2, str2.length()));
-                                i5--;
-                                i5++;
-                                str2 = str2;
-                            }
-                        }
-                        if (str2.charAt(i5) == 65039) {
-                            length--;
-                            str2 = TextUtils.concat(str2.subSequence(0, i5), str2.subSequence(i5 + 1, str2.length()));
-                            i5--;
-                            i5++;
-                            str2 = str2;
-                        } else {
-                            i5++;
-                            str2 = str2;
-                        }
-                    }
-                    ArrayList arrayList7 = hashMap2 != null ? (ArrayList) hashMap2.get(str2.toString()) : null;
-                    if (arrayList7 != null && !arrayList7.isEmpty()) {
-                        arrayList6.addAll(arrayList7);
-                        int size4 = arrayList7.size();
-                        while (i < size4) {
-                            TLRPC.Document document6 = (TLRPC.Document) arrayList7.get(i);
-                            j94Var.w.put(document6.id, document6);
-                            i++;
-                        }
-                        j94Var.f.put(arrayList6, k94Var2.R);
-                        j94Var.h.add(arrayList6);
-                    }
-                }
-                runnable2.run();
+                view = new View(context);
+                view.setLayoutParams(new ho9(-1, n94Var.f1));
                 break;
             case 5:
-                Runnable runnable3 = (Runnable) obj;
-                k94 k94Var3 = j94Var.x;
-                p94 p94Var2 = k94Var3.U;
-                int i8 = p94Var2.g1;
-                HashMap hashMap3 = x57.e0(p94Var2.g1).h0;
-                if (hashMap3 != null && !hashMap3.isEmpty() && j94Var.a.length() > 1) {
-                    String[] H0 = cn.H0();
-                    if (!Arrays.equals(p94Var2.a1, H0)) {
-                        x57.e0(i8).P(H0, false);
-                    }
-                    p94Var2.a1 = H0;
-                    x57.e0(i8).X(p94Var2.a1, k94Var3.R, true, new ez2((Object) j94Var, (Object) hashMap3, (Object) runnable3, (byte) 10), false);
-                    break;
-                } else {
-                    runnable3.run();
-                    break;
-                }
+                me meVar = new me((byte) 19, context, this);
+                ImageView imageView = new ImageView(context);
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                imageView.setImageResource(R.drawable.stickers_empty);
+                int i2 = d7c.xf;
+                f8c.s(imageView, i2, z6cVar, PorterDuff.Mode.MULTIPLY);
+                imageView.setTranslationY(-cn.M(24.0f));
+                meVar.addView(imageView, eff.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
+                TextView textView = new TextView(context);
+                pl4.u(16.0f, 2131747718, 1, textView, null);
+                f8c.X(textView, i2, z6cVar);
+                meVar.addView(textView, eff.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
+                meVar.setLayoutParams(new ho9(-1, -2));
+                view = meVar;
                 break;
-            case 6:
-                Runnable runnable4 = (Runnable) obj;
-                HashMap hashMap4 = j94Var.d;
-                HashMap hashMap5 = j94Var.e;
-                ArrayList arrayList8 = j94Var.c;
-                k94 k94Var4 = j94Var.x;
-                p94 p94Var3 = k94Var4.U;
-                ArrayList u0 = x57.e0(p94Var3.g1).u0(0);
-                int i9 = p94Var3.g1;
-                pq7.v1(i9).w0(u0);
-                int size5 = u0.size();
-                for (int i10 = 0; i10 < size5; i10++) {
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i10);
-                    int C13 = cn.C1(tL_messages_stickerSet.set.title, k94Var4.R);
-                    if (C13 < 0) {
-                        String str3 = tL_messages_stickerSet.set.short_name;
-                        if (str3 != null && (C12 = cn.C1(str3, k94Var4.R)) >= 0 && (C12 == 0 || tL_messages_stickerSet.set.short_name.charAt(C12 - 1) == ' ')) {
-                            arrayList8.add(tL_messages_stickerSet);
-                            hashMap4.put(tL_messages_stickerSet, Boolean.TRUE);
-                        }
-                    } else if (C13 == 0 || tL_messages_stickerSet.set.title.charAt(C13 - 1) == ' ') {
-                        arrayList8.add(tL_messages_stickerSet);
-                        hashMap5.put(tL_messages_stickerSet, Integer.valueOf(C13));
-                    }
-                }
-                ArrayList u02 = x57.e0(i9).u0(3);
-                pq7.v1(i9).w0(u02);
-                int size6 = u02.size();
-                while (i < size6) {
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) u02.get(i);
-                    int C14 = cn.C1(tL_messages_stickerSet2.set.title, k94Var4.R);
-                    if (C14 < 0) {
-                        String str4 = tL_messages_stickerSet2.set.short_name;
-                        if (str4 != null && (C1 = cn.C1(str4, k94Var4.R)) >= 0 && (C1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(C1 - 1) == ' ')) {
-                            arrayList8.add(tL_messages_stickerSet2);
-                            hashMap4.put(tL_messages_stickerSet2, Boolean.TRUE);
-                        }
-                    } else if (C14 == 0 || tL_messages_stickerSet2.set.title.charAt(C14 - 1) == ' ') {
-                        arrayList8.add(tL_messages_stickerSet2);
-                        hashMap5.put(tL_messages_stickerSet2, Integer.valueOf(C14));
-                    }
-                    i++;
-                }
-                runnable4.run();
+            case 7:
+                ho9 ho9Var = new ho9(-1, cn.M(79.0f));
+                view = this.c;
+                view.setLayoutParams(ho9Var);
                 break;
-            default:
-                Runnable runnable5 = (Runnable) obj;
-                k94 k94Var5 = j94Var.x;
-                if (u24.d(k94Var5.R)) {
-                    TLMethod_messages_getStickers tLMethod_messages_getStickers = new TLMethod_messages_getStickers();
-                    tLMethod_messages_getStickers.emoticon = j94Var.a;
-                    tLMethod_messages_getStickers.hash = 0L;
-                    k94Var5.P = ConnectionsManager.getInstance(k94Var5.U.g1).sendRequest(tLMethod_messages_getStickers, new eq0((Object) j94Var, (Object) tLMethod_messages_getStickers, (Object) runnable5, (byte) 24));
-                    break;
-                } else {
-                    runnable5.run();
-                    break;
-                }
+            case 8:
+                view = new View(n94Var.getContext());
+                view.setLayoutParams(new ho9(-1, cn.M(68.0f)));
+                break;
         }
+        return new en9(view);
     }
 }

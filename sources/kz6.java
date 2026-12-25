@@ -1,50 +1,118 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class kz6 extends vx4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+public final class kz6 implements at7 {
+    public final String a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public kz6(wcc wccVar, Object obj, Object obj2) {
-        super(wccVar);
-        this.f = obj;
-        this.g = obj2;
-    }
-
-    @Override // vx4, wcc
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
+    public kz6(String str, byte[] bArr, int i, int i2) {
+        boolean z;
+        byte b;
+        str.getClass();
+        switch (str) {
+            case "com.android.capture.fps":
+                if (i2 == 23 && bArr.length == 4) {
+                    z = true;
+                }
+                tjf.f(z);
+                break;
+            case "auxiliary.tracks.interleaved":
+                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
+                    z = true;
+                }
+                tjf.f(z);
+                break;
+            case "auxiliary.tracks.length":
+            case "auxiliary.tracks.offset":
+                if (i2 == 78 && bArr.length == 8) {
+                    z = true;
+                }
+                tjf.f(z);
+                break;
+            case "auxiliary.tracks.map":
+                tjf.f(i2 == 0);
+                break;
         }
-        return this.e.b(obj);
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // vx4, wcc
-    public final tcc f(int i, tcc tccVar, boolean z) {
-        this.e.f(i, tccVar, z);
-        if (Objects.equals(tccVar.b, this.g) && z) {
-            tccVar.b = h;
+    @Override // at7
+    public final gx4 a() {
+        return null;
+    }
+
+    @Override // at7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final ArrayList d() {
+        tjf.p("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
+        byte[] bArr = this.b;
+        byte b = bArr[1];
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < b; i = jz6.f(bArr[i + 2] & 255, i, 1, arrayList)) {
         }
-        return tccVar;
+        return arrayList;
     }
 
-    @Override // vx4, wcc
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        return Objects.equals(l, this.g) ? h : l;
-    }
-
-    @Override // vx4, wcc
-    public final vcc m(int i, vcc vccVar, long j) {
-        this.e.m(i, vccVar, j);
-        if (Objects.equals(vccVar.a, this.f)) {
-            vccVar.a = vcc.p;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return vccVar;
+        if (obj != null && kz6.class == obj.getClass()) {
+            kz6 kz6Var = (kz6) obj;
+            if (this.a.equals(kz6Var.a) && Arrays.equals(this.b, kz6Var.b) && this.c == kz6Var.c && this.d == kz6Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + yw2.k(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        String sb;
+        String str = this.a;
+        byte[] bArr = this.b;
+        int i = this.d;
+        if (i == 0) {
+            if (str.equals("auxiliary.tracks.map")) {
+                ArrayList d = d();
+                StringBuilder s = pl4.s("track types = ");
+                new jy2(String.valueOf(',')).a(s, d.iterator());
+                sb = s.toString();
+            }
+            sb = swc.l0(bArr);
+        } else if (i == 1) {
+            sb = swc.t(bArr);
+        } else if (i == 23) {
+            sb = String.valueOf(Float.intBitsToFloat(hdf.c(bArr)));
+        } else if (i == 67) {
+            sb = String.valueOf(hdf.c(bArr));
+        } else if (i != 75) {
+            if (i == 78) {
+                sb = String.valueOf(new yd8(bArr).G());
+            }
+            sb = swc.l0(bArr);
+        } else {
+            sb = String.valueOf(bArr[0] & 255);
+        }
+        return jz6.o("mdta: key=", str, ", value=", sb);
+    }
+
+    @Override // at7
+    public final void b(j67 j67Var) {
     }
 }

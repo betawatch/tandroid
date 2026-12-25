@@ -1,71 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class gec implements View.OnClickListener {
-    public final /* synthetic */ oj7 a;
-    public final /* synthetic */ yx1 b;
-    public final /* synthetic */ uo9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ g76 e;
-    public final /* synthetic */ g76 f;
-    public final /* synthetic */ kec h;
-
-    public gec(kec kecVar, oj7 oj7Var, yx1 yx1Var, uo9 uo9Var, LinearLayout linearLayout, g76 g76Var, g76 g76Var2) {
-        this.h = kecVar;
-        this.a = oj7Var;
-        this.b = yx1Var;
-        this.c = uo9Var;
-        this.d = linearLayout;
-        this.e = g76Var;
-        this.f = g76Var2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public enum gec extends hgc {
+    public gec() {
+        super("ScriptDataEscapedDash", 22);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        oj7 oj7Var = this.a;
-        ArrayList arrayList = oj7Var.b;
-        ArrayList arrayList2 = oj7Var.c;
-        if (arrayList2.isEmpty()) {
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        if (mn1Var.j()) {
+            rdcVar.l(this);
+            rdcVar.c = hgc.a;
             return;
         }
-        int size = arrayList2.size();
-        kec kecVar = this.h;
-        yx1 yx1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
-            }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            yx1Var.presentFragment(new ProfileActivity(bundle, null));
-            kecVar.b(false);
-            return;
+        char d = mn1Var.d();
+        fec fecVar = hgc.O;
+        if (d == 0) {
+            rdcVar.m(this);
+            rdcVar.f((char) 65533);
+            rdcVar.c = fecVar;
+        } else if (d == '-') {
+            rdcVar.f(d);
+            rdcVar.c = hgc.Q;
+        } else if (d == '<') {
+            rdcVar.c = hgc.R;
+        } else {
+            rdcVar.f(d);
+            rdcVar.c = fecVar;
         }
-        if (yxa.Y0 > 0 && yx1Var.q1.getKeyboardHeight() < cn.M(20.0f)) {
-            w51 t = new d61(p41.a(kecVar.getContext()), kecVar.a).t(cn.W2(xo6.M0(2131748124, null)), null);
-            yx1Var.G1 = t;
-            t.j = 4000;
-            t.j();
-            yxa.Q(yxa.Y0 - 1);
-        }
-        uo9 uo9Var = this.c;
-        uo9Var.requestLayout();
-        this.d.requestLayout();
-        uo9Var.getAdapter().f();
-        this.e.N(this.f);
     }
 }

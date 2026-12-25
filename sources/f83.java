@@ -1,20 +1,41 @@
 // default package
 
-import android.os.CancellationSignal;
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class f83 {
-    public static boolean a(CancellationSignal cancellationSignal) {
-        if (cancellationSignal == null) {
-            Log.i("PlayServicesImpl", "No cancellationSignal found");
+public final class f83 extends c4 {
+    public static final Parcelable.Creator<f83> CREATOR = new u0e((byte) 0);
+    public final String a;
+    public final String b;
+
+    public f83(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof f83)) {
             return false;
         }
-        if (!cancellationSignal.isCanceled()) {
-            return false;
-        }
-        Log.i("PlayServicesImpl", "the flow has been canceled");
-        return true;
+        f83 f83Var = (f83) obj;
+        return lif.a(this.a, f83Var.a) && lif.a(this.b, f83Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 1, this.a);
+        nlf.l(parcel, 2, this.b);
+        nlf.s(parcel, r);
     }
 }

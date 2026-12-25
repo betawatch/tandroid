@@ -6,24 +6,26 @@ import android.os.SystemClock;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class n extends View {
     public float a;
     public float b;
     public float c;
     public boolean d;
-    public final /* synthetic */ ChatActivityEnterView e;
+    public final xq1 e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public n(ChatActivityEnterView chatActivityEnterView, Context context) {
         super(context);
-        this.e = chatActivityEnterView;
+        this.f = chatActivityEnterView;
+        this.e = new xq1(this, (byte) 20);
     }
 
     public final void a() {
         float M = cn.M(186.0f);
-        ChatActivityEnterView chatActivityEnterView = this.e;
+        ChatActivityEnterView chatActivityEnterView = this.f;
         float f = M / 2.0f;
         setTranslationX(((chatActivityEnterView.F2.getX() + this.a) - f) - getLeft());
         setTranslationY(((chatActivityEnterView.F2.getY() + this.b) - f) - getTop());
@@ -39,27 +41,33 @@ public final class n extends View {
     public final void onDraw(Canvas canvas) {
         ChatActivityEnterView chatActivityEnterView;
         ChatActivityEnterView.RecordCircle recordCircle;
-        if (this.d && (recordCircle = (chatActivityEnterView = this.e).F2) != null && recordCircle.getVisibility() == 0 && chatActivityEnterView.F2.isAttachedToWindow()) {
+        if (this.d && (recordCircle = (chatActivityEnterView = this.f).F2) != null && recordCircle.getVisibility() == 0 && chatActivityEnterView.F2.isAttachedToWindow()) {
             a();
-            x1d x1dVar = chatActivityEnterView.T7;
-            if (x1dVar == null) {
-                x1dVar = new x1d();
-                chatActivityEnterView.T7 = x1dVar;
+            l0d l0dVar = chatActivityEnterView.T7;
+            if (l0dVar == null) {
+                l0dVar = new l0d();
+                chatActivityEnterView.T7 = l0dVar;
             }
-            x1d x1dVar2 = x1dVar;
+            l0d l0dVar2 = l0dVar;
             float f = chatActivityEnterView.F2.b;
             long uptimeMillis = SystemClock.uptimeMillis();
-            float min = x1dVar2.h == 0 ? 0.016f : Math.min(0.05f, (uptimeMillis - r5) / 1000.0f);
-            x1dVar2.h = uptimeMillis;
+            float min = l0dVar2.h == 0 ? 0.016f : Math.min(0.05f, (uptimeMillis - r5) / 1000.0f);
+            l0dVar2.h = uptimeMillis;
             float max = Math.max(0.0f, Math.min(1.0f, f));
-            float f2 = x1dVar2.g;
-            float f3 = x1dVar2.f;
+            float f2 = l0dVar2.g;
+            float f3 = l0dVar2.f;
             float f4 = ((((max - f3) * 631.6547f) - (50.265484f * f2)) * min) + f2;
-            x1dVar2.g = f4;
-            x1dVar2.f = (f4 * min) + f3;
+            l0dVar2.g = f4;
+            l0dVar2.f = (f4 * min) + f3;
             float f5 = this.c;
-            x1dVar2.a(getWidth() / 2.0f, getHeight() / 2.0f, f5, Math.min(1.0f, f5), chatActivityEnterView.M0(l8c.Je), canvas);
-            invalidate();
+            l0dVar2.a(getWidth() / 2.0f, getHeight() / 2.0f, f5, Math.min(1.0f, f5), chatActivityEnterView.M0(d7c.Je), canvas);
+            xq1 xq1Var = this.e;
+            removeCallbacks(xq1Var);
+            if (chatActivityEnterView.b2) {
+                postDelayed(xq1Var, 50L);
+            } else {
+                invalidate();
+            }
         }
     }
 }

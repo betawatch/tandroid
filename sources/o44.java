@@ -1,17 +1,69 @@
 // default package
 
-import android.text.Editable;
+import android.text.InputFilter;
+import android.text.Selection;
+import android.text.Spannable;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class o44 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile o44 b;
-    public static Class c;
+public final class o44 extends f44 {
+    public final WeakReference a;
+    public final WeakReference b;
 
-    @Override // android.text.Editable.Factory
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        return cls != null ? new u7b(cls, charSequence) : super.newEditable(charSequence);
+    public o44(TextView textView, p44 p44Var) {
+        this.a = new WeakReference(textView);
+        this.b = new WeakReference(p44Var);
+    }
+
+    @Override // f44
+    public final void a() {
+        InputFilter[] filters;
+        int length;
+        TextView textView = (TextView) this.a.get();
+        InputFilter inputFilter = (InputFilter) this.b.get();
+        if (inputFilter == null || textView == null || (filters = textView.getFilters()) == null) {
+            return;
+        }
+        for (InputFilter inputFilter2 : filters) {
+            if (inputFilter2 == inputFilter) {
+                if (textView.isAttachedToWindow()) {
+                    CharSequence text = textView.getText();
+                    i44 a = i44.a();
+                    if (text == null) {
+                        length = 0;
+                    } else {
+                        a.getClass();
+                        length = text.length();
+                    }
+                    CharSequence e = a.e(0, length, text);
+                    if (text != e) {
+                        int selectionStart = Selection.getSelectionStart(e);
+                        int selectionEnd = Selection.getSelectionEnd(e);
+                        textView.setText(e);
+                        if (e instanceof Spannable) {
+                            Spannable spannable = (Spannable) e;
+                            if (selectionStart < 0) {
+                                if (selectionEnd >= 0) {
+                                    Selection.setSelection(spannable, selectionEnd);
+                                    return;
+                                }
+                                return;
+                            } else if (selectionEnd >= 0) {
+                                Selection.setSelection(spannable, selectionStart, selectionEnd);
+                                return;
+                            } else {
+                                Selection.setSelection(spannable, selectionStart);
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+        }
     }
 }

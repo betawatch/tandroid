@@ -1,55 +1,35 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class z9d {
-    public float a;
-    public float b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class z9d extends AnimatorListenerAdapter {
+    public final /* synthetic */ dg2 a;
+    public final /* synthetic */ sg7 b;
+    public final /* synthetic */ aad c;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = y9d.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
-        }
-        if (i == 2) {
-            return 0.0f;
-        }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        qf8.d();
-        return 0.0f;
+    public z9d(aad aadVar, dg2 dg2Var, sg7 sg7Var) {
+        this.c = aadVar;
+        this.a = dg2Var;
+        this.b = sg7Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.setEnterTransitionInProgress(false);
+        sg7 sg7Var = this.b;
+        ArrayList arrayList = sg7Var.a;
+        aad aadVar = this.c;
+        arrayList.remove(aadVar);
+        sg7Var.a();
+        sg7Var.c.invalidate();
+        ChatActivityEnterView.RecordCircle recordCircle = aadVar.g;
+        if (recordCircle != null) {
+            recordCircle.R = false;
         }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
-            }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
-        }
-        return displaySize;
     }
 }

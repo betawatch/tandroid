@@ -1,246 +1,384 @@
 // default package
 
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.RenderNode;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
-import android.view.ViewGroup;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class r52 extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ViewGroup c;
+public abstract class r52 extends FrameLayout {
+    public static final n4b f0 = new n4b(new zz1((byte) 5), new zz1((byte) 6));
+    public Runnable H;
+    public Runnable I;
+    public q52 J;
+    public h8b K;
+    public int L;
+    public j45 M;
+    public boolean N;
+    public boolean O;
+    public boolean P;
+    public boolean Q;
+    public boolean R;
+    public boolean S;
+    public boolean T;
+    public float U;
+    public float V;
+    public boolean W;
+    public Object a;
+    public final float a0;
+    public final jo4 b;
+    public final boolean b0;
+    public boolean c;
+    public long c0;
+    public boolean d;
+    public float d0;
+    public float e;
+    public float e0;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
+    public boolean s;
+    public h8b w;
+    public boolean x;
+    public gy0 y;
 
-    public /* synthetic */ r52(ViewGroup viewGroup, int i, byte b) {
-        this.a = b;
-        this.c = viewGroup;
-        this.b = i;
+    public r52(Context context) {
+        super(context);
+        this.e = a.getCurrentActionBarHeight();
+        this.f = 0.0f;
+        this.h = -1.0f;
+        this.n = -2.1474836E9f;
+        this.M = new zz1((byte) 7);
+        this.Q = true;
+        this.V = 0.0f;
+        this.W = false;
+        this.a0 = cn.M(60.0f);
+        this.b0 = true;
+        this.b = new jo4(context, new p52(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
+        Point point = cn.q;
+        this.L = cn.M(point.x > point.y ? 8.0f : 64.0f);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                ma3 ma3Var = (ma3) this.c;
-                ja3 ja3Var = ma3Var.r;
-                if (ma3Var.n) {
-                    ma3Var.removeCallbacks(ja3Var);
-                }
-                ma3Var.n = true;
-                ma3Var.postDelayed(ja3Var, 200L);
-                ma3Var.h.run();
-                return true;
-            case 2:
-                return true;
-            default:
-                return super.onDown(motionEvent);
+    public final void a(boolean z, boolean z2) {
+        this.S = z;
+        this.T = z2;
+    }
+
+    public final boolean b(boolean z) {
+        gy0 gy0Var = this.y;
+        if (gy0Var == null || !gy0Var.R) {
+            return true;
+        }
+        return z ? this.S : this.T;
+    }
+
+    public final void c() {
+        setTranslationY(Math.max(this.e, this.f + this.r));
+        byte b = 24;
+        cn.r(new xq1(this, b));
+        cn.g3(new xq1(this, b));
+        Runnable runnable = this.H;
+        if (runnable != null) {
+            runnable.run();
+        }
+        u51 u51Var = u51.x;
+        if (u51Var != null) {
+            u51Var.l();
         }
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        hy0 hy0Var;
-        byte b = this.a;
-        ViewGroup viewGroup = this.c;
-        switch (b) {
-            case 0:
-                t52 t52Var = (t52) viewGroup;
-                if (t52Var.d || !t52Var.Q) {
-                    return false;
-                }
-                if (t52Var.N && !t52Var.P) {
-                    return false;
-                }
-                if (t52Var.R && !t52Var.b(false)) {
-                    return false;
-                }
-                float x = motionEvent.getX();
-                float y = motionEvent.getY();
-                float x2 = motionEvent2.getX();
-                float y2 = motionEvent2.getY();
-                Typeface typeface = cn.a;
-                float f3 = x2 - x;
-                float f4 = y2 - y;
-                float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-                float eventTime = motionEvent2.getEventTime() - motionEvent.getEventTime();
-                if (f2 >= cn.M(650.0f) && ((sqrt > cn.M(200.0f) || eventTime > 250.0f) && ((hy0Var = t52Var.y) == null || hy0Var.getScrollY() == 0))) {
-                    t52Var.x = true;
-                    float f5 = t52Var.r;
-                    if (f5 < t52Var.L && !t52Var.N) {
-                        t52Var.d(0.0f);
-                    } else if (t52Var.N && t52Var.P && (t52Var.U == (-t52Var.f) + t52Var.e || (f5 <= (-r7) && f2 < cn.M(1200.0f)))) {
-                        t52Var.d((-t52Var.f) + t52Var.e);
-                    } else {
-                        s52 s52Var = t52Var.J;
-                        if (s52Var != null) {
-                            s52Var.d(false);
-                        }
-                    }
-                } else {
-                    if (f2 > -700.0f) {
-                        return false;
-                    }
-                    float f6 = t52Var.r;
-                    float f7 = (-t52Var.f) + t52Var.e;
-                    if (f6 <= f7) {
-                        return false;
-                    }
-                    t52Var.x = true;
-                    t52Var.d(f7);
-                }
-                return true;
-            case 1:
-            default:
-                return super.onFling(motionEvent, motionEvent2, f, f2);
-            case 2:
-                h09 h09Var = (h09) viewGroup;
-                if (!h09Var.f && !h09Var.h && f >= 600.0f) {
-                    h09Var.e = false;
-                    h09Var.h = false;
-                    h09Var.a(0.0f, f / 6000.0f);
-                }
-                return false;
+    public final void d(float f) {
+        e(f, false, null);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (!canvas.isHardwareAccelerated()) {
+            super.dispatchDraw(canvas);
+            return;
+        }
+        Object obj = this.a;
+        if (obj != null) {
+            RenderNode f = oo0.f(obj);
+            f.setPosition(0, 0, getWidth(), getHeight());
+            canvas2 = f.beginRecording();
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+        Object obj2 = this.a;
+        if (obj2 != null) {
+            RenderNode f2 = oo0.f(obj2);
+            f2.endRecording();
+            canvas.drawRenderNode(f2);
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x0195, code lost:
-    
-        if (r6.canScrollHorizontally(r19 >= 0.0f ? 1 : -1) == false) goto L97;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:92:0x01ac, code lost:
-    
-        r0.d = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x01aa, code lost:
-    
-        if ((java.lang.Math.abs(r19) * 1.5f) >= java.lang.Math.abs(r1)) goto L101;
-     */
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        float f3;
-        hy0 hy0Var;
-        MotionEvent motionEvent3;
-        byte b = this.a;
-        int i = this.b;
-        ViewGroup viewGroup = this.c;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                t52 t52Var = (t52) viewGroup;
-                if (t52Var.W) {
-                    f3 = f2;
-                } else {
-                    float f4 = t52Var.V + f2;
-                    t52Var.V = f4;
-                    float abs = Math.abs(f4);
-                    float f5 = t52Var.a0;
-                    if (abs > f5) {
-                        t52Var.W = true;
-                        float f6 = t52Var.V;
-                        f3 = f6 > 0.0f ? f6 - f5 : f6 + f5;
-                    } else {
-                        f3 = 0.0f;
-                    }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!this.c || motionEvent.getActionIndex() == 0) {
+            if (motionEvent.getAction() == 0) {
+                this.c0 = motionEvent.getEventTime();
+                this.d0 = motionEvent.getX();
+                this.e0 = motionEvent.getY();
+                this.W = false;
+                this.V = 0.0f;
+                if (this.R) {
+                    this.S = false;
+                    this.T = false;
                 }
-                if (!t52Var.c && !t52Var.d && t52Var.Q && (!t52Var.R || t52Var.r != (-t52Var.f) + t52Var.e || t52Var.b(false))) {
-                    if (((Boolean) t52Var.M.l(null)).booleanValue() && t52Var.r == (-t52Var.f) + t52Var.e) {
-                        t52Var.d = true;
-                    } else {
-                        float f7 = i;
-                        if (Math.abs(f3) >= f7 && Math.abs(f3) * 1.5f >= Math.abs(f) && (t52Var.r != (-t52Var.f) + t52Var.e || (hy0Var = t52Var.y) == null || (f3 < 0.0f && hy0Var.getScrollY() == 0))) {
-                            t52Var.c = true;
-                            MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < t52Var.getChildCount()) {
-                                t52Var.getChildAt(i2).dispatchTouchEvent(obtain);
-                                i2++;
+            }
+            MotionEvent obtain = MotionEvent.obtain(motionEvent);
+            int actionIndex = motionEvent.getActionIndex();
+            if (Build.VERSION.SDK_INT >= 29) {
+                obtain.setLocation(motionEvent.getRawX(actionIndex), motionEvent.getRawY(actionIndex));
+            } else {
+                obtain.setLocation(motionEvent.getX(actionIndex) + (motionEvent.getRawX() - motionEvent.getX()), motionEvent.getY(actionIndex) + (motionEvent.getRawY() - motionEvent.getY()));
+            }
+            boolean onTouchEvent = ((GestureDetector) this.b.b).onTouchEvent(obtain);
+            obtain.recycle();
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                boolean z = this.c;
+                this.d = false;
+                this.c = false;
+                if (!this.N || this.P) {
+                    if (this.x) {
+                        this.x = false;
+                    } else if (this.Q && (!this.R || (this.r != (-this.f) + this.e && b(false)))) {
+                        float f = this.r;
+                        int i = this.L;
+                        float f2 = -i;
+                        boolean z2 = this.b0;
+                        if (f <= f2) {
+                            if (z2) {
+                                d((-this.f) + this.e);
                             }
-                            obtain.recycle();
-                            return true;
-                        }
-                        hy0 hy0Var2 = t52Var.y;
-                        if (hy0Var2 != null) {
-                            break;
-                        }
-                        if (Math.abs(f) >= f7) {
-                            break;
-                        }
-                    }
-                }
-                if (t52Var.c) {
-                    if (f3 < 0.0f) {
-                        float f8 = t52Var.r;
-                        if (f8 > (-t52Var.f) + t52Var.e) {
-                            t52Var.r = f8 - f3;
-                        } else {
-                            if (t52Var.y != null) {
-                                float scrollY = r5.getScrollY() + f3;
-                                t52Var.y.setScrollY((int) qhf.a(scrollY, 0.0f, Math.max(r1.getContentHeight(), t52Var.y.getHeight()) - t52Var.e));
-                                if (scrollY < 0.0f) {
-                                    t52Var.r -= scrollY;
-                                }
-                            } else {
-                                t52Var.r = f8 - f3;
+                        } else if (f <= f2 || f > i) {
+                            float x = motionEvent.getX();
+                            float y = motionEvent.getY();
+                            float f3 = this.d0;
+                            float f4 = this.e0;
+                            Typeface typeface = cn.a;
+                            float f5 = f3 - x;
+                            float f6 = f4 - y;
+                            float sqrt = (float) Math.sqrt((f6 * f6) + (f5 * f5));
+                            long eventTime = motionEvent.getEventTime() - this.c0;
+                            if (this.J != null && (eventTime > 250 || sqrt > cn.M(200.0f))) {
+                                this.J.d(!z);
+                            } else if (z2) {
+                                d((-this.f) + this.e);
                             }
-                        }
-                    } else if (f3 > 0.0f) {
-                        float f9 = t52Var.r - f3;
-                        t52Var.r = f9;
-                        if (t52Var.y != null && f9 < (-t52Var.f) + t52Var.e) {
-                            float scrollY2 = r1.getScrollY() - ((t52Var.r + t52Var.f) - t52Var.e);
-                            t52Var.y.setScrollY((int) qhf.a(scrollY2, 0.0f, Math.max(r3.getContentHeight(), t52Var.y.getHeight()) - t52Var.e));
+                        } else if (z2) {
+                            d(0.0f);
                         }
                     }
-                    float a = qhf.a(t52Var.r, (-t52Var.f) + t52Var.e, (t52Var.getHeight() - t52Var.f) + t52Var.e);
-                    t52Var.r = a;
-                    if (t52Var.N && !t52Var.P) {
-                        t52Var.r = Math.min(a, (-t52Var.f) + t52Var.e);
-                    }
-                    t52Var.c();
                 }
+            }
+            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+            if ((!dispatchTouchEvent && !onTouchEvent && motionEvent.getAction() == 0) || dispatchTouchEvent || onTouchEvent) {
                 return true;
-            case 1:
-                ma3 ma3Var = (ma3) viewGroup;
-                if (ma3Var.n || ma3Var.f) {
-                    float f10 = i;
-                    if (Math.abs(f) >= f10 || Math.abs(f2) >= f10) {
-                        ma3Var.n = false;
-                        ma3Var.f = false;
-                        ma3Var.removeCallbacks(ma3Var.r);
-                        ma3Var.removeCallbacks(ma3Var.h);
-                    }
-                }
-                return false;
-            default:
-                h09 h09Var = (h09) viewGroup;
-                if (h09Var.e || h09Var.h) {
-                    motionEvent3 = motionEvent2;
-                } else {
-                    if (h09Var.H || h09Var.b != 1.0f || f > (-i) || Math.abs(f) < Math.abs(1.5f * f2)) {
-                        motionEvent3 = motionEvent2;
-                    } else {
-                        motionEvent3 = motionEvent2;
-                        if (!h09Var.d(h09Var.getChildAt(h09Var.b > 0.5f ? 1 : 0), motionEvent3)) {
-                            h09Var.e = true;
-                            MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < h09Var.getChildCount()) {
-                                h09Var.getChildAt(i2).dispatchTouchEvent(obtain2);
-                                i2++;
-                            }
-                            obtain2.recycle();
-                        }
-                    }
-                    h09Var.h = true;
-                }
-                if (h09Var.e) {
-                    h09Var.c = -1.0f;
-                    h09Var.b = 1.0f - Math.max(0.0f, Math.min(1.0f, (motionEvent3.getX() - motionEvent.getX()) / h09Var.getWidth()));
-                    h09Var.c(true);
-                }
-                return h09Var.e;
+            }
         }
+        return false;
+    }
+
+    public final void e(float f, boolean z, Runnable runnable) {
+        h8b h8bVar;
+        if (this.N && !z) {
+            f = (-getOffsetY()) + getTopActionBarOffsetY();
+        }
+        if (this.r == f || ((h8bVar = this.K) != null && ((float) h8bVar.m.i) == f)) {
+            if (runnable != null) {
+                runnable.run();
+            }
+            Runnable runnable2 = this.I;
+            if (runnable2 != null) {
+                runnable2.run();
+                return;
+            }
+            return;
+        }
+        this.n = f;
+        h8b h8bVar2 = this.w;
+        if (h8bVar2 != null) {
+            h8bVar2.d();
+        }
+        h8b h8bVar3 = this.K;
+        if (h8bVar3 != null) {
+            h8bVar3.d();
+        }
+        h8b h8bVar4 = new h8b(this, f0, f);
+        h8bVar4.m = bs1.k(f, 1200.0f, 1.0f);
+        h8bVar4.a(new w41(this, runnable, (byte) 2));
+        this.K = h8bVar4;
+        h8bVar4.h();
+    }
+
+    public float getOffsetY() {
+        return this.f;
+    }
+
+    public Object getRenderNode() {
+        if (this.a == null && Build.VERSION.SDK_INT >= 31) {
+            this.a = yx1.c();
+        }
+        return this.a;
+    }
+
+    public float getSwipeOffsetY() {
+        return this.r;
+    }
+
+    public float getTopActionBarOffsetY() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        Point point = cn.q;
+        this.L = cn.M(point.x > point.y ? 8.0f : 64.0f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void requestDisallowInterceptTouchEvent(boolean z) {
+        super.requestDisallowInterceptTouchEvent(z);
+        if (z) {
+            this.d = true;
+            this.c = false;
+        }
+    }
+
+    public void setAllowFullSizeSwipe(boolean z) {
+        this.P = z;
+    }
+
+    public void setAllowSwipes(boolean z) {
+        if (this.Q != z) {
+            this.Q = z;
+        }
+    }
+
+    public void setDelegate(q52 q52Var) {
+        this.J = q52Var;
+    }
+
+    public void setForceOffsetY(float f) {
+        this.f = f;
+        c();
+    }
+
+    public void setFullSize(boolean z) {
+        if (this.N != z) {
+            this.N = z;
+            if (!z) {
+                d(0.0f);
+            } else if (this.O) {
+                d(getTopActionBarOffsetY() + (-getOffsetY()));
+            }
+        }
+    }
+
+    public void setIsKeyboardVisible(j45 j45Var) {
+        this.M = j45Var;
+    }
+
+    public void setOffsetY(final float f) {
+        if (this.n != -2.1474836E9f) {
+            this.h = f;
+            return;
+        }
+        h8b h8bVar = this.w;
+        if (h8bVar != null) {
+            h8bVar.d();
+        }
+        final float f2 = this.f;
+        final float f3 = f - f2;
+        byte b = 0;
+        final boolean z = Math.abs((this.r + f2) - this.e) <= ((float) cn.M(1.0f));
+        if (this.s) {
+            this.f = f;
+            if (z) {
+                this.r = igf.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+            }
+            c();
+            return;
+        }
+        h8b h8bVar2 = this.w;
+        if (h8bVar2 != null) {
+            h8bVar2.d();
+        }
+        h8b h8bVar3 = new h8b(new rt4(f2));
+        h8bVar3.m = bs1.k(f, 1400.0f, 1.0f);
+        h8bVar3.b(new kz3() { // from class: n52
+            @Override // kz3
+            public final void a(h8b h8bVar4, float f4, float f5) {
+                r52 r52Var = r52.this;
+                r52Var.f = f4;
+                float f6 = f3;
+                float f7 = f2;
+                float f8 = f6 == 0.0f ? 1.0f : (f4 - f7) / f6;
+                if (z) {
+                    r52Var.r = igf.a(r52Var.r - (Math.max(0.0f, f6) * f8), (-r52Var.f) + r52Var.e, (r52Var.getHeight() - r52Var.f) + r52Var.e);
+                }
+                h8b h8bVar5 = r52Var.K;
+                if (h8bVar5 != null) {
+                    i8b i8bVar = h8bVar5.m;
+                    if (((float) i8bVar.i) == (-f7) + r52Var.e) {
+                        i8bVar.i = (-f) + r1;
+                    }
+                }
+                r52Var.c();
+            }
+        });
+        h8bVar3.a(new o52(this, f, b));
+        this.w = h8bVar3;
+        h8bVar3.h();
+    }
+
+    public void setScrollEndListener(Runnable runnable) {
+        this.I = runnable;
+    }
+
+    public void setScrollListener(Runnable runnable) {
+        this.H = runnable;
+    }
+
+    public void setShouldWaitWebViewScroll(boolean z) {
+        this.R = z;
+    }
+
+    public void setSwipeOffsetAnimationDisallowed(boolean z) {
+        this.s = z;
+    }
+
+    public void setSwipeOffsetY(float f) {
+        this.r = f;
+        c();
+    }
+
+    public void setTopActionBarOffsetY(float f) {
+        this.e = f;
+        c();
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+    }
+
+    public void setWebView(gy0 gy0Var) {
+        this.y = gy0Var;
     }
 }

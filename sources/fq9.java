@@ -1,13 +1,54 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fq9 implements Serializable {
-    public Object a;
+public final class fq9 extends h16 {
+    public static final fq9 n;
+    public final transient h68 e;
+    public final transient int f;
+    public transient g16 h;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    static {
+        h68 h68Var = new h68();
+        h68Var.d(3);
+        n = new fq9(h68Var);
+    }
+
+    public fq9(h68 h68Var) {
+        this.e = h68Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = h68Var.c;
+            if (i >= i2) {
+                this.f = hdf.e(j);
+                return;
+            } else {
+                tjf.j(i, i2);
+                j += h68Var.b[i];
+                i++;
+            }
+        }
+    }
+
+    @Override // s06
+    public final boolean m() {
+        throw null;
+    }
+
+    @Override // h16
+    public final j16 o() {
+        g16 g16Var = this.h;
+        if (g16Var != null) {
+            return g16Var;
+        }
+        g16 g16Var2 = new g16(this, (byte) 1);
+        this.h = g16Var2;
+        return g16Var2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.f;
     }
 }

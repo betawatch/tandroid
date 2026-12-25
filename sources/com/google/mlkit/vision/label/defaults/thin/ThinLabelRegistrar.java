@@ -3,28 +3,28 @@ package com.google.mlkit.vision.label.defaults.thin;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class ThinLabelRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        xu2 b = yu2.b(bme.class);
-        b.a(fl3.b(fu7.class));
-        b.f = cyf.r;
-        yu2 b2 = b.b();
-        xu2 b3 = yu2.b(bge.class);
-        b3.a(fl3.b(bme.class));
-        b3.a(fl3.b(sc4.class));
-        b3.f = o7g.s;
-        yu2 b4 = b3.b();
-        xu2 b5 = yu2.b(lw7.class);
+        vu2 b = wu2.b(ske.class);
+        b.a(dl3.b(rt7.class));
+        b.f = twf.r;
+        wu2 b2 = b.b();
+        vu2 b3 = wu2.b(see.class);
+        b3.a(dl3.b(ske.class));
+        b3.a(dl3.b(qc4.class));
+        b3.f = f6g.s;
+        wu2 b4 = b3.b();
+        vu2 b5 = wu2.b(xv7.class);
         b5.e = true;
-        b5.a(new fl3(1, 1, bge.class));
-        b5.f = ho2.w;
-        yu2 b6 = b5.b();
-        v4e v4eVar = e5e.f;
+        b5.a(new dl3(1, 1, see.class));
+        b5.f = fo2.w;
+        wu2 b6 = b5.b();
+        m3e m3eVar = v3e.f;
         Object[] objArr = {b2, b4, b6};
-        auf.a(3, objArr);
-        return new y7e(3, objArr);
+        ssf.a(3, objArr);
+        return new p6e(3, objArr);
     }
 }

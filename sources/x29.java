@@ -1,149 +1,31 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c39 b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class x29 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public b69 f;
-    public a69 g;
-    public int h;
-
-    public x29(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public /* synthetic */ x29(c39 c39Var, byte b) {
+        this.a = b;
+        this.b = c39Var;
     }
 
-    public final void a() {
-        b69 b69Var = this.f;
-        if (b69Var == null || this.g != null) {
-            return;
-        }
-        ArrayList arrayList = b69Var.h;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            a69 a69Var = (a69) obj;
-            String str = ((z59) ((ArrayList) a69Var.b.b).get(0)).d;
-            int i2 = this.a.months;
-            if (i2 != 12) {
-                Locale locale = Locale.ROOT;
-                if (str.equals("P" + i2 + "M")) {
-                    this.g = a69Var;
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c39 c39Var = this.b;
+        switch (b) {
+            case 0:
+                ro2 ro2Var = c39Var.h;
+                if (ro2Var != null) {
+                    ro2Var.close();
+                    break;
                 }
-            } else if (str.equals("P1Y")) {
-                this.g = a69Var;
-                return;
-            }
+                break;
+            default:
+                c39Var.a();
+                break;
         }
-    }
-
-    public final String b() {
-        boolean b = g41.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.currency;
-        }
-        if (this.f == null) {
-            return "";
-        }
-        a();
-        a69 a69Var = this.g;
-        return a69Var == null ? "" : ((z59) ((ArrayList) a69Var.b.b).get(0)).c;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public final String d() {
-        if (g41.b() || this.a.store_product == null) {
-            return yk0.h().e(g(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        yk0.h();
-        return yk0.f(b(), 6, g(), false);
-    }
-
-    public final String e() {
-        if (g41.b() || this.a.store_product == null) {
-            return yk0.h().e(h(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        yk0.h();
-        return yk0.f(b(), 6, h(), false);
-    }
-
-    public final String f() {
-        if (g41.b() || this.a.store_product == null) {
-            return yk0.h().e(i(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        yk0.h();
-        return yk0.f(b(), 6, i(), false);
-    }
-
-    public final long g() {
-        boolean b = g41.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.amount;
-        }
-        if (this.f == null) {
-            return 0L;
-        }
-        a();
-        a69 a69Var = this.g;
-        if (a69Var == null) {
-            return 0L;
-        }
-        return ((z59) ((ArrayList) a69Var.b.b).get(0)).b;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
     }
 }

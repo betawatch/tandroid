@@ -1,141 +1,164 @@
 // default package
 
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class ma5 extends ncf {
-    public final boolean a;
-    public final Paint b = new Paint();
+public final class ma5 extends fbf {
+    public final RenderNode a = new RenderNode("glass-fade-content");
+    public final RenderNode b = new RenderNode("glass-fade-overlay");
     public final Paint c;
     public final Paint d;
-    public int e;
-    public int f;
-    public final /* synthetic */ qa5 g;
+    public final Matrix e;
+    public LinearGradient f;
+    public int g;
+    public int h;
+    public int i;
+    public final /* synthetic */ oa5 j;
 
-    public ma5(qa5 qa5Var, boolean z) {
-        this.g = qa5Var;
-        Paint paint = new Paint(1);
+    public ma5(oa5 oa5Var) {
+        BlendMode blendMode;
+        this.j = oa5Var;
+        Paint paint = new Paint();
         this.c = paint;
         this.d = new Paint(1);
-        this.e = -1;
-        this.f = -1;
-        this.a = z;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        this.e = new Matrix();
+        this.g = -1;
+        this.h = -1;
+        blendMode = BlendMode.DST_IN;
+        paint.setBlendMode(blendMode);
     }
 
-    @Override // ncf
-    public final void b() {
-        this.e = -1;
-    }
-
-    @Override // ncf
-    public final void c(Canvas canvas) {
-        Paint paint;
+    @Override // fbf
+    public final void a(Rect rect, RectF rectF) {
         float f;
-        Paint paint2;
         float f2;
-        Paint paint3;
-        qa5 qa5Var;
+        int i;
+        int i2;
         float f3;
+        int i3;
+        int i4;
         float f4;
-        qa5 qa5Var2 = this.g;
-        Rect bounds = qa5Var2.getBounds();
-        int width = bounds.width();
-        int height = bounds.height();
-        float f5 = width;
-        int ceil = (int) Math.ceil(f5 / 5.0f);
-        float f6 = height;
-        int ceil2 = (int) Math.ceil(f6 / 5.0f);
-        boolean z = this.a;
-        boolean z2 = z ? qa5Var2.w : qa5Var2.x;
-        Paint paint4 = this.c;
-        Paint paint5 = this.d;
-        if (!z2 && this.e == width && this.f == height) {
-            qa5Var = qa5Var2;
-            paint2 = paint4;
-            f2 = f5;
-            paint3 = paint5;
+        float f5;
+        oa5 oa5Var = this.j;
+        ja5 ja5Var = oa5Var.h;
+        int i5 = (ja5Var == null || !ja5Var.i() || ja5Var.e() <= 0) ? 0 : 1;
+        if (i5 != 0) {
+            int e = ja5Var.e();
+            float f6 = i5 * e;
+            f = oa5.k(rectF.left, ja5Var.g(), e) - f6;
+            f2 = oa5.k(rectF.top, ja5Var.a(), e) - f6;
+            i = e;
         } else {
-            int i = qa5Var2.y;
-            if (i == 1 || i == 4) {
-                paint = paint4;
-                f = f6;
-            } else {
-                paint = paint4;
-                f = f5;
-            }
-            if (z) {
-                ra5 ra5Var = qa5Var2.H;
-                ra5Var.getClass();
-                paint2 = paint;
-                f2 = f5;
-                paint3 = paint5;
-                paint2.setShader(qa5Var2.l(ra5Var, f, 0.0f, -1, 5));
-                ra5 ra5Var2 = qa5Var2.I;
-                ra5Var2.getClass();
-                paint3.setShader(qa5Var2.l(ra5Var2, f, 0.0f, qa5Var2.L, 5));
-                qa5Var = qa5Var2;
-            } else {
-                paint2 = paint;
-                f2 = f5;
-                paint3 = paint5;
-                ra5 ra5Var3 = qa5Var2.J;
-                ra5Var3.getClass();
-                qa5Var = qa5Var2;
-                paint3.setShader(qa5Var2.l(ra5Var3, f, 0.0f, qa5Var2.N, 1));
-            }
-            this.e = width;
-            this.f = height;
-            if (z) {
-                qa5Var.w = false;
-            } else {
-                qa5Var.x = false;
-            }
+            f = rectF.left;
+            f2 = rectF.top;
+            i = 1;
         }
-        Paint paint6 = this.b;
-        if (!z) {
-            paint3.setAlpha(paint6.getAlpha());
-            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
-            return;
-        }
-        Paint paint7 = paint3;
-        canvas.save();
-        canvas.scale(5.0f, 5.0f);
-        float f7 = ceil;
-        float f8 = ceil2;
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
-        if (z) {
-            canvas.drawColor((qa5Var.L & 16777215) | (-16777216));
-            canvas.save();
-            canvas.scale(0.2f, 0.2f);
-            float f9 = bounds.left;
-            float f10 = qa5Var.d;
-            float f11 = f9 + f10;
-            float f12 = bounds.top;
-            float f13 = qa5Var.e;
-            float f14 = f12 + f13;
-            canvas.translate(-f11, -f14);
-            qa5Var.f.h(f11, f14, bounds.right + f10, f13 + bounds.bottom, canvas);
-            canvas.restore();
-            f3 = f7;
-            f4 = f8;
-            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        float f7 = f - rectF.left;
+        float f8 = f2 - rectF.top;
+        float f9 = i;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f9)) + i5;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f2) / f9)) + i5;
+        int ceil3 = (int) Math.ceil(rect.width() / f9);
+        int ceil4 = (int) Math.ceil(rect.height() / f9);
+        boolean z = oa5Var.w;
+        Paint paint = this.c;
+        if (!z && this.g == rect.width() && this.h == rect.height() && this.i == i) {
+            f3 = f2;
+            i2 = i5;
+            f4 = f;
+            i4 = ceil;
+            i3 = ceil2;
+            f5 = 0.0f;
         } else {
-            f3 = f7;
-            f4 = f8;
+            int i6 = oa5Var.y;
+            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
+            pa5 pa5Var = oa5Var.H;
+            pa5Var.getClass();
+            i2 = i5;
+            f3 = f2;
+            i3 = ceil2;
+            i4 = ceil;
+            f4 = f;
+            f5 = 0.0f;
+            LinearGradient l = oa5Var.l(pa5Var, height, 0.0f, -1, i);
+            this.f = l;
+            paint.setShader(l);
+            pa5 pa5Var2 = oa5Var.I;
+            pa5Var2.getClass();
+            LinearGradient l2 = oa5Var.l(pa5Var2, height, 0.0f, oa5Var.L, i);
+            this.b.setPosition(0, 0, ceil3, ceil4);
+            this.b.setPivotX(0.0f);
+            this.b.setPivotY(0.0f);
+            this.b.setScaleX(f9);
+            this.b.setScaleY(f9);
+            Paint paint2 = this.d;
+            paint2.setShader(l2);
+            this.b.beginRecording().drawRect(0.0f, 0.0f, ceil3, ceil4, paint2);
+            this.b.endRecording();
+            paint2.setShader(null);
+            this.g = rect.width();
+            this.h = rect.height();
+            this.i = i;
         }
-        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
-        canvas.restoreToCount(saveLayer);
-        canvas.restore();
+        Matrix matrix = this.e;
+        matrix.setTranslate((-f7) / f9, (-f8) / f9);
+        this.f.setLocalMatrix(matrix);
+        this.a.setPosition(0, 0, i4, i3);
+        this.a.setPivotX(f5);
+        this.a.setPivotY(f5);
+        this.a.setScaleX(f9);
+        this.a.setScaleY(f9);
+        this.a.setTranslationX(f7);
+        this.a.setTranslationY(f8);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        float f10 = i4;
+        float f11 = i3;
+        beginRecording.saveLayer(0.0f, 0.0f, f10, f11, null);
+        beginRecording.drawColor((oa5Var.L & 16777215) | (-16777216));
+        if (i2 != 0) {
+            oa5Var.h.d(f4, f3, i, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            oa5Var.f.h(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        beginRecording.drawRect(0.0f, 0.0f, f10, f11, paint);
+        beginRecording.restore();
+        this.a.endRecording();
+        oa5Var.w = false;
     }
 
-    @Override // ncf
+    @Override // fbf
+    public final void b() {
+        this.a.discardDisplayList();
+        this.b.discardDisplayList();
+        this.g = -1;
+    }
+
+    @Override // fbf
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
+        canvas.drawRenderNode(this.b);
+    }
+
+    @Override // fbf
+    public final boolean d() {
+        return this.a.hasDisplayList() && this.b.hasDisplayList();
+    }
+
+    @Override // fbf
     public final void e(float f) {
-        this.b.setAlpha(Math.round(f * 255.0f));
+        this.a.setAlpha(f);
+        this.b.setAlpha(f);
     }
 }

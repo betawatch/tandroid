@@ -1,11 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class tx1 {
-    public final /* synthetic */ wx1 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public tx1(wx1 wx1Var) {
-        this.a = wx1Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class tx1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ pu7 a;
+
+    public tx1(pu7 pu7Var) {
+        this.a = pu7Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.u(1.0f);
     }
 }

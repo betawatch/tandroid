@@ -1,82 +1,54 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kkb extends z5d {
-    public boolean c0;
-    public final /* synthetic */ llb d0;
+public final class kkb {
+    public TL_stats.PostInteractionCounters a;
+    public qh7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kkb(llb llbVar, Activity activity) {
-        super(activity, null);
-        this.d0 = llbVar;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            llb llbVar = this.d0;
-            if (llbVar.n0 != null) {
-                View currentView = getCurrentView();
-                pm1 pm1Var = llbVar.n0;
-                if (currentView == pm1Var) {
-                    boolean H = pm1Var.H(motionEvent.getX() - llbVar.n0.getX(), motionEvent.getY() - llbVar.n0.getY());
-                    pm1Var.T0 = H;
-                    if (H && pm1Var.d1.b.canScrollHorizontally(-1)) {
-                        z = true;
-                        this.c0 = z;
-                    }
-                }
-            }
-            z = false;
-            this.c0 = z;
+    public final int a() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).forwards;
         }
-        try {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (actionMasked != 1 && actionMasked != 3) {
-                return dispatchTouchEvent;
-            }
-            this.c0 = false;
-            return dispatchTouchEvent;
-        } catch (Throwable th) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.c0 = false;
-            }
-            throw th;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).forwards;
         }
+        return 0;
     }
 
-    @Override // z5d, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.c0 && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // z5d, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.c0 && B(motionEvent);
-    }
-
-    @Override // z5d
-    public final void u() {
-        llb llbVar = this.d0;
-        llbVar.x0(llbVar.l0.getCurrentPosition(), true);
-        llbVar.y0(false, 0.0f);
-    }
-
-    @Override // z5d
-    public final void w(boolean z) {
-        llb llbVar = this.d0;
-        float positionAnimated = llbVar.l0.getPositionAnimated();
-        llbVar.y0(!z, positionAnimated);
-        if (z) {
-            return;
+    public final int b() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).msg_id;
         }
-        llbVar.x0(Math.round(positionAnimated), true);
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).story_id;
+        }
+        return 0;
+    }
+
+    public final int c() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).reactions;
+        }
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).reactions;
+        }
+        return 0;
+    }
+
+    public final int d() {
+        TL_stats.PostInteractionCounters postInteractionCounters = this.a;
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersMessage) {
+            return ((TL_stats.TL_postInteractionCountersMessage) postInteractionCounters).views;
+        }
+        if (postInteractionCounters instanceof TL_stats.TL_postInteractionCountersStory) {
+            return ((TL_stats.TL_postInteractionCountersStory) postInteractionCounters).views;
+        }
+        return 0;
     }
 }

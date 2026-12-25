@@ -1,43 +1,94 @@
 // default package
 
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_setChatAvailableReactions;
+import org.telegram.tlgen.TLMethod_phone_getGroupCallChainBlocks;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ow2 implements Runnable {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ow2 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ ow2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public /* synthetic */ ow2(wx1 wx1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
+        this.a = (byte) 2;
+        this.c = wx1Var;
+        this.d = fileLocationArr;
+        this.e = str;
+        this.f = fileLocationArr2;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
         switch (b) {
             case 0:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                ((ConferenceCall) obj4).lambda$poll$8((TLMethod_phone_getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
                 break;
             case 1:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                cq7 cq7Var = (cq7) obj4;
+                TLMethod_messages_setChatAvailableReactions tLMethod_messages_setChatAvailableReactions = (TLMethod_messages_setChatAvailableReactions) obj3;
+                lc2 lc2Var = (lc2) obj2;
+                mc2 mc2Var = (mc2) obj;
+                cq7Var.getClass();
+                if (tLObject == null) {
+                    cn.g3(new td7(mc2Var, tL_error, (byte) 21));
+                    break;
+                } else {
+                    cq7Var.e4((TLRPC.Updates) tLObject, false);
+                    long j = this.b;
+                    TLRPC.ChatFull P0 = cq7Var.P0(j);
+                    if (P0 != null) {
+                        if (P0 instanceof TLRPC.TL_chatFull) {
+                            P0.flags |= 262144;
+                        }
+                        if (P0 instanceof TLRPC.TL_channelFull) {
+                            P0.flags |= TLObject.FLAG_30;
+                        }
+                        P0.available_reactions = tLMethod_messages_setChatAvailableReactions.available_reactions;
+                        cq7Var.getMessagesStorage().S1(P0, false);
+                    }
+                    cn.g3(new dp6(cq7Var, lc2Var, j, (byte) 6));
+                    break;
+                }
+            case 2:
+                cn.g3(new p27(tL_error, (wx1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
                 break;
             default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                cn.g3(new mp1(obj4, (Object) tLObject, this.b, obj3, obj2, obj, (byte) 6));
                 break;
         }
+    }
+
+    public /* synthetic */ ow2(Object obj, long j, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
+        this.e = obj3;
+        this.f = obj4;
+    }
+
+    public /* synthetic */ ow2(ConferenceCall conferenceCall, TLMethod_phone_getGroupCallChainBlocks tLMethod_phone_getGroupCallChainBlocks, long j, AtomicBoolean atomicBoolean, AtomicInteger atomicInteger) {
+        this.a = (byte) 0;
+        this.c = conferenceCall;
+        this.d = tLMethod_phone_getGroupCallChainBlocks;
+        this.b = j;
+        this.e = atomicBoolean;
+        this.f = atomicInteger;
     }
 }

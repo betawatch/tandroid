@@ -1,28 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class r94 implements v16 {
-    public final boolean a;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-    public r94(boolean z) {
-        this.a = z;
-    }
-
-    @Override // v16
-    public final o28 b() {
-        return null;
-    }
-
-    @Override // v16
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Empty{");
-        sb.append(this.a ? "Active" : "New");
-        sb.append('}');
-        return sb.toString();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class r94 extends e {
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        j5b j5bVar = new j5b(context, null);
+        this.fragmentView = j5bVar;
+        return j5bVar;
     }
 }

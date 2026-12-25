@@ -1,82 +1,82 @@
 // default package
 
-import org.telegram.ui.ActionBar.a;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class u72 {
-    public static final ro i = new ro("headerAlpha", (byte) 9);
-    public final a a;
-    public final v4b b;
-    public final n4a c;
-    public float d;
-    public float e;
-    public boolean f;
-    public boolean g = true;
-    public boolean h = true;
+public final /* synthetic */ class u72 implements o7, gw5, iw5, we, jj0 {
+    public final /* synthetic */ f82 a;
 
-    public u72(a aVar, v4b v4bVar, n4a n4aVar) {
-        this.a = aVar;
-        this.b = v4bVar;
-        this.c = n4aVar;
-        a();
+    public /* synthetic */ u72(f82 f82Var) {
+        this.a = f82Var;
     }
 
-    public final void a() {
-        boolean z = this.h;
-        float f = (z || !this.g) ? 0.0f : this.d;
-        float max = (z && this.g) ? Math.max(this.d, this.e) : 0.0f;
-        a aVar = this.a;
-        aVar.setAlpha(f);
-        aVar.setVisibility(f > 0.0f ? 0 : 4);
-        v4b v4bVar = this.b;
-        v4bVar.setAlpha(max);
-        v4bVar.setVisibility(max > 0.0f ? 0 : 4);
-    }
-
-    public final void b(float f) {
-        float f2 = this.d;
-        if (f2 != f) {
-            this.d = f;
-            a();
-            a52 a52Var = (a52) this.c.b;
-            if (f == 0.0f) {
-                o42 o42Var = a52Var.L1;
-                if (o42Var == null) {
-                    o42Var = a52Var.K1;
-                }
-                a52Var.p1(o42Var);
-            }
-            if ((f2 < 0.5f) != (f < 0.5f) || f == 0.0f) {
-                a52Var.E(true);
-            }
-            j42 j42Var = a52Var.d;
-            u32 u32Var = a52Var.P1;
-            u32 u32Var2 = a52Var.E2;
-            if (j42Var != null) {
-                j42Var.invalidate();
-            }
-            if (u32Var != null && u32Var2 != null) {
-                Object tag = u32Var.getTag();
-                o42 o42Var2 = a52Var.K1;
-                if (tag == null) {
-                    if (o42Var2 == null || o42Var2.X()) {
-                        u32Var2.setAlpha(1.0f - f);
-                        u32Var2.setTranslationY(cn.M(44.0f) * f);
-                    }
-                    u32Var.setTranslationY(cn.M(48.0f) * f);
-                } else if (o42Var2 == null) {
-                    float f3 = f == 0.0f ? 1.0f : 0.0f;
-                    if (u32Var2.getAlpha() != f3) {
-                        u32Var2.setAlpha(f3);
-                    }
-                }
-            }
-            t72 t72Var = a52Var.F1;
-            if (t72Var == null || a52Var.K1 != t72Var) {
-                return;
-            }
-            t72Var.invalidate();
+    @Override // gw5
+    public final boolean a(MotionEvent motionEvent, sc5 sc5Var) {
+        MotionEvent motionEvent2;
+        f82 f82Var = this.a;
+        if (f82Var.e0 != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-f82Var.e0) / 2.0f);
+            motionEvent2 = motionEvent;
+        } else {
+            motionEvent2 = null;
         }
+        boolean booleanValue = sc5Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override // jj0
+    public final void b() {
+        f82 f82Var = this.a;
+        f82Var.z0 = false;
+        f82Var.y0();
+    }
+
+    @Override // iw5
+    public final void c(int i) {
+        View childAt;
+        f82 f82Var = this.a;
+        ew ewVar = f82Var.j0;
+        f82Var.r0();
+        if (i != 1 || f82Var.f0 || ewVar.getChildCount() <= 0 || (childAt = ewVar.getChildAt(0)) == null) {
+            return;
+        }
+        View I = ewVar.I(childAt);
+        vo9 W = I == null ? null : ewVar.W(I);
+        if (W == null || W.b() != 0) {
+            return;
+        }
+        int M = f82Var.J0 == 0 ? 0 : cn.M(66.0f);
+        int top = childAt.getTop();
+        if (top < (-M)) {
+            p65 d = f82Var.b0.d();
+            f82Var.d0 = ((jxe) a.j()).newCameraUpdateLatLngZoom((hw5) d.b, d.a);
+            ewVar.C0(0, top + M, null);
+        }
+    }
+
+    @Override // o7
+    public final void h(int i) {
+        pc5 pc5Var = this.a.b0;
+        if (pc5Var != null) {
+            if (i == 2) {
+                pc5Var.j(0);
+            } else if (i == 3) {
+                pc5Var.j(1);
+            } else if (i == 4) {
+                pc5Var.j(2);
+            }
+        }
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        this.a.p0();
     }
 }

@@ -1,657 +1,332 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
-import android.util.Base64;
-import android.util.Property;
-import android.view.KeyEvent;
-import android.view.View;
+import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.widget.Space;
 import android.widget.TextView;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import org.telegram.messenger.b;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_auth_firebasePnvSignUp;
-import org.telegram.tlgen.TLMethod_auth_signUp;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tlgen.TLMethod_account_sendVerifyEmailCode;
+import org.telegram.tlgen.TLMethod_account_verifyEmail;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qt6 extends o6b implements l06 {
-    public final TextView H;
-    public String I;
-    public String J;
-    public boolean K;
-    public boolean L;
-    public Bundle M;
-    public boolean N;
-    public final vj9 O;
-    public final vj9 P;
-    public boolean Q;
-    public final m06 R;
-    public TLRPC.FileLocation S;
-    public TLRPC.FileLocation T;
-    public final /* synthetic */ ev6 U;
-    public final ab8 a;
-    public final ab8 b;
-    public final EditTextBoldCursor c;
-    public final EditTextBoldCursor d;
-    public final ge0 e;
-    public final le0 f;
-    public final eb1 h;
-    public final hl1 n;
-    public final il1 r;
-    public AnimatorSet s;
-    public final TextView w;
-    public final TextView x;
-    public final TextView y;
+public final class qt6 extends p5b {
+    public GoogleSignInAccount H;
+    public final /* synthetic */ bv6 I;
+    public final da8 a;
+    public final EditTextBoldCursor b;
+    public final TextView c;
+    public final tj6 d;
+    public final TextView e;
+    public final cv6 f;
+    public final yi9 h;
+    public Bundle n;
+    public boolean r;
+    public String s;
+    public String w;
+    public String x;
+    public String y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qt6(ev6 ev6Var, Context context) {
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0064  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00d8  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00dc  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0068  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qt6(bv6 bv6Var, Context context) {
         super(context);
-        this.U = ev6Var;
-        final byte b = 0;
-        this.N = false;
-        final byte b2 = 1;
-        this.Q = true;
+        int i;
+        this.I = bv6Var;
         setOrientation(1);
-        m06 m06Var = new m06(0, false, false);
-        this.R = m06Var;
-        m06Var.L = true;
-        m06Var.N = false;
-        m06Var.K = false;
-        m06Var.O = false;
-        m06Var.a = ev6Var;
-        m06Var.b = this;
         FrameLayout frameLayout = new FrameLayout(context);
-        addView(frameLayout, mgf.r(78, 78, 1));
-        le0 le0Var = new le0((h8c) null);
-        this.f = le0Var;
-        ge0 ge0Var = new ge0((byte) 7, context, this);
-        this.e = ge0Var;
-        ge0Var.setRoundRadius(cn.M(64.0f));
-        le0Var.f(13);
-        le0Var.j(5L, null, null, null);
-        ge0Var.setImageDrawable(le0Var);
-        frameLayout.addView(ge0Var, mgf.c(-1.0f, -1));
-        Paint paint = new Paint(1);
-        paint.setColor(1426063360);
-        eb1 eb1Var = new eb1(this, context, paint, (byte) 13);
-        this.h = eb1Var;
-        frameLayout.addView(eb1Var, mgf.c(-1.0f, -1));
-        eb1Var.setOnClickListener(new View.OnClickListener(this) { // from class: lt6
-            public final /* synthetic */ qt6 b;
-
-            {
-                this.b = this;
+        yi9 yi9Var = new yi9(context);
+        this.h = yi9Var;
+        yi9Var.f(R.raw.tsv_setup_mail, v28.E1, v28.E1, null);
+        yi9Var.setAutoRepeat(false);
+        frameLayout.addView(yi9Var, eff.e(v28.E1, v28.E1, 1));
+        if (!cn.Q1()) {
+            Point point = cn.q;
+            if (point.x <= point.y || cn.S1()) {
+                i = 0;
+                frameLayout.setVisibility(i);
+                addView(frameLayout, eff.e(-1, -2, 1));
+                TextView textView = new TextView(context);
+                this.c = textView;
+                yw2.t(textView, 1, 18.0f);
+                byte b = 3;
+                textView.setText(uo6.M0(bv6Var.J != 3 ? 2131751043 : 2131754434, null));
+                byte b2 = 17;
+                textView.setGravity(17);
+                textView.setLineSpacing(cn.M(2.0f), 1.0f);
+                addView(textView, eff.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+                tj6 tj6Var = new tj6(context, null);
+                this.d = tj6Var;
+                tj6Var.setTextSize(1, 14.0f);
+                tj6Var.setGravity(17);
+                tj6Var.setLineSpacing(cn.M(2.0f), 1.0f);
+                tj6Var.setText(uo6.M0(2131754435, null));
+                addView(tj6Var, eff.t(-2, -2, 1, 32, 8, 32, 0));
+                da8 da8Var = new da8(context, null);
+                this.a = da8Var;
+                da8Var.setText(uo6.M0(bv6Var.J != 3 ? 2131742153 : 2131742169, null));
+                EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+                this.b = editTextBoldCursor;
+                editTextBoldCursor.setCursorSize(cn.M(20.0f));
+                editTextBoldCursor.setCursorWidth(1.5f);
+                editTextBoldCursor.setImeOptions(268435461);
+                editTextBoldCursor.setTextSize(1, 17.0f);
+                editTextBoldCursor.setMaxLines(1);
+                editTextBoldCursor.setInputType(33);
+                editTextBoldCursor.setOnFocusChangeListener(new pv0(this, (byte) 11));
+                editTextBoldCursor.setBackground(null);
+                editTextBoldCursor.setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
+                da8Var.e(editTextBoldCursor);
+                da8Var.addView(editTextBoldCursor, eff.e(-1, -2, 48));
+                editTextBoldCursor.setOnEditorActionListener(new t6(this, b2));
+                addView(da8Var, eff.k(16.0f, 24.0f, 16.0f, 0.0f, -1, 58));
+                TextView textView2 = new TextView(context);
+                this.e = textView2;
+                textView2.setGravity(3);
+                textView2.setTextSize(1, 14.0f);
+                textView2.setLineSpacing(cn.M(2.0f), 1.0f);
+                textView2.setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
+                textView2.setMaxLines(2);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d ");
+                Drawable drawable = context.getDrawable(R.drawable.googleg_standard_color_18);
+                drawable.setBounds(0, cn.M(9.0f), cn.M(18.0f), cn.M(27.0f));
+                spannableStringBuilder.setSpan(new ImageSpan(drawable, 0), 0, 1, 33);
+                spannableStringBuilder.setSpan(new b33(b), 1, 2, 33);
+                spannableStringBuilder.append((CharSequence) uo6.M0(2131744877, null));
+                textView2.setText(spannableStringBuilder);
+                cv6 cv6Var = new cv6(context);
+                this.f = cv6Var;
+                addView(new Space(context), eff.l(1.0f, 0, 0));
+                FrameLayout frameLayout2 = new FrameLayout(context);
+                frameLayout2.addView(textView2, eff.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 24.0f));
+                frameLayout2.addView(cv6Var, eff.d(-2, 16.0f, 83, 0.0f, 0.0f, 0.0f, 70.0f));
+                cv6Var.setMeasureAfter(textView2);
+                addView(frameLayout2, eff.o(-1, -2));
+                xg8.n(frameLayout2);
+                frameLayout2.setOnClickListener(new w75(this, (byte) 29));
             }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                qt6 qt6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        hl1 hl1Var = qt6Var.n;
-                        vj9 vj9Var = qt6Var.O;
-                        qt6Var.R.n(qt6Var.S != null, new cs6(qt6Var, (byte) 1), new n1(qt6Var, (byte) 26), 0);
-                        qt6Var.Q = false;
-                        hl1Var.setAnimation(vj9Var);
-                        vj9Var.I(0);
-                        vj9Var.L(43);
-                        hl1Var.d();
-                        break;
-                    default:
-                        if (qt6Var.U.Z.getTag() == null) {
-                            qt6Var.c(false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        vj9 vj9Var = new vj9(R.raw.camera, cn.M(70.0f), cn.M(70.0f), false, null);
-        this.O = vj9Var;
-        this.P = new vj9(R.raw.camera_wait, cn.M(70.0f), cn.M(70.0f), false, null);
-        hl1 hl1Var = new hl1((byte) 4, context, this);
-        this.n = hl1Var;
-        hl1Var.setScaleType(ImageView.ScaleType.CENTER);
-        hl1Var.setAnimation(vj9Var);
-        hl1Var.setEnabled(false);
-        hl1Var.setClickable(false);
-        frameLayout.addView(hl1Var, mgf.c(-1.0f, -1));
-        hl1Var.addOnAttachStateChangeListener(new pt6(this));
-        il1 il1Var = new il1((l06) this, context, (byte) 2);
-        this.r = il1Var;
-        il1Var.setSize(cn.M(30.0f));
-        il1Var.setProgressColor(-1);
-        frameLayout.addView(il1Var, mgf.c(-1.0f, -1));
-        o(false);
-        TextView textView = new TextView(context);
-        this.H = textView;
-        textView.setText(xo6.M0(2131745899, null));
-        textView.setTextSize(1, 18.0f);
-        textView.setTypeface(cn.o());
-        textView.setLineSpacing(cn.M(2.0f), 1.0f);
-        textView.setGravity(1);
-        addView(textView, mgf.t(-2, -2, 1, 8, 12, 8, 0));
-        TextView textView2 = new TextView(context);
-        this.w = textView2;
-        textView2.setText(xo6.M0(2131745900, "RegisterText2"));
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setLineSpacing(cn.M(2.0f), 1.0f);
-        addView(textView2, mgf.t(-2, -2, 1, 8, 6, 8, 0));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        addView(frameLayout2, mgf.k(8.0f, 21.0f, 8.0f, 0.0f, -1, -2));
-        ab8 ab8Var = new ab8(context, null);
-        this.a = ab8Var;
-        ab8Var.setText(xo6.M0(2131750612, null));
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.c = editTextBoldCursor;
-        editTextBoldCursor.setCursorSize(cn.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setImeOptions(268435461);
-        editTextBoldCursor.setTextSize(1, 17.0f);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setInputType(TLObject.FLAG_13);
-        editTextBoldCursor.setOnFocusChangeListener(new View.OnFocusChangeListener(this) { // from class: mt6
-            public final /* synthetic */ qt6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnFocusChangeListener
-            public final void onFocusChange(View view, boolean z) {
-                float f;
-                byte b3 = b;
-                qt6 qt6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ab8 ab8Var2 = qt6Var.a;
-                        f = z ? 1.0f : 0.0f;
-                        ab8Var2.b(f, f, true);
-                        break;
-                    default:
-                        ab8 ab8Var3 = qt6Var.b;
-                        f = z ? 1.0f : 0.0f;
-                        ab8Var3.b(f, f, true);
-                        break;
-                }
-            }
-        });
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
-        ab8Var.e(editTextBoldCursor);
-        ab8Var.addView(editTextBoldCursor, mgf.e(-1, -2, 48));
-        editTextBoldCursor.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: nt6
-            public final /* synthetic */ qt6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.widget.TextView.OnEditorActionListener
-            public final boolean onEditorAction(TextView textView3, int i, KeyEvent keyEvent) {
-                byte b3 = b;
-                qt6 qt6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        if (i != 5) {
-                            return false;
-                        }
-                        qt6Var.d.requestFocus();
-                        return true;
-                    default:
-                        if (i != 6 && i != 5) {
-                            return false;
-                        }
-                        qt6Var.h(null);
-                        return true;
-                }
-            }
-        });
-        ab8 ab8Var2 = new ab8(context, null);
-        this.b = ab8Var2;
-        ab8Var2.setText(xo6.M0(2131748668, null));
+        }
+        i = 8;
+        frameLayout.setVisibility(i);
+        addView(frameLayout, eff.e(-1, -2, 1));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        yw2.t(textView3, 1, 18.0f);
+        byte b3 = 3;
+        textView3.setText(uo6.M0(bv6Var.J != 3 ? 2131751043 : 2131754434, null));
+        byte b22 = 17;
+        textView3.setGravity(17);
+        textView3.setLineSpacing(cn.M(2.0f), 1.0f);
+        addView(textView3, eff.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        tj6 tj6Var2 = new tj6(context, null);
+        this.d = tj6Var2;
+        tj6Var2.setTextSize(1, 14.0f);
+        tj6Var2.setGravity(17);
+        tj6Var2.setLineSpacing(cn.M(2.0f), 1.0f);
+        tj6Var2.setText(uo6.M0(2131754435, null));
+        addView(tj6Var2, eff.t(-2, -2, 1, 32, 8, 32, 0));
+        da8 da8Var2 = new da8(context, null);
+        this.a = da8Var2;
+        da8Var2.setText(uo6.M0(bv6Var.J != 3 ? 2131742153 : 2131742169, null));
         EditTextBoldCursor editTextBoldCursor2 = new EditTextBoldCursor(context);
-        this.d = editTextBoldCursor2;
+        this.b = editTextBoldCursor2;
         editTextBoldCursor2.setCursorSize(cn.M(20.0f));
         editTextBoldCursor2.setCursorWidth(1.5f);
-        editTextBoldCursor2.setImeOptions(268435462);
+        editTextBoldCursor2.setImeOptions(268435461);
         editTextBoldCursor2.setTextSize(1, 17.0f);
         editTextBoldCursor2.setMaxLines(1);
-        editTextBoldCursor2.setInputType(TLObject.FLAG_13);
-        editTextBoldCursor2.setOnFocusChangeListener(new View.OnFocusChangeListener(this) { // from class: mt6
-            public final /* synthetic */ qt6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnFocusChangeListener
-            public final void onFocusChange(View view, boolean z) {
-                float f;
-                byte b3 = b2;
-                qt6 qt6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ab8 ab8Var22 = qt6Var.a;
-                        f = z ? 1.0f : 0.0f;
-                        ab8Var22.b(f, f, true);
-                        break;
-                    default:
-                        ab8 ab8Var3 = qt6Var.b;
-                        f = z ? 1.0f : 0.0f;
-                        ab8Var3.b(f, f, true);
-                        break;
-                }
-            }
-        });
+        editTextBoldCursor2.setInputType(33);
+        editTextBoldCursor2.setOnFocusChangeListener(new pv0(this, (byte) 11));
         editTextBoldCursor2.setBackground(null);
         editTextBoldCursor2.setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
-        ab8Var2.e(editTextBoldCursor2);
-        ab8Var2.addView(editTextBoldCursor2, mgf.e(-1, -2, 48));
-        editTextBoldCursor2.setOnEditorActionListener(new TextView.OnEditorActionListener(this) { // from class: nt6
-            public final /* synthetic */ qt6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.widget.TextView.OnEditorActionListener
-            public final boolean onEditorAction(TextView textView3, int i, KeyEvent keyEvent) {
-                byte b3 = b2;
-                qt6 qt6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        if (i != 5) {
-                            return false;
-                        }
-                        qt6Var.d.requestFocus();
-                        return true;
-                    default:
-                        if (i != 6 && i != 5) {
-                            return false;
-                        }
-                        qt6Var.h(null);
-                        return true;
-                }
-            }
-        });
-        boolean Q1 = cn.Q1();
-        boolean hasFocus = editTextBoldCursor.hasFocus();
-        boolean hasFocus2 = editTextBoldCursor2.hasFocus();
-        frameLayout2.removeAllViews();
-        if (Q1) {
-            LinearLayout linearLayout = new LinearLayout(ev6Var.getParentActivity());
-            linearLayout.setOrientation(0);
-            ab8Var.setText(xo6.M0(2131750611, null));
-            ab8Var2.setText(xo6.M0(2131748667, null));
-            linearLayout.addView(ab8Var, mgf.m(1.0f, 0, -2, 0, 8, 0));
-            linearLayout.addView(ab8Var2, mgf.m(1.0f, 0, -2, 8, 0, 0));
-            frameLayout2.addView(linearLayout);
-            if (hasFocus) {
-                editTextBoldCursor.requestFocus();
-                cn.I3(editTextBoldCursor);
-            } else if (hasFocus2) {
-                editTextBoldCursor2.requestFocus();
-                cn.I3(editTextBoldCursor2);
-            }
-        } else {
-            ab8Var.setText(xo6.M0(2131750612, null));
-            ab8Var2.setText(xo6.M0(2131748668, null));
-            frameLayout2.addView(ab8Var, mgf.d(-1, -2.0f, 48, 8.0f, 0.0f, 8.0f, 0.0f));
-            frameLayout2.addView(ab8Var2, mgf.d(-1, -2.0f, 48, 8.0f, 82.0f, 8.0f, 0.0f));
-        }
-        TextView textView3 = new TextView(context);
-        this.x = textView3;
-        textView3.setText(xo6.M0(2131752515, "CancelRegistration"));
-        textView3.setGravity((xo6.a0 ? 5 : 3) | 1);
-        textView3.setTextSize(1, 14.0f);
-        textView3.setLineSpacing(cn.M(2.0f), 1.0f);
-        textView3.setPadding(0, cn.M(24.0f), 0, 0);
-        textView3.setVisibility(8);
-        addView(textView3, mgf.t(-2, -2, (xo6.a0 ? 5 : 3) | 48, 0, 20, 0, 0));
-        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: lt6
-            public final /* synthetic */ qt6 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                qt6 qt6Var = this.b;
-                switch (b3) {
-                    case 0:
-                        hl1 hl1Var2 = qt6Var.n;
-                        vj9 vj9Var2 = qt6Var.O;
-                        qt6Var.R.n(qt6Var.S != null, new cs6(qt6Var, (byte) 1), new n1(qt6Var, (byte) 26), 0);
-                        qt6Var.Q = false;
-                        hl1Var2.setAnimation(vj9Var2);
-                        vj9Var2.I(0);
-                        vj9Var2.L(43);
-                        hl1Var2.d();
-                        break;
-                    default:
-                        if (qt6Var.U.Z.getTag() == null) {
-                            qt6Var.c(false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        FrameLayout frameLayout3 = new FrameLayout(context);
-        addView(frameLayout3, mgf.r(-1, -1, 83));
-        TextView textView4 = new TextView(context);
-        this.y = textView4;
-        textView4.setMovementMethod(new ym((byte) 0));
-        textView4.setTextSize(1, cn.Q1() ? 13.0f : 14.0f);
-        textView4.setLineSpacing(cn.M(2.0f), 1.0f);
-        textView4.setGravity(16);
-        frameLayout3.addView(textView4, mgf.d(-2, 56.0f, 83, 14.0f, 0.0f, 70.0f, 32.0f));
-        xh8.n(textView4);
-        String M0 = xo6.M0(2131743643, "TermsOfServiceLogin");
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf(42);
-        int lastIndexOf = M0.lastIndexOf(42);
-        if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-            spannableStringBuilder.setSpan(new a61(this, (byte) 9), indexOf, lastIndexOf - 1, 33);
-        }
-        textView4.setText(spannableStringBuilder);
+        da8Var2.e(editTextBoldCursor2);
+        da8Var2.addView(editTextBoldCursor2, eff.e(-1, -2, 48));
+        editTextBoldCursor2.setOnEditorActionListener(new t6(this, b22));
+        addView(da8Var2, eff.k(16.0f, 24.0f, 16.0f, 0.0f, -1, 58));
+        TextView textView22 = new TextView(context);
+        this.e = textView22;
+        textView22.setGravity(3);
+        textView22.setTextSize(1, 14.0f);
+        textView22.setLineSpacing(cn.M(2.0f), 1.0f);
+        textView22.setPadding(cn.M(16.0f), cn.M(16.0f), cn.M(16.0f), cn.M(16.0f));
+        textView22.setMaxLines(2);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("d ");
+        Drawable drawable2 = context.getDrawable(R.drawable.googleg_standard_color_18);
+        drawable2.setBounds(0, cn.M(9.0f), cn.M(18.0f), cn.M(27.0f));
+        spannableStringBuilder2.setSpan(new ImageSpan(drawable2, 0), 0, 1, 33);
+        spannableStringBuilder2.setSpan(new b33(b3), 1, 2, 33);
+        spannableStringBuilder2.append((CharSequence) uo6.M0(2131744877, null));
+        textView22.setText(spannableStringBuilder2);
+        cv6 cv6Var2 = new cv6(context);
+        this.f = cv6Var2;
+        addView(new Space(context), eff.l(1.0f, 0, 0));
+        FrameLayout frameLayout22 = new FrameLayout(context);
+        frameLayout22.addView(textView22, eff.d(-2, -2.0f, 83, 0.0f, 0.0f, 0.0f, 24.0f));
+        frameLayout22.addView(cv6Var2, eff.d(-2, 16.0f, 83, 0.0f, 0.0f, 0.0f, 70.0f));
+        cv6Var2.setMeasureAfter(textView22);
+        addView(frameLayout22, eff.o(-1, -2));
+        xg8.n(frameLayout22);
+        frameLayout22.setOnClickListener(new w75(this, (byte) 29));
     }
 
-    @Override // l06
-    public final boolean C() {
-        return false;
-    }
-
-    @Override // o6b
+    @Override // p5b
     public final boolean b() {
-        return true;
+        return !this.I.n0;
     }
 
-    @Override // l06
-    public final void b0(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        cn.g3(new k56((Object) this, (Object) photoSize2, (Object) photoSize, (byte) 29));
-    }
-
-    @Override // o6b
-    public final boolean c(boolean z) {
-        byte b = 0;
-        ev6 ev6Var = this.U;
-        if (z) {
-            ev6Var.O1(true, true);
-            this.N = false;
-            this.M = null;
-            return true;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ev6Var.getParentActivity());
-        String M0 = xo6.M0(2131742291, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        efVar.X = xo6.M0(2131754033, "AreYouSureRegistration");
-        alertDialog$Builder.g(xo6.M0(2131744291, "Stop"), new jt6(this, b));
-        alertDialog$Builder.j(xo6.M0(2131751694, "Continue"), null);
-        ev6Var.showDialog(efVar);
-        return false;
-    }
-
-    @Override // o6b
-    public final void d() {
-        this.N = false;
-    }
-
-    @Override // l06
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // l06
-    public du8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // o6b
+    @Override // p5b
     public String getHeaderName() {
-        return xo6.M0(2131742153, "YourName");
+        return uo6.M0(2131754434, "AddEmailTitle");
     }
 
-    @Override // l06
-    public String getInitialSearchString() {
-        return null;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // o6b
+    @Override // p5b
     public final void h(String str) {
-        TLMethod_auth_signUp tLMethod_auth_signUp;
         int i;
-        if (this.N) {
+        int i2;
+        if (this.r) {
             return;
         }
-        ev6 ev6Var = this.U;
-        TLRPC.TL_help_termsOfService tL_help_termsOfService = ev6Var.y0;
-        if (tL_help_termsOfService != null && tL_help_termsOfService.popup) {
-            p(true);
-            return;
-        }
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        if (editTextBoldCursor.length() == 0) {
-            ev6.U1(this.a, true);
-            return;
-        }
-        this.N = true;
-        boolean z = this.K;
-        EditTextBoldCursor editTextBoldCursor2 = this.d;
-        if (z) {
-            TLMethod_auth_firebasePnvSignUp tLMethod_auth_firebasePnvSignUp = new TLMethod_auth_firebasePnvSignUp();
-            tLMethod_auth_firebasePnvSignUp.first_name = editTextBoldCursor.getText().toString();
-            tLMethod_auth_firebasePnvSignUp.last_name = editTextBoldCursor2.getText().toString();
-            tLMethod_auth_signUp = tLMethod_auth_firebasePnvSignUp;
-        } else {
-            TLMethod_auth_signUp tLMethod_auth_signUp2 = new TLMethod_auth_signUp();
-            tLMethod_auth_signUp2.auto_code_entry = this.L;
-            tLMethod_auth_signUp2.phone_code_hash = this.J;
-            tLMethod_auth_signUp2.phone_number = this.I;
-            tLMethod_auth_signUp2.first_name = editTextBoldCursor.getText().toString();
-            tLMethod_auth_signUp2.last_name = editTextBoldCursor2.getText().toString();
-            tLMethod_auth_signUp = tLMethod_auth_signUp2;
-        }
-        ev6Var.R1(0, true);
-        i = ((e) ev6Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_auth_signUp, new oc((byte) 0), new o35((Object) this, (byte) 16), 10);
-    }
-
-    @Override // o6b
-    public final void j() {
-        TextView textView = this.y;
-        if (textView != null) {
-            if (this.U.f) {
-                textView.setAlpha(1.0f);
+        GoogleSignInAccount googleSignInAccount = this.H;
+        String obj = googleSignInAccount != null ? googleSignInAccount.c : this.b.getText().toString();
+        Bundle bundle = new Bundle();
+        bundle.putString("phone", this.s);
+        bundle.putString("ephone", this.w);
+        bundle.putString("phoneFormated", this.x);
+        bundle.putString("phoneHash", this.y);
+        bundle.putString("email", obj);
+        bundle.putBoolean("setup", true);
+        GoogleSignInAccount googleSignInAccount2 = this.H;
+        bv6 bv6Var = this.I;
+        if (googleSignInAccount2 != null) {
+            TLMethod_account_verifyEmail tLMethod_account_verifyEmail = new TLMethod_account_verifyEmail();
+            if (bv6Var.J == 3) {
+                tLMethod_account_verifyEmail.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
             } else {
-                textView.setAlpha(0.0f);
-                textView.animate().alpha(1.0f).setDuration(200L).setStartDelay(300L).setInterpolator(cn.F).start();
+                TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup = new TLRPC.TL_emailVerifyPurposeLoginSetup();
+                tL_emailVerifyPurposeLoginSetup.phone_number = this.x;
+                tL_emailVerifyPurposeLoginSetup.phone_code_hash = this.y;
+                tLMethod_account_verifyEmail.purpose = tL_emailVerifyPurposeLoginSetup;
             }
+            TLRPC.TL_emailVerificationGoogle tL_emailVerificationGoogle = new TLRPC.TL_emailVerificationGoogle();
+            tL_emailVerificationGoogle.token = this.H.b;
+            tLMethod_account_verifyEmail.verification = tL_emailVerificationGoogle;
+            this.H = null;
+            i2 = ((e) bv6Var).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_verifyEmail, new vi5(this, bundle, tLMethod_account_verifyEmail, (byte) 8), 10);
+            return;
         }
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        if (editTextBoldCursor != null) {
-            editTextBoldCursor.requestFocus();
-            editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            cn.I3(editTextBoldCursor);
+        if (TextUtils.isEmpty(obj)) {
+            n();
+            return;
         }
-        cn.h3(new cs6(this, (byte) 3), ev6.G0);
+        this.r = true;
+        bv6Var.R1(0, true);
+        TLMethod_account_sendVerifyEmailCode tLMethod_account_sendVerifyEmailCode = new TLMethod_account_sendVerifyEmailCode();
+        if (bv6Var.J == 3) {
+            tLMethod_account_sendVerifyEmailCode.purpose = new TLRPC.TL_emailVerifyPurposeLoginChange();
+        } else {
+            TLRPC.TL_emailVerifyPurposeLoginSetup tL_emailVerifyPurposeLoginSetup2 = new TLRPC.TL_emailVerifyPurposeLoginSetup();
+            tL_emailVerifyPurposeLoginSetup2.phone_number = this.x;
+            tL_emailVerifyPurposeLoginSetup2.phone_code_hash = this.y;
+            tLMethod_account_sendVerifyEmailCode.purpose = tL_emailVerifyPurposeLoginSetup2;
+        }
+        tLMethod_account_sendVerifyEmailCode.email = obj;
+        i = ((e) bv6Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_account_sendVerifyEmailCode, new vi5(this, bundle, tLMethod_account_sendVerifyEmailCode, (byte) 9), 10);
     }
 
-    @Override // o6b
+    @Override // p5b
+    public final void j() {
+        cn.h3(new pt6(this, (byte) 0), bv6.G0);
+    }
+
+    @Override // p5b
     public final void k(Bundle bundle) {
-        byte[] decode;
-        Bundle bundle2 = bundle.getBundle("registerview_params");
-        this.M = bundle2;
+        Bundle bundle2 = bundle.getBundle("emailsetup_params");
+        this.n = bundle2;
         if (bundle2 != null) {
             m(bundle2, true);
         }
-        try {
-            String string = bundle.getString("terms");
-            if (string != null && (decode = Base64.decode(string, 0)) != null) {
-                SerializedData serializedData = new SerializedData(decode);
-                this.U.y0 = TLRPC.TL_help_termsOfService.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                serializedData.cleanup();
-            }
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-        String string2 = bundle.getString("registerview_first");
-        if (string2 != null) {
-            this.c.setText(string2);
-        }
-        String string3 = bundle.getString("registerview_last");
-        if (string3 != null) {
-            this.d.setText(string3);
+        String string = bundle.getString("emailsetup_email");
+        if (string != null) {
+            this.b.setText(string);
         }
     }
 
-    @Override // o6b
+    @Override // p5b
     public final void l(Bundle bundle) {
-        String obj = this.c.getText().toString();
-        if (obj.length() != 0) {
-            bundle.putString("registerview_first", obj);
+        String obj = this.b.getText().toString();
+        if (obj != null && obj.length() != 0) {
+            bundle.putString("emailsetup_email", obj);
         }
-        String obj2 = this.d.getText().toString();
-        if (obj2.length() != 0) {
-            bundle.putString("registerview_last", obj2);
-        }
-        ev6 ev6Var = this.U;
-        TLRPC.TL_help_termsOfService tL_help_termsOfService = ev6Var.y0;
-        if (tL_help_termsOfService != null) {
-            SerializedData serializedData = new SerializedData(tL_help_termsOfService.getObjectSize());
-            ev6Var.y0.serializeToStream(serializedData);
-            bundle.putString("terms", Base64.encodeToString(serializedData.toByteArray(), 0));
-            serializedData.cleanup();
-        }
-        Bundle bundle2 = this.M;
+        Bundle bundle2 = this.n;
         if (bundle2 != null) {
-            bundle.putBundle("registerview_params", bundle2);
+            bundle.putBundle("emailsetup_params", bundle2);
         }
     }
 
-    @Override // o6b
+    @Override // p5b
     public final void m(Bundle bundle, boolean z) {
         if (bundle == null) {
             return;
         }
-        this.c.setText("");
-        this.d.setText("");
-        this.I = bundle.getString("phoneFormated");
-        this.J = bundle.getString("phoneHash");
-        this.K = bundle.getBoolean("fromFirebasePhoneNumberVerification");
-        this.L = bundle.getBoolean("autoCodeEntry");
-        this.M = bundle;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setText("");
+        this.n = bundle;
+        this.s = bundle.getString("phone");
+        this.w = this.n.getString("ephone");
+        this.x = this.n.getString("phoneFormated");
+        this.y = this.n.getString("phoneHash");
+        int i = (bundle.getBoolean("googleSignInAllowed") && b.b.hasServices()) ? 0 : 8;
+        this.f.setVisibility(i);
+        this.e.setVisibility(i);
+        this.I.d2(editTextBoldCursor);
+        editTextBoldCursor.requestFocus();
     }
 
     public final void n() {
-        this.y.animate().alpha(0.0f).setDuration(150L).setStartDelay(0L).setInterpolator(cn.G).start();
-    }
-
-    public final void o(boolean z) {
-        hl1 hl1Var = this.n;
-        if (hl1Var == null) {
+        da8 da8Var = this.a;
+        if (this.I.getParentActivity() == null) {
             return;
         }
-        AnimatorSet animatorSet = this.s;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.s = null;
+        try {
+            da8Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
-        il1 il1Var = this.r;
-        if (!z) {
-            hl1Var.setAlpha(1.0f);
-            hl1Var.setVisibility(0);
-            il1Var.setAlpha(0.0f);
-            il1Var.setVisibility(4);
-            return;
-        }
-        this.s = new AnimatorSet();
-        hl1Var.setVisibility(0);
-        AnimatorSet animatorSet2 = this.s;
-        Property property = View.ALPHA;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(hl1Var, (Property<hl1, Float>) property, 1.0f), ObjectAnimator.ofFloat(il1Var, (Property<il1, Float>) property, 0.0f));
-        this.s.setDuration(180L);
-        this.s.addListener(new so4((Object) this, (byte) 24));
-        this.s.start();
+        this.b.requestFocus();
+        bv6.U1(da8Var, true);
+        postDelayed(new pt6(this, (byte) 1), 300L);
     }
 
-    public final void p(boolean z) {
-        ev6 ev6Var = this.U;
-        if (ev6Var.y0 == null) {
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ev6Var.getParentActivity());
-        String M0 = xo6.M0(2131743644, "TermsOfService");
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        if (z) {
-            alertDialog$Builder.j(xo6.M0(2131754712, "Accept"), new jt6(this, (byte) 1));
-            alertDialog$Builder.g(xo6.M0(2131751527, "Decline"), new jt6(this, (byte) 2));
-        } else {
-            alertDialog$Builder.j(xo6.M0(2131747393, "OK"), null);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ev6Var.y0.text);
-        fi7.b(spannableStringBuilder, ev6Var.y0.entities, false, false, false, false, 0);
-        efVar.X = spannableStringBuilder;
-        ev6Var.showDialog(efVar);
-    }
-
-    @Override // o6b
+    @Override // p5b
     public final void updateColors() {
-        this.f.invalidateSelf();
-        int i = l8c.A6;
-        this.H.setTextColor(l8c.v0(null, i, false));
-        int i2 = l8c.x6;
-        this.w.setTextColor(l8c.v0(null, i2, false));
-        int v0 = l8c.v0(null, i, false);
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        editTextBoldCursor.setTextColor(v0);
-        int i3 = l8c.f6;
-        editTextBoldCursor.setCursorColor(l8c.v0(null, i3, false));
-        int v02 = l8c.v0(null, i, false);
-        EditTextBoldCursor editTextBoldCursor2 = this.d;
-        editTextBoldCursor2.setTextColor(v02);
-        editTextBoldCursor2.setCursorColor(l8c.v0(null, i3, false));
-        this.x.setTextColor(l8c.v0(null, l8c.k6, false));
-        int v03 = l8c.v0(null, i2, false);
-        TextView textView = this.y;
-        textView.setTextColor(v03);
-        textView.setLinkTextColor(l8c.v0(null, l8c.D6, false));
-        this.a.f();
-        this.b.f();
-    }
-
-    @Override // l06
-    public final void a0() {
-    }
-
-    @Override // l06
-    public final void M(float f) {
-    }
-
-    @Override // l06
-    public final void U(boolean z, boolean z2) {
+        int i = d7c.A6;
+        this.c.setTextColor(d7c.v0(null, i, false));
+        int v0 = d7c.v0(null, d7c.x6, false);
+        tj6 tj6Var = this.d;
+        tj6Var.setTextColor(v0);
+        tj6Var.setLinkTextColor(d7c.v0(null, d7c.Rc, false));
+        this.b.setTextColor(d7c.v0(null, i, false));
+        this.e.setTextColor(d7c.v0(null, d7c.k6, false));
+        this.f.updateColors();
+        this.a.invalidate();
     }
 }

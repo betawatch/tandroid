@@ -1,23 +1,47 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ws1 extends o54 {
-    public final /* synthetic */ yx1 P1;
+public final /* synthetic */ class ws1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xs1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ bl9 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ pl9 n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ws1(yx1 yx1Var, e eVar, Activity activity, h8c h8cVar, ArrayList arrayList) {
-        super(eVar, activity, h8cVar, arrayList);
-        this.P1 = yx1Var;
+    public /* synthetic */ ws1(xs1 xs1Var, int i, boolean z, bl9 bl9Var, float f, float f2, pl9 pl9Var, byte b) {
+        this.a = b;
+        this.b = xs1Var;
+        this.c = i;
+        this.d = z;
+        this.e = bl9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = pl9Var;
     }
 
-    @Override // o54, i01, android.app.Dialog, android.content.DialogInterface, vi0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.E6(false, true, 0.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                cn.h3(new ws1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
+                break;
+            default:
+                wx1 wx1Var = this.b.s;
+                di0 S6 = wx1Var.S6(this.c, true);
+                if (this.d) {
+                    i = ((e) wx1Var).currentAccount;
+                    ll9.d(wx1Var, this.e, S6, null, this.f, this.h, this.n, i, 1);
+                    ll9.f();
+                    break;
+                }
+                break;
+        }
     }
 }

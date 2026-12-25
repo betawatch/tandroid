@@ -1,21 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class p9e {
-    public static final /* synthetic */ int a = 0;
+public final class p9e extends f7e {
+    public final transient z9e c;
+    public final transient s9e d;
 
-    static {
-        p9e.class.getClassLoader();
+    public p9e(z9e z9eVar, s9e s9eVar) {
+        this.c = z9eVar;
+        this.d = s9eVar;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override // v5e
+    public final int c(Object[] objArr) {
+        return this.d.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.c.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.d.listIterator(0);
+    }
+
+    @Override // f7e, v5e
+    public final m6e k() {
+        return this.d;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.c.h;
     }
 }

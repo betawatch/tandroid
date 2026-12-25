@@ -1,28 +1,24 @@
 // default package
 
-import android.view.Surface;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class u8a implements r9a {
-    public final /* synthetic */ f9a a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u8a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ RtpReceiver a;
 
-    public u8a(f9a f9aVar) {
-        this.a = f9aVar;
+    public /* synthetic */ u8a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
     }
 
-    @Override // r9a
-    public final void a(int i, int i2) {
-        cn.g3(new iv(this, i / i2, (byte) 5));
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        this.a.lambda$dispose$2(j);
     }
 
-    @Override // r9a
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // r9a
-    public final Surface getSurface() {
-        return this.a.u0;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        this.a.lambda$SetObserver$3(j);
     }
 }

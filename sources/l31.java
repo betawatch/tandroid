@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public class l31 {
-    public Runnable a;
-    public Runnable b;
-    public Runnable c;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-    public final void a(boolean z) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
-        c(z);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class l31 extends TLObject {
+    public long a;
+    public long b;
+    public String c;
+    public qkd d;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readInt64(z);
+        this.b = inputSerializedData.readInt64(z);
+        this.c = inputSerializedData.readString(z);
+        qkd qkdVar = new qkd();
+        this.d = qkdVar;
+        qkdVar.readParams(inputSerializedData, z);
     }
 
-    public void b() {
-        c(false);
-    }
-
-    public void c(boolean z) {
-        Runnable runnable = this.c;
-        if (runnable != null) {
-            runnable.run();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt64(this.a);
+        outputSerializedData.writeInt64(this.b);
+        String str = this.c;
+        if (str == null) {
+            str = "";
         }
-    }
-
-    public void d() {
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-            this.a = null;
-        }
+        outputSerializedData.writeString(str);
+        this.d.serializeToStream(outputSerializedData);
     }
 }

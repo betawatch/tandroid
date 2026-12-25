@@ -1,17 +1,218 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.SearchEvent;
-import android.view.Window;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class qpd {
-    public static boolean a(Window.Callback callback, SearchEvent searchEvent) {
-        return callback.onSearchRequested(searchEvent);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public class qpd implements opd, npd, eod {
+    public fod H;
+    public View I;
+    public int J;
+    public int K;
+    public boolean L;
+    public final gg4 a;
+    public final nxc b = new nxc(0.0f);
+    public final oxc c = new oxc();
+    public final oxc d = new oxc();
+    public final rp e = new rp(new int[]{v28.C});
+    public final ls4 f;
+    public final Runnable h;
+    public boolean n;
+    public ipd r;
+    public byte s;
+    public int w;
+    public int x;
+    public final ppd y;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public qpd(Runnable runnable) {
+        p9d p9dVar = new p9d(this, (byte) 4);
+        ls4 ls4Var = new ls4();
+        ls4Var.c = qa6.a;
+        ls4Var.d = new q46(ls4Var, (byte) 5);
+        ls4Var.b = p9dVar;
+        ls4Var.a = (long) (cn.x0() * 250.0f * 1.1f);
+        this.f = ls4Var;
+        this.s = (byte) 1;
+        this.y = new ppd(this, (byte) 0);
+        this.h = runnable;
+        this.a = new gg4(0, new t7b(this, runnable, 0 == true ? 1 : 0, (byte) 10), kb.w, 250L);
     }
 
-    public static ActionMode b(Window.Callback callback, ActionMode.Callback callback2, int i) {
-        return callback.onWindowStartingActionMode(callback2, i);
+    @Override // eod
+    public final void V() {
+        View view = this.I;
+        if (view != null) {
+            view.postOnAnimation(new ppd(this, (byte) 1));
+        }
+    }
+
+    @Override // eod
+    public final View X() {
+        return this.I;
+    }
+
+    public final void a() {
+        boolean z = this.a.h;
+        boolean z2 = this.n;
+        rp rpVar = this.e;
+        if (!z2 && z) {
+            this.n = true;
+            rpVar.d();
+        }
+        if (!this.n || z) {
+            return;
+        }
+        this.n = false;
+        rpVar.e();
+    }
+
+    public final float c() {
+        fod fodVar = this.H;
+        oxc oxcVar = this.d;
+        return (fodVar == null || this.K <= 0) ? oxcVar.d.a : Math.max(this.J, oxcVar.d.a);
+    }
+
+    public final float d() {
+        fod fodVar = this.H;
+        oxc oxcVar = this.c;
+        return (fodVar == null || this.K <= 0) ? oxcVar.d.a : Math.max(this.J, oxcVar.d.a);
+    }
+
+    public final int e() {
+        return (this.H == null || this.K <= 0) ? Math.max(f(527).d, this.w) : Math.max(this.J, Math.max(f(527).d, this.w));
+    }
+
+    public final x26 f(int i) {
+        ipd ipdVar = this.r;
+        return ipdVar != null ? ipdVar.a.f(i) : x26.e;
+    }
+
+    public final void g(int i) {
+        if (this.w == i && this.s == 0) {
+            return;
+        }
+        cn.r(this.y);
+        this.x = Math.max(this.w, i);
+        this.w = i;
+        this.s = (byte) 0;
+        j(this.r);
+    }
+
+    public final void h(int i) {
+        if (i > 0) {
+            g(i + cn.n);
+        } else {
+            i(true);
+        }
+    }
+
+    public final void i(boolean z) {
+        if (this.w != 0) {
+            ppd ppdVar = this.y;
+            cn.r(ppdVar);
+            this.s = z ? (byte) 3 : (byte) 2;
+            j(this.r);
+            if (z) {
+                cn.h3(ppdVar, 1000L);
+            }
+        }
+    }
+
+    public final void j(ipd ipdVar) {
+        k(ipdVar, this.r != null);
+    }
+
+    public final void k(ipd ipdVar, boolean z) {
+        x26 x26Var;
+        x26 x26Var2;
+        int i;
+        gg4 gg4Var;
+        ipd b = b(ipdVar);
+        this.r = b;
+        if (b != null) {
+            fpd fpdVar = b.a;
+            x26Var = x26.a(fpdVar.f(647), fpdVar.g(647));
+            x26Var2 = fpdVar.f(8);
+        } else {
+            x26Var = x26.e;
+            x26Var2 = x26Var;
+        }
+        ls4 ls4Var = this.f;
+        qa6 qa6Var = (qa6) ls4Var.c;
+        boolean z2 = x26Var2.d > 0;
+        qa6 qa6Var2 = !z ? z2 ? qa6.d : qa6.a : z2 ? qa6.c : qa6.b;
+        if (qa6Var != qa6Var2) {
+            ls4Var.a(qa6Var2, false);
+        }
+        byte b2 = this.s;
+        if (b2 == 2) {
+            this.w = 0;
+        }
+        if (b2 == 3 && x26Var2.d > 0) {
+            this.w = 0;
+        }
+        x26 a = x26.a(x26Var2, x26.b(0, 0, 0, this.w));
+        int i2 = a.c;
+        int i3 = a.b;
+        int i4 = a.a;
+        int i5 = a.d;
+        x26 a2 = x26.a(x26Var, a);
+        int i6 = a2.d;
+        int i7 = a2.c;
+        int i8 = a2.b;
+        int i9 = a2.a;
+        Runnable runnable = this.h;
+        gg4 gg4Var2 = this.a;
+        oxc oxcVar = this.d;
+        oxc oxcVar2 = this.c;
+        nxc nxcVar = this.b;
+        if (z) {
+            if (nxcVar.b(i5 > 0 ? 1.0f : 0.0f)) {
+                i = i7;
+                gg4Var = gg4Var2;
+            } else {
+                gg4Var = gg4Var2;
+                i = i7;
+                if (!oxcVar2.b(i9, i8, i7, i6) && !oxcVar.b(i4, i3, i2, i5)) {
+                    if (qa6Var != qa6Var2) {
+                        runnable.run();
+                    }
+                }
+            }
+            gg4Var.b();
+            nxcVar.c(false);
+            oxcVar2.c(false);
+            oxcVar.c(false);
+            nxcVar.c = i5 > 0 ? 1.0f : 0.0f;
+            oxcVar2.e(i9, i8, i, i6);
+            oxcVar.e(i4, i3, i2, i5);
+            gg4 gg4Var3 = gg4Var;
+            gg4Var3.c(0.0f);
+            gg4Var3.a(1.0f);
+        } else {
+            gg4Var2.b();
+            nxcVar.d(i5 > 0 ? 1.0f : 0.0f);
+            oxcVar2.d(i9, i8, i7, i6);
+            oxcVar.d(i4, i3, i2, i5);
+            runnable.run();
+        }
+        a();
+    }
+
+    @Override // eod
+    public final void q(ipd ipdVar) {
+        ipd b = b(ipdVar);
+        this.J = b != null ? b.a.f(8).d : 0;
+        this.h.run();
+    }
+
+    @Override // eod
+    public final void z() {
+        this.K++;
+    }
+
+    public ipd b(ipd ipdVar) {
+        return ipdVar;
     }
 }

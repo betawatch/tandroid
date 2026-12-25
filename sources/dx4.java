@@ -1,81 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class dx4 {
-    public final /* synthetic */ byte a;
-    public final List b;
-    public final boolean c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public class dx4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final z6c d;
 
-    public dx4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
-        }
-        this.c = z;
+    public dx4(int i, z6c z6cVar) {
+        this.c = 1.0f;
+        this.b = i;
+        this.d = z6cVar;
     }
 
-    public static dx4 a(Bundle bundle) {
-        if (bundle == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                arrayList.add(bundle2 != null ? new o87(bundle2) : null);
-            }
-        }
-        return new dx4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i >= size) {
-                        z = true;
-                    } else {
-                        o87 o87Var = (o87) list.get(i);
-                        if (o87Var != null && o87Var.e()) {
-                            i++;
-                        }
-                    }
-                }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
-            default:
-                return super.toString();
+    @Override // android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = d7c.q1(this.c, d7c.u0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
         }
     }
 
-    public dx4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
-    }
-
-    public dx4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
+    public dx4(int i) {
+        this(i, null);
     }
 }

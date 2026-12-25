@@ -1,31 +1,109 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.app.Dialog;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class n01 extends FrameLayout implements b11 {
-    public final b11 a;
+public final class n01 extends Dialog {
+    public final z01 a;
+    public final m01 b;
+    public final l01 c;
+    public final Paint d;
+    public boolean e;
 
-    public n01(b11 b11Var) {
-        super(b11Var.getContext());
-        this.a = b11Var;
+    public n01(z01 z01Var) {
+        super(z01Var.d().getContext(), R.style.TransparentDialog);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = z01Var;
+        a11 d = z01Var.d();
+        l01 l01Var = new l01(this, getContext());
+        this.c = l01Var;
+        paint.setColor(d7c.v0(null, d7c.U6, false));
+        m01 m01Var = new m01(d);
+        this.b = m01Var;
+        setContentView(m01Var, new ViewGroup.LayoutParams(-1, -1));
+        m01Var.addView(l01Var, eff.e(-1, -2, 80));
+        m01Var.setClipToPadding(false);
     }
 
-    @Override // b11
-    public RectF getRect() {
-        return this.a.getRect();
+    public static void a(z01 z01Var) {
+        e T = LaunchActivity.T();
+        if (T != null) {
+            if (cn.S1() || z01Var.i() || cn.w1(T)) {
+                n01 n01Var = new n01(z01Var);
+                if (z01Var.k(n01Var)) {
+                    m01 m01Var = n01Var.b;
+                    View view = (View) m01Var.a;
+                    cn.F2(view);
+                    m01Var.addView(view, eff.e(-1, -1, v28.D1));
+                }
+            }
+        }
     }
 
-    @Override // b11
-    public void setDrawingFromOverlay(boolean z) {
-        this.a.setDrawingFromOverlay(z);
+    public static /* synthetic */ WindowInsets c(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
+        if (Build.VERSION.SDK_INT < 30) {
+            return windowInsets.consumeSystemWindowInsets();
+        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
     }
 
-    @Override // b11
-    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
-        return this.a.y(canvas, rectF, f, rectF2, f2);
+    public final void b() {
+        this.a.k(null);
+        if (this.e) {
+            this.e = false;
+            try {
+                super.dismiss();
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
+        }
+    }
+
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        this.a.a(false);
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
+        }
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        cn.m(attributes);
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        m01 m01Var = this.b;
+        m01Var.setFitsSystemWindows(true);
+        m01Var.setSystemUiVisibility(1792);
+        m01Var.setPadding(0, 0, 0, 0);
+        m01Var.setOnApplyWindowInsetsListener(new vu((byte) 1));
     }
 }

@@ -1,70 +1,75 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ad3 extends i0c implements q15 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
+public final class ad3 extends bzb implements q15 {
+    public final /* synthetic */ byte a = 1;
+    public boolean b;
+    public /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ad3(hsa hsaVar, x13 x13Var) {
-        super(2, x13Var);
-        this.a = (byte) 2;
-        this.b = hsaVar;
-    }
-
-    @Override // ki0
-    public final x13 create(Object obj, x13 x13Var) {
-        switch (this.a) {
-            case 0:
-                ad3 ad3Var = new ad3(2, x13Var, (byte) 0);
-                ad3Var.b = obj;
-                return ad3Var;
-            case 1:
-                ad3 ad3Var2 = new ad3(2, x13Var, (byte) 1);
-                ad3Var2.b = obj;
-                return ad3Var2;
-            default:
-                return new ad3((hsa) this.b, x13Var);
-        }
+    public ad3(rd3 rd3Var, v13 v13Var) {
+        super(3, v13Var);
+        this.c = rd3Var;
     }
 
     @Override // q15
-    public final Object invoke(Object obj, Object obj2) {
+    public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        nuc nucVar = nuc.a;
+        etc etcVar = etc.a;
         switch (b) {
             case 0:
-                return ((ad3) create((yjb) obj, (x13) obj2)).invokeSuspend(nucVar);
-            case 1:
-                ((ad3) create((String) obj, (x13) obj2)).invokeSuspend(nucVar);
-                return nucVar;
+                return new ad3((rd3) this.c, (v13) obj3).invokeSuspend(etcVar);
             default:
-                return ((ad3) create((hsa) obj, (x13) obj2)).invokeSuspend(nucVar);
+                ((Boolean) obj2).getClass();
+                ad3 ad3Var = new ad3(3, (v13) obj3);
+                ad3Var.c = (cl4) obj;
+                return ad3Var.invokeSuspend(etcVar);
         }
     }
 
     @Override // ki0
     public final Object invokeSuspend(Object obj) {
-        switch (this.a) {
+        byte b = this.a;
+        r23 r23Var = r23.a;
+        switch (b) {
             case 0:
-                jmf.b(obj);
-                return Boolean.valueOf(!(((yjb) this.b) instanceof qq4));
-            case 1:
-                jmf.b(obj);
-                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return nuc.a;
+                boolean z = this.b;
+                if (!z) {
+                    blf.b(obj);
+                    rd3 rd3Var = (rd3) this.c;
+                    this.b = true;
+                    if (rd3Var.b(this) == r23Var) {
+                        return r23Var;
+                    }
+                } else {
+                    if (!z) {
+                        qac.g("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    blf.b(obj);
+                }
+                return etc.a;
             default:
-                jmf.b(obj);
-                return (hsa) this.b;
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        blf.b(obj);
+                        return obj;
+                    }
+                    qac.g("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                blf.b(obj);
+                cl4 cl4Var = (cl4) this.c;
+                this.b = true;
+                cl4Var.getClass();
+                Object a = cl4.a(cl4Var, this);
+                return a == r23Var ? r23Var : a;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ad3(int i, x13 x13Var, byte b) {
-        super(i, x13Var);
-        this.a = b;
+    public /* synthetic */ ad3(int i, v13 v13Var) {
+        super(i, v13Var);
     }
 }

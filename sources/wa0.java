@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class wa0 extends a53 {
+public final class wa0 extends y43 {
     public final String b;
     public final String c;
     public final int d;
@@ -53,10 +53,10 @@ public final class wa0 extends a53 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof a53)) {
+        if (!(obj instanceof y43)) {
             return false;
         }
-        wa0 wa0Var = (wa0) ((a53) obj);
+        wa0 wa0Var = (wa0) ((y43) obj);
         if (!this.b.equals(wa0Var.b) || !this.c.equals(wa0Var.c) || this.d != wa0Var.d || !this.e.equals(wa0Var.e)) {
             return false;
         }

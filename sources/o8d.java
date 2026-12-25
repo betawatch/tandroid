@@ -1,113 +1,167 @@
 // default package
 
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.OrientationHelper;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o8d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class o8d extends FrameLayout {
+    public Activity a;
+    public boolean b;
+    public rp c;
+    public VelocityTracker d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public boolean r;
 
-    public /* synthetic */ o8d(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public static WindowManager.LayoutParams a() {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.height = -1;
+        layoutParams.format = -2;
+        layoutParams.width = -1;
+        layoutParams.gravity = 51;
+        layoutParams.type = 99;
+        layoutParams.screenOrientation = 1;
+        cn.m(layoutParams);
+        layoutParams.flags = -2144665216;
+        return layoutParams;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$endConnectionServiceCall$124();
-                break;
-            case 1:
-                voIPService.lambda$onConnectionStateChanged$115();
-                break;
-            case 2:
-                voIPService.lambda$playStartRecordSound$117();
-                break;
-            case 3:
-                voIPService.lambda$playAllowTalkSound$118();
-                break;
-            case 4:
-                voIPService.lambda$getConnectionAndStartCall$103();
-                break;
-            case 5:
-                voIPService.lambda$callFailed$112();
-                break;
-            case 6:
-                voIPService.lambda$callFailed$113();
-                break;
-            case 7:
-                voIPService.lambda$callEnded$120();
-                break;
-            case 8:
-                voIPService.lambda$callEnded$121();
-                break;
-            case 9:
-                voIPService.lambda$callEnded$122();
-                break;
-            case 10:
-                voIPService.lambda$callEnded$123();
-                break;
-            case 11:
-                voIPService.lambda$onCallUpdated$19();
-                break;
-            case 12:
-                voIPService.lambda$onCallUpdated$20();
-                break;
-            case 13:
-                voIPService.lambda$setMicMute$0();
-                break;
-            case 14:
-                voIPService.lambda$onCallUpdated$21();
-                break;
-            case 15:
-                voIPService.lambda$switchToSpeaker$89();
-                break;
-            case 16:
-                voIPService.lambda$convertToConferenceCall$33();
-                break;
-            case 17:
-                voIPService.updateBroadcastVideoRequests();
-                break;
-            case 18:
-                voIPService.lambda$initiateActualEncryptedCall$81();
-                break;
-            case 19:
-                voIPService.lambda$loadResources$106();
-                break;
-            case 20:
-                voIPService.lambda$setupCaptureDevice$14();
-                break;
-            case 21:
-                voIPService.lambda$startOutgoingCall$8();
-                break;
-            case 22:
-                voIPService.lambda$onStartCommand$2();
-                break;
-            case 23:
-                voIPService.lambda$onStartCommand$3();
-                break;
-            case 24:
-                voIPService.lambda$createFirstGroupInstance$69();
-                break;
-            case 25:
-                voIPService.lambda$declineIncomingCall$101();
-                break;
-            case 26:
-                voIPService.callFailed();
-                break;
-            case 27:
-                voIPService.lambda$startGroupCheckShortpoll$68();
-                break;
-            case 28:
-                voIPService.lambda$onDestroy$96();
-                break;
-            default:
-                voIPService.lambda$startConnectingSound$86();
-                break;
+    public final void b() {
+        c(330L);
+    }
+
+    public final void c(long j) {
+        if (this.f) {
+            return;
         }
+        this.f = true;
+        if (h6d.p1 != null) {
+            if (VoIPService.getSharedInstance() != null) {
+                int measuredHeight = h6d.p1.x0.getMeasuredHeight();
+                if (h6d.p1.G0 && !VoIPService.getSharedInstance().isConverting()) {
+                    h6d h6dVar = h6d.p1;
+                    z6d.f(h6dVar.b, h6dVar.a, h6dVar.x0.getMeasuredWidth(), measuredHeight, 0);
+                    WindowInsets windowInsets = h6d.p1.u0;
+                    if (windowInsets != null) {
+                        z6d.Z = windowInsets.getSystemWindowInsetTop();
+                        h6d.p1.u0.getSystemWindowInsetBottom();
+                    }
+                }
+            }
+            h6d.p1.g0.d.e();
+            h6d.p1.h0.d.e();
+            h6d.p1.f0.e();
+            h6d.p1.b();
+        }
+        h6d.p1 = null;
+        a7d.d();
+        if (this.b) {
+            try {
+                ((WindowManager) this.a.getSystemService("window")).removeView(this);
+            } catch (Exception unused) {
+            }
+        } else {
+            this.c.d();
+            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new e8d(this, (byte) 2)).setDuration(j).setInterpolator(k93.f).start();
+        }
+    }
+
+    public final void d() {
+        if (getParent() != null) {
+            cn.O3(this.a);
+            WindowManager windowManager = (WindowManager) this.a.getSystemService("window");
+            setVisibility(8);
+            windowManager.removeView(this);
+            OrientationHelper.cameraRotationDisabled = false;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        if (this.b) {
+            return;
+        }
+        setTranslationY(getMeasuredHeight());
+        setAlpha(0.0f);
+        animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(k93.f).start();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.b) {
+            if (motionEvent.getAction() == 0) {
+                this.h = motionEvent.getX();
+                this.n = motionEvent.getY();
+                VelocityTracker velocityTracker = this.d;
+                if (velocityTracker == null) {
+                    velocityTracker = VelocityTracker.obtain();
+                    this.d = velocityTracker;
+                }
+                velocityTracker.clear();
+                return false;
+            }
+            if (motionEvent.getAction() == 2) {
+                float x = motionEvent.getX() - this.h;
+                float y = motionEvent.getY() - this.n;
+                if (!this.r && Math.abs(y) > cn.d1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
+                    this.n = motionEvent.getY();
+                    this.r = true;
+                    y = 0.0f;
+                }
+                if (this.r) {
+                    float f = y >= 0.0f ? y : 0.0f;
+                    VelocityTracker velocityTracker2 = this.d;
+                    if (velocityTracker2 == null) {
+                        velocityTracker2 = VelocityTracker.obtain();
+                        this.d = velocityTracker2;
+                    }
+                    velocityTracker2.addMovement(motionEvent);
+                    setTranslationY(f);
+                }
+                return this.r;
+            }
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                float translationY = getTranslationY();
+                VelocityTracker velocityTracker3 = this.d;
+                if (velocityTracker3 == null) {
+                    velocityTracker3 = VelocityTracker.obtain();
+                    this.d = velocityTracker3;
+                }
+                velocityTracker3.computeCurrentVelocity(1000);
+                float xVelocity = this.d.getXVelocity();
+                float yVelocity = this.d.getYVelocity();
+                if (translationY >= getMeasuredHeight() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
+                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
+                } else {
+                    animate().translationY(0.0f).start();
+                }
+                this.r = false;
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public void setLockOnScreen(boolean z) {
+        this.b = z;
     }
 }

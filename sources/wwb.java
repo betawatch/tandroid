@@ -1,49 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.SystemClock;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class wwb implements el3 {
-    @Override // el3
-    public final void a(a5c a5cVar, a5c a5cVar2, int i) {
-        vwb vwbVar = new vwb();
-        lw6 lw6Var = (lw6) a5cVar.f;
-        while (lw6Var != null && lw6Var != a5cVar2) {
-            lw6 lw6Var2 = (lw6) lw6Var.f;
-            vwbVar.b(lw6Var);
-            lw6Var = lw6Var2;
+public final class wwb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public boolean g;
+    public long h;
+    public final /* synthetic */ kc0 i;
+
+    public wwb(kc0 kc0Var, int i) {
+        this.i = kc0Var;
+        this.a = i;
+    }
+
+    public final void a() {
+        Object obj;
+        kc0 kc0Var = this.i;
+        a0c a0cVar = (a0c) kc0Var.f;
+        yd4 yd4Var = (yd4) kc0Var.a;
+        if (yd4Var.h() != 2 || !yd4Var.s() || yd4Var.v0() != 0) {
+            if (this.g) {
+                a0cVar.i(1);
+            }
+            this.g = false;
+            return;
         }
-        vwbVar.g();
-        lw6 lw6Var3 = (lw6) a5cVar.f;
-        vwbVar.f = lw6Var3;
-        if (lw6Var3 != null) {
-            lw6Var3.e = vwbVar;
+        lbc y0 = yd4Var.y0();
+        Object l = y0.p() ? null : y0.l(yd4Var.A());
+        int k0 = yd4Var.k0();
+        int L = yd4Var.L();
+        long b0 = yd4Var.b0();
+        long max = Math.max(0L, yd4Var.o() - Math.max(0L, b0 - yd4Var.k()));
+        if (l != null && k0 == -1) {
+            b0 -= swc.n0(y0.g(l, (ibc) kc0Var.e).e);
         }
-        vwbVar.e = a5cVar;
-        a5cVar.f = vwbVar;
-        lw6 lw6Var4 = (lw6) a5cVar.b;
-        vwbVar.b = lw6Var4;
-        if (((lw6) vwbVar.f) == null) {
-            lw6Var4.d = vwbVar;
+        ((yzb) kc0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.g;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+            obj = l;
+            if (b0 == this.e && max == this.f) {
+                if (elapsedRealtime - this.h >= i) {
+                    ((sd4) kc0Var.c).a.w1(new hd4(2, new axb(1, i), 1003));
+                    return;
+                }
+                return;
+            }
+        } else {
+            obj = l;
         }
-    }
-
-    @Override // el3
-    public final char b() {
-        return '~';
-    }
-
-    @Override // el3
-    public final int c() {
-        return 2;
-    }
-
-    @Override // el3
-    public final int d(dl3 dl3Var, dl3 dl3Var2) {
-        return (dl3Var.g < 2 || dl3Var2.g < 2) ? 0 : 2;
-    }
-
-    @Override // el3
-    public final char e() {
-        return '~';
+        this.g = true;
+        this.h = elapsedRealtime;
+        this.b = obj;
+        this.c = k0;
+        this.d = L;
+        this.e = b0;
+        this.f = max;
+        a0cVar.i(1);
+        a0cVar.k(1, i);
     }
 }

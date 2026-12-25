@@ -1,17 +1,31 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fb7 extends Handler {
-    public yt6 a;
-    public final /* synthetic */ ib7 b;
+public final /* synthetic */ class fb7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lb7 b;
+    public final /* synthetic */ pw8 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fb7(ib7 ib7Var, Looper looper) {
-        super(looper);
-        this.b = ib7Var;
+    public /* synthetic */ fb7(lb7 lb7Var, pw8 pw8Var, byte b) {
+        this.a = b;
+        this.b = lb7Var;
+        this.c = pw8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pw8 pw8Var = this.c;
+        lb7 lb7Var = this.b;
+        switch (b) {
+            case 0:
+                lb7Var.p.P(lb7Var.f0(pw8Var));
+                lb7Var.l.w(pw8Var.q().a(17) ? pw8Var.y0() : lbc.a);
+                break;
+            default:
+                lb7Var.p.P(lb7Var.f0(pw8Var));
+                break;
+        }
     }
 }

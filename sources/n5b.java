@@ -1,63 +1,21 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class n5b {
+    public int a;
+    public int b;
+    public int[] c = null;
+    public byte d = 1;
+    public wwc e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class n5b extends ep9 {
-    public boolean m;
-    public boolean n;
-
-    public n5b() {
-        this.a = null;
-        this.b = new ArrayList();
-        this.c = (short) 120;
-        this.d = (short) 120;
-        this.e = (short) 250;
-        this.f = (short) 250;
-        this.g = (short) 250;
-        this.l = (short) 0;
-        this.m = true;
+    public final int a() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[iArr.length - 1] : this.b;
     }
 
-    @Override // ep9
-    public boolean a(vp9 vp9Var, gi9 gi9Var, gi9 gi9Var2) {
-        int i;
-        int i2;
-        if (gi9Var != null && ((i = gi9Var.b) != (i2 = gi9Var2.b) || gi9Var.c != gi9Var2.c || this.n)) {
-            return r(vp9Var, gi9Var, i, gi9Var.c, i2, gi9Var2.c);
-        }
-        p(vp9Var);
-        return true;
-    }
-
-    public abstract void p(vp9 vp9Var);
-
-    public abstract boolean q(vp9 vp9Var, vp9 vp9Var2, gi9 gi9Var, int i, int i2, int i3, int i4);
-
-    public abstract boolean r(vp9 vp9Var, gi9 gi9Var, int i, int i2, int i3, int i4);
-
-    public abstract void s(vp9 vp9Var, gi9 gi9Var);
-
-    public boolean t(vp9 vp9Var) {
-        return !this.m || vp9Var.h();
-    }
-
-    public final void u(vp9 vp9Var) {
-        w(vp9Var);
-        d(vp9Var);
-    }
-
-    public final void v(vp9 vp9Var) {
-        x(vp9Var);
-        d(vp9Var);
-    }
-
-    public abstract void y();
-
-    public void w(vp9 vp9Var) {
-    }
-
-    public void x(vp9 vp9Var) {
+    public final int b() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[0] : this.a;
     }
 }

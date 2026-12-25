@@ -9,25 +9,25 @@ import android.util.AttributeSet;
 import android.widget.CheckBox;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nq extends CheckBox implements zdc {
+public final class nq extends CheckBox implements pcc {
     public final pq a;
-    public final y35 b;
+    public final w35 b;
     public final qs c;
     public jr d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public nq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.checkboxStyle);
-        xdc.a(context);
-        ubc.a(getContext(), this);
+        ncc.a(context);
+        lac.a(getContext(), this);
         pq pqVar = new pq(this);
         this.a = pqVar;
         pqVar.e(attributeSet, R.attr.checkboxStyle);
-        y35 y35Var = new y35(this);
-        this.b = y35Var;
-        y35Var.h(attributeSet, R.attr.checkboxStyle);
+        w35 w35Var = new w35(this);
+        this.b = w35Var;
+        w35Var.h(attributeSet, R.attr.checkboxStyle);
         qs qsVar = new qs(this);
         this.c = qsVar;
         qsVar.f(attributeSet, R.attr.checkboxStyle);
@@ -47,9 +47,9 @@ public final class nq extends CheckBox implements zdc {
     @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.b();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.b();
         }
         qs qsVar = this.c;
         if (qsVar != null) {
@@ -68,17 +68,17 @@ public final class nq extends CheckBox implements zdc {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            return y35Var.f();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            return w35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            return y35Var.g();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            return w35Var.g();
         }
         return null;
     }
@@ -116,18 +116,18 @@ public final class nq extends CheckBox implements zdc {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.i();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.j(i);
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.j(i);
         }
     }
 
@@ -169,20 +169,20 @@ public final class nq extends CheckBox implements zdc {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((s8f) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((n7f) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.p(colorStateList);
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.q(mode);
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.q(mode);
         }
     }
 
@@ -204,14 +204,14 @@ public final class nq extends CheckBox implements zdc {
         }
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         qs qsVar = this.c;
         qsVar.l(colorStateList);
         qsVar.b();
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         qs qsVar = this.c;
         qsVar.m(mode);
@@ -220,6 +220,6 @@ public final class nq extends CheckBox implements zdc {
 
     @Override // android.widget.CompoundButton
     public void setButtonDrawable(int i) {
-        setButtonDrawable(kfe.a(getContext(), i));
+        setButtonDrawable(fee.a(getContext(), i));
     }
 }

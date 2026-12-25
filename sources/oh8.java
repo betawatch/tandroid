@@ -1,29 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oh8 implements we {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sh8 b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public /* synthetic */ oh8(sh8 sh8Var, byte b) {
-        this.a = b;
-        this.b = sh8Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public class oh8 extends c4 {
+    public static final Parcelable.Creator<oh8> CREATOR = new w8f(7);
+    public final int a;
+    public final Float b;
+
+    public oh8(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        rjf.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        sh8 sh8Var = this.b;
-        switch (b) {
-            case 0:
-                sh8Var.c(true);
-                sh8Var.U.V1(null, 0, true);
-                break;
-            default:
-                sh8Var.c(true);
-                sh8Var.U.finishFragment();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof oh8)) {
+            return false;
+        }
+        oh8 oh8Var = (oh8) obj;
+        return this.a == oh8Var.a && lif.a(this.b, oh8Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.e(parcel, 3, this.b);
+        nlf.s(parcel, r);
     }
 }

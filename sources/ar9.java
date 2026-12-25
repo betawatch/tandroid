@@ -1,38 +1,42 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ar9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ br9 b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ar9 extends b16 {
-    public final /* synthetic */ br9 c;
-
-    public ar9(br9 br9Var) {
-        this.c = br9Var;
+    public /* synthetic */ ar9(br9 br9Var, byte b) {
+        this.a = b;
+        this.b = br9Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        br9 br9Var = this.c;
-        alf.j(i, br9Var.h);
-        Object[] objArr = br9Var.e;
-        int i2 = i << 1;
-        boolean z = br9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // w06
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        br9 br9Var = this.b;
+        switch (b) {
+            case 0:
+                dr9 dr9Var = br9Var.b.d;
+                if (dr9Var != null) {
+                    dr9Var.postRunnable(dr9Var.x);
+                    break;
+                }
+                break;
+            case 1:
+                dr9 dr9Var2 = br9Var.b.d;
+                if (dr9Var2 != null) {
+                    dr9Var2.postRunnable(dr9Var2.x);
+                    break;
+                }
+                break;
+            default:
+                fr9 fr9Var = br9Var.b;
+                dr9 dr9Var3 = fr9Var.d;
+                dr9Var3.getClass();
+                dr9Var3.postRunnable(new cr9(dr9Var3, (byte) 1));
+                fr9Var.d = null;
+                break;
+        }
     }
 }

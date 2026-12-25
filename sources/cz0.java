@@ -1,40 +1,132 @@
 // default package
 
+import android.animation.AnimatorSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class cz0 extends d6 {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cz0 implements jz3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sz0 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ cz0(sz0 sz0Var, byte b) {
+    public /* synthetic */ cz0(Object obj, byte b) {
         this.a = b;
-        this.b = sz0Var;
+        this.b = obj;
     }
 
-    @Override // d6
-    public final void b(int i) {
+    @Override // jz3
+    public final void a(h8b h8bVar, boolean z, float f, float f2) {
+        AnimatorSet animatorSet;
         byte b = this.a;
-        sz0 sz0Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (i != -1) {
-                    if (i == R.id.menu_collapse_bot) {
-                        sz0Var.C0 = true;
-                        sz0Var.m(true);
-                        break;
-                    }
-                } else if (!sz0Var.H.A()) {
-                    sz0Var.v();
+                ((rp) obj).e();
+                break;
+            case 1:
+                u51 u51Var = (u51) obj;
+                if (u51Var.d == h8bVar) {
+                    u51Var.d = null;
                     break;
                 }
                 break;
-            default:
-                if (i == -1) {
-                    sz0Var.v();
+            case 2:
+                j41 j41Var = (j41) obj;
+                if (!z) {
+                    j41Var.run();
                     break;
                 }
+                break;
+            case 3:
+                nd1 nd1Var = (nd1) obj;
+                h8b h8bVar2 = nd1Var.I;
+                if (h8bVar2 != null) {
+                    h8bVar2.d();
+                    nd1Var.I = null;
+                    break;
+                }
+                break;
+            case 4:
+                y42 y42Var = (y42) obj;
+                if (y42Var.U3 == h8bVar && (animatorSet = y42Var.y) != null && !animatorSet.isRunning()) {
+                    hr1 hr1Var = y42Var.W3;
+                    y42Var.W3 = null;
+                    if (hr1Var != null) {
+                        hr1Var.run();
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                r72 r72Var = (r72) obj;
+                r72Var.A0 = null;
+                r72Var.B0 = 1.0f;
+                r72Var.B0();
+                break;
+            case 6:
+                l08 l08Var = (l08) obj;
+                if (l08Var.e) {
+                    f = l08Var.b;
+                }
+                l08Var.a = f;
+                l08Var.e = false;
+                l08Var.g.C1();
+                break;
+            case 7:
+                si8 si8Var = (si8) obj;
+                if (h8bVar == si8Var.c) {
+                    si8Var.c = null;
+                    break;
+                }
+                break;
+            case 8:
+                ((rs8) obj).E();
+                break;
+            case 9:
+                opa opaVar = (opa) obj;
+                opaVar.r = false;
+                opaVar.dismiss();
+                break;
+            case 10:
+                qpa qpaVar = (qpa) obj;
+                qpaVar.s = false;
+                qpaVar.r = false;
+                if (!z) {
+                    h8bVar.d();
+                }
+                if (h8bVar == qpaVar.f) {
+                    qpaVar.f = null;
+                    break;
+                }
+                break;
+            case 11:
+                jwa jwaVar = (jwa) obj;
+                jwaVar.y1.setVisibility(8);
+                jwaVar.t2.setVisibility(8);
+                hwa hwaVar = jwaVar.F1;
+                hwaVar.f = null;
+                hwaVar.f();
+                jwaVar.v2 = null;
+                jwaVar.G2 = false;
+                break;
+            case 12:
+                jwa jwaVar2 = ((rva) obj).d;
+                jwaVar2.z1.setVisibility(8);
+                jwaVar2.A1.setVisibility(8);
+                jwaVar2.s2.setVisibility(8);
+                jwaVar2.v2 = null;
+                break;
+            case 13:
+                ((mwa) obj).c.setTag(R.id.spring_tag, null);
+                break;
+            case 14:
+                ((ded) obj).f(z, f);
+                break;
+            default:
+                kgd kgdVar = (kgd) obj;
+                kgdVar.e0 = null;
+                kgdVar.f0 = 1.0f;
+                kgdVar.O0();
                 break;
         }
     }

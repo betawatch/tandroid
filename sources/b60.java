@@ -2,13 +2,13 @@
 
 import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface b60 {
-    public static final sye i = new sye();
-    public static final nu7 j = new nu7();
-    public static final ho2 k = new ho2(24);
-    public static final o7g l = new o7g(27);
+    public static final jxe i = new jxe();
+    public static final zt7 j = new zt7();
+    public static final fo2 k = new fo2(24);
+    public static final f6g l = new f6g(27);
 
     void m(ShortBuffer shortBuffer, int i2, ShortBuffer shortBuffer2, int i3);
 

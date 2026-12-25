@@ -1,41 +1,51 @@
 // default package
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class s8d implements RequestDelegate {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s8d implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ HashSet d;
-    public final /* synthetic */ AtomicInteger e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ String g;
+    public final /* synthetic */ u8d b;
 
-    public /* synthetic */ s8d(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+    public /* synthetic */ s8d(u8d u8dVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+        this.b = u8dVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u8d u8dVar = this.b;
+        switch (b) {
             case 0:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                u8dVar.getClass();
+                u8dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
+                u8dVar.a0.c();
+                break;
+            case 1:
+                u8dVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u8dVar.invalidate();
+                u8dVar.a0.c();
+                break;
+            case 2:
+                u8dVar.getClass();
+                u8dVar.L = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
+                u8dVar.a0.c();
+                break;
+            case 3:
+                u8dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
+                break;
+            case 4:
+                u8dVar.J = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
                 break;
             default:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                u8dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                u8dVar.invalidate();
                 break;
         }
     }

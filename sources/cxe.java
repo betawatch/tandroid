@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class cxe implements y68 {
-    public static final cxe a = new cxe();
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class cxe extends c4 {
+    public static final Parcelable.Creator<cxe> CREATOR = new xpe(19);
+    public final kjf[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
+
+    public cxe(kjf[] kjfVarArr, String str, boolean z, Account account) {
+        this.a = kjfVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj instanceof cxe) {
+            cxe cxeVar = (cxe) obj;
+            if (lif.a(this.b, cxeVar.b) && lif.a(Boolean.valueOf(this.c), Boolean.valueOf(cxeVar.c)) && lif.a(this.d, cxeVar.d) && Arrays.equals(this.a, cxeVar.a)) {
+                return true;
+            }
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.o(parcel, 1, this.a, i);
+        nlf.l(parcel, 2, this.b);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        nlf.k(parcel, 4, this.d, i);
+        nlf.s(parcel, r);
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class qi0 extends ri0 {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -10,13 +10,13 @@ public final class qi0 extends ri0 {
     public qi0(String str, String str2) {
         super(new oi0(str, r3), (Character) '=');
         char[] charArray = str2.toCharArray();
-        alf.f(charArray.length == 64);
+        tjf.f(charArray.length == 64);
     }
 
     @Override // ri0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        alf.n(0, i, bArr.length);
+        tjf.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);

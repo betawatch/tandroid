@@ -1,28 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class ir5 extends TextView {
-    public boolean a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ir5 {
+    public final long a;
+    public final int b;
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, l8c.h0);
+    public ir5(TLRPC.Message message) {
+        long E0 = qh7.E0(message);
+        int i = message.id;
+        this.a = E0;
+        this.b = i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && ir5.class == obj.getClass()) {
+            ir5 ir5Var = (ir5) obj;
+            if (this.a == ir5Var.a && this.b == ir5Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(48.0f) + 1);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.a = z;
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

@@ -1,26 +1,16 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class td5 {
-    public final int a;
-    public final long c;
-    public final int d;
-    public final WeakReference f;
-    public String g;
-    public boolean h;
-    public final long e = System.currentTimeMillis();
-    public final String b = Long.toHexString(Utilities.b.nextLong());
+public final /* synthetic */ class td5 {
+    public final /* synthetic */ c a;
+    public final /* synthetic */ TL_wallet.walletTransaction b;
 
-    public td5(int i, long j, e eVar) {
-        this.a = i;
-        this.c = j;
-        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
-        this.f = new WeakReference(eVar);
+    public /* synthetic */ td5(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

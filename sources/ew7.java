@@ -1,30 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ew7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kw7 b;
+import android.os.ParcelFileDescriptor;
+import androidx.datastore.core.NativeSharedCounter;
+import java.io.File;
+import java.io.IOException;
 
-    public /* synthetic */ ew7(kw7 kw7Var, byte b) {
-        this.a = b;
-        this.b = kw7Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ew7 extends ac6 implements y05 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ hw7 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ew7(hw7 hw7Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = hw7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kw7 kw7Var = this.b;
+    @Override // y05
+    public final Object invoke() {
+        ParcelFileDescriptor parcelFileDescriptor;
+        byte b = this.b;
+        hw7 hw7Var = this.c;
         switch (b) {
             case 0:
-                kw7Var.dismiss();
-                break;
-            case 1:
-                kw7Var.X0(true, false);
-                break;
+                System.loadLibrary("datastore_shared_counter");
+                File file = new File(hw7Var.b.getAbsolutePath() + hw7Var.e);
+                hw7.f(file);
+                try {
+                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
+                    try {
+                        int fd = parcelFileDescriptor.getFd();
+                        NativeSharedCounter nativeSharedCounter = ywa.b;
+                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
+                            throw new IOException("Failed to truncate counter file");
+                        }
+                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
+                        if (nativeCreateSharedCounter < 0) {
+                            throw new IOException("Failed to mmap counter file");
+                        }
+                        ywa ywaVar = new ywa(nativeCreateSharedCounter);
+                        parcelFileDescriptor.close();
+                        return ywaVar;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (parcelFileDescriptor != null) {
+                            parcelFileDescriptor.close();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    parcelFileDescriptor = null;
+                }
             default:
-                kw7Var.X0(true, false);
-                break;
+                File file2 = new File(hw7Var.b.getAbsolutePath() + hw7Var.d);
+                hw7.f(file2);
+                return file2;
         }
     }
 }

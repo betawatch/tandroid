@@ -1,26 +1,41 @@
 // default package
 
 import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class et9 extends v04 {
-    public final /* synthetic */ ft9 I;
+public final class et9 extends LinearLayout {
+    public final TextView a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public et9(ft9 ft9Var, Context context, h8c h8cVar) {
-        super(context, "", true, false, 1024, h8cVar);
-        this.I = ft9Var;
+    public et9(Context context, z6c z6cVar) {
+        super(context);
+        setOrientation(1);
+        yg0 yg0Var = new yg0(context);
+        yg0Var.setImageDrawable(new vi9(R.raw.utyan_empty, cn.M(130.0f), cn.M(130.0f)));
+        addView(yg0Var, eff.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        f8c.X(textView, d7c.u6, z6cVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, eff.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
-    @Override // v04
-    public final void b(Editable editable) {
-        ft9 ft9Var = this.I;
-        f81 f81Var = ft9Var.s;
-        if (f81Var != null) {
-            f81Var.setEnabled(ft9Var.d.optional || !TextUtils.isEmpty(ft9Var.n.getText()));
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = cn.M(250.0f);
         }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    }
+
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

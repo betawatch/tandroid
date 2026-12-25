@@ -1,101 +1,62 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.logging.Level;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class gm2 {
-    public final ArrayList a;
+public final class gm2 implements iga {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public gm2(byte b) {
-        switch (b) {
-            case 2:
-                File file = new File(System.getProperty("java.io.tmpdir"));
-                if (!file.exists()) {
-                    file.mkdirs();
-                }
-                this.a = new ArrayList();
-                break;
-            case 3:
-                this.a = new ArrayList();
-                break;
-            default:
-                this.a = new ArrayList();
-                break;
+    public gm2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
         }
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (obj != null) {
-                w5c.o();
-                return;
-            } else {
-                try {
-                    throw null;
-                } catch (Exception e) {
-                    sy7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
-                }
-            }
+    @Override // iga
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // iga
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // iga
+    public final hga f(long j) {
+        long[] jArr = this.e;
+        int f = swc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        kga kgaVar = new kga(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new hga(kgaVar, kgaVar);
         }
-        arrayList.clear();
+        int i = f + 1;
+        return new hga(kgaVar, new kga(jArr[i], jArr2[i]));
     }
 
-    public final void b(StringBuilder sb) {
-        sb.append(((Boolean) rl4.n(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    @Override // iga
+    public final long h() {
+        return this.f;
     }
 
-    public final void c(StringBuilder sb) {
-        while (!this.a.isEmpty()) {
-            b(sb);
-        }
-    }
-
-    public final fm2 d(int i) {
-        return (fm2) this.a.get(i);
-    }
-
-    public final ArrayList e(int i, int i2, int i3, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.a;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        int size = arrayList3.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList3.get(i4);
-            i4++;
-            int[] iArr = (int[]) obj;
-            if (!z || iArr[2] != 0) {
-                if (i3 != 0) {
-                    if (iArr[2] <= i3) {
-                        arrayList.add(iArr);
-                        arrayList2.remove(iArr);
-                    }
-                } else if (iArr[0] == i) {
-                    if (i2 != 0 && iArr[1] != i2) {
-                    }
-                    arrayList.add(iArr);
-                    arrayList2.remove(iArr);
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public gm2(fm2 fm2Var) {
-        ArrayList arrayList = new ArrayList(1);
-        this.a = arrayList;
-        arrayList.add(fm2Var);
-    }
-
-    public gm2(ArrayList arrayList) {
-        this.a = arrayList;
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class zzkp implements zzjt {
     public static final zzkp zza = new zzkp();
@@ -14,7 +14,7 @@ public final class zzkp implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            uod.e(4, 3, null);
+            pod.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -22,7 +22,7 @@ public final class zzkp implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            uod.e(4, 5, null);
+            pod.e(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -32,7 +32,7 @@ public final class zzkp implements zzjt {
         if (zza3 != null) {
             zzizVar.zzc().zze(i, zzb(zza2, zza3));
         } else {
-            uod.e(4, 5, null);
+            pod.e(4, 5, null);
         }
     }
 
@@ -56,23 +56,23 @@ public final class zzkp implements zzjt {
         int i = 0;
         if (obj instanceof String) {
             if (obj2 instanceof Byte) {
-                byte[] bytes = ((String) obj).getBytes(qn1.a);
+                byte[] bytes = ((String) obj).getBytes(on1.a);
                 int length = bytes.length;
                 ArrayList arrayList = new ArrayList(length);
                 while (i < length) {
                     arrayList.add(Byte.valueOf((byte) (bytes[i] ^ ((Number) obj2).byteValue())));
                     i++;
                 }
-                return jq2.h(arrayList);
+                return hq2.h(arrayList);
             }
             if (obj2 instanceof Integer) {
                 char[] charArray = ((String) obj).toCharArray();
                 int length2 = charArray.length;
                 ArrayList arrayList2 = new ArrayList(length2);
                 while (i < length2) {
-                    i = yz6.e(charArray[i] ^ ((Number) obj2).intValue(), i, 1, arrayList2);
+                    i = jz6.f(charArray[i] ^ ((Number) obj2).intValue(), i, 1, arrayList2);
                 }
-                return jq2.j(arrayList2);
+                return hq2.j(arrayList2);
             }
         }
         if (z && (obj2 instanceof byte[])) {
@@ -97,7 +97,7 @@ public final class zzkp implements zzjt {
             ArrayList arrayList5 = new ArrayList(length3);
             int i2 = 0;
             while (i2 < length3) {
-                i2 = yz6.e(iArr[i2] ^ ((Number) obj).intValue(), i2, 1, arrayList5);
+                i2 = jz6.f(iArr[i2] ^ ((Number) obj).intValue(), i2, 1, arrayList5);
             }
             return arrayList5.toArray(new Integer[0]);
         }
@@ -107,7 +107,7 @@ public final class zzkp implements zzjt {
             ArrayList arrayList6 = new ArrayList(length4);
             int i3 = 0;
             while (i3 < length4) {
-                i3 = ide.f(i3, 1, jArr[i3] ^ ((Number) obj).longValue(), arrayList6);
+                i3 = u9e.f(i3, 1, jArr[i3] ^ ((Number) obj).longValue(), arrayList6);
             }
             return arrayList6.toArray(new Long[0]);
         }
@@ -136,7 +136,7 @@ public final class zzkp implements zzjt {
             ArrayList arrayList9 = new ArrayList(length5);
             int i4 = 0;
             while (i4 < length5) {
-                i4 = yz6.e(iArr2[i4] ^ ((Number) obj2).intValue(), i4, 1, arrayList9);
+                i4 = jz6.f(iArr2[i4] ^ ((Number) obj2).intValue(), i4, 1, arrayList9);
             }
             return arrayList9.toArray(new Integer[0]);
         }
@@ -147,7 +147,7 @@ public final class zzkp implements zzjt {
             ArrayList arrayList10 = new ArrayList(length6);
             int i5 = 0;
             while (i5 < length6) {
-                i5 = ide.f(i5, 1, jArr2[i5] ^ ((Number) obj2).longValue(), arrayList10);
+                i5 = u9e.f(i5, 1, jArr2[i5] ^ ((Number) obj2).longValue(), arrayList10);
             }
             return arrayList10.toArray(new Long[0]);
         }
@@ -156,15 +156,15 @@ public final class zzkp implements zzjt {
             int length7 = bArr3.length;
             byte[] bArr4 = (byte[]) obj2;
             zzjs.zza(this, length7, bArr4.length);
-            e46 a = amf.a(0, length7);
-            ArrayList arrayList11 = new ArrayList(lq2.c(a, 10));
+            b46 a = skf.a(0, length7);
+            ArrayList arrayList11 = new ArrayList(jq2.c(a, 10));
             Iterator it = a.iterator();
             while (true) {
-                d46 d46Var = (d46) it;
-                if (!d46Var.c) {
+                a46 a46Var = (a46) it;
+                if (!a46Var.c) {
                     return arrayList11.toArray(new Byte[0]);
                 }
-                int nextInt = d46Var.nextInt();
+                int nextInt = a46Var.nextInt();
                 arrayList11.add(Byte.valueOf((byte) (bArr3[nextInt] ^ bArr4[nextInt])));
             }
         } else if (z6 && (obj2 instanceof short[])) {
@@ -172,15 +172,15 @@ public final class zzkp implements zzjt {
             int length8 = sArr3.length;
             short[] sArr4 = (short[]) obj2;
             zzjs.zza(this, length8, sArr4.length);
-            e46 a2 = amf.a(0, length8);
-            ArrayList arrayList12 = new ArrayList(lq2.c(a2, 10));
+            b46 a2 = skf.a(0, length8);
+            ArrayList arrayList12 = new ArrayList(jq2.c(a2, 10));
             Iterator it2 = a2.iterator();
             while (true) {
-                d46 d46Var2 = (d46) it2;
-                if (!d46Var2.c) {
+                a46 a46Var2 = (a46) it2;
+                if (!a46Var2.c) {
                     return arrayList12.toArray(new Short[0]);
                 }
-                int nextInt2 = d46Var2.nextInt();
+                int nextInt2 = a46Var2.nextInt();
                 arrayList12.add(Short.valueOf((short) (sArr3[nextInt2] ^ sArr4[nextInt2])));
             }
         } else if (z7 && (obj2 instanceof int[])) {
@@ -188,35 +188,35 @@ public final class zzkp implements zzjt {
             int length9 = iArr3.length;
             int[] iArr4 = (int[]) obj2;
             zzjs.zza(this, length9, iArr4.length);
-            e46 a3 = amf.a(0, length9);
-            ArrayList arrayList13 = new ArrayList(lq2.c(a3, 10));
+            b46 a3 = skf.a(0, length9);
+            ArrayList arrayList13 = new ArrayList(jq2.c(a3, 10));
             Iterator it3 = a3.iterator();
             while (true) {
-                d46 d46Var3 = (d46) it3;
-                if (!d46Var3.c) {
+                a46 a46Var3 = (a46) it3;
+                if (!a46Var3.c) {
                     return arrayList13.toArray(new Integer[0]);
                 }
-                int nextInt3 = d46Var3.nextInt();
+                int nextInt3 = a46Var3.nextInt();
                 arrayList13.add(Integer.valueOf(iArr3[nextInt3] ^ iArr4[nextInt3]));
             }
         } else {
             if (!z8 || !(obj2 instanceof long[])) {
-                uod.e(4, 5, null);
+                pod.e(4, 5, null);
                 return null;
             }
             long[] jArr3 = (long[]) obj;
             int length10 = jArr3.length;
             long[] jArr4 = (long[]) obj2;
             zzjs.zza(this, length10, jArr4.length);
-            e46 a4 = amf.a(0, length10);
-            ArrayList arrayList14 = new ArrayList(lq2.c(a4, 10));
+            b46 a4 = skf.a(0, length10);
+            ArrayList arrayList14 = new ArrayList(jq2.c(a4, 10));
             Iterator it4 = a4.iterator();
             while (true) {
-                d46 d46Var4 = (d46) it4;
-                if (!d46Var4.c) {
+                a46 a46Var4 = (a46) it4;
+                if (!a46Var4.c) {
                     return arrayList14.toArray(new Long[0]);
                 }
-                int nextInt4 = d46Var4.nextInt();
+                int nextInt4 = a46Var4.nextInt();
                 arrayList14.add(Long.valueOf(jArr3[nextInt4] ^ jArr4[nextInt4]));
             }
         }

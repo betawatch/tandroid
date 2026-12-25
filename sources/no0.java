@@ -1,104 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class no0 implements ao0 {
-    public final h8c a;
-    public mo0 b;
-    public mo0 c;
-    public mo0 d;
-    public mo0 e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+public final /* synthetic */ class no0 implements lo0 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z6c b;
 
-    public no0(h8c h8cVar) {
-        this.a = h8cVar;
-        float O = cn.O(1.0f);
-        float O2 = cn.O(0.33333334f);
-        this.n = O;
-        this.r = O2;
-        float O3 = cn.O(1.0f);
-        float O4 = cn.O(0.6666667f);
-        this.f = O3;
-        this.h = O4;
+    public /* synthetic */ no0(z6c z6cVar, byte b) {
+        this.a = b;
+        this.b = z6cVar;
     }
 
-    @Override // ao0
-    public int B1() {
-        return a(this.b);
-    }
-
-    @Override // ao0
-    public int F0() {
-        return a(this.d);
-    }
-
-    @Override // ao0
-    public final float J0() {
-        return -1.0f;
-    }
-
-    @Override // ao0
-    public final float K0() {
-        return -1.0f;
-    }
-
-    public final int a(mo0 mo0Var) {
-        boolean z = false;
-        if (mo0Var == null) {
-            return 0;
+    @Override // lo0
+    public final int n(z6c z6cVar, boolean z) {
+        byte b = this.a;
+        z6c z6cVar2 = this.b;
+        switch (b) {
+            case 0:
+                if (che.d(yuc.w0, z6cVar2)) {
+                    return d7c.q1(ml6.e(262144) ? 0.85f : 0.76f, d7c.u0(d7c.De, z6cVar));
+                }
+                return mr2.p(d7c.u0(d7c.De, z6cVar), v28.d4);
+            case 1:
+                if (che.d(yuc.w0, z6cVar2)) {
+                    return d7c.q1(ml6.e(262144) ? 0.85f : 0.76f, d7c.u0(d7c.Ne, z6cVar));
+                }
+                return mr2.p(d7c.u0(z ? d7c.m8 : d7c.Ne, z6cVar), v28.d4);
+            default:
+                if (che.d(yuc.w0, z6cVar2)) {
+                    return d7c.E(d7c.q1(ml6.e(262144) ? 0.85f : 0.76f, d7c.u0(d7c.Ne, z6cVar)), z6cVar);
+                }
+                return d7c.E(mr2.p(d7c.u0(z ? d7c.m8 : d7c.Ne, z6cVar), v28.d4), z6cVar);
         }
-        h8c h8cVar = this.a;
-        if ((h8cVar instanceof cb3) || (h8cVar == null ? l8c.I.o() : h8cVar.a())) {
-            z = true;
-        }
-        return mo0Var.n(h8cVar, z);
-    }
-
-    public float b() {
-        return this.r;
-    }
-
-    public float c() {
-        return this.n;
-    }
-
-    public final void d(int i, int i2) {
-        this.b = new lo0(i2, i, (byte) 0);
-    }
-
-    public final void e(int i, int i2) {
-        this.d = new lo0(i2, i, (byte) 0);
-    }
-
-    public final void f(int i, int i2) {
-        this.c = new lo0(i2, i, (byte) 0);
-    }
-
-    @Override // ao0
-    public final int i() {
-        return a(this.e);
-    }
-
-    @Override // ao0
-    public int k0() {
-        return a(this.c);
-    }
-
-    @Override // ao0
-    public float l1() {
-        return 0.0f;
-    }
-
-    @Override // ao0
-    public int m1() {
-        return 0;
-    }
-
-    @Override // ao0
-    public int y0() {
-        return 0;
     }
 }

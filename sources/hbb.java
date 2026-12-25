@@ -1,48 +1,54 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hbb implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ meb b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class hbb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ndb b;
 
-    public /* synthetic */ hbb(meb mebVar, long j, long j2, kyc kycVar, long j3) {
-        this.b = mebVar;
-        this.c = j;
-        this.d = j2;
-        this.f = kycVar;
-        this.e = j3;
+    public /* synthetic */ hbb(ndb ndbVar, byte b) {
+        this.a = b;
+        this.b = ndbVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
+        ndb ndbVar = this.b;
         switch (b) {
             case 0:
-                meb mebVar = this.b;
-                mebVar.getClass();
-                cn.g3(new sbb(mebVar, (ef) obj, tLObject, this.c, this.d, this.e, tL_error));
+                ndbVar.a2();
+                break;
+            case 1:
+                ndbVar.onBackPressed();
+                break;
+            case 2:
+                u51 Q = ndbVar.U0().Q(R.raw.timer_toast, 24, uo6.M0(2131749637, null));
+                mcb.a(Q);
+                Q.j();
+                break;
+            case 3:
+                Bundle bundle = new Bundle();
+                long j = ndbVar.R1;
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                if (j == yuc.h(ndbVar.a).e()) {
+                    bundle.putBoolean("my_profile", true);
+                }
+                bundle.putBoolean("open_gifts", true);
+                bundle.putBoolean("open_gifts_upgradable", true);
+                ndb.h2(new ProfileActivity(bundle, null));
                 break;
             default:
-                cn.g3(new sbb(this.b, tLObject, this.c, this.d, (kyc) obj, tL_error, this.e));
+                new eq5(ndbVar.getContext()).show();
                 break;
         }
-    }
-
-    public /* synthetic */ hbb(meb mebVar, ef efVar, long j, long j2, long j3) {
-        this.b = mebVar;
-        this.f = efVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
     }
 }

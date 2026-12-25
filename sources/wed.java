@@ -1,28 +1,22 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class wed implements Runnable {
-    public final /* synthetic */ xed a;
+public final class wed extends View {
+    public final /* synthetic */ dfd a;
 
-    public wed(xed xedVar) {
-        this.a = xedVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wed(dfd dfdVar, Context context) {
+        super(context);
+        this.a = dfdVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        xed xedVar = this.a;
-        WeakHashMap weakHashMap = xedVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new cj((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            xedVar.a();
-        } else {
-            xedVar.d.postDelayed(this, 250L);
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

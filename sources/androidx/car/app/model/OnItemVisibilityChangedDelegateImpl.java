@@ -6,17 +6,17 @@ import androidx.car.app.model.IOnItemVisibilityChangedListener;
 import androidx.car.app.model.OnItemVisibilityChangedDelegateImpl;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class OnItemVisibilityChangedDelegateImpl implements n88 {
+public class OnItemVisibilityChangedDelegateImpl implements q78 {
     private final IOnItemVisibilityChangedListener mStub;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     static class OnItemVisibilityChangedListenerStub extends IOnItemVisibilityChangedListener.Stub {
-        private final s66 mListener;
+        private final p66 mListener;
 
-        public OnItemVisibilityChangedListenerStub(s66 s66Var) {
+        public OnItemVisibilityChangedListenerStub(p66 p66Var) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -26,8 +26,8 @@ public class OnItemVisibilityChangedDelegateImpl implements n88 {
 
         @Override // androidx.car.app.model.IOnItemVisibilityChangedListener
         public void onItemVisibilityChanged(final int i, final int i2, IOnDoneCallback iOnDoneCallback) {
-            androidx.car.app.utils.e.c(iOnDoneCallback, "onItemVisibilityChanged", new tr9() { // from class: androidx.car.app.model.e
-                @Override // tr9
+            androidx.car.app.utils.e.c(iOnDoneCallback, "onItemVisibilityChanged", new tq9() { // from class: androidx.car.app.model.e
+                @Override // tq9
                 public final Object a() {
                     Object lambda$onItemVisibilityChanged$0;
                     lambda$onItemVisibilityChanged$0 = OnItemVisibilityChangedDelegateImpl.OnItemVisibilityChangedListenerStub.this.lambda$onItemVisibilityChanged$0(i, i2);
@@ -37,21 +37,21 @@ public class OnItemVisibilityChangedDelegateImpl implements n88 {
         }
     }
 
-    private OnItemVisibilityChangedDelegateImpl(s66 s66Var) {
-        this.mStub = new OnItemVisibilityChangedListenerStub(s66Var);
+    private OnItemVisibilityChangedDelegateImpl(p66 p66Var) {
+        this.mStub = new OnItemVisibilityChangedListenerStub(p66Var);
     }
 
-    public static n88 create(s66 s66Var) {
-        return new OnItemVisibilityChangedDelegateImpl(s66Var);
+    public static q78 create(p66 p66Var) {
+        return new OnItemVisibilityChangedDelegateImpl(p66Var);
     }
 
-    public void sendItemVisibilityChanged(int i, int i2, m88 m88Var) {
+    public void sendItemVisibilityChanged(int i, int i2, p78 p78Var) {
         try {
             IOnItemVisibilityChangedListener iOnItemVisibilityChangedListener = this.mStub;
             Objects.requireNonNull(iOnItemVisibilityChangedListener);
             iOnItemVisibilityChangedListener.onItemVisibilityChanged(i, i2, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            w5c.m(e);
+            qac.k(e);
         }
     }
 

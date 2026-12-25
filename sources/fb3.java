@@ -1,27 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class fb3 {
-    public final ix4 a;
-    public final b16 b;
-    public final xha c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
+    public final int[] a;
+    public final int b;
+    public final byte c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final gx4 i;
 
-    public fb3(ix4 ix4Var, ArrayList arrayList, xha xhaVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = ix4Var;
-        this.b = b16.q(arrayList);
-        this.c = xhaVar;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+    /* JADX WARN: Multi-variable type inference failed */
+    public fb3(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, gx4 gx4Var) {
+        this.b = i;
+        this.a = iArr;
+        this.c = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = i6;
+        this.d = i7;
+        this.i = gx4Var;
     }
 }

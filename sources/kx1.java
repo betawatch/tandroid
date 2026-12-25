@@ -1,100 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kx1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final /* synthetic */ yx1 c;
+public final class kx1 extends TextView implements w6c {
+    public final k3a a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ wx1 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kx1(yx1 yx1Var, Context context) {
-        super(context);
-        this.c = yx1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
+    public kx1(wx1 wx1Var, Activity activity) {
+        super(activity);
+        this.d = wx1Var;
+        setSingleLine(true);
+        setLines(1);
+        setMaxLines(1);
+        setEllipsize(TextUtils.TruncateAt.END);
+        f8c.X(this, d7c.Bi, wx1Var.getResourceProvider());
+        int themedColor = wx1Var.getThemedColor(d7c.xi);
+        this.b = themedColor;
+        k3a e = v6c.e(themedColor, 16.0f);
+        this.a = e;
+        setBackground(e);
+        setTextSize(1, 14.0f);
+        setTypeface(cn.o());
+        setGravity(17);
+        setPadding(cn.M(14.0f), 0, cn.M(14.0f), 0);
     }
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        yx1 yx1Var = this.c;
-        arrayList.add(yx1Var.d2);
-        arrayList.add(yx1Var.E0);
-        arrayList.add(yx1Var.d0);
-        arrayList.add(yx1Var.d4);
-        arrayList.add(yx1Var.b2);
-        arrayList.add(yx1Var.q3);
-        arrayList.add(yx1Var.e0);
-        arrayList.add(yx1Var.C1);
-        arrayList.add(yx1Var.Y);
-        arrayList.add(yx1Var.k2);
-        arrayList.removeAll(Collections.singleton(null));
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (cn.q.x * 0.45f)), TLObject.FLAG_31), i2);
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yx1 yx1Var = this.c;
-        yx1Var.Hd = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
-        }
-        arrayList.clear();
-        yx1Var.Hd = false;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        yx1 yx1Var = this.c;
-        yx1Var.Hd = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
+    @Override // w6c
+    public final void updateColors() {
+        try {
+            int themedColor = this.d.getThemedColor(d7c.xi);
+            if (themedColor == this.b && this.c == d7c.I.o()) {
+                return;
             }
+            Drawable background = getBackground();
+            k3a k3aVar = this.a;
+            if (background == k3aVar) {
+                this.c = d7c.I.o();
+                d7c.G1(k3aVar, themedColor, false);
+                d7c.G1(k3aVar, v6c.b(themedColor), true);
+                this.b = themedColor;
+                invalidate();
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
-        yx1Var.Hd = false;
     }
 
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
-        }
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

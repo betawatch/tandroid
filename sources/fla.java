@@ -1,24 +1,30 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class fla extends ola {
-    public final /* synthetic */ gla O;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class fla {
+    public final byte a;
+    public final TL_stories.StoryView b;
+    public final TL_stories.StoryReaction c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fla(gla glaVar, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.O = glaVar;
+    public fla(TL_stories.StoryView storyView) {
+        this.a = (byte) 1;
+        this.b = storyView;
+        this.c = null;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = cn.M(78.0f) + getMeasuredHeight();
-        gla glaVar = this.O;
-        glaVar.j2 = M;
-        glaVar.i2.G();
+    /* JADX WARN: Multi-variable type inference failed */
+    public fla(int i) {
+        this.a = i;
+        this.b = null;
+        this.c = null;
+    }
+
+    public fla(TL_stories.StoryReaction storyReaction) {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = storyReaction;
     }
 }

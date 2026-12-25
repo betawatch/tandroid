@@ -1,25 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class lfe {
-    public static final nge a = new nge();
-    public static final oge b = new oge();
+public final class lfe implements k68 {
+    public static final lfe a = new lfe();
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) kse.l(j, obj);
-        if (list instanceof gfe) {
-            unmodifiableList = ((gfe) list).j();
-        } else if (nge.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        kse.d(j, obj, unmodifiableList);
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
-    public abstract void b(mbe mbeVar, mbe mbeVar2, long j);
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

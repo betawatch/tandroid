@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class o6f implements y68 {
-    public static final o6f a = new o6f();
+public final class o6f {
+    public final Long a;
+    public final g8f b;
+    public final Boolean c;
 
-    static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ o6f(x3e x3eVar) {
+        this.a = (Long) x3eVar.b;
+        this.b = (g8f) x3eVar.c;
+        this.c = (Boolean) x3eVar.d;
     }
 }

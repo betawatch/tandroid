@@ -11,14 +11,14 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class fe0 extends View {
     public de0 a;
     public final io b;
     public boolean c;
     public boolean d;
-    public final jd5 e;
+    public final gd5 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -33,7 +33,7 @@ public final class fe0 extends View {
         this.x = ie0Var;
         io ioVar = new io(400L, cn.H);
         this.b = ioVar;
-        this.e = new jd5();
+        this.e = new gd5();
         ioVar.a = this;
     }
 
@@ -59,15 +59,15 @@ public final class fe0 extends View {
             int i2 = de0Var.d;
             int i3 = de0Var.e;
             int i4 = de0Var.f;
-            jd5 jd5Var = this.e;
-            jd5Var.d(i, i2, i3, i4);
-            jd5Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            paint = jd5Var.c;
+            gd5 gd5Var = this.e;
+            gd5Var.d(i, i2, i3, i4);
+            gd5Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            paint = gd5Var.c;
         } else {
             if (this.s == null) {
                 Paint paint2 = new Paint(1);
                 this.s = paint2;
-                paint2.setColor(l8c.v0(null, l8c.tf, false));
+                paint2.setColor(d7c.v0(null, d7c.tf, false));
             }
             paint = this.s;
         }
@@ -78,7 +78,7 @@ public final class fe0 extends View {
             paint.setStrokeWidth(cn.M(2.0f));
             canvas.drawCircle(measuredWidth, measuredHeight, cn.O(13.5f), paint);
             paint.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(measuredWidth, measuredHeight, rl4.z(1.0f, ioVar.c, cn.M(5.0f), cn.M(10.0f)), paint);
+            canvas.drawCircle(measuredWidth, measuredHeight, pl4.z(1.0f, ioVar.c, cn.M(5.0f), cn.M(10.0f)), paint);
         }
         if (this.w) {
             if (this.h != null) {
@@ -86,7 +86,7 @@ public final class fe0 extends View {
             this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
             boolean z = this.d && this.a == null;
             this.n = z;
-            this.h.setColorFilter(new PorterDuffColorFilter(z ? l8c.v0(null, l8c.vf, false) : -1, PorterDuff.Mode.SRC_IN));
+            this.h.setColorFilter(new PorterDuffColorFilter(z ? d7c.v0(null, d7c.vf, false) : -1, PorterDuff.Mode.SRC_IN));
             this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
             float V1 = cn.V1(1.05f, 0.92f, ioVar.c);
             canvas.save();
@@ -100,7 +100,7 @@ public final class fe0 extends View {
                 if (this.f == null) {
                     Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
                     this.f = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(l8c.v0(null, l8c.vf, false), PorterDuff.Mode.MULTIPLY));
+                    drawable.setColorFilter(new PorterDuffColorFilter(d7c.v0(null, d7c.vf, false), PorterDuff.Mode.MULTIPLY));
                 }
                 this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
                 this.f.draw(canvas);

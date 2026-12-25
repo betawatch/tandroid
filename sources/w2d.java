@@ -1,43 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w2d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s8b b;
-    public final /* synthetic */ ye3 c;
+import android.view.View;
 
-    public /* synthetic */ w2d(s8b s8bVar, ye3 ye3Var, byte b) {
-        this.a = b;
-        this.b = s8bVar;
-        this.c = ye3Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class w2d {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                s8b s8bVar = this.b;
-                ye3 ye3Var = this.c;
-                x2d x2dVar = (x2d) s8bVar.c;
-                String str = ayc.a;
-                nf3 nf3Var = ((ud4) x2dVar).a.s;
-                pl U = nf3Var.U();
-                nf3Var.V(U, 1015, new jf3(U, ye3Var, (byte) 28));
-                break;
-            default:
-                s8b s8bVar2 = this.b;
-                ye3 ye3Var2 = this.c;
-                synchronized (ye3Var2) {
-                }
-                x2d x2dVar2 = (x2d) s8bVar2.c;
-                String str2 = ayc.a;
-                ae4 ae4Var = ((ud4) x2dVar2).a;
-                nf3 nf3Var2 = ae4Var.s;
-                pl R = nf3Var2.R((fd7) nf3Var2.d.e);
-                nf3Var2.V(R, 1020, new wq2(R, ye3Var2, (byte) 18));
-                ae4Var.S = null;
-                break;
-        }
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
+    }
+
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
+
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
+
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
+
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
     }
 }

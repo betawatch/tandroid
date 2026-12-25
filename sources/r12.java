@@ -1,53 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r12 implements cl, we {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+public final class r12 extends mpc {
+    public final /* synthetic */ s12 o1;
 
-    public /* synthetic */ r12(u12 u12Var, View view, Object obj, String str, Object obj2, a27 a27Var, boolean z) {
-        this.c = u12Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = a27Var;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r12(s12 s12Var, Context context, e eVar, aqc aqcVar, z6c z6cVar) {
+        super(context, eVar, aqcVar, z6cVar);
+        this.o1 = s12Var;
     }
 
-    @Override // cl
-    public final void B(int i, int i2, boolean z) {
-        ((u12) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (a27) this.h, this.b);
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        qk2 qk2Var = (qk2) this.c;
-        TLRPC.User user = (TLRPC.User) this.d;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        qk2Var.getClass();
-        qk2Var.F0(user.id, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, qk2Var.h1 == 1 ? 0 : 1, false);
-    }
-
-    public /* synthetic */ r12(qk2 qk2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = qk2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
+    @Override // mpc, h01, android.app.Dialog, android.content.DialogInterface, vi0
+    public final void dismiss() {
+        super.dismiss();
+        ChatActivityEnterView chatActivityEnterView = this.o1.a;
+        if (chatActivityEnterView.S3 == this) {
+            chatActivityEnterView.S3 = null;
+        }
+        y12 y12Var = chatActivityEnterView.R3;
+        if (y12Var != null) {
+            y12Var.l(false);
+        }
     }
 }

@@ -1,17 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b41 extends c25 implements q15 {
-    public static final b41 a = new b41(2, c41.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
+import android.os.Build;
+import java.util.Locale;
 
-    @Override // q15
-    public final Object invoke(Object obj, Object obj2) {
-        long longValue = ((Number) obj).longValue();
-        wm1 wm1Var = (wm1) obj2;
-        wm1 wm1Var2 = c41.a;
-        a41 a41Var = wm1Var.g;
-        a41Var.getClass();
-        return new wm1(longValue, wm1Var, a41Var, 0);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class b41 {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            g2b.g(30);
+            g2b.g(31);
+            g2b.g(33);
+            g2b.g(1000000);
+        }
+    }
+
+    public static final boolean a() {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            return true;
+        }
+        if (i >= 32) {
+            String str = Build.VERSION.CODENAME;
+            str.getClass();
+            if (!"REL".equals(str)) {
+                Locale locale = Locale.ROOT;
+                String upperCase = str.toUpperCase(locale);
+                upperCase.getClass();
+                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
+                String upperCase2 = "Tiramisu".toUpperCase(locale);
+                upperCase2.getClass();
+                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
+                if (num != null) {
+                    if (r1 == null || num.intValue() >= r1.intValue()) {
+                        return true;
+                    }
+                } else if (r1 == null) {
+                    String upperCase3 = str.toUpperCase(locale);
+                    upperCase3.getClass();
+                    String upperCase4 = "Tiramisu".toUpperCase(locale);
+                    upperCase4.getClass();
+                    if (upperCase3.compareTo(upperCase4) >= 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

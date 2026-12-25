@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class xz extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -18,7 +18,7 @@ public final class xz extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public oo4 o;
+    public mo4 o;
     public final Object a = new Object();
     public final rp d = new rp((byte) 1);
     public final rp e = new rp((byte) 1);
@@ -83,19 +83,19 @@ public final class xz extends MediaCodec.Callback {
 
     @Override // android.media.MediaCodec.Callback
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        ee4 ee4Var;
+        ce4 ce4Var;
         synchronized (this.a) {
             this.d.a(i);
-            oo4 oo4Var = this.o;
-            if (oo4Var != null && (ee4Var = ((r07) oo4Var.b).b0) != null) {
-                ee4Var.a();
+            mo4 mo4Var = this.o;
+            if (mo4Var != null && (ce4Var = ((c07) mo4Var.b).b0) != null) {
+                ce4Var.a();
             }
         }
     }
 
     @Override // android.media.MediaCodec.Callback
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        ee4 ee4Var;
+        ce4 ce4Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -105,9 +105,9 @@ public final class xz extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            oo4 oo4Var = this.o;
-            if (oo4Var != null && (ee4Var = ((r07) oo4Var.b).b0) != null) {
-                ee4Var.a();
+            mo4 mo4Var = this.o;
+            if (mo4Var != null && (ce4Var = ((c07) mo4Var.b).b0) != null) {
+                ce4Var.a();
             }
         }
     }

@@ -1,17 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ara extends t2 {
-    public final int n;
-    public final cta r;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-    public ara(int i, cta ctaVar) {
-        this.n = i;
-        this.r = ctaVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ara implements View.OnClickListener {
+    public final /* synthetic */ qsa a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ SessionsActivity c;
+    public final /* synthetic */ bra d;
+
+    public ara(bra braVar, qsa qsaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = braVar;
+        this.a = qsaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public final void o() {
-        super.l(this.r);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.l1.getParentActivity());
+        String M0 = uo6.M0(2131743653, null);
+        ef efVar = alertDialog$Builder.a;
+        efVar.X = M0;
+        efVar.V = uo6.M0(2131754026, null);
+        alertDialog$Builder.j(uo6.M0(2131743658, null), new jk8((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.g(uo6.M0(2131752532, null), null);
+        this.c.showDialog(efVar);
+        TextView textView = (TextView) efVar.d(-1);
+        if (textView != null) {
+            f8c.X(textView, d7c.k7, null);
+        }
     }
 }

@@ -1,16 +1,71 @@
 // default package
 
-import android.text.TextPaint;
+import android.util.Base64OutputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zg3 {
-    public static final ThreadLocal b = new ThreadLocal();
-    public final TextPaint a;
+public final /* synthetic */ class zg3 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ah3 b;
 
-    public zg3() {
-        TextPaint textPaint = new TextPaint();
-        this.a = textPaint;
-        textPaint.setTextSize(10.0f);
+    public /* synthetic */ zg3(ah3 ah3Var, byte b) {
+        this.a = b;
+        this.b = ah3Var;
+    }
+
+    private final Object a() {
+        String byteArrayOutputStream;
+        ah3 ah3Var = this.b;
+        synchronized (ah3Var) {
+            bs5 bs5Var = (bs5) ah3Var.a.get();
+            ArrayList b = bs5Var.b();
+            bs5Var.a();
+            JSONArray jSONArray = new JSONArray();
+            for (int i = 0; i < b.size(); i++) {
+                qc0 qc0Var = (qc0) b.get(i);
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("agent", qc0Var.a);
+                jSONObject.put("dates", new JSONArray((Collection) qc0Var.b));
+                jSONArray.put(jSONObject);
+            }
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("heartbeats", jSONArray);
+            jSONObject2.put("version", "2");
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
+            try {
+                GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
+                try {
+                    gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
+                    gZIPOutputStream.close();
+                    base64OutputStream.close();
+                    byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
+                } finally {
+                }
+            } finally {
+            }
+        }
+        return byteArrayOutputStream;
+    }
+
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return a();
+            default:
+                ah3 ah3Var = this.b;
+                synchronized (ah3Var) {
+                    ((bs5) ah3Var.a.get()).i(System.currentTimeMillis(), ((jj3) ah3Var.c.get()).a());
+                }
+                return null;
+        }
     }
 }

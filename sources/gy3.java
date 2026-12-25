@@ -1,30 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gy3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iy3 b;
-    public final /* synthetic */ jy3 c;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-    public /* synthetic */ gy3(iy3 iy3Var, jy3 jy3Var, byte b) {
-        this.a = b;
-        this.b = iy3Var;
-        this.c = jy3Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class gy3 {
+    public final int a;
+    public final qc7 b;
+    public final CopyOnWriteArrayList c;
+
+    public gy3(CopyOnWriteArrayList copyOnWriteArrayList, int i, qc7 qc7Var) {
+        this.c = copyOnWriteArrayList;
+        this.a = i;
+        this.b = qc7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jy3 jy3Var = this.c;
-        iy3 iy3Var = this.b;
-        switch (b) {
-            case 0:
-                jy3Var.J(iy3Var.a, iy3Var.b);
-                break;
-            default:
-                jy3Var.z(iy3Var.a, iy3Var.b);
-                break;
+    public final void a(f6g f6gVar) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            fy3 fy3Var = (fy3) it.next();
+            swc.c0(fy3Var.a, new v33(this, fy3Var.b, f6gVar, (byte) 14));
+        }
+    }
+
+    public final void b() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            fy3 fy3Var = (fy3) it.next();
+            swc.c0(fy3Var.a, new ey3(this, fy3Var.b, (byte) 1));
+        }
+    }
+
+    public final void c(int i) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            fy3 fy3Var = (fy3) it.next();
+            swc.c0(fy3Var.a, new hk4((Object) this, (Object) fy3Var.b, i, (byte) 2));
+        }
+    }
+
+    public final void d(Exception exc) {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            fy3 fy3Var = (fy3) it.next();
+            swc.c0(fy3Var.a, new v33(this, fy3Var.b, exc, (byte) 13));
+        }
+    }
+
+    public final void e() {
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            fy3 fy3Var = (fy3) it.next();
+            swc.c0(fy3Var.a, new ey3(this, fy3Var.b, (byte) 0));
         }
     }
 }

@@ -1,103 +1,82 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Editable;
+import android.text.style.ReplacementSpan;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class oz9 implements d1a {
-    public final /* synthetic */ ae7 a;
-    public final /* synthetic */ nn0 b;
-    public final /* synthetic */ b0a c;
+public final class oz9 extends ReplacementSpan {
+    public final TL_iv.textButton a;
+    public r0a b;
+    public View c;
+    public int d = yuc.w0;
+    public z6c e;
 
-    public oz9(b0a b0aVar, ae7 ae7Var, nn0 nn0Var) {
-        this.c = b0aVar;
-        this.a = ae7Var;
-        this.b = nn0Var;
+    public oz9(TL_iv.textButton textbutton) {
+        this.a = textbutton;
     }
 
-    @Override // d1a
-    public final void a() {
-        ae7 ae7Var = this.a;
-        ae7Var.a = (byte) 3;
-        b0a b0aVar = this.c;
-        b0aVar.k4.remove(ae7Var);
-        b0aVar.z4(this.b, ae7Var);
-        b0aVar.s3.onContentChanged();
+    public static boolean c(TL_keyboard.InlineButtonType inlineButtonType) {
+        return (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUrl) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeCopy) || (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile);
     }
 
-    @Override // d1a
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            ae7 ae7Var = this.a;
-            ae7Var.j = i;
-            ae7Var.k = i2;
+    public final void a(int i, z6c z6cVar, View view) {
+        View view2;
+        r0a r0aVar = this.b;
+        if (r0aVar != null && (view2 = this.c) != null) {
+            r0aVar.h = null;
+            r0aVar.a.a.h(view2);
         }
-        View K1 = this.c.K1(this.b);
-        if (K1 instanceof y0a) {
-            K1.requestLayout();
-            K1.invalidate();
+        this.c = view;
+        this.d = i;
+        this.e = z6cVar;
+        this.b = null;
+        b();
+    }
+
+    public final r0a b() {
+        if (this.b == null) {
+            int i = this.d;
+            int M = cn.M(240.0f);
+            r0a r0aVar = new r0a(new s1a(i, M, this.e), M, this.a, Boolean.FALSE);
+            this.b = r0aVar;
+            View view = this.c;
+            if (view != null) {
+                r0aVar.a(view);
+            }
+        }
+        return this.b;
+    }
+
+    public final void d(Editable editable) {
+        int spanStart = editable.getSpanStart(this);
+        int spanEnd = editable.getSpanEnd(this);
+        if (spanStart < 0 || spanEnd <= spanStart) {
+            return;
+        }
+        for (ReplacementSpan replacementSpan : (ReplacementSpan[]) editable.getSpans(spanStart, spanEnd, ReplacementSpan.class)) {
+            if (replacementSpan != this) {
+                int spanStart2 = editable.getSpanStart(replacementSpan);
+                int spanEnd2 = editable.getSpanEnd(replacementSpan);
+                if (spanStart2 < spanEnd && spanEnd2 > spanStart) {
+                    editable.removeSpan(replacementSpan);
+                }
+            }
         }
     }
 
-    @Override // d1a
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        ae7 ae7Var = this.a;
-        ae7Var.g = photo;
-        ae7Var.a = (byte) 2;
-        TLRPC.PhotoSize y = ok4.y(photo.sizes, cn.b1(false), false, null, false);
-        if (y != null && (i = y.w) > 0 && (i2 = y.h) > 0) {
-            ae7Var.j = i;
-            ae7Var.k = i2;
-        }
-        nn0 nn0Var = this.b;
-        TL_iv.PageBlock R3 = b0a.R3(nn0Var, ae7Var);
-        if (R3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) R3).photo_id = photo.id;
-        }
-        b0a b0aVar = this.c;
-        b0aVar.k4.remove(ae7Var);
-        b0aVar.w4(nn0Var);
-        b0aVar.s3.onContentChanged();
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        b().draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 
-    @Override // d1a
-    public final void d(TLRPC.Document document) {
-        ae7 ae7Var = this.a;
-        ae7Var.h = document;
-        ae7Var.a = (byte) 2;
-        nn0 nn0Var = this.b;
-        TL_iv.PageBlock R3 = b0a.R3(nn0Var, ae7Var);
-        if (R3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) R3).video_id = document.id;
-        }
-        b0a b0aVar = this.c;
-        b0aVar.k4.remove(ae7Var);
-        b0aVar.w4(nn0Var);
-        b0aVar.s3.onContentChanged();
-    }
-
-    @Override // d1a
-    public final void g(float f) {
-        this.a.f = f;
-        nn0 nn0Var = this.b;
-        b0a b0aVar = this.c;
-        View K1 = b0aVar.K1(nn0Var);
-        if (K1 instanceof y0a) {
-            K1.requestLayout();
-            K1.invalidate();
-        }
-        b0aVar.s3.onContentChanged();
-    }
-
-    @Override // d1a
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // d1a
-    public final void f(TLRPC.Document document) {
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return b().getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

@@ -1,29 +1,30 @@
 // default package
 
-import android.widget.AbsListView;
+import androidx.car.app.model.Action;
+import androidx.car.app.model.ActionStrip;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import androidx.car.app.model.ListTemplate;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xk6 implements AbsListView.OnScrollListener {
-    public final /* synthetic */ yk6 a;
+public final class xk6 {
+    public final boolean a;
+    public final ItemList b;
+    public final ArrayList c;
+    public final CarText d;
+    public final Action e;
+    public final ActionStrip f;
+    public final ArrayList g;
 
-    public xk6(yk6 yk6Var) {
-        this.a = yk6Var;
-    }
-
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScrollStateChanged(AbsListView absListView, int i) {
-        yk6 yk6Var = this.a;
-        wk6 wk6Var = yk6Var.K;
-        or orVar = yk6Var.S;
-        if (i != 1 || orVar.getInputMethodMode() == 2 || orVar.getContentView() == null) {
-            return;
-        }
-        yk6Var.O.removeCallbacks(wk6Var);
-        wk6Var.run();
-    }
-
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
+    public xk6(ListTemplate listTemplate) {
+        this.a = listTemplate.isLoading();
+        this.e = listTemplate.getHeaderAction();
+        this.d = listTemplate.getTitle();
+        this.b = listTemplate.getSingleList();
+        this.c = new ArrayList(listTemplate.getSectionedLists());
+        this.f = listTemplate.getActionStrip();
+        this.g = new ArrayList(listTemplate.getActions());
     }
 }

@@ -1,40 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class dcc implements ot7 {
-    public final long a;
+public final class dcc extends nba implements Runnable {
+    public final long f;
 
-    public dcc(long j) {
-        this.a = j;
+    public dcc(long j, v13 v13Var) {
+        super(v13Var, v13Var.getContext());
+        this.f = j;
     }
 
-    @Override // ot7
-    public final ix4 a() {
-        return null;
+    @Override // b2, s86
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
     }
 
-    @Override // ot7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && dcc.class == obj.getClass() && this.a == ((dcc) obj).a;
-    }
-
-    public final int hashCode() {
-        return ghf.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override // ot7
-    public final void b(y67 y67Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        p5f.b(this.d);
+        i(new ccc("Timed out waiting for " + this.f + " ms", this));
     }
 }

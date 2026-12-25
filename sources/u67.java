@@ -1,33 +1,25 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class u67 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+public interface u67 extends zpa {
+    long b(long j);
 
-    static {
-        String str = ayc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-    }
+    long d(le4[] le4VarArr, boolean[] zArr, caa[] caaVarArr, boolean[] zArr2, long j);
 
-    public static u67 a(Bundle bundle) {
-        Bundle p = ayc.p(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (p == null) {
-            p = Bundle.EMPTY;
-        }
-        u67 u67Var = new u67();
-        new Bundle(p);
-        return u67Var;
-    }
+    void e();
+
+    long i(long j, jga jgaVar);
+
+    void k();
+
+    long m(long j);
+
+    void n(long j);
+
+    long p();
+
+    void q(t67 t67Var, long j);
+
+    ilc s();
 }

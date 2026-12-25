@@ -1,54 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wz0 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class wz0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i01 b;
+    public final /* synthetic */ e4b b;
 
-    public /* synthetic */ wz0(i01 i01Var, byte b) {
+    public /* synthetic */ wz0(e4b e4bVar, byte b) {
         this.a = b;
-        this.b = i01Var;
+        this.b = e4bVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        i01 i01Var = this.b;
+        e4b e4bVar = this.b;
         switch (b) {
             case 0:
-                i01Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zz0 zz0Var = i01Var.c;
-                if (zz0Var != null) {
-                    zz0Var.invalidate();
-                    break;
-                }
+                e4bVar.a(true);
                 break;
             case 1:
-                i01Var.b0();
+                e4bVar.a(true);
                 break;
             case 2:
-                i01Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zz0 zz0Var2 = i01Var.c;
-                if (zz0Var2 != null) {
-                    zz0Var2.invalidate();
+                e4bVar.a(true);
+                break;
+            case 3:
+                if (!e4bVar.L && e4bVar.c0) {
+                    e4bVar.e();
                     break;
                 }
                 break;
-            case 3:
-                i01Var.b0();
-                break;
-            case 4:
-                i01Var.b0();
-                break;
-            case 5:
-                i01Var.b0();
-                break;
             default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                i01Var.s0(i01Var.a0.intValue(), intValue, intValue);
+                e4bVar.a(true);
                 break;
         }
     }

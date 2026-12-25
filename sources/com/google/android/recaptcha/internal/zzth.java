@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 final class zzth extends zzpz implements RandomAccess, zzst, zzub {
     private static final long[] zza;
@@ -38,7 +38,7 @@ final class zzth extends zzpz implements RandomAccess, zzst, zzub {
 
     private final void zzk(int i) {
         if (i < 0 || i >= this.zzd) {
-            hv3.e(zzj(i));
+            fv3.g(zzj(i));
         }
     }
 
@@ -48,7 +48,7 @@ final class zzth extends zzpz implements RandomAccess, zzst, zzub {
         long longValue = ((Long) obj).longValue();
         zza();
         if (i < 0 || i > (i2 = this.zzd)) {
-            hv3.e(zzj(i));
+            fv3.g(zzj(i));
             return;
         }
         int i3 = i + 1;
@@ -172,7 +172,7 @@ final class zzth extends zzpz implements RandomAccess, zzst, zzub {
     public final void removeRange(int i, int i2) {
         zza();
         if (i2 < i) {
-            hv3.e("toIndex < fromIndex");
+            fv3.g("toIndex < fromIndex");
             return;
         }
         long[] jArr = this.zzc;
@@ -202,7 +202,7 @@ final class zzth extends zzpz implements RandomAccess, zzst, zzub {
         if (i >= this.zzd) {
             return new zzth(i == 0 ? zza : Arrays.copyOf(this.zzc, i), this.zzd, true);
         }
-        qf8.d();
+        qe8.d();
         return null;
     }
 

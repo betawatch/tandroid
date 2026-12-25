@@ -1,40 +1,39 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class wdb extends tdb {
-    public final boolean c;
-    public final ImageReceiver d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zdb b;
 
-    public wdb(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        djb.m1(imageReceiver, stargiftattributemodel.document, j38.p2);
+    public /* synthetic */ wdb(zdb zdbVar, byte b) {
+        this.a = b;
+        this.b = zdbVar;
     }
 
-    @Override // tdb
-    public final void a() {
-        if (this.c) {
-            this.d.J();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zdb zdbVar = this.b;
+        switch (b) {
+            case 0:
+                zdbVar.invalidate();
+                cn.g3(new wdb(zdbVar, (byte) 1));
+                break;
+            default:
+                ydb ydbVar = zdbVar.e;
+                if (ydbVar != null) {
+                    zdbVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((h59) ydbVar).b;
+                    RectF rectF = ProfileActivity.o7;
+                    profileActivity.r.setTranslationX(profileActivity.u2(profileActivity.Q6, profileActivity.S6));
+                    profileActivity.r.setTranslationY(profileActivity.v2(profileActivity.T6));
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // tdb
-    public final boolean b() {
-        return this.d.x() != null;
-    }
-
-    public wdb(yg0 yg0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = yg0Var.getImageReceiver();
     }
 }

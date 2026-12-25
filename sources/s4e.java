@@ -1,42 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.util.Log;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class s4e implements sj1 {
-    public final npd a;
+public final /* synthetic */ class s4e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g5e b;
 
-    public s4e(npd npdVar) {
-        this.a = npdVar;
+    public /* synthetic */ s4e(g5e g5eVar, byte b) {
+        this.a = b;
+        this.b = g5eVar;
     }
 
-    @Override // sj1
-    public final void a(f7e f7eVar) {
-        zkf.i(f7eVar, "channel must not be null");
-    }
-
-    @Override // sj1
-    public final void b(f7e f7eVar) {
-        zkf.i(f7eVar, "channel must not be null");
-    }
-
-    @Override // sj1
-    public final void c(f7e f7eVar) {
-        zkf.i(f7eVar, "channel must not be null");
-    }
-
-    @Override // sj1
-    public final void d(f7e f7eVar) {
-        zkf.i(f7eVar, "channel must not be null");
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g5e g5eVar = this.b;
+        switch (b) {
+            case 0:
+                pr6 pr6Var = g5e.i;
+                Log.i(pr6Var.a, pr6Var.d("transfer with type = %d has timed out", Integer.valueOf(g5eVar.e)));
+                g5eVar.b(101);
+                break;
+            default:
+                kkd kkdVar = new kkd((Object) g5eVar, (byte) 6);
+                xra xraVar = g5eVar.f;
+                rjf.h(xraVar);
+                xraVar.a(kkdVar);
+                break;
         }
-        return obj != null && s4e.class == obj.getClass() && this.a == ((s4e) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

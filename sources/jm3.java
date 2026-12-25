@@ -1,31 +1,43 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class jm3 {
-    public static final SparseArray a = new SparseArray(6);
+public final /* synthetic */ class jm3 implements yp3, iz2 {
+    public final /* synthetic */ nm3 a;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder = charSequence instanceof SpannableStringBuilder ? (SpannableStringBuilder) charSequence : new SpannableStringBuilder(charSequence);
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
+    public /* synthetic */ jm3(nm3 nm3Var) {
+        this.a = nm3Var;
+    }
+
+    @Override // yp3
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // iz2
+    public final void b(TLRPC.User user) {
+        this.a.y0(user);
+    }
+
+    @Override // yp3
+    public final boolean t(eq3 eq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, gjc gjcVar) {
+        if (arrayList.isEmpty()) {
+            return true;
         }
-        SparseArray sparseArray = a;
-        pr2 pr2Var = (pr2) sparseArray.get(i);
-        if (pr2Var == null) {
-            pr2Var = new pr2(i, 0);
-            pr2Var.a(l8c.Rl);
-            sparseArray.put(i, pr2Var);
+        long j = ((ps7) arrayList.get(0)).a;
+        if (!im3.D(j)) {
+            return true;
         }
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
+        nm3 nm3Var = this.a;
+        nm3Var.y0(nm3Var.getMessagesController().b2(Long.valueOf(j)));
+        return true;
+    }
+
+    @Override // yp3
+    public final boolean v(eq3 eq3Var) {
+        return false;
     }
 }

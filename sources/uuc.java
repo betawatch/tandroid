@@ -1,153 +1,221 @@
 // default package
 
 import android.content.Context;
-import android.os.Build;
-import android.os.Bundle;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_createBusinessChatLink;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class uuc extends e {
-    public za a;
-    public nf4 b;
-    public int c;
-    public int d;
+public final class uuc extends FrameLayout implements w6c {
+    public final z6c a;
+    public final yg0 b;
+    public final ai0 c;
+    public final q4b d;
+    public final ImageView e;
+    public final le0 f;
+    public String h;
+    public int n;
+    public final int r;
+    public int s;
+    public int w;
+    public final boolean x;
 
-    public uuc() {
-        super(null);
-        this.c = -1;
+    public uuc(Context context, z6c z6cVar) {
+        super(context);
+        this.r = yuc.w0;
+        this.x = true;
+        this.a = z6cVar;
+        this.s = d7c.u0(d7c.s6, z6cVar);
+        this.w = d7c.u0(d7c.h6, z6cVar);
+        this.f = new le0((z6c) null);
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setRoundRadius(cn.M(24.0f));
+        boolean z = uo6.a0;
+        addView(yg0Var, eff.d(48, 48.0f, (z ? 5 : 3) | 48, z ? 0.0f : 11.0f, 11.0f, z ? 11.0f : 0.0f, 0.0f));
+        ai0 ai0Var = new ai0(context, (byte) 5);
+        this.c = ai0Var;
+        v28.i(ai0Var);
+        f8c.W(ai0Var, d7c.A6, z6cVar);
+        ai0Var.setTextSize(17);
+        ai0Var.setGravity((uo6.a0 ? 5 : 3) | 48);
+        boolean z2 = uo6.a0;
+        addView(ai0Var, eff.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 14.5f, z2 ? 72.0f : 28.0f, 0.0f));
+        q4b q4bVar = new q4b(context);
+        this.d = q4bVar;
+        q4bVar.setTextSize(14);
+        q4bVar.setGravity((uo6.a0 ? 5 : 3) | 48);
+        boolean z3 = uo6.a0;
+        addView(q4bVar, eff.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 37.5f, z3 ? 72.0f : 28.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        f8c.s(imageView, d7c.g6, z6cVar, PorterDuff.Mode.MULTIPLY);
+        imageView.setVisibility(8);
+        boolean z4 = uo6.a0;
+        addView(imageView, eff.d(-2, -2.0f, (z4 ? 5 : 3) | 16, z4 ? 0.0f : 16.0f, 0.0f, z4 ? 16.0f : 0.0f, 0.0f));
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public View createView(Context context) {
-        v49 v49Var = new v49(this, (byte) 25);
-        v4b v4bVar = this.simpleActionBar;
-        if (v4bVar != null) {
-            v4bVar.setBackButtonDrawable(new ag0(false));
-            this.simpleActionBar.setTitle(h0());
-            this.simpleActionBar.setActionBarMenuOnItemClick(v49Var);
-        } else {
-            this.actionBar.setBackButtonDrawable(new ag0(false));
-            this.actionBar.setAllowOverlayTitle(true);
-            this.actionBar.setTitle(h0());
-            this.actionBar.setActionBarMenuOnItemClick(v49Var);
-        }
-        this.b = new nf4(context, null, (byte) 3);
-        if (!useSimpleActionBar()) {
-            n9c.h(l8c.U6, null, this.b);
-        }
-        za zaVar = new za((e) this, (e) this, (dyc) new zib(this, (byte) 11), (iyc) new tuc(this), (jyc) new tuc(this), (byte) 5);
-        this.a = zaVar;
-        this.b.addView(zaVar, mgf.c(-1.0f, -1));
-        nf4 nf4Var = this.b;
-        this.fragmentView = nf4Var;
-        return nf4Var;
-    }
-
-    public void g0(ArrayList arrayList, suc sucVar) {
-        arrayList.add(htc.v("Contacts and chats"));
-        arrayList.add(htc.e(1, xo6.M0(2131751552, null)));
-        arrayList.add(htc.e(2, xo6.M0(2131751546, null)));
-        arrayList.add(htc.e(3, xo6.M0(2131751545, null)));
-        arrayList.add(htc.e(4, xo6.M0(2131751544, null)));
-        arrayList.add(htc.e(5, xo6.M0(2131751547, null)));
-        arrayList.add(htc.E(null));
-        arrayList.add(htc.v("Data"));
-        arrayList.add(htc.e(8, xo6.M0(2131751566, null)));
-        arrayList.add(htc.e(45, "Forget all hints"));
-        arrayList.add(htc.e(35, "Reload app config"));
-        boolean z = g41.a;
-        arrayList.add(htc.e(29, "Clear Mini Apps Permissions and Files"));
-        arrayList.add(htc.E(null));
-        arrayList.add(htc.v("App"));
-        a.t();
-        a.m();
-        arrayList.add(htc.e(10, xo6.M0(2131751567, null)));
-        arrayList.add(htc.e(37, "Make Memory Dump"));
-        arrayList.add(htc.E(null));
-        arrayList.add(htc.v(xo6.M0(2131745036, null)));
-        arrayList.add(htc.e(51, xo6.M0(2131745543, null)));
-        arrayList.add(htc.e(52, xo6.M0(2131753872, null)));
-        arrayList.add(htc.e(53, xo6.M0(2131748969, null)));
-        arrayList.add(htc.e(54, "Offline map"));
-        arrayList.add(htc.E(null));
-        arrayList.add(htc.v("Interface"));
-        cn.T1();
-        if (Build.VERSION.SDK_INT >= 28) {
-            htc i = htc.i(34, xo6.M0(2131751543, null));
-            i.N(yxa.R0);
-            arrayList.add(i);
-        }
-        htc i2 = htc.i(36, "Force Forum Tabs");
-        i2.N(yxa.m);
-        arrayList.add(i2);
-        htc i3 = htc.i(39, "Frame metrics");
-        i3.N(yxa.n);
-        arrayList.add(i3);
-        arrayList.add(htc.E(null));
-        arrayList.add(htc.v("Camera and media"));
-        htc i4 = htc.i(7, xo6.M0(2131751555, null));
-        i4.N(yxa.t0);
-        arrayList.add(i4);
-        htc i5 = htc.i(23, xo6.M0(2131751557, null));
-        i5.N(wy3.g0(getParentActivity()));
-        arrayList.add(i5);
-        htc i6 = htc.i(24, "SurfaceView in stories");
-        i6.N(yxa.W);
-        arrayList.add(i6);
-        htc i7 = htc.i(33, "Video qualities debug");
-        i7.N(yxa.N0);
-        arrayList.add(i7);
-        arrayList.add(htc.E(null));
-        arrayList.add(htc.v("Calls"));
-        arrayList.add(htc.e(9, xo6.M0(2131751568, null)));
-        arrayList.add(htc.E(null));
-        arrayList.add(htc.v("WebView"));
-        arrayList.add(htc.e(15, xo6.M0(2131751564, null)));
-        htc i8 = htc.i(16, xo6.M0(2131751553, null));
-        i8.N(yxa.F0);
-        arrayList.add(i8);
-        htc i9 = htc.i(32, "Adaptive browser colors");
-        i9.N(yxa.q0);
-        arrayList.add(i9);
-        htc i10 = htc.i(26, "Invoice Payment");
-        i10.N(yxa.Y);
-        arrayList.add(i10);
-        arrayList.add(htc.E(null));
-    }
-
-    public CharSequence h0() {
-        return xo6.M0(2131742282, null);
-    }
-
-    public void i0(htc htcVar, View view) {
-        byte b = 1;
-        if (htcVar.d == 1) {
-            r71 d = r71.d(this.currentAccount);
-            TLMethod_account_createBusinessChatLink tLMethod_account_createBusinessChatLink = new TLMethod_account_createBusinessChatLink();
-            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-            tLMethod_account_createBusinessChatLink.link = tL_inputBusinessChatLink;
-            tL_inputBusinessChatLink.message = "";
-            ConnectionsManager.getInstance(d.a).sendRequest(tLMethod_account_createBusinessChatLink, new p71(d, b));
+    public final void a(String str, TLObject tLObject) {
+        TLRPC.Chat chat;
+        TLRPC.User user;
+        TLRPC.UserStatus userStatus;
+        yg0 yg0Var = this.b;
+        q4b q4bVar = this.d;
+        ai0 ai0Var = this.c;
+        if (tLObject == null && str == null) {
+            this.h = null;
+            ai0Var.k("");
+            q4bVar.l("", false);
+            yg0Var.setImageDrawable(null);
             return;
         }
-        if (htcVar.a == 29) {
-            Object obj = htcVar.H;
-            if (obj instanceof m71) {
-                Bundle i = dg9.i(6, "chatMode");
-                i.putString("business_link", ((m71) obj).a.link);
-                presentFragment(new yx1(i));
+        this.h = str;
+        if (tLObject instanceof TLRPC.User) {
+            user = (TLRPC.User) tLObject;
+            chat = null;
+        } else if (tLObject instanceof TLRPC.Chat) {
+            chat = (TLRPC.Chat) tLObject;
+            user = null;
+        } else {
+            chat = null;
+            user = null;
+        }
+        le0 le0Var = this.f;
+        if (user != null) {
+            le0Var.q(user);
+        } else if (chat != null) {
+            le0Var.p(chat);
+        } else {
+            le0Var.j(this.n, "#", null, null);
+        }
+        ai0Var.k(user != null ? lvc.r(user) : chat.title);
+        if (this.h != null) {
+            q4bVar.setTextColor(this.s);
+            q4bVar.l(this.h, false);
+            if (yg0Var != null) {
+                yg0Var.g(user, le0Var);
             }
+        } else if (user != null) {
+            if (user.bot) {
+                q4bVar.setTextColor(this.s);
+                if (user.bot_chat_history) {
+                    q4bVar.l(uo6.M0(2131752889, null), false);
+                } else {
+                    q4bVar.l(uo6.M0(2131752890, null), false);
+                }
+            } else {
+                long j = user.id;
+                int i = this.r;
+                if (j == yuc.h(i).e() || (((userStatus = user.status) != null && userStatus.expires > ConnectionsManager.getInstance(i).getCurrentTime()) || cq7.w1(i).f0.containsKey(Long.valueOf(user.id)))) {
+                    q4bVar.setTextColor(this.w);
+                    q4bVar.l(uo6.M0(2131747391, null), false);
+                } else {
+                    q4bVar.setTextColor(this.s);
+                    q4bVar.l(uo6.d0(i, user, null, null), false);
+                }
+            }
+            yg0Var.g(user, le0Var);
+        } else if (chat != null) {
+            q4bVar.setTextColor(this.s);
+            if (!fh2.T(chat) || chat.megagroup) {
+                int i2 = chat.participants_count;
+                if (i2 != 0) {
+                    q4bVar.l(uo6.G(i2, "Members", new Object[0]), false);
+                } else if (chat.has_geo) {
+                    q4bVar.l(uo6.M0(2131748281, null), false);
+                } else if (fh2.t0(chat)) {
+                    q4bVar.l(uo6.M0(2131748277, null), false);
+                } else {
+                    q4bVar.l(uo6.M0(2131748280, null), false);
+                }
+            } else {
+                int i3 = chat.participants_count;
+                if (i3 != 0) {
+                    q4bVar.l(uo6.G(i3, "Subscribers", new Object[0]), false);
+                } else if (fh2.t0(chat)) {
+                    q4bVar.l(uo6.M0(2131752247, null), false);
+                } else {
+                    q4bVar.l(uo6.M0(2131752258, null), false);
+                }
+            }
+            yg0Var.g(chat, le0Var);
+        } else {
+            yg0Var.setImageDrawable(le0Var);
+        }
+        yg0Var.setRoundRadius(cn.M((chat == null || !chat.forum) ? 24.0f : 14.0f));
+        ImageView imageView = this.e;
+        if (imageView.getVisibility() != 0) {
+            imageView.getVisibility();
+        } else {
+            imageView.setVisibility(8);
+            imageView.setImageResource(0);
         }
     }
 
-    public boolean j0(htc htcVar, View view) {
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
         return false;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(70.0f), TLObject.FLAG_30));
+    }
+
+    public void setCurrentId(int i) {
+        this.n = i;
+    }
+
+    public void setNameTypeface(Typeface typeface) {
+        this.c.setTypeface(typeface);
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        int i;
+        int i2;
+        try {
+            int i3 = this.s;
+            int i4 = this.w;
+            z6c z6cVar = this.a;
+            if (this.x) {
+                this.s = d7c.u0(d7c.s6, z6cVar);
+                this.w = d7c.u0(d7c.h6, z6cVar);
+            }
+            q4b q4bVar = this.d;
+            if (q4bVar != null) {
+                int textColor = q4bVar.getTextColor();
+                if (textColor == i4 && i4 != (i2 = this.w)) {
+                    q4bVar.setTextColor(i2);
+                } else {
+                    if (textColor != i3 || i3 == (i = this.s)) {
+                        return;
+                    }
+                    q4bVar.setTextColor(i);
+                }
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void setCheckDisabled(boolean z) {
     }
 }

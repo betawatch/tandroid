@@ -1,45 +1,28 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z52 implements ko9, e62 {
-    public final /* synthetic */ n62 a;
+public final class z52 extends ci6 {
+    public final /* synthetic */ a62 r;
 
-    public /* synthetic */ z52(n62 n62Var) {
-        this.a = n62Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z52(a62 a62Var, Context context) {
+        super(context);
+        this.r = a62Var;
     }
 
-    @Override // e62
-    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
-        n62 n62Var = this.a;
-        n62Var.d.V(true);
-        n62Var.b0.b(tL_userContact_old2, z, i, j);
+    @Override // ci6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        l62 l62Var = (l62) this.r.V;
+        return hd9.f(8.0f, l62Var.O.getPaddingTop() - l62Var.d.W.c, k);
     }
 
-    @Override // ko9
-    public final boolean d(int i, View view) {
-        Object O;
-        n62 n62Var = this.a;
-        zo9 adapter = n62Var.O.getAdapter();
-        j62 j62Var = n62Var.U;
-        if (adapter == j62Var) {
-            O = j62Var.E(i);
-        } else {
-            h62 h62Var = n62Var.T;
-            O = h62Var.O(h62Var.S(i), h62Var.Q(i));
-        }
-        if (O == null) {
-            return false;
-        }
-        n62Var.d0((m62) view, O);
-        return true;
-    }
-
-    @Override // e62
-    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+    @Override // ci6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

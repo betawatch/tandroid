@@ -1,21 +1,21 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class g implements cod, bod {
+public final /* synthetic */ class g implements umd, tmd {
     public final /* synthetic */ Object a;
 
     public /* synthetic */ g(Object obj) {
         this.a = obj;
     }
 
-    @Override // cod
+    @Override // umd
     public final void a(byte[] bArr) {
         ((WidgetEngineBackend) this.a).lambda$selectableText$5(bArr);
     }
 
-    @Override // bod
+    @Override // tmd
     public final void run() {
-        ((cod) this.a).a(null);
+        ((umd) this.a).a(null);
     }
 }

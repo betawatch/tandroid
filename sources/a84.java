@@ -1,587 +1,320 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.RippleDrawable;
+import android.os.Build;
 import android.os.SystemClock;
-import android.util.SparseIntArray;
+import android.util.SparseArray;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewConfiguration;
+import android.view.animation.OvershootInterpolator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class a84 extends to9 {
-    public int H;
-    public int I;
-    public final /* synthetic */ p94 J;
-    public ArrayList h;
-    public int c = -1;
-    public int d = -1;
-    public int e = -1;
-    public int f = -1;
-    public final ArrayList n = new ArrayList();
-    public final SparseIntArray r = new SparseIntArray();
-    public final SparseIntArray s = new SparseIntArray();
-    public final SparseIntArray w = new SparseIntArray();
-    public final SparseIntArray x = new SparseIntArray();
-    public final ArrayList y = new ArrayList();
+public final class a84 extends un9 {
+    public boolean i3;
+    public SparseArray j3;
+    public final OvershootInterpolator k3;
+    private Path l3;
+    public final /* synthetic */ n94 m3;
 
-    public a84(p94 p94Var) {
-        this.J = p94Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a84(n94 n94Var, Context context) {
+        super(context, null);
+        this.m3 = n94Var;
+        this.k3 = new OvershootInterpolator(3.0f);
+        k93 k93Var = k93.f;
     }
 
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        int i = vp9Var.f;
-        return i == 0 || i == 4 || i == 3 || i == 6;
+    public final long I1() {
+        n94 n94Var = this.m3;
+        return Math.max(400L, Math.min(45, n94Var.w2 - n94Var.v2) * 35) + Math.max(600L, Math.min(55, n94Var.w2 - n94Var.v2) * 40) + 150;
     }
 
-    public final void E(int i, View view) {
-        p94 p94Var = this.J;
-        ArrayList arrayList = p94Var.u1;
-        int i2 = this.x.get(i);
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            return;
+    public final void J1(View view) {
+        if (this.j3 != null) {
+            int i = 0;
+            while (i < this.j3.size()) {
+                z74 z74Var = (z74) this.j3.valueAt(i);
+                if (z74Var.d == view) {
+                    this.j3.removeAt(i);
+                    i--;
+                    if (z74Var.d.getBackground() instanceof RippleDrawable) {
+                        z74Var.d.getBackground().setState(new int[0]);
+                    }
+                    z74Var.d.setPressed(false);
+                }
+                i++;
+            }
         }
-        d84 d84Var = (d84) arrayList.get(i2);
-        if (d84Var.h) {
-            return;
+    }
+
+    @Override // un9
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        Canvas canvas2;
+        super.Q0(canvas, rectF, j);
+        canvas.save();
+        canvas.clipRect(rectF);
+        n94 n94Var = this.m3;
+        if (n94Var.x2 > 0 && SystemClock.elapsedRealtime() - n94Var.x2 < I1() && n94Var.u2 != null && n94Var.v2 >= 0) {
+            int i = 0;
+            while (i < getChildCount()) {
+                if (RecyclerView.U(getChildAt(i)) == n94Var.v2 - 1) {
+                    float interpolation = k93.g.getInterpolation(igf.a((SystemClock.elapsedRealtime() - n94Var.x2) / 140.0f, 0.0f, 1.0f));
+                    if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas.quickReject(r15.getLeft(), r15.getTop(), r15.getRight(), r15.getBottom()))) {
+                        float f = 1.0f - interpolation;
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(r15.getLeft(), r15.getTop(), r15.getRight(), r15.getBottom(), (int) (255.0f * f), 31);
+                        canvas2.translate(r15.getLeft(), r15.getTop());
+                        float f2 = (f * 0.5f) + 0.5f;
+                        canvas2.scale(f2, f2, r15.getWidth() / 2.0f, r15.getHeight() / 2.0f);
+                        n94Var.u2.draw(canvas2);
+                        canvas2.restore();
+                        i++;
+                        canvas = canvas2;
+                    }
+                }
+                canvas2 = canvas;
+                i++;
+                canvas = canvas2;
+            }
         }
-        byte b = 0;
-        boolean z = i2 + 1 == arrayList.size();
-        int intValue = ((Integer) this.y.get(i2)).intValue();
-        p94Var.s1.add(Long.valueOf(d84Var.b.id));
-        boolean z2 = hwc.h(p94Var.g1).p() || p94Var.Y0;
-        int i3 = p94Var.U.J * 3;
-        int size = ((d84Var.f && !d84Var.g && (d84Var.e || z2)) || d84Var.h) ? d84Var.c.size() : Math.min(i3, d84Var.c.size());
-        Integer num = null;
-        Integer valueOf = d84Var.c.size() > i3 ? Integer.valueOf(intValue + 1 + size) : null;
-        d84Var.h = true;
-        int size2 = d84Var.c.size() - size;
-        if (size2 > 0) {
-            valueOf = Integer.valueOf(intValue + 1 + size);
-            num = Integer.valueOf(size2);
+        canvas.restore();
+    }
+
+    @Override // un9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        n94 n94Var = this.m3;
+        n94Var.p2.g();
+        boolean z = n94Var.x2 > 0 && SystemClock.elapsedRealtime() - n94Var.x2 < I1();
+        if (z && n94Var.u2 != null && n94Var.v2 >= 0) {
+            for (int i = 0; i < getChildCount(); i++) {
+                if (RecyclerView.U(getChildAt(i)) == n94Var.v2 - 1) {
+                    float interpolation = k93.g.getInterpolation(igf.a((SystemClock.elapsedRealtime() - n94Var.x2) / 140.0f, 0.0f, 1.0f));
+                    if (interpolation < 1.0f) {
+                        float f = 1.0f - interpolation;
+                        canvas.saveLayerAlpha(r12.getLeft(), r12.getTop(), r12.getRight(), r12.getBottom(), (int) (255.0f * f), 31);
+                        canvas.translate(r12.getLeft(), r12.getTop());
+                        float f2 = (f * 0.5f) + 0.5f;
+                        canvas.scale(f2, f2, r12.getWidth() / 2.0f, r12.getHeight() / 2.0f);
+                        n94Var.u2.draw(canvas);
+                        canvas.restore();
+                    }
+                }
+            }
         }
-        G(false);
-        H();
-        if (valueOf == null || num == null) {
-            return;
-        }
-        p94Var.u2 = view;
-        p94Var.v2 = valueOf.intValue();
-        p94Var.w2 = num.intValue() + valueOf.intValue();
-        p94Var.x2 = SystemClock.elapsedRealtime();
-        p(valueOf.intValue(), num.intValue());
-        g(valueOf.intValue());
         if (z) {
-            p94Var.post(new z74(this, num.intValue() > i3 / 2 ? 1.5f : 4.0f, valueOf.intValue(), b));
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof w84) {
+                    childAt.invalidate();
+                }
+            }
+            invalidate();
         }
     }
 
-    public final void F(boolean z) {
-        p94 p94Var = this.J;
-        ArrayList arrayList = p94Var.r1;
-        if (p94Var.V2) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(this.n);
-        x57 e0 = x57.e0(p94Var.g1);
-        ArrayList arrayList3 = e0.w0[1];
-        arrayList.clear();
-        int size = arrayList3.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList3.get(i);
-            if (!e0.E0(stickerSetCovered.set.id, true) || p94Var.t1.contains(Long.valueOf(stickerSetCovered.set.id))) {
-                arrayList.add(stickerSetCovered);
+    @Override // un9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z = motionEvent.getActionMasked() == 5 || motionEvent.getActionMasked() == 0;
+        boolean z2 = motionEvent.getActionMasked() == 6 || motionEvent.getActionMasked() == 1;
+        boolean z3 = motionEvent.getActionMasked() == 3;
+        if (z || z2 || z3) {
+            int actionIndex = motionEvent.getActionIndex();
+            int pointerId = motionEvent.getPointerId(actionIndex);
+            if (this.j3 == null) {
+                this.j3 = new SparseArray();
             }
-        }
-        G(z);
-        H();
-        n94 n94Var = p94Var.a0;
-        if (n94Var != null) {
-            n94Var.f();
-        }
-        v28.a(new z82(this, arrayList2, (byte) 2), false).c(this);
-    }
-
-    public final void G(boolean z) {
-        ArrayList arrayList;
-        boolean z2;
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_messages_stickerSet b0;
-        p94 p94Var = this.J;
-        ArrayList arrayList2 = p94Var.r1;
-        ArrayList arrayList3 = p94Var.s1;
-        int i = p94Var.g1;
-        ArrayList arrayList4 = p94Var.u1;
-        arrayList4.clear();
-        if (p94Var.g2) {
-            x57 e0 = x57.e0(i);
-            if (z || (arrayList = this.h) == null) {
-                arrayList = new ArrayList(e0.u0(5));
-                this.h = arrayList;
-            }
-            boolean z3 = hwc.h(i).p() || p94Var.Y0;
-            TLRPC.ChatFull chatFull = p94Var.N1;
-            if (chatFull != null && (stickerSet = chatFull.emojiset) != null && (b0 = e0.b0(stickerSet)) != null) {
-                d84 d84Var = new d84();
-                d84Var.b = p94Var.N1.emojiset;
-                d84Var.c = new ArrayList(b0.documents);
-                d84Var.e = true;
-                d84Var.f = true;
-                d84Var.g = false;
-                d84Var.h = true;
-                d84Var.i = true;
-                arrayList4.add(d84Var);
-                TLRPC.StickerSet stickerSet2 = d84Var.b;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= arrayList.size()) {
-                        break;
-                    }
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i2);
-                    if (tL_messages_stickerSet != null && tL_messages_stickerSet.set.id == stickerSet2.id) {
-                        arrayList.remove(i2);
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            if (!z3) {
-                int i3 = 0;
-                while (i3 < arrayList.size()) {
-                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) arrayList.get(i3);
-                    if (tL_messages_stickerSet2 != null && !fi7.g4(tL_messages_stickerSet2)) {
-                        d84 d84Var2 = new d84();
-                        d84Var2.b = tL_messages_stickerSet2.set;
-                        d84Var2.c = new ArrayList(tL_messages_stickerSet2.documents);
-                        d84Var2.e = true;
-                        d84Var2.f = e0.E0(tL_messages_stickerSet2.set.id, true);
-                        d84Var2.g = false;
-                        d84Var2.h = true;
-                        arrayList4.add(d84Var2);
-                        arrayList.remove(i3);
-                        i3--;
-                    }
-                    i3++;
-                }
-            }
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) arrayList.get(i4);
-                if (z3) {
-                    d84 d84Var3 = new d84();
-                    TLRPC.StickerSet stickerSet3 = tL_messages_stickerSet3.set;
-                    d84Var3.b = stickerSet3;
-                    d84Var3.c = tL_messages_stickerSet3.documents;
-                    d84Var3.e = false;
-                    d84Var3.f = e0.E0(stickerSet3.id, true);
-                    d84Var3.g = false;
-                    d84Var3.h = true;
-                    arrayList4.add(d84Var3);
-                } else {
-                    ArrayList arrayList5 = new ArrayList();
-                    ArrayList arrayList6 = new ArrayList();
-                    if (tL_messages_stickerSet3 != null && tL_messages_stickerSet3.documents != null) {
-                        for (int i5 = 0; i5 < tL_messages_stickerSet3.documents.size(); i5++) {
-                            boolean y3 = fi7.y3(tL_messages_stickerSet3.documents.get(i5));
-                            ArrayList<TLRPC.Document> arrayList7 = tL_messages_stickerSet3.documents;
-                            if (y3) {
-                                arrayList5.add(arrayList7.get(i5));
-                            } else {
-                                arrayList6.add(arrayList7.get(i5));
+            float x = motionEvent.getX(actionIndex);
+            float y = motionEvent.getY(actionIndex);
+            View H = H(x, y);
+            if (!z) {
+                z74 z74Var = (z74) this.j3.get(pointerId);
+                this.j3.remove(pointerId);
+                if (H != null && z74Var != null) {
+                    if (Math.sqrt(Math.pow(y - z74Var.b, 2.0d) + Math.pow(x - z74Var.a, 2.0d)) < cn.e * 3.0f && !z3) {
+                        n94 n94Var = this.m3;
+                        if (!n94Var.F1.isShowing() || SystemClock.elapsedRealtime() - z74Var.c < ViewConfiguration.getLongPressTimeout()) {
+                            View view = z74Var.d;
+                            int U = RecyclerView.U(view);
+                            try {
+                                if (view instanceof w84) {
+                                    n94Var.G((w84) view, null);
+                                    performHapticFeedback(3, 1);
+                                } else if (view instanceof d84) {
+                                    n94Var.V.E(U, (d84) view);
+                                    performHapticFeedback(3, 1);
+                                } else {
+                                    view.callOnClick();
+                                }
+                            } catch (Exception unused) {
                             }
                         }
                     }
-                    if (arrayList5.size() > 0) {
-                        d84 d84Var4 = new d84();
-                        d84Var4.b = tL_messages_stickerSet3.set;
-                        d84Var4.c = new ArrayList(arrayList5);
-                        d84Var4.e = true;
-                        d84Var4.f = e0.E0(tL_messages_stickerSet3.set.id, true);
-                        d84Var4.g = false;
-                        d84Var4.h = true;
-                        arrayList4.add(d84Var4);
-                    }
-                    if (arrayList6.size() > 0) {
-                        d84 d84Var5 = new d84();
-                        d84Var5.b = tL_messages_stickerSet3.set;
-                        d84Var5.c = new ArrayList(arrayList6);
-                        d84Var5.e = false;
-                        d84Var5.f = e0.E0(tL_messages_stickerSet3.set.id, true);
-                        d84Var5.g = false;
-                        d84Var5.h = arrayList3.contains(Long.valueOf(d84Var5.b.id));
-                        arrayList4.add(d84Var5);
-                    }
                 }
+                if (z74Var != null && (z74Var.d.getBackground() instanceof RippleDrawable)) {
+                    z74Var.d.getBackground().setState(new int[0]);
+                }
+                if (z74Var != null) {
+                    z74Var.d.setPressed(false);
+                }
+            } else if (H != null) {
+                z74 z74Var2 = new z74();
+                z74Var2.a = x;
+                z74Var2.b = y;
+                z74Var2.c = SystemClock.elapsedRealtime();
+                z74Var2.d = H;
+                if (H.getBackground() instanceof RippleDrawable) {
+                    H.getBackground().setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+                }
+                z74Var2.d.setPressed(true);
+                this.j3.put(pointerId, z74Var2);
+                I0();
             }
-            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList2.get(i6);
-                d84 d84Var6 = new d84();
-                d84Var6.f = e0.E0(stickerSetCovered.set.id, true);
-                TLRPC.StickerSet stickerSet4 = stickerSetCovered.set;
-                d84Var6.b = stickerSet4;
-                if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
-                    d84Var6.c = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
-                } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                    TLRPC.TL_messages_stickerSet n0 = e0.n0(x57.c0(stickerSet4), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
-                    if (n0 != null) {
-                        d84Var6.c = n0.documents;
-                    } else {
-                        d84Var6.d = x57.c0(stickerSetCovered.set);
-                    }
-                } else {
-                    d84Var6.c = stickerSetCovered.covers;
-                }
-                ArrayList arrayList8 = d84Var6.c;
-                if (arrayList8 != null && !arrayList8.isEmpty()) {
-                    int i7 = 0;
-                    while (true) {
-                        if (i7 >= d84Var6.c.size()) {
-                            z2 = false;
-                            break;
+        }
+        return super.dispatchTouchEvent(motionEvent) || (!z3 && this.j3.size() > 0);
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        n94 n94Var = this.m3;
+        if (n94Var.f) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent) || n13.e().h(motionEvent, this, n94Var.j2, this.r2);
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        n94 n94Var = this.m3;
+        if (n94Var.h0 && n94Var.g0) {
+            this.i3 = true;
+            n94Var.U.g1(0, 0);
+            n94Var.g0 = false;
+            this.i3 = false;
+        }
+        super.onLayout(z, i, i2, i3, i4);
+        n94Var.h(true);
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.i3 = true;
+        int size = View.MeasureSpec.getSize(i);
+        n94 n94Var = this.m3;
+        p74 p74Var = n94Var.U;
+        int i3 = p74Var.J;
+        p74Var.x1(Math.max(1, size / cn.M(cn.S1() ? 60.0f : 45.0f)));
+        this.i3 = false;
+        super.onMeasure(i, i2);
+        if (i3 != p74Var.J) {
+            n94Var.V.F(false);
+        }
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        n94 n94Var = this.m3;
+        int[] iArr = n94Var.H1;
+        d44 d44Var = n94Var.F1;
+        if (n94Var.V1 != null && d44Var != null) {
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (d44Var != null && d44Var.isShowing() && !d44Var.d) {
+                    d44Var.dismiss();
+                    int i = d44Var.c.n[0];
+                    String str = (i < 1 || i > 5) ? null : (String) gw2.a.get(i - 1);
+                    String str2 = (String) n94Var.V1.getTag();
+                    if (n94Var.V1.b) {
+                        String replace = str2.replace("🏻", "").replace("🏼", "").replace("🏽", "").replace("🏾", "").replace("🏿", "");
+                        w84 w84Var = n94Var.V1;
+                        if (str != null) {
+                            n94Var.G(w84Var, n94.c(replace, str));
                         } else {
-                            if (!fi7.y3((TLRPC.Document) d84Var6.c.get(i7))) {
-                                z2 = true;
-                                break;
-                            }
-                            i7++;
+                            n94Var.G(w84Var, replace);
+                        }
+                    } else {
+                        if (str != null) {
+                            s24.j.put(str2, str);
+                            str2 = n94.c(str2, str);
+                        } else {
+                            s24.j.remove(str2);
+                        }
+                        n94Var.V1.a(s24.f(str2), n94Var.V1.b);
+                        n94Var.G(n94Var.V1, null);
+                        try {
+                            performHapticFeedback(3, 1);
+                        } catch (Exception unused) {
+                        }
+                        s24.r();
+                    }
+                }
+                if (d44Var == null || !d44Var.d) {
+                    n94Var.V1 = null;
+                }
+                n94Var.Y1 = -10000.0f;
+                n94Var.Z1 = -10000.0f;
+            } else if (motionEvent.getAction() == 2) {
+                float f = n94Var.Y1;
+                if (f != -10000.0f) {
+                    if (Math.abs(f - motionEvent.getX()) > cn.d1(true, 0.2f) || Math.abs(n94Var.Z1 - motionEvent.getY()) > cn.d1(false, 0.2f)) {
+                        n94Var.Y1 = -10000.0f;
+                        n94Var.Z1 = -10000.0f;
+                    }
+                }
+                getLocationOnScreen(iArr);
+                float x = motionEvent.getX() + iArr[0];
+                d44Var.c.getLocationOnScreen(iArr);
+                int M = (int) (x - (cn.M(3.0f) + iArr[0]));
+                boolean z = d44Var.d;
+                c44 c44Var = d44Var.c;
+                if (!z) {
+                    int max = Math.max(0, Math.min(5, M / (cn.M(4.0f) + d44Var.e)));
+                    if (c44Var.n[0] != max) {
+                        cn.b4(c44Var);
+                        int[] iArr2 = c44Var.n;
+                        if (iArr2[0] != max) {
+                            iArr2[0] = max;
+                            c44Var.invalidate();
                         }
                     }
-                    d84Var6.e = !z2;
-                    d84Var6.h = arrayList3.contains(Long.valueOf(d84Var6.b.id));
-                    d84Var6.g = true;
-                    arrayList4.add(d84Var6);
                 }
             }
-            v74 v74Var = p94Var.M;
-            if (v74Var != null) {
-                v74Var.p(p94Var.getEmojipacks());
+            if (d44Var == null || !d44Var.d || d44Var.isShowing()) {
+                return true;
             }
         }
+        n94Var.W1 = motionEvent.getX();
+        n94Var.X1 = motionEvent.getY();
+        return super.onTouchEvent(motionEvent);
     }
 
-    /*  JADX ERROR: JadxRuntimeException in pass: SimplifyVisitor
-        jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r11v28 boolean, still in use, count: 3, list:
-          (r11v28 boolean) from 0x00d9: IF  (r11v28 boolean) == true  -> B:29:0x00dd A[HIDDEN] (LINE:218)
-          (r11v28 boolean) from 0x00e5: IF  (r11v28 boolean) == true  -> B:41:0x00e9 A[HIDDEN] (LINE:230)
-          (r11v28 boolean) from 0x00fe: IF  (r11v28 boolean) == true  -> B:32:0x0100 A[HIDDEN] (LINE:255)
-        	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-        	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-        	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:91)
-        	at jadx.core.utils.InsnRemover.unbindArgUsage(InsnRemover.java:174)
-        	at jadx.core.utils.InsnRemover.unbindAllArgs(InsnRemover.java:106)
-        	at jadx.core.utils.InsnRemover.unbindInsn(InsnRemover.java:90)
-        	at jadx.core.utils.InsnRemover.unbindArgUsage(InsnRemover.java:174)
-        	at jadx.core.dex.instructions.args.InsnArg.wrapInstruction(InsnArg.java:141)
-        	at jadx.core.dex.visitors.SimplifyVisitor.simplifyArgs(SimplifyVisitor.java:116)
-        	at jadx.core.dex.visitors.SimplifyVisitor.simplifyInsn(SimplifyVisitor.java:132)
-        	at jadx.core.dex.visitors.SimplifyVisitor.simplifyBlock(SimplifyVisitor.java:86)
-        	at jadx.core.dex.visitors.SimplifyVisitor.visit(SimplifyVisitor.java:71)
-        */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x02e3 A[ORIG_RETURN, RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00d9  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0100  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0125 A[LOOP:0: B:43:0x011e->B:45:0x0125, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0146 A[EDGE_INSN: B:46:0x0146->B:47:0x0146 BREAK  A[LOOP:0: B:43:0x011e->B:45:0x0125], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x014e  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x019d A[EDGE_INSN: B:56:0x019d->B:57:0x019d BREAK  A[LOOP:1: B:48:0x0148->B:55:0x0198], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01ac  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void H() {
-        /*
-            Method dump skipped, instructions count: 740
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: a84.H():void");
-    }
-
-    @Override // zo9
-    public final int b() {
-        return this.H;
-    }
-
-    @Override // zo9
-    public final long c(int i) {
-        return i;
-    }
-
-    @Override // zo9
-    public final int d(int i) {
-        if (i == this.d) {
-            return 4;
-        }
-        if (i == this.c || i == this.f) {
-            return 1;
-        }
-        SparseIntArray sparseIntArray = this.r;
-        if (sparseIntArray.indexOfKey(i) >= 0) {
-            int i2 = sparseIntArray.get(i);
-            char[] cArr = n44.a;
-            return i2 >= 8 ? 5 : 1;
-        }
-        if (this.J.h0 && i == 0) {
-            return 2;
-        }
-        if (this.w.indexOfKey(i) >= 0) {
-            return 3;
-        }
-        return this.x.indexOfKey(i) >= 0 ? 6 : 0;
-    }
-
-    @Override // zo9
-    public final void f() {
-        F(false);
-    }
-
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        String str;
-        String str2;
-        Long l;
-        TLRPC.Document document;
-        int i2;
-        int i3 = i;
-        p94 p94Var = this.J;
-        String[] strArr = p94Var.e1;
-        r74 r74Var = p94Var.U;
-        int i4 = p94Var.g1;
-        ArrayList arrayList = p94Var.u1;
-        int i5 = vp9Var.f;
-        View view = vp9Var.a;
-        boolean z = true;
-        d84 d84Var = null;
-        if (i5 != 0) {
-            SparseIntArray sparseIntArray = this.r;
-            if (i5 == 1) {
-                knb knbVar = (knb) view;
-                knbVar.getClass();
-                int i6 = sparseIntArray.get(i3);
-                if (i3 == this.c) {
-                    knbVar.b(xo6.M0(2131750758, null), R.drawable.msg_close, xo6.M0(2131754895, null), 0, 0);
-                    return;
-                }
-                if (i3 == this.f) {
-                    knbVar.a(0, xo6.M0(2131745922, null));
-                    return;
-                } else {
-                    if (i6 < strArr.length) {
-                        knbVar.a(0, strArr[i6]);
-                        return;
-                    }
-                    try {
-                        knbVar.a(0, ((d84) arrayList.get(i6 - strArr.length)).b.title);
-                        return;
-                    } catch (Exception unused) {
-                        knbVar.a(0, "");
-                        return;
-                    }
-                }
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void p0(int i) {
+        if (i == 0) {
+            boolean canScrollVertically = canScrollVertically(-1);
+            n94 n94Var = this.m3;
+            if (!canScrollVertically || !canScrollVertically(1)) {
+                n94Var.L(true);
             }
-            byte b = 6;
-            byte b2 = 5;
-            if (i5 != 5) {
-                if (i5 == 6) {
-                    f84 f84Var = (f84) view;
-                    int i7 = this.x.get(i3);
-                    int i8 = r74Var.J * 3;
-                    if (i7 >= 0 && i7 < arrayList.size()) {
-                        d84Var = (d84) arrayList.get(i7);
-                    }
-                    if (d84Var != null) {
-                        f84Var.a.setText("+" + ((d84Var.c.size() - i8) + 1));
-                        return;
-                    }
-                    return;
-                }
+            if (canScrollVertically(1)) {
                 return;
             }
-            h84 h84Var = (h84) view;
-            int length = sparseIntArray.get(i3) - strArr.length;
-            d84 d84Var2 = (d84) arrayList.get(length);
-            int i9 = length - 1;
-            d84 d84Var3 = i9 >= 0 ? (d84) arrayList.get(i9) : null;
-            if (d84Var2 == null || !d84Var2.g || (d84Var3 != null && !d84Var3.e && d84Var3.f && !hwc.h(i4).p())) {
-                z = false;
-            }
-            if (d84Var2 != null && d84Var2.d != null) {
-                x57.e0(i4).o0(d84Var2.d, false);
-                d84Var2.d = null;
-            }
-            q19 q19Var = h84Var.r;
-            if (d84Var2 != null) {
-                h84Var.x = d84Var2;
-                h84Var.y = z;
-                h84Var.d.l(d84Var2.b.title, false);
-                h84Var.e.setVisibility(d84Var2.i ? 0 : 8);
-                if (!d84Var2.f || d84Var2.b.official) {
-                    q19Var.b(xo6.M0(2131743322, null), new g84(h84Var, b), false);
-                } else {
-                    q19Var.b(xo6.M0(2131745640, null), new g84(h84Var, b2), false);
-                }
-                h84Var.a(false);
-                return;
-            }
+            n94Var.o(1, cn.M(36.0f));
+        }
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.i3) {
             return;
         }
-        y84 y84Var = (y84) view;
-        y84Var.a = i3;
-        y84Var.e = null;
-        if (p94Var.h0) {
-            i3--;
-        }
-        if (this.f >= 0) {
-            i3--;
-        }
-        if (this.d >= 0) {
-            i3 -= 2;
-        }
-        int size = p94Var.getRecentEmoji().size();
-        if (i3 < size) {
-            String str3 = p94Var.getRecentEmoji().get(i3);
-            if (str3 != null && str3.startsWith("animated_")) {
-                try {
-                    l = Long.valueOf(Long.parseLong(str3.substring(9)));
-                    str = null;
-                } catch (Exception unused2) {
-                }
-                str2 = str;
-                document = null;
-            }
-            str = str3;
-            l = null;
-            str2 = str;
-            document = null;
-        } else {
-            int i10 = 0;
-            while (true) {
-                String[][] strArr2 = n44.e;
-                if (i10 >= r9) {
-                    str = null;
-                    break;
-                }
-                String[] strArr3 = strArr2[i10];
-                int length2 = strArr3.length + 1;
-                int i11 = (i3 - size) - 1;
-                if (i11 < 0 || i3 >= size + length2) {
-                    size += length2;
-                    i10++;
-                    r9 = 8;
-                } else {
-                    str = strArr3[i11];
-                    String str4 = (String) u24.j.get(str);
-                    if (str4 != null) {
-                        String c = p94.c(str, str4);
-                        str2 = str;
-                        str = c;
-                    }
-                }
-            }
-            str2 = str;
-            if (str2 == null) {
-                boolean p = hwc.h(i4).p();
-                int i12 = r74Var.J * 3;
-                int i13 = 0;
-                while (true) {
-                    ArrayList arrayList2 = this.y;
-                    if (i13 >= arrayList2.size()) {
-                        break;
-                    }
-                    d84 d84Var4 = (d84) arrayList.get(i13);
-                    int intValue = ((Integer) arrayList2.get(i13)).intValue() + 1;
-                    int size2 = ((d84Var4.f && !d84Var4.g && (d84Var4.e || p)) || d84Var4.h) ? d84Var4.c.size() : Math.min(i12, d84Var4.c.size());
-                    int i14 = y84Var.a;
-                    if (i14 < intValue || (i2 = i14 - intValue) >= size2) {
-                        i13++;
-                    } else {
-                        y84Var.e = d84Var4;
-                        TLRPC.Document document2 = (TLRPC.Document) d84Var4.c.get(i2);
-                        document = document2;
-                        l = document2 == null ? null : Long.valueOf(document2.id);
-                    }
-                }
-            }
-            l = null;
-            document = null;
-            z = false;
-        }
-        if (l != null) {
-            y84Var.setPadding(cn.M(3.0f), cn.M(3.0f), cn.M(3.0f), cn.M(3.0f));
-            y84Var.a(null, z);
-            if (y84Var.getSpan() == null || y84Var.getSpan().getDocumentId() != l.longValue()) {
-                if (document != null) {
-                    y84Var.b(new co(document, (Paint.FontMetricsInt) null), p94Var.c);
-                } else {
-                    y84Var.b(new co(l.longValue(), (Paint.FontMetricsInt) null), p94Var.c);
-                }
-            }
-        } else {
-            y84Var.setPadding(0, 0, 0, 0);
-            y84Var.a(u24.f(str), z);
-            y84Var.b(null, p94Var.c);
-        }
-        y84Var.setTag(str2);
-        y84Var.setContentDescription(str);
-    }
-
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View view;
-        p94 p94Var = this.J;
-        if (i != 0) {
-            byte b = 1;
-            if (i == 1) {
-                knb knbVar = new knb(p94Var.getContext(), true, false, p94Var.d2, p94Var.l2);
-                knbVar.setOnIconClickListener(new xk3(this, (byte) 9));
-                view = knbVar;
-            } else if (i == 3) {
-                view = new e84(p94Var, p94Var.getContext());
-            } else if (i == 4) {
-                Context context = p94Var.getContext();
-                n94 n94Var = new n94(p94Var, true);
-                p94Var.a0 = n94Var;
-                ew ewVar = new ew(p94Var, context, n94Var);
-                ewVar.setPadding(cn.M(8.0f), cn.M(4.0f), cn.M(8.0f), 0);
-                ewVar.setClipToPadding(false);
-                ewVar.i(new ym3(b));
-                ewVar.setOnItemClickListener(new t(this, (byte) 25));
-                view = ewVar;
-            } else if (i == 5) {
-                view = new h84(p94Var, p94Var.getContext());
-            } else if (i != 6) {
-                View view2 = new View(p94Var.getContext());
-                view2.setLayoutParams(new hp9(-1, p94Var.f1));
-                view = view2;
-            } else {
-                Context context2 = p94Var.getContext();
-                h8c h8cVar = p94Var.d2;
-                f84 f84Var = new f84(context2);
-                TextView textView = new TextView(context2);
-                f84Var.a = textView;
-                textView.setTextSize(1, 13.0f);
-                n9c.X(textView, l8c.X5, h8cVar);
-                int M = cn.M(11.0f);
-                int i2 = l8c.Ff;
-                ShapeDrawable Z = l8c.Z(M, or2.p(l8c.u0(i2, h8cVar), 99));
-                j9c g = n9c.g(i2, 99);
-                textView.setBackground(Z);
-                n9c.j(textView, Z, g, null, h8cVar);
-                textView.setTypeface(cn.o());
-                textView.setPadding(cn.M(6.0f), cn.M(1.66f), cn.M(6.0f), cn.M(2.0f));
-                f84Var.addView(textView, mgf.e(-2, -2, 17));
-                view = f84Var;
-            }
-        } else {
-            view = new y84(p94Var.getContext());
-        }
-        return new eo9(view);
+        super.requestLayout();
     }
 }

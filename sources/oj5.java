@@ -1,24 +1,19 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class oj5 extends UndoView {
-    public final /* synthetic */ yl5 n0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oj5(yl5 yl5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = yl5Var;
-    }
-
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.n0.s2 != null) {
-            return;
+public final class oj5 extends fo9 {
+    @Override // fo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, so9 so9Var) {
+        RecyclerView.U(view);
+        if (ul5.t5) {
+            rect.set(0, cn.M(4.0f), 0, cn.M(4.0f));
+        } else {
+            rect.set(cn.M(4.0f), 0, cn.M(4.0f), 0);
         }
-        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

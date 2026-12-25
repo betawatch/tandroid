@@ -1,51 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cz8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kz8 b;
+import android.view.View;
+import android.widget.RelativeLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PopupNotificationActivity;
 
-    public /* synthetic */ cz8(kz8 kz8Var, boolean z) {
-        this.a = (byte) 0;
-        this.b = kz8Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class cz8 extends RelativeLayout {
+    public final /* synthetic */ PopupNotificationActivity a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cz8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
+        super(popupNotificationActivity2);
+        this.a = popupNotificationActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kz8 kz8Var = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new cz8(kz8Var, (byte) 3));
-                eg2 eg2Var = kz8Var.P;
-                if (eg2Var != null) {
-                    eg2Var.setVisibility(0);
-                    eg2 eg2Var2 = kz8Var.P;
-                    eg2Var2.j6 = null;
-                    eg2Var2.invalidate();
-                }
-                qw1 qw1Var = kz8Var.i0;
-                if (qw1Var != null) {
-                    cn.g3(qw1Var);
-                    kz8Var.i0 = null;
-                    break;
-                }
-                break;
-            case 1:
-                kz8Var.b(false);
-                break;
-            case 2:
-                kz8Var.b(false);
-                break;
-            default:
-                kz8Var.c();
-                break;
+    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt.getTag() instanceof String) {
+                int left = childAt.getLeft();
+                PopupNotificationActivity popupNotificationActivity = this.a;
+                childAt.layout(left, cn.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
+            }
         }
     }
 
-    public /* synthetic */ cz8(kz8 kz8Var, byte b) {
-        this.a = b;
-        this.b = kz8Var;
+    @Override // android.widget.RelativeLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
+        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getTag() instanceof String) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - cn.M(3.0f), TLObject.FLAG_30));
+            }
+        }
     }
 }

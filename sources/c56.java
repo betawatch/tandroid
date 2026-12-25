@@ -1,88 +1,143 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c56 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g33 b;
-    public final /* synthetic */ String c;
+public final class c56 extends ViewGroup {
+    public AnimatorSet a;
+    public boolean b;
+    public final ArrayList c;
+    public hp5 d;
+    public int e;
+    public final /* synthetic */ d56 f;
 
-    public /* synthetic */ c56(g33 g33Var, String str, byte b) {
-        this.a = b;
-        this.b = g33Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c56(d56 d56Var, Context context) {
+        super(context);
+        this.f = d56Var;
+        this.c = new ArrayList();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v2 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                Utilities.g.b(new c56(this.b, this.c, b));
-                break;
-            default:
-                g33 g33Var = this.b;
-                String str = this.c;
-                d56 d56Var = (d56) g33Var.c;
-                String lowerCase = str.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    ?? r5 = 0;
-                    String S0 = xo6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < d56Var.n.w.size()) {
-                        g03 g03Var = (g03) d56Var.n.w.get(i2);
-                        String lowerCase2 = j03.m(r5, g03Var.i, g03Var.j).toLowerCase();
-                        String S02 = xo6.D0().S0(lowerCase2, true, r5);
-                        if (lowerCase2.equals(S02)) {
-                            S02 = null;
-                        }
-                        int i3 = r5;
-                        int i4 = i3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str2 = strArr[i3];
-                                if (lowerCase2.startsWith(str2) || dg9.t(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || dg9.t(" ", str2, S02)))) {
-                                    i4 = 1;
-                                }
-                                if (i4 != 0) {
-                                    arrayList2.add(cn.s0(g03Var.i, g03Var.j, str2));
-                                    arrayList.add(g03Var);
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r5 = 0;
-                    }
-                    cn.g3(new qn4(d56Var, arrayList, arrayList2, (byte) 29));
-                    break;
-                } else {
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    d56Var.getClass();
-                    cn.g3(new qn4(d56Var, arrayList3, arrayList4, (byte) 29));
-                    break;
-                }
-                break;
+    public final void a(hp5 hp5Var) {
+        d56 d56Var = this.f;
+        d56Var.H.remove(hp5Var.getKey());
+        d56Var.I.remove(hp5Var);
+        hp5Var.setOnClickListener(null);
+        AnimatorSet animatorSet = this.a;
+        if (animatorSet != null && animatorSet.isRunning()) {
+            this.a.setupEndValues();
+            this.a.cancel();
         }
+        this.b = false;
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.a = animatorSet2;
+        animatorSet2.addListener(new v5((Object) this, (Object) hp5Var, (byte) 28));
+        this.a.setInterpolator(k93.h);
+        this.a.setDuration(320L);
+        this.d = hp5Var;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<hp5, Float>) View.SCALE_X, 1.0f, 0.75f));
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<hp5, Float>) View.SCALE_Y, 1.0f, 0.75f));
+        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<hp5, Float>) View.ALPHA, 1.0f, 0.0f));
+        requestLayout();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        int i3;
+        int childCount = getChildCount();
+        int size = View.MeasureSpec.getSize(i);
+        int M = cn.M(8.0f);
+        int i4 = size - (M << 1);
+        int i5 = M;
+        int i6 = i5;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i7 >= childCount) {
+                break;
+            }
+            View childAt = getChildAt(i7);
+            if (childAt instanceof hp5) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cn.M(28.0f), TLObject.FLAG_30));
+                if (childAt != this.d && childAt.getMeasuredWidth() + i9 > i4) {
+                    i6 += cn.M(34.0f);
+                    i9 = 0;
+                }
+                if (childAt.getMeasuredWidth() + i10 > i4) {
+                    i5 += cn.M(34.0f);
+                    i10 = 0;
+                }
+                int i11 = M + i9;
+                if (!this.b) {
+                    hp5 hp5Var = this.d;
+                    if (childAt == hp5Var) {
+                        childAt.setTranslationX(M + i10);
+                        childAt.setTranslationY(i5);
+                    } else if (hp5Var != null) {
+                        float f = i11;
+                        if (childAt.getTranslationX() != f) {
+                            i3 = 1;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
+                        } else {
+                            i3 = 1;
+                        }
+                        float f2 = i6;
+                        if (childAt.getTranslationY() != f2) {
+                            float[] fArr = new float[i3];
+                            fArr[0] = f2;
+                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
+                        }
+                    } else {
+                        childAt.setTranslationX(i11);
+                        childAt.setTranslationY(i6);
+                    }
+                }
+                if (childAt != this.d) {
+                    int v = hd9.v(6.0f, childAt.getMeasuredWidth(), i9);
+                    i8 = Math.max(i8, i6);
+                    i9 = v;
+                }
+                i10 = hd9.v(6.0f, childAt.getMeasuredWidth(), i10);
+            }
+            i7++;
+        }
+        int v2 = hd9.v(28.0f, i8, M);
+        if (!this.b) {
+            AnimatorSet animatorSet = this.a;
+            if (animatorSet != null) {
+                this.e = v2;
+                animatorSet.playTogether(arrayList);
+                this.a.start();
+                this.b = true;
+            } else {
+                this.e = Math.max(v2, cn.M(28.0f) + i5 + M);
+            }
+        }
+        d56 d56Var = this.f;
+        d56Var.a.a(d56Var.I.isEmpty() ? 0.0f : Math.min(v2, d56Var.x));
+        setMeasuredDimension(size, this.e);
     }
 }

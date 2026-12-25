@@ -1,73 +1,99 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class v6c extends y6c {
-    public final wqb p0;
+public abstract class v6c {
+    public static final int a = d7c.X5;
+    public static float[] b;
 
-    public v6c(wqb wqbVar, cb3 cb3Var) {
-        this.p0 = wqbVar;
-        this.g0 = cb3Var;
+    public static float[] a(float... fArr) {
+        return fArr.length == 0 ? new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f} : fArr.length == 1 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0])} : fArr.length == 2 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[1])} : fArr.length == 3 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[2]), cn.M(fArr[2]), cn.M(fArr[2]), cn.M(fArr[2])} : fArr.length < 8 ? new float[]{cn.M(fArr[0]), cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[1]), cn.M(fArr[2]), cn.M(fArr[2]), cn.M(fArr[3]), cn.M(fArr[3])} : new float[]{cn.M(fArr[0]), cn.M(fArr[1]), cn.M(fArr[2]), cn.M(fArr[3]), cn.M(fArr[4]), cn.M(fArr[5]), cn.M(fArr[6]), cn.M(fArr[7])};
     }
 
-    public final void V(Canvas canvas) {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        int u0 = l8c.u0(l8c.xe, this.g0);
-        this.o.setColor(u0);
-        this.p.setColor(u0);
-        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
-    }
-
-    @Override // y6c
-    public final void h(int i, tn2 tn2Var, boolean z) {
-        tn2Var.d = this.p0.getStaticTextLayout();
-        tn2Var.b = 0.0f;
-        tn2Var.c = 0.0f;
-        tn2Var.a = 0;
-    }
-
-    @Override // y6c
-    public final int j(int i, int i2, int i3, int i4, t6c t6cVar, boolean z) {
-        u6c u6cVar = (u6c) t6cVar;
-        if (i2 < 0) {
-            i2 = 1;
+    public static int b(int i) {
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
         }
-        Layout staticTextLayout = u6cVar.getStaticTextLayout();
-        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
-            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f = fArr2[1];
+        if (f > 0.01f) {
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f + (d7c.I.o() ? 0.25f : -0.25f)));
+            float[] fArr3 = b;
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, fArr3[2] + (d7c.I.o() ? 0.05f : -0.05f)));
+        } else {
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, fArr2[2] + (d7c.I.o() ? 0.1f : -0.1f)));
         }
-        tn2 tn2Var = this.a0;
-        Layout layout = (Layout) tn2Var.d;
-        if (layout != null) {
-            int i5 = (int) (i - tn2Var.c);
-            int i6 = 0;
+        return Color.HSVToColor(v28.K1, b);
+    }
+
+    public static k3a c(rs5 rs5Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        rs5 rs5Var2 = new rs5();
+        if (rs5.c == null) {
+            Paint paint = new Paint(1);
+            rs5.c = paint;
+            paint.setColor(-1);
+        }
+        rs5Var2.b = rs5.c;
+        return new k3a(colorStateList, rs5Var, rs5Var2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static k3a d(int i, int i2, float... fArr) {
+        ColorDrawable colorDrawable;
+        ShapeDrawable shapeDrawable;
+        if (i != 0) {
+            int i3 = 0;
             while (true) {
-                if (i6 >= layout.getLineCount()) {
-                    i6 = -1;
+                if (i3 >= Math.min(8, fArr.length)) {
+                    colorDrawable = new ColorDrawable(i);
                     break;
                 }
-                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                if (fArr[i3] > 0.0f) {
+                    ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(i);
+                    colorDrawable = shapeDrawable2;
                     break;
                 }
-                i6++;
+                i3++;
             }
-            if (i6 >= 0) {
-                try {
-                    return tn2Var.a + layout.getOffsetForHorizontal(i6, i5);
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                }
-            }
+        } else {
+            colorDrawable = null;
         }
-        return -1;
+        int i4 = 0;
+        while (true) {
+            if (i4 >= Math.min(8, fArr.length)) {
+                shapeDrawable = new ShapeDrawable(new RectShape());
+                shapeDrawable.getPaint().setColor(-1);
+                break;
+            }
+            if (fArr[i4] > 0.0f) {
+                shapeDrawable = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                shapeDrawable.getPaint().setColor(-1);
+                break;
+            }
+            i4++;
+        }
+        return new k3a(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), colorDrawable, shapeDrawable);
     }
 
-    @Override // y6c
-    public final int l() {
-        Layout staticTextLayout = this.p0.getStaticTextLayout();
-        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
+    public static k3a e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static k3a f(int i, float... fArr) {
+        return e(d7c.v0(null, i, false), fArr);
     }
 }

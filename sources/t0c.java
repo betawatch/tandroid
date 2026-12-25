@@ -1,27 +1,49 @@
 // default package
 
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t0c implements o2b, fg4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x0c b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t0c implements d68, f68 {
-    public final /* synthetic */ v0c a;
-
-    @Override // d68
-    public final String c(int i) {
-        return this.a.n[i];
+    public /* synthetic */ t0c(x0c x0cVar, byte b) {
+        this.a = b;
+        this.b = x0cVar;
     }
 
-    @Override // f68
-    public final void g(h68 h68Var, int i) {
-        v0c v0cVar = this.a;
-        v0cVar.b();
-        yxa.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", yxa.n1).apply();
-        v0cVar.invalidate();
-        try {
-            h68Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    @Override // o2b
+    public final int b() {
+        return this.b.e0;
+    }
+
+    @Override // fg4
+    public final void u0(float f, int i) {
+        byte b = this.a;
+    }
+
+    @Override // fg4
+    public final void w(int i, float f, float f2, gg4 gg4Var) {
+        byte b = this.a;
+        x0c x0cVar = this.b;
+        switch (b) {
+            case 1:
+                x0cVar.P0();
+                break;
+            case 2:
+                x0cVar.P0();
+                break;
+            default:
+                x0cVar.a0.setAlpha(f);
+                break;
         }
+    }
+
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

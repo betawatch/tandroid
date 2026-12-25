@@ -1,37 +1,35 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class np0 implements kyc {
+public final /* synthetic */ class np0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ l31 c;
+    public final /* synthetic */ SpannableStringBuilder b;
 
-    public /* synthetic */ np0(AtomicBoolean atomicBoolean, l31 l31Var, byte b) {
+    public /* synthetic */ np0(SpannableStringBuilder spannableStringBuilder, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = l31Var;
+        this.b = spannableStringBuilder;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        l31 l31Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        SpannableStringBuilder spannableStringBuilder = this.b;
         switch (b) {
             case 0:
-                if (!atomicBoolean.get()) {
-                    l31Var.b();
+                b61 Y = b61.Y();
+                if (Y != null) {
+                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
                     break;
                 }
                 break;
             default:
-                if (!atomicBoolean.get() && l31Var != null) {
-                    l31Var.b();
-                    break;
-                }
+                u51 I = j88.h().I(R.raw.contact_check, uo6.M0(2131749427, null), spannableStringBuilder);
+                I.u = true;
+                I.j();
                 break;
         }
     }

@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class u53 extends v53 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u53(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
-                break;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                break;
-            default:
-                break;
+public final class u53 extends c4 {
+    public static final Parcelable.Creator<u53> CREATOR = new e61((byte) 10);
+    public final PendingIntent a;
+    public final a63 b;
+
+    public u53(PendingIntent pendingIntent, a63 a63Var) {
+        this.a = pendingIntent;
+        this.b = a63Var;
+        if (pendingIntent == null && a63Var == null) {
+            to6.k("pendingIntent or createCredentialResponse must be specified.");
+            throw null;
         }
     }
 
-    public u53(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        wo6.j("type must not be empty");
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.k(parcel, 2, this.b, i);
+        nlf.s(parcel, r);
     }
 }

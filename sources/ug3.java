@@ -1,152 +1,77 @@
 // default package
 
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.media.metrics.LogSessionId;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ug3 extends gc4 implements Runnable {
-    private static volatile Thread _thread;
-    private static volatile int debugStatus;
-    public static final ug3 w;
-    public static final long x;
+public final class ug3 {
+    public final Context a;
+    public final bw2 b;
+    public final mmc c;
+    public final twf d;
+    public final wj3 e;
+    public final rg3 f;
+    public final zp9 g;
+    public final r29 h;
+    public final pq2 i;
+    public final a0c j;
+    public final LogSessionId k;
+    public final boolean l;
+    public final ci3 m;
+    public final String n;
+    public final we4 o = new we4();
+    public final m3a p = new m3a((Object) this, (byte) 29);
+    public umc q;
 
-    static {
-        Long l;
-        ug3 ug3Var = new ug3();
-        w = ug3Var;
-        ug3Var.j(false);
-        try {
-            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
-        } catch (SecurityException unused) {
-            l = 1000L;
-        }
-        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+    public ug3(Context context, bw2 bw2Var, mmc mmcVar, twf twfVar, wj3 wj3Var, rg3 rg3Var, zp9 zp9Var, r29 r29Var, pq2 pq2Var, a0c a0cVar, LogSessionId logSessionId, boolean z, ci3 ci3Var, String str) {
+        this.a = context;
+        this.b = bw2Var;
+        this.c = mmcVar;
+        this.d = twfVar;
+        this.e = wj3Var;
+        this.f = rg3Var;
+        this.g = zp9Var;
+        this.h = r29Var;
+        this.i = pq2Var;
+        this.j = a0cVar;
+        this.k = logSessionId;
+        this.m = ci3Var;
+        this.n = str;
+        this.l = z;
     }
 
-    @Override // gc4, kk3
-    public final aw3 a(long j, ndc ndcVar, k23 k23Var) {
-        long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
-        if (j2 >= 4611686018427387903L) {
-            return p28.a;
-        }
-        long nanoTime = System.nanoTime();
-        dc4 dc4Var = new dc4(j2 + nanoTime, ndcVar);
-        t(nanoTime, dc4Var);
-        return dc4Var;
-    }
-
-    @Override // gc4
-    public final void n(Runnable runnable) {
-        if (debugStatus == 4) {
-            throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-        }
-        super.n(runnable);
-    }
-
-    @Override // gc4
-    public final Thread q() {
-        Thread thread;
-        Thread thread2 = _thread;
-        if (thread2 != null) {
-            return thread2;
-        }
-        synchronized (this) {
-            thread = _thread;
-            if (thread == null) {
-                thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
-                _thread = thread;
-                thread.setContextClassLoader(w.getClass().getClassLoader());
-                thread.setDaemon(true);
-                thread.start();
-            }
-        }
-        return thread;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean r;
-        vbc.a.set(this);
-        try {
-            synchronized (this) {
-                int i = debugStatus;
-                if (i == 2 || i == 3) {
-                    _thread = null;
-                    u();
-                    if (r()) {
-                    }
-                } else {
-                    debugStatus = 1;
-                    notifyAll();
-                    long j = Long.MAX_VALUE;
-                    while (true) {
-                        Thread.interrupted();
-                        long l = l();
-                        if (l == Long.MAX_VALUE) {
-                            long nanoTime = System.nanoTime();
-                            if (j == Long.MAX_VALUE) {
-                                j = x + nanoTime;
-                            }
-                            long j2 = j - nanoTime;
-                            if (j2 <= 0) {
-                                _thread = null;
-                                u();
-                                if (r()) {
-                                    return;
-                                }
-                            } else if (l > j2) {
-                                l = j2;
-                            }
-                        } else {
-                            j = Long.MAX_VALUE;
-                        }
-                        if (l > 0) {
-                            int i2 = debugStatus;
-                            if (!(i2 == 2 || i2 == 3)) {
-                                LockSupport.parkNanos(this, l);
-                            } else if (r) {
-                                return;
-                            }
-                        }
-                    }
+    public final void a() {
+        umc umcVar = this.q;
+        if (umcVar != null) {
+            synchronized (umcVar.s) {
+                if (umcVar.B) {
+                    return;
+                }
+                umcVar.e();
+                umcVar.i.d(null, 4, 1, 0).b();
+                umcVar.o.b();
+                umcVar.o.d();
+                RuntimeException runtimeException = umcVar.y;
+                if (runtimeException != null) {
+                    throw runtimeException;
                 }
             }
-        } finally {
-            _thread = null;
-            u();
-            if (!r()) {
-                q();
+        }
+    }
+
+    public final int b(z50 z50Var) {
+        int i;
+        umc umcVar = this.q;
+        if (umcVar == null) {
+            return 0;
+        }
+        synchronized (umcVar.q) {
+            i = umcVar.z;
+            if (i == 2) {
+                z50Var.a = umcVar.A;
             }
         }
-    }
-
-    @Override // gc4
-    public final void s(long j, ec4 ec4Var) {
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-    }
-
-    @Override // gc4, bc4
-    public final void shutdown() {
-        debugStatus = 4;
-        super.shutdown();
-    }
-
-    @Override // n23
-    public final String toString() {
-        return "DefaultExecutor";
-    }
-
-    public final synchronized void u() {
-        int i = debugStatus;
-        if (i == 2 || i == 3) {
-            debugStatus = 3;
-            Unsafe unsafe = ez.a;
-            unsafe.putObjectVolatile(this, gc4.r, (Object) null);
-            unsafe.putObjectVolatile(this, gc4.h, (Object) null);
-            notifyAll();
-        }
+        return i;
     }
 }

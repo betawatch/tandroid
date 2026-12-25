@@ -1,65 +1,57 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rq0 implements cl, k6b, kc2, za4 {
-    public final /* synthetic */ zq0 a;
+public final /* synthetic */ class rq0 implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yq0 b;
 
-    public /* synthetic */ rq0(zq0 zq0Var) {
-        this.a = zq0Var;
+    public /* synthetic */ rq0(yq0 yq0Var, byte b) {
+        this.a = b;
+        this.b = yq0Var;
     }
 
-    @Override // cl
-    public final void B(int i, int i2, boolean z) {
-        zq0 zq0Var = this.a;
-        zq0Var.g2 = i * 1000;
-        zq0Var.b1(false, true);
-    }
-
-    @Override // k6b
-    public final void j(int i) {
-        zq0 zq0Var = this.a;
-        int i2 = zq0Var.b2;
-        int i3 = oq0.w;
-        if (i2 == 2) {
-            zq0Var.h2 = i;
-        } else {
-            zq0Var.i2 = i;
+    @Override // cxc
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        yq0 yq0Var = this.b;
+        switch (b) {
+            case 0:
+                yq0Var.dismiss();
+                cn.h3(new pq0(yq0Var, (byte) 2), 220L);
+                break;
+            case 1:
+                yq0Var.k2.b(false);
+                wp0.j(yq0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 2:
+                yq0Var.h2 = yq0Var.S1.indexOf(Integer.valueOf(((TLRPC.TL_premiumGiftCodeOption) obj).users));
+                yq0Var.b1(true, true);
+                yq0Var.a1(true);
+                break;
+            case 3:
+                yq0Var.dismiss();
+                cn.h3(new pq0(yq0Var, b2), 220L);
+                break;
+            case 4:
+                yq0Var.k2.b(false);
+                wp0.j(yq0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
+            case 5:
+                ArrayList arrayList = yq0Var.Z1;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                yq0Var.b1(true, true);
+                break;
+            default:
+                yq0Var.k2.b(false);
+                wp0.j(yq0Var.getContext(), (TLRPC.TL_error) obj);
+                break;
         }
-        zq0Var.k2.a.c(zq0Var.W0(), true);
-        if (zq0Var.b2 == 3) {
-            zq0Var.b1(true, true);
-        } else {
-            zq0Var.b1(false, false);
-        }
-        kp0 kp0Var = zq0Var.a2;
-        int W0 = zq0Var.W0();
-        for (int i4 = 0; i4 < kp0Var.f.getChildCount(); i4++) {
-            View childAt = kp0Var.f.getChildAt(i4);
-            if (childAt instanceof czb) {
-                kp kpVar = ((czb) childAt).r;
-                String G = W0 <= 0 ? "" : xo6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
-                kpVar.a();
-                kpVar.c(G, true, true);
-            }
-            if (childAt instanceof lc2) {
-                lc2 lc2Var = (lc2) childAt;
-                int F = kp0Var.F(lc2Var.getChat());
-                boolean V = hh2.V(lc2Var.x);
-                if (lc2Var.y) {
-                    lc2Var.setSubtitle(F >= 1 ? xo6.G(F, V ? "Subscribers" : "Members", new Object[0]) : xo6.M0(V ? 2131751313 : 2131754872, null));
-                } else {
-                    lc2Var.setSubtitle(xo6.G(W0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
-                }
-            }
-        }
-        kp0Var.g(8);
-        kp0Var.m(kp0Var.e.size() - 12, 12);
-    }
-
-    @Override // k6b
-    public final void o() {
     }
 }

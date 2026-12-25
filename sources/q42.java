@@ -1,57 +1,54 @@
 // default package
 
 import android.content.Context;
-import android.widget.TextView;
+import android.os.Build;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class q42 extends r42 {
-    public byte b;
-    public final /* synthetic */ a52 c;
+public final class q42 extends mz4 {
+    public final y42 O;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q42(a52 a52Var, Context context) {
-        super(context);
-        this.c = a52Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        h8c h8cVar = a52Var.a;
-        ob5 ob5Var = new ob5(context);
-        ob5Var.d = h8cVar;
-        ob5Var.U = true;
-        ob5Var.a0 = true;
-        TextView textView = ob5Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
-        ob5Var.b(false);
-        ob5Var.b.setLayoutParams(mgf.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        ob5Var.x = l8c.u0(l8c.Ll, h8cVar);
-        ob5Var.s = l8c.u0(l8c.Jl, h8cVar);
-        ob5Var.w = l8c.u0(l8c.Kl, h8cVar);
-        ob5Var.a();
-        this.a = ob5Var;
-        addView(ob5Var, mgf.c(-1.0f, -1));
+    public q42(y42 y42Var, z6c z6cVar, Context context) {
+        super(context, z6cVar);
+        this.O = y42Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, String str, nb5 nb5Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(nb5Var);
-        this.b = i;
+    public final boolean h() {
+        n7 n7Var = this.r;
+        boolean isFocused = n7Var.isFocused();
+        y42 y42Var = this.O;
+        boolean z = isFocused && y42Var.J;
+        if (n7Var.length() == 0 && !z) {
+            y42Var.getClass();
+            if (!n7Var.hasFocus()) {
+                return false;
+            }
+            if (Build.VERSION.SDK_INT < 28) {
+                y42Var.c.requestFocus();
+                return false;
+            }
+            n7Var.clearFocus();
+            return false;
+        }
+        if (n7Var.length() > 0) {
+            n7Var.setText("");
+        }
+        y42Var.j(n7Var);
+        if (!n7Var.hasFocus()) {
+            return true;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            y42Var.c.requestFocus();
+            return true;
+        }
+        n7Var.clearFocus();
+        return true;
     }
 
-    public final void b(boolean z) {
-        this.a.f(((long) this.b) == this.c.i2, z);
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b(false);
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.O.A0(this.r, true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

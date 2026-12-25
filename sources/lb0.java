@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lb0 extends i43 {
+public final class lb0 extends g43 {
     public final int a;
     public final String b;
     public final int c;
@@ -29,8 +29,8 @@ public final class lb0 extends i43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof i43) {
-            lb0 lb0Var = (lb0) ((i43) obj);
+        if (obj instanceof g43) {
+            lb0 lb0Var = (lb0) ((g43) obj);
             if (this.a == lb0Var.a && this.b.equals(lb0Var.b) && this.c == lb0Var.c && this.d == lb0Var.d && this.e == lb0Var.e && this.f == lb0Var.f && this.g == lb0Var.g && this.h.equals(lb0Var.h) && this.i.equals(lb0Var.i)) {
                 return true;
             }

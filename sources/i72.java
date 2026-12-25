@@ -1,76 +1,84 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.InputFilter;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.math.BigDecimal;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i72 implements Runnable {
+public final /* synthetic */ class i72 implements InputFilter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t72 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ i72(t72 t72Var, byte b) {
+    public /* synthetic */ i72(Object obj, byte b) {
         this.a = b;
-        this.b = t72Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
         byte b = this.a;
-        t72 t72Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (!t72Var.E0) {
-                    t72Var.D0.setVisibility(4);
-                    break;
-                }
                 break;
             case 1:
-                t72Var.n0();
+                pw9 pw9Var = (pw9) obj;
+                if (pw9Var.q2 && !pw9Var.m2) {
+                    ow9 ow9Var = pw9Var.i2;
+                    if (ow9Var != null && charSequence != null && i2 > i && i3 == i4) {
+                        ow9Var.X0(charSequence.subSequence(i, i2));
+                    }
+                    break;
+                }
                 break;
             case 2:
-                EditTextBoldCursor editTextBoldCursor = t72Var.k0;
-                a52 a52Var = t72Var.d;
-                if (!t72Var.c0 && !t72Var.b1 && !a52Var.Q && t72Var.Z0 && t72Var.h1 == null && editTextBoldCursor.hasFocus() && t72Var.isShown()) {
-                    a52Var.v(editTextBoldCursor);
-                    break;
-                }
-                break;
-            case 3:
-                if (!t72Var.c0 && t72Var.Z0 && t72Var.isShown()) {
-                    t72Var.q0();
-                    break;
-                }
-                break;
-            case 4:
-                if (!t72Var.c0) {
-                    float f = t72Var.B0;
-                    if (f < 1.0f && t72Var.A0 == null) {
-                        g9b g9bVar = new g9b(new tt4(f));
-                        t72Var.A0 = g9bVar;
-                        h9b h9bVar = new h9b(1.0f);
-                        h9bVar.a(0.55f);
-                        h9bVar.b(65.0f);
-                        g9bVar.m = h9bVar;
-                        t72Var.A0.f(0.001f);
-                        t72Var.A0.b(new a40(t72Var, (byte) 3));
-                        t72Var.A0.a(new dz0(t72Var, (byte) 5));
-                        t72Var.A0.h();
-                        break;
+                mnb mnbVar = (mnb) obj;
+                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
+                    if (TextUtils.isEmpty(mnbVar.getText()) || i3 == 0) {
                     }
                 }
-                break;
-            case 5:
-                t72Var.k1 = false;
                 break;
             default:
-                if (t72Var.Z0 && !t72Var.c0) {
-                    t72Var.p0();
-                    if (t72Var.a1) {
-                        t72Var.q0();
+                kgd kgdVar = (kgd) obj;
+                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
+                int i5 = 9;
+                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
+                if (kgdVar.o0) {
+                    BigDecimal q0 = kgdVar.q0();
+                    valueOf = valueOf.multiply(q0);
+                    i5 = kgd.p0(q0);
+                }
+                int max = Math.max(str.indexOf(46), str.indexOf(44));
+                if (max < 0 || (str.length() - max) - 1 <= i5) {
+                    if (kgd.C0(str).compareTo(valueOf) > 0) {
                         break;
+                    } else if (i != i2) {
+                        boolean z = false;
+                        for (int i6 = 0; i6 < str.length(); i6++) {
+                            char charAt = str.charAt(i6);
+                            if (charAt == '.' || charAt == ',') {
+                                if (z) {
+                                    break;
+                                } else {
+                                    z = true;
+                                }
+                            }
+                        }
+                        if (i3 != 0 || (!str.startsWith(".") && !str.startsWith(","))) {
+                            if (str.startsWith("00")) {
+                                break;
+                            }
+                        } else {
+                            break;
+                        }
                     }
+                } else {
+                    break;
                 }
                 break;
         }
+        return spanned.subSequence(i3, i4);
     }
 }

@@ -1,96 +1,10 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ui2 implements u42 {
-    public final /* synthetic */ cj2 a;
-
-    public ui2(cj2 cj2Var) {
-        this.a = cj2Var;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // u42
-    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        cj2 cj2Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = cj2Var.Q1.s1.getSelectedPhotos();
-            if (selectedPhotos.isEmpty()) {
-                return;
-            }
-            a27 a27Var = (a27) selectedPhotos.values().iterator().next();
-            String str = a27Var.h;
-            if (str == null) {
-                str = a27Var.I;
-            }
-            if (str != null) {
-                File file = new File(ok4.B(4), Utilities.b.nextInt() + ".jpg");
-                Point f1 = cn.f1();
-                Bitmap H = wz5.H(str, null, (float) f1.x, (float) f1.y, true);
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                ri2 ri2Var = new ri2(new akd(file, file, ""), H, false, (byte) 2);
-                ri2Var.a2 = cj2Var.X1;
-                ri2Var.K1 = false;
-                ri2Var.J1 = false;
-                ri2Var.s1 = 0.2f;
-                ri2Var.p1(cj2Var.t1.a());
-                ri2Var.N1 = new ti2(this, 0 == true ? 1 : 0);
-                cj2Var.M0(ri2Var);
-            }
-        } catch (Throwable th) {
-            tk4.g(th, true);
-        }
-    }
-
-    @Override // u42
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // u42
-    public final boolean N0() {
-        System.currentTimeMillis();
-        return true;
-    }
-
-    @Override // u42
-    public final void u(o1 o1Var) {
-        o1Var.run();
-    }
-
-    @Override // u42
-    public final void y0(Object obj) {
-        ri2 ri2Var = new ri2(obj, null, true, (byte) 3);
-        cj2 cj2Var = this.a;
-        ri2Var.a2 = cj2Var.X1;
-        ri2Var.p1(cj2Var.t1.a());
-        ri2Var.N1 = new ti2(this, 1 == true ? 1 : 0);
-        cj2Var.M0(ri2Var);
-    }
-
-    @Override // u42
-    public final void h0() {
-    }
-
-    @Override // u42
-    public final void k0() {
-    }
-
-    @Override // u42
-    public final void B0(TLRPC.User user) {
-    }
-
-    @Override // u42
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+public final class ui2 extends ci6 {
+    @Override // ci6
+    public final int n(int i) {
+        return super.n(i) * 6;
     }
 }

@@ -1,40 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class mpa implements t41 {
+    public final /* synthetic */ u51 a;
+    public final /* synthetic */ opa b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mpa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eqa b;
-    public final /* synthetic */ TLRPC.Updates c;
-    public final /* synthetic */ TLRPC.Message d;
-    public final /* synthetic */ boolean e;
-
-    public /* synthetic */ mpa(eqa eqaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = eqaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    public mpa(opa opaVar, u51 u51Var) {
+        this.b = opaVar;
+        this.a = u51Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        eqa eqaVar = this.b;
-        switch (b) {
-            case 0:
-                eqaVar.getMessagesController().d4(updates, false);
-                cn.g3(new ioa(eqaVar, message, z, (byte) 1));
-                break;
-            default:
-                eqaVar.getMessagesController().d4(updates, false);
-                cn.g3(new ioa(eqaVar, message, z, (byte) 0));
-                break;
-        }
+    @Override // t41
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override // t41
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override // t41
+    public final void c() {
+    }
+
+    @Override // t41
+    public final void d(u51 u51Var) {
     }
 }

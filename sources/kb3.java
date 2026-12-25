@@ -1,66 +1,43 @@
 // default package
 
-import java.io.IOException;
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class kb3 implements tn6 {
-    public final /* synthetic */ nb3 a;
+public final class kb3 implements ce8 {
+    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
-    public /* synthetic */ kb3(nb3 nb3Var) {
-        this.a = nb3Var;
-    }
-
-    @Override // tn6
-    public final un6 V(wn6 wn6Var, long j, long j2, IOException iOException, int i) {
-        df8 df8Var = (df8) wn6Var;
-        nb3 nb3Var = this.a;
-        lr lrVar = nb3Var.r;
-        qn6 qn6Var = new qn6(df8Var.a, df8Var.b, j);
-        qlb qlbVar = df8Var.d;
-        qn6Var.d = qlbVar.c;
-        qn6Var.e = qlbVar.d;
-        qn6Var.f = j2;
-        qn6Var.g = qlbVar.b;
-        lrVar.t(new rn6(qn6Var), df8Var.c, iOException, true);
-        nb3Var.n.getClass();
-        nb3Var.y(iOException);
-        return bb7.y;
-    }
-
-    public final void a() {
-        long j;
-        nb3 nb3Var = this.a;
-        synchronized (x5e.b) {
-            j = x5e.c ? x5e.d : -9223372036854775807L;
+    @Override // ce8
+    public final Object a1(Uri uri, oc3 oc3Var) {
+        String readLine = new BufferedReader(new InputStreamReader(oc3Var, StandardCharsets.UTF_8)).readLine();
+        try {
+            Matcher matcher = a.matcher(readLine);
+            if (!matcher.matches()) {
+                throw be8.b("Couldn't parse timestamp: " + readLine, null);
+            }
+            String group = matcher.group(1);
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+            long time = simpleDateFormat.parse(group).getTime();
+            if (!"Z".equals(matcher.group(2))) {
+                long j = "+".equals(matcher.group(4)) ? 1L : -1L;
+                long parseLong = Long.parseLong(matcher.group(5));
+                String group2 = matcher.group(7);
+                time -= (((parseLong * 60) + (TextUtils.isEmpty(group2) ? 0L : Long.parseLong(group2))) * 60000) * j;
+            }
+            return Long.valueOf(time);
+        } catch (ParseException e) {
+            throw be8.b(null, e);
         }
-        nb3Var.N = j;
-        nb3Var.z(true);
-    }
-
-    @Override // tn6
-    public final void l(wn6 wn6Var, long j, long j2, boolean z) {
-        this.a.x((df8) wn6Var, j, j2);
-    }
-
-    @Override // tn6
-    public final void u(wn6 wn6Var, long j, long j2) {
-        df8 df8Var = (df8) wn6Var;
-        nb3 nb3Var = this.a;
-        qn6 qn6Var = new qn6(df8Var.a, df8Var.b, j);
-        qlb qlbVar = df8Var.d;
-        qn6Var.d = qlbVar.c;
-        qn6Var.e = qlbVar.d;
-        qn6Var.f = j2;
-        qn6Var.g = qlbVar.b;
-        rn6 rn6Var = new rn6(qn6Var);
-        nb3Var.n.getClass();
-        nb3Var.r.q(rn6Var, df8Var.c);
-        nb3Var.N = ((Long) df8Var.f).longValue() - j;
-        nb3Var.z(true);
-    }
-
-    @Override // tn6
-    public final void F(wn6 wn6Var, long j, long j2, int i) {
     }
 }

@@ -1,36 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fpf {
-    public final e6f a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
-
-    public fpf(e6f e6fVar, String str, Object[] objArr) {
-        this.a = e6fVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+public abstract class fpf {
+    public static long a(yd8 yd8Var, int i, int i2) {
+        yd8Var.N(i);
+        if (yd8Var.a() < 5) {
+            return -9223372036854775807L;
         }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
+        int m = yd8Var.m();
+        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || yd8Var.A() < 7 || yd8Var.a() < 7 || (yd8Var.A() & 16) != 16) {
+            return -9223372036854775807L;
         }
+        yd8Var.k(0, 6, new byte[6]);
+        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
     }
 }

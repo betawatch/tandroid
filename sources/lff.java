@@ -1,27 +1,46 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lff extends c4 {
-    public static final Parcelable.Creator<lff> CREATOR = new faf((byte) 17);
-    public Bundle a;
-    public pg4[] b;
-    public int c;
-    public xx2 d;
+public abstract class lff {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.b(parcel, 1, this.a);
-        umf.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        umf.k(parcel, 4, this.d, i);
-        umf.s(parcel, r);
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw kgf.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw kgf.a();
+            }
+        } catch (kgf e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static sef b(Object obj, Object obj2) {
+        sef sefVar = (sef) ((v4f) obj);
+        oef oefVar = (oef) sefVar.d(5);
+        oefVar.a(sefVar);
+        v4f v4fVar = (v4f) obj2;
+        if (oefVar.a.getClass().isInstance(v4fVar)) {
+            oefVar.a((sef) v4fVar);
+            return oefVar.e();
+        }
+        to6.k("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

@@ -1,11 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public abstract class e9e {
-    public static final /* synthetic */ int a = 0;
+public abstract /* synthetic */ class e9e {
+    public static final /* synthetic */ int[] a;
+    public static final /* synthetic */ int[] b;
 
     static {
-        e9e.class.getClassLoader();
+        int[] iArr = new int[pce.values().length];
+        b = iArr;
+        try {
+            iArr[pce.r.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            b[pce.w.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            pce pceVar = pce.b;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[k09.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

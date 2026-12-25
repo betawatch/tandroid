@@ -1,42 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class lqa extends FrameLayout {
-    public final /* synthetic */ oqa a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lqa(oqa oqaVar, Context context) {
-        super(context);
-        this.a = oqaVar;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        oqa oqaVar = this.a;
-        View contentView = oqaVar.getContentView();
-        int[] iArr = new int[2];
-        contentView.getLocationInWindow(iArr);
-        iArr[0] = iArr[0] + oqaVar.F;
-        iArr[1] = iArr[1] + oqaVar.G;
-        getLocationInWindow(new int[2]);
-        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
-            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
-                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-                    motionEvent.offsetLocation(r2[0] - iArr[0], (cn.m + r2[1]) - iArr[1]);
-                    return contentView.dispatchTouchEvent(motionEvent);
-                }
-            }
-        }
-        if (!oqaVar.B && !oqaVar.E) {
-            oqaVar.E = true;
-            oqaVar.l(new g9b[0]);
-        }
-        return true;
-    }
+public final class lqa {
+    public float[] a;
+    public Bitmap g;
+    public db5 h;
+    public Bitmap i;
+    public boolean j;
+    public int m;
+    public Bitmap n;
+    public Canvas o;
+    public final eb5 b = new eb5();
+    public final fb5 c = new fb5();
+    public final fb5 d = new fb5();
+    public final Paint e = new Paint(2);
+    public final Paint f = new Paint(5);
+    public float k = 1.0f;
+    public int l = -1;
 }

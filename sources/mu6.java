@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lq3 b;
+import android.view.View;
 
-    public /* synthetic */ mu6(lq3 lq3Var, byte b) {
-        this.a = b;
-        this.b = lq3Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mu6 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ pu6 b;
+
+    public /* synthetic */ mu6(pu6 pu6Var) {
+        this.b = pu6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        lq3 lq3Var = this.b;
+        pu6 pu6Var = this.b;
         switch (b) {
             case 0:
-                cn.g3(new mu6(lq3Var, (byte) 1));
+                pu6Var.a();
                 break;
             default:
-                lq3Var.a("CANCELLED");
+                pu6Var.a();
                 break;
         }
+    }
+
+    public /* synthetic */ mu6(pu6 pu6Var, ci3 ci3Var) {
+        this.b = pu6Var;
     }
 }

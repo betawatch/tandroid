@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class mfe implements y68 {
-    public static final mfe a = new mfe();
+import android.os.Build;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public abstract class mfe {
+    public static int a(dm0 dm0Var, cm0 cm0Var) {
+        byte b = dm0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (cm0Var != null) {
+            return 15;
+        }
+        return v28.d4;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        throw null;
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
+        }
+        if (i != 32783) {
+            return i == 33023 || i == 0;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

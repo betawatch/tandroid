@@ -1,46 +1,37 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hhd implements ViewTreeObserver.OnWindowFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uuc b;
+public final class hhd extends xrc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ hhd(uuc uucVar, byte b) {
-        this.a = b;
-        this.b = uucVar;
+    static {
+        xrc.h(new hhd());
     }
 
-    @Override // android.view.ViewTreeObserver.OnWindowFocusChangeListener
-    public final void onWindowFocusChanged(boolean z) {
-        EditTextBoldCursor editTextBoldCursor;
-        EditTextBoldCursor editTextBoldCursor2;
-        byte b = this.a;
-        uuc uucVar = this.b;
-        switch (b) {
-            case 0:
-                thd thdVar = (thd) uucVar;
-                Runnable runnable = thdVar.N;
-                if (z && thdVar.M && (editTextBoldCursor = thdVar.L) != null) {
-                    editTextBoldCursor.removeCallbacks(runnable);
-                    thdVar.L.post(runnable);
-                    break;
-                }
-                break;
-            default:
-                jid jidVar = (jid) uucVar;
-                if (z) {
-                    g8d g8dVar = jidVar.Y;
-                    if (jidVar.X && (editTextBoldCursor2 = jidVar.h) != null) {
-                        editTextBoldCursor2.removeCallbacks(g8dVar);
-                        jidVar.h.post(g8dVar);
-                        break;
-                    }
-                }
-                break;
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        ihd ihdVar = (ihd) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) yrcVar.H;
+        ihdVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                ihdVar.b.q(tz5.p(bkd.c(webDocument)), "28_28", null, tonconnectsession.manifest);
+            }
+            ihdVar.c.setText(tonconnectsession.manifest.name);
+            ihdVar.d.setText(cn.L0(tonconnectsession.manifest.url, false));
         }
+    }
+
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new ihd(context, z6cVar);
     }
 }

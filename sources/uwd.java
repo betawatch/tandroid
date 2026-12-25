@@ -1,37 +1,36 @@
 // default package
 
-import java.util.Arrays;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uwd implements yp {
-    public static final uwd c;
-    public final boolean a;
-    public final String b;
+public final class uwd implements IInterface {
+    public final IBinder a;
 
-    static {
-        s8b s8bVar = new s8b((byte) 14, false);
-        s8bVar.b = Boolean.FALSE;
-        c = new uwd(s8bVar);
+    public uwd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public uwd(s8b s8bVar) {
-        this.a = ((Boolean) s8bVar.b).booleanValue();
-        this.b = (String) s8bVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(wee weeVar, c55 c55Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(weeVar);
+            obtain.writeInt(1);
+            grf.a(c55Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
-        if (!(obj instanceof uwd)) {
-            return false;
-        }
-        uwd uwdVar = (uwd) obj;
-        return tjf.a(null, null) && this.a == uwdVar.a && tjf.a(this.b, uwdVar.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

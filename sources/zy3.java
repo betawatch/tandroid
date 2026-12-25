@@ -1,12 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class zy3 {
-    public static final /* synthetic */ int a = 0;
+import java.util.concurrent.TimeUnit;
 
-    static {
-        for (int i = 0; i < 4; i++) {
-        }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public enum zy3 {
+    b(TimeUnit.NANOSECONDS),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(TimeUnit.MICROSECONDS),
+    c(TimeUnit.MILLISECONDS),
+    d(TimeUnit.SECONDS),
+    e(TimeUnit.MINUTES),
+    f(TimeUnit.HOURS),
+    h(TimeUnit.DAYS);
+
+    public final TimeUnit a;
+
+    zy3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

@@ -1,73 +1,37 @@
 // default package
 
-import java.util.Collection;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.media.metrics.EditingSession;
+import android.media.metrics.LogSessionId;
+import android.media.metrics.MediaMetricsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class r14 {
-    public static final n16 e = n16.p(2, 1, 2);
-    public final zq9 a;
-    public final n16 b;
-    public final boolean c;
-    public final boolean d;
+public final class r14 implements AutoCloseable {
+    public EditingSession a;
+    public boolean b;
 
-    public r14(bm2 bm2Var) {
-        zq9 g = ((z06) bm2Var.b).g();
-        this.a = g;
-        boolean z = true;
-        alf.e("The sequence must contain at least one EditedMediaItem.", !g.isEmpty());
-        n16 n16Var = (n16) bm2Var.c;
-        if (n16Var.contains(-2)) {
-            if (q14.d(((q14) g.get(0)).a) && !n16Var.contains(1) && !n16Var.contains(2)) {
-                z = false;
-            }
-            alf.e("If the first item in the sequence is a Gap, then forceAudioTrack or forceVideoTrack flag must be set", z);
-        }
-        this.b = n16Var;
-        this.c = n16Var.contains(1);
-        this.d = n16Var.contains(2);
-    }
-
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            zq9 zq9Var = this.a;
-            if (i >= zq9Var.d) {
-                return false;
-            }
-            if (q14.d(((q14) zq9Var.get(i)).a)) {
-                return true;
-            }
-            i++;
+    public r14(Context context) {
+        MediaMetricsManager g = to6.g(context.getSystemService("media_metrics"));
+        if (g != null) {
+            this.a = g.createEditingSession();
         }
     }
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            JSONArray jSONArray = new JSONArray();
-            int i = 0;
-            while (true) {
-                zq9 zq9Var = this.a;
-                if (i >= zq9Var.d) {
-                    jSONObject.put("mediaItems", jSONArray);
-                    jSONObject.put("trackTypes", new JSONArray((Collection) this.b));
-                    jSONObject.put("isLooping", false);
-                    return jSONObject;
-                }
-                jSONArray.put(((q14) zq9Var.get(i)).f());
-                i++;
-            }
-        } catch (JSONException e2) {
-            j3e.h("EditedSequence", "JSON conversion failed.", e2);
-            return new JSONObject();
+    public final LogSessionId a() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            return editingSession.getSessionId();
         }
+        return null;
     }
 
-    public final String toString() {
-        return b().toString();
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        EditingSession editingSession = this.a;
+        if (editingSession != null) {
+            editingSession.close();
+            this.a = null;
+        }
     }
 }

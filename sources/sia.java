@@ -1,70 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sia extends FrameLayout {
-    private final Path a;
-    public final Paint b;
-    public final /* synthetic */ boolean c;
+public final class sia extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ ria b;
+    public final /* synthetic */ boolean[] c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ h8c e;
-    public final /* synthetic */ Integer f;
-    public final /* synthetic */ xja h;
+    public final /* synthetic */ ria e;
+    public final /* synthetic */ tia f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sia(xja xjaVar, Context context, boolean z, boolean z2, h8c h8cVar, Integer num) {
-        super(context);
-        this.h = xjaVar;
-        this.c = z;
+    public sia(tia tiaVar, boolean z, ria riaVar, boolean[] zArr, boolean z2, ria riaVar2) {
+        this.f = tiaVar;
+        this.a = z;
+        this.b = riaVar;
+        this.c = zArr;
         this.d = z2;
-        this.e = h8cVar;
-        this.f = num;
-        this.a = new Path();
-        this.b = new Paint(1);
+        this.e = riaVar2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        xja xjaVar = this.h;
-        if (!xjaVar.U0) {
-            super.dispatchDraw(canvas);
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ria riaVar;
+        tia tiaVar = this.f;
+        ff6 ff6Var = tiaVar.s;
+        boolean z = this.a;
+        float f = z ? 1.0f : 0.0f;
+        tiaVar.M = f;
+        cn.a2(tiaVar.c, tiaVar.d, f, tiaVar.e);
+        ff6Var.invalidate();
+        if (!z) {
+            tiaVar.w.setAlpha(tiaVar.M);
         }
-        if (!this.c) {
-            super.dispatchDraw(canvas);
-            return;
+        if (tiaVar.M < 0.5f && !z && (riaVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                riaVar.run();
+            }
         }
-        canvas.save();
-        boolean z = this.d;
-        Paint paint = this.b;
-        if (z) {
-            l8c.m(paint);
+        if (!z) {
+            if (this.d) {
+                tiaVar.a.b = false;
+                tiaVar.T.l0.invalidate();
+            }
+            v28.e().k(v28.m1, 4);
         }
-        paint.setColor(l8c.u0(l8c.A8, this.e));
-        paint.setAlpha((int) (getAlpha() * 255.0f));
-        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + cn.M(20.0f);
-        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
-        if (xjaVar.l()) {
-            rectF = cn.P;
-            rectF.set((width - (xjaVar.e1 * width)) + getPaddingLeft(), rl4.z(1.0f, xjaVar.f1, height, getPaddingTop()), ((width2 - width) * xjaVar.e1) + getPaddingLeft() + width, getPaddingTop() + height);
-        } else {
-            rectF = cn.P;
-            rectF.set((width - (xjaVar.e1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * xjaVar.e1) + getPaddingLeft() + width, (height * xjaVar.f1) + getPaddingTop());
+        tiaVar.O = null;
+        ff6Var.invalidate();
+        ria riaVar2 = this.e;
+        if (riaVar2 != null) {
+            riaVar2.run();
         }
-        this.a.rewind();
-        this.a.addRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
-        canvas.drawPath(this.a, paint);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 }

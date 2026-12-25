@@ -1,20 +1,19 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class hk1 extends rh6 {
-    public final /* synthetic */ int R2;
+public final class hk1 extends oia {
+    public final /* synthetic */ yk1 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hk1(al1 al1Var, Activity activity, int i, int i2, h8c h8cVar, int i3) {
-        super(i, i2, h8cVar, activity, al1Var);
-        this.R2 = i3;
+    public hk1(yk1 yk1Var, gk1 gk1Var) {
+        super(gk1Var);
+        this.e = yk1Var;
     }
 
-    @Override // rh6
-    public final int W0() {
-        return this.R2;
+    @Override // oia, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.U = null;
     }
 }

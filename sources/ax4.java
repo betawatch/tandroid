@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ax4 implements zw4 {
-    public final bx4[] a;
+public final class ax4 implements xw4 {
+    public final qw4 a;
+    public final qw4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public ax4(bx4[] bx4VarArr) {
-        this.a = bx4VarArr;
+    public ax4(qw4 qw4Var, qw4 qw4Var2, int i, int i2, String str) {
+        this.a = qw4Var;
+        this.b = qw4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

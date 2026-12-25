@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lxe extends fvc {
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class lxe extends cwd {
+    public final /* synthetic */ dj0 g;
 
-    public lxe(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lxe(dj0 dj0Var, int i, Bundle bundle) {
+        super(dj0Var, i, bundle);
+        this.g = dj0Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.b;
+    @Override // cwd
+    public final boolean a() {
+        this.g.o.a(tx2.f);
+        return true;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            ff5.o();
-            return null;
-        }
-        this.b = true;
-        return this.c;
+    @Override // cwd
+    public final void b(tx2 tx2Var) {
+        dj0 dj0Var = this.g;
+        dj0Var.o.a(tx2Var);
+        dj0Var.s(tx2Var);
     }
 }

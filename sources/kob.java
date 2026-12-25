@@ -1,13 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kob implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nob b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class kob extends AlertDialog$Builder {
-    public ArrayList c;
-    public boolean d;
-    public e e;
+    public /* synthetic */ kob(nob nobVar, byte b) {
+        this.a = b;
+        this.b = nobVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nob nobVar = this.b;
+        switch (b) {
+            case 0:
+                nobVar.u = false;
+                nobVar.w = true;
+                v28.f(nobVar.c).k(v28.G5, nobVar, Boolean.FALSE);
+                break;
+            case 1:
+                nobVar.z = false;
+                break;
+            case 2:
+                nobVar.k.clear();
+                nobVar.d(true);
+                break;
+            default:
+                v28.f(nobVar.c).k(v28.G5, nobVar);
+                break;
+        }
+    }
 }

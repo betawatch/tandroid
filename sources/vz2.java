@@ -1,34 +1,98 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vz2 implements Comparator {
+public final /* synthetic */ class vz2 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
+    public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ vz2(Object obj, Collator collator, byte b) {
+    public /* synthetic */ vz2(Object obj, long j, byte b) {
         this.a = b;
         this.c = obj;
-        this.b = collator;
+        this.b = j;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
+        long j = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                j03 j03Var = (j03) obj3;
-                return collator.compare(uwc.k(j03Var.getMessagesController().a2(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), uwc.k(j03Var.getMessagesController().a2(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                h03 h03Var = (h03) obj;
+                ArrayList arrayList = h03Var.x;
+                if (tL_error == null) {
+                    TLRPC.contacts_Contacts contacts_contacts = (TLRPC.contacts_Contacts) tLObject;
+                    int i = 0;
+                    if (j != 0 && (contacts_contacts instanceof TLRPC.TL_contacts_contactsNotModified)) {
+                        h03Var.h = true;
+                        if (!arrayList.isEmpty() && h03Var.r) {
+                            h03Var.c(arrayList, null, null, null);
+                            arrayList.clear();
+                        }
+                        h03Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
+                        h03Var.getUserConfig().u(false);
+                        cn.g3(new mz2(h03Var, (byte) 7));
+                        if (e41.a) {
+                            rk4.b("load contacts don't change");
+                            break;
+                        }
+                    } else {
+                        h03Var.getUserConfig().h = contacts_contacts.saved_count;
+                        h03Var.getUserConfig().u(false);
+                        cn.g3(new xz2(h03Var, contacts_contacts.users, i, contacts_contacts.contacts, (byte) 0));
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                bq6 bq6Var = (bq6) obj;
+                if (tLObject != null) {
+                    cn.g3(new dp6((Object) bq6Var, (Object) tLObject, this.b, (byte) 0));
+                    break;
+                }
+                break;
+            case 2:
+                pq6 pq6Var = (pq6) obj;
+                if (tL_error == null) {
+                    cn.g3(new gj2(pq6Var, this.b, tLObject, (byte) 1));
+                    break;
+                }
+                break;
+            case 3:
+                cn.g3(new dp6(obj, (Object) tLObject, this.b, (byte) 29));
+                break;
+            case 4:
+                bfa bfaVar = (bfa) obj;
+                if (j != 0) {
+                    bfaVar.getMessagesStorage().u1(j);
+                    break;
+                }
+                break;
+            case 5:
+                epa epaVar = (epa) obj;
+                if (tL_error == null) {
+                    epaVar.getMessagesController().e4((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    epaVar.getMessagesStorage().u1(j);
+                    break;
+                }
+                break;
+            case 6:
+                cn.g3(new wxa((uob) obj, this.b, tLObject, (byte) 5));
+                break;
             default:
-                mv6 mv6Var = (mv6) obj3;
-                return collator.compare(uwc.k((TLRPC.User) mv6Var.f(((TLRPC.TL_contact) obj).user_id), true), uwc.k((TLRPC.User) mv6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                gic gicVar = (gic) obj;
+                gicVar.getClass();
+                cn.g3(new wxa(gicVar, this.b, tLObject, (byte) 12));
+                break;
         }
     }
 }

@@ -1,62 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pv2 implements ne9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class pv2 extends Drawable {
+    public final Drawable a;
+    public final Drawable b;
+    public int d;
+    public int e;
+    public final ArrayList c = new ArrayList();
+    public boolean f = false;
+    public final io g = new io(new dd2(this, 16), 420, k93.h);
+    public int h = v28.d4;
 
-    public /* synthetic */ pv2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public pv2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
     }
 
-    @Override // ne9
-    public final Object get() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                yu2 yu2Var = (yu2) obj;
-                return yu2Var.f.w(new rq2(yu2Var, (qv2) obj2));
-            case 1:
-                return new fs5((Context) obj2, (String) obj);
-            default:
-                hr4 hr4Var = (hr4) obj2;
-                Context context = (Context) obj;
-                String d = hr4Var.d();
-                vb3 vb3Var = new vb3();
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 24) {
-                    context = i >= 24 ? gk0.d(context) : null;
-                }
-                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
-                boolean z = true;
-                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
-                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
-                } else {
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
-                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
-                }
-                vb3Var.a = z;
-                return vb3Var;
+    public final void a(int i, int i2) {
+        this.d = i;
+        this.e = i2;
+    }
+
+    public final void b(boolean z) {
+        if (this.f == z) {
+            return;
         }
+        this.f = z;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).invalidate();
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float e = this.g.e(this.f);
+        int i = this.h;
+        Drawable drawable = this.a;
+        drawable.setAlpha(i);
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
+        if (e > 0.0f) {
+            Drawable drawable2 = this.b;
+            drawable2.setAlpha((int) (this.h * e));
+            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
+            float V1 = cn.V1(0.5f, 1.0f, e);
+            canvas.save();
+            canvas.scale(V1, V1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
+            drawable2.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

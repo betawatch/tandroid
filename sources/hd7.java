@@ -1,34 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hd7 implements ny2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lr b;
-    public final /* synthetic */ rn6 c;
-    public final /* synthetic */ w67 d;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-    public /* synthetic */ hd7(lr lrVar, rn6 rn6Var, w67 w67Var, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hd7 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ VideoTrack d;
+
+    public /* synthetic */ hd7(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
         this.a = b;
-        this.b = lrVar;
-        this.c = rn6Var;
-        this.d = w67Var;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
-    @Override // ny2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        w67 w67Var = this.d;
-        rn6 rn6Var = this.c;
-        lr lrVar = this.b;
-        jd7 jd7Var = (jd7) obj;
-        switch (b) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
             case 0:
-                jd7Var.v(lrVar.b, (fd7) lrVar.c, rn6Var, w67Var);
-                break;
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
             default:
-                jd7Var.t(lrVar.b, (fd7) lrVar.c, rn6Var, w67Var);
-                break;
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
     }
 }

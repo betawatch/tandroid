@@ -1,19 +1,20 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class fe4 {
-    public final ArrayList a;
-    public final k3b b;
-    public final int c;
-    public final long d;
+    public boolean a;
+    public nv8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public fe4(ArrayList arrayList, k3b k3bVar, int i, long j) {
-        this.a = arrayList;
-        this.b = k3bVar;
-        this.c = i;
-        this.d = j;
+    public fe4(nv8 nv8Var) {
+        this.b = nv8Var;
+    }
+
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

@@ -1,46 +1,19 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fff extends luf {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
+public final class fff implements k68 {
+    public static final fff a = new fff();
 
-    public fff(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
     }
 
-    @Override // luf
-    public final void a(lsf lsfVar, lsf lsfVar2) {
-        this.b.lazySet(lsfVar, lsfVar2);
-    }
-
-    @Override // luf
-    public final void b(lsf lsfVar, Thread thread) {
-        this.a.lazySet(lsfVar, thread);
-    }
-
-    @Override // luf
-    public final boolean c(mxf mxfVar, u4f u4fVar, u4f u4fVar2) {
-        return ywf.a(this.d, mxfVar, u4fVar, u4fVar2);
-    }
-
-    @Override // luf
-    public final boolean d(mxf mxfVar, Object obj, Object obj2) {
-        return ywf.a(this.e, mxfVar, obj, obj2);
-    }
-
-    @Override // luf
-    public final boolean e(mxf mxfVar, lsf lsfVar, lsf lsfVar2) {
-        return ywf.a(this.c, mxfVar, lsfVar, lsfVar2);
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

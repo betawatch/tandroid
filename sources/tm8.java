@@ -1,67 +1,55 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class tm8 implements Runnable {
+public final /* synthetic */ class tm8 implements cxc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lwb b;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ cxc d;
 
-    public /* synthetic */ tm8(lwb lwbVar, byte b) {
+    public /* synthetic */ tm8(String[] strArr, Activity activity, cxc cxcVar, byte b) {
         this.a = b;
-        this.b = lwbVar;
+        this.b = strArr;
+        this.c = activity;
+        this.d = cxcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cxc
+    public final void a(Object obj) {
         byte b = this.a;
-        byte b2 = 0;
-        lwb lwbVar = this.b;
+        boolean z = false;
+        cxc cxcVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
         switch (b) {
             case 0:
-                lwbVar.U();
-                break;
-            case 1:
-                lwbVar.g0 = true;
-                lwbVar.k(true);
-                break;
-            case 2:
-                if (lwbVar.J != null) {
-                    awb awbVar = lwbVar.w;
-                    if (awbVar != null) {
-                        dv5.c = true;
-                        awbVar.setLayerType(2, null);
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
                     }
-                    lwbVar.J.addListener(new uvb(lwbVar, b2));
-                    lwbVar.J.setDuration(320L);
-                    lwbVar.J.setInterpolator(m93.h);
-                    lwbVar.J.start();
-                    break;
                 }
-                break;
-            case 3:
-                lwbVar.z0 = null;
-                lwbVar.U();
-                break;
-            case 4:
-                lwbVar.P(true);
-                break;
-            case 5:
-                lwbVar.W();
-                iwb iwbVar = lwbVar.w0;
-                ImageReceiver imageReceiver = iwbVar.b;
-                if (imageReceiver != null) {
-                    imageReceiver.u0(false, true);
-                }
-                ImageReceiver imageReceiver2 = iwbVar.c;
-                if (imageReceiver2 != null) {
-                    imageReceiver2.u0(false, true);
-                    break;
-                }
+                cxcVar.a(Boolean.valueOf(z));
                 break;
             default:
-                lwbVar.i();
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length2) {
+                        z = true;
+                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                        i2++;
+                    }
+                }
+                cxcVar.a(Boolean.valueOf(z));
                 break;
         }
     }

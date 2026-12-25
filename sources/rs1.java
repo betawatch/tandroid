@@ -1,68 +1,83 @@
 // default package
 
-import android.os.Bundle;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class rs1 implements View.OnClickListener {
-    public final /* synthetic */ oj7 a;
-    public final /* synthetic */ uo9 b;
-    public final /* synthetic */ LinearLayout c;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ yx1 f;
+public final class rs1 implements ln9 {
+    public final /* synthetic */ wx1 a;
 
-    public rs1(yx1 yx1Var, oj7 oj7Var, uo9 uo9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = yx1Var;
-        this.a = oj7Var;
-        this.b = uo9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    public rs1(wx1 wx1Var) {
+        this.a = wx1Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        oj7 oj7Var = this.a;
-        ArrayList arrayList = oj7Var.b;
-        ArrayList arrayList2 = oj7Var.c;
-        yx1 yx1Var = this.f;
-        if (yx1Var.o9 == null || arrayList2.isEmpty()) {
-            return;
-        }
-        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject != null) {
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof TLRPC.User) {
-                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-                } else if (tLObject instanceof TLRPC.Chat) {
-                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
+    @Override // ln9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean f(float f, float f2, int i, View view) {
+        boolean z;
+        boolean z2;
+        a aVar;
+        View view2;
+        boolean z3;
+        wx1 wx1Var = this.a;
+        kw1 kw1Var = wx1Var.C9;
+        if ((kw1Var == null || !kw1Var.z) && !wx1Var.G7()) {
+            z = ((e) wx1Var).inPreviewMode;
+            if (!z && !wx1Var.xb) {
+                wx1Var.V4 = true;
+                if (view instanceof do1) {
+                    do1 do1Var = (do1) view;
+                    qh7 messageObject = do1Var.getMessageObject();
+                    if (messageObject != null) {
+                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && do1Var.getMessageObject().D != 21 && !do1Var.getMessageObject().j5() && do1Var.getMessageObject().D != 30) {
+                            z2 = false;
+                            aVar = ((e) wx1Var).actionBar;
+                            if (!aVar.E() || (wx1Var.j8() && !z2)) {
+                                view2 = view;
+                                wx1Var.Za(view2, f, f2, view2 instanceof dg2 ? !((dg2) view2).N2(f) : false);
+                                z3 = true;
+                            } else {
+                                z3 = wx1Var.e6(view, false, true, f, f2, true, true, false);
+                                view2 = view;
+                            }
+                            if (view2 instanceof dg2) {
+                                dg2 dg2Var = (dg2) view2;
+                                if (dg2Var.getMessageObject() != null && dg2Var.getMessageObject().D != 27) {
+                                    wx1Var.Sc(i);
+                                    return true;
+                                }
+                            }
+                            return z3;
+                        }
+                    }
                 }
-                yx1Var.presentFragment(new ProfileActivity(bundle, null));
-                yx1Var.S5(true);
-                return;
+                z2 = true;
+                aVar = ((e) wx1Var).actionBar;
+                if (aVar.E()) {
+                }
+                view2 = view;
+                wx1Var.Za(view2, f, f2, view2 instanceof dg2 ? !((dg2) view2).N2(f) : false);
+                z3 = true;
+                if (view2 instanceof dg2) {
+                }
+                return z3;
             }
-            return;
         }
-        if (yxa.Y0 > 0 && yx1Var.q1.getKeyboardHeight() < cn.M(20.0f)) {
-            w51 t = new d61(p41.a(yx1Var.getParentActivity()), yx1Var.Ma).t(cn.W2(xo6.M0(2131748124, null)), null);
-            yx1Var.G1 = t;
-            t.j = 4000;
-            t.j();
-            yxa.Q(yxa.Y0 - 1);
-        }
-        uo9 uo9Var = this.b;
-        uo9Var.requestLayout();
-        this.c.requestLayout();
-        uo9Var.getAdapter().f();
-        this.d.getSwipeBack().e(this.e[0]);
+        return false;
+    }
+
+    @Override // ln9
+    public final void e() {
+    }
+
+    @Override // ln9
+    public final void j(float f) {
     }
 }

@@ -1,52 +1,63 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class y95 implements cb5, la5 {
-    public final int a;
-    public final /* synthetic */ z95 b;
+public abstract class y95 extends Drawable {
+    public final Rect a = new Rect();
+    public za5 b = ia5.f();
+    public int c = v28.d4;
+    public float d;
+    public float e;
 
-    public y95(z95 z95Var, int i) {
-        this.b = z95Var;
-        this.a = i;
+    public abstract void a();
+
+    public void b(Rect rect) {
+        rect.set(getBounds());
     }
 
-    @Override // la5
-    public final int a() {
-        boolean e = rl4.e(this.a);
-        z95 z95Var = this.b;
-        return e ? z95Var.s : z95Var.q;
+    public int c() {
+        return 0;
     }
 
-    @Override // la5
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        this.b.b(this.a, canvas, rectF, i, f, f2);
+    public int d() {
+        return 0;
     }
 
-    @Override // la5
-    public final int e() {
-        boolean e = rl4.e(this.a);
-        z95 z95Var = this.b;
-        return e ? z95Var.n : z95Var.m;
+    public abstract boolean e();
+
+    public abstract void f(int i);
+
+    public abstract void g(za5 za5Var);
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c;
     }
 
-    @Override // la5
-    public final int g() {
-        boolean e = rl4.e(this.a);
-        z95 z95Var = this.b;
-        return e ? z95Var.r : z95Var.p;
+    public final void i(float f, float f2) {
+        if (this.d == f && this.e == f2) {
+            return;
+        }
+        this.d = f;
+        this.e = f2;
+        h();
     }
 
-    @Override // cb5
-    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
-        this.b.c(f, f2, f3, f4, this.a, canvas);
+    public abstract boolean j();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            f(i);
+        }
     }
 
-    @Override // la5
-    public final boolean i() {
-        return true;
+    public abstract void updateColors();
+
+    public void h() {
     }
 }

@@ -1,62 +1,58 @@
 // default package
 
-import android.content.DialogInterface;
+import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tlgen.TLMethod_payments_getConnectedStarRefBots;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cw0 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class cw0 {
+    public final int a;
+    public final long b;
+    public int c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
+    public long f;
+    public boolean g;
+    public boolean h;
+    public int i;
 
-    public /* synthetic */ cw0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public cw0(int i, long j) {
+        this.g = false;
+        this.h = false;
+        this.a = i;
+        this.b = j;
+        if (System.currentTimeMillis() - this.f > 900000) {
+            this.c = 0;
+            this.h = false;
+            this.d = false;
+            if (this.i != 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(this.i, true);
+                this.i = 0;
+            }
+            this.g = false;
+            a();
+        }
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                ConnectionsManager.getInstance(((gw0) obj).a).cancelRequest(i, true);
-                break;
-            case 1:
-                ((ai1) obj).o0(i);
-                break;
-            case 2:
-                ((ix1) obj).a.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 3:
-                float f = ChatActivityEnterView.s9;
-                ((ChatActivityEnterView) obj).H3.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 4:
-                jd2 jd2Var = (jd2) obj;
-                jd2Var.S0 = false;
-                jd2Var.b = null;
-                jd2Var.getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 5:
-                ConnectionsManager.getInstance(((p84) ((m84) obj).c.b).J.g1).cancelRequest(i, true);
-                break;
-            case 6:
-                ConnectionsManager.getInstance(((yl5) obj).m1.a).cancelRequest(i, true);
-                break;
-            case 7:
-                ((eq6) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            case 8:
-                ((bga) obj).getConnectionsManager().cancelRequest(i, true);
-                break;
-            default:
-                ((qbc) obj).k0(i);
-                break;
+    public final void a() {
+        if (this.g || this.h || this.d) {
+            return;
         }
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        TLMethod_payments_getConnectedStarRefBots tLMethod_payments_getConnectedStarRefBots = new TLMethod_payments_getConnectedStarRefBots();
+        int i = this.a;
+        tLMethod_payments_getConnectedStarRefBots.peer = cq7.w1(i).n1(this.b);
+        tLMethod_payments_getConnectedStarRefBots.limit = 20;
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) y50.g(1, arrayList);
+            tLMethod_payments_getConnectedStarRefBots.flags |= 4;
+            tLMethod_payments_getConnectedStarRefBots.offset_date = connectedbotstarref.date;
+            tLMethod_payments_getConnectedStarRefBots.offset_link = connectedbotstarref.url;
+        }
+        this.i = ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getConnectedStarRefBots, new ug(this, (byte) 6));
     }
 }

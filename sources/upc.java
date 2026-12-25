@@ -1,27 +1,28 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class upc implements hc6, gc6 {
-    public final /* synthetic */ hqc a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ fqc c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class upc implements gnb {
+    public final /* synthetic */ aqc a;
 
-    public /* synthetic */ upc(hqc hqcVar, TL_stories.StoryItem storyItem, fqc fqcVar) {
-        this.a = hqcVar;
-        this.b = storyItem;
-        this.c = fqcVar;
+    public upc(aqc aqcVar) {
+        this.a = aqcVar;
     }
 
-    @Override // hc6
-    public final void a(String str) {
-        cn.g3(new bbb(this.a, this.b, str, this.c, (byte) 20));
+    @Override // gnb
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    @Override // gc6
-    public final void j(Exception exc) {
-        cn.g3(new fpb((Object) this.a, (Object) this.b, (Object) this.c, (byte) 21));
+    @Override // gnb
+    public final boolean d() {
+        return this.a.b.c();
+    }
+
+    @Override // gnb
+    public final void e(TLRPC.Document document, String str, Object obj, mh7 mh7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

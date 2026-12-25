@@ -1,24 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vv4 extends y13 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ ct4 c;
-    public sv4 d;
+public final class vv4 implements hv4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fp9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vv4(ct4 ct4Var, x13 x13Var) {
-        super(x13Var);
-        this.c = ct4Var;
+    public /* synthetic */ vv4(fp9 fp9Var, byte b) {
+        this.a = b;
+        this.b = fp9Var;
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.e(null, this);
+    @Override // hv4
+    public final Object c(Object obj, v13 v13Var) {
+        byte b = this.a;
+        fp9 fp9Var = this.b;
+        switch (b) {
+            case 0:
+                fp9Var.a = obj;
+                throw new i1(this);
+            default:
+                fp9Var.a = obj;
+                throw new i1(this);
+        }
     }
 }

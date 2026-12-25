@@ -2,10 +2,10 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class TemplateInfo {
-    private final Class<? extends s4c> mTemplateClass;
+    private final Class<? extends m3c> mTemplateClass;
     private final String mTemplateId;
 
     private TemplateInfo() {
@@ -24,8 +24,8 @@ public final class TemplateInfo {
         return Objects.equals(this.mTemplateClass, templateInfo.mTemplateClass) && Objects.equals(this.mTemplateId, templateInfo.mTemplateId);
     }
 
-    public Class<? extends s4c> getTemplateClass() {
-        Class<? extends s4c> cls = this.mTemplateClass;
+    public Class<? extends m3c> getTemplateClass() {
+        Class<? extends m3c> cls = this.mTemplateClass;
         Objects.requireNonNull(cls);
         return cls;
     }
@@ -40,7 +40,7 @@ public final class TemplateInfo {
         return Objects.hash(this.mTemplateClass, this.mTemplateId);
     }
 
-    public TemplateInfo(Class<? extends s4c> cls, String str) {
+    public TemplateInfo(Class<? extends m3c> cls, String str) {
         this.mTemplateClass = cls;
         this.mTemplateId = str;
     }

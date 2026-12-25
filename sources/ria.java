@@ -1,55 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.view.View;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ria extends AnimatorListenerAdapter {
+public final /* synthetic */ class ria implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ xja c;
+    public final /* synthetic */ tia b;
+    public final /* synthetic */ Integer c;
 
-    public /* synthetic */ ria(xja xjaVar, boolean z, byte b) {
+    public /* synthetic */ ria(tia tiaVar, Integer num, byte b) {
         this.a = b;
-        this.c = xjaVar;
-        this.b = z;
+        this.b = tiaVar;
+        this.c = num;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ArrayList arrayList;
-        ArrayList arrayList2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = this.b;
-        xja xjaVar = this.c;
+        tia tiaVar = this.b;
         switch (b) {
             case 0:
-                xjaVar.m0.setVisibility(z ? 0 : 8);
-                xjaVar.l0.setVisibility(z ? 8 : 0);
-                xjaVar.J1 = null;
-                if (!z && (arrayList2 = xjaVar.F1) != null) {
-                    arrayList2.clear();
-                    ArrayList arrayList3 = xjaVar.I1;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    xjaVar.u0.E(false);
-                }
-                if (!z && (arrayList = xjaVar.G1) != null) {
-                    arrayList.clear();
-                    break;
-                }
+                tiaVar.d(this.c);
                 break;
             default:
-                FrameLayout frameLayout = xjaVar.n0;
-                if (z && xjaVar.m0.getVisibility() == 0) {
-                    r1 = 0;
+                Integer num = this.c;
+                if (num != null) {
+                    try {
+                        tiaVar.T.performHapticFeedback(0, 1);
+                    } catch (Exception unused) {
+                    }
+                    mha mhaVar = (mha) tiaVar;
+                    xia xiaVar = mhaVar.W.e;
+                    List list = xia.e2;
+                    xiaVar.j();
+                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                    View view = mhaVar.U;
+                    long j = ((gia) view).e.documentId;
+                    tL_emojiStatus.document_id = j;
+                    xiaVar.n(view, Long.valueOf(j), ((gia) mhaVar.U).e.document, mhaVar.V, num);
+                    if (mhaVar.V == null) {
+                        i57.e0(xiaVar.c0).G1(tL_emojiStatus);
+                        break;
+                    }
                 }
-                frameLayout.setVisibility(r1);
-                xjaVar.M1 = null;
                 break;
         }
     }

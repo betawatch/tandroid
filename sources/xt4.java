@@ -1,42 +1,28 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class xt4 {
-    public final hv4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final tp f;
 
-    public xt4(hv4 hv4Var) {
-        this.a = hv4Var;
+    public xt4(String str, float f, float f2, tp tpVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = tpVar;
     }
 
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            hv4 hv4Var = this.a;
-            if (z || this.c || this.d || !this.e) {
-                fv4 fv4Var = hv4Var.b;
-                if (fv4Var.e()) {
-                    fv4Var.G = true;
-                    fv4Var.x.start();
-                    fv4Var.D.setEmpty();
-                    return;
-                }
-                return;
-            }
-            View view = hv4Var.a;
-            uu4 uu4Var = hv4Var.l;
-            view.removeOnLayoutChangeListener(uu4Var);
-            hv4Var.a.addOnLayoutChangeListener(uu4Var);
-            hv4Var.c();
-            this.g = System.currentTimeMillis();
-        }
+    public xt4(String str) {
+        this.a = str;
+    }
+
+    public xt4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

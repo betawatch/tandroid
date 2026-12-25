@@ -1,33 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qea extends k7f {
-    public final /* synthetic */ uea a;
+public final class qea extends lo9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zp0 b;
 
-    public qea(uea ueaVar) {
-        this.a = ueaVar;
+    public /* synthetic */ qea(zp0 zp0Var, byte b) {
+        this.a = b;
+        this.b = zp0Var;
     }
 
-    @Override // k7f
-    public final boolean a(int i, int i2) {
-        uea ueaVar = this.a;
-        return ((rea) ueaVar.n.get(i)).equals(ueaVar.r.get(i2));
-    }
-
-    @Override // k7f
-    public final boolean b(int i, int i2) {
-        uea ueaVar = this.a;
-        return ((rea) ueaVar.n.get(i)).a.h == ((rea) ueaVar.r.get(i2)).a.h;
-    }
-
-    @Override // k7f
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override // k7f
-    public final int d() {
-        return this.a.n.size();
+    @Override // lo9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        zp0 zp0Var = this.b;
+        switch (b) {
+            case 0:
+                ((lp3) zp0Var.c).T();
+                break;
+            default:
+                ((lp3) zp0Var.c).T();
+                break;
+        }
     }
 }

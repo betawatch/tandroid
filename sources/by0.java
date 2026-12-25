@@ -1,41 +1,35 @@
 // default package
 
-import android.content.DialogInterface;
-import android.webkit.JsResult;
+import android.view.KeyEvent;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class by0 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ JsResult c;
+public final class by0 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ JsPromptResult b;
+    public final /* synthetic */ r04 c;
+    public final /* synthetic */ ef d;
 
-    public /* synthetic */ by0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+    public by0(boolean[] zArr, JsPromptResult jsPromptResult, r04 r04Var, ef efVar) {
+        this.a = zArr;
+        this.b = jsPromptResult;
+        this.c = r04Var;
+        this.d = efVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        boolean[] zArr = this.a;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            this.b.confirm(this.c.getText().toString());
+            this.d.dismiss();
+        }
+        return true;
     }
 }

@@ -1,57 +1,37 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class e46 implements Iterable {
-    public static final e46 d = new e46(1, 0, 1);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class e46 {
     public final int a;
     public final int b;
-    public final int c;
 
-    public e46(int i, int i2, int i3) {
-        if (i3 == 0) {
-            wo6.j("Step must be non-zero.");
-            throw null;
-        }
-        if (i3 == Integer.MIN_VALUE) {
-            wo6.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
+    public e46(int i, int i2) {
         this.a = i;
-        this.b = klf.a(i, i2, i3);
-        this.c = i3;
+        this.b = i2;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof e46)) {
-            return false;
-        }
-        if (isEmpty() && ((e46) obj).isEmpty()) {
+        if (this == obj) {
             return true;
         }
-        e46 e46Var = (e46) obj;
-        return this.a == e46Var.a && this.b == e46Var.b;
+        if (obj != null && e46.class == obj.getClass()) {
+            e46 e46Var = (e46) obj;
+            if (this.a == e46Var.a && this.b == e46Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
         return (this.a * 31) + this.b;
     }
 
-    public final boolean isEmpty() {
-        return this.a > this.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new d46(this.a, this.b, this.c);
-    }
-
     public final String toString() {
-        return this.a + ".." + this.b;
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return bxb.j(sb, this.b, ")");
     }
 }

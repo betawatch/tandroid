@@ -1,30 +1,14 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class a89 extends di2 {
-    public final /* synthetic */ boolean[] g1;
-    public final /* synthetic */ TLRPC.User h1;
-    public final /* synthetic */ ProfileActivity i1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a89(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = profileActivity;
-        this.g1 = zArr;
-        this.h1 = user;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            ProfileActivity profileActivity = this.i1;
-            if (d61.a(profileActivity)) {
-                d61.C(this.h1.first_name, profileActivity).j();
-            }
-        }
+public final class a89 extends g4c {
+    @Override // g4c
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.o7;
+        return i;
     }
 }

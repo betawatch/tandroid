@@ -1,160 +1,173 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.Build;
-import android.telephony.TelephonyManager;
-import android.util.SparseArray;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.TimeZone;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xg1 implements kqc {
-    public final ei3 a;
-    public final ConnectivityManager b;
-    public final Context c;
-    public final URL d;
-    public final fo2 e;
-    public final fo2 f;
+public final class xg1 {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final StringBuilder c;
+    public int d;
+    public int e;
+    public int f;
+    public byte g;
+    public byte h;
 
-    public xg1(Context context, fo2 fo2Var, fo2 fo2Var2) {
-        w96 w96Var = new w96();
-        b80 b80Var = b80.a;
-        w96Var.c(wj0.class, b80Var);
-        w96Var.c(sa0.class, b80Var);
-        i80 i80Var = i80.a;
-        w96Var.c(or6.class, i80Var);
-        w96Var.c(xc0.class, i80Var);
-        c80 c80Var = c80.a;
-        w96Var.c(xn2.class, c80Var);
-        w96Var.c(ta0.class, c80Var);
-        a80 a80Var = a80.a;
-        w96Var.c(xl.class, a80Var);
-        w96Var.c(qa0.class, a80Var);
-        h80 h80Var = h80.a;
-        w96Var.c(lr6.class, h80Var);
-        w96Var.c(wc0.class, h80Var);
-        d80 d80Var = d80.a;
-        w96Var.c(uu2.class, d80Var);
-        w96Var.c(ua0.class, d80Var);
-        g80 g80Var = g80.a;
-        w96Var.c(pf4.class, g80Var);
-        w96Var.c(pc0.class, g80Var);
-        f80 f80Var = f80.a;
-        w96Var.c(of4.class, f80Var);
-        w96Var.c(oc0.class, f80Var);
-        j80 j80Var = j80.a;
-        w96Var.c(lz7.class, j80Var);
-        w96Var.c(zc0.class, j80Var);
-        e80 e80Var = e80.a;
-        w96Var.c(oe4.class, e80Var);
-        w96Var.c(nc0.class, e80Var);
-        w96Var.d = true;
-        this.a = new ei3(w96Var);
-        this.c = context;
-        this.b = (ConnectivityManager) context.getSystemService("connectivity");
-        this.d = b(t81.c);
-        this.e = fo2Var2;
-        this.f = fo2Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xg1(int i, int i2) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        StringBuilder sb = new StringBuilder();
+        this.c = sb;
+        this.g = i;
+        arrayList.clear();
+        arrayList2.clear();
+        sb.setLength(0);
+        this.d = 15;
+        this.e = 0;
+        this.f = 0;
+        this.h = i2;
     }
 
-    public static URL b(String str) {
-        try {
-            return new URL(str);
-        } catch (MalformedURLException e) {
-            throw new IllegalArgumentException(y50.i("Invalid url: ", str), e);
+    public final void a(char c) {
+        StringBuilder sb = this.c;
+        if (sb.length() < 32) {
+            sb.append(c);
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a8, code lost:
-    
-        if (((jz7) jz7.a.get(r0)) != null) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x010f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final lc0 a(lc0 lc0Var) {
-        int type;
-        int subtype;
-        HashMap hashMap;
-        NetworkInfo activeNetworkInfo = this.b.getActiveNetworkInfo();
-        kc0 c = lc0Var.c();
-        int i = Build.VERSION.SDK_INT;
-        HashMap hashMap2 = (HashMap) c.h;
-        if (hashMap2 == null) {
-            w5c.h("Property \"autoMetadata\" has not been set");
+    public final void b() {
+        StringBuilder sb = this.c;
+        int length = sb.length();
+        if (length > 0) {
+            sb.delete(length - 1, length);
+            ArrayList arrayList = this.a;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                wg1 wg1Var = (wg1) arrayList.get(size);
+                int i = wg1Var.c;
+                if (i != length) {
+                    return;
+                }
+                wg1Var.c = i - 1;
+            }
+        }
+    }
+
+    public final m93 c(int i) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
+            spannableStringBuilder.append('\n');
+            i2++;
+        }
+        spannableStringBuilder.append((CharSequence) d());
+        if (spannableStringBuilder.length() == 0) {
             return null;
         }
-        hashMap2.put("sdk-version", String.valueOf(i));
-        c.a("model", Build.MODEL);
-        c.a("hardware", Build.HARDWARE);
-        c.a("device", Build.DEVICE);
-        c.a("product", Build.PRODUCT);
-        c.a("os-uild", Build.ID);
-        c.a("manufacturer", Build.MANUFACTURER);
-        c.a("fingerprint", Build.FINGERPRINT);
-        Calendar.getInstance();
-        long offset = TimeZone.getDefault().getOffset(Calendar.getInstance().getTimeInMillis()) / 1000;
-        HashMap hashMap3 = (HashMap) c.h;
-        if (hashMap3 == null) {
-            w5c.h("Property \"autoMetadata\" has not been set");
-            return null;
+        int i3 = this.e + this.f;
+        int length = (32 - i3) - spannableStringBuilder.length();
+        int i4 = i3 - length;
+        int i5 = i;
+        if (i5 == Integer.MIN_VALUE) {
+            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
         }
-        hashMap3.put("tz-offset", String.valueOf(offset));
+        float B = i5 != 1 ? i5 != 2 ? y50.B(i3, 32.0f, 0.8f, 0.1f) : y50.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
+        int i6 = this.d;
+        if (i6 > 7) {
+            i6 -= 17;
+        } else if (this.g == 1) {
+            i6 -= this.h - 1;
+        }
+        return new m93(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+    }
+
+    public final SpannableString d() {
+        int i;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
+        int length = spannableStringBuilder.length();
         int i2 = -1;
-        if (activeNetworkInfo == null) {
-            SparseArray sparseArray = kz7.a;
-            type = -1;
-        } else {
-            type = activeNetworkInfo.getType();
-        }
-        HashMap hashMap4 = (HashMap) c.h;
-        if (hashMap4 == null) {
-            w5c.h("Property \"autoMetadata\" has not been set");
-            return null;
-        }
-        hashMap4.put("net-type", String.valueOf(type));
-        if (activeNetworkInfo != null) {
-            subtype = activeNetworkInfo.getSubtype();
-            if (subtype == -1) {
-                SparseArray sparseArray2 = jz7.a;
-                subtype = 100;
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        int i6 = 0;
+        int i7 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i6 >= arrayList.size()) {
+                break;
             }
-            hashMap = (HashMap) c.h;
-            if (hashMap != null) {
-                w5c.h("Property \"autoMetadata\" has not been set");
-                return null;
+            wg1 wg1Var = (wg1) arrayList.get(i6);
+            boolean z2 = wg1Var.b;
+            int i8 = wg1Var.a;
+            if (i8 != 8) {
+                if (i8 == 7) {
+                    z = true;
+                } else {
+                    i5 = yg1.B[i8];
+                    z = false;
+                }
             }
-            hashMap.put("mobile-subtype", String.valueOf(subtype));
-            c.a("country", Locale.getDefault().getCountry());
-            c.a("locale", Locale.getDefault().getLanguage());
-            Context context = this.c;
-            String simOperator = ((TelephonyManager) context.getSystemService("phone")).getSimOperator();
-            if (simOperator == null) {
-                simOperator = "";
+            int i9 = wg1Var.c;
+            i6++;
+            if (i9 != (i6 < arrayList.size() ? ((wg1) arrayList.get(i6)).c : length)) {
+                if (i2 == -1) {
+                    i = 33;
+                    if (z2) {
+                        i2 = i9;
+                    }
+                } else if (z2) {
+                    i = 33;
+                } else {
+                    i = 33;
+                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
+                    i2 = -1;
+                }
+                if (i3 != -1) {
+                    if (!z) {
+                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
+                        i3 = -1;
+                    }
+                } else if (z) {
+                    i3 = i9;
+                }
+                if (i5 != i4) {
+                    if (i4 != -1) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
+                    }
+                    i4 = i5;
+                    i7 = i9;
+                }
             }
-            c.a("mcc_mnc", simOperator);
-            try {
-                i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-            } catch (PackageManager.NameNotFoundException e) {
-                dhf.b("CctTransportBackend", "Unable to find version code for package", e);
-            }
-            c.a("application_build", Integer.toString(i2));
-            return c.b();
         }
-        SparseArray sparseArray3 = jz7.a;
-        subtype = 0;
-        hashMap = (HashMap) c.h;
-        if (hashMap != null) {
+        if (i2 != -1 && i2 != length) {
+            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
         }
+        if (i3 != -1 && i3 != length) {
+            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
+        }
+        if (i7 != length && i4 != -1) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
+        }
+        return new SpannableString(spannableStringBuilder);
+    }
+
+    public final boolean e() {
+        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
     }
 }

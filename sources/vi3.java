@@ -1,29 +1,23 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.lang.reflect.InvocationTargetException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vi3 extends mof {
-    public final Object a = new Object();
-    public final ExecutorService b = Executors.newFixedThreadPool(4, new ui3());
-    public volatile Handler c;
+public final class vi3 extends zq {
+    public final /* synthetic */ byte c;
 
-    public static Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return hq.c(looper);
+    @Override // zq
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
         }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
-            return new Handler(looper);
-        } catch (InvocationTargetException unused2) {
-            return new Handler(looper);
-        }
+    }
+
+    @Override // zq
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
     }
 }

@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class igf implements y68 {
-    public static final igf a = new igf();
-
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+public abstract class igf {
+    public static float a(float f, float f2, float f3) {
+        return f < f2 ? f2 : f > f3 ? f3 : f;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static int b(int i, int i2, int i3) {
+        return i < i2 ? i2 : i > i3 ? i3 : i;
     }
 }

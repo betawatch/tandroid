@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class c00 {
     public final Drawable a;
@@ -61,9 +61,9 @@ public final class c00 {
 
     public final void b(Canvas canvas, p00 p00Var, int i, int i2) {
         Drawable drawable = this.a;
-        drawable.setAlpha(j38.d4);
+        drawable.setAlpha(v28.d4);
         int i3 = this.b;
-        drawable.setBounds(0, i2 - i3, i, dg9.w(45.0f, p00Var.e, i3));
+        drawable.setBounds(0, i2 - i3, i, hd9.v(45.0f, p00Var.e, i3));
         drawable.draw(canvas);
         if (p00Var.v < 1.0f) {
             int i4 = p00Var.w;

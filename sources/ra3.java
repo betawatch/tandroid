@@ -1,80 +1,95 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ra3 extends Binder implements IInterface {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
+public final class ra3 extends ta3 {
+    public static final ra3 c = new ra3("", 0);
+    public static final ra3 d = new ra3("", 1);
+    public final /* synthetic */ byte b;
 
-    public ra3(o7g o7gVar) {
-        attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
-        this.b = new Handler(Looper.getMainLooper());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ra3(Comparable comparable, byte b) {
+        super(comparable);
+        this.b = b;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        byte b = 4;
-        switch (this.a) {
+    @Override // ta3
+    /* renamed from: a */
+    public final int compareTo(ta3 ta3Var) {
+        switch (this.b) {
             case 0:
-                Handler handler = (Handler) this.b;
-                if (i == 2) {
-                    parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                    handler.post(new rx(this, parcel.readInt(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null));
-                    parcel2.writeNoException();
-                    break;
-                } else {
-                    byte b2 = 3;
-                    if (i == 3) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new rx(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b2));
-                        parcel2.writeNoException();
-                        break;
-                    } else if (i == 4) {
-                        parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                        handler.post(new rx(this, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b));
-                        parcel2.writeNoException();
-                        break;
-                    } else {
-                        byte b3 = 5;
-                        if (i == 5) {
-                            parcel.enforceInterface("android.support.customtabs.ICustomTabsCallback");
-                            handler.post(new rx(this, parcel.readString(), parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null, b3));
-                            parcel2.writeNoException();
-                            break;
-                        } else if (i == 1598968902) {
-                            parcel2.writeString("android.support.customtabs.ICustomTabsCallback");
-                            break;
-                        } else {
-                            break;
-                        }
-                    }
-                }
+                return ta3Var != this ? 1 : 0;
+            case 1:
+                return ta3Var != this ? -1 : 0;
             default:
-                if (i <= 16777215) {
-                    parcel.enforceInterface(getInterfaceDescriptor());
-                } else if (super.onTransact(i, parcel, parcel2, i2)) {
-                }
-                if (i == 1) {
-                    ((u1g) this.b).a((Status) g9e.a(parcel, Status.CREATOR));
-                    break;
-                } else if (i == 2) {
-                    break;
-                } else if (i == 4) {
+                return super.compareTo(ta3Var);
+        }
+    }
+
+    @Override // ta3
+    public final void b(StringBuilder sb) {
+        switch (this.b) {
+            case 0:
+                throw new AssertionError();
+            case 1:
+                sb.append("(-∞");
+                return;
+            default:
+                sb.append('[');
+                sb.append(this.a);
+                return;
+        }
+    }
+
+    @Override // ta3
+    public final void c(StringBuilder sb) {
+        switch (this.b) {
+            case 0:
+                sb.append("+∞)");
+                return;
+            case 1:
+                throw new AssertionError();
+            default:
+                sb.append(this.a);
+                sb.append(')');
+                return;
+        }
+    }
+
+    @Override // ta3, java.lang.Comparable
+    public final int compareTo(Object obj) {
+        switch (this.b) {
+            case 0:
+                return ((ta3) obj) == this ? 0 : 1;
+            case 1:
+                return ((ta3) obj) == this ? 0 : -1;
+            default:
+                return super.compareTo(obj);
+        }
+    }
+
+    @Override // ta3
+    public final Comparable d() {
+        switch (this.b) {
+            case 0:
+                throw new IllegalStateException("range unbounded on this side");
+            case 1:
+                throw new IllegalStateException("range unbounded on this side");
+            default:
+                return super.d();
+        }
+    }
+
+    @Override // ta3
+    public final boolean e(Comparable comparable) {
+        switch (this.b) {
+            case 0:
+                break;
+            case 1:
+                break;
+            default:
+                int i = gj9.c;
+                if (this.a.compareTo(comparable) <= 0) {
                     break;
                 }
                 break;
@@ -82,8 +97,26 @@ public final class ra3 extends Binder implements IInterface {
         return true;
     }
 
-    public ra3(u1g u1gVar) {
-        attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = u1gVar;
+    @Override // ta3
+    public final int hashCode() {
+        switch (this.b) {
+            case 0:
+                return System.identityHashCode(this);
+            case 1:
+                return System.identityHashCode(this);
+            default:
+                return this.a.hashCode();
+        }
+    }
+
+    public final String toString() {
+        switch (this.b) {
+            case 0:
+                return "+∞";
+            case 1:
+                return "-∞";
+            default:
+                return "\\" + this.a + "/";
+        }
     }
 }

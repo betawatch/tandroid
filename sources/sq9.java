@@ -1,25 +1,26 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
+import android.net.Uri;
+import java.net.URL;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class sq9 {
-    public final /* synthetic */ tq9 a;
+    public final tt a;
+    public final i23 b;
 
-    public sq9(tq9 tq9Var) {
-        this.a = tq9Var;
+    public sq9(tt ttVar, i23 i23Var) {
+        ttVar.getClass();
+        i23Var.getClass();
+        this.a = ttVar;
+        this.b = i23Var;
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
-    }
-
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        tq9 tq9Var = this.a;
-        tq9Var.g = string;
-        tq9Var.h = bundle.getString("transferableTitle");
+    public final URL a() {
+        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
+        tt ttVar = this.a;
+        Uri.Builder appendPath2 = appendPath.appendPath(ttVar.a).appendPath("settings");
+        tl tlVar = ttVar.b;
+        return new URL(appendPath2.appendQueryParameter("build_version", tlVar.c).appendQueryParameter("display_version", tlVar.b).build().toString());
     }
 }

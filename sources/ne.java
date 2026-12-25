@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ne extends i7c {
+public final class ne extends b6c {
     public final /* synthetic */ byte d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -35,24 +35,24 @@ public final class ne extends i7c {
         }
     }
 
-    @Override // i7c, android.widget.TextView
+    @Override // b6c, android.widget.TextView
     public final void setTextColor(int i) {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(l8c.H0(cn.M(20.0f), i));
+                setBackground(d7c.H0(cn.M(20.0f), i));
                 break;
             case 1:
                 super.setTextColor(i);
-                setBackground(l8c.H0(cn.M(20.0f), i));
+                setBackground(d7c.H0(cn.M(20.0f), i));
                 break;
             case 2:
                 super.setTextColor(i);
-                setBackground(l8c.H0(cn.M(20.0f), i));
+                setBackground(d7c.H0(cn.M(20.0f), i));
                 break;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(l8c.H0(cn.M(20.0f), i));
+                setBackgroundDrawable(d7c.H0(cn.M(20.0f), i));
                 break;
         }
     }

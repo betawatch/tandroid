@@ -1,48 +1,72 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Build;
+import android.widget.FrameLayout;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class bk5 implements hm5 {
-    public final /* synthetic */ yl5 a;
+public final class bk5 extends FrameLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final /* synthetic */ ul5 e;
 
-    public bk5(yl5 yl5Var) {
-        this.a = yl5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bk5(ul5 ul5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.e = ul5Var;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    public final void a(GroupCallMessage groupCallMessage) {
-        e R = LaunchActivity.R();
-        if (R == null) {
-            return;
-        }
-        boolean z = R instanceof ProfileActivity;
-        yl5 yl5Var = this.a;
-        if (z && ((ProfileActivity) R).a() == groupCallMessage.fromId) {
-            yl5Var.dismiss();
-            return;
-        }
-        int B0 = yl5Var.B0();
-        Bundle bundle = new Bundle();
-        long j = groupCallMessage.fromId;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ul5 ul5Var = this.e;
+        ck5 ck5Var = ul5Var.x1;
+        float y = ck5Var.getY() + ck5Var.getMeasuredHeight();
+        gg4 gg4Var = ul5Var.p5;
+        float f = y - gg4Var.f;
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, f, measuredWidth, measuredHeight);
+        float y2 = ck5Var.getY() + ck5Var.getMeasuredHeight();
+        float measuredWidth2 = getMeasuredWidth();
+        float measuredHeight2 = getMeasuredHeight();
+        RectF rectF2 = this.b;
+        rectF2.set(0.0f, y2, measuredWidth2, measuredHeight2);
+        float y3 = (ck5Var.getY() + ck5Var.getMeasuredHeight()) - gg4Var.f;
+        float measuredWidth3 = getMeasuredWidth();
+        float y4 = ck5Var.getY() + ck5Var.getMeasuredHeight();
+        RectF rectF3 = this.c;
+        rectF3.set(0.0f, y3, measuredWidth3, y4);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.d;
+        if (i < 29 || ul5Var.F4 == null || !canvas.isHardwareAccelerated()) {
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF3, paint);
+            paint.setColor(mr2.l(234881023, -14933463));
+            canvas.drawRect(rectF2, paint);
         } else {
-            bundle.putLong("chat_id", -j);
+            paint.setColor(-14933463);
+            canvas.drawRect(rectF, paint);
+            canvas.save();
+            canvas.clipRect(rectF);
+            canvas.translate(-getX(), -getY());
+            float f2 = ul5Var.G4;
+            canvas.scale(f2, f2);
+            canvas.drawRenderNode(ul5Var.F4);
+            canvas.restore();
+            paint.setColor(234881023);
+            canvas.drawRect(rectF2, paint);
         }
-        boolean z2 = true;
-        if (groupCallMessage.fromId == hwc.h(yl5Var.m1.a).e()) {
-            bundle.putBoolean("my_profile", true);
-        }
-        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
-        if (B0 > 0 && B0 != Integer.MAX_VALUE) {
-            z2 = false;
-        }
-        R.presentFragment(profileActivity, false, z2);
-        yl5Var.dismiss();
+        super.dispatchDraw(canvas);
     }
 }

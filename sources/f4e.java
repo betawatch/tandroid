@@ -1,15 +1,21 @@
 // default package
 
-import java.util.concurrent.Callable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f4e implements Callable {
-    public static final /* synthetic */ f4e a = new f4e();
+public final class f4e implements vu9 {
+    public final /* synthetic */ byte a;
+    public final Status b;
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        j5 j5Var = ku7.e;
-        return null;
+    public /* synthetic */ f4e(Status status, byte b) {
+        this.a = b;
+        this.b = status;
+    }
+
+    @Override // vu9
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

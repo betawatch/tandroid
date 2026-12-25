@@ -1,155 +1,119 @@
 // default package
 
-import java.util.ArrayDeque;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class hh1 implements qyb {
-    public final ArrayDeque a = new ArrayDeque();
-    public final ArrayDeque b;
-    public final ArrayDeque c;
-    public fh1 d;
-    public long e;
-    public long f;
-    public long g;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class hh1 {
+    public final Paint a;
+    public LinearGradient b;
+    public final Paint c;
+    public LinearGradient d;
+    public final int e;
+    public int f;
+    public float g;
+    public long h;
+    public final Matrix i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public r1d o;
+    public o09 p;
+
+    public hh1(int i, int i2, int i3) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.i = new Matrix();
+        this.j = true;
+        this.k = true;
+        this.l = false;
+        this.m = 1.2f;
+        this.n = 1.0f;
+        int M = cn.M(i3);
+        this.e = M;
+        float f = M;
+        int[] iArr = {0, mr2.p(-1, i), 0};
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, iArr, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, mr2.p(-1, i2), 0}, (float[]) null, tileMode);
+        paint.setShader(this.b);
+        paint2.setShader(this.d);
+        paint2.setStyle(Paint.Style.STROKE);
+        paint2.setStrokeWidth(cn.M(2.0f));
+    }
+
+    public final void a(float f, Canvas canvas, RectF rectF, View view) {
+        c(view);
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        if (this.k) {
+            boolean z = this.l;
+            Paint paint = this.c;
+            if (z) {
+                rectF.inset(paint.getStrokeWidth() / 2.0f, paint.getStrokeWidth() / 2.0f);
+            }
+            canvas.drawRoundRect(rectF, f, f, paint);
+        }
+    }
+
+    public final void b(int i, int i2) {
+        float f = this.e;
+        int[] iArr = {0, mr2.p(i, i2), 0};
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, iArr, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, mr2.p(i, v28.h3), 0}, (float[]) null, tileMode);
+        this.a.setShader(this.b);
+        this.c.setShader(this.d);
+    }
+
+    public final void c(View view) {
+        if (this.j || this.g < 1.0f) {
+            if (view != null) {
+                view.invalidate();
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = this.h;
+            if (j != 0) {
+                long j2 = currentTimeMillis - j;
+                if (j2 > 10) {
+                    float f = ((j2 / 1200.0f) * this.n) + this.g;
+                    this.g = f;
+                    if (f > this.m) {
+                        this.g = 0.0f;
+                        o09 o09Var = this.p;
+                        if (o09Var != null) {
+                            o09Var.run();
+                        }
+                    }
+                    this.h = currentTimeMillis;
+                }
+            } else {
+                this.h = currentTimeMillis;
+            }
+        }
+        int i = this.f;
+        float f2 = ((i + (r0 << 1)) * this.g) - this.e;
+        Matrix matrix = this.i;
+        matrix.reset();
+        matrix.setTranslate(f2, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        this.d.setLocalMatrix(matrix);
+    }
+
+    public hh1(int i, int i2) {
+        this(i, i2, v28.p2);
+    }
 
     public hh1() {
-        for (int i = 0; i < 10; i++) {
-            this.a.add(new fh1());
-        }
-        this.b = new ArrayDeque();
-        for (int i2 = 0; i2 < 2; i2++) {
-            ArrayDeque arrayDeque = this.b;
-            af1 af1Var = new af1((Object) this, (byte) 3);
-            gh1 gh1Var = new gh1();
-            gh1Var.c = af1Var;
-            arrayDeque.add(gh1Var);
-        }
-        this.c = new ArrayDeque();
-        this.g = -9223372036854775807L;
-    }
-
-    @Override // we3
-    public final void a(long j) {
-        this.g = j;
-    }
-
-    @Override // qyb
-    public final void b(long j) {
-        this.e = j;
-    }
-
-    @Override // we3
-    public final Object d() {
-        alf.q(this.d == null);
-        ArrayDeque arrayDeque = this.a;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        fh1 fh1Var = (fh1) arrayDeque.pollFirst();
-        this.d = fh1Var;
-        return fh1Var;
-    }
-
-    @Override // we3
-    public final void e(Object obj) {
-        vyb vybVar = (vyb) obj;
-        alf.f(vybVar == this.d);
-        fh1 fh1Var = (fh1) vybVar;
-        if (!fh1Var.isEndOfStream()) {
-            long j = fh1Var.e;
-            if (j != Long.MIN_VALUE) {
-                long j2 = this.g;
-                if (j2 != -9223372036854775807L && j < j2) {
-                    fh1Var.clear();
-                    this.a.add(fh1Var);
-                    this.d = null;
-                }
-            }
-        }
-        long j3 = this.f;
-        this.f = 1 + j3;
-        fh1Var.s = j3;
-        this.c.add(fh1Var);
-        this.d = null;
-    }
-
-    public abstract qb5 f();
-
-    @Override // we3
-    public void flush() {
-        ArrayDeque arrayDeque;
-        this.f = 0L;
-        this.e = 0L;
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque = this.a;
-            if (isEmpty) {
-                break;
-            }
-            fh1 fh1Var = (fh1) arrayDeque2.poll();
-            String str = ayc.a;
-            fh1Var.clear();
-            arrayDeque.add(fh1Var);
-        }
-        fh1 fh1Var2 = this.d;
-        if (fh1Var2 != null) {
-            fh1Var2.clear();
-            arrayDeque.add(fh1Var2);
-            this.d = null;
-        }
-    }
-
-    public abstract void g(fh1 fh1Var);
-
-    @Override // we3
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public wyb c() {
-        ArrayDeque arrayDeque = this.b;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            if (arrayDeque2.isEmpty()) {
-                return null;
-            }
-            fh1 fh1Var = (fh1) arrayDeque2.peek();
-            String str = ayc.a;
-            if (fh1Var.e > this.e) {
-                return null;
-            }
-            fh1 fh1Var2 = (fh1) arrayDeque2.poll();
-            boolean isEndOfStream = fh1Var2.isEndOfStream();
-            ArrayDeque arrayDeque3 = this.a;
-            if (isEndOfStream) {
-                wyb wybVar = (wyb) arrayDeque.pollFirst();
-                wybVar.addFlag(4);
-                fh1Var2.clear();
-                arrayDeque3.add(fh1Var2);
-                return wybVar;
-            }
-            g(fh1Var2);
-            if (i()) {
-                qb5 f = f();
-                wyb wybVar2 = (wyb) arrayDeque.pollFirst();
-                long j = fh1Var2.e;
-                wybVar2.timeUs = j;
-                wybVar2.a = f;
-                wybVar2.b = j;
-                fh1Var2.clear();
-                arrayDeque3.add(fh1Var2);
-                return wybVar2;
-            }
-            fh1Var2.clear();
-            arrayDeque3.add(fh1Var2);
-        }
-    }
-
-    public abstract boolean i();
-
-    @Override // we3
-    public void release() {
+        this(64, v28.h3, v28.p2);
     }
 }

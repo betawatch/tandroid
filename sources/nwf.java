@@ -1,60 +1,176 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.SharedPreferences;
+import android.os.Looper;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class nwf {
-    public static y7e k;
-    public static final x8e l;
-    public final String a;
-    public final String b;
-    public final bwf c;
-    public final f2b d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+    public static final pr6 i = new pr6("FeatureUsageAnalytics", null);
+    public static final String j = "21.4.0";
+    public static nwf k;
+    public final mxe a;
+    public final SharedPreferences b;
+    public final String c;
+    public long h;
+    public final HashSet f = new HashSet();
+    public final HashSet g = new HashSet();
+    public final rp9 e = new rp9(Looper.getMainLooper(), (byte) 3);
+    public final w3e d = new w3e(this, (byte) 4);
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new x8e(objArr);
+    public nwf(SharedPreferences sharedPreferences, mxe mxeVar, String str) {
+        this.b = sharedPreferences;
+        this.a = mxeVar;
+        this.c = str;
     }
 
-    public nwf(Context context, f2b f2bVar, bwf bwfVar) {
-        this.a = context.getPackageName();
-        this.b = as2.a(context);
-        this.d = f2bVar;
-        this.c = bwfVar;
-        cyf.V3();
-        this.g = "play-services-mlkit-image-labeling";
-        ew6.b0();
-        this.e = ew6.g0(new ou7(this, (byte) 7));
-        ew6.b0();
-        f2bVar.getClass();
-        this.f = ew6.g0(new vpf(f2bVar, (byte) 2));
-        x8e x8eVar = l;
-        this.h = x8eVar.containsKey("play-services-mlkit-image-labeling") ? rz3.d(context, (String) x8eVar.get("play-services-mlkit-image-labeling"), false) : -1;
+    public static void a(osf osfVar) {
+        nwf nwfVar;
+        if (!mxe.j || (nwfVar = k) == null) {
+            return;
+        }
+        SharedPreferences sharedPreferences = nwfVar.b;
+        String num = Integer.toString(osfVar.a);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        String i2 = y50.i("feature_usage_timestamp_reported_feature_", num);
+        if (!sharedPreferences.contains(i2)) {
+            i2 = y50.i("feature_usage_timestamp_detected_feature_", num);
+        }
+        edit.putLong(i2, System.currentTimeMillis()).apply();
+        nwfVar.f.add(osfVar);
+        nwfVar.e.post(nwfVar.d);
     }
 
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    public static osf b(String str) {
+        switch (Integer.parseInt(str)) {
+            case 0:
+                return osf.b;
+            case 1:
+                return osf.c;
+            case 2:
+                return osf.d;
+            case 3:
+                return osf.e;
+            case 4:
+                return osf.f;
+            case 5:
+                return osf.h;
+            case 6:
+                return osf.n;
+            case 7:
+                return osf.r;
+            case 8:
+                return osf.s;
+            case 9:
+                return osf.w;
+            case 10:
+                return osf.x;
+            case 11:
+                return osf.y;
+            case 12:
+                return osf.H;
+            case 13:
+                return osf.I;
+            case 14:
+                return osf.J;
+            case 15:
+                return osf.K;
+            case 16:
+                return osf.L;
+            case 17:
+                return osf.M;
+            case 18:
+                return osf.N;
+            case 19:
+                return osf.O;
+            case 20:
+                return osf.P;
+            case 21:
+                return osf.Q;
+            case 22:
+                return osf.R;
+            case 23:
+                return osf.S;
+            case 24:
+                return osf.T;
+            case 25:
+                return osf.U;
+            case 26:
+                return osf.V;
+            case 27:
+                return osf.W;
+            case 28:
+                return osf.X;
+            case 29:
+                return osf.Y;
+            case v28.S /* 30 */:
+                return osf.Z;
+            case 31:
+                return osf.a0;
+            case 32:
+                return osf.b0;
+            case 33:
+                return osf.c0;
+            case 34:
+                return osf.d0;
+            case 35:
+                return osf.e0;
+            case 36:
+                return osf.f0;
+            case 37:
+                return osf.g0;
+            case 38:
+                return osf.h0;
+            case 39:
+                return osf.i0;
+            case 40:
+                return osf.j0;
+            case 41:
+                return osf.k0;
+            case 42:
+                return osf.l0;
+            case 43:
+                return osf.m0;
+            case 44:
+                return osf.n0;
+            case 45:
+                return osf.o0;
+            case 46:
+                return osf.p0;
+            case 47:
+                return osf.q0;
+            case 48:
+                return osf.r0;
+            case 49:
+                return osf.s0;
+            case 50:
+                return osf.t0;
+            case v28.n0 /* 51 */:
+                return osf.u0;
+            case v28.o0 /* 52 */:
+                return osf.v0;
+            case v28.p0 /* 53 */:
+                return osf.w0;
+            case v28.q0 /* 54 */:
+                return osf.x0;
+            case v28.r0 /* 55 */:
+                return osf.y0;
+            default:
+                return null;
+        }
     }
 
-    public final String b() {
-        Task task = this.e;
-        return task.isSuccessful() ? (String) task.getResult() : ag6.c.a(this.g);
-    }
-
-    public final boolean c(slf slfVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(slfVar) == null || j - ((Long) hashMap.get(slfVar)).longValue() > 30000;
+    public final void c(HashSet hashSet) {
+        if (hashSet.isEmpty()) {
+            return;
+        }
+        SharedPreferences.Editor edit = this.b.edit();
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            edit.remove((String) it.next());
+        }
+        edit.apply();
     }
 }

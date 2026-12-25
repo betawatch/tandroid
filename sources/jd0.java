@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class jd0 {
     public final String a;
@@ -8,32 +8,32 @@ public final class jd0 {
     public final String c;
     public final String d;
     public final byte e;
-    public final ab7 f;
+    public final la7 f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public jd0(String str, String str2, String str3, String str4, int i, ab7 ab7Var) {
+    public jd0(String str, String str2, String str3, String str4, int i, la7 la7Var) {
         if (str == null) {
-            uod.j("Null appIdentifier");
+            pod.j("Null appIdentifier");
             throw null;
         }
         this.a = str;
         if (str2 == null) {
-            uod.j("Null versionCode");
+            pod.j("Null versionCode");
             throw null;
         }
         this.b = str2;
         if (str3 == null) {
-            uod.j("Null versionName");
+            pod.j("Null versionName");
             throw null;
         }
         this.c = str3;
         if (str4 == null) {
-            uod.j("Null installUuid");
+            pod.j("Null installUuid");
             throw null;
         }
         this.d = str4;
         this.e = i;
-        this.f = ab7Var;
+        this.f = la7Var;
     }
 
     public final boolean equals(Object obj) {

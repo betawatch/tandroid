@@ -1,40 +1,42 @@
 // default package
 
-import android.text.Layout;
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class h2a implements nw7 {
-    public final i2a a;
-    public final d3c b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class h2a extends ViewGroup {
+    public final int a;
+    public final /* synthetic */ i2a b;
 
-    public h2a(i2a i2aVar, d3c d3cVar) {
-        this.a = i2aVar;
-        this.b = d3cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h2a(i2a i2aVar, Context context) {
+        super(context);
+        this.b = i2aVar;
+        this.a = cn.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // nw7
-    public final Layout a() {
-        c3c c3cVar = this.b.b;
-        if (c3cVar == null) {
-            return null;
-        }
-        return c3cVar.a();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        k2a k2aVar = this.b.w;
+        int measuredWidth = k2aVar.getMeasuredWidth();
+        int measuredHeight = k2aVar.getMeasuredHeight();
+        int i5 = this.a;
+        k2aVar.layout(-i5, 0, measuredWidth - i5, measuredHeight);
     }
 
-    @Override // nw7
-    public final boolean e() {
-        return this.a.Q;
-    }
-
-    @Override // nw7
-    public final View f() {
-        return null;
-    }
-
-    @Override // nw7
-    public final String g() {
-        return this.a.P;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        k2a k2aVar = this.b.w;
+        k2aVar.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = k2aVar.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), k2aVar.getMeasuredHeight());
     }
 }

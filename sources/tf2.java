@@ -1,18 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class tf2 extends zga {
-    public final /* synthetic */ eg2 H;
+public final class tf2 extends qo {
+    public final /* synthetic */ dg2 p;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tf2(eg2 eg2Var, eg2 eg2Var2) {
-        super(eg2Var2);
-        this.H = eg2Var;
+    public tf2(dg2 dg2Var) {
+        this.p = dg2Var;
     }
 
-    @Override // zga
-    public final void d(ltc ltcVar) {
-        this.H.F3(ltcVar);
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        this.p.invalidate();
     }
 }

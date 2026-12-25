@@ -1,30 +1,48 @@
 // default package
 
-import android.app.Application;
-import android.content.Context;
-import android.util.Log;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileAttribute;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class es4 {
-    public final hr4 a;
-    public final yta b;
+    public static rd3 a(jqa jqaVar, ef9 ef9Var, t13 t13Var, y05 y05Var) {
+        w94 w94Var = w94.a;
+        byte b = 3;
+        v13 v13Var = null;
+        try {
+            System.loadLibrary("datastore_shared_counter");
+            return new rd3(new tl4(jqaVar, new od3(t13Var, (byte) 1), y05Var), iq2.a(new ll1(w94Var, v13Var, b)), ef9Var, t13Var);
+        } catch (SecurityException | UnsatisfiedLinkError unused) {
+            return new rd3(new tl4(jqaVar, rl4.c, y05Var), iq2.a(new ll1(w94Var, v13Var, b)), ef9Var, t13Var);
+        }
+    }
 
-    public es4(hr4 hr4Var, yta ytaVar, k23 k23Var, wta wtaVar) {
-        hr4Var.getClass();
-        ytaVar.getClass();
-        k23Var.getClass();
-        wtaVar.getClass();
-        this.a = hr4Var;
-        this.b = ytaVar;
-        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
-        hr4Var.a();
-        Context applicationContext = hr4Var.a.getApplicationContext();
-        if (applicationContext instanceof Application) {
-            ((Application) applicationContext).registerActivityLifecycleCallbacks(wtaVar);
-            bje.b(v3f.a(k23Var), new ds4(this, wtaVar, null, (byte) 0));
-        } else {
-            Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+    public static void b(File file) {
+        File parentFile = file.getParentFile();
+        if (parentFile != null) {
+            if (parentFile.exists() && !parentFile.isDirectory() && n46.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
+                a00.e(parentFile, "Failed to delete conflicting file: ");
+                return;
+            }
+            if (parentFile.isDirectory()) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT < 26) {
+                if (parentFile.mkdirs() || parentFile.isDirectory()) {
+                    return;
+                }
+                a00.e(parentFile, "Failed to create directory: ");
+                return;
+            }
+            try {
+                Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
+            } catch (Exception e) {
+                throw new IOException("Failed to create directory: " + parentFile, e);
+            }
         }
     }
 }

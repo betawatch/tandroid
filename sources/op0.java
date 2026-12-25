@@ -1,36 +1,46 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import java.util.Calendar;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class op0 implements Runnable {
+public final /* synthetic */ class op0 implements p58 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SpannableStringBuilder b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Calendar c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ op0(SpannableStringBuilder spannableStringBuilder, byte b) {
+    public /* synthetic */ op0(long j, Calendar calendar, int i, byte b) {
         this.a = b;
-        this.b = spannableStringBuilder;
+        this.b = j;
+        this.c = calendar;
+        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // p58
+    public final String c(int i) {
         byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
+        int i2 = this.d;
+        Calendar calendar = this.c;
+        long j = this.b;
         switch (b) {
             case 0:
-                d61 Y = d61.Y();
-                if (Y != null) {
-                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
-                    break;
+                if (i == 0) {
+                    return uo6.M0(2131748170, "MessageScheduleToday");
                 }
-                break;
+                long j2 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j2);
+                return calendar.get(1) == i2 ? uo6.D0().v0().format(j2) : uo6.D0().x0().format(j2);
             default:
-                w51 I = g98.h().I(R.raw.contact_check, xo6.M0(2131749424, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
-                break;
+                if (i == 0) {
+                    return uo6.M0(2131748170, null);
+                }
+                long j3 = (i * 86400000) + j;
+                calendar.setTimeInMillis(j3);
+                if (calendar.get(1) != i2) {
+                    return uo6.D0().x0().format(j3);
+                }
+                return uo6.D0().z0().format(j3) + " " + uo6.D0().v0().format(j3);
         }
     }
 }

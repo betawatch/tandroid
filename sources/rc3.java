@@ -1,22 +1,9 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class rc3 {
-    public Uri a;
-    public byte b;
-    public byte[] c;
-    public Map d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+public interface rc3 {
+    Object a(o15 o15Var, w13 w13Var);
 
-    public final sc3 a() {
-        alf.l(this.a, "The uri must be set.");
-        return new sc3(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
-    }
+    gv4 getData();
 }

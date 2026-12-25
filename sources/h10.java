@@ -13,7 +13,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class h10 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -40,79 +40,79 @@ public final class h10 implements TextWatcher {
                     viewArr[0].setClickable(z);
                     break;
                 } catch (Throwable th) {
-                    tk4.g(th, true);
+                    rk4.g(th, true);
                     return;
                 }
             case 1:
-                va2 va2Var = (va2) ((ta2) obj).e;
-                ra2 ra2Var = (ra2) this.b;
-                if (ra2Var.getTag() == null) {
-                    vp9 N = va2Var.O.N(va2Var.E0);
-                    if (N != null && va2Var.R != null) {
+                ta2 ta2Var = (ta2) ((ra2) obj).e;
+                pa2 pa2Var = (pa2) this.b;
+                if (pa2Var.getTag() == null) {
+                    vo9 N = ta2Var.O.N(ta2Var.E0);
+                    if (N != null && ta2Var.R != null) {
                         for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                             editable.removeSpan(imageSpan);
                         }
-                        u24.l(editable, ra2Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        va2Var.R.setDirection(1);
-                        va2Var.R.setDelegate(ra2Var);
-                        va2Var.R.setTranslationY(N.a.getY());
-                        va2Var.R.e();
+                        s24.l(editable, pa2Var.getEditField().getPaint().getFontMetricsInt(), false);
+                        ta2Var.R.setDirection(1);
+                        ta2Var.R.setDelegate(pa2Var);
+                        ta2Var.R.setTranslationY(N.a.getY());
+                        ta2Var.R.e();
                     }
-                    va2Var.h0 = editable;
+                    ta2Var.h0 = editable;
                     if (N != null) {
-                        va2Var.x0(va2Var.E0, N.a);
+                        ta2Var.x0(ta2Var.E0, N.a);
                     }
-                    va2Var.h0();
+                    ta2Var.h0();
                     break;
                 }
                 break;
             case 2:
-                va2 va2Var2 = (va2) ((ta2) obj).e;
-                b9c b9cVar = va2Var2.O;
-                sa2 sa2Var = (sa2) this.b;
-                View I = b9cVar.I(sa2Var);
-                vp9 W = I != null ? b9cVar.W(I) : null;
+                ta2 ta2Var2 = (ta2) ((ra2) obj).e;
+                t7c t7cVar = ta2Var2.O;
+                qa2 qa2Var = (qa2) this.b;
+                View I = t7cVar.I(qa2Var);
+                vo9 W = I != null ? t7cVar.W(I) : null;
                 if (W != null) {
                     View view = W.a;
                     int b2 = W.b();
-                    int i = b2 - va2Var2.I0;
-                    if (i >= 0 && i < va2Var2.c0.length) {
-                        if (va2Var2.R != null) {
+                    int i = b2 - ta2Var2.I0;
+                    if (i >= 0 && i < ta2Var2.c0.length) {
+                        if (ta2Var2.R != null) {
                             for (ImageSpan imageSpan2 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                                 editable.removeSpan(imageSpan2);
                             }
-                            u24.l(editable, sa2Var.getEditField().getPaint().getFontMetricsInt(), false);
+                            s24.l(editable, qa2Var.getEditField().getPaint().getFontMetricsInt(), false);
                             float y = (view.getY() - cn.M(166.0f)) + view.getMeasuredHeight();
                             if (y > 0.0f) {
-                                va2Var2.R.setDirection(0);
-                                va2Var2.R.setTranslationY(y);
+                                ta2Var2.R.setDirection(0);
+                                ta2Var2.R.setTranslationY(y);
                             } else {
-                                va2Var2.R.setDirection(1);
-                                va2Var2.R.setTranslationY(view.getY());
+                                ta2Var2.R.setDirection(1);
+                                ta2Var2.R.setTranslationY(view.getY());
                             }
-                            va2Var2.R.setDelegate(sa2Var);
-                            va2Var2.R.e();
+                            ta2Var2.R.setDelegate(qa2Var);
+                            ta2Var2.R.e();
                         }
-                        va2Var2.c0[i] = editable;
-                        va2Var2.x0(b2, sa2Var);
-                        va2Var2.h0();
+                        ta2Var2.c0[i] = editable;
+                        ta2Var2.x0(b2, qa2Var);
+                        ta2Var2.h0();
                         break;
                     }
                 }
                 break;
             case 3:
                 ((String[]) this.b)[0] = editable.toString();
-                ((mq0) obj).run();
+                ((lq0) obj).run();
                 break;
             case 4:
-                jr2 jr2Var = (jr2) obj;
-                mr2 mr2Var = jr2Var.f;
-                if (!jr2Var.e && ((String) this.b) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.b).toString(), editable.toString())) {
-                    int b3 = qhf.b(Integer.parseInt(editable.toString()), 0, j38.d4);
-                    byte b4 = jr2Var.d;
-                    int argb = b4 != 1 ? b4 != 2 ? Color.argb(Color.alpha(mr2Var.o1), b3, Color.green(mr2Var.o1), Color.blue(mr2Var.o1)) : Color.argb(Color.alpha(mr2Var.o1), Color.red(mr2Var.o1), Color.green(mr2Var.o1), b3) : Color.argb(Color.alpha(mr2Var.o1), Color.red(mr2Var.o1), b3, Color.blue(mr2Var.o1));
-                    int i2 = mr2.s1;
-                    mr2Var.A0(argb, 5);
+                hr2 hr2Var = (hr2) obj;
+                kr2 kr2Var = hr2Var.f;
+                if (!hr2Var.e && ((String) this.b) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.b).toString(), editable.toString())) {
+                    int b3 = igf.b(Integer.parseInt(editable.toString()), 0, v28.d4);
+                    byte b4 = hr2Var.d;
+                    int argb = b4 != 1 ? b4 != 2 ? Color.argb(Color.alpha(kr2Var.o1), b3, Color.green(kr2Var.o1), Color.blue(kr2Var.o1)) : Color.argb(Color.alpha(kr2Var.o1), Color.red(kr2Var.o1), Color.green(kr2Var.o1), b3) : Color.argb(Color.alpha(kr2Var.o1), Color.red(kr2Var.o1), b3, Color.blue(kr2Var.o1));
+                    int i2 = kr2.s1;
+                    kr2Var.A0(argb, 5);
                     break;
                 }
                 break;
@@ -134,80 +134,80 @@ public final class h10 implements TextWatcher {
                 }
                 break;
             case 7:
-                xy8 xy8Var = ((vy8) obj).d;
-                sy8 sy8Var = (sy8) this.b;
-                if (sy8Var.getTag() == null) {
-                    vp9 N2 = xy8Var.c.N(xy8Var.m0);
-                    if (N2 != null && xy8Var.U != null) {
+                xx8 xx8Var = ((vx8) obj).d;
+                sx8 sx8Var = (sx8) this.b;
+                if (sx8Var.getTag() == null) {
+                    vo9 N2 = xx8Var.c.N(xx8Var.m0);
+                    if (N2 != null && xx8Var.U != null) {
                         for (ImageSpan imageSpan3 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                             editable.removeSpan(imageSpan3);
                         }
-                        u24.l(editable, sy8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        xy8Var.U.setDirection(1);
-                        xy8Var.U.setDelegate(sy8Var);
-                        xy8Var.U.setTranslationY(N2.a.getY());
-                        xy8Var.U.e();
+                        s24.l(editable, sx8Var.getEditField().getPaint().getFontMetricsInt(), false);
+                        xx8Var.U.setDirection(1);
+                        xx8Var.U.setDelegate(sx8Var);
+                        xx8Var.U.setTranslationY(N2.a.getY());
+                        xx8Var.U.e();
                     }
-                    xy8Var.I = editable;
+                    xx8Var.I = editable;
                     if (N2 != null) {
-                        xy8Var.B0(xy8Var.m0, N2.a);
+                        xx8Var.B0(xx8Var.m0, N2.a);
                     }
-                    xy8Var.r0();
+                    xx8Var.r0();
                     break;
                 }
                 break;
             case 8:
-                xy8 xy8Var2 = ((vy8) obj).d;
-                ty8 ty8Var = (ty8) this.b;
-                if (ty8Var.getTag() == null) {
-                    vp9 N3 = xy8Var2.c.N(xy8Var2.m0);
-                    if (N3 != null && xy8Var2.U != null) {
+                xx8 xx8Var2 = ((vx8) obj).d;
+                tx8 tx8Var = (tx8) this.b;
+                if (tx8Var.getTag() == null) {
+                    vo9 N3 = xx8Var2.c.N(xx8Var2.m0);
+                    if (N3 != null && xx8Var2.U != null) {
                         for (ImageSpan imageSpan4 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                             editable.removeSpan(imageSpan4);
                         }
-                        u24.l(editable, ty8Var.getEditField().getPaint().getFontMetricsInt(), false);
-                        xy8Var2.U.setDirection(1);
-                        xy8Var2.U.setDelegate(ty8Var);
-                        xy8Var2.U.setTranslationY(N3.a.getY());
-                        xy8Var2.U.e();
+                        s24.l(editable, tx8Var.getEditField().getPaint().getFontMetricsInt(), false);
+                        xx8Var2.U.setDirection(1);
+                        xx8Var2.U.setDelegate(tx8Var);
+                        xx8Var2.U.setTranslationY(N3.a.getY());
+                        xx8Var2.U.e();
                     }
-                    xy8Var2.J = editable;
+                    xx8Var2.J = editable;
                     if (N3 != null) {
-                        xy8Var2.B0(xy8Var2.n0, N3.a);
+                        xx8Var2.B0(xx8Var2.n0, N3.a);
                     }
-                    xy8Var2.r0();
+                    xx8Var2.r0();
                     break;
                 }
                 break;
             case 9:
-                xy8 xy8Var3 = ((vy8) obj).d;
-                b9c b9cVar2 = xy8Var3.c;
-                uy8 uy8Var = (uy8) this.b;
-                View I2 = b9cVar2.I(uy8Var);
-                vp9 W2 = I2 != null ? b9cVar2.W(I2) : null;
+                xx8 xx8Var3 = ((vx8) obj).d;
+                t7c t7cVar2 = xx8Var3.c;
+                ux8 ux8Var = (ux8) this.b;
+                View I2 = t7cVar2.I(ux8Var);
+                vo9 W2 = I2 != null ? t7cVar2.W(I2) : null;
                 if (W2 != null) {
                     View view2 = W2.a;
-                    int b5 = W2.b() - xy8Var3.r0;
-                    if (b5 >= 0 && b5 < xy8Var3.w.length) {
-                        if (xy8Var3.U != null) {
+                    int b5 = W2.b() - xx8Var3.r0;
+                    if (b5 >= 0 && b5 < xx8Var3.w.length) {
+                        if (xx8Var3.U != null) {
                             for (ImageSpan imageSpan5 : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                                 editable.removeSpan(imageSpan5);
                             }
-                            u24.l(editable, uy8Var.getEditField().getPaint().getFontMetricsInt(), false);
+                            s24.l(editable, ux8Var.getEditField().getPaint().getFontMetricsInt(), false);
                             float y2 = (view2.getY() - cn.M(166.0f)) + view2.getMeasuredHeight();
                             if (y2 > 0.0f) {
-                                xy8Var3.U.setDirection(0);
-                                xy8Var3.U.setTranslationY(y2);
+                                xx8Var3.U.setDirection(0);
+                                xx8Var3.U.setTranslationY(y2);
                             } else {
-                                xy8Var3.U.setDirection(1);
-                                xy8Var3.U.setTranslationY(view2.getY());
+                                xx8Var3.U.setDirection(1);
+                                xx8Var3.U.setTranslationY(view2.getY());
                             }
-                            xy8Var3.U.setDelegate(uy8Var);
-                            xy8Var3.U.e();
+                            xx8Var3.U.setDelegate(ux8Var);
+                            xx8Var3.U.e();
                         }
-                        xy8Var3.w[b5] = editable;
-                        xy8Var3.B0(b5, uy8Var);
-                        xy8Var3.r0();
+                        xx8Var3.w[b5] = editable;
+                        xx8Var3.B0(b5, ux8Var);
+                        xx8Var3.r0();
                         break;
                     }
                 }
@@ -222,33 +222,33 @@ public final class h10 implements TextWatcher {
                 break;
             case 11:
                 ((String[]) this.b)[0] = editable.toString();
-                ((ea4) obj).j3.O(true);
+                ((ca4) obj).j3.O(true);
                 break;
             case 12:
                 ((String[]) this.b)[0] = editable.toString();
-                ((ea4) obj).j3.O(true);
+                ((ca4) obj).j3.O(true);
                 break;
             case 13:
                 ((String[]) this.b)[0] = editable.toString();
-                ((ea4) obj).j3.O(true);
+                ((ca4) obj).j3.O(true);
                 break;
             default:
-                ((rpb) this.b).run();
-                qsb qsbVar = (qsb) obj;
-                v04 v04Var = qsbVar.S1;
-                if (!qsbVar.W1) {
-                    if (!qsbVar.X1 || editable == null) {
-                        qsbVar.U0(editable != null ? editable.toString() : null);
+                ((epb) this.b).run();
+                srb srbVar = (srb) obj;
+                t04 t04Var = srbVar.S1;
+                if (!srbVar.W1) {
+                    if (!srbVar.X1 || editable == null) {
+                        srbVar.U0(editable != null ? editable.toString() : null);
                         break;
                     } else {
                         String substring = editable.toString().substring(8);
-                        qsbVar.W1 = true;
-                        v04Var.d.setText(substring);
-                        u04 u04Var = v04Var.d;
-                        u04Var.setSelection(0, u04Var.getText().length());
-                        qsbVar.W1 = false;
-                        qsbVar.X1 = false;
-                        qsbVar.U0(substring);
+                        srbVar.W1 = true;
+                        t04Var.d.setText(substring);
+                        s04 s04Var = t04Var.d;
+                        s04Var.setSelection(0, s04Var.getText().length());
+                        srbVar.W1 = false;
+                        srbVar.X1 = false;
+                        srbVar.U0(substring);
                         break;
                     }
                 }
@@ -264,7 +264,7 @@ public final class h10 implements TextWatcher {
                 break;
             case 5:
                 EditText editText = (EditText) this.b;
-                editText.post(new k56(this, editText, (AtomicReference) this.c, (byte) 27));
+                editText.post(new h56(this, editText, (AtomicReference) this.c, (byte) 27));
                 break;
         }
     }
@@ -289,13 +289,13 @@ public final class h10 implements TextWatcher {
             case 13:
                 break;
             default:
-                qsb qsbVar = (qsb) this.c;
-                if (!qsbVar.W1) {
+                srb srbVar = (srb) this.c;
+                if (!srbVar.W1) {
                     boolean z = false;
                     if (charSequence != null && i == 8 && charSequence.subSequence(0, i).toString().equals("https://") && charSequence.length() >= (i4 = i3 + i) && charSequence.subSequence(i, i4).toString().startsWith("https://")) {
                         z = true;
                     }
-                    qsbVar.X1 = z;
+                    srbVar.X1 = z;
                     break;
                 }
                 break;
@@ -308,9 +308,9 @@ public final class h10 implements TextWatcher {
         this.c = obj2;
     }
 
-    public h10(jr2 jr2Var) {
+    public h10(hr2 hr2Var) {
         this.a = (byte) 4;
-        this.c = jr2Var;
+        this.c = hr2Var;
     }
 
     private final void a(Editable editable) {

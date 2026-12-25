@@ -1,38 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class elb implements ai2 {
-    public final /* synthetic */ TLRPC.TL_chatChannelParticipant a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean[] c;
+public final class elb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ flb b;
 
-    public elb(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
-        this.a = tL_chatChannelParticipant;
-        this.b = z;
-        this.c = zArr;
+    public /* synthetic */ elb(flb flbVar, byte b) {
+        this.a = b;
+        this.b = flbVar;
     }
 
-    @Override // ai2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
-        if (i == 0) {
-            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-            channelParticipant.admin_rights = null;
-            channelParticipant.rank = "";
-        } else {
-            TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
-            channelParticipant2.admin_rights = tL_chatAdminRights;
-            channelParticipant2.rank = str;
-            if (this.b) {
-                this.c[0] = true;
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        flb flbVar = this.b;
+        switch (b) {
+            case 0:
+                flbVar.H = 1.0f;
+                flbVar.invalidate();
+                flbVar.K = null;
+                break;
+            case 1:
+                flbVar.m(((Float) flbVar.w.getAnimatedValue()).floatValue());
+                flbVar.w = null;
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                flbVar.J = null;
+                break;
         }
-    }
-
-    @Override // ai2
-    public final void a(TLRPC.User user) {
     }
 }

@@ -1,49 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+import android.graphics.PointF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class mb6 implements zd8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d6c b;
-    public final /* synthetic */ float c;
+public final class mb6 extends nmb {
+    public final /* synthetic */ wb6 D0;
 
-    public /* synthetic */ mb6(d6c d6cVar, float f, byte b) {
-        this.a = b;
-        this.b = d6cVar;
-        this.c = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mb6(wb6 wb6Var, Context context, PointF pointF, float f, float f2, d5b d5bVar, TLRPC.Document document, Object obj) {
+        super(context, pointF, f, f2, d5bVar, document, obj);
+        this.D0 = wb6Var;
     }
 
-    @Override // zd8
-    public final void K1(float f) {
-        byte b = this.a;
-        float f2 = this.c;
-        d6c d6cVar = this.b;
-        switch (b) {
-            case 0:
-                d6cVar.E0 = true;
-                d6cVar.setBaseFontSize((int) (f2 * f));
-                break;
-            default:
-                d6cVar.E0 = true;
-                d6cVar.setBaseFontSize((int) (f2 * f));
-                break;
+    @Override // nmb
+    public final void q(vi9 vi9Var) {
+        PhotoViewer photoViewer = ((fs8) this.D0).Y1;
+        a1d a1dVar = photoViewer.J2;
+        if (a1dVar == null) {
+            return;
         }
-    }
-
-    @Override // zd8
-    public final float get() {
-        float baseFontSize;
-        float f;
-        switch (this.a) {
-            case 0:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-            default:
-                baseFontSize = this.b.getBaseFontSize();
-                f = this.c;
-                break;
-        }
-        return baseFontSize / f;
+        long S = a1dVar.S();
+        long j = photoViewer.w8;
+        vi9Var.Q(S - (j > 0 ? j / 1000 : 0L));
     }
 }

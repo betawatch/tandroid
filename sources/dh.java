@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dh implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class dh implements TextView.OnEditorActionListener
 
     @Override // android.widget.TextView.OnEditorActionListener
     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        vp9 W;
+        vo9 W;
         int b;
         int b2;
         byte b3 = this.a;
@@ -37,67 +37,67 @@ public final /* synthetic */ class dh implements TextView.OnEditorActionListener
                 }
                 break;
             case 1:
-                pm1 pm1Var = (pm1) obj2;
-                llb llbVar = (llb) obj;
+                nm1 nm1Var = (nm1) obj2;
+                mkb mkbVar = (mkb) obj;
                 if (i == 5) {
                     TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                    wl1 wl1Var = new wl1(pm1Var, twoStepVerificationActivity, b4);
+                    ul1 ul1Var = new ul1(nm1Var, twoStepVerificationActivity, b4);
                     twoStepVerificationActivity.c0 = (byte) 1;
-                    twoStepVerificationActivity.e0 = wl1Var;
-                    pm1Var.J0.setLoading(true);
-                    twoStepVerificationActivity.F0(new xl1(pm1Var, llbVar, twoStepVerificationActivity, b4));
+                    twoStepVerificationActivity.e0 = ul1Var;
+                    nm1Var.J0.setLoading(true);
+                    twoStepVerificationActivity.F0(new vl1(nm1Var, mkbVar, twoStepVerificationActivity, b4));
                     break;
                 }
                 break;
             case 2:
-                sa2 sa2Var = (sa2) obj;
-                va2 va2Var = (va2) ((ta2) obj2).e;
-                b9c b9cVar = va2Var.O;
+                qa2 qa2Var = (qa2) obj;
+                ta2 ta2Var = (ta2) ((ra2) obj2).e;
+                t7c t7cVar = ta2Var.O;
                 if (i == 5) {
-                    View I = b9cVar.I(sa2Var);
-                    W = I != null ? b9cVar.W(I) : null;
+                    View I = t7cVar.I(qa2Var);
+                    W = I != null ? t7cVar.W(I) : null;
                     if (W != null && (b = W.b()) != -1) {
-                        int i2 = b - va2Var.I0;
-                        int i3 = va2Var.e0;
+                        int i2 = b - ta2Var.I0;
+                        int i3 = ta2Var.e0;
                         if (i2 != i3 - 1) {
-                            vp9 N = b9cVar.N(b + 1);
+                            vo9 N = t7cVar.N(b + 1);
                             if (N != null) {
                                 View view = N.a;
-                                if (view instanceof az8) {
-                                    ((az8) view).getTextView().requestFocus();
+                                if (view instanceof ay8) {
+                                    ((ay8) view).getTextView().requestFocus();
                                 }
                             }
-                        } else if (i3 < va2Var.b0) {
-                            va2Var.c0();
+                        } else if (i3 < ta2Var.b0) {
+                            ta2Var.c0();
                         } else {
-                            va2Var.d.j(sa2Var.getTextView());
+                            ta2Var.d.j(qa2Var.getTextView());
                         }
                     }
                     break;
                 }
                 break;
             default:
-                uy8 uy8Var = (uy8) obj;
-                xy8 xy8Var = ((vy8) obj2).d;
+                ux8 ux8Var = (ux8) obj;
+                xx8 xx8Var = ((vx8) obj2).d;
                 if (i == 5) {
-                    b9c b9cVar2 = xy8Var.c;
-                    View I2 = b9cVar2.I(uy8Var);
-                    W = I2 != null ? b9cVar2.W(I2) : null;
+                    t7c t7cVar2 = xx8Var.c;
+                    View I2 = t7cVar2.I(ux8Var);
+                    W = I2 != null ? t7cVar2.W(I2) : null;
                     if (W != null && (b2 = W.b()) != -1) {
-                        int i4 = b2 - xy8Var.r0;
-                        int i5 = xy8Var.H;
+                        int i4 = b2 - xx8Var.r0;
+                        int i5 = xx8Var.H;
                         if (i4 != i5 - 1) {
-                            vp9 N2 = xy8Var.c.N(b2 + 1);
+                            vo9 N2 = xx8Var.c.N(b2 + 1);
                             if (N2 != null) {
                                 View view2 = N2.a;
-                                if (view2 instanceof az8) {
-                                    ((az8) view2).getTextView().requestFocus();
+                                if (view2 instanceof ay8) {
+                                    ((ay8) view2).getTextView().requestFocus();
                                 }
                             }
-                        } else if (i5 < xy8Var.n) {
-                            xy8Var.o0();
+                        } else if (i5 < xx8Var.n) {
+                            xx8Var.o0();
                         } else {
-                            cn.x1(uy8Var.getTextView());
+                            cn.x1(ux8Var.getTextView());
                         }
                     }
                     break;

@@ -1,31 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class tm1 extends um1 {
-    public final Throwable a;
-
-    public tm1(Throwable th) {
-        this.a = th;
-    }
+public final class tm1 {
+    public static final sm1 b = new sm1();
+    public final Object a;
 
     public final boolean equals(Object obj) {
         if (obj instanceof tm1) {
-            return q46.a(this.a, ((tm1) obj).a);
+            return this.a.equals(((tm1) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
+        return this.a.hashCode();
     }
 
-    @Override // um1
     public final String toString() {
-        return "Closed(" + this.a + ')';
+        Object obj = this.a;
+        if (obj instanceof rm1) {
+            return ((rm1) obj).toString();
+        }
+        return "Value(" + obj + ')';
     }
 }

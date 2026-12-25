@@ -1,42 +1,27 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class iud extends yb5 {
-    @Override // dj0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        return queryLocalInterface instanceof svd ? (svd) queryLocalInterface : new svd(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
+public abstract class iud {
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public iud(int i) {
+        this.a = i;
     }
 
-    @Override // dj0
-    public final pg4[] f() {
-        return s6e.c;
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    @Override // dj0
-    public final int i() {
-        return 253600000;
-    }
+    public abstract void a(Status status);
 
-    @Override // dj0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
+    public abstract void b(RuntimeException runtimeException);
 
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
+    public abstract void c(t7b t7bVar, boolean z);
 
-    @Override // dj0
-    public final boolean p() {
-        return true;
-    }
+    public abstract void d(ftd ftdVar);
 }

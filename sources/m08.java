@@ -1,36 +1,31 @@
 // default package
 
-import org.telegram.tlgen.TLMethod_feed_readFeed;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m08 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c18 b;
-    public final /* synthetic */ y08 c;
+public final class m08 extends s79 implements a76 {
+    private final Path b;
+    public final Matrix c;
 
-    public /* synthetic */ m08(c18 c18Var, y08 y08Var, byte b) {
-        this.a = b;
-        this.b = c18Var;
-        this.c = y08Var;
+    public m08(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y08 y08Var = this.c;
-        c18 c18Var = this.b;
-        switch (b) {
-            case 0:
-                c18Var.z1(y08Var);
-                break;
-            default:
-                c18Var.getClass();
-                y08Var.K = null;
-                TLMethod_feed_readFeed tLMethod_feed_readFeed = new TLMethod_feed_readFeed();
-                tLMethod_feed_readFeed.max_position = y08Var.J;
-                c18Var.getConnectionsManager().sendRequest(tLMethod_feed_readFeed, new g08(c18Var, (byte) 1));
-                break;
+    @Override // a76
+    public final void e(y66 y66Var) {
+        if (getAlpha() <= 0.0f || !(getBackground() instanceof ho0)) {
+            return;
         }
+        float scaleX = getScaleX();
+        float scaleY = getScaleY();
+        Matrix matrix = this.c;
+        matrix.setScale(scaleX, scaleY);
+        ((ho0) getBackground()).m().transform(matrix, this.b);
+        y66Var.a(this.b);
     }
 }

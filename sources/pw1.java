@@ -1,22 +1,49 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class pw1 extends uo9 implements aqb {
-    public final /* synthetic */ yx1 i3;
+public final /* synthetic */ class pw1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gx1 b;
+    public final /* synthetic */ qh7 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pw1(yx1 yx1Var, Context context, wx1 wx1Var) {
-        super(context, wx1Var);
-        this.i3 = yx1Var;
+    public /* synthetic */ pw1(gx1 gx1Var, qh7 qh7Var, byte b) {
+        this.a = b;
+        this.b = gx1Var;
+        this.c = qh7Var;
     }
 
-    @Override // aqb
-    public final void b(int[] iArr) {
-        yx1 yx1Var = this.i3;
-        iArr[0] = ((int) yx1Var.X9) - cn.M(4.0f);
-        iArr[1] = dg9.f(3.0f, yx1Var.E0.getPaddingBottom(), yx1Var.E0.getMeasuredHeight());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qh7 qh7Var = this.c;
+        gx1 gx1Var = this.b;
+        switch (b) {
+            case 0:
+                wx1 wx1Var = gx1Var.a;
+                wx1Var.o6();
+                UndoView undoView = wx1Var.R3;
+                if (undoView != null) {
+                    undoView.k(0L, (wx1Var.e0.getVisibility() != 0 || wx1Var.X.getVisibility() == 0) ? 17 : 16, qh7Var.F0(), null, null, new pw1(gx1Var, qh7Var, (byte) 2));
+                    break;
+                }
+                break;
+            case 1:
+                wx1 wx1Var2 = gx1Var.a;
+                wx1Var2.Fc = qh7Var.i1();
+                wx1Var2.Gc = 0;
+                break;
+            default:
+                wx1 wx1Var3 = gx1Var.a;
+                if (wx1Var3.x5()) {
+                    cpa b2 = cpa.b(qh7Var.F0(), wx1Var3.p6, wx1Var3.J5, wx1Var3.q4, null, false, null, null, null, true, 0, 0, null, false);
+                    b2.K = wx1Var3.e7();
+                    wx1Var3.getSendMessagesHelper().q0(b2);
+                    break;
+                }
+                break;
+        }
     }
 }

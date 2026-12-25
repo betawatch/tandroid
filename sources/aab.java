@@ -1,101 +1,51 @@
 // default package
 
-import android.text.Editable;
 import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class aab implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ ab8 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class aab implements xwc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ndb b;
 
-    public aab(int i, EditTextBoldCursor editTextBoldCursor, ab8 ab8Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = ab8Var;
-        this.e = iArr;
-        this.f = textView;
+    public /* synthetic */ aab(ndb ndbVar, byte b) {
+        this.a = b;
+        this.b = ndbVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
-            return;
-        }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > pq7.v1(this.b).r4.c3.f() / 1.0E9d) {
-                    this.a = true;
-                    d = pq7.v1(this.b).r4.c3.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    ab8 ab8Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    cn.E3(i, ab8Var, null);
-                } else if (d > 0.0d && d < pq7.v1(this.b).r4.b3.f() / 1.0E9d) {
-                    this.a = true;
-                    d = pq7.v1(this.b).r4.b3.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    ab8 ab8Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    cn.E3(i2, ab8Var2, null);
+    @Override // xwc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
+                break;
+            default:
+                ArrayList arrayList = (ArrayList) obj;
+                ndb ndbVar = this.b;
+                fx0 fx0Var = new fx0((Object) ndbVar, obj3, (Object) arrayList, obj2, (byte) 23);
+                ArrayList arrayList2 = new ArrayList();
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj4 = arrayList.get(i);
+                    i++;
+                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
+                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !ndbVar.V2.contains(starGift.slug) && (ndbVar.W2.contains(starGift.slug) || ndbVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(ndbVar.a).D().c(starGift.gift_address)))) {
+                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
+                    }
                 }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
+                if (!arrayList2.isEmpty()) {
+                    ndbVar.g2(arrayList2, 0, new z08((Object) new boolean[]{false}, (Object) fx0Var, (Object) new int[]{arrayList2.size()}, (byte) 10));
+                    break;
+                } else {
+                    fx0Var.a(Boolean.TRUE);
+                    break;
                 }
-            }
-        } catch (Exception unused2) {
-            d = 0.0d;
+                break;
         }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        yk0.h();
-        sb.append(yk0.f("USD", 2, (long) (d * pq7.v1(this.b).r4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

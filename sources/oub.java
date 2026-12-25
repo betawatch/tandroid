@@ -1,33 +1,41 @@
 // default package
 
-import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class oub extends lx7 {
-    private final Path R;
-    public final /* synthetic */ svb S;
+public final class oub extends pub {
+    public final /* synthetic */ bn3 g;
+    public final /* synthetic */ float h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oub(svb svbVar, Activity activity, cb3 cb3Var, to0 to0Var) {
-        super(activity, cb3Var, to0Var);
-        this.S = svbVar;
-        this.R = new Path();
+    public oub(bn3 bn3Var, float f) {
+        this.g = bn3Var;
+        this.h = f;
     }
 
-    @Override // lx7
-    public final void a(xo0 xo0Var, Canvas canvas, RectF rectF, float f) {
-        if (canvas.isHardwareAccelerated()) {
-            canvas.save();
-            this.R.rewind();
-            this.R.addRoundRect(rectF, f, f, Path.Direction.CW);
-            canvas.clipPath(this.R);
-            canvas.translate(0.0f, 0.0f);
-            xo0Var.b(canvas, true);
-            canvas.restore();
+    @Override // pub
+    public final void a(Canvas canvas, float f) {
+        float pow = (float) Math.pow(f, 16.0d);
+        bn3 bn3Var = this.g;
+        float f2 = this.h;
+        bn3Var.c(canvas, f2, f2, pow);
+    }
+
+    @Override // pub
+    public final void e() {
+        bn3 bn3Var = this.g;
+        bn3Var.post(new an3(bn3Var, (byte) 1));
+    }
+
+    @Override // pub
+    public final void f(boolean z) {
+        bn3 bn3Var = this.g;
+        bn3Var.x = true;
+        bn3Var.invalidate();
+        if (z) {
+            bn3Var.getLocationInWindow(new int[2]);
+            LaunchActivity.b0((bn3Var.getWidth() / 2.0f) + r5[0], (bn3Var.getHeight() / 2.0f) + r5[1], 1.0f);
         }
     }
 }

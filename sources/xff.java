@@ -1,98 +1,99 @@
 // default package
 
-import java.io.IOException;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class xff implements Cloneable {
-    public final bgf a;
-    public bgf b;
-    public boolean c = false;
-
-    public xff(bgf bgfVar) {
-        this.a = bgfVar;
-        this.b = (bgf) bgfVar.d(4);
-    }
-
-    public static void b(bgf bgfVar, bgf bgfVar2) {
-        sof sofVar = sof.c;
-        sofVar.getClass();
-        sofVar.a(bgfVar.getClass()).e(bgfVar, bgfVar2);
-    }
-
-    public final void a(bgf bgfVar) {
-        if (this.c) {
-            d();
-            this.c = false;
+public abstract class xff {
+    public static long a(long j, long j2) {
+        long j3 = j + j2;
+        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
+            return j3;
         }
-        b(this.b, bgfVar);
+        throw new ArithmeticException(jz6.q(k09.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
     }
 
-    public final void c(byte[] bArr, int i, fdf fdfVar) {
-        if (this.c) {
-            d();
-            this.c = false;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static long b(long j, long j2, RoundingMode roundingMode) {
+        roundingMode.getClass();
+        long j3 = j / j2;
+        long j4 = j - (j2 * j3);
+        if (j4 == 0) {
+            return j3;
         }
-        try {
-            sof sofVar = sof.c;
-            bgf bgfVar = this.b;
-            sofVar.getClass();
-            kpf a = sofVar.a(bgfVar.getClass());
-            bgf bgfVar2 = this.b;
-            m3e m3eVar = new m3e();
-            fdfVar.getClass();
-            a.c(bgfVar2, bArr, 0, i, m3eVar);
-        } catch (IndexOutOfBoundsException unused) {
-            throw thf.a();
-        } catch (thf e) {
-            throw e;
-        } catch (IOException e2) {
-            w5c.i("Reading from byte array should not throw IOException.", e2);
+        int i = ((int) ((j ^ j2) >> 63)) | 1;
+        switch (gv6.a[roundingMode.ordinal()]) {
+            case 1:
+                ggf.b(j4 == 0);
+                return j3;
+            case 2:
+                return j3;
+            case 3:
+                if (i >= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 4:
+                return j3 + i;
+            case 5:
+                if (i <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 6:
+            case 7:
+            case 8:
+                long abs = Math.abs(j4);
+                long abs2 = abs - (Math.abs(j2) - abs);
+                if (abs2 == 0) {
+                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
+                        return j3;
+                    }
+                } else if (abs2 <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            default:
+                bf5.i();
+                return 0L;
         }
     }
 
-    public final /* synthetic */ Object clone() {
-        xff xffVar = (xff) this.a.d(5);
-        xffVar.a(e());
-        return xffVar;
-    }
-
-    public final void d() {
-        bgf bgfVar = (bgf) this.b.d(4);
-        b(bgfVar, this.b);
-        this.b = bgfVar;
-    }
-
-    public final bgf e() {
-        boolean z = this.c;
-        bgf bgfVar = this.b;
-        if (z) {
-            return bgfVar;
+    public static long c(long j, long j2) {
+        ggf.a(j, "a");
+        ggf.a(j2, "b");
+        if (j == 0) {
+            return j2;
         }
-        sof sofVar = sof.c;
-        sofVar.getClass();
-        sofVar.a(bgfVar.getClass()).b(bgfVar);
-        this.c = true;
-        return this.b;
+        if (j2 == 0) {
+            return j;
+        }
+        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
+        long j3 = j >> numberOfTrailingZeros;
+        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
+        long j4 = j2 >> numberOfTrailingZeros2;
+        while (j3 != j4) {
+            long j5 = j3 - j4;
+            long j6 = (j5 >> 63) & j5;
+            long j7 = (j5 - j6) - j6;
+            j4 += j6;
+            j3 = j7 >> Long.numberOfTrailingZeros(j7);
+        }
+        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
     }
 
-    public final bgf f() {
-        bgf e = e();
-        boolean z = true;
-        byte byteValue = ((Byte) e.d(1)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue == 0) {
-                z = false;
-            } else {
-                sof sofVar = sof.c;
-                sofVar.getClass();
-                z = sofVar.a(e.getClass()).a(e);
-                e.d(2);
+    public static long d(long j, long j2) {
+        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
+        if (numberOfLeadingZeros > 65) {
+            return j * j2;
+        }
+        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
+        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
+            long j4 = j * j2;
+            if (j == 0 || j4 / j == j2) {
+                return j4;
             }
         }
-        if (z) {
-            return e;
-        }
-        throw new su2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        return j3;
     }
 }

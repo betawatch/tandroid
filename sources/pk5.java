@@ -1,15 +1,36 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class pk5 extends d59 {
-    public final /* synthetic */ yl5 I;
+public final /* synthetic */ class pk5 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ef b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pk5(yl5 yl5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.I = yl5Var;
+    public /* synthetic */ pk5(Object obj, ef efVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = efVar;
+        this.c = editTextBoldCursor;
+    }
+
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        ef efVar = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((wk5) obj).b.g1(null, efVar, editTextBoldCursor, true);
+                break;
+            default:
+                ((rk5) obj).q1.b.g1(null, efVar, editTextBoldCursor, true);
+                break;
+        }
     }
 }

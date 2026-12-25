@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class cvc extends n23 {
-    public static final cvc c = new cvc();
+import java.util.ArrayList;
 
-    @Override // n23
-    public final void d(k23 k23Var, Runnable runnable) {
-        mi3.d.c.b(runnable, true);
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class cvc {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
 
-    @Override // n23
-    public final n23 f(int i) {
-        ahf.a(i);
-        return i >= i4c.d ? this : super.f(i);
-    }
-
-    @Override // n23
-    public final String toString() {
-        return "Dispatchers.IO";
+    public cvc(int i) {
+        this.a = i;
     }
 }

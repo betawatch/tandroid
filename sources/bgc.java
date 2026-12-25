@@ -1,14 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum bgc extends rhc {
+public enum bgc extends hgc {
     public bgc() {
-        super("ScriptDataDoubleEscapeEnd", 32);
+        super("BogusDoctype", 65);
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        rhc.a(bfcVar, on1Var, rhc.O, rhc.V);
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        cec cecVar = hgc.a;
+        if (d == '>') {
+            rdcVar.j();
+            rdcVar.c = cecVar;
+        } else {
+            if (d != 65535) {
+                return;
+            }
+            rdcVar.j();
+            rdcVar.c = cecVar;
+        }
     }
 }

@@ -1,6 +1,6 @@
 package org.telegram.tgnet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class TLParseException extends RuntimeException {
     private TLParseException(String str) {
@@ -9,9 +9,9 @@ public class TLParseException extends RuntimeException {
 
     public static void doThrowOrLog(InputSerializedData inputSerializedData, String str, int i, boolean z) {
         TLParseException tLParseException = new TLParseException(String.format("can't parse magic %x in %s. Source: %s", Integer.valueOf(i), str, inputSerializedData != null ? inputSerializedData.getDataSourceType() : null));
-        tk4.g(tLParseException, i != -847714938);
+        rk4.g(tLParseException, i != -847714938);
         if (i != -847714938 && i != -779361553 && i != -212046591) {
-            cn.g3(new vub(tLParseException, (byte) 7));
+            cn.g3(new tsb(tLParseException, (byte) 9));
         }
         if (z) {
             throw tLParseException;
@@ -20,6 +20,6 @@ public class TLParseException extends RuntimeException {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$doThrowOrLog$0(TLParseException tLParseException) {
-        j38.e().k(j38.V5, tLParseException);
+        v28.e().k(v28.V5, tLParseException);
     }
 }

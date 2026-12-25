@@ -1,53 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xt7 extends c4 {
-    public static final Parcelable.Creator<xt7> CREATOR = new vtd(13);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final String f;
-    public final String h;
-    public final int n;
-    public final int r;
+public enum xt7 {
+    c(new int[]{0, 0, 0}, 0),
+    d(new int[]{10, 12, 14}, 1),
+    e(new int[]{9, 11, 13}, 2),
+    f(new int[]{0, 0, 0}, 3),
+    h(new int[]{8, 16, 16}, 4),
+    n(new int[]{0, 0, 0}, 7),
+    r(new int[]{8, 10, 12}, 8),
+    s(new int[]{0, 0, 0}, 5),
+    w(new int[]{0, 0, 0}, 9),
+    x(new int[]{8, 10, 12}, 13);
 
-    public xt7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = j2;
-        this.f = str;
-        this.h = str2;
-        this.n = i4;
-        this.r = i5;
+    public final int[] a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    xt7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        umf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        umf.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        umf.l(parcel, 6, this.f);
-        umf.l(parcel, 7, this.h);
-        umf.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        umf.q(parcel, 9, 4);
-        parcel.writeInt(this.r);
-        umf.s(parcel, r);
+    public final int a(kyc kycVar) {
+        byte b = kycVar.a;
+        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
     }
 }

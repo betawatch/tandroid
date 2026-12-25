@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class ColorPicker extends FrameLayout {
     public static final int[] d = {-1431751, -2409774, -13610525, -11942419, -8337308, -205211, -223667, -16777216, -1};
@@ -52,7 +52,7 @@ public class ColorPicker extends FrameLayout {
         int green2 = Color.green(i4);
         int blue = Color.blue(i3);
         int blue2 = Color.blue(i4);
-        return Color.argb(j38.d4, Math.min(j38.d4, (int) (((red2 - red) * min) + red)), Math.min(j38.d4, (int) (((green2 - green) * min) + green)), Math.min(j38.d4, (int) (((blue2 - blue) * min) + blue)));
+        return Color.argb(v28.d4, Math.min(v28.d4, (int) (((red2 - red) * min) + red)), Math.min(v28.d4, (int) (((green2 - green) * min) + green)), Math.min(v28.d4, (int) (((blue2 - blue) * min) + blue)));
     }
 
     private void setDraggingFactor(float f) {
@@ -68,8 +68,8 @@ public class ColorPicker extends FrameLayout {
         return null;
     }
 
-    public s0c getSwatch() {
-        return new s0c(this.a, this.b, a(this.a));
+    public lzb getSwatch() {
+        return new lzb(this.a, this.b, a(this.a));
     }
 
     @Override // android.view.View
@@ -103,9 +103,9 @@ public class ColorPicker extends FrameLayout {
         throw null;
     }
 
-    public void setSwatch(s0c s0cVar) {
-        setLocation(s0cVar.b);
-        setWeight(s0cVar.c);
+    public void setSwatch(lzb lzbVar) {
+        setLocation(lzbVar.b);
+        setWeight(lzbVar.c);
     }
 
     public void setUndoEnabled(boolean z) {
@@ -117,6 +117,6 @@ public class ColorPicker extends FrameLayout {
         invalidate();
     }
 
-    public void setDelegate(zq2 zq2Var) {
+    public void setDelegate(xq2 xq2Var) {
     }
 }

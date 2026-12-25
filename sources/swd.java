@@ -1,99 +1,80 @@
 // default package
 
-import android.os.AsyncTask;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Set;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Semaphore;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class swd {
-    public ao6 a;
-    public boolean b = false;
-    public boolean c = false;
-    public boolean d = true;
-    public boolean e = false;
-    public Executor f;
-    public volatile qz g;
-    public volatile qz h;
-    public final Semaphore i;
-    public final Set j;
+public final class swd extends cta {
+    public final cu2 b;
+    public final /* synthetic */ vyd c;
 
-    public swd(SignInHubActivity signInHubActivity, Set set) {
-        signInHubActivity.getApplicationContext();
-        this.i = new Semaphore(0);
-        this.j = set;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public swd(vyd vydVar, cu2 cu2Var) {
+        super((byte) 3);
+        this.c = vydVar;
+        cu2Var.getClass();
+        this.b = cu2Var;
     }
 
-    public final void a() {
-        if (this.h != null || this.g == null) {
-            return;
-        }
-        this.g.getClass();
-        if (this.f == null) {
-            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
-        }
-        qz qzVar = this.g;
-        Executor executor = this.f;
-        if (qzVar.b == 1) {
-            qzVar.b = 2;
-            executor.execute(qzVar.a);
-            return;
-        }
-        int F = j19.F(qzVar.b);
-        if (F == 1) {
-            w5c.h("Cannot execute task: the task is already running.");
-        } else if (F != 2) {
-            w5c.h("We should never reach this state");
-        } else {
-            w5c.h("Cannot execute task: the task has already been executed (a task can be executed only once)");
-        }
-    }
-
-    public final boolean b() {
-        if (this.g == null) {
-            return false;
-        }
-        boolean z = this.b;
-        if (!z) {
-            if (z) {
-                c();
-            } else {
-                this.e = true;
+    @Override // cta, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (!d3Var.hasNext()) {
+                return;
             }
+            d3Var.next();
+            d3Var.remove();
         }
-        qz qzVar = this.h;
-        qz qzVar2 = this.g;
-        if (qzVar != null) {
-            qzVar2.getClass();
-            this.g = null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // cta, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
             return false;
         }
-        qzVar2.getClass();
-        qz qzVar3 = this.g;
-        qzVar3.c.set(true);
-        boolean cancel = qzVar3.a.cancel(false);
-        if (cancel) {
-            this.h = this.g;
-        }
-        this.g = null;
-        return cancel;
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
     }
 
-    public final void c() {
-        b();
-        this.g = new qz(this);
-        a();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        Class<?> cls = getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append(" id=0}");
-        return sb.toString();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
     }
 }

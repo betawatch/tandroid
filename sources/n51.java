@@ -1,29 +1,119 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class n51 extends r41 {
-    public float a;
-    public m51 b;
-    public yg0 c;
-    public kp d;
-    public boolean e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 
-    @Override // a51
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public class n51 extends View {
+    public final Paint a;
+    public long b;
+    public int c;
+    public String d;
+    public int e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public int n;
+    public float r;
+    public final TextPaint s;
+    public long w;
+    public final RectF x;
+
+    public n51(Context context, z6c z6cVar) {
+        super(context);
+        this.r = 1.0f;
+        this.x = new RectF();
+        TextPaint textPaint = new TextPaint(1);
+        this.s = textPaint;
+        textPaint.setTextSize(cn.M(12.0f));
+        textPaint.setTypeface(cn.r1("fonts/num.otf"));
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(cn.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        setColor(d7c.u0(d7c.qj, z6cVar));
     }
 
-    public void setProgress(float f) {
-        if (this.e != (f < 1.0f)) {
-            this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(m93.h).start();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int ceil = this.b > 0 ? (int) Math.ceil(r2 / 1000.0f) : 0;
+        float M = cn.M(1.0f);
+        float M2 = cn.M(1.0f);
+        float measuredWidth = getMeasuredWidth() - cn.M(1.0f);
+        float measuredHeight = getMeasuredHeight() - cn.M(1.0f);
+        RectF rectF = this.x;
+        rectF.set(M, M2, measuredWidth, measuredHeight);
+        int i = this.c;
+        TextPaint textPaint = this.s;
+        if (i != ceil) {
+            this.c = ceil;
+            this.d = String.valueOf(Math.max(0, ceil));
+            StaticLayout staticLayout = this.f;
+            if (staticLayout != null) {
+                this.h = staticLayout;
+                this.r = 0.0f;
+                this.n = this.e;
+            }
+            this.e = (int) Math.ceil(textPaint.measureText(r2));
+            this.f = new StaticLayout(this.d, textPaint, ConnectionsManager.DEFAULT_DATACENTER_ID, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         }
-        this.a = f;
-        this.b.invalidate();
+        float f = this.r;
+        if (f < 1.0f) {
+            float f2 = f + 0.10666667f;
+            this.r = f2;
+            if (f2 > 1.0f) {
+                this.r = 1.0f;
+            } else {
+                invalidate();
+            }
+        }
+        int alpha = textPaint.getAlpha();
+        if (this.h != null) {
+            float f3 = this.r;
+            if (f3 < 1.0f) {
+                textPaint.setAlpha((int) ((1.0f - f3) * alpha));
+                canvas.save();
+                canvas.translate(rectF.centerX() - (this.n / 2.0f), ((cn.M(10.0f) * this.r) + (rectF.centerY() - (this.h.getHeight() / 2.0f))) - cn.M(0.5f));
+                this.h.draw(canvas);
+                textPaint.setAlpha(alpha);
+                canvas.restore();
+            }
+        }
+        if (this.f != null) {
+            float f4 = this.r;
+            if (f4 != 1.0f) {
+                textPaint.setAlpha((int) (alpha * f4));
+            }
+            canvas.save();
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), hd9.d(1.0f, this.r, cn.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - cn.M(0.5f));
+            this.f.draw(canvas);
+            if (this.r != 1.0f) {
+                textPaint.setAlpha(alpha);
+            }
+            canvas.restore();
+        }
+        canvas.drawArc(rectF, -90.0f, (Math.max(0L, this.b) / 5000.0f) * (-360.0f), false, this.a);
+        if (this.w != 0) {
+            long currentTimeMillis = System.currentTimeMillis();
+            this.b -= currentTimeMillis - this.w;
+            this.w = currentTimeMillis;
+        } else {
+            this.w = System.currentTimeMillis();
+        }
+        invalidate();
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    public void setColor(int i) {
+        this.s.setColor(i);
+        this.a.setColor(i);
     }
 }

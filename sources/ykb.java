@@ -1,40 +1,35 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
+import j$.util.Objects;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final class ykb {
-    public boolean a;
-    public String b;
-    public long c;
-    public un1 d;
-    public un1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+    public final String a;
+    public final b16 b;
+    public final b16 c;
+    public final b16 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ykb(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public ykb(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
+        this.a = str;
+        this.b = b16.b(hashMap);
+        this.c = b16.b(hashMap2);
+        this.d = b16.b(hashMap3);
     }
 
-    public final void a(int i, int i2, int i3, cyc cycVar) {
-        if (this.k) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.k = true;
-        TLMethod_stats_loadAsyncGraph tLMethod_stats_loadAsyncGraph = new TLMethod_stats_loadAsyncGraph();
-        tLMethod_stats_loadAsyncGraph.token = this.f;
-        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tLMethod_stats_loadAsyncGraph, new f4b(this, cycVar, (byte) 8), null, null, 0, i3, 1, true), i2);
+        if (!(obj instanceof ykb)) {
+            return false;
+        }
+        ykb ykbVar = (ykb) obj;
+        return Objects.equals(this.a, ykbVar.a) && this.b.equals(ykbVar.b) && this.c.equals(ykbVar.c) && this.d.equals(ykbVar.d);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, this.d);
     }
 }

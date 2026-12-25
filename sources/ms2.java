@@ -1,85 +1,66 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ms2 implements dyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qs2 b;
+public final class ms2 extends ws8 {
+    public final /* synthetic */ os2 a;
 
-    public /* synthetic */ ms2(qs2 qs2Var, byte b) {
-        this.a = b;
-        this.b = qs2Var;
+    public ms2(os2 os2Var) {
+        this.a = os2Var;
     }
 
-    @Override // dyc
-    public final void a(Object obj, Object obj2) {
-        ArrayList<TL_communities.CommunityPeer> arrayList;
+    @Override // ws8, ct8
+    public final void F() {
+        this.a.x.getImageReceiver().u0(true, true);
+    }
+
+    @Override // ws8, ct8
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
         TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i = 0;
-        qs2 qs2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    d61.b0(qs2Var).g0(tL_error, false);
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                arrayList2.add(htc.l(j38.V1, qs2Var.s));
-                if (hh2.y(1, qs2Var.M)) {
-                    TLRPC.Chat chat = qs2Var.M;
-                    htc c = htc.c(j38.W1, R.drawable.outline_profile_photo, xo6.M0((chat == null || (chatPhoto = chat.photo) == null || (chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) ? 2131751774 : 2131751775, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(htc.G(2, cn.M(14.0f)));
-                    arrayList2.add(htc.u(0, xo6.M0(2131751797, null)));
-                    arrayList2.add(htc.j(7, qs2Var.r));
-                    arrayList2.add(htc.G(1, cn.M(14.0f)));
-                }
-                if (hh2.w(2, qs2Var.M)) {
-                    arrayList2.add(htc.u(3, xo6.M0(2131751795, null)));
-                    htc z = htc.z(j38.f2, xo6.M0(2131751766, null), xo6.M0(2131751765, null));
-                    z.N(qs2Var.n);
-                    arrayList2.add(z);
-                    htc z2 = htc.z(j38.g2, xo6.M0(2131751764, null), xo6.M0(2131751763, null));
-                    z2.N(!qs2Var.n);
-                    arrayList2.add(z2);
-                    arrayList2.add(htc.G(4, cn.M(14.0f)));
-                }
-                if (hh2.N(qs2Var.M)) {
-                    String M0 = xo6.M0(2131751888, null);
-                    TLRPC.ChatFull chatFull = qs2Var.N;
-                    arrayList2.add(htc.d(j38.X1, R.drawable.msg_admins, M0, chatFull != null ? Integer.toString(chatFull.admins_count) : ""));
-                    String M02 = xo6.M0(2131751818, null);
-                    TLRPC.ChatFull chatFull2 = qs2Var.N;
-                    arrayList2.add(htc.d(j38.Y1, R.drawable.community_requests_outline_24, M02, chatFull2 != null ? Integer.toString(chatFull2.requests_pending) : ""));
-                    String M03 = xo6.M0(2131751804, null);
-                    TLRPC.ChatFull chatFull3 = qs2Var.N;
-                    arrayList2.add(htc.d(j38.Z1, R.drawable.msg_user_remove, M03, chatFull3 != null ? Integer.toString(chatFull3.kicked_count) : ""));
-                }
-                arrayList2.add(htc.G(5, cn.M(14.0f)));
-                htc c2 = htc.c(j38.b2, R.drawable.msg_groups_create, xo6.M0(2131751841, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                TLRPC.ChatFull chatFull4 = qs2Var.N;
-                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i < size) {
-                        TL_communities.CommunityPeer communityPeer = arrayList.get(i);
-                        i++;
-                        arrayList2.add(htc.x(qs2Var.getMessagesController().e2(km3.n(communityPeer.peer))));
-                    }
-                    break;
-                }
-                break;
+        if (fileLocation != null) {
+            os2 os2Var = this.a;
+            TLRPC.Chat O0 = os2Var.getMessagesController().O0(Long.valueOf(os2Var.c));
+            if (O0 == null || (chatPhoto = O0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
+                fileLocation2 = null;
+            }
+            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                int[] iArr = new int[2];
+                os2Var.x.getLocationInWindow(iArr);
+                dt8 dt8Var = new dt8();
+                dt8Var.b = iArr[0];
+                dt8Var.c = iArr[1];
+                yg0 yg0Var = os2Var.x;
+                dt8Var.d = yg0Var;
+                ImageReceiver imageReceiver = yg0Var.getImageReceiver();
+                dt8Var.a = imageReceiver;
+                dt8Var.f = -os2Var.c;
+                dt8Var.e = imageReceiver.o();
+                dt8Var.g = -1L;
+                dt8Var.h = os2Var.x.getImageReceiver().y();
+                dt8Var.k = 1.0f;
+                dt8Var.p = true;
+                return dt8Var;
+            }
         }
+        return null;
+    }
+
+    @Override // ws8, ct8
+    public final void g(String str, String str2, boolean z) {
+        this.a.J.p(str, str2, z);
+    }
+
+    @Override // ws8, ct8
+    public final boolean s() {
+        return false;
+    }
+
+    @Override // ws8, ct8
+    public final int x() {
+        return 1;
     }
 }

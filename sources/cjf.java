@@ -1,40 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cjf extends sue {
-    private static final cjf zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        cjf cjfVar = new cjf();
-        zzb = cjfVar;
-        sue.k(cjf.class, cjfVar);
+public final class cjf extends eif {
+    @Override // eif
+    public final void a(sef sefVar, sef sefVar2, long j) {
+        pgf pgfVar = (pgf) nrf.l(sefVar, j);
+        pgf pgfVar2 = (pgf) nrf.l(sefVar2, j);
+        int size = pgfVar.size();
+        int size2 = pgfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!pgfVar.zza()) {
+                pgfVar = pgfVar.zza(size2 + size);
+            }
+            pgfVar.addAll(pgfVar2);
+        }
+        if (size > 0) {
+            pgfVar2 = pgfVar;
+        }
+        nrf.d(j, sefVar, pgfVar2);
     }
 
-    public static cjf n() {
-        return zzb;
-    }
-
-    @Override // sue
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new j3f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", oje.i});
-        }
-        if (i2 == 3) {
-            return new cjf();
-        }
-        if (i2 == 4) {
-            return new uhe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // eif
+    public final void b(long j, Object obj) {
+        ((pgf) nrf.l(obj, j)).zzb();
     }
 }

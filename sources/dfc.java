@@ -1,39 +1,25 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum dfc extends rhc {
+public enum dfc extends hgc {
     public dfc() {
-        super("RcdataLessthanSign", 10);
+        super("MarkupDeclarationOpen", 43);
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.m('/')) {
-            bfcVar.e();
-            bfcVar.a(rhc.w);
-            return;
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        if (mn1Var.k("--")) {
+            rdcVar.n.s();
+            rdcVar.c = hgc.l0;
+        } else if (mn1Var.l("DOCTYPE")) {
+            rdcVar.c = hgc.r0;
+        } else if (mn1Var.k("[CDATA[")) {
+            rdcVar.e();
+            rdcVar.c = hgc.H0;
+        } else {
+            rdcVar.m(this);
+            rdcVar.a(hgc.j0);
         }
-        if (on1Var.o() && bfcVar.o != null) {
-            String str = "</" + bfcVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str.toLowerCase(locale);
-            String upperCase = str.toUpperCase(locale);
-            if (on1Var.p(lowerCase) <= -1 && on1Var.p(upperCase) <= -1) {
-                wec d = bfcVar.d(false);
-                String str2 = bfcVar.o;
-                d.e = str2;
-                d.f = str2 != null ? str2.toLowerCase(locale) : "";
-                bfcVar.i = d;
-                bfcVar.k();
-                on1Var.q();
-                bfcVar.c = rhc.a;
-                return;
-            }
-        }
-        bfcVar.h("<");
-        bfcVar.c = rhc.c;
     }
 }

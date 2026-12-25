@@ -1,68 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ox7 {
-    public int[] a;
-    public int b;
+    public final short a;
+    public boolean b;
+    public boolean c;
+    public byte[] d;
+    public int e;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ox7) {
-            ox7 ox7Var = (ox7) obj;
-            int i = ox7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = ox7Var.a;
-                e46 a = amf.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 > i4) {
-                    return true;
-                }
-                while (iArr[i3] == iArr2[i3]) {
-                    if (i3 == i4) {
-                        return true;
-                    }
-                    i3++;
-                }
-                return false;
-            }
-        }
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ox7(int i) {
+        this.a = i;
+        byte[] bArr = new byte[v28.O1];
+        this.d = bArr;
+        bArr[2] = 1;
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (this.b) {
+            int i3 = i2 - i;
+            byte[] bArr2 = this.d;
+            int length = bArr2.length;
+            int i4 = this.e + i3;
+            if (length < i4) {
+                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+                this.d = bArr2;
+            }
+            System.arraycopy(bArr, i, bArr2, this.e, i3);
+            this.e += i3;
         }
-        return i2;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                sb.append((CharSequence) "]");
-                break;
-            }
-            int i3 = iArr[i2];
-            if (i2 == -1) {
-                sb.append((CharSequence) "...");
-                break;
-            }
-            if (i2 != 0) {
-                sb.append((CharSequence) ", ");
-            }
-            sb.append(i3);
-            i2++;
+    public final boolean b(int i) {
+        if (!this.b) {
+            return false;
         }
-        return sb.toString();
+        this.e -= i;
+        this.b = false;
+        this.c = true;
+        return true;
+    }
+
+    public final void c() {
+        this.b = false;
+        this.c = false;
+    }
+
+    public final void d(int i) {
+        tjf.q(!this.b);
+        boolean z = i == this.a;
+        this.b = z;
+        if (z) {
+            this.e = 3;
+            this.c = false;
+        }
     }
 }

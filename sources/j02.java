@@ -1,11 +1,12 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class j02 implements on9, cl {
+public final class j02 implements cl {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public /* synthetic */ j02(ChatActivityEnterView chatActivityEnterView) {
@@ -14,31 +15,37 @@ public final class j02 implements on9, cl {
 
     @Override // cl
     public final void B(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.L1(z, i, i2, 0L, true);
-        fk7 fk7Var = chatActivityEnterView.P0;
-        if (fk7Var != null) {
-            fk7Var.g();
-            chatActivityEnterView.P0 = null;
-        }
+        this.a.L1(z, i, i2, 0L, true);
     }
 
-    public final void a(boolean z) {
+    public final void a() {
+        AnimatorSet animatorSet;
+        float f = ChatActivityEnterView.s9;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        wd wdVar = chatActivityEnterView.Z1;
-        l lVar = chatActivityEnterView.G2;
-        if (lVar != null) {
-            lVar.invalidate();
+        if (!chatActivityEnterView.F5 && (animatorSet = chatActivityEnterView.E5) != null) {
+            chatActivityEnterView.F5 = true;
+            chatActivityEnterView.E5 = null;
+            animatorSet.start();
         }
-        if (z) {
-            return;
+        ValueAnimator valueAnimator = chatActivityEnterView.I5;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        nbd nbdVar = chatActivityEnterView.V1;
-        if (nbdVar != null) {
-            pn9 pn9Var = chatActivityEnterView.l1;
-            nbdVar.c(Math.round(Math.max(1.0f, (pn9Var.w - pn9Var.s) * pn9Var.r)));
+        chatActivityEnterView.K5 = 0.0f;
+        chatActivityEnterView.J5 = 0.0f;
+        yi9 yi9Var = chatActivityEnterView.k1;
+        if (yi9Var != null) {
+            yi9Var.setRotation(0.0f);
+            chatActivityEnterView.k1.setPivotX(r2.getWidth() / 2.0f);
+            chatActivityEnterView.k1.setPivotY(r2.getHeight() / 2.0f);
+            if (chatActivityEnterView.k1.getAnimatedDrawable() == chatActivityEnterView.G5) {
+                chatActivityEnterView.k1.setProgress(0.0f);
+            }
         }
-        cn.r(wdVar);
-        cn.h3(wdVar, 300L);
+        a12 a12Var = chatActivityEnterView.D5;
+        chatActivityEnterView.D5 = null;
+        if (a12Var != null) {
+            a12Var.run();
+        }
     }
 }

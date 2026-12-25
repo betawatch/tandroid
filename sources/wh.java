@@ -8,9 +8,9 @@ import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 import org.telegram.messenger.SmsReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wh implements d68, we, f68, fk3, l45, OnSuccessListener, OnFailureListener {
+public final /* synthetic */ class wh implements p58, we, r58, dk3, j45, OnSuccessListener, OnFailureListener {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ wh(ol olVar) {
@@ -25,7 +25,7 @@ public final /* synthetic */ class wh implements d68, we, f68, fk3, l45, OnSucce
         throw new ConcurrentModificationException();
     }
 
-    @Override // d68
+    @Override // p58
     public final String c(int i) {
         switch (this.a) {
             case 2:
@@ -86,7 +86,7 @@ public final /* synthetic */ class wh implements d68, we, f68, fk3, l45, OnSucce
                 }
                 break;
             case 10:
-                boolean z = xo6.c0;
+                boolean z = uo6.c0;
                 String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
                 if (i >= 24) {
                     break;
@@ -99,16 +99,16 @@ public final /* synthetic */ class wh implements d68, we, f68, fk3, l45, OnSucce
         return String.format("%02d", Integer.valueOf(i));
     }
 
-    @Override // fk3
-    public final void k(ne9 ne9Var) {
+    @Override // dk3
+    public final void k(od9 od9Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        ne9Var.get().getClass();
+        od9Var.get().getClass();
         throw new ClassCastException();
     }
 
-    @Override // l45
+    @Override // j45
     public final Object l(Object obj) {
         Integer num = (Integer) obj;
         switch (this.a) {
@@ -126,8 +126,8 @@ public final /* synthetic */ class wh implements d68, we, f68, fk3, l45, OnSucce
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        boolean z = g41.a;
-        tk4.b("sms listener registered");
+        boolean z = e41.a;
+        rk4.b("sms listener registered");
     }
 
     @Override // we
@@ -146,7 +146,7 @@ public final /* synthetic */ class wh implements d68, we, f68, fk3, l45, OnSucce
         this.a = b;
     }
 
-    @Override // f68
-    public final void g(h68 h68Var, int i) {
+    @Override // r58
+    public final void g(t58 t58Var, int i) {
     }
 }

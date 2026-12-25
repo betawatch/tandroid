@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ma extends k7f {
+public final class ma extends f6f {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ma extends k7f {
         this.c = arrayList2;
     }
 
-    @Override // k7f
+    @Override // f6f
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ma extends k7f {
         }
     }
 
-    @Override // k7f
+    @Override // f6f
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ma extends k7f {
                 }
                 return false;
             default:
-                glc glcVar = (glc) this.b.get(i);
-                glc glcVar2 = (glc) this.c.get(i2);
-                return glcVar.a == glcVar2.a && Objects.equals(glcVar.b, glcVar2.b);
+                wjc wjcVar = (wjc) this.b.get(i);
+                wjc wjcVar2 = (wjc) this.c.get(i2);
+                return wjcVar.a == wjcVar2.a && Objects.equals(wjcVar.b, wjcVar2.b);
         }
     }
 
-    @Override // k7f
+    @Override // f6f
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // k7f
+    @Override // f6f
     public final int d() {
         switch (this.a) {
         }

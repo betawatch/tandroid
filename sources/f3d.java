@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final class f3d {
-    public final double a;
-    public final int b;
-    public final int c;
+    public static final re d = new re(20, (byte) 10);
+    public int a;
+    public gh9 b;
+    public gh9 c;
 
-    public f3d(int i, int i2, double d) {
-        this.a = d;
-        this.b = i;
-        this.c = i2;
+    public static f3d a() {
+        f3d f3dVar = (f3d) d.a0();
+        return f3dVar == null ? new f3d() : f3dVar;
     }
 }

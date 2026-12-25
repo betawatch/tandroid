@@ -1,31 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public interface q22 {
-    i6b H();
+public final class q22 extends df0 {
+    public final /* synthetic */ byte e;
 
-    boolean P();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ q22(byte b, Context context, boolean z) {
+        super(context, z);
+        this.e = b;
+    }
 
-    long R();
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.e) {
+            case 1:
+                if (!zu5.c) {
+                    super.invalidate();
+                    break;
+                } else {
+                    zu5.b.add(this);
+                    break;
+                }
+            default:
+                super.invalidate();
+                break;
+        }
+    }
 
-    long a();
+    @Override // df0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.e) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(this.a.n == 0 ? 0 : bs1.i(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
 
-    long c();
-
-    TLRPC.Chat e();
-
-    fh2 getGroupCall();
-
-    TLRPC.User j();
-
-    void l(int i, int i2, boolean z, int i3, boolean z2, int i4);
-
-    boolean p();
-
-    ec2 r();
-
-    void s();
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.e) {
+            case 1:
+                if (zu5.c) {
+                    zu5.b.add(this);
+                    break;
+                } else {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+        }
+    }
 }

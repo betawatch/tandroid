@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ma0 implements y68 {
+public final class ma0 implements k68 {
     public static final ma0 a = new ma0();
-    public static final jj4 b = jj4.c("performance");
-    public static final jj4 c = jj4.c("crashlytics");
-    public static final jj4 d = jj4.c("sessionSamplingRate");
+    public static final hj4 b = hj4.c("performance");
+    public static final hj4 c = hj4.c("crashlytics");
+    public static final hj4 d = hj4.c("sessionSamplingRate");
 
-    @Override // na4
+    @Override // la4
     public final void a(Object obj, Object obj2) {
-        yb3 yb3Var = (yb3) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, yb3Var.a);
-        z68Var.a(c, yb3Var.b);
-        z68Var.f(d, yb3Var.c);
+        wb3 wb3Var = (wb3) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, wb3Var.a);
+        l68Var.a(c, wb3Var.b);
+        l68Var.f(d, wb3Var.c);
     }
 }

@@ -1,82 +1,128 @@
 // default package
 
+import android.animation.TimeInterpolator;
 import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class wnc {
-    public static final zq9 n;
-    public final Context a;
-    public String b;
-    public unc c;
-    public final zq9 d;
-    public final boolean e;
-    public final short f;
-    public kl6 g;
-    public final cyf h;
-    public final yj3 i;
-    public final tg3 j;
-    public final ei3 k;
-    public Looper l;
-    public final zl0 m;
-
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class wnc extends xrc {
     static {
-        Integer valueOf = Integer.valueOf(j38.J2);
-        Integer valueOf2 = Integer.valueOf(j38.s4);
-        bw4 bw4Var = b16.b;
-        Object[] objArr = {0, 90, valueOf, valueOf2};
-        ljf.a(4, objArr);
-        n = b16.o(4, objArr);
+        xrc.h(new wnc());
     }
 
-    /* JADX WARN: Type inference failed for: r1v2, types: [int, short] */
-    public wnc(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.f = ync.u;
-        bw4 bw4Var = b16.b;
-        zq9 zq9Var = zq9.e;
-        this.h = new cyf((byte) 17);
-        this.i = new DefaultVideoFrameProcessor$Factory$Builder().build();
-        this.j = new tg3(new n61(applicationContext));
-        this.k = new ei3((byte) 0);
-        Looper B = ayc.B();
-        this.l = B;
-        this.g = new kl6(B);
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.e = true;
-            this.m = new zl0(context, false);
+    public static yrc i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, sj6 sj6Var, View.OnClickListener onClickListener2) {
+        yrc M = yrc.M(wnc.class);
+        M.d = i;
+        M.m = charSequence;
+        M.f = z;
+        M.u = false;
+        M.E = onClickListener;
+        M.H = sj6Var;
+        M.F = onClickListener2;
+        return M;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        int i;
+        ImageView imageView;
+        xnc xncVar = (xnc) view;
+        CharSequence charSequence = yrcVar.m;
+        boolean z2 = yrcVar.f;
+        View.OnClickListener onClickListener = yrcVar.E;
+        Object obj = yrcVar.H;
+        sj6 sj6Var = obj != null ? (sj6) obj : null;
+        boolean z3 = yrcVar.u;
+        View.OnClickListener onClickListener2 = yrcVar.F;
+        ImageView imageView2 = xncVar.n;
+        TextView textView = xncVar.d;
+        unc uncVar = xncVar.c;
+        vnc vncVar = xncVar.f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence == null ? "" : co.cloneSpans(charSequence));
+        int i2 = 0;
+        do6[] do6VarArr = (do6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), do6.class);
+        if (do6VarArr != null) {
+            while (i2 < do6VarArr.length) {
+                int spanStart = spannableStringBuilder.getSpanStart(do6VarArr[i2]);
+                int spanEnd = spannableStringBuilder.getSpanEnd(do6VarArr[i2]);
+                boolean z4 = z3;
+                spannableStringBuilder.removeSpan(do6VarArr[i2]);
+                int i3 = i2;
+                do6 do6Var = do6VarArr[i3];
+                View.OnClickListener onClickListener3 = onClickListener2;
+                do6 do6Var2 = new do6(vncVar, do6Var.a, do6Var.d, null);
+                do6 do6Var3 = do6VarArr[i3];
+                do6Var2.f = do6Var3.f;
+                do6Var2.h = do6Var3.h;
+                do6Var2.n = do6Var3.n;
+                if (!do6Var3.n || mr2.h(d7c.u0(d7c.A6, xncVar.a)) <= 0.5d) {
+                    imageView = imageView2;
+                } else {
+                    float max = Math.max(0.05f, do6VarArr[i3].h);
+                    imageView = imageView2;
+                    do6Var2.a(d7c.q1(Math.min(1.0f, 0.07f / max), -1), d7c.q1(Math.min(1.0f, 0.115f / max), -1));
+                }
+                spannableStringBuilder.setSpan(do6Var2, spanStart, spanEnd, 33);
+                i2 = i3 + 1;
+                z3 = z4;
+                onClickListener2 = onClickListener3;
+                imageView2 = imageView;
+            }
         }
-        this.d = n;
-    }
-
-    public final ync a() {
-        js a;
-        unc uncVar = this.c;
-        if (uncVar == null) {
-            a = new js();
-            a.a = -1;
+        View.OnClickListener onClickListener4 = onClickListener2;
+        boolean z5 = z3;
+        ImageView imageView3 = imageView2;
+        if (!xncVar.h || z2) {
+            i = 0;
+            uncVar.setVisibility(z2 ? 0 : 8);
+            vncVar.setVisibility(!z2 ? 0 : 8);
         } else {
-            a = uncVar.a();
+            i = 0;
+            uncVar.setVisibility(0);
+            vncVar.setVisibility(0);
+            ViewPropertyAnimator withEndAction = uncVar.animate().alpha(0.0f).withEndAction(new ulc(xncVar, (byte) 2));
+            TimeInterpolator timeInterpolator = k93.h;
+            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
+            vncVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
         }
-        String str = this.b;
-        if (str != null) {
-            a.t(str);
-        }
-        unc e = a.e();
-        this.c = e;
-        String str2 = e.b;
-        ei3 ei3Var = this.k;
-        if (str2 != null) {
-            alf.s(((s16) ei3Var.a).a(zt7.h(str2)).contains(str2), "Unsupported sample MIME type %s", str2);
-        }
-        String str3 = this.c.c;
-        if (str3 != null) {
-            alf.s(((s16) ei3Var.a).a(zt7.h(str3)).contains(str3), "Unsupported sample MIME type %s", str3);
-        }
-        return new ync(this.a, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, ei3Var, this.l, this.m);
+        xncVar.h = z2;
+        textView.setVisibility(z2 ? i : 8);
+        textView.setOnClickListener(onClickListener);
+        xncVar.setClipChildren(z2);
+        uncVar.setText(spannableStringBuilder);
+        vncVar.setText(spannableStringBuilder);
+        vncVar.setTextIsSelectable((z5 || !(do6VarArr == null || do6VarArr.length == 0)) ? i : 1);
+        vncVar.setOnLinkPressListener(sj6Var);
+        imageView3.setVisibility(onClickListener4 != null ? i : 8);
+        imageView3.setOnClickListener(onClickListener4);
+        xncVar.b = z;
+        xncVar.setWillNotDraw(!z);
+    }
+
+    @Override // xrc
+    public final boolean c(yrc yrcVar, yrc yrcVar2) {
+        return TextUtils.equals(yrcVar.m, yrcVar2.m) && yrcVar.f == yrcVar2.f;
+    }
+
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new xnc(context, z6cVar);
+    }
+
+    @Override // xrc
+    public final boolean e(yrc yrcVar, yrc yrcVar2) {
+        return yrcVar.d == yrcVar2.d;
+    }
+
+    @Override // xrc
+    public final boolean f() {
+        return false;
     }
 }

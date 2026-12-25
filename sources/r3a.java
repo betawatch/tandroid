@@ -1,356 +1,73 @@
 // default package
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_iv;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CaptureRequest;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class r3a implements ox9 {
-    public final /* synthetic */ w3a a;
+public final /* synthetic */ class r3a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c4a b;
+    public final /* synthetic */ boolean c;
 
-    public r3a(w3a w3aVar) {
-        this.a = w3aVar;
+    public /* synthetic */ r3a(c4a c4aVar, boolean z, byte b) {
+        this.a = b;
+        this.b = c4aVar;
+        this.c = z;
     }
 
-    @Override // ox9
-    public final void F1(px9 px9Var) {
-        int length;
-        Spanned spanned;
-        boolean z;
-        boolean z2;
-        byte b;
-        int i;
-        px9 editText;
-        Editable text;
-        w3a w3aVar = this.a;
-        if (w3aVar.H == null || w3aVar.y == null) {
-            return;
-        }
-        String obj = px9Var.getText().toString();
-        ((lz9) w3aVar.H).a.s3.i(w3aVar, null);
-        String E = w3a.E(obj);
-        byte b2 = 0;
-        if (E != null) {
-            ArrayList a = xw9.a(E);
-            if (!a.isEmpty()) {
-                w3aVar.C((xw9) a.get(0));
-                return;
-            }
-        }
-        int p = w3a.p(px9Var.getText().toString());
-        if (p != 0) {
-            ((lz9) w3aVar.H).c(w3aVar.y, p);
-            return;
-        }
-        v3a q = w3a.q(w3aVar.y, px9Var.getText().toString());
-        if (q != null) {
-            ((lz9) w3aVar.H).d(w3aVar.y, q.a, q.b, q.c, q.d, q.e);
-            return;
-        }
-        if ((w3aVar.y.b instanceof TL_iv.pageBlockPullquote) && w3aVar.f.length() > 0) {
-            w3aVar.f();
-            return;
-        }
-        t3a t3aVar = w3aVar.H;
-        nn0 nn0Var = w3aVar.y;
-        b0a b0aVar = ((lz9) t3aVar).a;
-        ArrayList arrayList = b0aVar.A4;
-        suc sucVar = b0aVar.j3;
-        ArrayList arrayList2 = b0aVar.w3;
-        int indexOf = arrayList2.indexOf(nn0Var);
-        if (indexOf >= 0) {
-            py9 py9Var = b0aVar.U3;
-            if (py9Var != null) {
-                py9Var.d();
-            }
-            View K1 = b0aVar.K1(nn0Var);
-            boolean z3 = K1 instanceof w3a;
-            if (z3) {
-                px9 editText2 = ((w3a) K1).getEditText();
-                Spanned text2 = editText2.getText();
-                length = editText2.getSelectionEnd();
-                spanned = text2;
-            } else {
-                SpannableStringBuilder z4 = w3a.z(nn0Var.b);
-                length = z4.length();
-                spanned = z4;
-            }
-            if (length < 0 || length > spanned.length()) {
-                length = spanned.length();
-            }
-            if (spanned.length() == 0) {
-                if (!nn0Var.k.isEmpty()) {
-                    ArrayList arrayList3 = nn0Var.k;
-                    arrayList3.remove(arrayList3.size() - 1);
-                    b0aVar.B4();
-                    sucVar.O(false);
-                    py9 py9Var2 = b0aVar.U3;
-                    if (py9Var2 != null) {
-                        py9Var2.h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        CameraDevice cameraDevice;
+        a4a a4aVar;
+        Surface surface;
+        boolean z = false;
+        switch (this.a) {
+            case 0:
+                c4a c4aVar = this.b;
+                boolean z2 = this.c;
+                if (c4aVar.P != z2) {
+                    c4aVar.P = z2;
+                    CameraCaptureSession cameraCaptureSession = c4aVar.A;
+                    f4a f4aVar = c4aVar.j;
+                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
+                    sb.append(z2);
+                    sb.append(", available=");
+                    a4a a4aVar2 = c4aVar.t0;
+                    if (a4aVar2 != null && a4aVar2.b == y5a.b && c4a.D(a4aVar2.c)) {
+                        z = true;
                     }
-                    b0aVar.post(new wy9(b0aVar, nn0Var, (byte) 27));
-                    return;
-                }
-                if (nn0Var.c > 0) {
-                    b0aVar.x2(indexOf);
-                    b0aVar.B4();
-                    sucVar.O(false);
-                    py9 py9Var3 = b0aVar.U3;
-                    if (py9Var3 != null) {
-                        py9Var3.h();
-                    }
-                    b0aVar.post(new wy9(b0aVar, nn0Var, (byte) 28));
-                    return;
-                }
-            }
-            CharSequence subSequence = spanned.subSequence(0, length);
-            CharSequence subSequence2 = spanned.subSequence(length, spanned.length());
-            TL_iv.PageBlock pageBlock = nn0Var.b;
-            ArrayList arrayList4 = nn0Var.k;
-            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                long a2 = zw9.a();
-                TL_iv.RichText richText = ((TL_iv.pageBlockBlockquote) nn0Var.b).caption;
-                if (richText == null || (richText instanceof TL_iv.textEmpty)) {
-                    z = true;
-                } else {
-                    z = true;
-                    b0aVar.x3.put(Long.valueOf(a2), richText);
-                }
-                arrayList4.add(Long.valueOf(a2));
-                pageBlock = new TL_iv.pageBlockParagraph();
-                nn0Var.b = pageBlock;
-                z2 = z;
-            } else {
-                z = true;
-                z2 = false;
-            }
-            w3a.b(pageBlock, subSequence);
-            TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
-            w3a.b(pageblockparagraph, subSequence2);
-            int i2 = nn0Var.d;
-            if (i2 > 0) {
-                i2++;
-            }
-            nn0 nn0Var2 = new nn0(pageblockparagraph, nn0Var.c, i2);
-            nn0Var2.e = nn0Var.e;
-            nn0Var2.k.addAll(arrayList4);
-            int i3 = indexOf + 1;
-            arrayList2.add(i3, nn0Var2);
-            b0aVar.B4();
-            if (z2) {
-                sucVar.O(false);
-                py9 py9Var4 = b0aVar.U3;
-                if (py9Var4 != null) {
-                    py9Var4.h();
-                }
-                b0aVar.post(new wy9(b0aVar, nn0Var2, (byte) 29));
-                return;
-            }
-            if (z3 && (text = (editText = ((w3a) K1).getEditText()).getText()) != null && length >= 0 && length < text.length()) {
-                editText.m2 = z;
-                text.delete(length, text.length());
-                editText.m2 = false;
-            }
-            sucVar.T();
-            b0aVar.y4(i3);
-            int indexOf2 = arrayList.indexOf(nn0Var2);
-            if (indexOf2 < 0) {
-                sucVar.f();
-            } else {
-                ep9 itemAnimator = b0aVar.getItemAnimator();
-                b0aVar.setItemAnimator(null);
-                sucVar.i(indexOf2);
-                if (nn0Var.d <= 0 || (i = indexOf2 + 1) >= arrayList.size()) {
-                    b = 1;
-                } else {
-                    b = 1;
-                    sucVar.m(i, (arrayList.size() - indexOf2) - 1);
-                }
-                b0aVar.post(new xy9(b0aVar, itemAnimator, b));
-            }
-            py9 py9Var5 = b0aVar.U3;
-            if (py9Var5 != null) {
-                py9Var5.h();
-            }
-            b0aVar.post(new gz9(b0aVar, nn0Var2, b2));
-        }
-    }
-
-    @Override // ox9
-    public final boolean L(px9 px9Var) {
-        nn0 nn0Var;
-        ClipData primaryClip;
-        int indexOf;
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar != null && (nn0Var = w3aVar.y) != null) {
-            b0a b0aVar = ((lz9) t3aVar).a;
-            ClipboardManager clipboardManager = (ClipboardManager) b0aVar.getContext().getSystemService("clipboard");
-            if (clipboardManager != null && clipboardManager.hasPrimaryClip() && (primaryClip = clipboardManager.getPrimaryClip()) != null && primaryClip.getItemCount() != 0 && primaryClip.getDescription() != null && primaryClip.getDescription().hasMimeType("text/html")) {
-                try {
-                    String htmlText = primaryClip.getItemAt(0).getHtmlText();
-                    if (!TextUtils.isEmpty(htmlText)) {
-                        HashMap hashMap = new HashMap();
+                    sb.append(z);
+                    sb.append(", standbyId=");
+                    CameraDevice cameraDevice2 = c4aVar.s0;
+                    sb.append(cameraDevice2 != null ? cameraDevice2.getId() : null);
+                    f4aVar.b(sb.toString());
+                    if (c4aVar.n0 && cameraCaptureSession != null && (cameraDevice = c4aVar.s0) != null && (a4aVar = c4aVar.t0) != null && (surface = c4aVar.u) != null) {
                         try {
-                            ArrayList F4 = b0aVar.F4(i0a.z(htmlText, hashMap));
-                            if (!F4.isEmpty() && ((F4.size() != 1 || !b0a.J3((nn0) F4.get(0))) && (indexOf = b0aVar.w3.indexOf(nn0Var)) >= 0)) {
-                                int max = Math.max(0, Math.min(px9Var.getSelectionStart(), px9Var.getSelectionEnd()));
-                                boolean T4 = b0aVar.T4(indexOf, indexOf, max, Math.max(max, Math.max(px9Var.getSelectionStart(), px9Var.getSelectionEnd())), F4);
-                                if (T4 && !hashMap.isEmpty()) {
-                                    b0aVar.x3.putAll(hashMap);
-                                }
-                                return T4;
-                            }
-                        } catch (Exception e) {
-                            tk4.g(e, true);
+                            CaptureRequest.Builder v = c4aVar.v(cameraDevice, surface, a4aVar, false, false);
+                            c4aVar.C = v;
+                            cameraCaptureSession.setRepeatingRequest(v.build(), c4aVar.B1, c4aVar.n);
+                            break;
+                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
+                            c4aVar.j.b("standby torch request failed: " + e.getMessage());
+                            return;
                         }
                     }
-                } catch (Exception unused) {
                 }
-            }
+                break;
+            default:
+                c4a c4aVar2 = this.b;
+                boolean z3 = this.c;
+                c4aVar2.O = z3;
+                c4aVar2.Q = c4aVar2.I();
+                c4aVar2.R = 0;
+                c4aVar2.S = 0;
+                c4aVar2.j.b("torch requested: enabled=" + z3 + ", available=" + c4aVar2.I() + ", cameraId=" + c4aVar2.o + ", facing=" + c4aVar2.F);
+                c4aVar2.a();
+                break;
         }
-        return false;
-    }
-
-    @Override // ox9
-    public final boolean N1(boolean z) {
-        nn0 nn0Var;
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || (nn0Var = w3aVar.y) == null) {
-            return false;
-        }
-        return ((lz9) t3aVar).a.d4(nn0Var, z);
-    }
-
-    @Override // ox9
-    public final void Y0(CharSequence charSequence) {
-        t3a t3aVar = this.a.H;
-        if (t3aVar != null) {
-            lz9 lz9Var = (lz9) t3aVar;
-            if (charSequence == null || charSequence.length() <= 0) {
-                return;
-            }
-            lz9Var.a.C4(charSequence.toString());
-        }
-    }
-
-    @Override // ox9
-    public final void a(px9 px9Var) {
-        t3a t3aVar = this.a.H;
-        if (t3aVar != null) {
-            b0a b0aVar = ((lz9) t3aVar).a;
-            b0aVar.q4(px9Var);
-            b0aVar.s3.B(px9Var, true);
-        }
-    }
-
-    @Override // ox9
-    public final boolean g() {
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || w3aVar.y == null) {
-            return false;
-        }
-        return ((lz9) t3aVar).a.d5();
-    }
-
-    @Override // ox9
-    public final void t(int i, int i2) {
-        py9 py9Var;
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || w3aVar.y == null || (py9Var = ((lz9) t3aVar).a.U3) == null) {
-            return;
-        }
-        py9Var.f(i, i2);
-    }
-
-    @Override // ox9
-    public final boolean v0(px9 px9Var) {
-        nn0 nn0Var;
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || (nn0Var = w3aVar.y) == null) {
-            return false;
-        }
-        return ((lz9) t3aVar).a.c4(nn0Var, false);
-    }
-
-    @Override // ox9
-    public final void v1(Editable editable) {
-        nn0 nn0Var;
-        w3a w3aVar = this.a;
-        if (w3aVar.y != null) {
-            w3aVar.D(editable);
-            w3aVar.K();
-            w3a.b(w3aVar.y.b, editable);
-            w3aVar.B();
-            w3aVar.G();
-            int i = 0;
-            if (w3aVar.m() && !w3aVar.j()) {
-                ((TL_iv.pageBlockBlockquote) w3aVar.y.b).collapsed = false;
-            }
-            w3aVar.H();
-            t3a t3aVar = w3aVar.H;
-            if (t3aVar != null) {
-                b0a b0aVar = ((lz9) t3aVar).a;
-                py9 py9Var = b0aVar.U3;
-                if (py9Var != null) {
-                    py9Var.g();
-                }
-                b0aVar.s3.onContentChanged();
-            }
-            t3a t3aVar2 = w3aVar.H;
-            if (t3aVar2 != null) {
-                ((lz9) t3aVar2).a.s3.i(w3aVar, w3a.E(editable.toString()));
-            }
-            String obj = editable.toString();
-            nn0 nn0Var2 = w3aVar.y;
-            if (nn0Var2 != null && obj != null && nn0Var2.c == 0 && (nn0Var2.b instanceof TL_iv.pageBlockParagraph) && obj.equals("> ")) {
-                i = 6;
-            }
-            if (i == 0 || w3aVar.H == null) {
-                v3a r = w3a.r(w3aVar.y, editable.toString());
-                if (r != null && w3aVar.H != null) {
-                    w3aVar.post(new dd9(this, w3aVar.y, r, (byte) 11));
-                }
-            } else {
-                w3aVar.post(new jk4((Object) this, (Object) w3aVar.y, i, (byte) 14));
-            }
-            if (w3aVar.c0 || ((nn0Var = w3aVar.y) != null && (nn0Var.b instanceof TL_iv.pageBlockPullquote))) {
-                w3aVar.invalidate();
-            }
-        }
-    }
-
-    @Override // ox9
-    public final void w0() {
-        nn0 nn0Var;
-        w3a w3aVar = this.a;
-        t3a t3aVar = w3aVar.H;
-        if (t3aVar == null || (nn0Var = w3aVar.y) == null) {
-            return;
-        }
-        ((lz9) t3aVar).a.c4(nn0Var, true);
-    }
-
-    @Override // ox9
-    public final void x(px9 px9Var, int i, int i2) {
-        t3a t3aVar;
-        m6c textSelectionHelper;
-        w3a w3aVar = this.a;
-        if (w3aVar.J || i == i2 || (t3aVar = w3aVar.H) == null || (textSelectionHelper = ((lz9) t3aVar).a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        w3aVar.post(new g21((Object) this, (Object) px9Var, i2, (Object) textSelectionHelper, i, (byte) 6));
     }
 }

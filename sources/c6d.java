@@ -1,178 +1,207 @@
 // default package
 
-import android.graphics.PointF;
+import android.app.Activity;
+import android.graphics.Canvas;
 import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c6d implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public static final int[] f = new int[2];
-    public static final RectF h = new RectF();
-    public static final float[] n = new float[2];
-    public final View a;
-    public ViewTreeObserver b;
+public final class c6d extends FrameLayout {
+    public float a;
+    public float b;
     public boolean c;
-    public final WeakHashMap d = new WeakHashMap();
-    public final RectF e = new RectF();
+    public long d;
+    public final /* synthetic */ h6d e;
 
-    public c6d(View view) {
-        this.a = view;
-        view.addOnAttachStateChangeListener(this);
-        a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c6d(h6d h6dVar, Activity activity) {
+        super(activity);
+        this.e = h6dVar;
     }
 
-    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
-        RectF rectF = h;
-        boolean c = c(view, viewGroup, rectF);
-        if (c) {
-            pointF.x = rectF.left;
-            pointF.y = rectF.top;
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x001a, code lost:
+    
+        if (r0.e0 == false) goto L20;
+     */
+    @Override // android.view.ViewGroup
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        h6d h6dVar = this.e;
+        if (view == h6dVar.w) {
+            if (h6dVar.q0 || h6dVar.p0) {
+                return false;
+            }
+        } else if (view != h6dVar.g0) {
+            if (view == h6dVar.c0) {
+            }
+            return super.drawChild(canvas, view, j);
         }
-        return c;
+        if (h6dVar.j1 || h6dVar.l1 != null) {
+            canvas.save();
+            float f = h6dVar.i1;
+            canvas.scale(f, f, h6dVar.e1, h6dVar.f1);
+            canvas.translate(h6dVar.b1, h6dVar.c1);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
-    public static boolean c(View view, View view2, RectF rectF) {
-        float f2 = 0.0f;
-        View view3 = view;
-        float f3 = 0.0f;
-        float f4 = 0.0f;
-        while (view3 != null && view3 != view2) {
-            f3 += view3.getX();
-            f4 += view3.getY();
-            Object parent = view3.getParent();
-            if (!(parent instanceof View)) {
-                break;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        h6d h6dVar = this.e;
+        r5d r5dVar = h6dVar.W0;
+        if (motionEvent.getActionMasked() == 1) {
+            h6dVar.H.b(false, false);
+            h6dVar.w.a();
+            cn.r(r5dVar);
+            if (h6dVar.s0 == 3) {
+                cn.h3(r5dVar, 10000L);
             }
-            view3 = (View) parent;
-            f3 -= view3.getScrollX();
-            f4 -= view3.getScrollY();
         }
-        if (view3 != view2) {
-            if (view3 != null) {
-                float f5 = 0.0f;
-                while (view2 != view3) {
-                    float x = view2.getX() + f2;
-                    float y = view2.getY() + f5;
-                    Object parent2 = view2.getParent();
-                    if (parent2 instanceof View) {
-                        view2 = (View) parent2;
-                        f5 = y - view2.getScrollY();
-                        f2 = x - view2.getScrollX();
-                    }
-                }
-                float[] fArr = n;
-                fArr[0] = f2;
-                fArr[1] = f5;
-                f3 -= fArr[0];
-                f4 -= fArr[1];
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        v8d v8dVar;
+        h6d h6dVar = this.e;
+        r5d r5dVar = h6dVar.W0;
+        if (motionEvent.getActionMasked() == 1) {
+            h6dVar.H.b(false, false);
+            h6dVar.w.a();
+            cn.r(r5dVar);
+            if (h6dVar.s0 == 3) {
+                cn.h3(r5dVar, 10000L);
             }
+        }
+        if (!h6dVar.k1 && !h6dVar.d1 && !h6dVar.j1 && motionEvent.getActionMasked() != 0) {
+            h6dVar.e();
             return false;
         }
-        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
-        return true;
-    }
-
-    public final void a() {
-        ViewTreeObserver viewTreeObserver;
-        View view = this.a;
-        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
-            this.b = viewTreeObserver;
-            if (this.c) {
-                return;
-            }
-            viewTreeObserver.addOnPreDrawListener(this);
-            this.c = true;
+        if (motionEvent.getActionMasked() == 0) {
+            h6dVar.k1 = false;
+            h6dVar.d1 = false;
+            h6dVar.j1 = false;
         }
-    }
-
-    public final void d(View view, ViewGroup viewGroup, a6d a6dVar, boolean z) {
-        b6d b6dVar = new b6d(viewGroup, a6dVar);
-        b6dVar.d = z;
-        WeakHashMap weakHashMap = this.d;
-        List list = (List) weakHashMap.get(view);
-        if (list == null) {
-            list = new ArrayList(1);
-            weakHashMap.put(view, list);
-        }
-        list.add(b6dVar);
-        RectF rectF = this.e;
-        c(view, viewGroup, rectF);
-        b6dVar.c.set(rectF);
-        if (!this.c) {
-            a();
-        }
-        if (z) {
-            new xh8(view, this);
-        }
-    }
-
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
-        ViewTreeObserver viewTreeObserver2 = this.b;
-        if (viewTreeObserver != viewTreeObserver2) {
-            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                this.b.removeOnPreDrawListener(this);
-            }
-            this.c = false;
-            this.b = null;
-            a();
-        }
-        WeakHashMap weakHashMap = this.d;
-        if (!weakHashMap.isEmpty()) {
-            for (Map.Entry entry : weakHashMap.entrySet()) {
-                View view = (View) entry.getKey();
-                List<b6d> list = (List) entry.getValue();
-                if (view != null && list != null) {
-                    for (b6d b6dVar : list) {
-                        boolean z = b6dVar.d;
-                        RectF rectF = b6dVar.c;
-                        ViewGroup viewGroup = b6dVar.a;
-                        RectF rectF2 = this.e;
-                        if (z) {
-                            int[] iArr = f;
-                            view.getLocationOnScreen(iArr);
-                            rectF2.set(iArr[0], iArr[1], view.getWidth() + r10, view.getHeight() + iArr[1]);
-                            viewGroup.getLocationOnScreen(iArr);
-                            rectF2.offset(-iArr[0], -iArr[1]);
-                        } else if (c(view, viewGroup, rectF2)) {
-                        }
-                        if (!b6dVar.e || !rectF2.equals(rectF)) {
-                            rectF.set(rectF2);
-                            b6dVar.e = true;
-                            try {
-                                b6dVar.b.a(view, new RectF(rectF2));
-                            } catch (Throwable unused) {
-                            }
-                        }
-                    }
+        f8d f8dVar = h6dVar.p0 ? h6dVar.g0 : h6dVar.h0;
+        if (motionEvent.getActionMasked() == 0 || motionEvent.getActionMasked() == 5) {
+            if (motionEvent.getActionMasked() == 0) {
+                RectF rectF = cn.P;
+                rectF.set(f8dVar.getX(), f8dVar.getY(), f8dVar.getX() + f8dVar.getMeasuredWidth(), f8dVar.getY() + f8dVar.getMeasuredHeight());
+                rectF.inset(((f8dVar.getMeasuredHeight() * f8dVar.a0) - f8dVar.getMeasuredHeight()) / 2.0f, ((f8dVar.getMeasuredWidth() * f8dVar.a0) - f8dVar.getMeasuredWidth()) / 2.0f);
+                boolean z = ul5.t5;
+                float f = rectF.top;
+                if (z) {
+                    rectF.top = Math.max(f, a.getCurrentActionBarHeight());
+                    rectF.right = Math.min(rectF.right, f8dVar.getMeasuredWidth() - cn.M(90.0f));
+                } else {
+                    rectF.top = Math.max(f, a.getCurrentActionBarHeight());
+                    rectF.bottom = Math.min(rectF.bottom, f8dVar.getMeasuredHeight() - cn.M(90.0f));
+                }
+                boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+                h6dVar.k1 = contains;
+                if (!contains) {
+                    h6dVar.e();
                 }
             }
+            if (h6dVar.k1 && !h6dVar.d1 && motionEvent.getPointerCount() == 2) {
+                h6dVar.a1 = (float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0));
+                float x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
+                h6dVar.e1 = x;
+                h6dVar.Y0 = x;
+                float y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
+                h6dVar.f1 = y;
+                h6dVar.Z0 = y;
+                h6dVar.i1 = 1.0f;
+                h6dVar.g1 = motionEvent.getPointerId(0);
+                h6dVar.h1 = motionEvent.getPointerId(1);
+                h6dVar.d1 = true;
+            }
+        } else if (motionEvent.getActionMasked() == 2 && h6dVar.d1) {
+            int i = -1;
+            int i2 = -1;
+            for (int i3 = 0; i3 < motionEvent.getPointerCount(); i3++) {
+                if (h6dVar.g1 == motionEvent.getPointerId(i3)) {
+                    i = i3;
+                }
+                if (h6dVar.h1 == motionEvent.getPointerId(i3)) {
+                    i2 = i3;
+                }
+            }
+            if (i == -1 || i2 == -1) {
+                getParent().requestDisallowInterceptTouchEvent(false);
+                h6dVar.e();
+            } else {
+                float hypot = ((float) Math.hypot(motionEvent.getX(i2) - motionEvent.getX(i), motionEvent.getY(i2) - motionEvent.getY(i))) / h6dVar.a1;
+                h6dVar.i1 = hypot;
+                if (hypot > 1.005f && !h6dVar.j1) {
+                    h6dVar.a1 = (float) Math.hypot(motionEvent.getX(i2) - motionEvent.getX(i), motionEvent.getY(i2) - motionEvent.getY(i));
+                    float x2 = (motionEvent.getX(i2) + motionEvent.getX(i)) / 2.0f;
+                    h6dVar.e1 = x2;
+                    h6dVar.Y0 = x2;
+                    float y2 = (motionEvent.getY(i2) + motionEvent.getY(i)) / 2.0f;
+                    h6dVar.f1 = y2;
+                    h6dVar.Z0 = y2;
+                    h6dVar.i1 = 1.0f;
+                    h6dVar.b1 = 0.0f;
+                    h6dVar.c1 = 0.0f;
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    h6dVar.j1 = true;
+                    h6dVar.d1 = true;
+                }
+                float x3 = (motionEvent.getX(i2) + motionEvent.getX(i)) / 2.0f;
+                float y3 = (motionEvent.getY(i2) + motionEvent.getY(i)) / 2.0f;
+                float f2 = h6dVar.Y0 - x3;
+                float f3 = h6dVar.Z0 - y3;
+                float f4 = h6dVar.i1;
+                h6dVar.b1 = (-f2) / f4;
+                h6dVar.c1 = (-f3) / f4;
+                invalidate();
+            }
+        } else if (motionEvent.getActionMasked() == 1 || ((motionEvent.getActionMasked() == 6 && motionEvent.getPointerCount() >= 2 && ((h6dVar.g1 == motionEvent.getPointerId(0) && h6dVar.h1 == motionEvent.getPointerId(1)) || (h6dVar.g1 == motionEvent.getPointerId(1) && h6dVar.h1 == motionEvent.getPointerId(0)))) || motionEvent.getActionMasked() == 3)) {
+            getParent().requestDisallowInterceptTouchEvent(false);
+            h6dVar.e();
         }
-        return true;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        a();
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (view == this.a) {
-            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
-                this.b.removeOnPreDrawListener(this);
+        h6dVar.s.invalidate();
+        int action = motionEvent.getAction();
+        if (action == 0) {
+            this.a = motionEvent.getX();
+            this.b = motionEvent.getY();
+            this.c = true;
+            this.d = System.currentTimeMillis();
+        } else if (action != 1) {
+            if (action == 3) {
+                this.c = false;
+            }
+        } else if (this.c) {
+            float x4 = motionEvent.getX() - this.a;
+            float y4 = motionEvent.getY() - this.b;
+            long currentTimeMillis = System.currentTimeMillis();
+            float f5 = (y4 * y4) + (x4 * x4);
+            float f6 = h6dVar.w0;
+            if (f5 < f6 * f6 && currentTimeMillis - this.d < 300 && currentTimeMillis - h6dVar.N0 > 300) {
+                h6dVar.N0 = System.currentTimeMillis();
+                if (h6dVar.F0) {
+                    h6dVar.c(false);
+                } else if (h6dVar.C0) {
+                    h6dVar.r(!h6dVar.A0);
+                    h6dVar.t0 = h6dVar.s0;
+                    if (!h6dVar.A0 && (v8dVar = h6dVar.Q0) != null && v8dVar.c0) {
+                        v8dVar.f(true);
+                    }
+                    h6dVar.y();
+                }
             }
             this.c = false;
-            this.b = null;
         }
+        return h6dVar.k1 || this.c;
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fb0 extends e43 {
+public final class fb0 extends c43 {
     public final int a;
 
     public fb0(int i) {
@@ -13,8 +13,8 @@ public final class fb0 extends e43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof e43) {
-            if (this.a == ((fb0) ((e43) obj)).a) {
+        if (obj instanceof c43) {
+            if (this.a == ((fb0) ((c43) obj)).a) {
                 return true;
             }
         }
@@ -26,6 +26,6 @@ public final class fb0 extends e43 {
     }
 
     public final String toString() {
-        return xyb.i(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return bxb.j(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

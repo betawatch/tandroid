@@ -1,25 +1,23 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class oof {
-    public static final Object a(Task task, c36 c36Var) {
-        if (!task.isComplete()) {
-            zd1 zd1Var = new zd1(1, jef.a(c36Var));
-            zd1Var.s();
-            task.addOnCompleteListener(jv3.b, new r39(zd1Var, (byte) 19));
-            return zd1Var.q();
+public final class oof {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        Exception exception = task.getException();
-        if (exception != null) {
-            throw exception;
+        if (obj instanceof oof) {
+            return lif.a(null, null) && lif.a(this.a, ((oof) obj).a) && lif.a(null, null);
         }
-        if (!task.isCanceled()) {
-            return task.getResult();
-        }
-        throw new CancellationException("Task " + task + " was cancelled normally.");
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

@@ -2,21 +2,21 @@
 
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class f7 extends io2 {
+public final class f7 extends go2 {
     public final /* synthetic */ byte h;
     public final /* synthetic */ Object i;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(d94 d94Var) {
+    public f7(b94 b94Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = d94Var;
+        this.i = b94Var;
         this.f = cn.M(7.0f);
     }
 
-    @Override // io2
+    @Override // go2
     public final int a() {
         byte b = this.h;
         Object obj = this.i;
@@ -24,23 +24,23 @@ public final class f7 extends io2 {
             case 0:
                 return ((t7) obj).c.b.v0;
             case 1:
-                return l8c.u0(l8c.vf, (h8c) obj);
+                return d7c.u0(d7c.vf, (z6c) obj);
             case 2:
-                return l8c.u0(l8c.vf, ((d94) obj).K.d2);
+                return d7c.u0(d7c.vf, ((b94) obj).K.d2);
             case 3:
-                return ((t65) obj).q;
+                return ((q65) obj).q;
             case 4:
-                return l8c.u0(l8c.K5, ((iea) obj).e);
+                return d7c.u0(d7c.K5, ((ida) obj).e);
             default:
-                return l8c.u0(l8c.vf, ((pia) obj).J.d1);
+                return d7c.u0(d7c.vf, ((oha) obj).J.d1);
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(t65 t65Var) {
+    public f7(q65 q65Var) {
         super(1.5f);
         this.h = (byte) 3;
-        this.i = t65Var;
+        this.i = q65Var;
     }
 
     public /* synthetic */ f7(FrameLayout frameLayout, byte b) {
@@ -49,18 +49,18 @@ public final class f7 extends io2 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(h8c h8cVar) {
+    public f7(z6c z6cVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = h8cVar;
+        this.i = z6cVar;
         this.f = cn.M(7.0f);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f7(pia piaVar) {
+    public f7(oha ohaVar) {
         super(1.25f);
         this.h = (byte) 5;
-        this.i = piaVar;
+        this.i = ohaVar;
         this.f = cn.M(7.0f);
     }
 }

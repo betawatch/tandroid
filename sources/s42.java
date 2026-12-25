@@ -1,54 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.view.MotionEvent;
+import android.text.Editable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class s42 extends oz4 {
-    public final a52 O;
+public interface s42 {
+    void A0(TLRPC.User user);
 
-    public s42(a52 a52Var, h8c h8cVar, Context context) {
-        super(context, h8cVar);
-        this.O = a52Var;
-    }
+    void I0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 
-    public final boolean h() {
-        n7 n7Var = this.r;
-        boolean isFocused = n7Var.isFocused();
-        a52 a52Var = this.O;
-        boolean z = isFocused && a52Var.J;
-        if (n7Var.length() == 0 && !z) {
-            a52Var.getClass();
-            if (!n7Var.hasFocus()) {
-                return false;
-            }
-            if (Build.VERSION.SDK_INT < 28) {
-                a52Var.c.requestFocus();
-                return false;
-            }
-            n7Var.clearFocus();
-            return false;
-        }
-        if (n7Var.length() > 0) {
-            n7Var.setText("");
-        }
-        a52Var.j(n7Var);
-        if (!n7Var.hasFocus()) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            a52Var.c.requestFocus();
-            return true;
-        }
-        n7Var.clearFocus();
-        return true;
-    }
+    boolean K();
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.O.A0(this.r, true);
-        return super.onInterceptTouchEvent(motionEvent);
-    }
+    boolean M0();
+
+    void g0();
+
+    void j0();
+
+    void u(o1 o1Var);
+
+    void x0(Object obj);
+
+    void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
 }

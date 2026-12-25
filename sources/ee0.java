@@ -4,9 +4,9 @@ import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ee0 extends uo9 {
+public final class ee0 extends un9 {
     public final ArrayList i3;
     public final int j3;
     public int k3;
@@ -21,11 +21,11 @@ public final class ee0 extends uo9 {
         byte b2;
         this.n3 = ie0Var;
         this.i3 = new ArrayList();
-        this.j3 = j38.d3;
+        this.j3 = v28.d3;
         this.k3 = -1;
-        di6 di6Var = new di6();
-        di6Var.i1(0);
-        setLayoutManager(di6Var);
+        bi6 bi6Var = new bi6();
+        bi6Var.i1(0);
+        setLayoutManager(bi6Var);
         int i = 0;
         while (true) {
             b = 7;
@@ -68,7 +68,7 @@ public final class ee0 extends uo9 {
         setOverScrollMode(1);
     }
 
-    public final void H1(de0 de0Var) {
+    public final void I1(de0 de0Var) {
         int i = 0;
         while (true) {
             ArrayList arrayList = this.i3;
@@ -87,7 +87,7 @@ public final class ee0 extends uo9 {
         this.l3.f();
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i) / this.l3.b();
         ie0 ie0Var = this.n3;

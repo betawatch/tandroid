@@ -1,30 +1,62 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class z6a {
-    public static final z6a a;
-    public static final z6a b;
-    public static final z6a c;
-    public static final /* synthetic */ z6a[] d;
+import j$.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.a;
 
-    static {
-        z6a z6aVar = new z6a("HIGH", 0);
-        a = z6aVar;
-        z6a z6aVar2 = new z6a("MEDIUM", 1);
-        b = z6aVar2;
-        z6a z6aVar3 = new z6a("LOW", 2);
-        c = z6aVar3;
-        d = new z6a[]{z6aVar, z6aVar2, z6aVar3};
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class z6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e7a b;
+
+    public /* synthetic */ z6a(e7a e7aVar, byte b) {
+        this.a = b;
+        this.b = e7aVar;
     }
 
-    public static z6a valueOf(String str) {
-        return (z6a) Enum.valueOf(z6a.class, str);
-    }
-
-    public static z6a[] values() {
-        return (z6a[]) d.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e7a e7aVar = this.b;
+        switch (b) {
+            case 0:
+                s8a s8aVar = e7aVar.Y;
+                if (s8aVar != null && e7aVar.a0) {
+                    e7aVar.a0 = false;
+                    u21 u21Var = s8aVar.e;
+                    Objects.requireNonNull(u21Var);
+                    s8aVar.b.post(new d21(u21Var, (byte) 7));
+                    break;
+                } else if (!e7aVar.w && e7aVar.S != null && s8aVar == null) {
+                    e7aVar.Y = new s8a(e7aVar.e, e7aVar.f, e7aVar.k(), new d7a(e7aVar));
+                    t8a t8aVar = new t8a();
+                    e7aVar.Z = t8aVar;
+                    b7a b7aVar = e7aVar.T;
+                    if (b7aVar != null) {
+                        CopyOnWriteArrayList copyOnWriteArrayList = t8aVar.a;
+                        if (!copyOnWriteArrayList.contains(b7aVar)) {
+                            copyOnWriteArrayList.add(b7aVar);
+                        }
+                    }
+                    e7aVar.Y.l(e7aVar.Z, null);
+                    s8a s8aVar2 = e7aVar.Y;
+                    float f = e7aVar.K;
+                    s8aVar2.getClass();
+                    s8aVar2.b.post(new iv(s8aVar2, f, (byte) 6));
+                    e7aVar.Y.k(a.o());
+                    s8a s8aVar3 = e7aVar.Y;
+                    s8aVar3.getClass();
+                    s8aVar3.b.post(new i7a(s8aVar3, (byte) 3));
+                    break;
+                }
+                break;
+            case 1:
+                e7aVar.C(true);
+                break;
+            default:
+                e7aVar.C(true);
+                break;
+        }
     }
 }

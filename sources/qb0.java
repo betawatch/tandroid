@@ -2,21 +2,21 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class qb0 extends o43 {
+public final class qb0 extends m43 {
     public final List a;
     public final sb0 b;
-    public final a43 c;
-    public final f43 d;
+    public final y33 c;
+    public final d43 d;
     public final tb0 e;
     public final List f;
 
-    public qb0(List list, sb0 sb0Var, a43 a43Var, f43 f43Var, tb0 tb0Var, List list2) {
+    public qb0(List list, sb0 sb0Var, y33 y33Var, d43 d43Var, tb0 tb0Var, List list2) {
         this.a = list;
         this.b = sb0Var;
-        this.c = a43Var;
-        this.d = f43Var;
+        this.c = y33Var;
+        this.d = d43Var;
         this.e = tb0Var;
         this.f = list2;
     }
@@ -25,43 +25,43 @@ public final class qb0 extends o43 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof o43)) {
+        if (!(obj instanceof m43)) {
             return false;
         }
-        o43 o43Var = (o43) obj;
+        m43 m43Var = (m43) obj;
         List list = this.a;
         if (list == null) {
-            if (((qb0) o43Var).a != null) {
+            if (((qb0) m43Var).a != null) {
                 return false;
             }
-        } else if (!list.equals(((qb0) o43Var).a)) {
+        } else if (!list.equals(((qb0) m43Var).a)) {
             return false;
         }
         sb0 sb0Var = this.b;
         if (sb0Var == null) {
-            if (((qb0) o43Var).b != null) {
+            if (((qb0) m43Var).b != null) {
                 return false;
             }
-        } else if (!sb0Var.equals(((qb0) o43Var).b)) {
+        } else if (!sb0Var.equals(((qb0) m43Var).b)) {
             return false;
         }
-        a43 a43Var = this.c;
-        if (a43Var == null) {
-            if (((qb0) o43Var).c != null) {
+        y33 y33Var = this.c;
+        if (y33Var == null) {
+            if (((qb0) m43Var).c != null) {
                 return false;
             }
-        } else if (!a43Var.equals(((qb0) o43Var).c)) {
+        } else if (!y33Var.equals(((qb0) m43Var).c)) {
             return false;
         }
-        f43 f43Var = this.d;
-        if (f43Var == null) {
-            if (((qb0) o43Var).d != null) {
+        d43 d43Var = this.d;
+        if (d43Var == null) {
+            if (((qb0) m43Var).d != null) {
                 return false;
             }
-        } else if (!f43Var.equals(((qb0) o43Var).d)) {
+        } else if (!d43Var.equals(((qb0) m43Var).d)) {
             return false;
         }
-        qb0 qb0Var = (qb0) o43Var;
+        qb0 qb0Var = (qb0) m43Var;
         return this.e.equals(qb0Var.e) && this.f.equals(qb0Var.f);
     }
 
@@ -70,10 +70,10 @@ public final class qb0 extends o43 {
         int hashCode = ((list == null ? 0 : list.hashCode()) ^ 1000003) * 1000003;
         sb0 sb0Var = this.b;
         int hashCode2 = (hashCode ^ (sb0Var == null ? 0 : sb0Var.hashCode())) * 1000003;
-        a43 a43Var = this.c;
-        int hashCode3 = (hashCode2 ^ (a43Var == null ? 0 : a43Var.hashCode())) * 1000003;
-        f43 f43Var = this.d;
-        return ((((hashCode3 ^ (f43Var != null ? f43Var.hashCode() : 0)) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
+        y33 y33Var = this.c;
+        int hashCode3 = (hashCode2 ^ (y33Var == null ? 0 : y33Var.hashCode())) * 1000003;
+        d43 d43Var = this.d;
+        return ((((hashCode3 ^ (d43Var != null ? d43Var.hashCode() : 0)) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
     }
 
     public final String toString() {

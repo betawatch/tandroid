@@ -1,13 +1,16 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class lp9 {
-    public void a(RecyclerView recyclerView, int i) {
-    }
+public final class lp9 extends c4 {
+    public static final Parcelable.Creator<lp9> CREATOR = new ha7((byte) 14);
 
-    public void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        nlf.s(parcel, nlf.r(parcel, 20293));
     }
 }

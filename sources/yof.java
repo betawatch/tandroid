@@ -1,10 +1,31 @@
 // default package
 
-import android.os.Binder;
-import android.os.IInterface;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class yof extends Binder implements gaf, IInterface {
-    public static final /* synthetic */ int a = 0;
+public abstract class yof {
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            bhc.a(view, charSequence);
+            return;
+        }
+        dhc dhcVar = dhc.w;
+        if (dhcVar != null && dhcVar.a == view) {
+            dhc.b(null);
+        }
+        if (!TextUtils.isEmpty(charSequence)) {
+            new dhc(view, charSequence);
+            return;
+        }
+        dhc dhcVar2 = dhc.x;
+        if (dhcVar2 != null && dhcVar2.a == view) {
+            dhcVar2.a();
+        }
+        view.setOnLongClickListener(null);
+        view.setLongClickable(false);
+        view.setOnHoverListener(null);
+    }
 }

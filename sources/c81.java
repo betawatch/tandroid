@@ -1,68 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.SpannableString;
-import android.text.style.ReplacementSpan;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c81 extends ReplacementSpan {
-    public final h8c a;
-    public final z4c c;
-    public final Runnable d;
-    public v71 e;
-    public Integer f;
-    public int n;
-    public final Paint b = new Paint(1);
-    public float h = 0.15f;
+public final class c81 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d81 b;
 
-    public c81(String str, Runnable runnable, h8c h8cVar) {
-        this.a = h8cVar;
-        this.d = runnable;
-        this.c = new z4c(str, 12.0f, null);
+    public /* synthetic */ c81(d81 d81Var, byte b) {
+        this.a = b;
+        this.b = d81Var;
     }
 
-    public static SpannableString b(String str, Runnable runnable, h8c h8cVar, Integer num) {
-        SpannableString spannableString = new SpannableString("btn");
-        c81 c81Var = new c81(str, runnable, h8cVar);
-        spannableString.setSpan(c81Var, 0, spannableString.length(), 33);
-        c81Var.f = num;
-        return spannableString;
-    }
-
-    public final int a() {
-        return (int) (this.c.c + cn.M(14.0f));
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float O = cn.O(17.0f);
-        float f2 = (i3 + i5) / 2.0f;
-        float f3 = f + this.n;
-        RectF rectF = cn.P;
-        float f4 = O / 2.0f;
-        rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
-        v71 v71Var = this.e;
-        float a = v71Var == null ? 1.0f : v71Var.a(0.025f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Integer num = this.f;
-        int intValue = num != null ? num.intValue() : l8c.u0(l8c.xi, this.a);
-        int q1 = l8c.q1(this.h, intValue);
-        Paint paint2 = this.b;
-        paint2.setColor(q1);
-        canvas.drawRoundRect(rectF, f4, f4, paint2);
-        this.c.c(f3 + cn.M(7.0f), f2, 1.0f, intValue, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        d81 d81Var = this.b;
+        switch (b) {
+            case 0:
+                d81Var.Q = false;
+                d81Var.e.t(null, false, true);
+                break;
+            default:
+                d81Var.a0 = 1.0f;
+                d81Var.invalidate();
+                break;
         }
-        return a() + this.n;
     }
 }

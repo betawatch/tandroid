@@ -1,18 +1,6 @@
 // default package
 
-import android.os.Build;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class w97 {
-    public byte a = 1;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public Bundle e;
-
-    public w97() {
-        this.b = Build.VERSION.SDK_INT >= 30;
-    }
+public final class w97 extends y97 {
 }

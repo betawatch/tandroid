@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface lne {
-    Object a();
+public final class lne implements k68 {
+    public static final lne a = new lne();
 
-    void b(Object obj);
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, m3e m3eVar);
-
-    void d(mbe mbeVar, mbe mbeVar2);
-
-    int e(mbe mbeVar);
-
-    boolean f(mbe mbeVar, mbe mbeVar2);
-
-    boolean g(Object obj);
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

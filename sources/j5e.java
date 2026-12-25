@@ -1,6 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class j5e extends g5e {
+public abstract class j5e {
+    public static final ng4 a;
+    public static final ng4[] b;
+
+    static {
+        ng4 ng4Var = new ng4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        ng4 ng4Var2 = new ng4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        ng4 ng4Var3 = new ng4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        ng4 ng4Var4 = new ng4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = ng4Var4;
+        b = new ng4[]{ng4Var, ng4Var2, ng4Var3, ng4Var4, new ng4("fpnv_test_sessions", -1, 1L, true), new ng4("fpnv_verify_phone_number", -1, 1L, true)};
+    }
 }

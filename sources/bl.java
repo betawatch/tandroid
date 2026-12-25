@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class bl {
     public final int a;
@@ -16,7 +16,7 @@ public final class bl {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public bl(h8c h8cVar) {
+    public bl(z6c z6cVar) {
         this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
         int i;
         int v0;
@@ -27,17 +27,17 @@ public final class bl {
         int i6;
         int i7;
         int i8;
-        if (h8cVar != null) {
-            int f = h8cVar.f(l8c.d5);
-            int f2 = h8cVar.f(l8c.b5);
-            h8cVar.f(l8c.sj);
-            int f3 = h8cVar.f(l8c.wj);
-            int f4 = h8cVar.f(l8c.y8);
-            int f5 = h8cVar.f(l8c.A8);
-            int f6 = h8cVar.f(l8c.c6);
-            int f7 = h8cVar.f(l8c.Bi);
-            int f8 = h8cVar.f(l8c.xi);
-            v0 = h8cVar.f(l8c.zi);
+        if (z6cVar != null) {
+            int f = z6cVar.f(d7c.d5);
+            int f2 = z6cVar.f(d7c.b5);
+            z6cVar.f(d7c.sj);
+            int f3 = z6cVar.f(d7c.wj);
+            int f4 = z6cVar.f(d7c.y8);
+            int f5 = z6cVar.f(d7c.A8);
+            int f6 = z6cVar.f(d7c.c6);
+            int f7 = z6cVar.f(d7c.Bi);
+            int f8 = z6cVar.f(d7c.xi);
+            v0 = z6cVar.f(d7c.zi);
             i = f;
             i2 = f2;
             i3 = f3;
@@ -47,17 +47,17 @@ public final class bl {
             i7 = f7;
             i8 = f8;
         } else {
-            int v02 = l8c.v0(null, l8c.d5, false);
-            int v03 = l8c.v0(null, l8c.b5, false);
-            l8c.v0(null, l8c.sj, false);
-            int v04 = l8c.v0(null, l8c.wj, false);
-            int v05 = l8c.v0(null, l8c.y8, false);
-            int v06 = l8c.v0(null, l8c.A8, false);
-            int v07 = l8c.v0(null, l8c.c6, false);
-            int v08 = l8c.v0(null, l8c.Bi, false);
-            int v09 = l8c.v0(null, l8c.xi, false);
+            int v02 = d7c.v0(null, d7c.d5, false);
+            int v03 = d7c.v0(null, d7c.b5, false);
+            d7c.v0(null, d7c.sj, false);
+            int v04 = d7c.v0(null, d7c.wj, false);
+            int v05 = d7c.v0(null, d7c.y8, false);
+            int v06 = d7c.v0(null, d7c.A8, false);
+            int v07 = d7c.v0(null, d7c.c6, false);
+            int v08 = d7c.v0(null, d7c.Bi, false);
+            int v09 = d7c.v0(null, d7c.xi, false);
             i = v02;
-            v0 = l8c.v0(null, l8c.zi, false);
+            v0 = d7c.v0(null, d7c.zi, false);
             i2 = v03;
             i3 = v04;
             i4 = v05;

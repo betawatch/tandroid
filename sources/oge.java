@@ -1,27 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class oge extends lfe {
-    @Override // lfe
-    public final void a(long j, Object obj) {
-        ((x2e) ((dde) kse.l(j, obj))).a = false;
+public final class oge implements k68 {
+    public static final oge a = new oge();
+
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
-    @Override // lfe
-    public final void b(mbe mbeVar, mbe mbeVar2, long j) {
-        dde ddeVar = (dde) kse.l(j, mbeVar);
-        dde ddeVar2 = (dde) kse.l(j, mbeVar2);
-        int size = ddeVar.size();
-        int size2 = ddeVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((x2e) ddeVar).a) {
-                ddeVar = ddeVar.i(size2 + size);
-            }
-            ddeVar.addAll(ddeVar2);
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (size > 0) {
-            ddeVar2 = ddeVar;
-        }
-        kse.d(j, mbeVar, ddeVar2);
+        throw null;
     }
 }

@@ -1,40 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class u73 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x73 b;
-    public final /* synthetic */ Throwable c;
+    public final /* synthetic */ v73 b;
+    public final /* synthetic */ t53 c;
 
-    public /* synthetic */ u73(x73 x73Var, Throwable th, byte b) {
+    public /* synthetic */ u73(v73 v73Var, t53 t53Var, byte b) {
         this.a = b;
-        this.b = x73Var;
-        this.c = th;
+        this.b = v73Var;
+        this.c = t53Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Throwable th = this.c;
-        x73 x73Var = this.b;
+        t53 t53Var = this.c;
+        v73 v73Var = this.b;
         switch (b) {
             case 0:
-                i73 i73Var = x73Var.f;
-                if (i73Var != null) {
-                    i73Var.b(new s63(new h1((byte) 26), th.getMessage()));
+                g73 g73Var = v73Var.f;
+                if (g73Var != null) {
+                    g73Var.b(t53Var);
                     return;
                 } else {
-                    q46.e("callback");
+                    n46.e("callback");
+                    throw null;
+                }
+            case 1:
+                g73 g73Var2 = v73Var.f;
+                if (g73Var2 != null) {
+                    g73Var2.b(t53Var);
+                    return;
+                } else {
+                    n46.e("callback");
                     throw null;
                 }
             default:
-                i73 i73Var2 = x73Var.f;
-                if (i73Var2 != null) {
-                    i73Var2.b(new u53(th.getMessage(), (byte) 2));
+                g73 g73Var3 = v73Var.f;
+                if (g73Var3 != null) {
+                    g73Var3.b(t53Var);
                     return;
                 } else {
-                    q46.e("callback");
+                    n46.e("callback");
                     throw null;
                 }
         }

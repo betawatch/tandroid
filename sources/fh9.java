@@ -1,27 +1,13 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class fh9 {
+    public final String a;
+    public final String b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fh9 implements we {
-    public final /* synthetic */ mh9 a;
-
-    public /* synthetic */ fh9(mh9 mh9Var) {
-        this.a = mh9Var;
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        mh9 mh9Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            mh9Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
+    public /* synthetic */ fh9(x53 x53Var) {
+        this.a = x53Var.b;
+        this.b = x53Var.c;
     }
 }

@@ -8,7 +8,7 @@ import org.telegram.messenger.voip.VoIPPreNotificationService;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class VoIPPermissionActivity extends Activity {
     @Override // android.app.Activity
@@ -33,20 +33,18 @@ public class VoIPPermissionActivity extends Activity {
             return;
         }
         try {
-            requestPermissions((String[]) arrayList.toArray(new String[0]), isVideo ? j38.m1 : 101);
+            requestPermissions((String[]) arrayList.toArray(new String[0]), isVideo ? v28.m1 : 101);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
     @Override // android.app.Activity
     public final void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
-        byte b;
         if (i == 101 || i == 102) {
             boolean z = false;
             int i2 = 0;
             while (true) {
-                b = 1;
                 if (i2 >= iArr.length) {
                     z = true;
                     break;
@@ -75,7 +73,7 @@ public class VoIPPermissionActivity extends Activity {
             } else {
                 VoIPPreNotificationService.decline(this, 1);
             }
-            d8d.h(this, new g8d(this, b), i);
+            t6d.h(this, new z5d(this, (byte) 4), i);
         }
     }
 }

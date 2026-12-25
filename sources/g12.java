@@ -1,355 +1,543 @@
 // default package
 
 import android.content.Context;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getAuthorizationForm;
-import org.telegram.tlgen.TLMethod_payments_canPurchaseStore;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g12 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
     public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
 
-    public /* synthetic */ g12(nu6 nu6Var, TLObject tLObject, TLRPC.TL_error tL_error, y59 y59Var, int i, b69 b69Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLMethod_payments_canPurchaseStore tLMethod_payments_canPurchaseStore) {
+    public /* synthetic */ g12(int i, long j, qh7 qh7Var) {
         this.a = (byte) 4;
-        this.b = nu6Var;
-        this.e = tLObject;
-        this.d = tL_error;
-        this.c = y59Var;
-        this.n = i;
-        this.s = b69Var;
-        this.f = tL_inputStorePaymentAuthCode;
-        this.h = str;
-        this.r = tLMethod_payments_canPurchaseStore;
+        this.b = j;
+        this.c = i;
+        this.d = qh7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        char c;
-        yad yadVar;
-        z65 z65Var;
-        c cVar;
-        int i;
-        ChatActivityEnterView chatActivityEnterView;
-        abd abdVar;
-        io0 io0Var;
-        ao0 ao0Var;
-        byte b = this.a;
-        int i2 = this.n;
-        Object obj = this.r;
-        Object obj2 = this.h;
-        Object obj3 = this.f;
-        Object obj4 = this.s;
-        Object obj5 = this.c;
-        Object obj6 = this.d;
-        Object obj7 = this.e;
-        Object obj8 = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                c cVar2 = (c) obj8;
-                vad vadVar = (vad) obj7;
-                FrameLayout frameLayout = (FrameLayout) obj6;
-                h12 h12Var = (h12) obj5;
-                RectF rectF = (RectF) obj4;
-                cVar2.getClass();
-                vadVar.getLocationInWindow(new int[2]);
-                frameLayout.getLocationInWindow(new int[2]);
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) h12Var.getLayoutParams();
-                layoutParams.leftMargin = Math.round((rectF.left + r2[0]) - r1[0]);
-                layoutParams.topMargin = Math.round((rectF.top + r2[1]) - r1[1]);
-                h12Var.setLayoutParams(layoutParams);
-                h12Var.post(new g12(cVar2, h12Var, frameLayout, vadVar, layoutParams, (ArrayList) obj3, (ArrayList) obj2, this.n, (yad) obj));
-                break;
-            case 1:
-                c cVar3 = (c) obj8;
-                h12 h12Var2 = (h12) obj5;
-                FrameLayout frameLayout2 = (FrameLayout) obj6;
-                vad vadVar2 = (vad) obj7;
-                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                ArrayList arrayList2 = (ArrayList) obj2;
-                yad yadVar2 = (yad) obj;
-                cVar3.getClass();
-                ChatActivityEnterView chatActivityEnterView2 = cVar3.a;
-                Context context = chatActivityEnterView2.getContext();
-                yx1 yx1Var = chatActivityEnterView2.H3;
-                z65 z65Var2 = new z65(context, h12Var2, chatActivityEnterView2.N4, new d12(cVar3, frameLayout2, b2));
-                z65Var2.f0 = true;
-                z65Var2.d0 = true;
-                z65Var2.P = cn.M(220.0f);
-                z65Var2.O = 0;
-                float f = ChatActivityEnterView.s9;
-                ee2 I0 = chatActivityEnterView2.I0();
-                ko0 ko0Var = chatActivityEnterView2.N1;
-                z65Var2.V = (ko0Var == null || I0 == null || (io0Var = I0.r) == null || (ao0Var = io0Var.w) == null) ? null : ko0Var.c(z65Var2, ao0Var, false);
-                z65Var2.c0 = new g31(z65Var2, vadVar2, (byte) 22);
-                z65Var2.b0 = new jr1(vadVar2, frameLayout2, h12Var2, (byte) 8);
-                vadVar2.setLanguageMenuUp(true);
-                int M0 = chatActivityEnterView2.M0(l8c.A6);
-                int M = layoutParams2.topMargin - cn.M(28.0f);
-                int i3 = 0;
-                int i4 = 0;
-                while (i3 < arrayList.size()) {
-                    i4 += cn.M((i3 >= arrayList2.size() || arrayList2.get(i3) == null) ? 44.0f : 54.0f);
-                    i3++;
-                }
-                int[] iArr = new int[2];
-                int[] iArr2 = new int[2];
-                frameLayout2.getLocationInWindow(iArr);
-                chatActivityEnterView2.getLocationInWindow(iArr2);
-                int M2 = cn.M(8.0f);
-                if (yx1Var == null || yx1Var.getActionBar() == null) {
-                    c = 1;
-                } else {
-                    int[] iArr3 = new int[2];
-                    yx1Var.getActionBar().getLocationInWindow(iArr3);
-                    c = 1;
-                    M2 = cn.M(8.0f) + yx1Var.getActionBar().getHeight() + (iArr3[1] - iArr[1]);
-                }
-                int i5 = M2;
-                int M3 = (iArr2[c] - iArr[c]) - cn.M(8.0f);
-                int M4 = (M3 - i5) - cn.M(12.0f);
-                boolean z = M < cn.M(198.0f) && M4 > M;
-                if (z) {
-                    z65Var2.W = i5;
-                    z65Var2.a0 = M3;
-                }
-                int min = Math.min(i4, cn.M(286.0f));
-                int M5 = cn.M(44.0f) * 3;
-                if (z) {
-                    M = M4;
-                }
-                int min2 = Math.min(min, Math.max(M5, M));
-                ScrollView scrollView = new ScrollView(chatActivityEnterView2.getContext());
-                scrollView.setPadding(0, cn.M(6.0f), 0, cn.M(6.0f));
-                scrollView.setClipToPadding(false);
-                scrollView.setVerticalScrollBarEnabled(false);
-                scrollView.setOverScrollMode(2);
-                scrollView.setOnTouchListener(new s8((byte) 27));
-                LinearLayout linearLayout = new LinearLayout(chatActivityEnterView2.getContext());
-                linearLayout.setOrientation(1);
-                int i6 = 0;
-                while (i6 < arrayList.size()) {
-                    abd abdVar2 = i6 < arrayList2.size() ? (abd) arrayList2.get(i6) : null;
-                    Context context2 = chatActivityEnterView2.getContext();
-                    CharSequence charSequence = (CharSequence) arrayList.get(i6);
-                    String str = abdVar2 != null ? abdVar2.a : null;
-                    boolean z2 = i6 == i2;
-                    m93 m93Var = ut3.M0;
-                    m7 m7Var = new m7(context2, charSequence, str, M0, z2);
-                    int i7 = M0;
-                    FrameLayout frameLayout3 = frameLayout2;
-                    ArrayList arrayList3 = arrayList;
-                    m7Var.setBackground(l8c.d0(l8c.q1(0.08f, i7), 2, -1));
-                    if (abdVar2 == null) {
-                        m7Var.setOnClickListener(new wf((Object) z65Var2, (Object) yadVar2, i6, (byte) 4));
-                        yadVar = yadVar2;
-                        z65Var = z65Var2;
-                        M0 = i7;
-                        cVar = cVar3;
-                        i = -1;
-                        chatActivityEnterView = chatActivityEnterView2;
-                        abdVar = abdVar2;
-                    } else {
-                        M0 = i7;
-                        yadVar = yadVar2;
-                        z65Var = z65Var2;
-                        cVar = cVar3;
-                        i = -1;
-                        chatActivityEnterView = chatActivityEnterView2;
-                        abdVar = abdVar2;
-                        m7Var.setOnClickListener(new eh((Object) cVar, (Object) abdVar, M0, (Object) z65Var, (byte) 3));
-                    }
-                    linearLayout.addView(m7Var, new LinearLayout.LayoutParams(i, cn.M(abdVar != null ? 54.0f : 44.0f)));
-                    i6++;
-                    chatActivityEnterView2 = chatActivityEnterView;
-                    frameLayout2 = frameLayout3;
-                    arrayList = arrayList3;
-                    yadVar2 = yadVar;
-                    cVar3 = cVar;
-                    z65Var2 = z65Var;
-                }
-                ViewGroup viewGroup = frameLayout2;
-                z65 z65Var3 = z65Var2;
-                c cVar4 = cVar3;
-                ChatActivityEnterView chatActivityEnterView3 = chatActivityEnterView2;
-                scrollView.addView(linearLayout);
-                FrameLayout frameLayout4 = new FrameLayout(chatActivityEnterView3.getContext());
-                frameLayout4.addView(scrollView, new FrameLayout.LayoutParams(-1, -1));
-                z65Var3.a(frameLayout4, Math.round(min2 / cn.p) + 12, null);
-                frameLayout4.setBackground(null);
-                if (frameLayout4.getParent() instanceof View) {
-                    ((View) frameLayout4.getParent()).setPadding(0, 0, 0, 0);
-                }
-                if (i2 > 0) {
-                    scrollView.post(new cv(scrollView, i2, min2, (byte) 2));
-                }
-                chatActivityEnterView3.z6 = z65Var3;
-                z65Var3.U = new dr1(cVar4, z65Var3, vadVar2, viewGroup, (byte) 5);
-                viewGroup.addView(z65Var3, new FrameLayout.LayoutParams(-1, -1));
-                z65Var3.setFocusableInTouchMode(true);
-                z65Var3.setOnKeyListener(new e12(z65Var3, (byte) 0));
-                z65Var3.requestFocus();
-                z65Var3.g();
-                break;
-            case 2:
-                LaunchActivity launchActivity = (LaunchActivity) obj8;
-                TLObject tLObject = (TLObject) obj7;
-                int[] iArr4 = (int[]) obj6;
-                pc6 pc6Var = (pc6) obj5;
-                Integer num = (Integer) obj4;
-                Integer num2 = (Integer) obj3;
-                Long l = (Long) obj2;
-                Integer num3 = (Integer) obj;
-                String str2 = LaunchActivity.J1;
-                if (tLObject instanceof TLRPC.TL_messages_chats) {
-                    TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
-                    if (!tL_messages_chats.chats.isEmpty()) {
-                        pq7.v1(launchActivity.S).h4(tL_messages_chats.chats, false);
-                        iArr4[0] = launchActivity.A0(this.n, pc6Var, num, num2, l, num3, null, tL_messages_chats.chats.get(0), null, null, 0, -1);
-                        break;
-                    }
-                }
-                try {
-                    pc6Var.run();
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                }
-                launchActivity.G0(el.E(launchActivity, xo6.M0(2131751377, null), xo6.M0(2131748531, null)));
-                break;
-            case 3:
-                LaunchActivity launchActivity2 = (LaunchActivity) obj8;
-                pc6 pc6Var2 = (pc6) obj7;
-                TLObject tLObject2 = (TLObject) obj6;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) obj5;
-                TLMethod_account_getAuthorizationForm tLMethod_account_getAuthorizationForm = (TLMethod_account_getAuthorizationForm) obj4;
-                String str3 = (String) obj3;
-                String str4 = (String) obj2;
-                String str5 = (String) obj;
-                String str6 = LaunchActivity.J1;
-                try {
-                    pc6Var2.run();
-                } catch (Exception e2) {
-                    tk4.g(e2, true);
-                }
-                if (tLObject2 != null) {
-                    pq7.v1(i2).o4(authorizationform.users, false);
-                    launchActivity2.u0(new wh8(5, tLMethod_account_getAuthorizationForm.bot_id, tLMethod_account_getAuthorizationForm.scope, tLMethod_account_getAuthorizationForm.public_key, str3, str4, str5, authorizationform, (TL_account.Password) tLObject2));
-                    break;
-                }
-                break;
-            case 4:
-                nu6 nu6Var = (nu6) obj8;
-                TLObject tLObject3 = (TLObject) obj7;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj6;
-                y59 y59Var = (y59) obj5;
-                b69 b69Var = (b69) obj4;
-                TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = (TLRPC.TL_inputStorePaymentAuthCode) obj3;
-                String str7 = (String) obj2;
-                TLMethod_payments_canPurchaseStore tLMethod_payments_canPurchaseStore = (TLMethod_payments_canPurchaseStore) obj;
-                ev6 ev6Var = nu6Var.w;
-                f81 f81Var = nu6Var.b;
-                tk4.b("LoginBilling canPurchaseStore returned " + tLObject3 + " " + tL_error);
-                if (!(tLObject3 instanceof TLRPC.TL_boolTrue)) {
-                    if (!(tLObject3 instanceof TLRPC.TL_boolFalse)) {
-                        if (tL_error != null) {
-                            nu6Var.e = tL_error.text;
-                            new d61(ev6Var.d0, null).g0(tL_error, false);
-                            break;
-                        }
-                    } else {
-                        nu6Var.e = "RESPONSE_FALSE";
-                        new d61(ev6Var.d0, null).H(R.raw.error, xo6.a0(null, null, 2131743324, "RESPONSE_FALSE"));
-                        break;
-                    }
-                } else {
-                    f81Var.i(xo6.a0(null, null, 2131745526, y59Var.a), false, true);
-                    f81Var.g(i2 == 7 ? xo6.M0(2131745530, null) : xo6.H(',', "SMSFeePurchaseTextDays", i2), false);
-                    f81Var.setLoading(false);
-                    f81Var.setOnClickListener(new ij(nu6Var, b69Var, tL_inputStorePaymentAuthCode, str7, tLMethod_payments_canPurchaseStore, (byte) 9));
-                    break;
-                }
-                break;
-            default:
-                ygb ygbVar = (ygb) obj8;
-                ((boolean[]) obj7)[0] = true;
-                ygbVar.Y((fi7) obj6, (TLRPC.InputInvoice) obj5, (TLRPC.TL_payments_paymentFormStars) obj4, new hfb(ygbVar, (boolean[]) obj3, this.n, (kyc) obj2, (kyc) obj));
-                break;
+    private final void a() {
+        qh7 qh7Var = (qh7) this.d;
+        HashMap hashMap = uu8.d;
+        long j = this.b;
+        ArrayList arrayList = (ArrayList) hashMap.remove(Long.valueOf(j));
+        if (uu8.e.remove(Long.valueOf(j))) {
+            int i = this.c;
+            if (arrayList == null || arrayList.isEmpty()) {
+                uu8.b(i, qh7Var, null);
+                return;
+            }
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                uu8.b(i, qh7Var, (Runnable) obj);
+            }
         }
     }
 
-    public /* synthetic */ g12(ygb ygbVar, boolean[] zArr, fi7 fi7Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, boolean[] zArr2, int i, kyc kycVar, kyc kycVar2) {
-        this.a = (byte) 5;
-        this.b = ygbVar;
-        this.e = zArr;
-        this.d = fi7Var;
-        this.c = inputInvoice;
-        this.s = tL_payments_paymentFormStars;
-        this.f = zArr2;
-        this.n = i;
-        this.h = kycVar;
-        this.r = kycVar2;
+    private final void b() {
+        k5 k5Var = (k5) this.d;
+        epa B = epa.B(k5Var.a);
+        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.b);
+        if (arrayList == null || arrayList.isEmpty()) {
+            return;
+        }
+        qoa qoaVar = (qoa) arrayList.get(0);
+        qh7 qh7Var = (qh7) y50.g(1, qoaVar.x);
+        qoaVar.G = qh7Var.i1();
+        qh7Var.k.params.put("final", "1");
+        TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+        tL_messages_messages.messages.add(qh7Var.k);
+        if (!qoaVar.I && !qoaVar.J) {
+            qs7.a0(k5Var.a).l1(-2, 0, this.c != 0 ? 1 : 0, qoaVar.a, 0L, tL_messages_messages, false);
+        }
+        B.s0(qoaVar, true);
     }
 
-    public /* synthetic */ g12(c cVar, h12 h12Var, FrameLayout frameLayout, vad vadVar, FrameLayout.LayoutParams layoutParams, ArrayList arrayList, ArrayList arrayList2, int i, yad yadVar) {
-        this.a = (byte) 1;
-        this.b = cVar;
-        this.c = h12Var;
-        this.d = frameLayout;
-        this.e = vadVar;
-        this.s = layoutParams;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.n = i;
-        this.r = yadVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Not initialized variable reg: 13, insn: 0x041c: MOVE (r4 I:??[OBJECT, ARRAY]) = (r13 I:??[OBJECT, ARRAY]) (LINE:1053), block:B:139:0x041b */
+    /* JADX WARN: Removed duplicated region for block: B:109:0x02aa  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x01c0 A[Catch: all -> 0x03fa, Exception -> 0x03fc, TRY_LEAVE, TryCatch #13 {Exception -> 0x03fc, all -> 0x03fa, blocks: (B:28:0x009a, B:57:0x01a2, B:58:0x01ba, B:60:0x01c0, B:65:0x01fd, B:90:0x0248, B:96:0x02b0, B:106:0x02f9), top: B:27:0x009a }] */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x0403  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x0408  */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x041f  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0424  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x02a5 A[Catch: all -> 0x03ee, Exception -> 0x03f1, TryCatch #11 {all -> 0x03ee, blocks: (B:31:0x00de, B:35:0x00e8, B:40:0x00f1, B:42:0x00fb, B:44:0x0105, B:46:0x0125, B:50:0x0138, B:55:0x019c, B:56:0x019f, B:61:0x01e8, B:63:0x01ee, B:64:0x01fa, B:91:0x029f, B:93:0x02a5, B:94:0x02ab, B:97:0x02ca, B:99:0x02d0, B:104:0x02f6, B:113:0x014d, B:115:0x0153, B:118:0x0171), top: B:30:0x00de }] */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x02b0 A[Catch: all -> 0x03fa, Exception -> 0x03fc, TRY_ENTER, TRY_LEAVE, TryCatch #13 {Exception -> 0x03fc, all -> 0x03fa, blocks: (B:28:0x009a, B:57:0x01a2, B:58:0x01ba, B:60:0x01c0, B:65:0x01fd, B:90:0x0248, B:96:0x02b0, B:106:0x02f9), top: B:27:0x009a }] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        z63 w0;
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        SQLitePreparedStatement sQLitePreparedStatement2;
+        boolean z;
+        SQLitePreparedStatement sQLitePreparedStatement3;
+        ArrayList arrayList;
+        jv6 jv6Var;
+        ArrayList arrayList2;
+        boolean z2;
+        boolean z3;
+        int i;
+        int intValue;
+        int i2;
+        int i3;
+        ArrayList arrayList3;
+        byte b = this.a;
+        long j = this.b;
+        int i4 = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                Context context = (Context) obj;
+                if (!DictationAsr.a0() || (w0 = DictationAsr.w0(yt3.f(context, i4, j))) == null) {
+                    return;
+                }
+                cn.g3(new jn7(DictationAsr.N((dt3) w0.b) || !DictationAsr.M(), w0, context));
+                return;
+            case 1:
+                la7 la7Var = ((dg2) obj).vc;
+                if (la7Var != null) {
+                    if (i4 > 0) {
+                        i4 = ((SparseIntArray) la7Var.c).get(i4, 0);
+                    }
+                    if (i4 != 0) {
+                        ((m3a) la7Var.b).f0(this.b, 0L, i4);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = ((pq6) obj).getMessagesStorage().b.executeFast("UPDATE sharing_locations SET proximity = ? WHERE uid = ?");
+                    executeFast.requery();
+                    executeFast.bindInteger(1, i4);
+                    executeFast.bindLong(2, j);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                    return;
+                }
+            case 3:
+                cq7 cq7Var = (cq7) obj;
+                long j2 = this.b;
+                qs7 messagesStorage = cq7Var.getMessagesStorage();
+                messagesStorage.getClass();
+                try {
+                    try {
+                        ArrayList arrayList4 = new ArrayList();
+                        jv6 jv6Var2 = new jv6();
+                        ArrayList arrayList5 = new ArrayList();
+                        ArrayList arrayList6 = new ArrayList();
+                        ArrayList arrayList7 = new ArrayList();
+                        long e2 = messagesStorage.getUserConfig().e();
+                        SQLiteDatabase sQLiteDatabase = messagesStorage.b;
+                        Locale locale = Locale.US;
+                        int i5 = 1;
+                        long j3 = -j2;
+                        int i6 = 0;
+                        sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT uid, data, read_state, out, mention FROM messages_v2 WHERE uid = " + j3 + " AND mid <= " + i4, new Object[0]);
+                        while (sQLiteCursor.next()) {
+                            try {
+                                try {
+                                    ArrayList arrayList8 = arrayList5;
+                                    ArrayList arrayList9 = arrayList7;
+                                    try {
+                                        long longValue = sQLiteCursor.longValue(i6);
+                                        if (longValue != e2) {
+                                            int i7 = 2;
+                                            try {
+                                                int intValue2 = sQLiteCursor.intValue(2);
+                                                if (sQLiteCursor.intValue(3) == 0) {
+                                                    Integer[] numArr = (Integer[]) jv6Var2.f(longValue);
+                                                    if (numArr == null) {
+                                                        Integer[] numArr2 = new Integer[2];
+                                                        numArr2[0] = 0;
+                                                        numArr2[i5] = 0;
+                                                        jv6Var2.k(longValue, numArr2);
+                                                        numArr = numArr2;
+                                                        i7 = 2;
+                                                    }
+                                                    if (intValue2 < i7) {
+                                                        numArr[i5] = Integer.valueOf(numArr[i5].intValue() + 1);
+                                                    }
+                                                    if (intValue2 == 0 || intValue2 == 2) {
+                                                        numArr[0] = Integer.valueOf(numArr[0].intValue() + 1);
+                                                    }
+                                                }
+                                            } catch (Exception e3) {
+                                                e = e3;
+                                                jv6Var = jv6Var2;
+                                                arrayList2 = arrayList6;
+                                                arrayList5 = arrayList8;
+                                                z2 = i5;
+                                                arrayList7 = arrayList9;
+                                                try {
+                                                    messagesStorage.p(e, z2);
+                                                    z3 = z2;
+                                                    sQLiteCursor.dispose();
+                                                    messagesStorage.E(arrayList7, z3);
+                                                    cn.g3(new o71(messagesStorage, arrayList2, (byte) 5));
+                                                    messagesStorage.getFileLoader().getClass();
+                                                    mk4.r(0, arrayList5);
+                                                    i = 0;
+                                                    while (i < jv6Var.m()) {
+                                                    }
+                                                    SQLiteDatabase sQLiteDatabase2 = messagesStorage.b;
+                                                    Locale locale2 = Locale.US;
+                                                    sQLiteDatabase2.executeFast("UPDATE chat_settings_v2 SET pinned = 0 WHERE uid = " + j2 + " AND pinned <= " + i4).stepThis().dispose();
+                                                    messagesStorage.b.executeFast("DELETE FROM chat_pinned_v2 WHERE uid = " + j2 + " AND mid <= " + i4).stepThis().dispose();
+                                                    SQLiteCursor queryFinalized = messagesStorage.b.queryFinalized("SELECT changes()", new Object[0]);
+                                                    if (!queryFinalized.next()) {
+                                                    }
+                                                    queryFinalized.dispose();
+                                                    if (intValue > 0) {
+                                                    }
+                                                    messagesStorage.b.executeFast("DELETE FROM messages_v2 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                    messagesStorage.b.executeFast("DELETE FROM widget_state WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                    messagesStorage.b.executeFast("DELETE FROM widget_heights WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                    messagesStorage.b.executeFast("DELETE FROM messages_topics WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                    messagesStorage.b.executeFast("DELETE FROM media_v4 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                    SQLiteDatabase sQLiteDatabase3 = messagesStorage.b;
+                                                    StringBuilder sb = new StringBuilder();
+                                                    sb.append("UPDATE media_counts_v2 SET old = 1 WHERE uid = ");
+                                                    sb.append(j3);
+                                                    sQLiteDatabase3.executeFast(sb.toString()).stepThis().dispose();
+                                                    messagesStorage.b.executeFast("UPDATE media_counts_topics SET old = 1 WHERE uid = " + j3).stepThis().dispose();
+                                                    messagesStorage.r2(arrayList4);
+                                                    arrayList = arrayList4;
+                                                } catch (Exception e4) {
+                                                    e = e4;
+                                                    z = true;
+                                                    sQLitePreparedStatement3 = null;
+                                                    messagesStorage.p(e, z);
+                                                    if (sQLiteCursor != null) {
+                                                    }
+                                                    if (sQLitePreparedStatement3 != null) {
+                                                    }
+                                                    arrayList = null;
+                                                    cq7Var.getMessagesStorage().W1(j2, -j2, new ArrayList(), arrayList);
+                                                    return;
+                                                }
+                                                cq7Var.getMessagesStorage().W1(j2, -j2, new ArrayList(), arrayList);
+                                                return;
+                                            }
+                                        }
+                                        NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(i5);
+                                        if (byteBufferValue != null) {
+                                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                            TLdeserialize.readAttachPath(byteBufferValue, messagesStorage.getUserConfig().n);
+                                            byteBufferValue.reuse();
+                                            arrayList5 = arrayList8;
+                                            jv6Var = jv6Var2;
+                                            arrayList7 = arrayList9;
+                                            try {
+                                                messagesStorage.a(TLdeserialize, arrayList5, arrayList7, arrayList6, false);
+                                                arrayList3 = arrayList6;
+                                            } catch (Exception e5) {
+                                                e = e5;
+                                                arrayList2 = arrayList6;
+                                                z2 = 1;
+                                                messagesStorage.p(e, z2);
+                                                z3 = z2;
+                                                sQLiteCursor.dispose();
+                                                messagesStorage.E(arrayList7, z3);
+                                                cn.g3(new o71(messagesStorage, arrayList2, (byte) 5));
+                                                messagesStorage.getFileLoader().getClass();
+                                                mk4.r(0, arrayList5);
+                                                i = 0;
+                                                while (i < jv6Var.m()) {
+                                                }
+                                                SQLiteDatabase sQLiteDatabase22 = messagesStorage.b;
+                                                Locale locale22 = Locale.US;
+                                                sQLiteDatabase22.executeFast("UPDATE chat_settings_v2 SET pinned = 0 WHERE uid = " + j2 + " AND pinned <= " + i4).stepThis().dispose();
+                                                messagesStorage.b.executeFast("DELETE FROM chat_pinned_v2 WHERE uid = " + j2 + " AND mid <= " + i4).stepThis().dispose();
+                                                SQLiteCursor queryFinalized2 = messagesStorage.b.queryFinalized("SELECT changes()", new Object[0]);
+                                                if (!queryFinalized2.next()) {
+                                                }
+                                                queryFinalized2.dispose();
+                                                if (intValue > 0) {
+                                                }
+                                                messagesStorage.b.executeFast("DELETE FROM messages_v2 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                messagesStorage.b.executeFast("DELETE FROM widget_state WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                messagesStorage.b.executeFast("DELETE FROM widget_heights WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                messagesStorage.b.executeFast("DELETE FROM messages_topics WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                messagesStorage.b.executeFast("DELETE FROM media_v4 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                                SQLiteDatabase sQLiteDatabase32 = messagesStorage.b;
+                                                StringBuilder sb2 = new StringBuilder();
+                                                sb2.append("UPDATE media_counts_v2 SET old = 1 WHERE uid = ");
+                                                sb2.append(j3);
+                                                sQLiteDatabase32.executeFast(sb2.toString()).stepThis().dispose();
+                                                messagesStorage.b.executeFast("UPDATE media_counts_topics SET old = 1 WHERE uid = " + j3).stepThis().dispose();
+                                                messagesStorage.r2(arrayList4);
+                                                arrayList = arrayList4;
+                                                cq7Var.getMessagesStorage().W1(j2, -j2, new ArrayList(), arrayList);
+                                                return;
+                                            }
+                                        } else {
+                                            jv6Var = jv6Var2;
+                                            arrayList3 = arrayList6;
+                                            arrayList5 = arrayList8;
+                                            arrayList7 = arrayList9;
+                                        }
+                                        jv6Var2 = jv6Var;
+                                        arrayList6 = arrayList3;
+                                        i6 = 0;
+                                        i5 = 1;
+                                    } catch (Exception e6) {
+                                        e = e6;
+                                        jv6Var = jv6Var2;
+                                        arrayList2 = arrayList6;
+                                        arrayList5 = arrayList8;
+                                        arrayList7 = arrayList9;
+                                        z2 = 1;
+                                        messagesStorage.p(e, z2);
+                                        z3 = z2;
+                                        sQLiteCursor.dispose();
+                                        messagesStorage.E(arrayList7, z3);
+                                        cn.g3(new o71(messagesStorage, arrayList2, (byte) 5));
+                                        messagesStorage.getFileLoader().getClass();
+                                        mk4.r(0, arrayList5);
+                                        i = 0;
+                                        while (i < jv6Var.m()) {
+                                        }
+                                        SQLiteDatabase sQLiteDatabase222 = messagesStorage.b;
+                                        Locale locale222 = Locale.US;
+                                        sQLiteDatabase222.executeFast("UPDATE chat_settings_v2 SET pinned = 0 WHERE uid = " + j2 + " AND pinned <= " + i4).stepThis().dispose();
+                                        messagesStorage.b.executeFast("DELETE FROM chat_pinned_v2 WHERE uid = " + j2 + " AND mid <= " + i4).stepThis().dispose();
+                                        SQLiteCursor queryFinalized22 = messagesStorage.b.queryFinalized("SELECT changes()", new Object[0]);
+                                        if (!queryFinalized22.next()) {
+                                        }
+                                        queryFinalized22.dispose();
+                                        if (intValue > 0) {
+                                        }
+                                        messagesStorage.b.executeFast("DELETE FROM messages_v2 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                        messagesStorage.b.executeFast("DELETE FROM widget_state WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                        messagesStorage.b.executeFast("DELETE FROM widget_heights WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                        messagesStorage.b.executeFast("DELETE FROM messages_topics WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                        messagesStorage.b.executeFast("DELETE FROM media_v4 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                                        SQLiteDatabase sQLiteDatabase322 = messagesStorage.b;
+                                        StringBuilder sb22 = new StringBuilder();
+                                        sb22.append("UPDATE media_counts_v2 SET old = 1 WHERE uid = ");
+                                        sb22.append(j3);
+                                        sQLiteDatabase322.executeFast(sb22.toString()).stepThis().dispose();
+                                        messagesStorage.b.executeFast("UPDATE media_counts_topics SET old = 1 WHERE uid = " + j3).stepThis().dispose();
+                                        messagesStorage.r2(arrayList4);
+                                        arrayList = arrayList4;
+                                        cq7Var.getMessagesStorage().W1(j2, -j2, new ArrayList(), arrayList);
+                                        return;
+                                    }
+                                } catch (Exception e7) {
+                                    e = e7;
+                                    jv6Var = jv6Var2;
+                                }
+                            } catch (Throwable th) {
+                                th = th;
+                                sQLiteCursor2 = sQLiteCursor;
+                                sQLitePreparedStatement = null;
+                                if (sQLiteCursor2 != 0) {
+                                    sQLiteCursor2.dispose();
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                                throw th;
+                            }
+                        }
+                        jv6Var = jv6Var2;
+                        arrayList2 = arrayList6;
+                        z3 = true;
+                        sQLiteCursor.dispose();
+                        messagesStorage.E(arrayList7, z3);
+                        cn.g3(new o71(messagesStorage, arrayList2, (byte) 5));
+                        messagesStorage.getFileLoader().getClass();
+                        mk4.r(0, arrayList5);
+                        i = 0;
+                        while (i < jv6Var.m()) {
+                            long j4 = jv6Var.j(i);
+                            Integer[] numArr3 = (Integer[]) jv6Var.n(i);
+                            SQLiteDatabase sQLiteDatabase4 = messagesStorage.b;
+                            StringBuilder sb3 = new StringBuilder();
+                            int i8 = i;
+                            sb3.append("SELECT unread_count, unread_count_i FROM dialogs WHERE did = ");
+                            sb3.append(j4);
+                            SQLiteCursor queryFinalized3 = sQLiteDatabase4.queryFinalized(sb3.toString(), new Object[0]);
+                            if (queryFinalized3.next()) {
+                                i2 = queryFinalized3.intValue(0);
+                                i3 = queryFinalized3.intValue(1);
+                            } else {
+                                i2 = 0;
+                                i3 = 0;
+                            }
+                            queryFinalized3.dispose();
+                            arrayList4.add(Long.valueOf(j4));
+                            sQLitePreparedStatement = messagesStorage.b.executeFast("UPDATE dialogs SET unread_count = ?, unread_count_i = ? WHERE did = ?");
+                            try {
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, Math.max(0, i2 - numArr3[0].intValue()));
+                                sQLitePreparedStatement.bindInteger(2, Math.max(0, i3 - numArr3[1].intValue()));
+                                sQLitePreparedStatement.bindLong(3, j4);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                i = i8 + 1;
+                            } catch (Exception e8) {
+                                e = e8;
+                                sQLitePreparedStatement3 = sQLitePreparedStatement;
+                                sQLiteCursor = null;
+                                z = true;
+                                messagesStorage.p(e, z);
+                                if (sQLiteCursor != null) {
+                                }
+                                if (sQLitePreparedStatement3 != null) {
+                                }
+                                arrayList = null;
+                                cq7Var.getMessagesStorage().W1(j2, -j2, new ArrayList(), arrayList);
+                                return;
+                            } catch (Throwable th2) {
+                                th = th2;
+                                sQLiteCursor2 = 0;
+                                if (sQLiteCursor2 != 0) {
+                                }
+                                if (sQLitePreparedStatement != null) {
+                                }
+                                throw th;
+                            }
+                        }
+                        SQLiteDatabase sQLiteDatabase2222 = messagesStorage.b;
+                        Locale locale2222 = Locale.US;
+                        sQLiteDatabase2222.executeFast("UPDATE chat_settings_v2 SET pinned = 0 WHERE uid = " + j2 + " AND pinned <= " + i4).stepThis().dispose();
+                        messagesStorage.b.executeFast("DELETE FROM chat_pinned_v2 WHERE uid = " + j2 + " AND mid <= " + i4).stepThis().dispose();
+                        SQLiteCursor queryFinalized222 = messagesStorage.b.queryFinalized("SELECT changes()", new Object[0]);
+                        intValue = !queryFinalized222.next() ? queryFinalized222.intValue(0) : 0;
+                        queryFinalized222.dispose();
+                        if (intValue > 0) {
+                            sQLiteCursor = messagesStorage.b.queryFinalized("SELECT count FROM chat_pinned_count WHERE uid = " + j3, new Object[0]);
+                            if (sQLiteCursor.next()) {
+                                int intValue3 = sQLiteCursor.intValue(0);
+                                sQLitePreparedStatement3 = messagesStorage.b.executeFast("UPDATE chat_pinned_count SET count = ? WHERE uid = ?");
+                                try {
+                                    sQLitePreparedStatement3.requery();
+                                    sQLitePreparedStatement3.bindInteger(1, Math.max(0, intValue3 - intValue));
+                                    sQLitePreparedStatement3.bindLong(2, j3);
+                                    sQLitePreparedStatement3.step();
+                                    sQLitePreparedStatement3.dispose();
+                                } catch (Exception e9) {
+                                    e = e9;
+                                    z = true;
+                                    messagesStorage.p(e, z);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    if (sQLitePreparedStatement3 != null) {
+                                        sQLitePreparedStatement3.dispose();
+                                    }
+                                    arrayList = null;
+                                    cq7Var.getMessagesStorage().W1(j2, -j2, new ArrayList(), arrayList);
+                                    return;
+                                }
+                            }
+                            sQLiteCursor.dispose();
+                        }
+                        messagesStorage.b.executeFast("DELETE FROM messages_v2 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                        messagesStorage.b.executeFast("DELETE FROM widget_state WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                        messagesStorage.b.executeFast("DELETE FROM widget_heights WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                        messagesStorage.b.executeFast("DELETE FROM messages_topics WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                        messagesStorage.b.executeFast("DELETE FROM media_v4 WHERE uid = " + j3 + " AND mid <= " + i4).stepThis().dispose();
+                        SQLiteDatabase sQLiteDatabase3222 = messagesStorage.b;
+                        StringBuilder sb222 = new StringBuilder();
+                        sb222.append("UPDATE media_counts_v2 SET old = 1 WHERE uid = ");
+                        sb222.append(j3);
+                        sQLiteDatabase3222.executeFast(sb222.toString()).stepThis().dispose();
+                        messagesStorage.b.executeFast("UPDATE media_counts_topics SET old = 1 WHERE uid = " + j3).stepThis().dispose();
+                        messagesStorage.r2(arrayList4);
+                        arrayList = arrayList4;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        sQLiteCursor2 = "SELECT uid, data, read_state, out, mention FROM messages_v2 WHERE uid = ";
+                        sQLitePreparedStatement = sQLitePreparedStatement2;
+                    }
+                } catch (Exception e10) {
+                    e = e10;
+                    sQLiteCursor = null;
+                } catch (Throwable th4) {
+                    th = th4;
+                    sQLitePreparedStatement = null;
+                }
+                cq7Var.getMessagesStorage().W1(j2, -j2, new ArrayList(), arrayList);
+                return;
+            case 4:
+                a();
+                return;
+            case 5:
+                b();
+                return;
+            case 6:
+                ((a1b) obj).K0(i4, j);
+                return;
+            case 7:
+                Long l = (Long) obj;
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    wx1 oa = wx1.oa(l.longValue());
+                    T.presentFragment(oa);
+                    TLRPC.Chat O0 = cq7.w1(i4).O0(Long.valueOf(-l.longValue()));
+                    if (O0 != null) {
+                        cn.h3(new zd6(oa, this.b, O0, (byte) 1), 250L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                uob uobVar = (uob) obj;
+                int max = Math.max(uobVar.f.get(j, 0), i4);
+                uobVar.f.put(j, max);
+                uobVar.k.i(max, j);
+                TL_stories.PeerStories x = uobVar.x(j);
+                if (x == null || i4 <= x.max_read_id) {
+                    return;
+                }
+                x.max_read_id = i4;
+                Collections.sort(uobVar.g, uobVar.J);
+                v28.f(uobVar.a).k(v28.E5, new Object[0]);
+                return;
+        }
     }
 
-    public /* synthetic */ g12(c cVar, vad vadVar, FrameLayout frameLayout, h12 h12Var, RectF rectF, ArrayList arrayList, ArrayList arrayList2, int i, yad yadVar) {
-        this.a = (byte) 0;
-        this.b = cVar;
-        this.e = vadVar;
-        this.d = frameLayout;
-        this.c = h12Var;
-        this.s = rectF;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.n = i;
-        this.r = yadVar;
-    }
-
-    public /* synthetic */ g12(LaunchActivity launchActivity, Object obj, Object obj2, int i, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {
+    public /* synthetic */ g12(Object obj, int i, long j, byte b) {
         this.a = b;
-        this.b = launchActivity;
-        this.e = obj;
-        this.d = obj2;
-        this.n = i;
-        this.c = obj3;
-        this.s = obj4;
-        this.f = obj5;
-        this.h = obj6;
-        this.r = obj7;
+        this.d = obj;
+        this.c = i;
+        this.b = j;
+    }
+
+    public /* synthetic */ g12(Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = i;
     }
 }

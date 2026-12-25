@@ -1,52 +1,89 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class u06 extends v06 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+public final class u06 implements Serializable {
+    public static final u06 c = new u06(new int[0], 0);
+    public final int[] a;
+    public final int b;
 
-    public u06(int i) {
-        ime.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    public u06(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    public static u06 c(int... iArr) {
+        tjf.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
+        int length = iArr.length + 1;
+        int[] iArr2 = new int[length];
+        iArr2[0] = 0;
+        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
+        return new u06(iArr2, length);
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof w06) {
-                this.b = ((w06) collection).g(this.b, this.a);
-                return;
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.b) {
+                i2 = -1;
+                break;
+            }
+            if (this.a[i2] == i) {
+                break;
+            }
+            i2++;
+        }
+        return i2 >= 0;
+    }
+
+    public final int b(int i) {
+        tjf.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof u06) {
+            u06 u06Var = (u06) obj;
+            int i = u06Var.b;
+            int i2 = this.b;
+            if (i2 == i) {
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if (b(i3) == u06Var.b(i3)) {
+                    }
+                }
+                return true;
             }
         }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            a(it.next());
-        }
+        return false;
     }
 
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = v06.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
-            this.c = false;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + this.a[i2];
         }
+        return i;
+    }
+
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        sb.append(iArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(iArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

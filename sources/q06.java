@@ -1,57 +1,52 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class q06 implements dl6 {
-    public static final q06 b = new q06(null);
-    public static final of6 c = new of6(q06.class, (byte) 0);
-    public final Object a;
+public abstract class q06 extends r06 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public q06(Object obj) {
-        this.a = obj;
+    public q06(int i) {
+        fle.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    @Override // dl6
-    public final void b(Runnable runnable, Executor executor) {
-        alf.l(executor, "Executor was null.");
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
+    }
+
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof s06) {
+                this.b = ((s06) collection).g(this.b, this.a);
+                return;
+            }
+        }
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            a(it.next());
         }
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = r06.b(objArr.length, this.b + i);
+        if (b > objArr.length || this.c) {
+            this.a = Arrays.copyOf(this.a, b);
+            this.c = false;
+        }
     }
 }

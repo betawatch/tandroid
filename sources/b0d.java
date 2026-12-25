@@ -1,29 +1,15 @@
 // default package
 
-import org.telegram.messenger.video.VideoAds;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public interface b0d {
+    void a(long j);
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoAds b;
+    void c(jzc jzcVar);
 
-    public /* synthetic */ b0d(VideoAds videoAds, byte b) {
-        this.a = b;
-        this.b = videoAds;
-    }
+    void g(int i, int i2);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoAds videoAds = this.b;
-        switch (b) {
-            case 0:
-                videoAds.showPremium();
-                break;
-            default:
-                videoAds.show();
-                break;
-        }
-    }
+    void i(long j, boolean z);
+
+    void k(float f);
 }

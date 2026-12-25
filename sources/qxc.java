@@ -1,29 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class qxc extends oz4 {
-    public final n7 O;
-    public final /* synthetic */ rxc P;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class qxc extends c4 {
+    public static final Parcelable.Creator<qxc> CREATOR = new yge(7);
+    public final String a;
+    public final String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qxc(rxc rxcVar, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.P = rxcVar;
-        n7 n7Var = this.r;
-        this.O = n7Var;
-        n7Var.setImeOptions(268435459);
-        n7Var.setHint(xo6.M0(2131742781, null));
-        n7Var.addTextChangedListener(new os6(this, (byte) 25));
-        n7Var.setOnEditorActionListener(new rsc(this, (byte) 1));
+    public qxc(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.P.A0(motionEvent, this.O);
-        return super.onInterceptTouchEvent(motionEvent);
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
+            }
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qxc)) {
+            return false;
+        }
+        qxc qxcVar = (qxc) obj;
+        return tg1.d(this.a, qxcVar.a) && tg1.d(this.b, qxcVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.l(parcel, 3, this.b);
+        nlf.s(parcel, r);
     }
 }

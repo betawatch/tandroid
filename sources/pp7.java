@@ -1,38 +1,42 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_getWebBrowserSettings;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class pp7 extends fa1 {
-    public final /* synthetic */ pq7 e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class pp7 {
+    public final String a;
+    public final String[] b;
+    public final String c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pp7(pq7 pq7Var) {
-        super(3600000);
-        this.e = pq7Var;
+    public pp7(String str, String[] strArr, String str2) {
+        this.a = str;
+        this.b = strArr;
+        this.c = str2;
     }
 
-    @Override // fa1
-    public final void e(int i, Object obj, dyc dycVar) {
-        et7.a0(i).a.b(new n53(i, dycVar, (byte) 28));
-    }
-
-    @Override // fa1
-    public final void f(int i, Object obj, long j, ea1 ea1Var) {
-        TLMethod_account_getWebBrowserSettings tLMethod_account_getWebBrowserSettings = new TLMethod_account_getWebBrowserSettings();
-        tLMethod_account_getWebBrowserSettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(tLMethod_account_getWebBrowserSettings, new oc((byte) 0), new o35((Object) ea1Var, (byte) 21));
-    }
-
-    @Override // fa1
-    public final void g(int i, Object obj, Object obj2) {
-        et7.a0(i).a.b(new n53(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
-    }
-
-    @Override // fa1
-    public final boolean j(Object obj) {
+    public final boolean equals(Object obj) {
+        if (obj instanceof pp7) {
+            return this.a.equals(((pp7) obj).a);
+        }
         return false;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.d);
+        serializedData.writeInt32(0);
+        serializedData.writeString(this.a);
+        String[] strArr = this.b;
+        serializedData.writeInt32(strArr != null ? strArr.length : 0);
+        if (strArr != null) {
+            for (String str : strArr) {
+                serializedData.writeString(str);
+            }
+        }
+        serializedData.writeString(this.c);
+        return Utilities.f(serializedData.toByteArray());
     }
 }

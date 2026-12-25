@@ -1,117 +1,159 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.MotionEvent;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class vd8 extends LinearLayout {
-    public final TextView a;
-    public final ud8 b;
-    public ImageView c;
-    public ImageView d;
-    public float e;
-    public boolean f;
-    public ValueAnimator h;
-    public final ImageView n;
-    public final /* synthetic */ xd8 r;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class vd8 extends x1 {
+    public final ud8 a = new ud8();
+    public final nj6 b = new nj6();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vd8(xd8 xd8Var, Context context) {
-        super(context);
-        this.r = xd8Var;
-        setOrientation(0);
-        int i = l8c.c6;
-        fx5 fx5Var = xd8Var.m1;
-        setBackground(l8c.d0(l8c.u0(i, fx5Var), 2, -1));
-        ud8 ud8Var = new ud8(this, context);
-        this.b = ud8Var;
-        addView(ud8Var, mgf.t(-2, -2, 19, 16, 0, 16, 0));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        ImageView imageView2 = this.c;
-        int i2 = l8c.y8;
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
-        n9c.s(imageView2, i2, fx5Var, mode);
-        ud8Var.addView(this.c, mgf.e(-2, -2, 17));
-        ImageView imageView3 = new ImageView(context);
-        this.d = imageView3;
-        imageView3.setScaleType(scaleType);
-        n9c.s(this.d, i2, fx5Var, mode);
-        this.d.setVisibility(8);
-        ud8Var.addView(this.d, mgf.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        n9c.X(textView, i2, fx5Var);
-        textView.setTextSize(1, 16.0f);
-        addView(textView, mgf.t(-2, -2, 19, 0, 0, 16, 0));
-        ImageView imageView4 = new ImageView(context);
-        this.n = imageView4;
-        imageView4.setImageResource(R.drawable.msg_text_check);
-        imageView4.setScaleType(scaleType);
-        n9c.s(imageView4, l8c.b7, fx5Var, PorterDuff.Mode.MULTIPLY);
-        imageView4.setVisibility(8);
-        addView(imageView4, mgf.o(50, -1));
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x00fe, code lost:
+    
+        if (r3 != r4) goto L55;
+     */
+    @Override // x1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(CharSequence charSequence) {
+        int b;
+        int i;
+        nj6 nj6Var = this.b;
+        StringBuilder sb = nj6Var.b;
+        if (sb.length() != 0) {
+            sb.append('\n');
+        }
+        sb.append(charSequence);
+        int i2 = 0;
+        while (i2 < charSequence.length()) {
+            int F = k09.F(nj6Var.a);
+            if (F == 0) {
+                int c = uif.c(i2, charSequence.length(), charSequence);
+                if (c < charSequence.length() && charSequence.charAt(c) == '[') {
+                    nj6Var.a = 2;
+                    nj6Var.d = new StringBuilder();
+                    i2 = c + 1;
+                    if (i2 >= charSequence.length()) {
+                        nj6Var.d.append('\n');
+                    }
+                }
+                i2 = -1;
+            } else if (F == 1) {
+                b = tff.b(i2, charSequence);
+                if (b != -1) {
+                    nj6Var.d.append(charSequence, i2, b);
+                    if (b >= charSequence.length()) {
+                        nj6Var.d.append('\n');
+                        i2 = b;
+                    } else if (charSequence.charAt(b) == ']' && (i = b + 1) < charSequence.length() && charSequence.charAt(i) == ':' && nj6Var.d.length() <= 999) {
+                        String sb2 = nj6Var.d.toString();
+                        Pattern pattern = ub4.a;
+                        String replaceAll = ub4.c.matcher(sb2.trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        if (!replaceAll.isEmpty()) {
+                            nj6Var.e = replaceAll;
+                            nj6Var.a = 3;
+                            i2 = uif.c(b + 2, charSequence.length(), charSequence);
+                        }
+                    }
+                }
+                i2 = -1;
+            } else if (F == 2) {
+                int c2 = uif.c(i2, charSequence.length(), charSequence);
+                int a = tff.a(c2, charSequence);
+                if (a != -1) {
+                    nj6Var.f = charSequence.charAt(c2) == '<' ? charSequence.subSequence(c2 + 1, a - 1).toString() : charSequence.subSequence(c2, a).toString();
+                    i2 = uif.c(a, charSequence.length(), charSequence);
+                    if (i2 >= charSequence.length()) {
+                        nj6Var.i = true;
+                        sb.setLength(0);
+                    }
+                    nj6Var.a = 4;
+                }
+                i2 = -1;
+            } else if (F == 3) {
+                i2 = uif.c(i2, charSequence.length(), charSequence);
+                if (i2 >= charSequence.length()) {
+                    nj6Var.a = 1;
+                } else {
+                    nj6Var.g = (char) 0;
+                    char charAt = charSequence.charAt(i2);
+                    if (charAt == '\"' || charAt == '\'') {
+                        nj6Var.g = charAt;
+                    } else if (charAt == '(') {
+                        nj6Var.g = ')';
+                    }
+                    if (nj6Var.g != 0) {
+                        nj6Var.a = 5;
+                        nj6Var.h = new StringBuilder();
+                        i2++;
+                        if (i2 == charSequence.length()) {
+                            nj6Var.h.append('\n');
+                        }
+                    } else {
+                        nj6Var.a();
+                        nj6Var.a = 1;
+                    }
+                }
+            } else if (F == 4) {
+                b = tff.d(charSequence, i2, nj6Var.g);
+                if (b != -1) {
+                    nj6Var.h.append(charSequence.subSequence(i2, b));
+                    if (b >= charSequence.length()) {
+                        nj6Var.h.append('\n');
+                        i2 = b;
+                    } else {
+                        i2 = uif.c(b + 1, charSequence.length(), charSequence);
+                        if (i2 == charSequence.length()) {
+                            nj6Var.i = true;
+                            nj6Var.a();
+                            sb.setLength(0);
+                            nj6Var.a = 1;
+                        }
+                    }
+                }
+                i2 = -1;
+            } else if (F == 5) {
+                return;
+            }
+            if (i2 == -1) {
+                nj6Var.a = 6;
+                return;
+            }
+        }
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        if (!z2) {
-            this.c.setImageResource(i);
-            return;
-        }
-        ValueAnimator valueAnimator = this.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.h = null;
-            a(i, false, false);
-            return;
-        }
-        this.f = z;
-        this.d.setImageResource(i);
-        this.d.setVisibility(0);
-        this.d.setAlpha(1.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.h = ofFloat;
-        ofFloat.addUpdateListener(new v40((byte) 7, this, z));
-        this.h.addListener(new o58(this, (byte) 3));
-        this.h.setInterpolator(m93.h);
-        this.h.setDuration(420L);
-        this.h.start();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+    @Override // x1
+    public final boolean c() {
         return true;
     }
 
-    @Override // android.view.View
-    public final boolean performClick() {
-        xd8 xd8Var = this.r;
-        o8 o8Var = xd8Var.n1;
-        if (o8Var != null && o8Var.isShowing()) {
-            xd8Var.n1.d(true);
+    @Override // x1
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
-        return super.performClick();
     }
 
-    public void setIcon(int i) {
-        a(i, true, false);
+    @Override // x1
+    public final hn0 e() {
+        return this.a;
     }
 
-    @Override // android.view.View
-    public void setSelected(boolean z) {
-        this.n.setVisibility(z ? 0 : 8);
+    @Override // x1
+    public final void g(d26 d26Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            d26Var.a(sb.toString(), this.a);
+        }
     }
 
-    public void setText(CharSequence charSequence) {
-        this.a.setText(charSequence);
+    @Override // x1
+    public final fp2 h(gw3 gw3Var) {
+        if (gw3Var.h) {
+            return null;
+        }
+        return fp2.a(gw3Var.b);
     }
 }

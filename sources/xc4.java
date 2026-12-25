@@ -1,26 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class xc4 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+import java.io.InputStream;
+import org.telegram.tgnet.ConnectionsManager;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xc4(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class xc4 extends tc4 {
+    public xc4(InputStream inputStream) {
+        super(inputStream);
+        if (inputStream.markSupported()) {
+            this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        } else {
+            to6.k("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            throw null;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xc4(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    public final void b(long j) {
+        int i = this.c;
+        if (i > j) {
+            this.c = 0;
+            this.a.reset();
+        } else {
+            j -= i;
+        }
+        a((int) j);
+    }
+
+    public xc4(byte[] bArr) {
+        super(bArr);
+        this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
     }
 }

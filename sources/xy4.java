@@ -1,114 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
 import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xy4 implements LayoutInflater.Factory2 {
-    public final hz4 a;
+public final class xy4 {
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public y05 c;
+    public final /* synthetic */ fz4 d;
 
-    public xy4(hz4 hz4Var) {
-        this.a = hz4Var;
+    public xy4(fz4 fz4Var) {
+        this.d = fz4Var;
     }
 
-    @Override // android.view.LayoutInflater.Factory2
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        uz4 g;
-        boolean equals = iy4.class.getName().equals(str);
-        hz4 hz4Var = this.a;
-        if (equals) {
-            return new iy4(context, attributeSet, hz4Var);
+    public final void a() {
+        boolean K = fz4.K(3);
+        fz4 fz4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + fz4Var);
         }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, oj9.a);
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = ey4.class.isAssignableFrom(bz4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    int id = view != null ? view.getId() : 0;
-                    if (id == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    ey4 C = resourceId != -1 ? hz4Var.C(resourceId) : null;
-                    if (C == null && string != null) {
-                        C = hz4Var.D(string);
-                    }
-                    if (C == null && id != -1) {
-                        C = hz4Var.C(id);
-                    }
-                    if (C == null) {
-                        bz4 H = hz4Var.H();
-                        context.getClassLoader();
-                        C = H.a(attributeValue);
-                        C.H = true;
-                        C.R = resourceId != 0 ? resourceId : id;
-                        C.S = id;
-                        C.T = string;
-                        C.I = true;
-                        C.N = hz4Var;
-                        gy4 gy4Var = hz4Var.w;
-                        C.O = gy4Var;
-                        Context context2 = gy4Var.b;
-                        C.Y = true;
-                        if ((gy4Var == null ? null : gy4Var.a) != null) {
-                            C.Y = true;
-                        }
-                        g = hz4Var.a(C);
-                        if (hz4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        if (C.I) {
-                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
-                        }
-                        C.I = true;
-                        C.N = hz4Var;
-                        gy4 gy4Var2 = hz4Var.w;
-                        C.O = gy4Var2;
-                        Context context3 = gy4Var2.b;
-                        C.Y = true;
-                        if ((gy4Var2 == null ? null : gy4Var2.a) != null) {
-                            C.Y = true;
-                        }
-                        g = hz4Var.g(C);
-                        if (hz4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    vz4 vz4Var = wz4.a;
-                    wz4.b(new mz4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
-                    wz4.a(C).getClass();
-                    C.Z = viewGroup;
-                    g.j();
-                    g.i();
-                    w5c.h(yz6.m("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
-            }
+        if (fz4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + fz4Var.h);
         }
-        return null;
-    }
-
-    @Override // android.view.LayoutInflater.Factory
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+        eg0 eg0Var = fz4Var.h;
+        if (eg0Var != null) {
+            eg0Var.r = false;
+            eg0Var.d();
+            eg0 eg0Var2 = fz4Var.h;
+            yo4 yo4Var = new yo4(fz4Var, (byte) 15);
+            ArrayList arrayList = eg0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                eg0Var2.p = arrayList;
+            }
+            arrayList.add(yo4Var);
+            fz4Var.h.e(false, true);
+            fz4Var.i = true;
+            fz4Var.A(true);
+            fz4Var.E();
+            fz4Var.i = false;
+            fz4Var.h = null;
+        }
     }
 }

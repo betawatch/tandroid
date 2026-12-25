@@ -1,56 +1,59 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface k3d {
-    Surface a();
+public class k3d implements j3d, kv2, OnSuccessListener, OnFailureListener {
+    public static k3d b;
+    public final /* synthetic */ byte a;
 
-    void b();
+    public /* synthetic */ k3d(lg1 lg1Var) {
+        this.a = (byte) 4;
+    }
 
-    boolean c();
+    public g3d a(Class cls) {
+        return tef.a(cls);
+    }
 
-    void d();
+    @Override // j3d
+    public g3d h(Class cls, d73 d73Var) {
+        d73Var.getClass();
+        return a(cls);
+    }
 
-    void e(float f);
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
 
-    void f(Surface surface, d6b d6bVar);
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        urf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
 
-    boolean g(long j, i3d i3dVar);
+    @Override // j3d
+    public final g3d t(ym2 ym2Var, d73 d73Var) {
+        d73Var.getClass();
+        Class a = ym2Var.a();
+        a.getClass();
+        return h(a, d73Var);
+    }
 
-    void h();
+    @Override // kv2
+    public final Object w(pq2 pq2Var) {
+        switch (this.a) {
+            case 1:
+                return new zt7();
+            default:
+                return new oq9(pq2Var.H(nq9.class));
+        }
+    }
 
-    void i();
-
-    void j(long j);
-
-    void k(int i);
-
-    void l();
-
-    boolean m(ix4 ix4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(u0d u0dVar);
-
-    void t(ei3 ei3Var);
-
-    boolean u();
-
-    void v(int i, long j, ix4 ix4Var, List list);
-
-    void w();
+    public /* synthetic */ k3d(byte b2) {
+        this.a = b2;
+    }
 }

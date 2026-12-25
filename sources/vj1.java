@@ -1,244 +1,222 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.Locale;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+import org.telegram.tlgen.TLMethod_premium_getBoostsList;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vj1 extends oa {
-    public int d = -1;
-    public int e = -1;
-    public final /* synthetic */ xj1 f;
+public final class vj1 extends FrameLayout {
+    public int H;
+    public final tj1 I;
+    public final un9 J;
+    public boolean K;
+    public final LinearLayout L;
+    public final TLRPC.Chat M;
+    public String N;
+    public String O;
+    public byte P;
+    public byte Q;
+    public int R;
+    public int S;
+    public final long a;
+    public final int b;
+    public final mkb c;
+    public TL_stories.TL_premium_boostsStatus d;
+    public final z6c e;
+    public ScrollSlidingTextTabStrip f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public boolean r;
+    public int s;
+    public boolean w;
+    public int x;
+    public final ArrayList y;
 
-    public vj1(xj1 xj1Var) {
-        this.f = xj1Var;
+    public vj1(mkb mkbVar, long j, z6c z6cVar) {
+        super(mkbVar.getParentActivity());
+        int i = yuc.w0;
+        this.b = i;
+        this.h = new ArrayList();
+        this.n = new ArrayList();
+        this.y = new ArrayList();
+        this.H = 0;
+        tj1 tj1Var = new tj1(this);
+        this.I = tj1Var;
+        this.N = "";
+        this.O = "";
+        this.P = (byte) 5;
+        this.Q = (byte) 5;
+        this.c = mkbVar;
+        Activity parentActivity = mkbVar.getParentActivity();
+        this.e = z6cVar;
+        this.a = j;
+        this.M = cq7.w1(i).O0(Long.valueOf(-j));
+        un9 un9Var = new un9(parentActivity, null);
+        this.J = un9Var;
+        un9Var.setSections(true);
+        un9Var.setCaptureSectionsDecoratorAllowed(true);
+        un9Var.setLayoutManager(new bi6());
+        rh3 rh3Var = new rh3();
+        rh3Var.m = false;
+        rh3Var.C = false;
+        un9Var.setItemAnimator(rh3Var);
+        un9Var.setClipToPadding(false);
+        un9Var.setOnItemClickListener(new rj1(this, parentActivity, j, z6cVar, mkbVar));
+        addView(un9Var);
+        cq7.w1(i).I0().a(j, new fj2(this, (byte) 13));
+        un9Var.setAdapter(tj1Var);
+        d(false);
+        Context context = getContext();
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.L = linearLayout;
+        linearLayout.setOrientation(1);
+        yi9 yi9Var = new yi9(context);
+        yi9Var.setAutoRepeat(true);
+        yi9Var.f(R.raw.statistic_preload, v28.E1, v28.E1, null);
+        yi9Var.d();
+        TextView k = hd9.k(context, 1, 20.0f);
+        k.setTypeface(cn.o());
+        int i2 = d7c.xj;
+        f8c.X(k, i2, null);
+        k.setTag(Integer.valueOf(i2));
+        k.setText(uo6.M0(2131748416, null));
+        k.setGravity(1);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 15.0f);
+        int i3 = d7c.yj;
+        f8c.X(textView, i3, null);
+        textView.setTag(Integer.valueOf(i3));
+        textView.setText(uo6.M0(2131748415, null));
+        textView.setGravity(1);
+        this.L.addView(yi9Var, eff.t(v28.E1, v28.E1, 1, 0, 0, 0, 20));
+        this.L.addView(k, eff.t(-2, -2, 1, 0, 0, 0, 10));
+        this.L.addView(textView, eff.r(-2, -2, 1));
+        addView(this.L, eff.d(v28.P3, -2.0f, 17, 0.0f, 0.0f, 0.0f, 30.0f));
+        this.L.setAlpha(0.0f);
+        this.L.animate().alpha(1.0f).setDuration(200L).setStartDelay(500L).start();
+        zfb.v(i, false).s();
     }
 
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        return ((wj1) this.f.y.get(vp9Var.b())).b;
+    public final void a(CountDownLatch countDownLatch, sj1 sj1Var) {
+        TLMethod_premium_getBoostsList tLMethod_premium_getBoostsList = new TLMethod_premium_getBoostsList();
+        tLMethod_premium_getBoostsList.limit = this.Q;
+        tLMethod_premium_getBoostsList.offset = this.N;
+        int i = this.b;
+        tLMethod_premium_getBoostsList.peer = cq7.w1(i).n1(this.a);
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_premium_getBoostsList, new dq0((Object) this, (Object) countDownLatch, (Object) sj1Var, (byte) 13), 2);
     }
 
-    @Override // zo9
-    public final int b() {
-        return this.f.y.size();
+    public final void b(CountDownLatch countDownLatch, sj1 sj1Var) {
+        TLMethod_premium_getBoostsList tLMethod_premium_getBoostsList = new TLMethod_premium_getBoostsList();
+        tLMethod_premium_getBoostsList.limit = this.P;
+        tLMethod_premium_getBoostsList.gifts = true;
+        tLMethod_premium_getBoostsList.offset = this.O;
+        int i = this.b;
+        tLMethod_premium_getBoostsList.peer = cq7.w1(i).n1(this.a);
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_premium_getBoostsList, new dq0((Object) this, (Object) countDownLatch, (Object) sj1Var, (byte) 12), 2);
     }
 
-    @Override // zo9
-    public final int d(int i) {
-        return ((wj1) this.f.y.get(i)).a;
+    public final void c(Boolean bool) {
+        if (this.K) {
+            return;
+        }
+        byte b = 1;
+        this.K = true;
+        if (bool == null) {
+            Utilities.e.b(new sj1(this, (byte) 0));
+        } else if (bool.booleanValue()) {
+            b(null, new sj1(this, b));
+        } else {
+            a(null, new sj1(this, (byte) 2));
+        }
     }
 
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        xj1 xj1Var;
-        int i2;
-        int i3 = vp9Var.f;
-        if (i3 != 4) {
-            if (i3 == 1 || i3 == 12) {
-                wn1 wn1Var = (wn1) vp9Var.a;
-                wn1Var.setTitle(((wj1) this.f.y.get(i)).c);
-                wn1Var.c(false);
-                if (vp9Var.f == 12) {
-                    wn1Var.setPadding(cn.M(3.0f), wn1Var.getPaddingTop(), wn1Var.getPaddingRight(), wn1Var.getPaddingBottom());
-                    return;
+    public final void d(boolean z) {
+        ArrayList arrayList = new ArrayList(this.y);
+        this.y.clear();
+        if (this.d != null) {
+            this.y.add(new uj1(4, false));
+            this.y.add(new uj1(1, uo6.M0(2131744348, null)));
+            this.y.add(new uj1(0, false));
+            this.y.add(new uj1(2, false));
+            if (this.d.prepaid_giveaways.size() > 0) {
+                this.y.add(new uj1(12, uo6.M0(2131753279, null)));
+                int i = 0;
+                while (i < this.d.prepaid_giveaways.size()) {
+                    TL_stories.PrepaidGiveaway prepaidGiveaway = this.d.prepaid_giveaways.get(i);
+                    ArrayList arrayList2 = this.y;
+                    boolean z2 = i == this.d.prepaid_giveaways.size() - 1;
+                    uj1 uj1Var = new uj1(11, true);
+                    uj1Var.e = prepaidGiveaway;
+                    uj1Var.f = z2;
+                    arrayList2.add(uj1Var);
+                    i++;
                 }
-                return;
+                this.y.add(new uj1(6, uo6.M0(2131753241, null)));
             }
-            if (i3 == 0) {
-                glb glbVar = (glb) vp9Var.a;
-                glbVar.a(Integer.toString(this.f.d.level), 0, null, xo6.M0(2131753114, null));
-                xj1 xj1Var2 = this.f;
-                TL_stats.TL_statsPercentValue tL_statsPercentValue = xj1Var2.d.premium_audience;
-                if (tL_statsPercentValue != null) {
-                    double d = tL_statsPercentValue.total;
-                    if (d != 0.0d) {
-                        glbVar.a("≈" + ((int) this.f.d.premium_audience.part), 1, String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%"), xo6.M0(hh2.V(this.f.M) ? 2131746492 : 2131746602, null));
-                        glbVar.a(String.valueOf(this.f.d.boosts), 2, null, xo6.M0(2131753117, null));
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = this.f.d;
-                        glbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus.next_level_boosts - tL_premium_boostsStatus.boosts)), 3, null, xo6.M0(2131753112, null));
-                        return;
-                    }
-                }
-                glbVar.a("≈0", 1, "0%", xo6.M0(hh2.V(xj1Var2.M) ? 2131746492 : 2131746602, null));
-                glbVar.a(String.valueOf(this.f.d.boosts), 2, null, xo6.M0(2131753117, null));
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = this.f.d;
-                glbVar.a(String.valueOf(Math.max(0, tL_premium_boostsStatus2.next_level_boosts - tL_premium_boostsStatus2.boosts)), 3, null, xo6.M0(2131753112, null));
-                return;
-            }
-            if (i3 == 5) {
-                TL_stories.Boost boost = ((wj1) this.f.y.get(i)).d;
-                TLRPC.User a2 = pq7.v1(this.f.b).a2(Long.valueOf(boost.user_id));
-                d95 d95Var = (d95) vp9Var.a;
-                int i4 = boost.multiplier;
-                int i5 = boost.expires;
-                d95Var.d(a2, j03.p(a2), i4 > 1 ? xo6.a0("BoostsExpireOn", null, 2131753116, xo6.r(i5, false)) : xo6.a0("BoostExpireOn", null, 2131753616, xo6.r(i5, false)), !((wj1) this.f.y.get(i)).f);
-                d95Var.setStatus(boost);
-                d95Var.setAvatarPadding(5);
-                return;
-            }
-            if (i3 == 6) {
-                ((s5c) vp9Var.a).setText(((wj1) this.f.y.get(i)).c);
-                return;
-            }
-            if (i3 == 9) {
-                vw6 vw6Var = (vw6) vp9Var.a;
-                xj1 xj1Var3 = this.f;
-                if (xj1Var3.H == 0) {
-                    vw6Var.b(R.drawable.arrow_more, 5, xo6.G(xj1Var3.s, "BoostingShowMoreBoosts", new Object[0]), false);
-                    return;
+            this.y.add(new uj1(13, uo6.M0(2131753561, null)));
+            if (this.H == 0) {
+                if (this.h.isEmpty()) {
+                    this.y.add(new uj1(8, false));
+                    this.y.add(new uj1(2, false));
                 } else {
-                    vw6Var.b(R.drawable.arrow_more, 5, xo6.G(xj1Var3.x, "BoostingShowMoreGifts", new Object[0]), false);
-                    return;
+                    int i2 = 0;
+                    while (i2 < this.h.size()) {
+                        this.y.add(new uj1((TL_stories.Boost) this.h.get(i2), i2 == this.h.size() - 1 && !this.r, this.H));
+                        i2++;
+                    }
+                    boolean z3 = this.r;
+                    ArrayList arrayList3 = this.y;
+                    if (z3) {
+                        arrayList3.add(new uj1(9, true));
+                    } else {
+                        arrayList3.add(new uj1(7, false));
+                    }
+                    this.y.add(new uj1(6, uo6.M0(fh2.V(this.M) ? 2131753560 : 2131753559, null)));
                 }
+            } else if (this.n.isEmpty()) {
+                this.y.add(new uj1(8, false));
+                this.y.add(new uj1(2, false));
+            } else {
+                int i3 = 0;
+                while (i3 < this.n.size()) {
+                    this.y.add(new uj1((TL_stories.Boost) this.n.get(i3), i3 == this.n.size() - 1 && !this.w, this.H));
+                    i3++;
+                }
+                boolean z4 = this.w;
+                ArrayList arrayList4 = this.y;
+                if (z4) {
+                    arrayList4.add(new uj1(9, true));
+                } else {
+                    arrayList4.add(new uj1(7, false));
+                }
+                this.y.add(new uj1(6, uo6.M0(fh2.V(this.M) ? 2131753560 : 2131753559, null)));
             }
-            if (i3 == 3) {
-                ((pi6) vp9Var.a).setLink(((wj1) this.f.y.get(i)).c);
-                return;
-            }
-            if (i3 == 11) {
-                TL_stories.PrepaidGiveaway prepaidGiveaway = ((wj1) this.f.y.get(i)).e;
-                h95 h95Var = (h95) vp9Var.a;
-                if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
-                    h95Var.d(prepaidGiveaway, xo6.G(prepaidGiveaway.quantity, "BoostingTelegramPremiumCountPlural", new Object[0]), xo6.G(prepaidGiveaway.quantity, "BoostingSubscriptionsCountPlural", xo6.G(((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months, "PrepaidGiveawayMonths", new Object[0])), !r11.f);
-                } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
-                    TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway;
-                    h95Var.d(prepaidGiveaway, xo6.H(',', "BoostingStarsCountPlural", (int) tL_prepaidStarsGiveaway.stars), xo6.G(tL_prepaidStarsGiveaway.quantity, "AmongWinners", new Object[0]), !r11.f);
-                }
-                h95Var.setImage(prepaidGiveaway);
-                h95Var.setAvatarPadding(5);
-                return;
-            }
-            if (i3 == 13) {
-                int i6 = this.d;
-                xj1 xj1Var4 = this.f;
-                int i7 = xj1Var4.S;
-                if (i6 == i7 && this.e == xj1Var4.R) {
-                    return;
-                }
-                this.d = i7;
-                this.e = xj1Var4.R;
-                xj1Var4.f.g();
-                xj1 xj1Var5 = this.f;
-                xj1Var5.f.a(0, xo6.G(xj1Var5.S, "BoostingBoostsCount", new Object[0]), null);
-                if (pq7.v1(this.f.b).r4.d2.f && (i2 = (xj1Var = this.f).R) > 0 && i2 != xj1Var.S) {
-                    xj1Var.f.a(1, xo6.G(i2, "BoostingGiftsCount", new Object[0]), null);
-                }
-                xj1 xj1Var6 = this.f;
-                xj1Var6.f.setInitialTabId(xj1Var6.H);
-                this.f.f.c();
+            this.y.add(new uj1(1, uo6.M0(2131748553, null)));
+            this.y.add(new uj1(3, this.d.boost_url));
+            if (cq7.w1(this.b).r4.d2.f && fh2.N(this.M)) {
+                this.y.add(new uj1(6, uo6.M0(fh2.V(this.M) ? 2131753224 : 2131753223, null)));
+                this.y.add(new uj1(10, true));
+                this.y.add(new uj1(6, uo6.M0(fh2.V(this.M) ? 2131753458 : 2131753457, null)));
             }
         }
-    }
-
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View view;
-        xj1 xj1Var = this.f;
-        h8c h8cVar = xj1Var.e;
-        llb llbVar = xj1Var.c;
-        byte b = 17;
-        byte b2 = 1;
-        h8c h8cVar2 = null;
-        switch (i) {
-            case 0:
-                view = new glb(xj1Var.getContext(), 2);
-                break;
-            case 1:
-                View wn1Var = new wn1(xj1Var.getContext(), null);
-                wn1Var.setPadding(wn1Var.getPaddingLeft(), cn.M(16.0f), wn1Var.getRight(), cn.M(16.0f));
-                view = wn1Var;
-                break;
-            case 2:
-                Context context = viewGroup.getContext();
-                int i2 = l8c.U6;
-                View qvaVar = new qva(context, l8c.v0(null, i2, false), 0);
-                n9c.h(i2, null, qvaVar);
-                view = qvaVar;
-                break;
-            case 3:
-                pi6 pi6Var = new pi6(xj1Var.getContext(), xj1Var.c, null, false, false);
-                pi6Var.d.setVisibility(8);
-                pi6Var.a.setGravity(17);
-                pi6Var.h.setVisibility(8);
-                pi6Var.w.setVisibility(8);
-                pi6Var.setPadding(cn.M(11.0f), 0, cn.M(11.0f), cn.M(24.0f));
-                view = pi6Var;
-                break;
-            case 4:
-                LimitPreviewView limitPreviewView = new LimitPreviewView(xj1Var.getContext(), R.drawable.filled_limit_boost, 0, 0, xj1Var.e);
-                limitPreviewView.g0 = true;
-                limitPreviewView.setTag(-33024);
-                limitPreviewView.setPadding(0, cn.M(20.0f), 0, cn.M(20.0f));
-                limitPreviewView.h(xj1Var.d, false);
-                view = limitPreviewView;
-                break;
-            case 5:
-                view = new d95(xj1Var.getContext());
-                break;
-            case 6:
-                view = new s5c(20, h8cVar, viewGroup.getContext());
-                break;
-            case 7:
-                view = new ws4(xj1Var.getContext(), 8, (byte) 0);
-                break;
-            case 8:
-                b6 b6Var = new b6(xj1Var.getContext(), (byte) 3);
-                TextView textView = new TextView(xj1Var.getContext());
-                rl4.u(14.0f, hh2.V(xj1Var.M) ? 2131747800 : 2131747801, 1, textView, null);
-                n9c.X(textView, l8c.s6, null);
-                textView.setGravity(17);
-                b6Var.addView(textView, mgf.d(-1, -2.0f, 0, 0.0f, 16.0f, 0.0f, 0.0f));
-                view = b6Var;
-                break;
-            case 9:
-                cr0 cr0Var = new cr0(xj1Var.getContext(), h8cVar2, b2);
-                cr0Var.a(l8c.p6, l8c.o6);
-                view = cr0Var;
-                break;
-            case 10:
-                c5c c5cVar = new c5c(xj1Var.getContext());
-                c5cVar.o(R.drawable.msg_gift_premium, xo6.a0("BoostingGetBoostsViaGifts", null, 2131753467, new Object[0]), false);
-                c5cVar.s = 64;
-                int i3 = l8c.k6;
-                c5cVar.g(i3, i3);
-                view = c5cVar;
-                break;
-            case 11:
-                view = new h95(xj1Var.getContext());
-                break;
-            case 12:
-                View wn1Var2 = new wn1(xj1Var.getContext(), null);
-                wn1Var2.setPadding(wn1Var2.getPaddingLeft(), cn.M(16.0f), wn1Var2.getRight(), cn.M(8.0f));
-                view = wn1Var2;
-                break;
-            case 13:
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(llbVar.getParentActivity(), h8cVar);
-                xj1Var.f = scrollSlidingTextTabStrip;
-                int i4 = l8c.oi;
-                int i5 = l8c.ni;
-                scrollSlidingTextTabStrip.P = i4;
-                scrollSlidingTextTabStrip.Q = i5;
-                scrollSlidingTextTabStrip.updateColors();
-                xj1Var.f.setCompactPills(true);
-                wga wgaVar = new wga(this, llbVar.getParentActivity());
-                xj1Var.f.setDelegate(new n4a(this, b));
-                wgaVar.addView(xj1Var.f, mgf.c(48.0f, -2));
-                view = wgaVar;
-                break;
-            default:
-                uod.b();
-                return null;
+        tj1 tj1Var = this.I;
+        if (z) {
+            tj1Var.E(arrayList, this.y);
+        } else {
+            tj1Var.f();
         }
-        return yz6.g(view, view, -1, -2);
     }
 }

@@ -1,65 +1,55 @@
 // default package
 
-import android.os.RemoteException;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cb7 implements Runnable {
+public final /* synthetic */ class cb7 implements kb7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ib7 b;
+    public final /* synthetic */ lb7 b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ cb7(ib7 ib7Var, byte b) {
+    public /* synthetic */ cb7(lb7 lb7Var, Object obj, byte b) {
         this.a = b;
-        this.b = ib7Var;
+        this.b = lb7Var;
+        this.c = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // kb7
+    public final void a(s97 s97Var) {
         byte b = this.a;
-        ib7 ib7Var = this.b;
+        Object obj = this.c;
+        lb7 lb7Var = this.b;
         switch (b) {
             case 0:
-                ib7Var.getClass();
-                return;
-            case 1:
-                synchronized (ib7Var.a) {
-                    if (ib7Var.v) {
-                        return;
-                    }
-                    final zsa R0 = ib7Var.t.R0();
-                    if (!ib7Var.c.hasMessages(1)) {
-                        zsa zsaVar = ib7Var.s.c;
-                        dx8 dx8Var = R0.a;
-                        int i = dx8Var.b;
-                        dx8 dx8Var2 = zsaVar.a;
-                        if (i == dx8Var2.b && dx8Var.e == dx8Var2.e && dx8Var.h == dx8Var2.h && dx8Var.i == dx8Var2.i) {
-                            bb7 bb7Var = ib7Var.g.b;
-                            b16 P = bb7Var.P();
-                            for (int i2 = 0; i2 < P.size(); i2++) {
-                                final ha7 ha7Var = (ha7) P.get(i2);
-                                bb7Var.I0();
-                                final boolean e0 = bb7Var.e0(ha7Var, 16);
-                                final boolean e02 = bb7Var.e0(ha7Var, 17);
-                                ib7Var.c(ha7Var, new hb7() { // from class: db7
-                                    @Override // hb7
-                                    public final void f(ga7 ga7Var, int i3) {
-                                        ga7Var.j(i3, zsa.this, e0, e02, ha7Var.c);
-                                    }
-                                });
-                            }
-                            try {
-                                ib7Var.h.l.j(0, R0, true, true, 0);
-                            } catch (RemoteException e) {
-                                j3e.e("MediaSessionImpl", "Exception in using media1 API", e);
+                ta7 ta7Var = lb7Var.j;
+                ta7Var.t();
+                ((sr2) obj).e(ta7Var.t);
+                break;
+            default:
+                String str = ((l57) obj).a;
+                if (TextUtils.isEmpty(str)) {
+                    b2e.g("MediaSessionLegacyStub", "onRemoveQueueItem(): Media ID shouldn't be null");
+                    break;
+                } else {
+                    ta7 ta7Var2 = lb7Var.j;
+                    ta7Var2.t();
+                    pw8 pw8Var = ta7Var2.t;
+                    if (pw8Var.m0(17)) {
+                        lbc y0 = pw8Var.y0();
+                        kbc kbcVar = new kbc();
+                        for (int i = 0; i < y0.o(); i++) {
+                            if (TextUtils.equals(y0.m(i, kbcVar, 0L).b.a, str)) {
+                                pw8Var.O(i);
+                                break;
                             }
                         }
+                        break;
+                    } else {
+                        b2e.g("MediaSessionLegacyStub", "Can't remove item by ID without COMMAND_GET_TIMELINE being available");
+                        break;
                     }
-                    ib7Var.r();
-                    return;
                 }
-            default:
-                ib7Var.r();
-                return;
         }
     }
 }

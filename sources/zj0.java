@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class zj0 extends c4 {
-    public static final Parcelable.Creator<zj0> CREATOR = new vtd((byte) 19);
+    public static final Parcelable.Creator<zj0> CREATOR = new msd((byte) 19);
     public final boolean a;
     public final String b;
     public final String c;
@@ -23,10 +23,10 @@ public final class zj0 extends c4 {
         if (z2 && z3) {
             z4 = false;
         }
-        zkf.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        rjf.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
         this.a = z;
         if (z) {
-            zkf.i(str, "serverClientId must be provided if Google ID tokens are requested");
+            rjf.i(str, "serverClientId must be provided if Google ID tokens are requested");
         }
         this.b = str;
         this.c = str2;
@@ -46,7 +46,7 @@ public final class zj0 extends c4 {
             return false;
         }
         zj0 zj0Var = (zj0) obj;
-        return this.a == zj0Var.a && tjf.a(this.b, zj0Var.b) && tjf.a(this.c, zj0Var.c) && this.d == zj0Var.d && tjf.a(this.e, zj0Var.e) && tjf.a(this.f, zj0Var.f) && this.h == zj0Var.h;
+        return this.a == zj0Var.a && lif.a(this.b, zj0Var.b) && lif.a(this.c, zj0Var.c) && this.d == zj0Var.d && lif.a(this.e, zj0Var.e) && lif.a(this.f, zj0Var.f) && this.h == zj0Var.h;
     }
 
     public final int hashCode() {
@@ -55,17 +55,17 @@ public final class zj0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        umf.l(parcel, 2, this.b);
-        umf.l(parcel, 3, this.c);
-        umf.q(parcel, 4, 4);
+        nlf.l(parcel, 2, this.b);
+        nlf.l(parcel, 3, this.c);
+        nlf.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        umf.l(parcel, 5, this.e);
-        umf.n(parcel, 6, this.f);
-        umf.q(parcel, 7, 4);
+        nlf.l(parcel, 5, this.e);
+        nlf.n(parcel, 6, this.f);
+        nlf.q(parcel, 7, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        umf.s(parcel, r);
+        nlf.s(parcel, r);
     }
 }

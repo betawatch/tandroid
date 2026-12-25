@@ -4,22 +4,22 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class gd extends gtc {
+public final class gd extends xrc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        gtc.h(new gd());
+        xrc.h(new gd());
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((hd) view).a((TL_agent.agentProvider) htcVar.H, null, false, htcVar.e, htcVar.A == 1, z);
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        ((hd) view).a((TL_agent.agentProvider) yrcVar.H, null, false, yrcVar.e, yrcVar.A == 1, z);
     }
 
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new hd(i, h8cVar, context);
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new hd(i, z6cVar, context);
     }
 }

@@ -1,33 +1,161 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.style.ImageSpan;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fc1 extends jxa {
-    public final /* synthetic */ i01 T2;
+public final class fc1 extends xrc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fc1(Context context, String str, String str2, h8c h8cVar, i01 i01Var) {
-        super(context, null, str, false, str2, false, h8cVar);
-        this.T2 = i01Var;
+    static {
+        xrc.h(new fc1());
     }
 
-    @Override // jxa
-    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        if (z) {
-            if (mv6Var == null || mv6Var.m() != 1) {
-                a0 = xo6.a0(null, null, 2131748826, xo6.G(mv6Var == null ? 1 : mv6Var.m(), "Chats", new Object[0]));
-            } else {
-                long j = ((TLRPC.Dialog) mv6Var.n(0)).id;
-                a0 = (j == 0 || j == hwc.h(this.a).e()) ? xo6.M0(2131748824, null) : xo6.a0(null, null, 2131748823, pq7.v1(this.a).D1(j, true));
-            }
-            w51 Q = new d61(this.T2.H, this.K0).Q(R.raw.forward, 36, cn.W2(a0));
-            Q.s = false;
-            Q.j();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r12v10, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r12v12 */
+    /* JADX WARN: Type inference failed for: r12v9 */
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        byte b2;
+        boolean z2;
+        SpannableString spannableString;
+        int i;
+        boolean z3;
+        ?? r12;
+        int i2;
+        hc1 hc1Var = (hc1) yrcVar.H;
+        gc1 gc1Var = (gc1) view;
+        View.OnClickListener onClickListener = yrcVar.E;
+        int i3 = gc1Var.a;
+        df0 df0Var = gc1Var.b;
+        ub9 ub9Var = gc1Var.d;
+        ImageView imageView = gc1Var.c;
+        boolean z4 = hc1Var.e;
+        ArrayList arrayList = hc1Var.c;
+        ArrayList arrayList2 = hc1Var.b;
+        imageView.setImageResource(z4 ? R.drawable.menu_videocall : R.drawable.menu_call_create_2_24);
+        TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
+        String str = uo6.a0 ? "\u202b" : "";
+        if (arrayList.size() == 1) {
+            StringBuilder l = y50.l(str, "  ");
+            b2 = 1;
+            l.append(uo6.t(message.date));
+            spannableString = new SpannableString(l.toString());
+            z2 = false;
+        } else {
+            b2 = 1;
+            z2 = false;
+            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), uo6.t(message.date)));
         }
+        byte b3 = hc1Var.d;
+        Object obj = null;
+        if (b3 != 0) {
+            if (b3 == b2) {
+                if (gc1Var.h == null) {
+                    Drawable mutate = gc1Var.getContext().getResources().getDrawable(R.drawable.mini_call_in_16).mutate();
+                    i2 = 0;
+                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
+                    f8c.x(ub9Var, mutate, d7c.u6, null, PorterDuff.Mode.MULTIPLY);
+                    gc1Var.h = mutate;
+                } else {
+                    i2 = 0;
+                }
+                spannableString.setSpan(new ImageSpan(gc1Var.h, i2), str.length(), str.length() + 1, 33);
+            } else if (b3 == 2) {
+                Drawable mutate2 = gc1Var.getContext().getResources().getDrawable(R.drawable.mini_call_in_16).mutate();
+                mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
+                mutate2.setColorFilter(new PorterDuffColorFilter(d7c.v0(null, d7c.l7, false), PorterDuff.Mode.MULTIPLY));
+                spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
+            } else if (b3 == 3) {
+                Drawable mutate3 = gc1Var.getContext().getResources().getDrawable(R.drawable.mini_call_out_16).mutate();
+                boolean z5 = z2;
+                mutate3.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
+                mutate3.setColorFilter(new PorterDuffColorFilter(d7c.v0(null, d7c.l7, z5), PorterDuff.Mode.MULTIPLY));
+                spannableString.setSpan(new ImageSpan(mutate3, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
+            }
+            obj = null;
+        } else {
+            if (gc1Var.f == null) {
+                Drawable mutate4 = gc1Var.getContext().getResources().getDrawable(R.drawable.mini_call_out_16).mutate();
+                i = 0;
+                mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
+                obj = null;
+                f8c.x(ub9Var, mutate4, d7c.u6, null, PorterDuff.Mode.MULTIPLY);
+                gc1Var.f = mutate4;
+            } else {
+                i = 0;
+                obj = null;
+            }
+            spannableString.setSpan(new ImageSpan(gc1Var.f, i), str.length(), str.length() + 1, 33);
+        }
+        if (hc1Var.a != 0) {
+            StringBuilder sb = new StringBuilder();
+            for (int i4 = 0; i4 < Math.min(3, arrayList2.size()); i4++) {
+                if (i4 > 0) {
+                    sb.append(", ");
+                }
+                sb.append(im3.t((TLObject) arrayList2.get(i4)));
+            }
+            if (arrayList2.size() > 3) {
+                sb.append(" ");
+                r12 = 0;
+                sb.append(uo6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
+            } else {
+                r12 = 0;
+            }
+            ArrayList arrayList3 = new ArrayList(arrayList2);
+            arrayList3.add(yuc.h(i3).f());
+            ub9Var.setAllowEmojiStatus(r12);
+            ub9 ub9Var2 = gc1Var.d;
+            if (!arrayList2.isEmpty()) {
+                obj = arrayList2.get(r12);
+            }
+            ub9Var2.v(obj, null, sb.toString(), spannableString, false, false);
+            df0Var.setVisibility(r12);
+            ub9Var.n.f();
+            ub9Var.e = true;
+            int min = Math.min(3, arrayList3.size());
+            for (int i5 = 0; i5 < min; i5++) {
+                df0Var.b(i5, i3, (TLObject) arrayList3.get(i5));
+            }
+            z3 = false;
+            df0Var.a(false);
+        } else {
+            SpannableString spannableString2 = spannableString;
+            z3 = false;
+            ub9Var.setAllowEmojiStatus(true);
+            ub9 ub9Var3 = gc1Var.d;
+            if (!arrayList2.isEmpty()) {
+                obj = arrayList2.get(0);
+            }
+            ub9Var3.v(obj, null, null, spannableString2, false, false);
+            df0Var.setVisibility(8);
+            ub9Var.e = false;
+        }
+        imageView.setTag(hc1Var);
+        imageView.setOnClickListener(onClickListener);
+        boolean z6 = yrcVar.e;
+        dl2 dl2Var = gc1Var.e;
+        if (dl2Var == null) {
+            return;
+        }
+        dl2Var.a(z6, z3);
+    }
+
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new gc1(context, i);
     }
 }

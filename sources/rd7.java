@@ -1,27 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rd7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ be7 b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class rd7 implements kd7 {
-    public final mz6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
-
-    public rd7(nj0 nj0Var, boolean z) {
-        this.a = new mz6(nj0Var, z);
+    public /* synthetic */ rd7(be7 be7Var, byte b) {
+        this.a = b;
+        this.b = be7Var;
     }
 
-    @Override // kd7
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override // kd7
-    public final wcc b() {
-        return this.a.o;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        be7 be7Var = this.b;
+        switch (b) {
+            case 0:
+                be7Var.e();
+                break;
+            case 1:
+                be7.k(be7Var.q, true, true);
+                break;
+            default:
+                be7Var.e();
+                break;
+        }
     }
 }

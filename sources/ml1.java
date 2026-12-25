@@ -1,127 +1,143 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ml1 extends i0c implements q15 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class ml1 implements b25 {
+    public final i23 a;
+    public final int b;
+    public final w31 c;
+    public final /* synthetic */ byte d;
+    public final Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ml1(Object obj, Object obj2, x13 x13Var, byte b) {
-        super(2, x13Var);
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
+    public ml1(Object obj, i23 i23Var, int i, w31 w31Var, byte b) {
+        this.d = b;
+        this.a = i23Var;
+        this.b = i;
+        this.c = w31Var;
+        this.e = obj;
     }
 
-    @Override // ki0
-    public final x13 create(Object obj, x13 x13Var) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                ml1 ml1Var = new ml1((jv4) obj3, (ol1) obj2, x13Var, (byte) 0);
-                ml1Var.c = obj;
-                return ml1Var;
+    public final Object a(hv4 hv4Var, v13 v13Var) {
+        Object b = q2f.b(new kl1(hv4Var, this, null, (byte) 0), v13Var);
+        return b == r23.a ? b : etc.a;
+    }
+
+    public final String b() {
+        ArrayList arrayList = new ArrayList(4);
+        t94 t94Var = t94.a;
+        i23 i23Var = this.a;
+        if (i23Var != t94Var) {
+            arrayList.add("context=" + i23Var);
+        }
+        int i = this.b;
+        if (i != -3) {
+            arrayList.add("capacity=" + i);
+        }
+        w31 w31Var = w31.a;
+        w31 w31Var2 = this.c;
+        if (w31Var2 != w31Var) {
+            arrayList.add("onBufferOverflow=" + w31Var2);
+        }
+        return getClass().getSimpleName() + '[' + hq2.f(arrayList, ", ", null, null, null, 62) + ']';
+    }
+
+    @Override // gv4
+    public final Object e(hv4 hv4Var, v13 v13Var) {
+        Object a;
+        switch (this.d) {
+            case 1:
+                int i = this.b;
+                r23 r23Var = r23.a;
+                etc etcVar = etc.a;
+                if (i == -3) {
+                    i23 context = v13Var.getContext();
+                    Boolean bool = Boolean.FALSE;
+                    or2 or2Var = new or2((byte) 2);
+                    i23 i23Var = this.a;
+                    i23 plus = !((Boolean) i23Var.fold(bool, or2Var)).booleanValue() ? context.plus(i23Var) : w1f.a(context, i23Var, false);
+                    if (n46.a(plus, context)) {
+                        a = ((gv4) this.e).e(hv4Var, v13Var);
+                        if (a != r23Var) {
+                            a = etcVar;
+                        }
+                        if (a != r23Var) {
+                            return etcVar;
+                        }
+                    } else {
+                        xr5 xr5Var = xr5.a;
+                        if (n46.a(plus.get(xr5Var), context.get(xr5Var))) {
+                            i23 context2 = v13Var.getContext();
+                            if (!(hv4Var instanceof rpa)) {
+                                hv4Var = new sv4(hv4Var, context2);
+                            }
+                            a = yie.a(plus, hv4Var, y4e.b(plus), new ll1(this, null, (byte) 1), v13Var);
+                            if (a != r23Var) {
+                                return etcVar;
+                            }
+                        }
+                    }
+                    return a;
+                }
+                a = a(hv4Var, v13Var);
+                if (a != r23Var) {
+                    return etcVar;
+                }
+                return a;
             default:
-                ml1 ml1Var2 = new ml1((td3) obj3, (q15) obj2, x13Var, (byte) 1);
-                ml1Var2.c = obj;
-                return ml1Var2;
+                return a(hv4Var, v13Var);
         }
     }
 
-    @Override // q15
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        nuc nucVar = nuc.a;
-        s23 s23Var = (s23) obj;
-        x13 x13Var = (x13) obj2;
-        switch (b) {
+    @Override // b25
+    public final gv4 l(int i, w31 w31Var) {
+        w31 w31Var2;
+        i23 i23Var = this.a;
+        i23Var.getClass();
+        w31 w31Var3 = w31.a;
+        w31 w31Var4 = this.c;
+        int i2 = this.b;
+        if (w31Var != w31Var3) {
+            w31Var2 = w31Var;
+        } else {
+            if (i2 != -3) {
+                if (i != -3) {
+                    if (i2 != -2) {
+                        if (i != -2) {
+                            i += i2;
+                            if (i < 0) {
+                                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                            }
+                        }
+                    }
+                }
+                i = i2;
+            }
+            w31Var2 = w31Var4;
         }
-        return ((ml1) create(s23Var, x13Var)).invokeSuspend(nucVar);
-    }
-
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        t23 t23Var = t23.a;
-        Object obj3 = this.d;
-        x13 x13Var = null;
+        if (i23Var.equals(i23Var) && i == i2 && w31Var2 == w31Var4) {
+            return this;
+        }
+        byte b = this.d;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                boolean z = this.b;
-                nuc nucVar = nuc.a;
-                if (!z) {
-                    jmf.b(obj);
-                    s23 s23Var = (s23) this.c;
-                    jv4 jv4Var = (jv4) obj3;
-                    ol1 ol1Var = (ol1) obj2;
-                    k23 k23Var = ol1Var.a;
-                    int i = ol1Var.b;
-                    if (i == -3) {
-                        i = -2;
-                    }
-                    y31 y31Var = ol1Var.c;
-                    q15 nl1Var = new nl1(ol1Var, x13Var, (byte) 0);
-                    x59 x59Var = new x59(z2f.b(s23Var, k23Var), hke.a(i, y31Var, 4));
-                    x59Var.R(v23.b, x59Var, nl1Var);
-                    this.b = true;
-                    Object a = hbf.a(jv4Var, x59Var, true, this);
-                    if (a != t23Var) {
-                        a = nucVar;
-                    }
-                    if (a == t23Var) {
-                        return t23Var;
-                    }
-                } else {
-                    if (!z) {
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    jmf.b(obj);
-                }
-                return nucVar;
+                return new ml1((dd3) obj, i23Var, i, w31Var2, (byte) 0);
             default:
-                td3 td3Var = (td3) obj3;
-                boolean z2 = this.b;
-                if (!z2) {
-                    jmf.b(obj);
-                    s23 s23Var2 = (s23) this.c;
-                    ou2 a2 = q1f.a();
-                    vg7 vg7Var = new vg7((q15) obj2, a2, td3Var.h.a0(), s23Var2.c());
-                    omd omdVar = td3Var.l;
-                    Object d = ((a41) omdVar.d).d(vg7Var);
-                    if (d instanceof tm1) {
-                        Throwable th = ((tm1) d).a;
-                        if (th == null) {
-                            throw new lo2("Channel was closed normally");
-                        }
-                        throw th;
-                    }
-                    if (!(d instanceof um1)) {
-                        if (((AtomicInteger) ((fxd) omdVar.e).b).getAndIncrement() == 0) {
-                            bje.b((s23) omdVar.b, new ds4(omdVar, null));
-                        }
-                        this.b = true;
-                        Object h = a2.h(this);
-                        return h == t23Var ? t23Var : h;
-                    }
-                    w5c.h("Check failed.");
-                } else {
-                    if (z2) {
-                        jmf.b(obj);
-                        return obj;
-                    }
-                    w5c.h("call to 'resume' before 'invoke' with coroutine");
-                }
-                return null;
+                return new ml1((gv4) obj, i23Var, i, w31Var2, (byte) 1);
+        }
+    }
+
+    public final String toString() {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return "block[" + ((dd3) obj) + "] -> " + b();
+            default:
+                return ((gv4) obj) + " -> " + b();
         }
     }
 }

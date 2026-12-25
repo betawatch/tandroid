@@ -1,123 +1,23 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class hpf extends c7f implements RandomAccess {
-    public static final hpf d;
-    public Object[] b;
-    public int c;
+public final class hpf implements k68 {
+    public static final hpf a = new hpf();
+    public static final hj4 b = new hj4("isForegroundConfidenceMaskEnabled", y50.o(u9e.h(o9e.class, new j7e(1))));
+    public static final hj4 c = new hj4("isForegroundBitmapEnabled", y50.o(u9e.h(o9e.class, new j7e(2))));
+    public static final hj4 d = new hj4("isMultipleSubjectsEnabled", y50.o(u9e.h(o9e.class, new j7e(3))));
+    public static final hj4 e = new hj4("isSubjectConfidenceMaskEnabled", y50.o(u9e.h(o9e.class, new j7e(4))));
+    public static final hj4 f = new hj4("isSubjectBitmapEnabled", y50.o(u9e.h(o9e.class, new j7e(5))));
 
-    static {
-        hpf hpfVar = new hpf(0, new Object[0]);
-        d = hpfVar;
-        hpfVar.a = false;
-    }
-
-    public hpf(int i, Object[] objArr) {
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            hv3.e(h(i));
-            return;
-        }
-        Object[] objArr = this.b;
-        if (i2 < objArr.length) {
-            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[yz6.z(i2, 3, 2, 1)];
-            System.arraycopy(objArr, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-            this.b = objArr2;
-        }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    public final void g(int i) {
-        if (i < 0 || i >= this.c) {
-            hv3.e(h(i));
-        }
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        g(i);
-        return this.b[i];
-    }
-
-    public final String h(int i) {
-        int i2 = this.c;
-        StringBuilder sb = new StringBuilder(35);
-        sb.append("Index:");
-        sb.append(i);
-        sb.append(", Size:");
-        sb.append(i2);
-        return sb.toString();
-    }
-
-    @Override // c7f, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        g(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // yhf
-    public final /* synthetic */ yhf zza(int i) {
-        if (i >= this.c) {
-            return new hpf(this.c, Arrays.copyOf(this.b, i));
-        }
-        qf8.d();
-        return null;
-    }
-
-    @Override // c7f, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        c();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+    @Override // la4
+    public final void a(Object obj, Object obj2) {
+        r3g r3gVar = (r3g) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, r3gVar.a);
+        l68Var.a(c, r3gVar.b);
+        l68Var.a(d, r3gVar.c);
+        l68Var.a(e, r3gVar.d);
+        l68Var.a(f, r3gVar.e);
     }
 }

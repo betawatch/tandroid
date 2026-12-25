@@ -1,30 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vkc extends na {
-    public final TLRPC.TL_forumTopic c;
+public final /* synthetic */ class vkc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xkc b;
 
-    public vkc(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, false);
-        this.c = tL_forumTopic;
+    public /* synthetic */ vkc(xkc xkcVar, byte b) {
+        this.a = b;
+        this.b = xkcVar;
     }
 
-    public final boolean equals(Object obj) {
-        TLRPC.TL_forumTopic tL_forumTopic;
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xkc xkcVar = this.b;
+        switch (b) {
+            case 0:
+                xkcVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xkcVar.h();
+                xkcVar.g();
+                break;
+            default:
+                xkcVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                xkcVar.h.invalidate();
+                break;
         }
-        if (obj == null || vkc.class != obj.getClass()) {
-            return false;
-        }
-        vkc vkcVar = (vkc) obj;
-        if (this.a != vkcVar.a) {
-            return false;
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.c;
-        return tL_forumTopic2 == null || (tL_forumTopic = vkcVar.c) == null || tL_forumTopic2.id == tL_forumTopic.id;
     }
 }

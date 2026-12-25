@@ -1,39 +1,16 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class n74 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ p94 c;
-
-    public /* synthetic */ n74(p94 p94Var, boolean z, byte b) {
-        this.a = b;
-        this.c = p94Var;
-        this.b = z;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p94 p94Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    p94Var.y.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    p94Var.H.setVisibility(4);
-                    break;
-                }
-                break;
+public final class n74 extends wx1 {
+    @Override // wx1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ju1 ju1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || (ju1Var = this.e0) == null) {
+            return;
         }
+        ju1Var.n2();
+        this.e0.postDelayed(new b24(this, (byte) 10), 100L);
     }
 }

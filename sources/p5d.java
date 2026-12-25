@@ -1,21 +1,43 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class p5d extends y5d {
-    public final /* synthetic */ z5d y0;
+public final /* synthetic */ class p5d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h6d b;
+    public final /* synthetic */ VoIPService c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p5d(z5d z5dVar, Context context, boolean z, int i, h8c h8cVar) {
-        super(i, h8cVar, context, z);
-        this.y0 = z5dVar;
+    public /* synthetic */ p5d(h6d h6dVar, VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = h6dVar;
+        this.c = voIPService;
     }
 
-    @Override // y5d
-    public final void g(float f, int i, int i2) {
-        super.g(f, i, i2);
-        this.y0.z(f <= 0.5f ? i : i2, i < i2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        VoIPService voIPService = this.c;
+        h6d h6dVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new r5d(h6dVar, (byte) 8));
+                int i = h6dVar.P;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    break;
+                }
+                break;
+            default:
+                cn.g3(new r5d(h6dVar, (byte) 10));
+                int i2 = h6dVar.P;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
+                }
+                break;
+        }
     }
 }

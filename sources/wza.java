@@ -1,90 +1,173 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class wza extends uea {
-    public final /* synthetic */ a2b M;
+public abstract class wza extends FrameLayout {
+    public static final /* synthetic */ int T = 0;
+    public s79 H;
+    public yka I;
+    public boolean J;
+    public int K;
+    public boolean L;
+    public float M;
+    public final u42 N;
+    public ci5 O;
+    public boolean P;
+    public final Paint Q;
+    public z6c R;
+    public Drawable S;
+    public long a;
+    public boolean b;
+    public ObjectAnimator c;
+    public rh3 d;
+    public no9 e;
+    public no9 f;
+    public kya h;
+    public sya n;
+    public uya r;
+    public iya s;
+    public rya w;
+    public c97 x;
+    public int y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wza(a2b a2bVar, Context context, e eVar, int i, long j, h8c h8cVar) {
-        super(context, eVar, i, j, h8cVar);
-        this.M = a2bVar;
+    public wza(Context context) {
+        super(context);
+        this.N = new u42();
+        this.Q = new Paint();
     }
 
-    @Override // uea
-    public final void b(boolean z) {
-        yza yzaVar = this.M.z0;
-        yzaVar.setAlpha(1.0f - this.I);
-        yzaVar.setPivotX(yzaVar.getWidth() / 2.0f);
-        yzaVar.setScaleX(((1.0f - this.I) * 0.2f) + 0.8f);
-        yzaVar.setPivotY(cn.M(48.0f));
-        yzaVar.setScaleY(((1.0f - this.I) * 0.2f) + 0.8f);
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setDrawPageBackground(boolean z) {
+        if (this.P != z) {
+            this.P = z;
+            invalidate();
+        }
     }
 
-    @Override // uea
-    public final boolean f(pm9 pm9Var) {
-        i0b i0bVar;
-        a2b a2bVar = this.M;
-        t7 t7Var = a2bVar.e0;
-        if (t7Var == null) {
-            return false;
-        }
-        a2bVar.N0 = pm9Var;
-        String obj = t7Var.getSearchField().getText().toString();
-        a2bVar.L0 = (obj.length() == 0 && a2bVar.N0 == null) ? false : true;
-        a2bVar.D1(false);
-        int i = a2bVar.b0[0].y;
-        if (i == 11) {
-            m1b m1bVar = a2bVar.L;
-            if (m1bVar != null) {
-                m1bVar.E(a2bVar.N0, obj);
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setWallpaper(Drawable drawable) {
+        Drawable drawable2 = this.S;
+        if (drawable2 != drawable) {
+            if (drawable2 != null) {
+                drawable2.setCallback(null);
             }
-            cn.x1(t7Var.getSearchField());
-            return true;
-        }
-        if (i == 12 && (i0bVar = a2bVar.M) != null) {
-            gy1 gy1Var = i0bVar.a;
-            wu1 wu1Var = gy1Var.H1;
-            if (wu1Var != null) {
-                wu1Var.e(pm9Var, true);
+            this.S = drawable;
+            if (drawable != null) {
+                drawable.setCallback(this);
             }
-            boolean z = (TextUtils.isEmpty(gy1Var.M3) && gy1Var.J3 == null) ? false : true;
-            gy1Var.L3 = z;
-            gy1Var.v0 = z;
-            gy1Var.bd(false);
-            gy1Var.Ed();
+            invalidate();
         }
-        return true;
     }
 
-    @Override // uea
-    public final void h(boolean z) {
-        super.h(z);
-        a2b a2bVar = this.M;
-        wza wzaVar = a2bVar.A0;
-        g(a2bVar.M0 && (a2bVar.getSelectedTab() == 11 || a2bVar.getSelectedTab() == 12) && wzaVar.a());
-        t7 t7Var = a2bVar.d0;
-        if (t7Var != null) {
-            int i = (a() && a2bVar.k1.getUserConfig().p()) ? R.drawable.navbar_search_tag : R.drawable.outline_header_search;
-            yj9 yj9Var = t7Var.y;
-            if (yj9Var != null && t7Var.H != i) {
-                if (z) {
-                    t7Var.H = i;
-                    cn.P3(yj9Var, i);
-                } else {
-                    t7Var.H = i;
-                    yj9Var.setImageResource(i);
-                }
+    public final void c(Canvas canvas) {
+        int min = Math.min(0, this.h.getTop());
+        int max = Math.max(getHeight(), this.h.getBottom());
+        int M = cn.M(2.0f);
+        if (this.S != null) {
+            canvas.save();
+            int i = -M;
+            canvas.clipRect(i, min, getWidth() + M, max);
+            this.S.setBounds(i, min, getWidth() + M, max);
+            this.S.draw(canvas);
+            canvas.restore();
+            return;
+        }
+        if (this.P) {
+            int u0 = d7c.u0(d7c.U6, this.R);
+            Paint paint = this.Q;
+            paint.setColor(u0);
+            canvas.drawRect(-M, min, getWidth() + M, max, paint);
+        }
+    }
+
+    public final float d() {
+        if (e()) {
+            ei5 ei5Var = this.O.c;
+            return ei5.i(ei5Var.a(0), ei5Var.a(1), ei5Var.G);
+        }
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            this.h.getClass();
+            if (RecyclerView.U(childAt) == 0) {
+                return childAt.getTop();
             }
         }
-        t7 t7Var2 = a2bVar.e0;
-        if (t7Var2 != null) {
-            t7Var2.setSearchFieldHint(xo6.M0((wzaVar != null && wzaVar.a() && a2bVar.getSelectedTab() == 11) ? 2131745427 : 2131745395, null));
+        return Float.NaN;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        c(canvas);
+        super.dispatchDraw(canvas);
+        s79 s79Var = this.H;
+        if (s79Var == null || s79Var.getVisibility() != 0) {
+            return;
         }
+        bn9 fastScroll = this.h.getFastScroll();
+        if (fastScroll != null) {
+            float M = cn.M(36.0f) + fastScroll.getScrollBarY();
+            if (this.y == 9) {
+                M += cn.M(64.0f);
+            }
+            int i = this.y;
+            if (i == 8 || a1b.z0(i)) {
+                M += cn.M(42.0f);
+            }
+            float measuredWidth = (getMeasuredWidth() - this.H.getMeasuredWidth()) - cn.M(16.0f);
+            this.H.setPivotX(r2.getMeasuredWidth());
+            this.H.setPivotY(0.0f);
+            this.H.setTranslationX(measuredWidth);
+            this.H.setTranslationY(M);
+        }
+        if (fastScroll.getProgress() > 0.85f) {
+            a1b.s1(this, null, false);
+        }
+    }
+
+    public final boolean e() {
+        ci5 ci5Var = this.O;
+        return ci5Var != null && ci5Var.g();
+    }
+
+    public final void f(d1b d1bVar) {
+        if (e()) {
+            d1bVar.d0 = false;
+            d1bVar.c0 = false;
+            d1bVar.e0 = false;
+            return;
+        }
+        this.h.getClass();
+        int U = RecyclerView.U(d1bVar);
+        int i = this.s.J;
+        d1bVar.e0 = U >= 0 && U < i;
+        int i2 = U % i;
+        d1bVar.c0 = i2 == 0;
+        d1bVar.d0 = i2 == i - 1;
+    }
+
+    public final void g() {
+        int childCount = this.h.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.h.getChildAt(i);
+            if (childAt instanceof d1b) {
+                f((d1b) childAt);
+                childAt.invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S || super.verifyDrawable(drawable);
     }
 }

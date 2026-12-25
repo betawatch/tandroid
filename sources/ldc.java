@@ -1,21 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ldc extends vx4 {
-    public final s67 f;
-
-    public ldc(wcc wccVar, s67 s67Var) {
-        super(wccVar);
-        this.f = s67Var;
+public final class ldc extends mdc {
+    @Override // mdc
+    /* renamed from: B */
+    public final mdc s() {
+        super.s();
+        this.m = new w00();
+        return this;
     }
 
-    @Override // vx4, wcc
-    public final vcc m(int i, vcc vccVar, long j) {
-        super.m(i, vccVar, j);
-        s67 s67Var = this.f;
-        vccVar.b = s67Var;
-        n67 n67Var = s67Var.b;
-        return vccVar;
+    @Override // mdc, g76
+    public final /* bridge */ /* synthetic */ g76 s() {
+        s();
+        return this;
+    }
+
+    @Override // g76
+    public final String toString() {
+        w00 w00Var = this.m;
+        if (w00Var == null || w00Var.a <= 0) {
+            return "<" + z() + ">";
+        }
+        return "<" + z() + " " + this.m.toString() + ">";
     }
 }

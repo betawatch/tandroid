@@ -1,53 +1,79 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_editMessage;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ip1 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ yx1 b;
-    public final /* synthetic */ pq7 c;
-    public final /* synthetic */ CharSequence d;
-    public final /* synthetic */ boolean e;
+public final /* synthetic */ class ip1 implements ik9, we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wx1 b;
+    public final /* synthetic */ qh7 c;
 
-    public /* synthetic */ ip1(yx1 yx1Var, pq7 pq7Var, CharSequence charSequence, boolean z) {
-        this.b = yx1Var;
-        this.c = pq7Var;
-        this.d = charSequence;
-        this.e = z;
+    public /* synthetic */ ip1(wx1 wx1Var, qh7 qh7Var, byte b) {
+        this.a = b;
+        this.b = wx1Var;
+        this.c = qh7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // ik9
+    public final void h(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
+        byte b = this.a;
+        qh7 qh7Var = this.c;
+        wx1 wx1Var = this.b;
+        switch (b) {
             case 0:
-                this.b.I9(this.d, this.c, this.e);
+                wx1Var.getClass();
+                Bundle bundle = new Bundle();
+                if (j > 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
+                    bundle.putInt("report_reaction_message_id", qh7Var.i1());
+                    bundle.putLong("report_reaction_from_dialog_id", wx1Var.p6);
+                }
+                wx1Var.presentFragment(new ProfileActivity(bundle, null));
+                wx1Var.S5(true);
                 break;
             default:
-                yx1 yx1Var = this.b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yx1Var.Ma, yx1Var.getParentActivity());
-                String M0 = xo6.M0(R.string.AppName, null);
-                ef efVar = alertDialog$Builder.a;
-                efVar.V = M0;
-                String M02 = xo6.M0(2131747393, null);
-                pq7 pq7Var = this.c;
-                alertDialog$Builder.j(M02, new vh((e) yx1Var, (f38) pq7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(xo6.M0(2131752532, null), null);
-                efVar.X = xo6.M0(2131745244, null);
-                yx1Var.showDialog(efVar);
-                pq7Var.E2 = 0;
-                pq7.f1().edit().putInt("secretWebpage2", pq7Var.E2).commit();
+                Bundle bundle2 = new Bundle();
+                if (j > 0) {
+                    bundle2.putLong("user_id", j);
+                } else {
+                    bundle2.putLong("chat_id", -j);
+                }
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
+                    bundle2.putInt("report_reaction_message_id", qh7Var.i1());
+                    bundle2.putLong("report_reaction_from_dialog_id", wx1Var.p6);
+                }
+                wx1Var.presentFragment(new ProfileActivity(bundle2, null));
+                wx1Var.S5(true);
                 break;
         }
     }
 
-    public /* synthetic */ ip1(yx1 yx1Var, CharSequence charSequence, pq7 pq7Var, boolean z) {
-        this.b = yx1Var;
-        this.d = charSequence;
-        this.c = pq7Var;
-        this.e = z;
+    @Override // we
+    public final void y(ef efVar, int i) {
+        wx1 wx1Var = this.b;
+        ef[] efVarArr = {new ef(3, wx1Var.Ma, wx1Var.getParentActivity())};
+        TLMethod_messages_editMessage tLMethod_messages_editMessage = new TLMethod_messages_editMessage();
+        qh7 qh7Var = this.c;
+        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) qh7Var.k.media;
+        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
+        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+        tL_inputMediaPoll.poll = tL_poll;
+        TLRPC.Poll poll = tL_messageMediaPoll.poll;
+        tL_poll.id = poll.id;
+        tL_poll.question = poll.question;
+        tL_poll.answers = poll.answers;
+        tL_poll.closed = true;
+        tLMethod_messages_editMessage.media = tL_inputMediaPoll;
+        tLMethod_messages_editMessage.peer = wx1Var.getMessagesController().n1(wx1Var.p6);
+        tLMethod_messages_editMessage.id = qh7Var.i1();
+        cn.h3(new xp1(wx1Var, efVarArr, wx1Var.getConnectionsManager().sendRequest(tLMethod_messages_editMessage, new dq0((Object) wx1Var, (Object) efVarArr, (Object) tLMethod_messages_editMessage, (byte) 16)), (byte) 2), 500L);
     }
 }

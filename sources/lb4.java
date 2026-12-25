@@ -1,72 +1,31 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lb4 extends y2 implements kb4, Serializable {
-    public final Enum[] a;
+public class lb4 {
+    public final ArrayList a = new ArrayList();
+    public final jv6 b = new jv6();
+    public final jv6 c = new jv6();
 
-    public lb4(Enum[] enumArr) {
-        enumArr.getClass();
-        this.a = enumArr;
-    }
-
-    @Override // y2
-    public final int c() {
-        return this.a.length;
-    }
-
-    @Override // y2, java.util.List, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return false;
+    public final void a(TL_ephemeral.EphemeralMessage ephemeralMessage, TLRPC.TL_message tL_message, qh7 qh7Var) {
+        long E0 = qh7.E0(tL_message);
+        this.a.add(ephemeralMessage);
+        jv6 jv6Var = this.b;
+        TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) jv6Var.f(E0);
+        if (tL_messages_messages == null) {
+            tL_messages_messages = new TLRPC.TL_messages_messages();
+            jv6Var.k(E0, tL_messages_messages);
         }
-        Enum r3 = (Enum) obj;
-        int ordinal = r3.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        return ((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r3;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        Enum[] enumArr = this.a;
-        int length = enumArr.length;
-        if (i >= 0 && i < length) {
-            return enumArr[i];
+        tL_messages_messages.messages.add(tL_message);
+        jv6 jv6Var2 = this.c;
+        ArrayList arrayList = (ArrayList) jv6Var2.f(E0);
+        if (arrayList == null) {
+            arrayList = jz6.r(jv6Var2, E0);
         }
-        hv3.e(y50.h(i, length, "index: ", ", size: "));
-        return null;
-    }
-
-    @Override // y2, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
-            return ordinal;
-        }
-        return -1;
-    }
-
-    @Override // y2, java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (!(obj instanceof Enum)) {
-            return -1;
-        }
-        Enum r4 = (Enum) obj;
-        int ordinal = r4.ordinal();
-        Enum[] enumArr = this.a;
-        enumArr.getClass();
-        if (((ordinal < 0 || ordinal >= enumArr.length) ? null : enumArr[ordinal]) == r4) {
-            return ordinal;
-        }
-        return -1;
+        arrayList.add(qh7Var);
     }
 }

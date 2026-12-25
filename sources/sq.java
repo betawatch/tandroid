@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class sq extends h6d {
+public final class sq extends w4d {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -16,7 +16,7 @@ public final class sq extends h6d {
         this.b = obj;
     }
 
-    @Override // h6d, g6d
+    @Override // w4d, v4d
     public final void b() {
         byte b = this.a;
         Object obj = this.b;
@@ -29,15 +29,15 @@ public final class sq extends h6d {
                 crVar.H.setVisibility(0);
                 if (crVar.H.getParent() instanceof View) {
                     View view = (View) crVar.H.getParent();
-                    WeakHashMap weakHashMap = m4d.a;
-                    c4d.c(view);
+                    WeakHashMap weakHashMap = b3d.a;
+                    r2d.c(view);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // g6d
+    @Override // v4d
     public final void c() {
         byte b = this.a;
         Object obj = this.b;
@@ -55,22 +55,22 @@ public final class sq extends h6d {
                 crVar2.K = null;
                 break;
             default:
-                cr crVar3 = (cr) ((ab7) obj).c;
+                cr crVar3 = (cr) ((la7) obj).c;
                 crVar3.H.setVisibility(8);
                 PopupWindow popupWindow = crVar3.I;
                 if (popupWindow != null) {
                     popupWindow.dismiss();
                 } else if (crVar3.H.getParent() instanceof View) {
                     View view = (View) crVar3.H.getParent();
-                    WeakHashMap weakHashMap = m4d.a;
-                    c4d.c(view);
+                    WeakHashMap weakHashMap = b3d.a;
+                    r2d.c(view);
                 }
                 crVar3.H.e();
                 crVar3.K.d(null);
                 crVar3.K = null;
                 ViewGroup viewGroup = crVar3.N;
-                WeakHashMap weakHashMap2 = m4d.a;
-                c4d.c(viewGroup);
+                WeakHashMap weakHashMap2 = b3d.a;
+                r2d.c(viewGroup);
                 break;
         }
     }

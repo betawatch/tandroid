@@ -1,38 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class q74 extends FrameLayout {
-    public final /* synthetic */ p94 a;
+public final class q74 extends zq {
+    public final /* synthetic */ n94 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q74(p94 p94Var, Context context) {
-        super(context);
-        this.a = p94Var;
+    public q74(n94 n94Var) {
+        this.c = n94Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        p94 p94Var = this.a;
-        v74 v74Var = p94Var.M;
-        r64 r64Var = p94Var.c0;
-        c84 c84Var = p94Var.T;
-        if (view != c84Var && view != r64Var) {
-            return super.drawChild(canvas, view, j);
+    @Override // zq
+    public final int i(int i) {
+        n94 n94Var = this.c;
+        y74 y74Var = n94Var.V;
+        p74 p74Var = n94Var.U;
+        zn9 adapter = n94Var.T.getAdapter();
+        n84 n84Var = n94Var.W;
+        if (adapter == n84Var) {
+            int d = n84Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return p74Var.J;
+            }
+        } else if ((n94Var.h0 && i == 0) || i == y74Var.d || i == y74Var.c || i == y74Var.f || y74Var.r.indexOfKey(i) >= 0 || y74Var.w.indexOfKey(i) >= 0) {
+            return p74Var.J;
         }
-        canvas.save();
-        float y = v74Var.getY() + v74Var.getMeasuredHeight() + 1.0f;
-        if (view == c84Var && r64Var != null) {
-            y = Math.max(y, r64Var.getY() + r64Var.getMeasuredHeight() + 1.0f);
-        }
-        canvas.clipRect(0.0f, y - (cn.M(16.0f) * p94Var.b.e), getMeasuredWidth(), getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+        return 1;
     }
 }

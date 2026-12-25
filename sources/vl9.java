@@ -1,162 +1,588 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InterruptedIOException;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Timer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class vl9 extends lp9 {
-    public boolean a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class vl9 extends rld {
     public boolean b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final /* synthetic */ bm9 e;
+    public pld c;
+    public final ArrayList d;
+    public final om8 e;
+    public final Object f;
+    public Timer h;
+    public x34 n;
+    public short r;
+    public boolean s;
 
-    public vl9(bm9 bm9Var) {
-        this.e = bm9Var;
+    public vl9(lld lldVar) {
+        super("ReadingThread", lldVar, 1);
+        this.d = new ArrayList();
+        this.f = new Object();
+        this.e = lldVar.u;
     }
 
-    public static ValueAnimator c(float f, float f2, oy2 oy2Var, Runnable runnable) {
-        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
-        duration.addUpdateListener(new f99(oy2Var, (byte) 12));
-        duration.addListener(new j59((Object) runnable, (byte) 7));
-        duration.start();
-        return duration;
+    @Override // rld
+    public final void a() {
+        try {
+            g();
+        } catch (Throwable th) {
+            mld mldVar = new mld(38, "An uncaught throwable was detected in the reading thread: " + th.getMessage(), th);
+            tq4 tq4Var = this.a.d;
+            tq4Var.d(mldVar);
+            ArrayList arrayList = (ArrayList) tq4Var.r();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                uf5 uf5Var = (uf5) obj;
+                try {
+                    try {
+                        uf5Var.getClass();
+                    } catch (Throwable unused) {
+                    }
+                } catch (Throwable unused2) {
+                    uf5Var.getClass();
+                }
+            }
+        }
+        lld lldVar = this.a;
+        pld pldVar = this.c;
+        synchronized (lldVar.g) {
+            lldVar.q = true;
+            lldVar.s = pldVar;
+            if (lldVar.r) {
+                lldVar.d();
+            }
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // lp9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        bm9 bm9Var = this.e;
-        dk2 dk2Var = bm9Var.d0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        final byte b = 1;
-        boolean z = dk2Var.K0() != 0;
-        if (z != this.a) {
-            ValueAnimator valueAnimator = this.c;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    public final void b() {
+        ArrayList arrayList = (ArrayList) this.a.d.r();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            uf5 uf5Var = (uf5) obj;
+            try {
+                try {
+                    uf5Var.getClass();
+                } catch (Throwable unused) {
+                    uf5Var.getClass();
+                }
+            } catch (Throwable unused2) {
             }
-            float f = bm9Var.r;
-            float f2 = z ? 1.0f : 0.0f;
-            final Object[] objArr3 = objArr2 == true ? 1 : 0;
-            oy2 oy2Var = new oy2(this) { // from class: tl9
-                public final /* synthetic */ vl9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // oy2
-                public final void accept(Object obj) {
-                    byte b2 = objArr3;
-                    vl9 vl9Var = this.b;
-                    Float f3 = (Float) obj;
-                    switch (b2) {
-                        case 0:
-                            bm9 bm9Var2 = vl9Var.e;
-                            Paint paint = bm9Var2.h;
-                            float floatValue = f3.floatValue();
-                            bm9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            bm9Var2.invalidate();
-                            break;
-                        default:
-                            bm9 bm9Var3 = vl9Var.e;
-                            Paint paint2 = bm9Var3.n;
-                            float floatValue2 = f3.floatValue();
-                            bm9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            bm9Var3.invalidate();
-                            break;
-                    }
-                }
-            };
-            final Object[] objArr4 = objArr == true ? 1 : 0;
-            this.c = c(f, f2, oy2Var, new Runnable(this) { // from class: ul9
-                public final /* synthetic */ vl9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = objArr4;
-                    vl9 vl9Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            vl9Var.c = null;
-                            break;
-                        default:
-                            vl9Var.d = null;
-                            break;
-                    }
-                }
-            });
-            this.a = z;
         }
-        boolean z2 = dk2Var.M0() != bm9Var.e0.b() - 1;
-        if (z2 != this.b) {
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
+    }
+
+    public final void c(byte[] bArr) {
+        lld lldVar = this.a;
+        lldVar.getClass();
+        tq4 tq4Var = lldVar.d;
+        int i = 0;
+        try {
+            SecureRandom secureRandom = pt7.a;
+            String str = null;
+            if (bArr != null) {
+                try {
+                    str = new String(bArr, 0, bArr.length, "UTF-8");
+                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
+                }
             }
-            this.d = c(bm9Var.s, z2 ? 1.0f : 0.0f, new oy2(this) { // from class: tl9
-                public final /* synthetic */ vl9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // oy2
-                public final void accept(Object obj) {
-                    byte b2 = b;
-                    vl9 vl9Var = this.b;
-                    Float f3 = (Float) obj;
-                    switch (b2) {
-                        case 0:
-                            bm9 bm9Var2 = vl9Var.e;
-                            Paint paint = bm9Var2.h;
-                            float floatValue = f3.floatValue();
-                            bm9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            bm9Var2.invalidate();
-                            break;
-                        default:
-                            bm9 bm9Var3 = vl9Var.e;
-                            Paint paint2 = bm9Var3.n;
-                            float floatValue2 = f3.floatValue();
-                            bm9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            bm9Var3.invalidate();
-                            break;
+            ArrayList arrayList = (ArrayList) tq4Var.r();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                uf5 uf5Var = (uf5) obj;
+                try {
+                    try {
+                        uf5Var.b((lld) tq4Var.b, str);
+                    } catch (Throwable unused2) {
                     }
+                } catch (Throwable unused3) {
+                    uf5Var.getClass();
                 }
-            }, new Runnable(this) { // from class: ul9
-                public final /* synthetic */ vl9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    vl9 vl9Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            vl9Var.c = null;
-                            break;
-                        default:
-                            vl9Var.d = null;
-                            break;
+            }
+        } catch (Throwable th) {
+            lldVar.d.d(new mld(37, "Failed to convert payload data into a string: " + th.getMessage(), th));
+            ArrayList arrayList2 = (ArrayList) tq4Var.r();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                uf5 uf5Var2 = (uf5) obj2;
+                try {
+                    try {
+                        uf5Var2.getClass();
+                    } catch (Throwable unused4) {
                     }
+                } catch (Throwable unused5) {
+                    uf5Var2.getClass();
                 }
-            });
-            this.b = z2;
+            }
         }
+    }
+
+    public final void d() {
+        synchronized (this.f) {
+            Timer timer = this.h;
+            if (timer != null) {
+                timer.cancel();
+                this.h = null;
+            }
+            x34 x34Var = this.n;
+            if (x34Var != null) {
+                x34Var.cancel();
+                this.n = null;
+            }
+        }
+    }
+
+    public final byte[] e(byte[] bArr) {
+        try {
+            return this.e.c(bArr);
+        } catch (mld e) {
+            lld lldVar = this.a;
+            lldVar.d.d(e);
+            ArrayList arrayList = (ArrayList) lldVar.d.r();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                uf5 uf5Var = (uf5) obj;
+                try {
+                    try {
+                        uf5Var.getClass();
+                    } catch (Throwable unused) {
+                        uf5Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
+            }
+            lldVar.g(pld.a(1003, e.getMessage()));
+            return null;
+        }
+    }
+
+    public final boolean f(pld pldVar) {
+        byte[] bArr;
+        ArrayList arrayList = (ArrayList) this.a.d.r();
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            uf5 uf5Var = (uf5) obj;
+            try {
+                try {
+                    uf5Var.getClass();
+                } catch (Throwable unused) {
+                }
+            } catch (Throwable unused2) {
+                uf5Var.getClass();
+            }
+        }
+        int i3 = pldVar.e;
+        boolean z = true;
+        if (i3 == 0) {
+            ArrayList arrayList2 = this.d;
+            lld lldVar = this.a;
+            ArrayList arrayList3 = (ArrayList) lldVar.d.r();
+            int size2 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size2) {
+                Object obj2 = arrayList3.get(i4);
+                i4++;
+                uf5 uf5Var2 = (uf5) obj2;
+                try {
+                    try {
+                        uf5Var2.getClass();
+                    } catch (Throwable unused3) {
+                        uf5Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+            arrayList2.add(pldVar);
+            if (pldVar.a) {
+                try {
+                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                    int size3 = arrayList2.size();
+                    int i5 = 0;
+                    while (i5 < size3) {
+                        Object obj3 = arrayList2.get(i5);
+                        i5++;
+                        byte[] bArr2 = ((pld) obj3).g;
+                        if (bArr2 != null && bArr2.length != 0) {
+                            byteArrayOutputStream.write(bArr2);
+                        }
+                    }
+                    bArr = byteArrayOutputStream.toByteArray();
+                } catch (IOException | OutOfMemoryError e) {
+                    mld mldVar = new mld(36, "Failed to concatenate payloads of multiple frames to construct a message: " + e.getMessage(), e);
+                    this.a.d.d(mldVar);
+                    ArrayList arrayList4 = (ArrayList) lldVar.d.r();
+                    int size4 = arrayList4.size();
+                    int i6 = 0;
+                    while (i6 < size4) {
+                        Object obj4 = arrayList4.get(i6);
+                        i6++;
+                        uf5 uf5Var3 = (uf5) obj4;
+                        try {
+                            try {
+                                uf5Var3.getClass();
+                            } catch (Throwable unused5) {
+                            }
+                        } catch (Throwable unused6) {
+                            uf5Var3.getClass();
+                        }
+                    }
+                    lldVar.g(pld.a(1009, mldVar.getMessage()));
+                    bArr = null;
+                }
+                byte[] e2 = bArr != null ? (this.e == null || !((pld) arrayList2.get(0)).b) ? bArr : e(bArr) : null;
+                if (e2 == null) {
+                    return false;
+                }
+                if (((pld) arrayList2.get(0)).e == 1) {
+                    c(e2);
+                } else {
+                    b();
+                }
+                arrayList2.clear();
+            }
+            return true;
+        }
+        if (i3 == 1) {
+            ArrayList arrayList5 = (ArrayList) this.a.d.r();
+            int size5 = arrayList5.size();
+            while (i < size5) {
+                Object obj5 = arrayList5.get(i);
+                i++;
+                uf5 uf5Var4 = (uf5) obj5;
+                try {
+                    try {
+                        uf5Var4.getClass();
+                    } catch (Throwable unused7) {
+                        uf5Var4.getClass();
+                    }
+                } catch (Throwable unused8) {
+                }
+            }
+            if (pldVar.a) {
+                byte[] bArr3 = pldVar.g;
+                if (this.e != null && pldVar.b) {
+                    bArr3 = e(bArr3);
+                }
+                c(bArr3);
+            } else {
+                this.d.add(pldVar);
+            }
+        } else if (i3 != 2) {
+            switch (i3) {
+                case 8:
+                    gh9 gh9Var = this.a.b;
+                    this.c = pldVar;
+                    synchronized (gh9Var) {
+                        int i7 = gh9Var.b;
+                        if (i7 == 4 || i7 == 5) {
+                            z = false;
+                        } else {
+                            gh9Var.b = 4;
+                            if (gh9Var.c == 1) {
+                                gh9Var.c = 2;
+                            }
+                            this.a.g(pldVar);
+                        }
+                    }
+                    if (z) {
+                        this.a.d.e();
+                    }
+                    ArrayList arrayList6 = (ArrayList) this.a.d.r();
+                    int size6 = arrayList6.size();
+                    int i8 = 0;
+                    while (i8 < size6) {
+                        Object obj6 = arrayList6.get(i8);
+                        i8++;
+                        uf5 uf5Var5 = (uf5) obj6;
+                        try {
+                            try {
+                                uf5Var5.getClass();
+                            } catch (Throwable unused9) {
+                                uf5Var5.getClass();
+                            }
+                        } catch (Throwable unused10) {
+                        }
+                    }
+                    return false;
+                case 9:
+                    lld lldVar2 = this.a;
+                    ArrayList arrayList7 = (ArrayList) lldVar2.d.r();
+                    int size7 = arrayList7.size();
+                    while (i < size7) {
+                        Object obj7 = arrayList7.get(i);
+                        i++;
+                        uf5 uf5Var6 = (uf5) obj7;
+                        try {
+                            try {
+                                uf5Var6.getClass();
+                            } catch (Throwable unused11) {
+                                uf5Var6.getClass();
+                            }
+                        } catch (Throwable unused12) {
+                        }
+                    }
+                    byte[] bArr4 = pldVar.g;
+                    pld pldVar2 = new pld();
+                    pldVar2.a = true;
+                    pldVar2.e = 10;
+                    pldVar2.c(bArr4);
+                    lldVar2.g(pldVar2);
+                    return true;
+                case 10:
+                    ArrayList arrayList8 = (ArrayList) this.a.d.r();
+                    int size8 = arrayList8.size();
+                    while (i < size8) {
+                        Object obj8 = arrayList8.get(i);
+                        i++;
+                        uf5 uf5Var7 = (uf5) obj8;
+                        try {
+                            try {
+                                uf5Var7.getClass();
+                            } catch (Throwable unused13) {
+                                uf5Var7.getClass();
+                            }
+                        } catch (Throwable unused14) {
+                        }
+                    }
+                default:
+                    return true;
+            }
+        } else {
+            ArrayList arrayList9 = (ArrayList) this.a.d.r();
+            int size9 = arrayList9.size();
+            while (i < size9) {
+                Object obj9 = arrayList9.get(i);
+                i++;
+                uf5 uf5Var8 = (uf5) obj9;
+                try {
+                    try {
+                        uf5Var8.getClass();
+                    } catch (Throwable unused15) {
+                    }
+                } catch (Throwable unused16) {
+                    uf5Var8.getClass();
+                }
+            }
+            if (pldVar.a) {
+                byte[] bArr5 = pldVar.g;
+                if (this.e != null && pldVar.b) {
+                    e(bArr5);
+                }
+                b();
+            } else {
+                this.d.add(pldVar);
+            }
+        }
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x00a1  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x006f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g() {
+        mld mldVar;
+        int F;
+        this.a.e();
+        while (true) {
+            synchronized (this) {
+                if (!this.b) {
+                    lld lldVar = this.a;
+                    pld pldVar = null;
+                    try {
+                        pld d = lldVar.h.d();
+                        j(d);
+                        pldVar = d;
+                    } catch (InterruptedIOException e) {
+                        if (!this.b) {
+                            mldVar = new mld(24, "Interruption occurred while a frame was being read from the web socket: " + e.getMessage(), e);
+                            e = mldVar;
+                            if (e instanceof a28) {
+                                this.s = true;
+                                lldVar.getClass();
+                            } else {
+                                this.a.d.d(e);
+                                ArrayList arrayList = (ArrayList) lldVar.d.r();
+                                int size = arrayList.size();
+                                int i = 0;
+                                while (i < size) {
+                                    Object obj = arrayList.get(i);
+                                    i++;
+                                    uf5 uf5Var = (uf5) obj;
+                                    try {
+                                        try {
+                                            uf5Var.getClass();
+                                        } catch (Throwable unused) {
+                                            uf5Var.getClass();
+                                        }
+                                    } catch (Throwable unused2) {
+                                    }
+                                }
+                            }
+                            F = k09.F(e.a);
+                            int i2 = 1002;
+                            if (F != 47) {
+                                switch (F) {
+                                    case 19:
+                                    case 20:
+                                        break;
+                                    case 21:
+                                    case 22:
+                                        i2 = 1009;
+                                        break;
+                                    default:
+                                        switch (F) {
+                                        }
+                                    case 23:
+                                    case 24:
+                                        i2 = 1008;
+                                        break;
+                                }
+                            }
+                            lldVar.g(pld.a(i2, e.getMessage()));
+                        }
+                    } catch (IOException e2) {
+                        if (!this.b || !isInterrupted()) {
+                            mldVar = new mld(25, "An I/O error occurred while a frame was being read from the web socket: " + e2.getMessage(), e2);
+                            e = mldVar;
+                            if (e instanceof a28) {
+                            }
+                            F = k09.F(e.a);
+                            int i22 = 1002;
+                            if (F != 47) {
+                            }
+                            lldVar.g(pld.a(i22, e.getMessage()));
+                        }
+                    } catch (mld e3) {
+                        e = e3;
+                        if (e instanceof a28) {
+                        }
+                        F = k09.F(e.a);
+                        int i222 = 1002;
+                        if (F != 47) {
+                        }
+                        lldVar.g(pld.a(i222, e.getMessage()));
+                    }
+                    if (pldVar != null && f(pldVar)) {
+                    }
+                }
+            }
+        }
+        if (!this.s && this.c == null) {
+            i();
+            while (true) {
+                try {
+                    pld d2 = this.a.h.d();
+                    if (d2.e == 8) {
+                        this.c = d2;
+                    } else if (isInterrupted()) {
+                    }
+                } catch (Throwable unused3) {
+                }
+            }
+        }
+        d();
+    }
+
+    public final void h() {
+        synchronized (this) {
+            if (this.b) {
+                return;
+            }
+            this.b = true;
+            interrupt();
+            this.r = (short) 10000;
+            i();
+        }
+    }
+
+    public final void i() {
+        synchronized (this.f) {
+            Timer timer = this.h;
+            if (timer != null) {
+                timer.cancel();
+                this.h = null;
+            }
+            x34 x34Var = this.n;
+            if (x34Var != null) {
+                x34Var.cancel();
+                this.n = null;
+            }
+            this.n = new x34(this, (byte) 3);
+            Timer timer2 = new Timer("ReadingThreadCloseTimer");
+            this.h = timer2;
+            timer2.schedule(this.n, this.r);
+        }
+    }
+
+    public final void j(pld pldVar) {
+        byte[] bArr;
+        int i;
+        this.a.getClass();
+        if ((this.e == null || !((i = pldVar.e) == 1 || i == 2)) && pldVar.b) {
+            throw new mld(29, "The RSV1 bit of a frame is set unexpectedly.");
+        }
+        if (pldVar.c) {
+            throw new mld(29, "The RSV2 bit of a frame is set unexpectedly.");
+        }
+        if (pldVar.d) {
+            throw new mld(29, "The RSV3 bit of a frame is set unexpectedly.");
+        }
+        int i2 = pldVar.e;
+        if (i2 != 0 && i2 != 1 && i2 != 2) {
+            switch (i2) {
+                case 8:
+                case 9:
+                case 10:
+                    break;
+                default:
+                    throw new mld(31, "A frame has an unknown opcode: 0x" + Integer.toHexString(pldVar.e));
+            }
+        }
+        if (pldVar.f) {
+            throw new mld(30, "A frame from the server is masked.");
+        }
+        if (8 > i2 || i2 > 15) {
+            boolean z = this.d.size() != 0;
+            i2 = pldVar.e;
+            if (i2 == 0) {
+                if (!z) {
+                    throw new mld(33, "A continuation frame was detected although a continuation had not started.");
+                }
+            } else if (z) {
+                throw new mld(34, "A non-control frame was detected although the existing continuation had not been closed.");
+            }
+        } else if (!pldVar.a) {
+            throw new mld(32, "A control frame is fragmented.");
+        }
+        if (8 > i2 || i2 > 15 || (bArr = pldVar.g) == null || 125 >= bArr.length) {
+            return;
+        }
+        throw new mld(35, "The payload size of a control frame exceeds the maximum size (125 bytes): " + bArr.length);
     }
 }

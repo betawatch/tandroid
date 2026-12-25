@@ -1,49 +1,11 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.VoIPService;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class wj5 implements d01 {
-    public final /* synthetic */ yl5 a;
+public final class wj5 implements nm5 {
+    public final /* synthetic */ ul5 a;
 
-    public wj5(yl5 yl5Var) {
-        this.a = yl5Var;
-    }
-
-    @Override // d01
-    public final void a() {
-        CountDownLatch groupCallBottomSheetLatch;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
-            groupCallBottomSheetLatch.countDown();
-        }
-        yl5 yl5Var = this.a;
-        if (yl5Var.y3 == 6) {
-            SharedPreferences f1 = pq7.f1();
-            if (f1.getBoolean("reminderhint", false)) {
-                return;
-            }
-            f1.edit().putBoolean("reminderhint", true).commit();
-            if (yl5Var.f2 == null) {
-                xs5 xs5Var = new xs5(yl5Var.getContext(), 8);
-                yl5Var.f2 = xs5Var;
-                xs5Var.setAlpha(0.0f);
-                yl5Var.f2.setVisibility(4);
-                yl5Var.f2.setShowingDuration(4000L);
-                yl5Var.b.addView(yl5Var.f2, mgf.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                yl5Var.f2.setText(xo6.M0(2131742880, null));
-                yl5Var.f2.b();
-            }
-            yl5Var.f2.setExtraTranslationY(-cn.m);
-            yl5Var.f2.c(yl5Var.u1);
-        }
-    }
-
-    @Override // d01
-    public final boolean b() {
-        return true;
+    public wj5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 }

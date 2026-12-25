@@ -1,13 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class le4 extends RuntimeException {
-    public final byte a;
+import java.util.List;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public le4(int i) {
-        super(i != 1 ? i != 2 ? i != 3 ? "Undefined timeout." : "Detaching surface timed out." : "Setting foreground mode timed out." : "Player release timed out.");
-        this.a = i;
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface le4 {
+    boolean a(int i, long j);
+
+    void b(long j, long j2, long j3, List list, sz6[] sz6VarArr);
+
+    hlc c();
+
+    int d();
+
+    int e(gx4 gx4Var);
+
+    void enable();
+
+    void f();
+
+    boolean g(long j, fm2 fm2Var, List list);
+
+    void h(boolean z);
+
+    gx4 i(int i);
+
+    int j(int i);
+
+    int k(long j, List list);
+
+    void l();
+
+    int length();
+
+    int m();
+
+    gx4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

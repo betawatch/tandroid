@@ -1,73 +1,20 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class of6 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+    public static final /* synthetic */ of6[] a = {new of6("SYNCHRONIZED", 0), new of6("PUBLICATION", 1), new of6("NONE", 2)};
 
-    public of6(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new vc1();
-                this.a = cls.getName();
-                break;
-            default:
-                this.b = new Object();
-                this.a = cls.getName();
-                break;
-        }
+    /* JADX INFO: Fake field, exist only in values array */
+    of6 EF5;
+
+    public static of6 valueOf(String str) {
+        return (of6) Enum.valueOf(of6.class, str);
     }
 
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((d49) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((vc1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public of6(String str, eg9 eg9Var, c15 c15Var, s23 s23Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public of6(int[] iArr, d49 d49Var) {
-        this.b = iArr;
-        this.a = d49Var;
+    public static of6[] values() {
+        return (of6[]) a.clone();
     }
 }

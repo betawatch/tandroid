@@ -1,104 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class yzb extends ActionMode {
-    public final Context a;
-    public final i9 b;
+public final class yzb {
+    public static final yzb a = new yzb();
 
-    public yzb(Context context, i9 i9Var) {
-        this.a = context;
-        this.b = i9Var;
-    }
-
-    @Override // android.view.ActionMode
-    public final void finish() {
-        this.b.b();
-    }
-
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return this.b.c();
-    }
-
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return new og7(this.a, this.b.d());
-    }
-
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override // android.view.ActionMode
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.o(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
-        this.b.q(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.r(z);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-        this.b.n(i);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-        this.b.p(i);
+    public final a0c a(Looper looper, Handler.Callback callback) {
+        return new a0c(new Handler(looper, callback));
     }
 }

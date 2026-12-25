@@ -1,14 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class f06 {
-    public static final f06 c = new f06(-9223372036854775807L, -9223372036854775807L);
-    public final long a;
-    public final long b;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public f06(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class f06 extends ws8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ i06 b;
+
+    public f06(i06 i06Var, ArrayList arrayList) {
+        this.b = i06Var;
+        this.a = arrayList;
+    }
+
+    @Override // ws8, ct8
+    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((l17) this.a.get(0));
+    }
+
+    @Override // ws8, ct8
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        h06 h06Var = this.b.b;
+        if (h06Var == null) {
+            return null;
+        }
+        return h06Var.getCloseIntoObject();
+    }
+
+    @Override // ws8, ct8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // ws8, ct8
+    public final boolean y() {
+        return false;
     }
 }

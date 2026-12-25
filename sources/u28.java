@@ -1,29 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class u28 extends c4 {
-    public static final Parcelable.Creator<u28> CREATOR = new j8g((byte) 9);
-    public final String a;
-    public final int b;
-    public final String c;
+public final class u28 implements r28 {
+    public final v28 a;
+    public final WeakReference b;
+    public final int c;
 
-    public u28(String str, int i, String str2) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
+    public u28(v28 v28Var, r28 r28Var) {
+        this.a = v28Var;
+        this.b = new WeakReference(r28Var);
+        this.c = System.identityHashCode(r28Var);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        umf.l(parcel, 4, this.c);
-        umf.s(parcel, r);
+    @Override // r28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        r28 r28Var = (r28) this.b.get();
+        if (r28Var != null) {
+            r28Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        r28 r28Var;
+        if (this != obj) {
+            return (obj instanceof u28) && (r28Var = (r28) this.b.get()) != null && r28Var == ((u28) obj).b.get();
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

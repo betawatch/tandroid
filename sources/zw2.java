@@ -1,70 +1,46 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class zw2 extends xw2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class zw2 extends sw2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public zw2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
+    public final void u() {
+        this.h = 25;
     }
 
-    @Override // xw2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
+    public final ax2 v(gx2 gx2Var) {
+        IntSupplier p7aVar;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            p7aVar = intSupplier;
+        } else {
+            int i = this.d;
+            r(i >= this.f && i <= this.g, Integer.valueOf(i));
+            p7aVar = new p7a(this.d);
         }
-        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Float.isNaN(f) || Float.isInfinite(f)) {
-            return false;
-        }
-        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-        if (max == this.f) {
-            return false;
-        }
-        this.f = max;
-        editor.putFloat(e(), max);
-        return true;
+        ax2 ax2Var = new ax2(s(), p7aVar, this.f, this.g, this.h, this.a);
+        q(gx2Var, ax2Var);
+        return ax2Var;
     }
 
-    @Override // xw2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        float f = this.f;
-        float f2 = this.d;
-        if (f == f2) {
-            return false;
-        }
-        this.f = f2;
-        editor.remove(e());
-        return true;
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
     }
 
-    @Override // xw2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            tk4.g(e, true);
-            this.f = this.d;
+    public final void x(int i, int i2) {
+        if (i > i2) {
+            to6.k(y50.h(i, i2, "range ", ".."));
+        } else {
+            this.f = i;
+            this.g = i2;
         }
-    }
-
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

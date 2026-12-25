@@ -1,129 +1,143 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_confirmSimBind;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ut6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iu6 b;
+public final /* synthetic */ class ut6 implements RequestDelegate {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ Serializable b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Serializable d;
+    public final /* synthetic */ r28 e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ ut6(iu6 iu6Var, byte b) {
-        this.a = b;
-        this.b = iu6Var;
+    public /* synthetic */ ut6(fu6 fu6Var, TL_account.inputSimStatus inputsimstatus, TL_account.inputSimInfo inputsiminfo, String str, boolean z, String str2, TLMethod_account_confirmSimBind tLMethod_account_confirmSimBind) {
+        this.e = fu6Var;
+        this.f = inputsimstatus;
+        this.g = inputsiminfo;
+        this.b = str;
+        this.c = z;
+        this.d = str2;
+        this.h = tLMethod_account_confirmSimBind;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ep2[] ep2VarArr;
-        byte b = this.a;
-        int i = 0;
-        iu6 iu6Var = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        String str;
+        int i;
+        int i2;
+        int i3;
+        boolean[] zArr;
+        byte b = 2;
+        switch (this.a) {
             case 0:
-                yj9 yj9Var = iu6Var.K;
-                byte b2 = iu6Var.l0;
-                ro2 ro2Var = iu6Var.f;
-                ev6 ev6Var = iu6Var.y0;
-                if (ev6Var.I1()) {
-                    cn.x1(iu6Var);
-                } else if (b2 != 3 && (ep2VarArr = ro2Var.f) != null) {
-                    for (int length = ep2VarArr.length - 1; length >= 0; length--) {
-                        if (length == 0 || ro2Var.f[length].length() != 0) {
-                            ro2Var.f[length].requestFocus();
-                            ep2 ep2Var = ro2Var.f[length];
-                            ep2Var.setSelection(ep2Var.length());
-                            ev6Var.d2(ro2Var.f[length]);
-                        }
+                fu6 fu6Var = (fu6) this.e;
+                TL_account.inputSimStatus inputsimstatus = (TL_account.inputSimStatus) this.f;
+                TL_account.inputSimInfo inputsiminfo = (TL_account.inputSimInfo) this.g;
+                String str2 = (String) this.b;
+                boolean z = this.c;
+                String str3 = (String) this.d;
+                TLMethod_account_confirmSimBind tLMethod_account_confirmSimBind = (TLMethod_account_confirmSimBind) this.h;
+                bv6 bv6Var = fu6Var.y0;
+                if (tLObject instanceof TLRPC.Updates) {
+                    i3 = ((e) bv6Var).currentAccount;
+                    k3b n = k3b.n(i3);
+                    str = str2;
+                    Utilities.d.b(new qwa((Object) n, (inputsimstatus == null || (inputsimstatus.flags & 2) == 0) ? (inputsiminfo == null || (inputsiminfo.flags & 1) == 0) ? -1 : inputsiminfo.subscription_id : inputsimstatus.matched_subscription_id, tLObject, (Object) str2, (byte) 5));
+                } else {
+                    str = str2;
+                    if (tL_error != null) {
+                        i = ((e) bv6Var).currentAccount;
+                        Utilities.d.b(new pxa((Object) k3b.n(i), (Object) tL_error, str, (byte) 7));
                     }
                 }
-                vj9 vj9Var = iu6Var.a;
-                if (vj9Var != null) {
-                    vj9Var.start();
-                }
-                if (b2 == 15) {
-                    yj9Var.getAnimatedDrawable().J(0, false, false);
-                    yj9Var.getAnimatedDrawable().start();
+                if (!z || tL_error == null || !"SIM_BIND_STORE_FAILED".equals(tL_error.text)) {
+                    cn.g3(new vt6((Object) fu6Var, (Object) tL_error, (Object) tLMethod_account_confirmSimBind, b));
+                    break;
+                } else {
+                    i2 = ((e) bv6Var).currentAccount;
+                    k3b.n(i2).u(null);
+                    cn.h3(new m75((Object) fu6Var, (Object) str3, (Object) inputsiminfo, (Object) inputsimstatus, (Object) str, (byte) 20), 2000L);
                     break;
                 }
                 break;
             case 1:
-                cn.g3(new ut6(iu6Var, (byte) 6));
+                cn.g3(new j37((ne7) this.e, (String) this.b, this.c, tLObject, (TLRPC.User) this.f, (String) this.d, (qs7) this.g, (String) this.h, (byte) 4));
                 break;
-            case 2:
-                ns6 ns6Var = iu6Var.x;
-                iu6Var.w0 = false;
-                while (true) {
-                    ep2[] ep2VarArr2 = iu6Var.f.f;
-                    if (i < ep2VarArr2.length) {
-                        ep2VarArr2[i].B(0.0f);
-                        i++;
-                    } else if (ns6Var.getCurrentView() != (iu6Var.l0 == 15 ? iu6Var.J : iu6Var.H)) {
-                        ns6Var.showNext();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                cn.g3(new ut6(iu6Var, (byte) 4));
-                break;
-            case 4:
-                yj9 yj9Var2 = iu6Var.s;
-                yj9Var2.setAutoRepeat(true);
-                vj9 vj9Var2 = iu6Var.U;
-                vj9Var2.J(0, false, false);
-                vj9Var2.G(1);
-                yj9Var2.setAnimation(vj9Var2);
-                yj9Var2.d();
-                break;
-            case 5:
-                byte b3 = 2;
-                try {
-                    iu6Var.y0.fragmentView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(iu6Var.getContext());
-                String M0 = xo6.M0(2131742141, null);
-                ef efVar = alertDialog$Builder.a;
-                efVar.V = M0;
-                efVar.X = xo6.a0(null, null, 2131752477, xyb.j(new StringBuilder("+"), iu6Var.d, ao8.g()));
-                alertDialog$Builder.j(xo6.M0(2131747393, null), null);
-                efVar.setOnDismissListener(new eu6(iu6Var, b3));
-                alertDialog$Builder.o();
-                break;
-            case 6:
-                vj9 vj9Var3 = iu6Var.V;
-                vj9Var3.v0 = new ut6(iu6Var, (byte) 8);
-                yj9 yj9Var3 = iu6Var.s;
-                yj9Var3.setAutoRepeat(false);
-                vj9Var3.J(0, false, false);
-                yj9Var3.setAnimation(vj9Var3);
-                yj9Var3.d();
-                break;
-            case 7:
-                iu6Var.postDelayed(new ut6(iu6Var, (byte) 9), 150L);
-                break;
-            case 8:
-                cn.g3(new ut6(iu6Var, (byte) 10));
-                break;
-            case 9:
-                ro2 ro2Var2 = iu6Var.f;
-                ro2Var2.e = false;
-                ro2Var2.f[0].requestFocus();
-                while (true) {
-                    ep2[] ep2VarArr3 = ro2Var2.f;
-                    if (i >= ep2VarArr3.length) {
-                        break;
-                    } else {
-                        ep2VarArr3[i].B(0.0f);
-                        i++;
-                    }
-                }
             default:
-                yj9 yj9Var4 = iu6Var.s;
-                yj9Var4.setAutoRepeat(false);
-                yj9Var4.setAnimation(iu6Var.a);
+                epa epaVar = (epa) this.e;
+                ArrayList arrayList = (ArrayList) this.f;
+                TLMethod tLMethod = (TLMethod) this.g;
+                ArrayList arrayList2 = (ArrayList) this.b;
+                ArrayList arrayList3 = (ArrayList) this.d;
+                qoa qoaVar = (qoa) this.h;
+                boolean z2 = this.c;
+                if (tL_error != null && ol4.r(tL_error.text)) {
+                    int c = ol4.c(tL_error.text);
+                    if (arrayList == null) {
+                        if (qoaVar != null) {
+                            if (!((c < 0 || (zArr = qoaVar.s) == null || c >= zArr.length) ? qoaVar.r : zArr[c])) {
+                                if (c < 0) {
+                                    qoaVar.r = true;
+                                } else {
+                                    boolean[] zArr2 = qoaVar.s;
+                                    if (zArr2 == null) {
+                                        zArr2 = new boolean[qoaVar.x.size()];
+                                        qoaVar.s = zArr2;
+                                    }
+                                    zArr2[c] = true;
+                                }
+                                cn.g3(new ie5(epaVar, tLMethod, c, qoaVar, arrayList2, z2, (byte) 3));
+                                break;
+                            }
+                        }
+                    } else {
+                        ArrayList arrayList4 = new ArrayList(arrayList);
+                        if (c >= 0) {
+                            int i4 = 0;
+                            while (i4 < arrayList4.size()) {
+                                arrayList4.set(i4, c == i4 ? arrayList4.get(i4) : null);
+                                i4++;
+                            }
+                        }
+                        epaVar.getFileRefController().u(new Object[]{tLMethod, arrayList2, arrayList3, arrayList4, qoaVar, Boolean.valueOf(z2)}, arrayList4);
+                        break;
+                    }
+                }
+                cn.g3(new pna(epaVar, tL_error, tLObject, z2, arrayList2, arrayList3, tLMethod));
                 break;
         }
+    }
+
+    public /* synthetic */ ut6(ne7 ne7Var, String str, boolean z, TLRPC.User user, String str2, qs7 qs7Var, String str3) {
+        this.e = ne7Var;
+        this.b = str;
+        this.c = z;
+        this.f = user;
+        this.d = str2;
+        this.g = qs7Var;
+        this.h = str3;
+    }
+
+    public /* synthetic */ ut6(epa epaVar, ArrayList arrayList, TLMethod tLMethod, ArrayList arrayList2, ArrayList arrayList3, qoa qoaVar, boolean z) {
+        this.e = epaVar;
+        this.f = arrayList;
+        this.g = tLMethod;
+        this.b = arrayList2;
+        this.d = arrayList3;
+        this.h = qoaVar;
+        this.c = z;
     }
 }

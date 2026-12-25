@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public interface z41 {
-    void g(a51 a51Var, k41 k41Var, qu0 qu0Var, o82 o82Var);
+public final class z41 extends b51 {
+    public tj6 d;
 
-    void p(a51 a51Var, k41 k41Var, l41 l41Var, gy gyVar);
+    @Override // b51
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        tj6 tj6Var = this.d;
+        if (tj6Var != null) {
+            tj6Var.setTextColor(i);
+        }
+    }
 }

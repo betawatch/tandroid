@@ -1,90 +1,93 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
+import android.accounts.Account;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class t2b extends vb5 {
+    public final boolean F;
+    public final yl4 G;
+    public final Bundle H;
+    public final Integer I;
 
-    public /* synthetic */ t2b(FrameLayout frameLayout, double d, double d2, byte b) {
-        this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+    public t2b(Context context, Looper looper, yl4 yl4Var, Bundle bundle, bc5 bc5Var, cc5 cc5Var) {
+        super(44, yl4Var, bc5Var, cc5Var, context, looper);
+        this.F = true;
+        this.G = yl4Var;
+        this.H = bundle;
+        this.I = (Integer) yl4Var.h;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                u2b u2bVar = (u2b) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, xo6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = sq6.c(d2, d);
-                        u2bVar.O = c;
-                        if (c == null) {
-                            u2bVar.O = "";
-                        } else {
-                            u2bVar.O = "🌊 " + ((Object) u2bVar.O);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
-                            }
-                        }
-                        u2bVar.O = sb.toString();
-                        String b = sq6.b(address.getCountryCode());
-                        if (b != null && u24.g(b) != null) {
-                            u2bVar.O = b + " " + ((Object) u2bVar.O);
-                        }
-                    }
-                } catch (Exception unused) {
-                }
-                cn.g3(new t2b(u2bVar, d, d2, (byte) 1));
-                break;
-            case 1:
-                u2b u2bVar2 = (u2b) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                u2bVar2.L = d3;
-                u2bVar2.M = d4;
-                u2bVar2.K = false;
-                CharSequence charSequence = u2bVar2.O;
-                p5b p5bVar = u2bVar2.d;
-                CharSequence m = u24.m(charSequence, p5bVar.getPaint().getFontMetricsInt(), false, null, 0);
-                u2bVar2.O = m;
-                p5bVar.l(m, false);
-                break;
-            default:
-                ((h82) this.b).w0(this.c, this.d);
-                break;
+    public final void B(ksd ksdVar) {
+        try {
+            this.G.getClass();
+            Account account = new Account("<<default account>>", "com.google");
+            GoogleSignInAccount b = "<<default account>>".equals(account.name) ? rnb.a(this.h).b() : null;
+            Integer num = this.I;
+            rjf.h(num);
+            wud wudVar = new wud(2, account, num.intValue(), b);
+            cud cudVar = (cud) k();
+            hud hudVar = new hud(1, wudVar);
+            Parcel c = cudVar.c();
+            ptd.b(c, hudVar);
+            ptd.c(c, ksdVar);
+            cudVar.d(c, 12);
+        } catch (RemoteException e) {
+            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
+            try {
+                ksdVar.U(new nud(1, new tx2(8, null, null), null));
+            } catch (RemoteException unused) {
+                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
+            }
         }
+    }
+
+    @Override // dj0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
+        return queryLocalInterface instanceof cud ? (cud) queryLocalInterface : new cud(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
+    }
+
+    @Override // dj0
+    public final Bundle h() {
+        yl4 yl4Var = this.G;
+        boolean equals = this.h.getPackageName().equals((String) yl4Var.a);
+        Bundle bundle = this.H;
+        if (!equals) {
+            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) yl4Var.a);
+        }
+        return bundle;
+    }
+
+    @Override // dj0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // dj0
+    public final String l() {
+        return "com.google.android.gms.signin.internal.ISignInService";
+    }
+
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.signin.service.START";
+    }
+
+    @Override // dj0
+    public final boolean w() {
+        return this.F;
     }
 }

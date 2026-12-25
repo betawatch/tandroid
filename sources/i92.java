@@ -1,99 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.camera.CameraView;
+import java.lang.ref.WeakReference;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class i92 extends CameraView {
-    public final f10 a;
-    public boolean b;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout c;
+public final class i92 implements u35 {
+    public final WeakReference a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i92(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
-        super(context, z, z2);
-        this.c = chatAttachAlertPhotoLayout;
-        this.a = new f10((byte) 4);
+    public i92(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        a52 a52Var = chatAttachAlertPhotoLayout.d;
-        if (cn.n0) {
+    @Override // u35
+    public final void a(r35 r35Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            v35.a().c(this);
             return;
         }
-        if (this.b || (!chatAttachAlertPhotoLayout.s0 && chatAttachAlertPhotoLayout.q0)) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float translationY = (a52Var.d.getTranslationY() + a52Var.S1[1]) - getTranslationY();
-        pe1 pe1Var = a52Var.J4;
-        int min = (int) Math.min(translationY - (pe1Var != null ? pe1Var.d() + cn.M(8.0f) : 0.0f), getMeasuredHeight());
-        boolean z = chatAttachAlertPhotoLayout.s0;
-        if (z) {
-            rectF = cn.P;
-            rectF.set(rl4.z(1.0f, chatAttachAlertPhotoLayout.t0, 0.0f, chatAttachAlertPhotoLayout.P1), Math.max(chatAttachAlertPhotoLayout.M1, chatAttachAlertPhotoLayout.u0(this)), chatAttachAlertPhotoLayout.O1, Math.min(cn.V1(Math.min(min, chatAttachAlertPhotoLayout.N1), getMeasuredHeight(), chatAttachAlertPhotoLayout.t0), chatAttachAlertPhotoLayout.t0(this)));
-        } else if (!z && !chatAttachAlertPhotoLayout.q0) {
-            cn.P.set(0.0f, chatAttachAlertPhotoLayout.o0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-            return;
-        } else {
-            rectF = cn.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
-        }
-        canvas.save();
-        canvas.clipRect(rectF);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        w51.a(chatAttachAlertPhotoLayout.h0, this.a);
-        chatAttachAlertPhotoLayout.T.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewParent
-    public final void onDescendantInvalidated(View view, View view2) {
-        super.onDescendantInvalidated(view, view2);
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
-        if (chatAttachAlertPhotoLayout.q0 || chatAttachAlertPhotoLayout.s0) {
-            return;
-        }
-        chatAttachAlertPhotoLayout.T.invalidate();
-        j92 j92Var = chatAttachAlertPhotoLayout.i0;
-        if (j92Var != null) {
-            int i = j92Var.e;
-            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = j92Var.f;
-            if (i == chatAttachAlertPhotoLayout2.d.P4 && j92Var.l()) {
-                chatAttachAlertPhotoLayout2.o();
+        boolean z = ChatAttachAlertPhotoLayout.T1;
+        if (chatAttachAlertPhotoLayout.V != null) {
+            if (r35Var == chatAttachAlertPhotoLayout.r1 && chatAttachAlertPhotoLayout.s1 == null) {
+                return;
             }
+            chatAttachAlertPhotoLayout.s1 = r35Var;
+            cn.r(chatAttachAlertPhotoLayout.t1);
+            chatAttachAlertPhotoLayout.h0();
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        w51.h(this.c.h0);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.c.T.invalidate();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void showTexture(boolean z, boolean z2) {
-        super.showTexture(z, z2);
-        this.c.T.invalidate();
     }
 }

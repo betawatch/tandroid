@@ -1,47 +1,69 @@
 // default package
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class iqf {
-    public static long a;
-    public static Method b;
+    public static bqf a;
 
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, j38.K1);
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
         }
-        Trace.beginSection(str);
+        return i2;
     }
 
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return jmc.a();
+    public static dv8 b(yd8 yd8Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, yd8Var, false);
         }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (!(e instanceof InvocationTargetException)) {
-                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+        yd8Var.y((int) yd8Var.r(), StandardCharsets.UTF_8);
+        long r = yd8Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = yd8Var.y((int) yd8Var.r(), StandardCharsets.UTF_8);
+        }
+        if (z2 && (yd8Var.A() & 1) == 0) {
+            throw be8.a("framing bit expected to be set", null);
+        }
+        return new dv8(strArr, (byte) 29);
+    }
+
+    public static boolean c(int i, yd8 yd8Var, boolean z) {
+        if (yd8Var.a() < 7) {
+            if (z) {
                 return false;
             }
-            Throwable cause = e.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
+            throw be8.a("too short header: " + yd8Var.a(), null);
+        }
+        if (yd8Var.A() != i) {
+            if (z) {
+                return false;
             }
-            w5c.m(cause);
+            throw be8.a("expected header type " + Integer.toHexString(i), null);
+        }
+        if (yd8Var.A() == 118 && yd8Var.A() == 111 && yd8Var.A() == 114 && yd8Var.A() == 98 && yd8Var.A() == 105 && yd8Var.A() == 115) {
+            return true;
+        }
+        if (z) {
             return false;
         }
+        throw be8.a("expected characters 'vorbis'", null);
+    }
+
+    public static synchronized xof d(lnf lnfVar) {
+        xof xofVar;
+        synchronized (iqf.class) {
+            bqf bqfVar = a;
+            if (bqfVar == null) {
+                bqfVar = new bqf((byte) 0);
+                a = bqfVar;
+            }
+            xofVar = (xof) bqfVar.c(lnfVar);
+        }
+        return xofVar;
     }
 }

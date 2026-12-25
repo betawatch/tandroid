@@ -1,42 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class s3e {
-    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
-    public static final int[] b = {44100, 48000, 32000};
-    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
-    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
-    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
-    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
-    public static final int[] g = {8000, tf1.AUDIO_CONTENT_SAMPLING_RATE, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
+public final class s3e extends v3e {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ v3e r;
 
-    public static int a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return -1;
-        }
-        int i6 = b[i5];
-        if (i2 == 2) {
-            i6 /= 2;
-        } else if (i2 == 0) {
-            i6 /= 4;
-        }
-        int i7 = (i >>> 9) & 1;
-        if (i3 == 3) {
-            return yz6.z(i2 == 3 ? c[i4 - 1] : d[i4 - 1], 12, i6, i7) << 2;
-        }
-        int i8 = i2 == 3 ? i3 == 2 ? e[i4 - 1] : f[i4 - 1] : g[i4 - 1];
-        int i9 = j38.Z1;
-        if (i2 == 3) {
-            return yz6.z(i8, j38.Z1, i6, i7);
-        }
-        if (i3 == 1) {
-            i9 = 72;
-        }
-        return yz6.z(i9, i8, i6, i7);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s3e(v3e v3eVar, int i, int i2) {
+        super((byte) 1);
+        this.r = v3eVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override // i0e
+    public final int g() {
+        return this.r.h() + this.h + this.n;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        uxf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // i0e
+    public final int h() {
+        return this.r.h() + this.h;
+    }
+
+    @Override // i0e
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // v3e, java.util.List
+    /* renamed from: l */
+    public final v3e subList(int i, int i2) {
+        uxf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,52 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum ffc extends rhc {
+public enum ffc extends hgc {
     public ffc() {
-        super("RCDATAEndTagName", 12);
+        super("CommentStartDash", 45);
     }
 
-    public static void e(bfc bfcVar, on1 on1Var) {
-        bfcVar.h("</".concat(bfcVar.h.toString()));
-        on1Var.q();
-        bfcVar.c = rhc.c;
-    }
-
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.o()) {
-            String e = on1Var.e();
-            bfcVar.i.y(e);
-            bfcVar.h.append(e);
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        hdc hdcVar = rdcVar.n;
+        char d = mn1Var.d();
+        gfc gfcVar = hgc.n0;
+        if (d == 0) {
+            rdcVar.m(this);
+            hdcVar.e.append((char) 65533);
+            rdcVar.c = gfcVar;
             return;
         }
-        char d = on1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            if (bfcVar.n()) {
-                bfcVar.c = rhc.a0;
-                return;
-            } else {
-                e(bfcVar, on1Var);
-                return;
-            }
+        if (d == '-') {
+            rdcVar.c = hgc.m0;
+            return;
         }
-        if (d == '/') {
-            if (bfcVar.n()) {
-                bfcVar.c = rhc.i0;
-                return;
-            } else {
-                e(bfcVar, on1Var);
-                return;
-            }
-        }
-        if (d != '>') {
-            e(bfcVar, on1Var);
-        } else if (!bfcVar.n()) {
-            e(bfcVar, on1Var);
+        cec cecVar = hgc.a;
+        if (d == '>') {
+            rdcVar.m(this);
+            rdcVar.i();
+            rdcVar.c = cecVar;
+        } else if (d != 65535) {
+            hdcVar.e.append(d);
+            rdcVar.c = gfcVar;
         } else {
-            bfcVar.k();
-            bfcVar.c = rhc.a;
+            rdcVar.l(this);
+            rdcVar.i();
+            rdcVar.c = cecVar;
         }
     }
 }

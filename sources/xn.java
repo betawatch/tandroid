@@ -5,7 +5,7 @@ import android.text.Layout;
 import android.view.View;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class xn implements zn {
     public final WeakReference a;
@@ -14,7 +14,7 @@ public final class xn implements zn {
     public co d;
     public Rect e;
     public rn f;
-    public q24 h;
+    public o24 h;
     public boolean n;
     public float r;
     public float s;

@@ -1,47 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.SharedPreferences;
+import org.telegram.ui.Dictation.DictationAsr;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class np1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yx1 b;
-    public final /* synthetic */ qca c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ boolean[] b;
 
-    public /* synthetic */ np1(yx1 yx1Var, qca qcaVar, String str, byte b) {
+    public /* synthetic */ np1(boolean[] zArr, byte b) {
         this.a = b;
-        this.b = yx1Var;
-        this.c = qcaVar;
-        this.d = str;
+        this.b = zArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        qca qcaVar = this.c;
-        yx1 yx1Var = this.b;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                qcaVar.dismiss();
-                cn.g(str);
-                d61.b0(yx1Var).i(xo6.M0(2131745896, null)).j();
+                zArr[0] = true;
                 break;
             case 1:
-                yx1Var.getClass();
-                qcaVar.dismiss();
-                cn.g(str);
-                d61.b0(yx1Var).i(xo6.M0(2131742642, null)).j();
+                dt3[] dt3VarArr = DictationAsr.a;
+                zArr[0] = true;
                 break;
             case 2:
-                qcaVar.dismiss();
-                cn.g(str);
-                d61.b0(yx1Var).i(xo6.M0(2131752496, null)).j();
+                dt3[] dt3VarArr2 = DictationAsr.a;
+                zArr[0] = true;
+                break;
+            case 3:
+                zArr[0] = true;
+                break;
+            case 4:
+                zArr[0] = true;
+                break;
+            case 5:
+                zArr[0] = true;
+                break;
+            case 6:
+                zArr[0] = true;
+                break;
+            case 7:
+                zArr[0] = true;
+                break;
+            case 8:
+                if (!zArr[0]) {
+                    SharedPreferences g1 = cq7.g1();
+                    g1.edit().putInt("showchattagsinfo", g1.getInt("showchattagsinfo", 3) - 1).apply();
+                    zArr[0] = true;
+                    break;
+                }
                 break;
             default:
-                qcaVar.dismiss();
-                cn.g("@".concat(str));
-                d61.b0(yx1Var).i(xo6.M0(2131743111, null)).j();
+                zArr[0] = true;
                 break;
         }
     }

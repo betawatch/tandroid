@@ -1,38 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class rff {
-    public static final void a(dy6 dy6Var, String str) {
-        dy6Var.l(dy6Var.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
+    public static wu2 a(String str, String str2) {
+        uc0 uc0Var = new uc0(str, str2);
+        vu2 b = wu2.b(uc0.class);
+        b.e = true;
+        b.f = new uu2(uc0Var, (byte) 1);
+        return b.b();
     }
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            if (i != -1) {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                String str = i2 <= 0 ? "" : ".....";
-                String str2 = i3 >= charSequence.length() ? "" : ".....";
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length = charSequence.length();
-                if (i3 > length) {
-                    i3 = length;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
-            }
-            int length2 = charSequence.length() - 60;
-            if (length2 > 0) {
-                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
-            }
-        }
-        return charSequence;
+    public static wu2 b(String str, hr4 hr4Var) {
+        vu2 b = wu2.b(uc0.class);
+        b.e = true;
+        b.a(dl3.b(Context.class));
+        b.f = new v44(str, hr4Var, (byte) 19);
+        return b.b();
     }
 }

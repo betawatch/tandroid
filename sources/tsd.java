@@ -1,37 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class tsd {
-    public final byte a;
-    public final long b;
+public final class tsd implements bc5, cc5 {
+    public final /* synthetic */ usd a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tsd(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ tsd(usd usdVar) {
+        this.a = usdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // bc5
+    public final void onConnected(Bundle bundle) {
+        usd usdVar = this.a;
+        rjf.h(usdVar.L);
+        t2b t2bVar = usdVar.w;
+        rjf.h(t2bVar);
+        t2bVar.B(new ssd(usdVar));
+    }
+
+    @Override // cc5
+    public final void onConnectionFailed(tx2 tx2Var) {
+        usd usdVar = this.a;
+        ReentrantLock reentrantLock = usdVar.b;
+        reentrantLock.lock();
+        try {
+            if (usdVar.x && !tx2Var.b()) {
+                usdVar.g();
+                usdVar.a();
+            } else {
+                usdVar.h(tx2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
-        if (!(obj instanceof tsd)) {
-            return false;
-        }
-        tsd tsdVar = (tsd) obj;
-        return this.a == tsdVar.a && this.b == tsdVar.b;
     }
 
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return yz6.p(sb, this.b, "}");
+    @Override // bc5
+    public final void onConnectionSuspended(int i) {
     }
 }

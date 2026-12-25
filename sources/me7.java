@@ -1,14 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class me7 extends me0 {
-    @Override // me0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.T.getRealCount() > 1) {
-            super.onDraw(canvas);
-        }
+public final class me7 {
+    public final TLRPC.Document a;
+    public final Object b;
+
+    public me7(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
     }
 }

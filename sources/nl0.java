@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class nl0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -18,12 +18,12 @@ public final class nl0 implements Runnable {
         switch (b) {
             case 0:
                 hm0 hm0Var = wl0Var.p0;
-                mhe mheVar = hm0Var.c;
-                if (mheVar == null) {
-                    mheVar = new em0();
-                    hm0Var.c = mheVar;
+                gge ggeVar = hm0Var.c;
+                if (ggeVar == null) {
+                    ggeVar = new em0();
+                    hm0Var.c = ggeVar;
                 }
-                mheVar.b();
+                ggeVar.b();
                 break;
             default:
                 wl0Var.p0.u = false;

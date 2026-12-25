@@ -1,346 +1,321 @@
 // default package
 
 import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class ty6 {
-    public static boolean a = false;
-    public static int b = 1;
-    public static final char[] c = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class ty6 extends FrameLayout {
+    public boolean H;
+    public float I;
+    public float J;
+    public boolean K;
+    public float L;
+    public final ArrayList M;
+    public final Rect N;
+    public final int a;
+    public final ysc b;
+    public final ov3 c;
+    public final d17 d;
+    public final fr9 e;
+    public final Bitmap f;
+    public final int h;
+    public final boolean n;
+    public final FrameLayout r;
+    public final TextView s;
+    public final TextView w;
+    public final ad8 x;
+    public d5b y;
 
-    public static void a(nm0 nm0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (nm0Var.a() < 11) {
-                throw jx4.a();
-            }
-            int d = nm0Var.d(11);
-            sb.append(g(d / 45));
-            sb.append(g(d % 45));
-            i -= 2;
-        }
-        if (i == 1) {
-            if (nm0Var.a() < 6) {
-                throw jx4.a();
-            }
-            sb.append(g(nm0Var.d(6)));
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
-                        }
-                    }
-                    sb.setCharAt(length, (char) 29);
-                }
-            }
-        }
+    public ty6(Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, d17 d17Var) {
+        super(context);
+        es8 es8Var = (es8) this;
+        jo4 jo4Var = new jo4(es8Var, (byte) 16);
+        this.M = new ArrayList();
+        this.N = new Rect();
+        this.a = i;
+        this.n = context instanceof BubbleActivity;
+        ysc yscVar = new ysc();
+        this.b = yscVar;
+        yscVar.a = new jxe();
+        ov3 ov3Var = new ov3("MaskPaint", true);
+        this.c = ov3Var;
+        this.d = d17Var;
+        this.f = bitmap;
+        this.h = i2;
+        hd8 hd8Var = new hd8(getPaintingSize(), bitmap2, i2, null);
+        hd8Var.G = true;
+        fr9 fr9Var = new fr9(context, hd8Var, bitmap, null, null);
+        this.e = fr9Var;
+        fr9Var.setAlpha(0.0f);
+        fr9Var.setDelegate(new mo4(es8Var, (byte) 16));
+        fr9Var.setUndoStore(yscVar);
+        fr9Var.setQueue(ov3Var);
+        fr9Var.setVisibility(4);
+        fr9Var.setBrush(new r31());
+        fr9Var.setBrushSize(jo4Var.get());
+        fr9Var.setColor(-65536);
+        addView(fr9Var, eff.e(-1, -1, 51));
+        ad8 ad8Var = new ad8(context);
+        this.x = ad8Var;
+        ad8Var.b(0.05f, 1.0f);
+        ad8Var.setBrushWeight(jo4Var.get());
+        ad8Var.setRenderView(fr9Var);
+        ad8Var.setValueOverride(jo4Var);
+        ad8Var.setTranslationX(-cn.M(18.0f));
+        ad8Var.setAlpha(0.0f);
+        addView(ad8Var, eff.c(-1.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.r = frameLayout;
+        frameLayout.setAlpha(0.0f);
+        frameLayout.setVisibility(8);
+        addView(frameLayout, eff.e(-1, 44, 80));
+        TextView textView = new TextView(context);
+        this.s = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(cn.o());
+        textView.setBackground(d7c.d0(d7c.q1(0.15f, -1), 3, -1));
+        textView.setPadding(cn.M(28.0f), 0, cn.M(28.0f), 0);
+        textView.setText(uo6.M0(2131752532, null).toUpperCase());
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        TextView m = k09.m(frameLayout, textView, eff.d(-2, 44.0f, 3, -8.0f, 0.0f, 0.0f, 0.0f), context);
+        this.w = m;
+        yw2.t(m, 1, 15.0f);
+        int i3 = d7c.ig;
+        k3a d0 = d7c.d0(d7c.q1(0.15f, d7c.v0(null, i3, false)), 3, -1);
+        b8c K = f8c.K(0.15f, i3);
+        m.setBackground(d0);
+        f8c.j(m, d0, null, K, null);
+        m.setPadding(cn.M(28.0f), 0, cn.M(28.0f), 0);
+        m.setText(uo6.M0(2131745508, null).toUpperCase());
+        f8c.X(m, i3, null);
+        m.setGravity(17);
+        frameLayout.addView(m, eff.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:131:0x011b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x00b3  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(nm0 nm0Var, StringBuilder sb, int i, pn1 pn1Var, ArrayList arrayList) {
-        Charset forName;
-        boolean z;
-        byte b2;
-        if ((i << 3) > nm0Var.a()) {
-            throw jx4.a();
+    private d5b getPaintingSize() {
+        d5b d5bVar = this.y;
+        if (d5bVar != null) {
+            return d5bVar;
         }
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            bArr[i3] = (byte) nm0Var.d(8);
+        Bitmap bitmap = this.f;
+        d5b d5bVar2 = new d5b(bitmap.getWidth(), bitmap.getHeight());
+        d5bVar2.a = 1280.0f;
+        float floor = (float) Math.floor((1280.0f * r0) / r1);
+        d5bVar2.b = floor;
+        if (floor > 1280.0f) {
+            d5bVar2.b = 1280.0f;
+            d5bVar2.a = (float) Math.floor((1280.0f * r1) / r0);
         }
-        if (pn1Var == null) {
-            Charset charset = bxb.b;
-            boolean z2 = true;
-            if (i <= 2 || !(((b2 = bArr[0]) == -2 && bArr[1] == -1) || (b2 == -1 && bArr[1] == -2))) {
-                boolean z3 = charset != null;
-                boolean z4 = i > 3 && bArr[0] == -17 && bArr[1] == -69 && bArr[2] == -65;
-                int i4 = 0;
-                int i5 = 0;
-                int i6 = 0;
-                int i7 = 0;
-                int i8 = 0;
-                int i9 = 0;
-                int i10 = 0;
-                int i11 = 0;
-                int i12 = 0;
-                int i13 = 0;
-                int i14 = 0;
-                boolean z5 = z3;
-                boolean z6 = true;
-                while (i6 < i && (z2 || z5 || z6)) {
-                    Charset charset2 = charset;
-                    byte b3 = bArr[i6];
-                    boolean z7 = z2;
-                    int i15 = b3 & 255;
-                    if (z6) {
-                        if (i7 <= 0) {
-                            z = z6;
-                            if ((b3 & 128) != 0) {
-                                if ((b3 & 64) != 0) {
-                                    int i16 = i7 + 1;
-                                    if ((b3 & 32) == 0) {
-                                        i9++;
-                                    } else {
-                                        i16 = i7 + 2;
-                                        if ((b3 & 16) == 0) {
-                                            i10++;
-                                        } else {
-                                            i7 += 3;
-                                            if ((b3 & 8) == 0) {
-                                                i11++;
-                                            }
-                                        }
-                                    }
-                                    i7 = i16;
-                                }
-                            }
-                        } else if ((b3 & 128) != 0) {
-                            i7--;
-                            if (z7) {
-                                if (i15 > 127 && i15 < 160) {
-                                    z7 = false;
-                                } else if (i15 > 159 && (i15 < 192 || i15 == 215 || i15 == 247)) {
-                                    i12++;
-                                }
-                            }
-                            if (z5) {
-                                if (i8 > 0) {
-                                    if (i15 >= 64 && i15 != 127 && i15 <= 252) {
-                                        i8--;
-                                    }
-                                    z5 = false;
-                                } else {
-                                    if (i15 != 128 && i15 != 160 && i15 <= 239) {
-                                        if (i15 <= 160 || i15 >= 224) {
-                                            if (i15 > 127) {
-                                                i8++;
-                                                int i17 = i13 + 1;
-                                                if (i17 > i4) {
-                                                    i4 = i17;
-                                                    i13 = i4;
-                                                } else {
-                                                    i13 = i17;
-                                                }
-                                            } else {
-                                                i13 = 0;
-                                            }
-                                            i14 = 0;
-                                        } else {
-                                            i5++;
-                                            int i18 = i14 + 1;
-                                            if (i18 > i2) {
-                                                i2 = i18;
-                                                i14 = i2;
-                                            } else {
-                                                i14 = i18;
-                                            }
-                                            i13 = 0;
-                                        }
-                                    }
-                                    z5 = false;
-                                }
-                            }
-                            i6++;
-                            charset = charset2;
-                            z2 = z7;
-                        }
-                        z6 = false;
-                        if (z7) {
-                        }
-                        if (z5) {
-                        }
-                        i6++;
-                        charset = charset2;
-                        z2 = z7;
-                    } else {
-                        z = z6;
-                    }
-                    z6 = z;
-                    if (z7) {
-                    }
-                    if (z5) {
-                    }
-                    i6++;
-                    charset = charset2;
-                    z2 = z7;
-                }
-                Charset charset3 = charset;
-                boolean z8 = z2;
-                boolean z9 = z6;
-                boolean z10 = (!z9 || i7 <= 0) ? z9 : false;
-                boolean z11 = (!z5 || i8 <= 0) ? z5 : false;
-                if (!z10 || (!z4 && i9 + i10 + i11 <= 0)) {
-                    if (!z11 || (!bxb.d && i2 < 3 && i4 < 3)) {
-                        if (z8) {
-                            if (!z11) {
-                                forName = StandardCharsets.ISO_8859_1;
-                            } else if ((i2 != 2 || i5 != 2) && i12 * 10 < i) {
-                                forName = StandardCharsets.ISO_8859_1;
-                            }
-                        } else if (!z11) {
-                            forName = z10 ? StandardCharsets.UTF_8 : bxb.a;
-                        }
-                    }
-                    forName = charset3;
-                } else {
-                    forName = StandardCharsets.UTF_8;
-                }
-            } else {
-                forName = StandardCharsets.UTF_16;
+        this.y = d5bVar2;
+        return d5bVar2;
+    }
+
+    public final void a(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        fr9 fr9Var = this.e;
+        float translationX = ((x - fr9Var.getTranslationX()) - (getMeasuredWidth() / 2.0f)) / fr9Var.getScaleX();
+        float y = ((motionEvent.getY() - fr9Var.getTranslationY()) - (getMeasuredHeight() / 2.0f)) / fr9Var.getScaleY();
+        double d = translationX;
+        double radians = (float) Math.toRadians(-fr9Var.getRotation());
+        double d2 = y;
+        float measuredWidth = (fr9Var.getMeasuredWidth() / 2.0f) + ((float) ((Math.cos(radians) * d) - (Math.sin(radians) * d2)));
+        float measuredHeight = (fr9Var.getMeasuredHeight() / 2.0f) + ((float) k09.d(radians, d2, Math.sin(radians) * d));
+        MotionEvent obtain = MotionEvent.obtain(motionEvent);
+        obtain.setLocation(measuredWidth, measuredHeight);
+        fr9Var.e(obtain);
+        obtain.recycle();
+    }
+
+    public final void b(float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7;
+        float f8;
+        this.I = f2;
+        float f9 = 0.0f + f3;
+        this.J = f9;
+        fr9 fr9Var = this.e;
+        d17 d17Var = this.d;
+        if (d17Var != null) {
+            float f10 = d17Var.c * 1.0f;
+            int measuredWidth = fr9Var.getMeasuredWidth();
+            int measuredHeight = fr9Var.getMeasuredHeight();
+            if (measuredWidth == 0 || measuredHeight == 0) {
+                return;
             }
+            int i = d17Var.k;
+            if (i == 90 || i == 270) {
+                measuredHeight = measuredWidth;
+                measuredWidth = measuredHeight;
+            }
+            float max = Math.max(f5 / ((int) (d17Var.e * r5)), f6 / ((int) (d17Var.f * r6)));
+            f7 = f10 * max;
+            float C = bxb.C(d17Var.a, measuredWidth, f, max);
+            float f11 = d17Var.c;
+            f2 += C * f11;
+            f9 += d17Var.b * measuredHeight * f * max * f11;
+            f8 = d17Var.d + i + f4;
         } else {
-            forName = Charset.forName(pn1Var.name());
+            f7 = this.L * 1.0f;
+            f8 = f4;
         }
-        sb.append(new String(bArr, forName));
-        arrayList.add(bArr);
+        float f12 = f * f7;
+        float f13 = Float.isNaN(f12) ? 1.0f : f12;
+        fr9Var.setScaleX(f13);
+        fr9Var.setScaleY(f13);
+        fr9Var.setTranslationX(f2);
+        fr9Var.setTranslationY(f9);
+        fr9Var.setRotation(f8);
+        fr9Var.invalidate();
+        invalidate();
     }
 
-    public static void c(nm0 nm0Var, StringBuilder sb, int i) {
-        if (bxb.c == null) {
-            throw jx4.a();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        d17 d17Var;
+        if (view == this.e && (d17Var = this.d) != null) {
+            canvas.save();
+            r1 = this.n ? 0 : cn.m;
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + r1;
+            int measuredWidth = view.getMeasuredWidth();
+            int measuredHeight = view.getMeasuredHeight();
+            int i = d17Var.k;
+            if (i == 90 || i == 270) {
+                measuredHeight = measuredWidth;
+                measuredWidth = measuredHeight;
+            }
+            int scaleX = (int) ((view.getScaleX() * (measuredWidth * d17Var.e)) / d17Var.c);
+            int scaleY = (int) ((view.getScaleY() * (measuredHeight * d17Var.f)) / d17Var.c);
+            float ceil = ((float) Math.ceil((getMeasuredWidth() - scaleX) / 2.0f)) + this.I;
+            float additionalBottom = (((getAdditionalBottom() + ((getMeasuredHeight() - currentActionBarHeight) - cn.M(48.0f))) - scaleY) / 2.0f) + cn.M(8.0f) + r1 + this.J;
+            canvas.clipRect(Math.max(0.0f, ceil), Math.max(0.0f, additionalBottom), Math.min(ceil + scaleX, getMeasuredWidth()), Math.min(getMeasuredHeight(), additionalBottom + scaleY));
+            r1 = 1;
         }
-        if (i * 13 > nm0Var.a()) {
-            throw jx4.a();
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (r1 != 0) {
+            canvas.restore();
         }
-        byte[] bArr = new byte[i << 1];
-        int i2 = 0;
-        while (i > 0) {
-            int d = nm0Var.d(13);
-            int i3 = ((d / 96) << 8) | (d % 96);
-            int i4 = i3 + (i3 < 2560 ? 41377 : 42657);
-            bArr[i2] = (byte) ((i4 >> 8) & j38.d4);
-            bArr[i2 + 1] = (byte) (i4 & j38.d4);
-            i2 += 2;
-            i--;
-        }
-        sb.append(new String(bArr, bxb.c));
+        return drawChild;
     }
 
-    public static void d(nm0 nm0Var, StringBuilder sb, int i) {
-        if (bxb.b == null) {
-            throw jx4.a();
-        }
-        if (i * 13 > nm0Var.a()) {
-            throw jx4.a();
-        }
-        byte[] bArr = new byte[i << 1];
-        int i2 = 0;
-        while (i > 0) {
-            int d = nm0Var.d(13);
-            int i3 = ((d / j38.V2) << 8) | (d % j38.V2);
-            int i4 = i3 + (i3 < 7936 ? 33088 : 49472);
-            bArr[i2] = (byte) (i4 >> 8);
-            bArr[i2 + 1] = (byte) i4;
-            i2 += 2;
-            i--;
-        }
-        sb.append(new String(bArr, bxb.b));
+    public int getAdditionalBottom() {
+        return 0;
     }
 
-    public static void e(nm0 nm0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (nm0Var.a() < 10) {
-                throw jx4.a();
-            }
-            int d = nm0Var.d(10);
-            if (d >= 1000) {
-                throw jx4.a();
-            }
-            sb.append(g(d / 100));
-            sb.append(g((d / 10) % 10));
-            sb.append(g(d % 10));
-            i -= 3;
+    public int getAdditionalTop() {
+        return 0;
+    }
+
+    public Bitmap getBitmap() {
+        Bitmap c = this.e.c(false, false);
+        int i = this.h;
+        if (i == 0) {
+            return c;
         }
-        if (i == 2) {
-            if (nm0Var.a() < 7) {
-                throw jx4.a();
-            }
-            int d2 = nm0Var.d(7);
-            if (d2 >= 100) {
-                throw jx4.a();
-            }
-            sb.append(g(d2 / 10));
-            sb.append(g(d2 % 10));
+        int width = c.getWidth();
+        int height = c.getHeight();
+        if ((i / 90) % 2 != 0) {
+            width = c.getHeight();
+            height = c.getWidth();
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.translate(width / 2.0f, height / 2.0f);
+        canvas.rotate(-i);
+        RectF rectF = cn.P;
+        rectF.set((-c.getWidth()) / 2.0f, (-c.getHeight()) / 2.0f, c.getWidth() / 2.0f, c.getHeight() / 2.0f);
+        canvas.drawBitmap(c, (Rect) null, rectF, new Paint(3));
+        c.recycle();
+        return createBitmap;
+    }
+
+    public fr9 getRenderView() {
+        return this.e;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        if (!this.n) {
+            Typeface typeface = cn.a;
+        }
+        fr9 fr9Var = this.e;
+        int ceil = (int) Math.ceil((i5 - fr9Var.getMeasuredWidth()) / 2.0f);
+        int measuredHeight = (i6 - fr9Var.getMeasuredHeight()) / 2;
+        fr9Var.layout(ceil, measuredHeight, fr9Var.getMeasuredWidth() + ceil, fr9Var.getMeasuredHeight() + measuredHeight);
+        FrameLayout frameLayout = this.r;
+        frameLayout.layout(0, i6 - frameLayout.getMeasuredHeight(), frameLayout.getMeasuredWidth(), i6);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        this.K = true;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int i3 = cn.q.y;
+        Bitmap bitmap = this.f;
+        if (bitmap != null) {
+            f2 = bitmap.getWidth();
+            f = bitmap.getHeight();
+        } else {
+            f = size2;
+            f2 = size;
+        }
+        float f3 = size;
+        float floor = (float) Math.floor((f3 * f) / f2);
+        float f4 = i3;
+        if (floor > f4) {
+            f3 = (float) Math.floor((f2 * f4) / f);
+            floor = f4;
+        }
+        this.e.measure(View.MeasureSpec.makeMeasureSpec((int) f3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) floor, TLObject.FLAG_30));
+        this.L = 1.0f;
+        measureChild(this.x, i, i2);
+        measureChild(this.r, i, i2);
+        this.K = false;
+        if (Build.VERSION.SDK_INT >= 29) {
+            ArrayList arrayList = this.M;
+            arrayList.clear();
+            Rect rect = this.N;
+            arrayList.add(rect);
+            int measuredHeight = (int) (getMeasuredHeight() * 0.3f);
+            rect.set(0, (getMeasuredHeight() - measuredHeight) / 2, cn.M(20.0f), (getMeasuredHeight() + measuredHeight) / 2);
+            setSystemGestureExclusionRects(arrayList);
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.K) {
             return;
         }
-        if (i == 1) {
-            if (nm0Var.a() < 4) {
-                throw jx4.a();
-            }
-            int d3 = nm0Var.d(4);
-            if (d3 >= 10) {
-                throw jx4.a();
-            }
-            sb.append(g(d3));
-        }
+        super.requestLayout();
     }
 
-    public static synchronized int f(Context context) {
-        synchronized (ty6.class) {
-            zkf.i(context, "Context is null");
-            Log.d("ty6", "preferredRenderer: null");
-            if (a) {
-                return 0;
-            }
-            try {
-                zle a2 = euf.a(context);
-                try {
-                    b4e Z = a2.Z();
-                    zkf.h(Z);
-                    nje.a = Z;
-                    daf b0 = a2.b0();
-                    if (phe.a == null) {
-                        zkf.i(b0, "delegate must not be null");
-                        phe.a = b0;
-                    }
-                    a = true;
-                    try {
-                        Parcel Q = a2.Q(a2.R(), 9);
-                        int readInt = Q.readInt();
-                        Q.recycle();
-                        if (readInt == 2) {
-                            b = 2;
-                        }
-                        a78 a78Var = new a78(context);
-                        Parcel R = a2.R();
-                        j9e.c(R, a78Var);
-                        R.writeInt(0);
-                        a2.V(R, 10);
-                    } catch (RemoteException e) {
-                        Log.e("ty6", "Failed to retrieve renderer type or log initialization.", e);
-                    }
-                    int i = b;
-                    Log.d("ty6", "loadedRenderer: ".concat(i != 1 ? i != 2 ? "null" : "LATEST" : "LEGACY"));
-                    return 0;
-                } catch (RemoteException e2) {
-                    throw new su2(e2);
-                }
-            } catch (wc5 e3) {
-                return e3.a;
-            }
+    public void setEraser(boolean z) {
+        if (this.H == z) {
+            return;
         }
-    }
-
-    public static char g(int i) {
-        if (i < 45) {
-            return c[i];
-        }
-        throw jx4.a();
+        this.H = z;
+        this.e.setBrush(z ? new p31() : new r31());
     }
 }

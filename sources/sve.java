@@ -1,19 +1,128 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class sve implements y68 {
-    public static final sve a = new sve();
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)));
+/* loaded from: classes.dex */
+public abstract class sve {
+    public static final void b(sve sveVar, byte[] bArr, int i) {
+        try {
+            kkd kkdVar = new kkd(i, bArr);
+            sveVar.a(kkdVar);
+            ByteBuffer byteBuffer = (ByteBuffer) kkdVar.b;
+            if (byteBuffer.remaining() == 0) {
+                return;
+            }
+            throw new IllegalStateException("Did not write as much data as expected, " + byteBuffer.remaining() + " bytes remaining.");
+        } catch (IOException e) {
+            qac.h("Serializing to a byte array threw an IOException (should never happen).", e);
+        }
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public abstract void a(kkd kkdVar);
+
+    public final int c() {
+        int[] iArr;
+        y3f y3fVar = (y3f) this;
+        String str = y3fVar.x;
+        String str2 = y3fVar.r;
+        String str3 = y3fVar.n;
+        String str4 = y3fVar.h;
+        byte[] bArr = y3fVar.e;
+        long j = y3fVar.a;
+        int i = 0;
+        int s = j != 0 ? kkd.s(j) + kkd.t(1) : 0;
+        d4f[] d4fVarArr = y3fVar.d;
+        if (d4fVarArr != null && d4fVarArr.length > 0) {
+            int i2 = 0;
+            while (true) {
+                d4f[] d4fVarArr2 = y3fVar.d;
+                if (i2 >= d4fVarArr2.length) {
+                    break;
+                }
+                d4f d4fVar = d4fVarArr2[i2];
+                i2++;
+            }
         }
-        throw null;
+        byte[] bArr2 = obe.b;
+        if (!Arrays.equals(bArr, bArr2)) {
+            s += kkd.u(bArr.length) + bArr.length + kkd.t(4);
+        }
+        if (!Arrays.equals(y3fVar.f, bArr2)) {
+            byte[] bArr3 = y3fVar.f;
+            s += kkd.u(bArr3.length) + bArr3.length + kkd.t(6);
+        }
+        if (str4 != null && !str4.equals("")) {
+            s += kkd.n(8, str4);
+        }
+        int i3 = y3fVar.c;
+        if (i3 != 0) {
+            s += (i3 >= 0 ? kkd.u(i3) : 10) + kkd.t(11);
+        }
+        if (str3 != null && !str3.equals("")) {
+            s += kkd.n(13, str3);
+        }
+        if (str2 != null && !str2.equals("")) {
+            s += kkd.n(14, str2);
+        }
+        long j2 = y3fVar.s;
+        if (j2 != 180000) {
+            s += kkd.s((j2 << 1) ^ (j2 >> 63)) + kkd.t(15);
+        }
+        long j3 = y3fVar.b;
+        if (j3 != 0) {
+            s += kkd.s(j3) + kkd.t(17);
+        }
+        if (!Arrays.equals(y3fVar.w, bArr2)) {
+            byte[] bArr4 = y3fVar.w;
+            s += kkd.u(bArr4.length) + bArr4.length + kkd.t(18);
+        }
+        int[] iArr2 = y3fVar.y;
+        if (iArr2 != null && iArr2.length > 0) {
+            int i4 = 0;
+            while (true) {
+                iArr = y3fVar.y;
+                if (i >= iArr.length) {
+                    break;
+                }
+                int i5 = iArr[i];
+                i4 += i5 >= 0 ? kkd.u(i5) : 10;
+                i++;
+            }
+            s = s + i4 + (iArr.length << 1);
+        }
+        if (str != null && !str.equals("")) {
+            s += kkd.n(24, str);
+        }
+        return y3fVar.H ? kkd.t(25) + 1 + s : s;
+    }
+
+    public final sve d() {
+        sve sveVar = (sve) super.clone();
+        Object obj = qwe.a;
+        return sveVar;
+    }
+
+    public final String toString() {
+        String valueOf;
+        StringBuffer stringBuffer = new StringBuffer();
+        try {
+            ouf.a(null, this, new StringBuffer(), stringBuffer);
+            return stringBuffer.toString();
+        } catch (IllegalAccessException e) {
+            valueOf = String.valueOf(e.getMessage());
+            if (valueOf.length() == 0) {
+                return new String("Error printing proto: ");
+            }
+            return "Error printing proto: ".concat(valueOf);
+        } catch (InvocationTargetException e2) {
+            valueOf = String.valueOf(e2.getMessage());
+            if (valueOf.length() == 0) {
+                return new String("Error printing proto: ");
+            }
+            return "Error printing proto: ".concat(valueOf);
+        }
     }
 }

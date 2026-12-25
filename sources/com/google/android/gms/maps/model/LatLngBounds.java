@@ -5,19 +5,19 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class LatLngBounds extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<LatLngBounds> CREATOR = new hie(29);
+    public static final Parcelable.Creator<LatLngBounds> CREATOR = new yge(29);
     public final LatLng a;
     public final LatLng b;
 
     public LatLngBounds(LatLng latLng, LatLng latLng2) {
-        zkf.i(latLng, "southwest must not be null.");
-        zkf.i(latLng2, "northeast must not be null.");
+        rjf.i(latLng, "southwest must not be null.");
+        rjf.i(latLng2, "northeast must not be null.");
         double d = latLng2.a;
         double d2 = latLng.a;
-        zkf.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
+        rjf.c(d >= d2, "southern latitude exceeds northern latitude (%s > %s)", Double.valueOf(d2), Double.valueOf(d));
         this.a = latLng;
         this.b = latLng2;
     }
@@ -38,17 +38,17 @@ public final class LatLngBounds extends c4 implements ReflectedParcelable {
     }
 
     public final String toString() {
-        ct4 ct4Var = new ct4(this);
-        ct4Var.b(this.a, "southwest");
-        ct4Var.b(this.b, "northeast");
-        return ct4Var.toString();
+        at4 at4Var = new at4(this);
+        at4Var.b(this.a, "southwest");
+        at4Var.b(this.b, "northeast");
+        return at4Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.k(parcel, 2, this.a, i);
-        umf.k(parcel, 3, this.b, i);
-        umf.s(parcel, r);
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 2, this.a, i);
+        nlf.k(parcel, 3, this.b, i);
+        nlf.s(parcel, r);
     }
 }

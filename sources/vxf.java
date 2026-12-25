@@ -1,96 +1,42 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vxf implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final kvf e;
-    public ComponentName f;
-    public final /* synthetic */ w1g h;
+public final class vxf extends y5g {
+    private static final vxf zzb;
+    private int zzd;
+    private boolean zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private ozf zzi;
+    private int zzj;
+    private boolean zzk;
 
-    public vxf(w1g w1gVar, kvf kvfVar) {
-        this.h = w1gVar;
-        this.e = kvfVar;
+    static {
+        vxf vxfVar = new vxf();
+        zzb = vxfVar;
+        y5g.e(vxf.class, vxfVar);
     }
 
-    public final vx2 a(String str) {
-        try {
-            Intent a = uzd.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(y9e.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                w1g w1gVar = this.h;
-                qb5 qb5Var = w1gVar.d;
-                Context context = w1gVar.b;
-                kvf kvfVar = this.e;
-                boolean G = qb5Var.G(context, str, a, this, 4225);
-                this.c = G;
-                if (G) {
-                    w1gVar.c.sendMessageDelayed(w1gVar.c.obtainMessage(1, kvfVar), w1gVar.f);
-                    return vx2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    w1gVar.d.F(w1gVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new vx2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (jzd e) {
-            return e.a;
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        w1g w1gVar = this.h;
-        synchronized (w1gVar.a) {
-            w1gVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+        if (i2 == 2) {
+            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", zt7.n, "zzg", ntf.s, "zzh", f6g.n, "zzi", "zzj", mqf.s, "zzk"});
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        w1g w1gVar = this.h;
-        synchronized (w1gVar.a) {
-            w1gVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+        if (i2 == 3) {
+            return new vxf();
         }
+        if (i2 == 4) {
+            return new a0f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

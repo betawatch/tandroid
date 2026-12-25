@@ -1,116 +1,93 @@
 // default package
 
-import java.util.ArrayList;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class o86 implements v16 {
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ long c;
-    public static final /* synthetic */ long d;
-    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
-    private volatile /* synthetic */ int _isCompleting$volatile = 0;
-    private volatile /* synthetic */ Object _rootCause$volatile;
-    public final o28 a;
+public final class o86 extends su9 implements o15 {
+    public b28 b;
+    public ml2 c;
+    public byte d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ s86 f;
 
-    static {
-        Unsafe unsafe = ez.a;
-        c = unsafe.objectFieldOffset(o86.class.getDeclaredField("_isCompleting$volatile"));
-        d = unsafe.objectFieldOffset(o86.class.getDeclaredField("_rootCause$volatile"));
-        b = unsafe.objectFieldOffset(o86.class.getDeclaredField("_exceptionsHolder$volatile"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o86(v13 v13Var, s86 s86Var) {
+        super(2, v13Var);
+        this.f = s86Var;
     }
 
-    public o86(o28 o28Var, Throwable th) {
-        this.a = o28Var;
-        this._rootCause$volatile = th;
+    @Override // ki0
+    public final v13 create(Object obj, v13 v13Var) {
+        o86 o86Var = new o86(v13Var, this.f);
+        o86Var.e = obj;
+        return o86Var;
     }
 
-    public final void a(Throwable th) {
-        Throwable c2 = c();
-        if (c2 == null) {
-            ez.a.putObjectVolatile(this, d, th);
-            return;
-        }
-        if (th != c2) {
-            Unsafe unsafe = ez.a;
-            long j = b;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile == null) {
-                unsafe.putObjectVolatile(this, j, th);
-                return;
+    @Override // o15
+    public final Object invoke(Object obj, Object obj2) {
+        return ((o86) create((xpa) obj, (v13) obj2)).invokeSuspend(etc.a);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:9:0x005d  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:10:0x005f -> B:6:0x0071). Please report as a decompilation issue!!! */
+    @Override // ki0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        b28 b;
+        b28 b28Var;
+        cr6 cr6Var;
+        xpa xpaVar;
+        byte b2 = this.d;
+        r23 r23Var = r23.a;
+        if (b2 == 0) {
+            blf.b(obj);
+            xpa xpaVar2 = (xpa) this.e;
+            Object v = this.f.v();
+            if (v instanceof ml2) {
+                ol2 ol2Var = ((ml2) v).e;
+                this.d = (byte) 1;
+                xpaVar2.c(ol2Var, this);
+                return r23Var;
             }
-            if (!(objectVolatile instanceof Throwable)) {
-                if (objectVolatile instanceof ArrayList) {
-                    ((ArrayList) objectVolatile).add(th);
-                    return;
-                } else {
-                    ff5.j(objectVolatile, "State is ");
-                    return;
+            if ((v instanceof r16) && (b = ((r16) v).b()) != null) {
+                Object f = b.f();
+                f.getClass();
+                cr6 cr6Var2 = (cr6) f;
+                b28Var = b;
+                cr6Var = cr6Var2;
+                xpaVar = xpaVar2;
+                if (!cr6Var.equals(b28Var)) {
                 }
             }
-            if (th == objectVolatile) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(4);
-            arrayList.add(objectVolatile);
-            arrayList.add(th);
-            unsafe.putObjectVolatile(this, j, arrayList);
-        }
-    }
-
-    @Override // v16
-    public final o28 b() {
-        return this.a;
-    }
-
-    public final Throwable c() {
-        return (Throwable) ez.a.getObjectVolatile(this, d);
-    }
-
-    public final boolean d() {
-        return c() != null;
-    }
-
-    public final boolean e() {
-        return ez.a.getIntVolatile(this, c) != 0;
-    }
-
-    public final ArrayList f(Throwable th) {
-        ArrayList arrayList;
-        Unsafe unsafe = ez.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        if (objectVolatile == null) {
-            arrayList = new ArrayList(4);
-        } else if (objectVolatile instanceof Throwable) {
-            ArrayList arrayList2 = new ArrayList(4);
-            arrayList2.add(objectVolatile);
-            arrayList = arrayList2;
+        } else if (b2 == 1) {
+            blf.b(obj);
         } else {
-            if (!(objectVolatile instanceof ArrayList)) {
-                ff5.j(objectVolatile, "State is ");
+            if (b2 != 2) {
+                qac.g("call to 'resume' before 'invoke' with coroutine");
                 return null;
             }
-            arrayList = (ArrayList) objectVolatile;
+            cr6Var = this.c;
+            b28Var = this.b;
+            xpaVar = (xpa) this.e;
+            blf.b(obj);
+            cr6Var = cr6Var.g();
+            if (!cr6Var.equals(b28Var)) {
+                if (cr6Var instanceof ml2) {
+                    ml2 ml2Var = (ml2) cr6Var;
+                    ol2 ol2Var2 = ml2Var.e;
+                    this.e = xpaVar;
+                    this.b = b28Var;
+                    this.c = ml2Var;
+                    this.d = (byte) 2;
+                    xpaVar.c(ol2Var2, this);
+                    return r23Var;
+                }
+                cr6Var = cr6Var.g();
+                if (!cr6Var.equals(b28Var)) {
+                }
+            }
         }
-        Throwable c2 = c();
-        if (c2 != null) {
-            arrayList.add(0, c2);
-        }
-        if (th != null && !th.equals(c2)) {
-            arrayList.add(th);
-        }
-        unsafe.putObjectVolatile(this, j, e3e.e);
-        return arrayList;
-    }
-
-    @Override // v16
-    public final boolean isActive() {
-        return c() == null;
-    }
-
-    public final String toString() {
-        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ez.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
+        return etc.a;
     }
 }

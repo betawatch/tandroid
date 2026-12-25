@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class ue {
     public static void A(Notification.Action.Builder builder) {
@@ -45,7 +45,7 @@ public abstract class ue {
 
     public static void B(MediaFormat mediaFormat, List list) {
         for (int i = 0; i < list.size(); i++) {
-            mediaFormat.setByteBuffer(dg9.m(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
+            mediaFormat.setByteBuffer(bxb.i(i, "csd-"), ByteBuffer.wrap((byte[]) list.get(i)));
         }
     }
 
@@ -66,7 +66,7 @@ public abstract class ue {
         int i3;
         List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints();
         if (supportedPerformancePoints != null && !supportedPerformancePoints.isEmpty()) {
-            ay1.n();
+            yx1.n();
             MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(i, i2, (int) d);
             int i4 = 0;
             while (true) {
@@ -75,28 +75,28 @@ public abstract class ue {
                     i3 = 1;
                     break;
                 }
-                if (wo6.d(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
+                if (to6.d(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
                     i3 = 2;
                     break;
                 }
                 i4++;
             }
-            if (i3 == 1 && rhf.a == null) {
+            if (i3 == 1 && lgf.a == null) {
                 int i5 = Build.VERSION.SDK_INT;
                 if (i5 < 37) {
                     int e = e(true);
                     if (i5 < 35) {
-                        rhf.a = Boolean.valueOf(z);
+                        lgf.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     } else {
-                        rhf.a = Boolean.valueOf(z);
+                        lgf.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     }
                 }
                 z = false;
-                rhf.a = Boolean.valueOf(z);
+                lgf.a = Boolean.valueOf(z);
                 if (!z) {
                 }
             }
@@ -107,9 +107,9 @@ public abstract class ue {
 
     public static int b(Context context, String str) {
         if (str != null) {
-            return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new o48(context).a() ? 0 : -1;
+            return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new a48(context).a() ? 0 : -1;
         }
-        uod.j("permission must be non-null");
+        pod.j("permission must be non-null");
         return 0;
     }
 
@@ -124,37 +124,37 @@ public abstract class ue {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static MediaFormat d(ix4 ix4Var) {
+    public static MediaFormat d(gx4 gx4Var) {
         int i;
         MediaFormat mediaFormat = new MediaFormat();
-        s(mediaFormat, "bitrate", ix4Var.k);
-        s(mediaFormat, "max-bitrate", ix4Var.j);
-        int i2 = ix4Var.N;
+        s(mediaFormat, "bitrate", gx4Var.k);
+        s(mediaFormat, "max-bitrate", gx4Var.j);
+        int i2 = gx4Var.N;
         s(mediaFormat, "channel-count", i2);
-        int i3 = ix4Var.O;
+        int i3 = gx4Var.O;
         if (i3 == -1) {
-            i3 = ayc.v(i2);
+            i3 = swc.v(i2);
         }
         if (i3 != 0) {
             mediaFormat.setInteger("channel-mask", i3);
         }
-        r(mediaFormat, ix4Var.L);
-        String str = ix4Var.t;
+        r(mediaFormat, gx4Var.L);
+        String str = gx4Var.t;
         if (str != null) {
             mediaFormat.setString("mime", str);
         }
-        String str2 = ix4Var.l;
+        String str2 = gx4Var.l;
         if (str2 != null) {
             mediaFormat.setString("codecs-string", str2);
         }
-        float f = ix4Var.F;
+        float f = gx4Var.F;
         if (f != -1.0f) {
             mediaFormat.setFloat("frame-rate", f);
         }
-        s(mediaFormat, "width", ix4Var.A);
-        s(mediaFormat, "height", ix4Var.B);
-        B(mediaFormat, ix4Var.w);
-        int i4 = ix4Var.Q;
+        s(mediaFormat, "width", gx4Var.A);
+        s(mediaFormat, "height", gx4Var.B);
+        B(mediaFormat, gx4Var.w);
+        int i4 = gx4Var.Q;
         if (i4 != -1) {
             s(mediaFormat, "exo-pcm-encoding-int", i4);
             if (i4 == 0) {
@@ -175,22 +175,22 @@ public abstract class ue {
             }
             mediaFormat.setInteger("pcm-encoding", i);
         }
-        String str3 = ix4Var.d;
+        String str3 = gx4Var.d;
         if (str3 != null) {
             mediaFormat.setString("language", str3);
         }
-        s(mediaFormat, "max-input-size", ix4Var.u);
-        s(mediaFormat, "sample-rate", ix4Var.P);
-        s(mediaFormat, "caption-service-number", ix4Var.T);
-        mediaFormat.setInteger("rotation-degrees", ix4Var.G);
-        int i5 = ix4Var.e;
+        s(mediaFormat, "max-input-size", gx4Var.u);
+        s(mediaFormat, "sample-rate", gx4Var.P);
+        s(mediaFormat, "caption-service-number", gx4Var.T);
+        mediaFormat.setInteger("rotation-degrees", gx4Var.G);
+        int i5 = gx4Var.e;
         int i6 = 1;
         mediaFormat.setInteger("is-autoselect", (i5 & 4) != 0 ? 1 : 0);
         mediaFormat.setInteger("is-default", (i5 & 1) != 0 ? 1 : 0);
         mediaFormat.setInteger("is-forced-subtitle", (i5 & 2) != 0 ? 1 : 0);
-        mediaFormat.setInteger("encoder-delay", ix4Var.R);
-        mediaFormat.setInteger("encoder-padding", ix4Var.S);
-        float f2 = ix4Var.I;
+        mediaFormat.setInteger("encoder-delay", gx4Var.R);
+        mediaFormat.setInteger("encoder-padding", gx4Var.S);
+        float f2 = gx4Var.I;
         mediaFormat.setFloat("exo-pixel-width-height-ratio-float", f2);
         int i7 = TLObject.FLAG_30;
         if (f2 < 1.0f) {
@@ -203,7 +203,7 @@ public abstract class ue {
         }
         mediaFormat.setInteger("sar-width", i6);
         mediaFormat.setInteger("sar-height", i7);
-        String str4 = ix4Var.a;
+        String str4 = gx4Var.a;
         if (str4 != null) {
             try {
                 mediaFormat.setInteger("track-id", Integer.parseInt(str4));
@@ -217,17 +217,17 @@ public abstract class ue {
         MediaCodecInfo.VideoCapabilities videoCapabilities;
         List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
         try {
-            hx4 hx4Var = new hx4();
-            hx4Var.s = zt7.n("video/avc");
-            ix4 ix4Var = new ix4(hx4Var);
-            if (ix4Var.t != null) {
-                zq9 g = x07.g(ix4Var, z, false);
+            fx4 fx4Var = new fx4();
+            fx4Var.s = lt7.n("video/avc");
+            gx4 gx4Var = new gx4(fx4Var);
+            if (gx4Var.t != null) {
+                zp9 g = i07.g(gx4Var, z, false);
                 for (int i = 0; i < g.d; i++) {
-                    if (((o07) g.get(i)).d != null && (videoCapabilities = ((o07) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
-                        ay1.n();
+                    if (((zz6) g.get(i)).d != null && (videoCapabilities = ((zz6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
+                        yx1.n();
                         MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
                         for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
-                            if (wo6.d(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
+                            if (to6.d(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
                                 return 2;
                             }
                         }
@@ -235,7 +235,7 @@ public abstract class ue {
                     }
                 }
             }
-        } catch (u07 unused) {
+        } catch (f07 unused) {
         }
         return 0;
     }
@@ -254,20 +254,20 @@ public abstract class ue {
     public static ColorStateList g(Context context, int i) {
         ColorStateList colorStateList;
         ColorStateList colorStateList2;
-        iv9 iv9Var;
+        iu9 iu9Var;
         Resources resources = context.getResources();
         Resources.Theme theme = context.getTheme();
-        jv9 jv9Var = new jv9(resources, theme);
-        synchronized (kv9.c) {
-            SparseArray sparseArray = (SparseArray) kv9.b.get(jv9Var);
+        ju9 ju9Var = new ju9(resources, theme);
+        synchronized (ku9.c) {
+            SparseArray sparseArray = (SparseArray) ku9.b.get(ju9Var);
             colorStateList = null;
-            if (sparseArray != null && sparseArray.size() > 0 && (iv9Var = (iv9) sparseArray.get(i)) != null) {
-                if (iv9Var.b.equals(resources.getConfiguration())) {
-                    int i2 = iv9Var.c;
+            if (sparseArray != null && sparseArray.size() > 0 && (iu9Var = (iu9) sparseArray.get(i)) != null) {
+                if (iu9Var.b.equals(resources.getConfiguration())) {
+                    int i2 = iu9Var.c;
                     if (theme == null) {
                         if (i2 != 0) {
                         }
-                        colorStateList2 = iv9Var.a;
+                        colorStateList2 = iu9Var.a;
                     }
                 }
                 sparseArray.remove(i);
@@ -277,7 +277,7 @@ public abstract class ue {
         if (colorStateList2 != null) {
             return colorStateList2;
         }
-        ThreadLocal threadLocal = kv9.a;
+        ThreadLocal threadLocal = ku9.a;
         TypedValue typedValue = (TypedValue) threadLocal.get();
         if (typedValue == null) {
             typedValue = new TypedValue();
@@ -287,7 +287,7 @@ public abstract class ue {
         int i3 = typedValue.type;
         if (i3 < 28 || i3 > 31) {
             try {
-                colorStateList = nr2.a(resources, resources.getXml(i), theme);
+                colorStateList = lr2.a(resources, resources.getXml(i), theme);
             } catch (Exception e) {
                 Log.w("ResourcesCompat", "Failed to inflate ColorStateList, leaving it to the framework", e);
             }
@@ -295,17 +295,17 @@ public abstract class ue {
         if (colorStateList == null) {
             return resources.getColorStateList(i, theme);
         }
-        kv9.a(jv9Var, i, colorStateList, theme);
+        ku9.a(ju9Var, i, colorStateList, theme);
         return colorStateList;
     }
 
-    public static zq9 h(e20 e20Var) {
-        z06 p = b16.p();
-        fvc it = h20.h.keySet().iterator();
+    public static zp9 h(e20 e20Var) {
+        v06 p = x06.p();
+        wtc it = h20.h.keySet().iterator();
         while (it.hasNext()) {
             Integer num = (Integer) it.next();
             int intValue = num.intValue();
-            if (Build.VERSION.SDK_INT >= ayc.u(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), e20Var.b())) {
+            if (Build.VERSION.SDK_INT >= swc.u(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), e20Var.b())) {
                 p.c(num);
             }
         }
@@ -343,7 +343,7 @@ public abstract class ue {
 
     public static int l(int i, int i2, e20 e20Var) {
         for (int i3 = 10; i3 > 0; i3--) {
-            int v = ayc.v(i3);
+            int v = swc.v(i3);
             if (v != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(v).build(), e20Var.b())) {
                 return i3;
             }
@@ -366,7 +366,7 @@ public abstract class ue {
         PackageManager packageManager;
         ApplicationInfo applicationInfo;
         Bundle bundle;
-        if (qlf.a(context).getBoolean("proxy_notification_initialized", false)) {
+        if (ikf.a(context).getBoolean("proxy_notification_initialized", false)) {
             return;
         }
         try {
@@ -383,7 +383,7 @@ public abstract class ue {
             TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
             try {
                 if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
-                    SharedPreferences.Editor edit = qlf.a(context).edit();
+                    SharedPreferences.Editor edit = ikf.a(context).edit();
                     edit.putBoolean("proxy_notification_initialized", true);
                     edit.apply();
                     NotificationManager notificationManager = (NotificationManager) context.getSystemService(NotificationManager.class);
@@ -435,12 +435,12 @@ public abstract class ue {
         return mediaCodecInfo.isSoftwareOnly();
     }
 
-    public static void r(MediaFormat mediaFormat, tq2 tq2Var) {
-        if (tq2Var != null) {
-            s(mediaFormat, "color-transfer", tq2Var.c);
-            s(mediaFormat, "color-standard", tq2Var.a);
-            s(mediaFormat, "color-range", tq2Var.b);
-            byte[] bArr = tq2Var.d;
+    public static void r(MediaFormat mediaFormat, rq2 rq2Var) {
+        if (rq2Var != null) {
+            s(mediaFormat, "color-transfer", rq2Var.c);
+            s(mediaFormat, "color-standard", rq2Var.a);
+            s(mediaFormat, "color-range", rq2Var.b);
+            byte[] bArr = rq2Var.d;
             if (bArr != null) {
                 mediaFormat.setByteBuffer("hdr-static-info", ByteBuffer.wrap(bArr));
             }
@@ -455,16 +455,16 @@ public abstract class ue {
 
     public static String t(Context context) {
         String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-        if (gkf.b(context, str) == 0) {
+        if (yif.b(context, str) == 0) {
             return str;
         }
         if (Build.VERSION.SDK_INT >= 29) {
             str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-            if (gkf.b(context, str) == 0) {
+            if (yif.b(context, str) == 0) {
                 return str;
             }
         }
-        jr4.h(yz6.m("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
+        hr4.g(jz6.n("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
         return null;
     }
 
@@ -472,23 +472,23 @@ public abstract class ue {
         return Insets.of(i, i2, i3, i4);
     }
 
-    public static void v(View view, jj2 jj2Var) {
-        view.getViewTreeObserver().registerFrameCommitCallback(jj2Var);
+    public static void v(View view, hj2 hj2Var) {
+        view.getViewTreeObserver().registerFrameCommitCallback(hj2Var);
     }
 
     public static void w(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
         if ((i & 2) == 0) {
             if ((i & 4) == 0) {
-                wo6.j("One of either RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED is required");
+                to6.k("One of either RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED is required");
                 return;
             }
         } else if ((i & 4) != 0) {
-            wo6.j("Cannot specify both RECEIVER_EXPORTED and RECEIVER_NOT_EXPORTED");
+            to6.k("Cannot specify both RECEIVER_EXPORTED and RECEIVER_NOT_EXPORTED");
             return;
         }
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 33) {
-            f36.g(context, broadcastReceiver, intentFilter, i);
+            b36.g(context, broadcastReceiver, intentFilter, i);
             return;
         }
         if (i2 >= 26) {

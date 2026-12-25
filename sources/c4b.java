@@ -1,0 +1,186 @@
+// default package
+
+import android.content.Context;
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class c4b extends t7 {
+    public final b4b F0;
+    public boolean G0;
+    public p7 H0;
+    public boolean I0;
+    public boolean J0;
+
+    public c4b(Context context, b4b b4bVar, int i, int i2, boolean z, z6c z6cVar) {
+        super(context, null, i, i2, z, z6cVar);
+        this.I0 = true;
+        this.J0 = true;
+        this.F0 = b4bVar;
+        setDelegate(new z3b(b4bVar));
+    }
+
+    @Override // t7
+    public final void F() {
+        p7 p7Var = this.H0;
+        if (p7Var != null) {
+            p7Var.k(getSearchField());
+        }
+    }
+
+    @Override // t7
+    public final void G(boolean z) {
+        this.F0.a.V(z, true);
+    }
+
+    @Override // t7
+    public final t7 K(p7 p7Var) {
+        this.H0 = p7Var;
+        return this;
+    }
+
+    @Override // t7
+    public final t7 M() {
+        N();
+        return this;
+    }
+
+    @Override // t7
+    public final t7 N() {
+        this.G0 = true;
+        this.F0.a.setSearchItem(this);
+        return this;
+    }
+
+    @Override // t7
+    public final void P(CharSequence charSequence, boolean z) {
+        this.F0.a.setSearchFieldText(charSequence);
+    }
+
+    @Override // t7
+    public final boolean T(boolean z) {
+        v3b v3bVar = this.F0.a;
+        if (!v3bVar.Q) {
+            return v3bVar.V(z, true);
+        }
+        v3bVar.z(z);
+        return false;
+    }
+
+    public final void X() {
+        if (this.I0) {
+            return;
+        }
+        super.setVisibility(8);
+    }
+
+    public final void Y(boolean z, boolean z2) {
+        boolean z3 = this.I0;
+        b4b b4bVar = this.F0;
+        if (z3 == z) {
+            if (!z && !z2 && getVisibility() != 8) {
+                super.setVisibility(8);
+                b4bVar.f = true;
+                b4bVar.requestLayout();
+                return;
+            } else {
+                if (!z || getVisibility() == 0) {
+                    return;
+                }
+                super.setVisibility(0);
+                return;
+            }
+        }
+        this.I0 = z;
+        if (z) {
+            setEnabled(this.J0);
+            super.setVisibility(0);
+        } else {
+            this.J0 = isEnabled();
+            setEnabled(false);
+            if (!z2 || !isLaidOut() || !b4bVar.isLaidOut()) {
+                super.setVisibility(8);
+            }
+        }
+        if (!z2 || !b4bVar.a.O()) {
+            b4bVar.f = true;
+        }
+        b4bVar.requestLayout();
+    }
+
+    public b4b getParentMenu() {
+        return this.F0;
+    }
+
+    @Override // t7
+    public EditTextBoldCursor getSearchField() {
+        return this.F0.a.getSearchField();
+    }
+
+    public p7 getSearchListener() {
+        return this.H0;
+    }
+
+    @Override // t7
+    public e4b getSubMenuOverlay() {
+        return this.F0.a.getMenuOverlay();
+    }
+
+    @Override // t7
+    public kf7 getSubMenuOverlayHost() {
+        return this.F0.a;
+    }
+
+    @Override // t7
+    public final boolean j() {
+        b4b b4bVar = this.F0;
+        return !b4bVar.b || b4bVar.a.N();
+    }
+
+    @Override // t7
+    public final void o() {
+        this.F0.a.setSearchFieldText("");
+    }
+
+    @Override // t7
+    public void setSearchFieldCaption(CharSequence charSequence) {
+        this.F0.a.setSearchFieldCaption(charSequence);
+    }
+
+    @Override // t7
+    public void setSearchFieldHint(CharSequence charSequence) {
+        this.F0.a.setSearchFieldHint(charSequence);
+        setContentDescription(charSequence);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        b4b b4bVar = this.F0;
+        if (b4bVar == null || i == 4) {
+            super.setVisibility(i);
+            return;
+        }
+        boolean z = false;
+        boolean z2 = i == 0;
+        v3b v3bVar = b4bVar.a;
+        if (b4bVar.isLaidOut() && v3bVar.O() && (!b4bVar.b || (v3bVar.N() && v3bVar.getActionModeFactor() > 0.0f))) {
+            z = true;
+        }
+        Y(z2, z);
+    }
+
+    @Override // t7
+    public final boolean v() {
+        return this.G0;
+    }
+
+    @Override // t7
+    public final boolean w() {
+        return this.F0.a.Q;
+    }
+
+    @Override // t7
+    public final boolean x() {
+        return this.F0.a.Q;
+    }
+}

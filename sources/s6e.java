@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class s6e {
-    public static final pg4 a;
-    public static final pg4 b;
-    public static final pg4[] c;
+public final class s6e implements k68 {
+    public static final s6e a = new s6e();
 
     static {
-        pg4 pg4Var = new pg4("CLIENT_TELEMETRY", 1L);
-        a = pg4Var;
-        pg4 pg4Var2 = new pg4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = pg4Var2;
-        c = new pg4[]{pg4Var, pg4Var2};
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

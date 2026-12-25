@@ -1,13 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class iaf extends xrd {
-    public final /* synthetic */ p4f b;
+public final class iaf implements k68 {
+    public static final iaf a = new iaf();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iaf(p4f p4fVar) {
-        super((byte) 5, false);
-        this.b = p4fVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

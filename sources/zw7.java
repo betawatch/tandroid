@@ -1,13 +1,23 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zw7 implements vzb, Serializable {
-    @Override // vzb
-    public final Object get() {
-        return new ArrayList(2);
+public final class zw7 extends d73 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zw7(d73 d73Var) {
+        super((byte) 0);
+        d73Var.getClass();
+        ((LinkedHashMap) this.a).putAll((LinkedHashMap) d73Var.a);
+    }
+
+    @Override // d73
+    public final Object b(c73 c73Var) {
+        return ((LinkedHashMap) this.a).get(c73Var);
+    }
+
+    public zw7() {
+        this(b73.b);
     }
 }

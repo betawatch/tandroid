@@ -3,9 +3,9 @@
 import java.io.Serializable;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ja implements a25, Serializable {
+public final class ja implements y15, Serializable {
     public final AtomicReference a;
     public final boolean b = false;
     public final int c = 2;
@@ -22,10 +22,10 @@ public final class ja implements a25, Serializable {
             return false;
         }
         ja jaVar = (ja) obj;
-        return this.b == jaVar.b && this.c == jaVar.c && q46.a(this.a, jaVar.a) && AtomicReference.class.equals(AtomicReference.class);
+        return this.b == jaVar.b && this.c == jaVar.c && n46.a(this.a, jaVar.a) && AtomicReference.class.equals(AtomicReference.class);
     }
 
-    @Override // a25
+    @Override // y15
     public final int getArity() {
         return 2;
     }
@@ -35,7 +35,7 @@ public final class ja implements a25, Serializable {
     }
 
     public final String toString() {
-        iq9.a.getClass();
-        return jq9.a(this);
+        ip9.a.getClass();
+        return jp9.a(this);
     }
 }

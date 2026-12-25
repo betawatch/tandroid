@@ -13,11 +13,11 @@ import android.view.inputmethod.InputConnection;
 import android.widget.CheckedTextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class oq extends CheckedTextView implements zdc {
+public final class oq extends CheckedTextView implements pcc {
     public final pq a;
-    public final y35 b;
+    public final w35 b;
     public final qs c;
     public jr d;
 
@@ -31,38 +31,38 @@ public final class oq extends CheckedTextView implements zdc {
         super(context, attributeSet, R.attr.checkedTextViewStyle);
         int resourceId;
         int resourceId2;
-        xdc.a(context);
-        ubc.a(getContext(), this);
+        ncc.a(context);
+        lac.a(getContext(), this);
         qs qsVar = new qs(this);
         this.c = qsVar;
         qsVar.f(attributeSet, R.attr.checkedTextViewStyle);
         qsVar.b();
-        y35 y35Var = new y35(this);
-        this.b = y35Var;
-        y35Var.h(attributeSet, R.attr.checkedTextViewStyle);
+        w35 w35Var = new w35(this);
+        this.b = w35Var;
+        w35Var.h(attributeSet, R.attr.checkedTextViewStyle);
         this.a = new pq(this);
         Context context2 = getContext();
-        int[] iArr = qj9.l;
-        xh8 R = xh8.R(context2, attributeSet, iArr, R.attr.checkedTextViewStyle);
+        int[] iArr = qi9.l;
+        xg8 R = xg8.R(context2, attributeSet, iArr, R.attr.checkedTextViewStyle);
         TypedArray typedArray = (TypedArray) R.c;
-        m4d.k(this, getContext(), iArr, attributeSet, (TypedArray) R.c, R.attr.checkedTextViewStyle);
+        b3d.k(this, getContext(), iArr, attributeSet, (TypedArray) R.c, R.attr.checkedTextViewStyle);
         try {
             if (typedArray.hasValue(1) && (resourceId2 = typedArray.getResourceId(1, 0)) != 0) {
                 try {
-                    setCheckMarkDrawable(kfe.a(getContext(), resourceId2));
+                    setCheckMarkDrawable(fee.a(getContext(), resourceId2));
                 } catch (Resources.NotFoundException unused) {
                 }
                 if (typedArray.hasValue(2)) {
                     setCheckMarkTintList(R.D(2));
                 }
                 if (typedArray.hasValue(3)) {
-                    setCheckMarkTintMode(zx3.b(typedArray.getInt(3, -1), null));
+                    setCheckMarkTintMode(xx3.b(typedArray.getInt(3, -1), null));
                 }
                 R.X();
                 getEmojiTextViewHelper().a(attributeSet, R.attr.checkedTextViewStyle);
             }
             if (typedArray.hasValue(0) && (resourceId = typedArray.getResourceId(0, 0)) != 0) {
-                setCheckMarkDrawable(kfe.a(getContext(), resourceId));
+                setCheckMarkDrawable(fee.a(getContext(), resourceId));
             }
             if (typedArray.hasValue(2)) {
             }
@@ -93,9 +93,9 @@ public final class oq extends CheckedTextView implements zdc {
         if (qsVar != null) {
             qsVar.b();
         }
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.b();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.b();
         }
         pq pqVar = this.a;
         if (pqVar != null) {
@@ -105,21 +105,21 @@ public final class oq extends CheckedTextView implements zdc {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return qpf.d(super.getCustomSelectionActionModeCallback());
+        return kof.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            return y35Var.f();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            return w35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            return y35Var.g();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            return w35Var.g();
         }
         return null;
     }
@@ -151,7 +151,7 @@ public final class oq extends CheckedTextView implements zdc {
     @Override // android.widget.TextView, android.view.View
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        jfe.a(editorInfo, onCreateInputConnection, this);
+        bee.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -164,18 +164,18 @@ public final class oq extends CheckedTextView implements zdc {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.i();
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.j(i);
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.j(i);
         }
     }
 
@@ -213,7 +213,7 @@ public final class oq extends CheckedTextView implements zdc {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(qpf.e(callback, this));
+        super.setCustomSelectionActionModeCallback(kof.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -221,16 +221,16 @@ public final class oq extends CheckedTextView implements zdc {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.p(colorStateList);
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        y35 y35Var = this.b;
-        if (y35Var != null) {
-            y35Var.q(mode);
+        w35 w35Var = this.b;
+        if (w35Var != null) {
+            w35Var.q(mode);
         }
     }
 
@@ -252,14 +252,14 @@ public final class oq extends CheckedTextView implements zdc {
         }
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         qs qsVar = this.c;
         qsVar.l(colorStateList);
         qsVar.b();
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         qs qsVar = this.c;
         qsVar.m(mode);
@@ -277,6 +277,6 @@ public final class oq extends CheckedTextView implements zdc {
 
     @Override // android.widget.CheckedTextView
     public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(kfe.a(getContext(), i));
+        setCheckMarkDrawable(fee.a(getContext(), i));
     }
 }

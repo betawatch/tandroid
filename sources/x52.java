@@ -1,55 +1,45 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class x52 extends cjd {
-    public final /* synthetic */ byte x;
-    public final /* synthetic */ to9 y;
+public final /* synthetic */ class x52 implements kn9, c62 {
+    public final /* synthetic */ l62 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x52(i11 i11Var, Context context) {
-        super(context, 1);
-        this.x = (byte) 0;
-        this.y = i11Var;
+    public /* synthetic */ x52(l62 l62Var) {
+        this.a = l62Var;
     }
 
-    @Override // cjd
-    public final void a(int i, Object obj) {
-        byte b = this.x;
-        to9 to9Var = this.y;
-        switch (b) {
-            case 0:
-                oy2 oy2Var = ((y52) ((i11) to9Var).f).R;
-                if (oy2Var != null) {
-                    oy2Var.accept(obj);
-                    break;
-                }
-                break;
-            case 1:
-                ((bkd) to9Var).d.N0(this, obj, i);
-                break;
-            default:
-                ((ckd) to9Var).I.presentFragment(new hbc(obj, null, true));
-                break;
+    @Override // c62
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        l62 l62Var = this.a;
+        l62Var.d.V(true);
+        l62Var.b0.b(tL_userContact_old2, z, i, j);
+    }
+
+    @Override // kn9
+    public final boolean d(int i, View view) {
+        Object O;
+        l62 l62Var = this.a;
+        zn9 adapter = l62Var.O.getAdapter();
+        h62 h62Var = l62Var.U;
+        if (adapter == h62Var) {
+            O = h62Var.E(i);
+        } else {
+            f62 f62Var = l62Var.T;
+            O = f62Var.O(f62Var.S(i), f62Var.Q(i));
         }
-    }
-
-    @Override // cjd
-    public final boolean b(Object obj, int i) {
-        switch (this.x) {
-            case 1:
-                return ((bkd) this.y).d.O0(this, obj, i);
-            default:
-                return super.b(obj, i);
+        if (O == null) {
+            return false;
         }
+        l62Var.d0((k62) view, O);
+        return true;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x52(to9 to9Var, Context context, byte b) {
-        super(context, 5);
-        this.x = b;
-        this.y = to9Var;
+    @Override // c62
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
     }
 }

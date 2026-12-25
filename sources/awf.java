@@ -1,27 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum awf implements kae {
+public enum awf implements b9e {
     /* JADX INFO: Fake field, exist only in values array */
     EF0(0),
+    b(1),
     /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
+    EF23(2),
     /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+    EF31(3);
 
     public final byte a;
 
@@ -30,7 +18,7 @@ public enum awf implements kae {
         this.a = i;
     }
 
-    @Override // kae
+    @Override // b9e
     public final int zza() {
         return this.a;
     }

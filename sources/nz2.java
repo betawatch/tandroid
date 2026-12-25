@@ -1,98 +1,103 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.ContentValues;
+import android.net.Uri;
+import org.telegram.messenger.GcmPushListenerService;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.messenger.SmsReceiver;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nz2 implements RequestDelegate {
+public final /* synthetic */ class nz2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j03 b;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ nz2(j03 j03Var, byte b) {
-        this.a = b;
-        this.b = j03Var;
+    public /* synthetic */ nz2(omd omdVar, String str) {
+        this.a = (byte) 9;
+        this.b = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 1;
-        final j03 j03Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                cn.g3(new Runnable() { // from class: qz2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        j03 j03Var2 = j03Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    j03Var2.L = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    j03Var2.K = (byte) 2;
-                                } else {
-                                    j03Var2.K = (byte) 0;
-                                }
-                                j03Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    j03Var2.b0 = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    j03Var2.J = (byte) 2;
-                                } else {
-                                    j03Var2.J = (byte) 0;
-                                }
-                                j03Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
-                    }
-                });
-                break;
+                Uri parse = Uri.parse(this.b);
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
+                a.b.getContentResolver().update(parse, contentValues, null, null);
+                return;
             case 1:
-                if (tLObject != null) {
-                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
-                    if (tL_help_inviteText.message.length() != 0) {
-                        cn.g3(new jj2(j03Var, tL_help_inviteText, b2));
-                        break;
-                    }
+                si4.h(this.b).e(0L);
+                return;
+            case 2:
+                String str = this.b;
+                try {
+                    rk4.j().a.write(rk4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    rk4.j().a.flush();
+                    return;
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    return;
                 }
-                break;
-            default:
-                final byte b3 = 0;
-                cn.g3(new Runnable() { // from class: qz2
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        j03 j03Var2 = j03Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null) {
-                                    j03Var2.L = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
-                                    j03Var2.K = (byte) 2;
-                                } else {
-                                    j03Var2.K = (byte) 0;
-                                }
-                                j03Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                            default:
-                                if (tL_error2 == null) {
-                                    j03Var2.b0 = (TLRPC.GlobalPrivacySettings) tLObject2;
-                                    j03Var2.J = (byte) 2;
-                                } else {
-                                    j03Var2.J = (byte) 0;
-                                }
-                                j03Var2.getNotificationCenter().k(50, new Object[0]);
-                                break;
-                        }
+            case 3:
+                String str2 = this.b;
+                try {
+                    rk4.j().a.write(rk4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    rk4.j().a.flush();
+                    return;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    return;
+                }
+            case 4:
+                String str3 = this.b;
+                try {
+                    rk4.j().a.write(rk4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    rk4.j().a.flush();
+                    return;
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                    if (cn.H1(e3)) {
+                        LaunchActivity.E(1);
+                        return;
                     }
-                });
-                break;
+                    return;
+                }
+            case 5:
+                String str4 = this.b;
+                int i = GcmPushListenerService.n;
+                if (e41.a) {
+                    rk4.b("Refreshed FCM token: " + str4);
+                }
+                a.v();
+                PushListenerController.sendRegistrationToServer(2, str4);
+                return;
+            case 6:
+                String str5 = this.b;
+                qf5 qf5Var = kbf.b;
+                if (qf5Var == null || !str5.equals(qf5Var.d)) {
+                    return;
+                }
+                kbf.b.c("STORAGE_CANCELED");
+                kbf.b.e();
+                return;
+            case 7:
+                String str6 = this.b;
+                int i2 = SmsReceiver.a;
+                v28.e().k(v28.p4, str6);
+                return;
+            case 8:
+                cn.g(this.b);
+                return;
+            default:
+                throw null;
         }
+    }
+
+    public /* synthetic */ nz2(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

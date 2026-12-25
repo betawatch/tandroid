@@ -1,18 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class bc8 {
-    public final byte a;
-    public final byte b;
-    public final byte c;
-    public final byte d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bc8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xc8 b;
+    public final /* synthetic */ r6a c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bc8(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public /* synthetic */ bc8(xc8 xc8Var, r6a r6aVar, byte b) {
+        this.a = b;
+        this.b = xc8Var;
+        this.c = r6aVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r6a r6aVar = this.c;
+        xc8 xc8Var = this.b;
+        switch (b) {
+            case 0:
+                xc8Var.x0(r6aVar, true);
+                break;
+            default:
+                xc8Var.v0(r6aVar);
+                break;
+        }
     }
 }

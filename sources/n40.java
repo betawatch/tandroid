@@ -8,17 +8,17 @@ import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class n40 extends tp {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(djd djdVar) {
+    public n40(thd thdVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = djdVar;
+        this.c = thdVar;
     }
 
     @Override // tp
@@ -30,7 +30,7 @@ public final class n40 extends tp {
                 a aVar = (a) obj;
                 a50 a50Var = (a50) obj2;
                 a50Var.J2 = f;
-                p5b titleTextView = aVar.getTitleTextView();
+                q4b titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f2 = 1.0f - f;
                 titleTextView.setTranslationX(cn.M(-52.0f) * f2);
@@ -51,49 +51,49 @@ public final class n40 extends tp {
                 a50Var.b.invalidate();
                 break;
             case 1:
-                yx1.Yd = f;
-                yx1 yx1Var = (yx1) obj2;
-                ColorMatrix colorMatrix = yx1Var.n7;
+                wx1.Yd = f;
+                wx1 wx1Var = (wx1) obj2;
+                ColorMatrix colorMatrix = wx1Var.n7;
                 colorMatrix.setSaturation(f);
-                yx1Var.m7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                wx1Var.m7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 break;
             case 2:
-                t13 t13Var = (t13) obj2;
-                t13Var.l0 = f;
-                t13Var.invalidate();
+                r13 r13Var = (r13) obj2;
+                r13Var.l0 = f;
+                r13Var.invalidate();
                 break;
             case 3:
-                bp4 bp4Var = (bp4) obj2;
-                bp4Var.B0 = f;
-                int i = bp4Var.c0;
-                h8c h8cVar = bp4Var.a;
-                bp4Var.b0.setColor(or2.f(f, l8c.u0(i, h8cVar), l8c.u0(bp4Var.h0, h8cVar)));
-                ew ewVar = bp4Var.J;
+                ap4 ap4Var = (ap4) obj2;
+                ap4Var.B0 = f;
+                int i = ap4Var.c0;
+                z6c z6cVar = ap4Var.a;
+                ap4Var.b0.setColor(mr2.f(f, d7c.u0(i, z6cVar), d7c.u0(ap4Var.h0, z6cVar)));
+                ew ewVar = ap4Var.J;
                 ewVar.n1();
                 ewVar.invalidate();
-                ((bp4) obj).invalidate();
+                ((ap4) obj).invalidate();
                 break;
             case 4:
                 ((View) obj).setAlpha(f);
-                fp8 fp8Var = ((PhotoViewer) obj2).G1;
-                if (fp8Var != null) {
-                    fp8Var.setVideoThumbFlashAlpha(f);
+                fo8 fo8Var = ((PhotoViewer) obj2).G1;
+                if (fo8Var != null) {
+                    fo8Var.setVideoThumbFlashAlpha(f);
                     break;
                 }
                 break;
             case 5:
-                djd djdVar = (djd) obj2;
-                djdVar.H = f;
-                djdVar.invalidate();
+                thd thdVar = (thd) obj2;
+                thdVar.H = f;
+                thdVar.invalidate();
                 break;
             default:
-                urd urdVar = (urd) obj2;
-                urdVar.I = f;
-                trd trdVar = urdVar.P;
-                if (trdVar != null) {
-                    trdVar.b(f);
+                lqd lqdVar = (lqd) obj2;
+                lqdVar.I = f;
+                kqd kqdVar = lqdVar.P;
+                if (kqdVar != null) {
+                    kqdVar.b(f);
                 }
-                urdVar.invalidate();
+                lqdVar.invalidate();
                 break;
         }
     }
@@ -106,17 +106,17 @@ public final class n40 extends tp {
             case 0:
                 return Float.valueOf(((a50) obj2).J2);
             case 1:
-                return Float.valueOf(yx1.Yd);
+                return Float.valueOf(wx1.Yd);
             case 2:
-                return Float.valueOf(((t13) obj2).l0);
+                return Float.valueOf(((r13) obj2).l0);
             case 3:
-                return Float.valueOf(((bp4) obj2).B0);
+                return Float.valueOf(((ap4) obj2).B0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                return Float.valueOf(((djd) obj2).H);
+                return Float.valueOf(((thd) obj2).H);
             default:
-                return Float.valueOf(((urd) obj2).I);
+                return Float.valueOf(((lqd) obj2).I);
         }
     }
 
@@ -128,10 +128,10 @@ public final class n40 extends tp {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(urd urdVar) {
+    public n40(lqd lqdVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = urdVar;
+        this.c = lqdVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -142,10 +142,10 @@ public final class n40 extends tp {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n40(yx1 yx1Var) {
+    public n40(wx1 wx1Var) {
         super("", (byte) 0);
         this.b = (byte) 1;
-        this.c = yx1Var;
+        this.c = wx1Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class mj0 implements h07 {
+public abstract class mj0 implements sz6 {
     public final long a;
     public final long b;
     public long c;
@@ -16,11 +16,11 @@ public abstract class mj0 implements h07 {
     public final void a() {
         long j = this.c;
         if (j < this.a || j > this.b) {
-            ff5.o();
+            bf5.n();
         }
     }
 
-    @Override // h07
+    @Override // sz6
     public final boolean next() {
         long j = this.c + 1;
         this.c = j;

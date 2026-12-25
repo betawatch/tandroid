@@ -1,20 +1,19 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vce {
-    public static final vce a;
-    public static final /* synthetic */ vce[] b;
+public final class vce implements k68 {
+    public static final vce a = new vce();
 
     static {
-        vce vceVar = new vce("DEFAULT", 0);
-        a = vceVar;
-        b = new vce[]{vceVar, new vce("SIGNED", 1), new vce("FIXED", 2)};
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
-    public static vce[] values() {
-        return (vce[]) b.clone();
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

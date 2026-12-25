@@ -13,24 +13,24 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class bw extends View implements l6c, dy {
-    public final iv5 a;
+public final class bw extends View implements e5c, dy {
+    public final ev5 a;
     public final dz b;
     public ay c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public bw(Activity activity, iv5 iv5Var, dz dzVar) {
+    public bw(Activity activity, ev5 ev5Var, dz dzVar) {
         super(activity);
         this.e = cn.M(8.0f);
-        this.a = iv5Var;
+        this.a = ev5Var;
         this.b = dzVar;
     }
 
-    @Override // l6c
+    @Override // e5c
     public final void g(ArrayList arrayList) {
         ay ayVar = this.c;
         if (ayVar != null) {
@@ -44,7 +44,7 @@ public final class bw extends View implements l6c, dy {
         if (ayVar == null) {
             return -1;
         }
-        return j19.i(this.a, 18.0f, ayVar.m() + ayVar.s);
+        return k09.i(this.a, 18.0f, ayVar.m() + ayVar.s);
     }
 
     @Override // dy
@@ -53,7 +53,7 @@ public final class bw extends View implements l6c, dy {
         if (ayVar == null) {
             return -1;
         }
-        return j19.D(this.a, 18.0f, ayVar.n() + ayVar.s);
+        return k09.D(this.a, 18.0f, ayVar.n() + ayVar.s);
     }
 
     @Override // dy
@@ -62,11 +62,11 @@ public final class bw extends View implements l6c, dy {
         if (ayVar == null) {
             return -1;
         }
-        return j19.D(this.a, 18.0f, ayVar.o() + ayVar.s);
+        return k09.D(this.a, 18.0f, ayVar.o() + ayVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return j19.a(this);
+        return k09.a(this);
     }
 
     @Override // android.view.View
@@ -143,7 +143,7 @@ public final class bw extends View implements l6c, dy {
                 spannable = null;
                 metricAffectingSpanArr = null;
             }
-            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? xo6.a0(null, null, 2131754009, z) : xo6.D0().h0().format(this.f.published_date * 1000) : xo6.a0(null, null, 2131753993, xo6.D0().h0().format(this.f.published_date * 1000), z);
+            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? uo6.a0(null, null, 2131754009, z) : uo6.D0().h0().format(this.f.published_date * 1000) : uo6.a0(null, null, 2131753993, uo6.D0().h0().format(this.f.published_date * 1000), z);
             if (metricAffectingSpanArr != null) {
                 try {
                     if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {
@@ -154,7 +154,7 @@ public final class bw extends View implements l6c, dy {
                         }
                     }
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                 }
             }
             ay m = o.m(this.a, this, a0, null, i3 - cn.M(36.0f), this.e, this.f, this.b);

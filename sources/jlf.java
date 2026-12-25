@@ -1,28 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class jlf implements smf {
-    public smf[] a;
+public interface jlf {
+    boolean zza(Class cls);
 
-    @Override // smf
-    public final boolean zza(Class cls) {
-        for (smf smfVar : this.a) {
-            if (smfVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // smf
-    public final fpf zzb(Class cls) {
-        for (smf smfVar : this.a) {
-            if (smfVar.zza(cls)) {
-                return smfVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
-    }
+    wnf zzb(Class cls);
 }

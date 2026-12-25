@@ -1,18 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
 import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class i4d {
-    public static View.AccessibilityDelegate a(View view) {
-        return view.getAccessibilityDelegate();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class i4d extends ci6 {
+    public final /* synthetic */ bk2 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i4d(bk2 bk2Var, Context context) {
+        super(context);
+        this.r = bk2Var;
     }
 
-    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
-        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((cn.M(21.0f) + r6.getRight()) > ((n4d) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // ci6, ro9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, qo9 qo9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - cn.M(21.0f) < 0)) {
+            j += cn.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= cn.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(v28.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            qo9Var.b(-j, -k, max, this.j);
+        }
     }
 }

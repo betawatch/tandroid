@@ -1,90 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class hg7 extends ry3 {
-    public final byte H;
-    public tf7 I;
-    public uf7 J;
-    public final byte y;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class hg7 extends FrameLayout implements w6c {
+    public TLRPC.User a;
+    public tj6 b;
+    public nt4 c;
+    public boolean d;
+    public int e;
 
-    public hg7(Context context, boolean z) {
-        super(context, z);
-        if (1 == gg7.a(context.getResources().getConfiguration())) {
-            this.y = (byte) 21;
-            this.H = (byte) 22;
-        } else {
-            this.y = (byte) 22;
-            this.H = (byte) 21;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        tj6 tj6Var = this.b;
+        nt4 nt4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(cn.M(36.0f), TLObject.FLAG_30);
+        this.d = true;
+        boolean z = nt4Var.getVisibility() == 0;
+        tj6Var.setVisibility(8);
+        if (z) {
+            nt4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            nt4Var.getLayoutParams().width = getMeasuredWidth();
+            nt4Var.setVisibility(0);
+        }
+        tj6Var.setVisibility(0);
+        tj6Var.getLayoutParams().width = getMeasuredWidth() - cn.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        try {
+            int v0 = d7c.v0(null, d7c.C5, false);
+            if (v0 != this.e) {
+                this.e = v0;
+                d7c.G1(getBackground(), v0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 
-    @Override // ry3, android.view.View
-    public final boolean onHoverEvent(MotionEvent motionEvent) {
-        nf7 nf7Var;
-        int i;
-        int pointToPosition;
-        int i2;
-        if (this.I != null) {
-            ListAdapter adapter = getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
-                i = headerViewListAdapter.getHeadersCount();
-                nf7Var = (nf7) headerViewListAdapter.getWrappedAdapter();
-            } else {
-                nf7Var = (nf7) adapter;
-                i = 0;
-            }
-            uf7 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= nf7Var.getCount()) ? null : nf7Var.getItem(i2);
-            uf7 uf7Var = this.J;
-            if (uf7Var != item) {
-                qf7 qf7Var = nf7Var.a;
-                if (uf7Var != null) {
-                    this.I.i(qf7Var, uf7Var);
-                }
-                this.J = item;
-                if (item != null) {
-                    this.I.G(qf7Var, item);
-                }
-            }
-        }
-        return super.onHoverEvent(motionEvent);
-    }
-
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-        if (listMenuItemView != null) {
-            if (i == this.y) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            }
-            if (i == this.H) {
-                setSelection(-1);
-                ListAdapter adapter = getAdapter();
-                (adapter instanceof HeaderViewListAdapter ? (nf7) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (nf7) adapter).a.c(false);
-                return true;
-            }
-        }
-        return super.onKeyDown(i, keyEvent);
-    }
-
-    public void setHoverListener(tf7 tf7Var) {
-        this.I = tf7Var;
-    }
-
-    @Override // ry3, android.widget.AbsListView
-    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
-        super.setSelector(drawable);
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

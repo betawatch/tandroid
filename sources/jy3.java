@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface jy3 {
-    void J(int i, fd7 fd7Var);
+    public static final ntf u = new ntf(19);
 
-    void a(int i, fd7 fd7Var, Exception exc);
+    int D0(gx4 gx4Var);
 
-    void m(int i, fd7 fd7Var, o7g o7gVar);
+    void d();
 
-    void o(int i, fd7 fd7Var, int i2);
+    dy3 g(gy3 gy3Var, gx4 gx4Var);
 
-    void z(int i, fd7 fd7Var);
+    void g0(Looper looper, jw8 jw8Var);
+
+    iy3 h(gy3 gy3Var, gx4 gx4Var);
+
+    void release();
 }

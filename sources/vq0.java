@@ -1,39 +1,68 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vq0 implements kyc {
-    public final /* synthetic */ zq0 a;
-    public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
+public final /* synthetic */ class vq0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wx1 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TL_stories.PrepaidGiveaway e;
 
-    public /* synthetic */ vq0(zq0 zq0Var, TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway, long j, long j2, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        this.a = zq0Var;
-        this.b = tL_prepaidStarsGiveaway;
+    public /* synthetic */ vq0(long j, wx1 wx1Var) {
+        this.a = (byte) 7;
         this.c = j;
-        this.d = j2;
-        this.e = prepaidGiveaway;
+        this.b = wx1Var;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        zq0 zq0Var = this.a;
-        zq0Var.dismiss();
-        if (this.b == null) {
-            cn.h3(new a30(zq0Var, this.e, (byte) 16), 220L);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wx1 wx1Var = this.b;
+        long j = this.c;
+        switch (b) {
+            case 0:
+                b61.b0(wx1Var).I(R.raw.stars_topup, uo6.M0(2131744545, null), cn.W2(uo6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                break;
+            case 1:
+                wx1Var.getMessagesController().j3(0, j, true);
+                break;
+            case 2:
+                wx1Var.i6.put(j, 0);
+                ykc ykcVar = wx1Var.k2;
+                if (ykcVar != null) {
+                    ykcVar.setAllTopicsHidden(false);
+                }
+                if (j == wx1Var.w4) {
+                    wx1Var.H0.J(false);
+                    break;
+                }
+                break;
+            case 3:
+                wx1 wx1Var2 = this.b;
+                u51 v = b61.v(wx1Var2.getParentActivity(), wx1Var2, null, 1, this.c, 1, wx1Var2.getThemedColor(d7c.oj), wx1Var2.getThemedColor(d7c.qj), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                break;
+            case 4:
+                wx1Var.presentFragment(wx1.oa(j));
+                break;
+            case 5:
+                wx1Var.presentFragment(ProfileActivity.m3(j));
+                break;
+            case 6:
+                wx1Var.o9(j);
+                break;
+            default:
+                wx1Var.presentFragment(new ProfileActivity(jz6.j(j, "user_id"), null));
+                break;
         }
-        e T = LaunchActivity.T();
-        if (T != null) {
-            yx1 na = yx1.na(this.c);
-            na.whenFullyVisible(new wq0(na, this.d, (byte) 0));
-            T.presentFragment(na);
-        }
+    }
+
+    public /* synthetic */ vq0(wx1 wx1Var, long j, byte b) {
+        this.a = b;
+        this.b = wx1Var;
+        this.c = j;
     }
 }

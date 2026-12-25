@@ -3,16 +3,16 @@
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class tl {
     public final String a;
     public final String b;
     public final String c;
-    public final r59 d;
+    public final s49 d;
     public final ArrayList e;
 
-    public tl(String str, String str2, String str3, r59 r59Var, ArrayList arrayList) {
+    public tl(String str, String str2, String str3, s49 s49Var, ArrayList arrayList) {
         String str4 = Build.MANUFACTURER;
         str2.getClass();
         str3.getClass();
@@ -20,7 +20,7 @@ public final class tl {
         this.a = str;
         this.b = str2;
         this.c = str3;
-        this.d = r59Var;
+        this.d = s49Var;
         this.e = arrayList;
     }
 
@@ -32,15 +32,15 @@ public final class tl {
             return false;
         }
         tl tlVar = (tl) obj;
-        if (!this.a.equals(tlVar.a) || !q46.a(this.b, tlVar.b) || !q46.a(this.c, tlVar.c)) {
+        if (!this.a.equals(tlVar.a) || !n46.a(this.b, tlVar.b) || !n46.a(this.c, tlVar.c)) {
             return false;
         }
         String str = Build.MANUFACTURER;
-        return q46.a(str, str) && this.d.equals(tlVar.d) && this.e.equals(tlVar.e);
+        return n46.a(str, str) && this.d.equals(tlVar.d) && this.e.equals(tlVar.e);
     }
 
     public final int hashCode() {
-        return this.e.hashCode() + ((this.d.hashCode() + ax2.k(ax2.k(ax2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
+        return this.e.hashCode() + ((this.d.hashCode() + yw2.k(yw2.k(yw2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
     }
 
     public final String toString() {

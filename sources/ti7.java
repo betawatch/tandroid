@@ -1,45 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ti7 extends c8 {
-    public final /* synthetic */ byte e0;
+public final class ti7 extends q4b {
+    public final Paint R0;
+    public final /* synthetic */ z6c S0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ti7(Context context, int i, boolean z, boolean z2, h8c h8cVar, byte b) {
-        super(i, h8cVar, context, z, z2);
-        this.e0 = b;
-    }
-
-    @Override // c8
-    public final void m() {
-        switch (this.e0) {
-            case 0:
-                setBackground(null);
-                break;
-            default:
-                setBackground(null);
-                break;
-        }
+    public ti7(Context context, z6c z6cVar) {
+        super(context);
+        this.S0 = z6cVar;
+        this.R0 = new Paint(1);
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.e0) {
-            case 0:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
-            default:
-                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
+    public final void dispatchDraw(Canvas canvas) {
+        int u0 = d7c.u0(d7c.E5, this.S0);
+        Paint paint = this.R0;
+        paint.setColor(u0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - cn.M(8.0f), height, paint);
+        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + cn.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

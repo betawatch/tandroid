@@ -1,144 +1,171 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import androidx.mediarouter.app.OverlayListView;
 import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class o77 extends c4 {
-    public static final Parcelable.Creator<o77> CREATOR = new z8e(14);
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public n77 e;
-    public int f;
-    public ArrayList h;
-    public int n;
-    public long r;
-    public boolean s;
+public final class o77 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ w77 b;
 
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            if (!TextUtils.isEmpty(this.a)) {
-                jSONObject.put("id", this.a);
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("entity", this.b);
-            }
-            switch (this.c) {
-                case 1:
-                    jSONObject.put("queueType", "ALBUM");
-                    break;
-                case 2:
-                    jSONObject.put("queueType", "PLAYLIST");
-                    break;
-                case 3:
-                    jSONObject.put("queueType", "AUDIOBOOK");
-                    break;
-                case 4:
-                    jSONObject.put("queueType", "RADIO_STATION");
-                    break;
-                case 5:
-                    jSONObject.put("queueType", "PODCAST_SERIES");
-                    break;
-                case 6:
-                    jSONObject.put("queueType", "TV_SERIES");
-                    break;
-                case 7:
-                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
-                    break;
-                case 8:
-                    jSONObject.put("queueType", "LIVE_TV");
-                    break;
-                case 9:
-                    jSONObject.put("queueType", "MOVIE");
-                    break;
-            }
-            if (!TextUtils.isEmpty(this.d)) {
-                jSONObject.put("name", this.d);
-            }
-            n77 n77Var = this.e;
-            if (n77Var != null) {
-                jSONObject.put("containerMetadata", n77Var.b());
-            }
-            String b = uhf.b(Integer.valueOf(this.f));
-            if (b != null) {
-                jSONObject.put("repeatMode", b);
-            }
-            ArrayList arrayList = this.h;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.h;
-                int size = arrayList2.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList2.get(i);
-                    i++;
-                    jSONArray.put(((p77) obj).d());
-                }
-                jSONObject.put("items", jSONArray);
-            }
-            jSONObject.put("startIndex", this.n);
-            long j = this.r;
-            if (j != -1) {
-                Pattern pattern = vg1.a;
-                jSONObject.put("startTime", j / 1000.0d);
-            }
-            jSONObject.put("shuffle", this.s);
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
+    public o77(w77 w77Var, boolean z) {
+        this.b = w77Var;
+        this.a = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        int i;
+        HashMap hashMap;
+        HashMap hashMap2;
+        Bitmap bitmap;
+        w77 w77Var = this.b;
+        w77Var.N.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        if (w77Var.z0) {
+            w77Var.A0 = true;
+            return;
         }
-        if (!(obj instanceof o77)) {
-            return false;
+        e97 e97Var = w77Var.r;
+        int i2 = w77Var.U.getLayoutParams().height;
+        w77.o(-1, w77Var.U);
+        w77Var.u(w77Var.h());
+        View decorView = w77Var.getWindow().getDecorView();
+        decorView.measure(View.MeasureSpec.makeMeasureSpec(w77Var.getWindow().getAttributes().width, TLObject.FLAG_30), 0);
+        w77.o(i2, w77Var.U);
+        if (!(w77Var.O.getDrawable() instanceof BitmapDrawable) || (bitmap = ((BitmapDrawable) w77Var.O.getDrawable()).getBitmap()) == null) {
+            i = 0;
+        } else {
+            i = w77Var.k(bitmap.getWidth(), bitmap.getHeight());
+            w77Var.O.setScaleType(bitmap.getWidth() >= bitmap.getHeight() ? ImageView.ScaleType.FIT_XY : ImageView.ScaleType.FIT_CENTER);
         }
-        o77 o77Var = (o77) obj;
-        return TextUtils.equals(this.a, o77Var.a) && TextUtils.equals(this.b, o77Var.b) && this.c == o77Var.c && TextUtils.equals(this.d, o77Var.d) && tjf.a(this.e, o77Var.e) && this.f == o77Var.f && tjf.a(this.h, o77Var.h) && this.n == o77Var.n && this.r == o77Var.r && this.s == o77Var.s;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.l(parcel, 3, this.b);
-        int i2 = this.c;
-        umf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        umf.l(parcel, 5, this.d);
-        umf.k(parcel, 6, this.e, i);
-        int i3 = this.f;
-        umf.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        ArrayList arrayList = this.h;
-        umf.p(parcel, 8, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
-        int i4 = this.n;
-        umf.q(parcel, 9, 4);
-        parcel.writeInt(i4);
-        long j = this.r;
-        umf.q(parcel, 10, 8);
-        parcel.writeLong(j);
-        boolean z = this.s;
-        umf.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        umf.s(parcel, r);
+        int l = w77Var.l(w77Var.h());
+        int size = w77Var.a0.size();
+        int size2 = w77Var.n() ? DesugarCollections.unmodifiableList(e97Var.v).size() * w77Var.i0 : 0;
+        if (size > 0) {
+            size2 += w77Var.k0;
+        }
+        int min = Math.min(size2, w77Var.j0);
+        if (!w77Var.y0) {
+            min = 0;
+        }
+        int max = Math.max(i, min) + l;
+        Rect rect = new Rect();
+        decorView.getWindowVisibleDisplayFrame(rect);
+        int height = rect.height() - (w77Var.M.getMeasuredHeight() - w77Var.N.getMeasuredHeight());
+        if (i <= 0 || max > height) {
+            if (w77Var.U.getMeasuredHeight() + w77Var.Y.getLayoutParams().height >= w77Var.N.getMeasuredHeight()) {
+                w77Var.O.setVisibility(8);
+            }
+            max = min + l;
+            i = 0;
+        } else {
+            w77Var.O.setVisibility(0);
+            w77.o(i, w77Var.O);
+        }
+        if (!w77Var.h() || max > height) {
+            w77Var.V.setVisibility(8);
+        } else {
+            w77Var.V.setVisibility(0);
+        }
+        w77Var.u(w77Var.V.getVisibility() == 0);
+        int l2 = w77Var.l(w77Var.V.getVisibility() == 0);
+        int max2 = Math.max(i, min) + l2;
+        if (max2 > height) {
+            min -= max2 - height;
+        } else {
+            height = max2;
+        }
+        w77Var.U.clearAnimation();
+        w77Var.Y.clearAnimation();
+        w77Var.N.clearAnimation();
+        LinearLayout linearLayout = w77Var.U;
+        boolean z = this.a;
+        if (z) {
+            w77Var.f(l2, linearLayout);
+            w77Var.f(min, w77Var.Y);
+            w77Var.f(height, w77Var.N);
+        } else {
+            w77.o(l2, linearLayout);
+            w77.o(min, w77Var.Y);
+            w77.o(height, w77Var.N);
+        }
+        w77.o(rect.height(), w77Var.L);
+        List unmodifiableList = DesugarCollections.unmodifiableList(e97Var.v);
+        boolean isEmpty = unmodifiableList.isEmpty();
+        ArrayList arrayList = w77Var.a0;
+        if (isEmpty) {
+            arrayList.clear();
+            w77Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (new HashSet(arrayList).equals(new HashSet(unmodifiableList))) {
+            w77Var.Z.notifyDataSetChanged();
+            return;
+        }
+        if (z) {
+            OverlayListView overlayListView = w77Var.Y;
+            v77 v77Var = w77Var.Z;
+            hashMap = new HashMap();
+            int firstVisiblePosition = overlayListView.getFirstVisiblePosition();
+            for (int i3 = 0; i3 < overlayListView.getChildCount(); i3++) {
+                Object item = v77Var.getItem(firstVisiblePosition + i3);
+                View childAt = overlayListView.getChildAt(i3);
+                hashMap.put(item, new Rect(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()));
+            }
+        } else {
+            hashMap = null;
+        }
+        if (z) {
+            Context context = w77Var.s;
+            OverlayListView overlayListView2 = w77Var.Y;
+            v77 v77Var2 = w77Var.Z;
+            hashMap2 = new HashMap();
+            int firstVisiblePosition2 = overlayListView2.getFirstVisiblePosition();
+            for (int i4 = 0; i4 < overlayListView2.getChildCount(); i4++) {
+                Object item2 = v77Var2.getItem(firstVisiblePosition2 + i4);
+                View childAt2 = overlayListView2.getChildAt(i4);
+                Bitmap createBitmap = Bitmap.createBitmap(childAt2.getWidth(), childAt2.getHeight(), Bitmap.Config.ARGB_8888);
+                childAt2.draw(new Canvas(createBitmap));
+                hashMap2.put(item2, new BitmapDrawable(context.getResources(), createBitmap));
+            }
+        } else {
+            hashMap2 = null;
+        }
+        ArrayList arrayList2 = w77Var.a0;
+        HashSet hashSet = new HashSet(unmodifiableList);
+        hashSet.removeAll(arrayList2);
+        w77Var.b0 = hashSet;
+        HashSet hashSet2 = new HashSet(w77Var.a0);
+        hashSet2.removeAll(unmodifiableList);
+        w77Var.c0 = hashSet2;
+        w77Var.a0.addAll(0, w77Var.b0);
+        w77Var.a0.removeAll(w77Var.c0);
+        w77Var.Z.notifyDataSetChanged();
+        if (z && w77Var.y0) {
+            if (w77Var.c0.size() + w77Var.b0.size() > 0) {
+                w77Var.Y.setEnabled(false);
+                w77Var.Y.requestLayout();
+                w77Var.z0 = true;
+                w77Var.Y.getViewTreeObserver().addOnGlobalLayoutListener(new q77(w77Var, hashMap, hashMap2));
+                return;
+            }
+        }
+        w77Var.b0 = null;
+        w77Var.c0 = null;
     }
 }

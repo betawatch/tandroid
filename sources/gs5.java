@@ -1,55 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class gs5 extends ok9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
-
-    static {
-        String str = ayc.a;
-        d = "1";
-        e = "2";
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class gs5 {
+    public final TextPaint a;
+    public final float b;
+    public final HashMap c;
+    public final RectF d;
+    public final RectF e;
+    public final Paint f;
+    public final ArrayList g;
+    public final float h;
 
     public gs5() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // ok9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // ok9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(ok9.a, 0);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof gs5)) {
-            return false;
+        float f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = 1.0f;
+        this.c = new HashMap();
+        this.d = new RectF();
+        this.e = new RectF();
+        Paint paint = new Paint();
+        this.f = paint;
+        this.g = new ArrayList();
+        this.h = 1000.0f / cn.r;
+        textPaint.setTypeface(cn.o());
+        textPaint.setColor(-1);
+        int o = xwa.o();
+        if (o == 0) {
+            f = 0.25f;
+            this.b = 0.25f;
+        } else if (o != 1) {
+            f = 0.75f;
+            this.b = 0.75f;
+        } else {
+            f = 0.5f;
+            this.b = 0.5f;
         }
-        gs5 gs5Var = (gs5) obj;
-        return this.c == gs5Var.c && this.b == gs5Var.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public gs5(boolean z) {
-        this.b = true;
-        this.c = z;
+        textPaint.setTextSize(cn.M(f * 24.0f));
+        paint.setColor(-1);
     }
 }

@@ -1,30 +1,19 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class y1b extends x1b {
-    public final /* synthetic */ z1b K;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class y1b extends c4 {
+    public static final Parcelable.Creator<y1b> CREATOR = new jwd((byte) 22);
+    public ArrayList a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y1b(z1b z1bVar, Context context, int i) {
-        super(z1bVar.d, context, i, false);
-        this.K = z1bVar;
-    }
-
-    @Override // x1b, zo9
-    public final void f() {
-        super.f();
-        z1b z1bVar = this.K;
-        a2b a2bVar = z1bVar.d;
-        int i = z1bVar.a;
-        int[] iArr = a2b.i2;
-        w0b Q = a2bVar.Q(i);
-        if (Q != null) {
-            uza uzaVar = Q.r;
-            mpb mpbVar = this.s;
-            uzaVar.e(mpbVar != null && (mpbVar.k() || (a2bVar.f0() && this.s.g() > 0)), true);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.n(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

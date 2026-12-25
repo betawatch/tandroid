@@ -1,40 +1,110 @@
 // default package
 
-import android.os.Build;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class d4d implements View.OnApplyWindowInsetsListener {
-    public rqd a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ x78 c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class d4d extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o4d b;
 
-    public d4d(View view, x78 x78Var) {
-        this.b = view;
-        this.c = x78Var;
+    public /* synthetic */ d4d(o4d o4dVar, byte b) {
+        this.a = b;
+        this.b = o4dVar;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        rqd h = rqd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        x78 x78Var = this.c;
-        if (i < 30) {
-            e4d.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return x78Var.A1(view, h).g();
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        o4d o4dVar = this.b;
+        switch (b) {
+            case 0:
+                View[] viewArr = o4dVar.e;
+                View[] viewArr2 = o4dVar.e;
+                if (viewArr[1] != null) {
+                    o4dVar.G();
+                    o4dVar.h.put(o4dVar.f[1], viewArr2[1]);
+                    o4dVar.removeView(viewArr2[1]);
+                    o4dVar.F(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
+                }
+                o4dVar.W = null;
+                o4dVar.x(true);
+                e4d e4dVar = o4dVar.Q;
+                if (e4dVar != null) {
+                    e4dVar.w.invalidate();
+                    o4dVar.Q.w.n1();
+                    o4dVar.Q.invalidate();
+                }
+                o4dVar.u();
+                o4dVar.N.e();
+                break;
+            case 1:
+                o4dVar.x = null;
+                View[] viewArr3 = o4dVar.e;
+                if (viewArr3[1] != null) {
+                    if (!o4dVar.J) {
+                        o4dVar.G();
+                    }
+                    o4dVar.h.put(o4dVar.f[1], viewArr3[1]);
+                    o4dVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                o4dVar.y = false;
+                o4dVar.M = false;
+                e4d e4dVar2 = o4dVar.Q;
+                if (e4dVar2 != null) {
+                    e4dVar2.setEnabled(true);
+                }
+                o4dVar.x(false);
+                o4dVar.u();
+                o4dVar.N.e();
+                break;
+            case 2:
+                o4dVar.x = null;
+                View[] viewArr4 = o4dVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    o4dVar.removeView(view);
+                    viewArr4[1] = null;
+                }
+                o4dVar.y = false;
+                e4d e4dVar3 = o4dVar.Q;
+                if (e4dVar3 != null) {
+                    e4dVar3.setEnabled(true);
+                    e4d e4dVar4 = o4dVar.Q;
+                    e4dVar4.N = false;
+                    e4dVar4.a = 1.0f;
+                    e4dVar4.w.n1();
+                    o4dVar.Q.invalidate();
+                    break;
+                }
+                break;
+            default:
+                o4dVar.x = null;
+                View[] viewArr5 = o4dVar.e;
+                if (viewArr5[1] != null) {
+                    if (!o4dVar.J) {
+                        o4dVar.G();
+                    }
+                    o4dVar.h.put(o4dVar.f[1], viewArr5[1]);
+                    o4dVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
+                }
+                o4dVar.y = false;
+                o4dVar.M = false;
+                e4d e4dVar5 = o4dVar.Q;
+                if (e4dVar5 != null) {
+                    e4dVar5.setEnabled(true);
+                }
+                o4dVar.x(false);
+                o4dVar.u();
+                o4dVar.N.e();
+                break;
         }
-        this.a = h;
-        rqd A1 = x78Var.A1(view, h);
-        if (i >= 30) {
-            return A1.g();
-        }
-        WeakHashMap weakHashMap = m4d.a;
-        c4d.c(view);
-        return A1.g();
     }
 }

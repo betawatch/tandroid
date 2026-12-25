@@ -1,35 +1,17 @@
 // default package
 
-import java.util.concurrent.ThreadPoolExecutor;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class m44 extends n8f {
-    public final /* synthetic */ n8f a;
-    public final /* synthetic */ ThreadPoolExecutor b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class m44 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile m44 b;
+    public static Class c;
 
-    public m44(n8f n8fVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = n8fVar;
-        this.b = threadPoolExecutor;
-    }
-
-    @Override // n8f
-    public final void a(Throwable th) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.a(th);
-        } finally {
-            threadPoolExecutor.shutdown();
-        }
-    }
-
-    @Override // n8f
-    public final void b(qra qraVar) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.b(qraVar);
-        } finally {
-            threadPoolExecutor.shutdown();
-        }
+    @Override // android.text.Editable.Factory
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        return cls != null ? new v6b(cls, charSequence) : super.newEditable(charSequence);
     }
 }

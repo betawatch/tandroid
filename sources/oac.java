@@ -1,22 +1,13 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class oac {
+    public final Object[] a;
+    public final e23[] b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class oac extends AnimatorListenerAdapter {
-    public final /* synthetic */ hbc a;
-
-    public oac(hbc hbcVar) {
-        this.a = hbcVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        hbc hbcVar = this.a;
-        if (hbcVar.b1 == null) {
-            hbcVar.O0[0].setVisibility(4);
-        }
+    public oac(int i, i23 i23Var) {
+        this.a = new Object[i];
+        this.b = new e23[i];
     }
 }

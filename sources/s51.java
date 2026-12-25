@@ -1,46 +1,124 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.method.LinkMovementMethod;
-import android.widget.LinearLayout;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class s51 extends r41 {
-    public final yg0 a;
-    public final TextView b;
-    public final TextView c;
+public final class s51 extends o41 implements w6c {
+    public final z6c a;
+    public Runnable b;
+    public Runnable c;
+    public u51 d;
+    public final TextView e;
+    public boolean f;
+    public final Drawable h;
+    public final Drawable n;
 
-    public s51(Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        int i = l8c.qj;
-        getThemedColor(i);
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        addView(yg0Var, mgf.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, mgf.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine();
-        rl4.w(textView, i, h8cVar, 1, 14.0f);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setMaxLines(2);
-        n9c.X(textView2, i, h8cVar);
-        n9c.G(textView2, l8c.pj, h8cVar);
-        textView2.setMovementMethod(new LinkMovementMethod());
-        textView2.setTypeface(Typeface.SANS_SERIF);
-        textView2.setTextSize(1, 13.0f);
-        linearLayout.addView(textView2);
+    public s51(z6c z6cVar, Context context, boolean z, boolean z2) {
+        super(context);
+        float f;
+        this.a = z6cVar;
+        int i = d7c.pj;
+        int h = z6cVar != null ? z6cVar.h(i) : d7c.v0(null, i, false);
+        if (z) {
+            TextView textView = new TextView(context);
+            this.e = textView;
+            textView.setBackground(d7c.d0((h & 16777215) | 419430400, 7, -1));
+            this.h = textView.getBackground();
+            yw2.t(textView, 1, 14.0f);
+            k09.y(textView, i, z6cVar, null, 2131743334);
+            textView.setGravity(16);
+            float f2 = z2 ? 34.0f : 12.0f;
+            if (uo6.a0) {
+                f = 12.0f;
+            } else {
+                f = f2;
+                f2 = 12.0f;
+            }
+            cqf.a(textView, f, 8.0f, f2, 8.0f);
+            addView(textView, eff.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        }
+        if (z2) {
+            ImageView imageView = new ImageView(getContext());
+            imageView.setImageResource(R.drawable.chats_undo);
+            f8c.s(imageView, i, z6cVar, PorterDuff.Mode.MULTIPLY);
+            if (!z) {
+                imageView.setBackground(d7c.d0((h & 16777215) | 419430400, 1, -1));
+                this.n = imageView.getBackground();
+            }
+            cqf.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, eff.h(56.0f, 48.0f, 16));
+        }
+        setOnClickListener(new j1(this, (byte) 26));
     }
 
-    @Override // a51
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    @Override // t41
+    public final void c() {
+        this.d = null;
+        Runnable runnable = this.c;
+        if (runnable == null || this.f) {
+            return;
+        }
+        runnable.run();
+    }
+
+    @Override // t41
+    public final void d(u51 u51Var) {
+        this.d = u51Var;
+    }
+
+    public final void e(String str) {
+        TextView textView = this.e;
+        if (textView != null) {
+            textView.setText(str);
+        }
+    }
+
+    public final void f() {
+        if (this.d != null) {
+            this.f = true;
+            Runnable runnable = this.b;
+            if (runnable != null) {
+                runnable.run();
+            }
+            u51 u51Var = this.d;
+            if (u51Var != null) {
+                u51Var.b();
+            }
+        }
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        Drawable drawable;
+        try {
+            int i = d7c.pj;
+            z6c z6cVar = this.a;
+            int h = ((z6cVar != null ? z6cVar.h(i) : d7c.v0(null, i, false)) & 16777215) | 419430400;
+            TextView textView = this.e;
+            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
+                d7c.G1(drawable, h, true);
+            }
+            Drawable drawable2 = this.n;
+            if (drawable2 != null) {
+                d7c.G1(drawable2, h, true);
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public s51(z6c z6cVar, Context context, boolean z) {
+        this(z6cVar, context, z, !z);
     }
 }

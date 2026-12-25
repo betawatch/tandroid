@@ -1,41 +1,29 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iwc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UserInfoActivity b;
+public final class iwc extends mz4 {
+    public final n7 O;
+    public final /* synthetic */ jwc P;
 
-    public /* synthetic */ iwc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iwc(jwc jwcVar, Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        this.P = jwcVar;
+        n7 n7Var = this.r;
+        this.O = n7Var;
+        n7Var.setImeOptions(268435459);
+        n7Var.setHint(uo6.M0(2131742784, null));
+        n7Var.addTextChangedListener(new ms6(this, (byte) 25));
+        n7Var.setOnEditorActionListener(new irc(this, (byte) 1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                break;
-            case 1:
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.j3.O(true);
-                    break;
-                }
-                break;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                break;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                break;
-        }
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.P.A0(motionEvent, this.O);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

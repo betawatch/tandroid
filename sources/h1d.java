@@ -1,30 +1,29 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.view.Choreographer;
+import org.telegram.messenger.video.VideoPlayerRewinder;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class h1d implements DisplayManager.DisplayListener {
-    public final Choreographer a;
-    public final DisplayManager b;
-    public volatile long c = -9223372036854775807L;
-    public volatile long d = -9223372036854775807L;
+public final /* synthetic */ class h1d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerRewinder b;
 
-    public h1d(Choreographer choreographer, DisplayManager displayManager) {
-        this.a = choreographer;
-        this.b = displayManager;
+    public /* synthetic */ h1d(VideoPlayerRewinder videoPlayerRewinder, byte b) {
+        this.a = b;
+        this.b = videoPlayerRewinder;
     }
 
-    public abstract void a();
-
-    public abstract void b();
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayAdded(int i) {
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayRemoved(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerRewinder.lambda$updateRewindSpeed$0();
+                break;
+            default:
+                videoPlayerRewinder.lambda$cancelRewind$1();
+                break;
+        }
     }
 }

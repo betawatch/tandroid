@@ -1,11 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class aae {
-    public static final /* synthetic */ int a = 0;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        aae.class.getClassLoader();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class aae extends c4 {
+    public static final Parcelable.Creator<aae> CREATOR = new q7e((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public aae(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

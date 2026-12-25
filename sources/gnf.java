@@ -1,25 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class gnf {
-    public static void a(rw5 rw5Var) {
-        if (rw5Var != null) {
-            try {
-                qw5 qw5Var = (qw5) rw5Var;
-                Parcel obtain = Parcel.obtain();
-                try {
-                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                    obtain.writeInt(0);
-                    qw5Var.a.transact(3006, obtain, null, 1);
-                } finally {
-                    obtain.recycle();
-                }
-            } catch (RemoteException unused) {
-            }
+public final class gnf implements k68 {
+    public static final gnf a = new gnf();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

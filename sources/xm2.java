@@ -1,32 +1,29 @@
 // default package
 
-import android.content.Context;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class xm2 {
+    public static final xm2 a;
+    public static final /* synthetic */ xm2[] b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class xm2 extends j5d {
-    public wm2 A0;
+    /* JADX INFO: Fake field, exist only in values array */
+    xm2 EF0;
 
-    public xm2(Context context) {
-        super(context);
-        b(new vm2((pa9) this, (byte) 0));
+    static {
+        xm2 xm2Var = new xm2("NONE", 0);
+        xm2 xm2Var2 = new xm2("ALL_JSON_OBJECTS", 1);
+        xm2 xm2Var3 = new xm2("POLYMORPHIC", 2);
+        a = xm2Var3;
+        b = new xm2[]{xm2Var, xm2Var2, xm2Var3};
     }
 
-    public void setAdapter(wm2 wm2Var) {
-        this.A0 = wm2Var;
-        super.setAdapter((mb8) wm2Var);
-        if (wm2Var != null) {
-            x(wm2Var.j(), false);
-        }
+    public static xm2 valueOf(String str) {
+        return (xm2) Enum.valueOf(xm2.class, str);
     }
 
-    @Override // j5d
-    @Deprecated
-    public void setAdapter(mb8 mb8Var) {
-        if (mb8Var instanceof wm2) {
-            setAdapter((wm2) mb8Var);
-        } else {
-            qf8.d();
-        }
+    public static xm2[] values() {
+        return (xm2[]) b.clone();
     }
 }

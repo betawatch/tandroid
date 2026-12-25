@@ -1,63 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_resetAuthorization;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class psa {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class psa extends UndoView {
+    public final /* synthetic */ SessionsActivity n0;
 
-    static {
-        String str = ayc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public psa(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.n0 = sessionsActivity;
     }
 
-    public psa(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    @Override // org.telegram.ui.Components.UndoView
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
+            tLMethod_account_resetAuthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.n0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_resetAuthorization, new ao7(this, tL_authorization, (byte) 23));
         }
-        alf.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof psa)) {
-            return false;
-        }
-        psa psaVar = (psa) obj;
-        return this.a == psaVar.a && Objects.equals(this.b, psaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public psa(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+        super.d(i, z);
     }
 }

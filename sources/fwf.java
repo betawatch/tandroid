@@ -1,36 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class fwf extends h7g {
-    private static final fwf zzb;
-    private int zzd;
-    private int zze;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        fwf fwfVar = new fwf();
-        zzb = fwfVar;
-        h7g.e(fwf.class, fwfVar);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class fwf extends c4 {
+    public static final Parcelable.Creator<fwf> CREATOR = new grf((byte) 13);
+    public final PendingIntent a;
+
+    public fwf(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
     }
 
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new e9g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", bs5.h});
-        }
-        if (i2 == 3) {
-            return new fwf();
-        }
-        if (i2 == 4) {
-            return new j1f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.s(parcel, r);
     }
 }

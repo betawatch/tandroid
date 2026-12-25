@@ -1,157 +1,107 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k4b b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class g4b extends View {
+    public final ImageReceiver a;
+    public final le0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public /* synthetic */ g4b(k4b k4bVar, byte b) {
-        this.a = b;
-        this.b = k4bVar;
+    public g4b(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new le0((z6c) null);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        imageReceiver.p0(cn.M(28.0f));
+        paint.setStrokeWidth(cn.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        k4b k4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (k4bVar.a) {
-                    ConnectionsManager.native_setSimBindFrozen(k4bVar.currentAccount, false);
-                }
-                k4bVar.a = false;
-                k4bVar.c = null;
-                k4bVar.Q = -1;
-                k4bVar.d = -1;
-                synchronized (k4bVar) {
-                    k4bVar.e = 0L;
-                }
-                k4bVar.f.clear();
-                k4bVar.w = 0;
-                k4bVar.s = 0;
-                k4bVar.r = 0;
-                k4bVar.h = 0;
-                k4bVar.n = null;
-                k4bVar.b = false;
-                k4bVar.M = false;
-                k4bVar.V = false;
-                k4bVar.H = false;
-                k4bVar.y = false;
-                k4bVar.x = false;
-                k4bVar.K = 0L;
-                k4bVar.L = null;
-                k4bVar.U = null;
-                k4bVar.S = null;
-                k4bVar.T = 0;
-                if (k4bVar.W != null) {
-                    Utilities.d.a(k4bVar.W);
-                    k4bVar.W = null;
-                }
-                if (k4bVar.J != null) {
-                    Utilities.d.a(k4bVar.J);
-                    k4bVar.J = null;
-                }
-                m4b m4bVar = k4bVar.R;
-                m4bVar.i = null;
-                m4bVar.f = 0;
-                m4bVar.e = 0;
-                if (!m4bVar.g) {
-                    m4bVar.b();
-                }
-                yz6.h(k4bVar.z().edit().remove("simb_frozen").remove("simb_state").remove("simb_anchor").remove("simb_seq"), "simb_outbox", "simb_last_report", "simb_next_check_done", "simb_prompted").remove("simb_outcome").remove("simb_state_time").remove("simb_corr").apply();
-                cn.g3(new g4b(k4bVar, (byte) 4));
-                return;
-            case 1:
-                k4bVar.v("frozen by server");
-                k4bVar.F(true);
-                return;
-            case 2:
-                m4b m4bVar2 = k4bVar.R;
-                if (!m4bVar2.g) {
-                    if (m4bVar2.f()) {
-                        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = m4bVar2.i;
-                        if (inputsimbinddiagnosticevent != null) {
-                            m4bVar2.d(inputsimbinddiagnosticevent);
-                            m4bVar2.i = null;
-                        }
-                        m4bVar2.l();
-                    } else {
-                        m4bVar2.i = null;
-                        m4bVar2.e();
-                        if (!m4bVar2.b.isEmpty()) {
-                            m4bVar2.b();
-                        }
-                    }
-                }
-                if (k4bVar.getMessagesController().r4.C.f) {
-                    cn.g3(new hz6((byte) 28));
-                    if (k4bVar.x && k4bVar.c == null && !k4bVar.H) {
-                        k4bVar.u(null);
-                        return;
-                    } else {
-                        k4bVar.y();
-                        return;
-                    }
-                }
-                return;
-            case 3:
-                k4bVar.getMessagesController().Y0();
-                j38.f(k4bVar.currentAccount).k(j38.i3, new Object[0]);
-                return;
-            case 4:
-                j38.f(k4bVar.currentAccount).k(j38.h3, new Object[0]);
-                return;
-            case 5:
-                j38.f(k4bVar.currentAccount).k(j38.j3, new Object[0]);
-                return;
-            case 6:
-                k4bVar.W = null;
-                k4bVar.h("subscription_changed", null, null);
-                return;
-            case 7:
-                k4bVar.y();
-                return;
-            case 8:
-                if (k4bVar.a || k4bVar.b) {
-                    return;
-                }
-                k4bVar.b = true;
-                k4bVar.v("401 while unfrozen, reading the state");
-                k4bVar.u(new g4b(k4bVar, b2));
-                return;
-            case 9:
-                k4bVar.h("background", null, null);
-                return;
-            case 10:
-                k4bVar.u(null);
-                return;
-            case 11:
-                if (k4bVar.getUserConfig().o()) {
-                    if (k4bVar.r()) {
-                        k4bVar.d("push", true);
-                        return;
-                    } else {
-                        k4bVar.u(null);
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (k4bVar.U == null) {
-                    String format = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
-                    k4bVar.U = format;
-                    k4bVar.h("recovery", "verify_shown", format);
-                    k4bVar.D();
-                    return;
-                }
-                return;
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            invalidate();
+            return;
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f).setDuration(200L);
+        duration.setInterpolator(k93.f);
+        duration.addUpdateListener(new nfa(this, (byte) 14));
+        duration.addListener(new k49((Object) this, (byte) 27));
+        duration.start();
+        this.f = duration;
+    }
+
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.d == 1.0f;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int v0 = d7c.v0(null, d7c.g5, false);
+        Paint paint = this.c;
+        paint.setColor(v0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = cn.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (this.e) {
+            return;
+        }
+        float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+        float f2 = 2.0f * strokeWidth2;
+        float width = getWidth() - f2;
+        float height = getHeight() - f2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.h0(strokeWidth2, strokeWidth2, width, height);
+        imageReceiver.g(canvas);
+    }
+
+    public void setAvatar(TLObject tLObject) {
+        le0 le0Var = this.b;
+        le0Var.k(tLObject);
+        this.a.T(tLObject, le0Var, null);
+    }
+
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

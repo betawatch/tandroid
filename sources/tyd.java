@@ -1,58 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class tyd extends c4 {
-    public static final Parcelable.Creator<tyd> CREATOR = new sxd(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+public abstract class tyd implements z5e {
+    public transient swd a;
+    public transient e3 b;
 
-    public tyd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
+        }
+        vyd vydVar = (vyd) this;
+        e3 e3Var2 = new e3(vydVar, vydVar.c, (byte) 2);
+        this.b = e3Var2;
+        return e3Var2;
+    }
+
+    public final Set b() {
+        swd swdVar = this.a;
+        if (swdVar != null) {
+            return swdVar;
+        }
+        vyd vydVar = (vyd) this;
+        swd swdVar2 = new swd(vydVar, vydVar.c);
+        this.a = swdVar2;
+        return swdVar2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj instanceof tyd) {
-            tyd tydVar = (tyd) obj;
-            if (this.a == tydVar.a && this.b == tydVar.b && this.c == tydVar.c && this.d == tydVar.d) {
-                return true;
-            }
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof z5e) {
+            return a().equals(((tyd) ((z5e) obj)).a());
         }
         return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+        return ((cu2) ((e3) a()).d).hashCode();
     }
 
     public final String toString() {
-        StringBuilder p = ax2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        umf.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        umf.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        umf.s(parcel, r);
+        return ((cu2) ((e3) a()).d).toString();
     }
 }

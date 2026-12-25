@@ -1,37 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g62 implements l62 {
+public final /* synthetic */ class g62 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ h62 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ g62(TLRPC.User user, byte b) {
+    public /* synthetic */ g62(h62 h62Var, String str, int i, byte b) {
         this.a = b;
-        this.b = user;
+        this.b = h62Var;
+        this.c = str;
+        this.d = i;
     }
 
-    @Override // l62
-    public final String run() {
-        ao8 g;
-        StringBuilder sb;
-        String str;
-        byte b = this.a;
-        TLRPC.User user = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                g = ao8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
+                h62 h62Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                h62Var.getClass();
+                cn.g3(new g62(h62Var, str, i, (byte) 1));
                 break;
             default:
-                g = ao8.g();
-                sb = new StringBuilder("+");
-                str = user.phone;
+                h62 h62Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                h62Var2.getClass();
+                int i3 = yuc.w0;
+                Utilities.g.b(new f21(h62Var2, str2, new ArrayList(h03.r(i3).c0.values()), new ArrayList(h03.r(i3).i0), i3, i2));
                 break;
         }
-        return xyb.j(sb, str, g);
     }
 }

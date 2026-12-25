@@ -1,133 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class bhf {
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0077 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0076 A[RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        if (i >= charSequence.length()) {
-            return -1;
+    public static gt7 a(MappedByteBuffer mappedByteBuffer) {
+        long j;
+        ByteBuffer duplicate = mappedByteBuffer.duplicate();
+        duplicate.order(ByteOrder.BIG_ENDIAN);
+        duplicate.position(duplicate.position() + 4);
+        int i = duplicate.getShort() & 65535;
+        if (i > 100) {
+            fv3.e("Cannot read metadata.");
+            return null;
         }
-        if (charSequence.charAt(i) == '<') {
-            while (true) {
-                i++;
-                if (i >= charSequence.length() || (charAt = charSequence.charAt(i)) == '\n' || charAt == '<') {
-                    break;
-                }
-                if (charAt == '>') {
-                    return i + 1;
-                }
-                if (charAt == '\\') {
-                    int i2 = i + 1;
-                    if (ckf.a(i2, charSequence)) {
-                        i = i2;
-                    }
+        duplicate.position(duplicate.position() + 6);
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                j = -1;
+                break;
+            }
+            int i3 = duplicate.getInt();
+            duplicate.position(duplicate.position() + 4);
+            j = duplicate.getInt() & 4294967295L;
+            duplicate.position(duplicate.position() + 4);
+            if (1835365473 == i3) {
+                break;
+            }
+            i2++;
+        }
+        if (j != -1) {
+            duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
+            duplicate.position(duplicate.position() + 12);
+            long j2 = duplicate.getInt() & 4294967295L;
+            for (int i4 = 0; i4 < j2; i4++) {
+                int i5 = duplicate.getInt();
+                long j3 = duplicate.getInt() & 4294967295L;
+                duplicate.getInt();
+                if (1164798569 == i5 || 1701669481 == i5) {
+                    duplicate.position((int) (j3 + j));
+                    gt7 gt7Var = new gt7();
+                    duplicate.order(ByteOrder.LITTLE_ENDIAN);
+                    int position = duplicate.position() + duplicate.getInt(duplicate.position());
+                    gt7Var.b = duplicate;
+                    gt7Var.a = position;
+                    int i6 = position - duplicate.getInt(position);
+                    gt7Var.c = i6;
+                    gt7Var.d = gt7Var.b.getShort(i6);
+                    return gt7Var;
                 }
             }
-            return -1;
         }
-        int i3 = 0;
-        int i4 = i;
-        while (i4 < charSequence.length()) {
-            char charAt2 = charSequence.charAt(i4);
-            if (charAt2 == 0 || charAt2 == ' ') {
-                if (i4 != i) {
-                    return i4;
-                }
-                return -1;
-            }
-            if (charAt2 == '\\') {
-                int i5 = i4 + 1;
-                if (ckf.a(i5, charSequence)) {
-                    i4 = i5;
-                }
-            } else if (charAt2 == '(') {
-                i3++;
-                if (i3 > 32) {
-                    return -1;
-                }
-            } else if (charAt2 != ')') {
-                if (Character.isISOControl(charAt2)) {
-                    if (i4 != i) {
-                    }
-                }
-            } else {
-                if (i3 == 0) {
-                    return i4;
-                }
-                i3--;
-            }
-            i4++;
-        }
-        return charSequence.length();
-    }
-
-    public static int b(int i, CharSequence charSequence) {
-        while (i < charSequence.length()) {
-            switch (charSequence.charAt(i)) {
-                case j38.b1 /* 91 */:
-                    return -1;
-                case j38.c1 /* 92 */:
-                    int i2 = i + 1;
-                    if (!ckf.a(i2, charSequence)) {
-                        break;
-                    } else {
-                        i = i2;
-                        break;
-                    }
-                case j38.d1 /* 93 */:
-                    return i;
-            }
-            i++;
-        }
-        return charSequence.length();
-    }
-
-    public static int c(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return -1;
-        }
-        char charAt = charSequence.charAt(i);
-        char c = '\"';
-        if (charAt != '\"') {
-            c = '\'';
-            if (charAt != '\'') {
-                if (charAt != '(') {
-                    return -1;
-                }
-                c = ')';
-            }
-        }
-        int d = d(charSequence, i + 1, c);
-        if (d != -1 && d < charSequence.length() && charSequence.charAt(d) == c) {
-            return d + 1;
-        }
-        return -1;
-    }
-
-    public static int d(CharSequence charSequence, int i, char c) {
-        while (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (ckf.a(i2, charSequence)) {
-                    i = i2;
-                    i++;
-                }
-            }
-            if (charAt == c) {
-                return i;
-            }
-            if (c == ')' && charAt == '(') {
-                return -1;
-            }
-            i++;
-        }
-        return charSequence.length();
+        fv3.e("Cannot read metadata.");
+        return null;
     }
 }

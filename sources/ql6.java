@@ -1,54 +1,159 @@
 // default package
 
-import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ql6 extends na {
-    public final String c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+public final class ql6 extends bga {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ View e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ql6(int i, int i2, int i3, int i4, String str) {
-        super(i, false);
-        this.c = str;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public /* synthetic */ ql6(View view, byte b) {
+        this.d = b;
+        this.e = view;
     }
 
-    public static ql6 b(int i, String str) {
-        return new ql6(4, 0, i, 0, str);
+    @Override // bga
+    public final boolean a() {
+        return i() > 0;
     }
 
-    public static ql6 c(int i, int i2, String str) {
-        return new ql6(3, i, i2, 0, str);
+    @Override // bga
+    public final boolean b() {
+        return i() < h();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // bga
+    public final void c(boolean z) {
+        int i;
+        int max;
+        switch (this.d) {
+            case 0:
+                i = 5;
+                break;
+            default:
+                i = 1;
+                break;
         }
-        if (!(obj instanceof ql6)) {
-            return false;
+        if (z) {
+            i *= -1;
         }
-        ql6 ql6Var = (ql6) obj;
-        int i = ql6Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
+        int min = Math.min(h(), Math.max(0, i() + i));
+        switch (this.d) {
+            case 0:
+                dga dgaVar = ((sl6) this.e).h;
+                float f = min / 100.0f;
+                dgaVar.y.n(true, f);
+                dgaVar.setProgress(f);
+                break;
+            case 1:
+                if (((et8) this.e).s.j8 > 0 && (max = Math.max(0, Math.min(((et8) this.e).s.j8 - 1, min))) != ((et8) this.e).s.i8) {
+                    et8 et8Var = (et8) this.e;
+                    et8Var.r = et8Var.s.i8;
+                    ((et8) this.e).s.i8 = max;
+                    ((et8) this.e).s.O();
+                    ((et8) this.e).invalidate();
+                    int i2 = ((et8) this.e).s.i8;
+                    et8 et8Var2 = (et8) this.e;
+                    if (i2 != et8Var2.r) {
+                        et8Var2.s.y1(1);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ((m5b) this.e).setOption(min);
+                break;
         }
-        if (i2 == 3 && ql6Var.d != this.d) {
-            return false;
+    }
+
+    @Override // bga
+    public final CharSequence d() {
+        switch (this.d) {
+            case 1:
+                StringBuilder sb = new StringBuilder(uo6.M0(2131754730, "AccDescrVideoQuality"));
+                if (((et8) this.e).s.j8 > 0) {
+                    sb.append(", ");
+                    sb.append(((et8) this.e).s.i8 + 1);
+                    sb.append(" / ");
+                    sb.append(((et8) this.e).s.j8);
+                }
+                sb.append(", ");
+                sb.append(((et8) this.e).h);
+                sb.append(" – ");
+                sb.append(((et8) this.e).n);
+                return sb.toString();
+            case 2:
+                m5b m5bVar = (m5b) this.e;
+                int i = m5bVar.M;
+                String[] strArr = m5bVar.J;
+                if (i < strArr.length) {
+                    return strArr[i];
+                }
+                return null;
+            default:
+                return super.d();
         }
-        if (i2 == 5 && ql6Var.f != this.f) {
-            return false;
+    }
+
+    @Override // bga
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.d) {
+            case 0:
+                super.e(view, accessibilityNodeInfo);
+                accessibilityNodeInfo.setEnabled(true);
+                break;
+            default:
+                super.e(view, accessibilityNodeInfo);
+                break;
         }
-        if ((i2 == 3 || i2 == 4) && ql6Var.e != this.e) {
-            return false;
+    }
+
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return 100;
+            case 1:
+                return Math.max(0, ((et8) this.e).s.j8 - 1);
+            default:
+                return ((m5b) this.e).J.length - 1;
         }
-        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(ql6Var.c, this.c);
+    }
+
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return ml6.c();
+            case 1:
+                return ((et8) this.e).s.i8;
+            default:
+                return ((m5b) this.e).M;
+        }
+    }
+
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        switch (this.d) {
+            case 0:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                StringBuilder sb = new StringBuilder(uo6.M0(2131748507, null));
+                sb.append(", ");
+                int c = ml6.c();
+                if (c <= 0) {
+                    sb.append(uo6.M0(2131748515, null));
+                } else if (c >= 100) {
+                    sb.append(uo6.M0(2131748514, null));
+                } else {
+                    sb.append(uo6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
+                }
+                accessibilityEvent.setContentDescription(sb);
+                ((sl6) this.e).setContentDescription(sb);
+                break;
+            default:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                break;
+        }
     }
 }

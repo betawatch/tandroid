@@ -1,78 +1,70 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class rm6 extends LinearLayout {
-    public ojb a;
-    final Path b;
-    public final Paint c;
-    public long d;
-    public final io e;
-    public final /* synthetic */ um6 f;
+public final class rm6 extends FrameLayout {
+    public final om6 a;
+    public final yg0 b;
+    public final le0 c;
+    public final ImageView d;
+    public final pm6 e;
+    public tm6 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rm6(um6 um6Var, Context context) {
+    public rm6(Context context) {
         super(context);
-        this.f = um6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new io(this, 0L, 1000L, new LinearInterpolator());
+        slf.a(this);
+        om6 om6Var = new om6(this, context);
+        this.a = om6Var;
+        om6Var.setOrientation(0);
+        addView(om6Var, eff.d(-2, -2.0f, v28.D1, 0.0f, 0.0f, 6.0f, 0.0f));
+        this.c = new le0((z6c) null);
+        yg0 yg0Var = new yg0(context);
+        this.b = yg0Var;
+        yg0Var.setRoundRadius(cn.M(11.0f));
+        om6Var.addView(yg0Var, eff.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setVisibility(8);
+        om6Var.addView(imageView, eff.t(18, 18, 19, 0, 0, 3, 0));
+        pm6 pm6Var = new pm6(context);
+        this.e = pm6Var;
+        pm6Var.setLines(1);
+        pm6Var.setSingleLine();
+        pm6Var.setTextColor(-1);
+        pm6Var.setTextSize(1, 14.0f);
+        pm6Var.setTypeface(cn.o());
+        om6Var.addView(pm6Var, eff.t(-2, -2, 16, 0, 0, 7, 0));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, cn.M(13.0f), cn.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        um6 um6Var = this.f;
-        wm6 wm6Var = um6Var.f;
-        if (wm6Var != null) {
-            int b = ps5.b(wm6Var.a, wm6Var.b(), 3);
-            wm6 wm6Var2 = um6Var.f;
-            int b2 = ps5.b(wm6Var2.a, wm6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            wm6 wm6Var3 = um6Var.f;
-            long j2 = wm6Var3.b;
-            io ioVar = this.e;
-            if (j != j2) {
-                ioVar.f(true, wm6Var3.a());
-            }
-            float f = ioVar.f(false, um6Var.f.a());
-            this.d = um6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(j38.K1);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * f, 0.0f, getWidth(), getHeight(), paint);
+    public void set(tm6 tm6Var) {
+        this.f = tm6Var;
+        long j = tm6Var.b;
+        int i = yuc.w0;
+        yg0 yg0Var = this.b;
+        le0 le0Var = this.c;
+        if (j >= 0) {
+            TLRPC.User b2 = cq7.w1(i).b2(Long.valueOf(tm6Var.b));
+            le0Var.q(b2);
+            yg0Var.g(b2, le0Var);
         } else {
-            canvas2 = canvas;
+            TLRPC.Chat O0 = cq7.w1(i).O0(Long.valueOf(-tm6Var.b));
+            le0Var.p(O0);
+            yg0Var.g(O0, le0Var);
         }
-        ojb ojbVar = this.a;
-        if (ojbVar == null) {
-            ojbVar = new ojb(1, j38.Y3);
-            this.a = ojbVar;
+        int i2 = tm6Var.e;
+        ImageView imageView = this.d;
+        if (i2 > 0) {
+            imageView.setImageDrawable(new gh1(getContext(), tm6Var.e));
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
         }
-        ojbVar.f(0, 0, getWidth(), getHeight());
-        ojb ojbVar2 = this.a;
-        ojbVar2.h = 30.0f;
-        ojbVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
+        this.e.setText(im3.k(yuc.w0, tm6Var.b));
+        this.a.invalidate();
     }
 }

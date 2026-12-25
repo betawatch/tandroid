@@ -1,25 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ja7 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final ib7 a;
-    public fa7 b;
+public final class ja7 implements Parcelable {
+    public static final Parcelable.Creator<ja7> CREATOR = new ha7((byte) 0);
+    public final l57 a;
+    public final long b;
+    public MediaSession.QueueItem c;
 
-    public ja7(Context context, String str, ex8 ex8Var, zq9 zq9Var, zq9 zq9Var2, zq9 zq9Var3, q6g q6gVar, Bundle bundle, Bundle bundle2, tm0 tm0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (hashMap.containsKey(str)) {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
-            hashMap.put(str, this);
+    public ja7(l57 l57Var, long j) {
+        if (j == -1) {
+            to6.k("Id cannot be QueueItem.UNKNOWN_ID");
+            throw null;
         }
-        this.a = new ib7(this, context, str, ex8Var, zq9Var, zq9Var2, zq9Var3, q6gVar, bundle, bundle2, tm0Var);
+        this.a = l57Var;
+        this.b = j;
+        this.c = null;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
+        sb.append(this.a);
+        sb.append(", Id=");
+        return jz6.q(sb, this.b, " }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        this.a.writeToParcel(parcel, i);
+        parcel.writeLong(this.b);
+    }
+
+    public ja7(Parcel parcel) {
+        this.a = l57.CREATOR.createFromParcel(parcel);
+        this.b = parcel.readLong();
     }
 }

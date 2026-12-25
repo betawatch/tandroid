@@ -3,7 +3,7 @@
 import android.view.ViewTreeObserver;
 import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pe implements ViewTreeObserver.OnScrollChangedListener {
     public final /* synthetic */ byte a;
@@ -16,7 +16,7 @@ public final /* synthetic */ class pe implements ViewTreeObserver.OnScrollChange
 
     @Override // android.view.ViewTreeObserver.OnScrollChangedListener
     public final void onScrollChanged() {
-        z66 z66Var;
+        w66 w66Var;
         byte b = this.a;
         boolean z = false;
         Object obj = this.b;
@@ -33,35 +33,35 @@ public final /* synthetic */ class pe implements ViewTreeObserver.OnScrollChange
                 efVar.w.invalidate();
                 break;
             case 1:
-                ((qn4) obj).run();
+                ((on4) obj).run();
                 break;
             case 2:
-                g76 g76Var = (g76) obj;
-                if (g76Var.x0 != null && (z66Var = g76Var.m) != null && z66Var.isShowing()) {
+                d76 d76Var = (d76) obj;
+                if (d76Var.x0 != null && (w66Var = d76Var.m) != null && w66Var.isShowing()) {
                     int[] iArr = new int[2];
-                    g76Var.x0.getLocationOnScreen(iArr);
+                    d76Var.x0.getLocationOnScreen(iArr);
                     int i = iArr[0];
-                    int[] iArr2 = g76Var.A0;
+                    int[] iArr2 = d76Var.A0;
                     if (i != iArr2[0] || iArr[1] != iArr2[1]) {
                         iArr2[0] = i;
                         iArr2[1] = iArr[1];
-                        g76Var.R();
+                        d76Var.R();
                         break;
                     }
                 }
                 break;
             case 3:
-                mgd mgdVar = (mgd) obj;
-                if (mgdVar.l1) {
-                    mgdVar.h0();
+                dfd dfdVar = (dfd) obj;
+                if (dfdVar.l1) {
+                    dfdVar.h0();
                     break;
                 }
                 break;
             default:
-                wid widVar = (wid) obj;
-                PopupWindow popupWindow = widVar.s;
+                nhd nhdVar = (nhd) obj;
+                PopupWindow popupWindow = nhdVar.s;
                 if (popupWindow != null && popupWindow.isShowing()) {
-                    widVar.c();
+                    nhdVar.c();
                     break;
                 }
                 break;

@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class oce implements y68 {
-    public static final oce a = new oce();
-
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public abstract class oce {
+    public static final ng4[] a = {new ng4("name_ulr_private", 1), new ng4("name_sleep_segment_request", 1), new ng4("get_last_activity_feature_id", 1), new ng4("support_context_feature_id", 1), new ng4("get_current_location", 2), new ng4("get_last_location_with_request", 1), new ng4("set_mock_mode_with_callback", 1), new ng4("set_mock_location_with_callback", 1), new ng4("inject_location_with_callback", 1), new ng4("location_updates_with_callback", 1), new ng4("use_safe_parcelable_in_intents", 1)};
 }

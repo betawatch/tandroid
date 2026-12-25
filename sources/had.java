@@ -1,103 +1,108 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import android.view.animation.LinearInterpolator;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class had extends ws5 {
-    public final /* synthetic */ byte o1 = 1;
-    public final Object p1;
-    public final Object q1;
+public final class had {
+    public final pn a;
+    public ValueAnimator b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public final r8d k;
+    public final int l;
+    public int m = 0;
+    public float n = 0.0f;
+    public int o;
+    public int p;
+    public boolean q;
+    public ValueAnimator r;
 
-    public had(Activity activity) {
-        super(activity, 3);
-        this.p1 = new vj9[2];
-        this.q1 = new int[2];
-        r(true);
-        this.O = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.a0 = true;
-        this.e = true;
-        o(8.0f, 6.0f, 10.0f, 6.0f);
-        this.y0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i = 0;
-        while (i < 2) {
-            ((vj9[]) this.p1)[i] = new vj9(i == 0 ? R.raw.ticks_single : R.raw.ticks_double, cn.M(24.0f), cn.M(24.0f));
-            ((vj9[]) this.p1)[i].setCallback(this);
-            if (i > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
+    public had(TLRPC.User user, r8d r8dVar, int i) {
+        this.k = r8dVar;
+        this.l = i;
+        boolean e = ml6.e(512);
+        long o = lvc.o(user);
+        if (!e || o == 0) {
+            return;
+        }
+        pn pnVar = new pn(i, 13, r8dVar, false);
+        this.a = pnVar;
+        pnVar.j(o, false);
+        pnVar.k(-16777216);
+        pnVar.w = this.m;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.b = ofFloat;
+        ofFloat.addUpdateListener(new snb(this, r8dVar, (byte) 6));
+        this.e = cn.M(12.0f) + this.c;
+        this.f = cn.M(12.0f) + this.d;
+        SecureRandom secureRandom = Utilities.b;
+        this.c = cn.M(12.0f) + secureRandom.nextInt(cn.M(16.0f));
+        this.d = cn.M(12.0f) + secureRandom.nextInt(cn.M(16.0f));
+        this.b.setInterpolator(new LinearInterpolator());
+        this.b.addListener(new gad(this));
+        this.b.setDuration(2000L);
+    }
+
+    public final void a(Canvas canvas) {
+        pn pnVar = this.a;
+        if (pnVar == null) {
+            return;
+        }
+        canvas.save();
+        float f = this.n;
+        canvas.scale(f, f, this.o / 2.0f, cn.M(300.0f));
+        canvas.translate(this.i - this.p, this.j);
+        int i = this.g;
+        int i2 = this.h;
+        int i3 = this.l;
+        pnVar.setBounds(i, i2, i + i3, i3 + i2);
+        pnVar.w = this.m;
+        pnVar.draw(canvas);
+        canvas.restore();
+    }
+
+    public final void b(int i, int i2) {
+        in inVar;
+        pn pnVar = this.a;
+        if (pnVar != null) {
+            this.i = i;
+            this.j = i2;
+            this.k.invalidate();
+            if (this.q) {
+                return;
             }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new kl2(((vj9[]) this.p1)[i]), length, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) xo6.M0(i == 0 ? 2131748937 : 2131748938, null));
-            i++;
-        }
-        v(spannableStringBuilder);
-    }
-
-    @Override // ws5
-    public final void c(Canvas canvas, float f) {
-        switch (this.o1) {
-            case 0:
-                Paint paint = (Paint) this.p1;
-                o6d o6dVar = (o6d) this.q1;
-                paint.setShader(o6dVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.J.getAlpha(), o6dVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.I0, paint);
-                if (o6dVar.e) {
-                    paint.setShader(((Paint) o6dVar.d.a).getShader());
-                    canvas.drawPath(this.I0, paint);
-                }
-                canvas.restore();
-                break;
-            default:
-                super.c(canvas, f);
-                break;
-        }
-    }
-
-    @Override // ws5, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.o1) {
-            case 0:
-                ((o6d) this.q1).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // ws5, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.o1) {
-            case 1:
-                vj9[] vj9VarArr = (vj9[]) this.p1;
-                return (vj9VarArr != null && (drawable == vj9VarArr[0] || drawable == vj9VarArr[1])) || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public had(Activity activity, int i, o6d o6dVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.p1 = paint;
-        this.q1 = o6dVar;
-        o6dVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
+            byte b = 0;
+            Drawable drawable = pnVar.f[0];
+            if (!(drawable instanceof rn) || ((inVar = ((rn) drawable).k) != null && inVar.B())) {
+                byte b2 = 1;
+                this.q = true;
+                this.p = this.i > this.o / 2 ? cn.M(12.0f) : -cn.M(12.0f);
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.setInterpolator(new k93(0.34d, 1.36d, 0.64d, 1.0d));
+                ofFloat.addUpdateListener(new fad(this, b));
+                ofFloat.setDuration(350L);
+                ofFloat.setStartDelay(180L);
+                ofFloat.start();
+                ValueAnimator ofInt = ValueAnimator.ofInt(0, v28.d4, v28.d4);
+                ofInt.setInterpolator(k93.f);
+                ofInt.addUpdateListener(new fad(this, b2));
+                ofInt.setStartDelay(180L);
+                ofInt.setDuration(350L);
+                ofInt.start();
+            }
         }
     }
 }

@@ -1,43 +1,26 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
+import android.text.style.LineHeightSpan;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sh4 {
-    public final View a;
-    public final Bitmap b;
-    public boolean c;
-    public final Paint d = new Paint(2);
-    public float e;
+public final class sh4 implements LineHeightSpan {
+    public final int a;
+    public final int b;
 
-    public sh4(View view, Bitmap bitmap) {
-        this.a = view;
-        this.b = bitmap;
+    public sh4(Paint.FontMetricsInt fontMetricsInt, int i) {
+        this.a = fontMetricsInt.ascent - i;
+        this.b = fontMetricsInt.top - i;
     }
 
-    public static sh4 a(View view) {
-        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
-            return null;
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (i4 == i3) {
+            return;
         }
-        int width = view.getWidth();
-        int height = view.getHeight();
-        if (width <= 0 || height <= 0 || width * height > 4000000) {
-            return null;
-        }
-        try {
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            float alpha = view.getAlpha();
-            view.setAlpha(1.0f);
-            view.draw(canvas);
-            view.setAlpha(alpha);
-            return new sh4(view, createBitmap);
-        } catch (Throwable unused) {
-            return null;
-        }
+        int i5 = this.a;
+        fontMetricsInt.ascent = i5;
+        fontMetricsInt.top = Math.min(this.b, i5);
     }
 }

@@ -1,23 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class b27 {
-    public final String a;
-    public final nq4 b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
-
-    public b27(String str, long j, long j2, long j3, nq4 nq4Var) {
-        this.b = nq4Var;
-        this.a = str;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-    }
+public class b27 extends a27 {
 }

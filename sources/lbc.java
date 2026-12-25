@@ -1,221 +1,233 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import android.graphics.drawable.Drawable;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class lbc {
-    public float b;
-    public float c;
-    public RuntimeShader j;
-    public Paint k;
-    public Paint l;
-    public Paint p;
-    public final /* synthetic */ mbc q;
-    public final int[] a = {1, 2, 4, 8, 16, 32, 64, 128, 256, 4};
-    public final kbc[] d = new kbc[2];
-    public final kbc[] e = new kbc[2];
-    public final RectF f = new RectF();
-    public final RectF g = new RectF();
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    private final Path m = new Path();
-    private final Path n = new Path();
-    public final PathMeasure o = new PathMeasure();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class lbc {
+    public static final hbc a = new hbc();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public lbc(mbc mbcVar) {
-        this.q = mbcVar;
+    static {
+        String str = swc.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    public static void a(Canvas canvas, RenderNode renderNode, float f, float f2, float f3, float f4, float f5, float f6) {
-        if (f3 <= 0.0f) {
-            return;
+    public int a(boolean z) {
+        return p() ? -1 : 0;
+    }
+
+    public int b(Object obj) {
+        return obj == vy6.h ? 0 : -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
-        renderNode.setPivotX(f5);
-        renderNode.setPivotY(f6);
-        renderNode.setScaleX(f4);
-        renderNode.setScaleY(f4);
-        renderNode.setTranslationX(f);
-        renderNode.setTranslationY(f2);
-        renderNode.setAlpha(f3);
-        canvas.drawRenderNode(renderNode);
+        return o() - 1;
     }
 
-    public static void f(Canvas canvas, RenderNode renderNode, float f, float f2, float f3, float f4, float f5, float f6) {
-        if (f6 <= 0.0f) {
-            return;
+    public final int d(int i, ibc ibcVar, kbc kbcVar, int i2, boolean z) {
+        int i3 = f(i, ibcVar, false).c;
+        if (m(i3, kbcVar, 0L).n != i) {
+            return i + 1;
         }
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(f5);
-        renderNode.setScaleY(f5);
-        renderNode.setTranslationX(f - (f3 * f5));
-        renderNode.setTranslationY(f2 - (f4 * f5));
-        renderNode.setAlpha(f6);
-        canvas.drawRenderNode(renderNode);
-    }
-
-    public static void g(Canvas canvas, kbc kbcVar, int i, float f, float f2, float f3) {
-        float l = l(f3, 0.65f, 1.0f);
-        float f4 = 1.0f - f3;
-        a(canvas, kbcVar.a[i], kbcVar.h - (f * f4), kbcVar.i - (f2 * f4), l, cn.V1(0.92f, 1.0f, l), kbcVar.j, kbcVar.k);
-    }
-
-    public static void h(Canvas canvas, kbc kbcVar, int i, float f, float f2, float f3) {
-        float l = l(f3, 0.0f, 0.35f);
-        a(canvas, kbcVar.a[i], (f * f3) + kbcVar.h, (f2 * f3) + kbcVar.i, 1.0f - l, cn.V1(1.0f, 0.92f, l), kbcVar.j, kbcVar.k);
-    }
-
-    public static void i(RectF rectF, kbc kbcVar) {
-        RectF[] rectFArr = kbcVar.b;
-        if (rectFArr[2].isEmpty()) {
-            return;
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
         }
-        rectF.left -= Math.max(0.0f, rectFArr[2].left - rectFArr[1].left);
+        return m(e, kbcVar, 0L).m;
     }
 
-    public static void j(float f, RectF rectF, RectF rectF2, RectF rectF3) {
-        rectF.set(cn.V1(rectF2.left, rectF3.left, f), cn.V1(rectF2.top, rectF3.top, f), cn.V1(rectF2.right, rectF3.right, f), cn.V1(rectF2.bottom, rectF3.bottom, f));
-    }
-
-    public static void k(RectF rectF, kbc kbcVar, RectF rectF2) {
-        RectF[] rectFArr = kbcVar.b;
-        rectF.set(rectFArr[2]);
-        if (!rectFArr[4].isEmpty()) {
-            if (rectF.isEmpty()) {
-                rectF.set(rectFArr[4]);
-            } else {
-                rectF.union(rectFArr[4]);
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
             }
-        }
-        if (!rectFArr[3].isEmpty()) {
-            if (rectF.isEmpty()) {
-                rectF.set(rectFArr[3]);
-            } else {
-                rectF.union(rectFArr[3]);
+            if (i2 != 2) {
+                qac.e();
+                return 0;
             }
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
         }
-        if (!rectF.isEmpty()) {
-            rectF.offset(kbcVar.h, kbcVar.i);
+        return i + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof lbc) {
+                lbc lbcVar = (lbc) obj;
+                if (lbcVar.o() == o() && lbcVar.h() == h()) {
+                    kbc kbcVar = new kbc();
+                    ibc ibcVar = new ibc();
+                    kbc kbcVar2 = new kbc();
+                    ibc ibcVar2 = new ibc();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == lbcVar.a(true) && (c2 = c(true)) == lbcVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == lbcVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, ibcVar, true).equals(lbcVar.f(i2, ibcVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, kbcVar, 0L).equals(lbcVar.m(i, kbcVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public ibc f(int i, ibc ibcVar, boolean z) {
+        Integer num;
+        Object obj;
+        if (z) {
+            num = 0;
+            obj = vy6.h;
         } else {
-            rectF.set(rectF2);
-            rectF.inset((rectF2.width() / 2.0f) - 1.0f, (rectF2.height() / 2.0f) - 1.0f);
+            num = null;
+            obj = null;
         }
+        ha haVar = ha.c;
+        ibcVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return ibcVar;
     }
 
-    public static float l(float f, float f2, float f3) {
-        return Math.max(0.0f, Math.min(1.0f, (f - f2) / (f3 - f2)));
+    public ibc g(Object obj, ibc ibcVar) {
+        return f(b(obj), ibcVar, true);
     }
 
-    public final void b(Canvas canvas, kbc kbcVar, float f, float f2, float f3) {
-        RectF rectF = kbcVar.c;
-        if (f3 <= 0.0f || rectF.isEmpty()) {
-            return;
-        }
-        if (this.p == null) {
-            Paint paint = new Paint(1);
-            this.p = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            this.p.setStrokeCap(Paint.Cap.ROUND);
-            this.p.setStrokeJoin(Paint.Join.ROUND);
-            this.p.setStrokeWidth(cn.M(2.0f));
-        }
-        this.p.setColor(l8c.q1(Math.min(1.0f, 3.0f * f3), kbcVar.d));
-        Path path = this.m;
-        float f4 = rectF.left;
-        float f5 = rectF.top;
-        float f6 = rectF.right;
-        float f7 = rectF.bottom;
-        float[] fArr = eg2.Ee;
-        float M = cn.M(7.0f);
-        path.rewind();
-        path.moveTo(f4, f7);
-        path.lineTo(f4, f5 + M);
-        path.quadTo(f4, f5, M + f4, f5);
-        path.lineTo(f6, f5);
-        Path path2 = this.m;
-        PathMeasure pathMeasure = this.o;
-        pathMeasure.setPath(path2, false);
-        this.n.rewind();
-        pathMeasure.getSegment(0.0f, pathMeasure.getLength() * f3, this.n, true);
-        canvas.save();
-        canvas.translate(f, f2);
-        canvas.drawPath(this.n, this.p);
-        canvas.restore();
+    public int h() {
+        return 1;
     }
 
-    public final void c(Canvas canvas, RenderNode renderNode, RectF rectF, float f) {
-        if (f <= 0.0f || rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
-            return;
+    public final int hashCode() {
+        int i;
+        kbc kbcVar = new kbc();
+        ibc ibcVar = new ibc();
+        int o = o() + v28.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, kbcVar, 0L).hashCode();
+            i2++;
         }
-        RectF rectF2 = this.h;
-        if (rectF2.width() <= 0.0f || rectF2.height() <= 0.0f) {
-            return;
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, ibcVar, true).hashCode();
         }
-        float width = rectF2.width() / rectF.width();
-        float height = rectF2.height() / rectF.height();
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(width);
-        renderNode.setScaleY(height);
-        renderNode.setTranslationX(rectF2.left - (rectF.left * width));
-        renderNode.setTranslationY(rectF2.top - (rectF.top * height));
-        renderNode.setAlpha(f);
-        canvas.drawRenderNode(renderNode);
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
     }
 
-    public final void d(Canvas canvas, kbc kbcVar, float f, float f2, float f3, float f4, float f5) {
-        RectF rectF = kbcVar.b[2];
-        float f6 = f3 / (kbcVar.g - kbcVar.f);
-        float M = cn.M(1.0f);
-        boolean z = kbcVar.f - rectF.left > M;
-        boolean z2 = rectF.right - kbcVar.g > M;
-        float f7 = z ? f - M : 0.0f;
-        mbc mbcVar = this.q;
-        float width = z2 ? f + f3 + M : mbcVar.getWidth();
-        canvas.save();
-        canvas.clipRect(f7, 0.0f, width, mbcVar.getHeight());
-        f(canvas, kbcVar.a[2], f, f2, kbcVar.f, rectF.centerY(), f6, f4);
-        canvas.restore();
-        if (z || z2) {
-            canvas.save();
-            canvas.clipOutRect(f7, 0.0f, width, mbcVar.getHeight());
-            f(canvas, kbcVar.a[9], f, f2, kbcVar.f, rectF.centerY(), f6, f5);
-            canvas.restore();
-        }
+    public final Pair i(kbc kbcVar, ibc ibcVar, int i, long j) {
+        Pair j2 = j(kbcVar, ibcVar, i, j, 0L);
+        j2.getClass();
+        return j2;
     }
 
-    public final void e(Canvas canvas, Drawable drawable) {
-        float f = this.b;
-        mbc mbcVar = this.q;
-        int measuredWidth = mbcVar.getMeasuredWidth();
-        int measuredHeight = mbcVar.getMeasuredHeight();
-        if (this.j == null || !canvas.isHardwareAccelerated()) {
-            mbcVar.b(canvas, drawable, (int) ((1.0f - f) * 255.0f));
-            return;
+    public final Pair j(kbc kbcVar, ibc ibcVar, int i, long j, long j2) {
+        tjf.j(i, o());
+        m(i, kbcVar, j2);
+        if (j == -9223372036854775807L) {
+            j = kbcVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
+            }
         }
-        float M = cn.M(28.0f);
-        float f2 = measuredHeight;
-        double d = f2;
-        float f3 = measuredWidth;
-        float A = xyb.A(M, 2.0f, (float) Math.max(Math.hypot(this.c, d), Math.hypot(f3 - this.c, d)), f);
-        this.j.setFloatUniform("center", this.c, f2);
-        this.j.setFloatUniform("radius", A);
-        this.j.setFloatUniform("feather", M);
-        this.j.setFloatUniform("rim", l8c.I.o() ? 0.04f : 0.08f);
-        this.j.setFloatUniform("mode", 0.0f);
-        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f3, f2, null);
-        mbcVar.b(canvas, drawable, j38.d4);
-        canvas.drawRect(0.0f, 0.0f, f3, f2, this.k);
-        canvas.restoreToCount(saveLayer);
-        this.j.setFloatUniform("mode", 1.0f);
-        canvas.drawRect(0.0f, 0.0f, f3, f2, this.l);
+        int i2 = kbcVar.m;
+        f(i2, ibcVar, false);
+        while (i2 < kbcVar.n && ibcVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, ibcVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
+        }
+        f(i2, ibcVar, true);
+        long j3 = j - ibcVar.e;
+        long j4 = ibcVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = ibcVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                qac.e();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return vy6.h;
+    }
+
+    public kbc m(int i, kbc kbcVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, kbc kbcVar) {
+        m(i, kbcVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

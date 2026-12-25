@@ -1,20 +1,138 @@
 // default package
 
-import android.util.Base64;
-import org.json.JSONObject;
+import android.content.Context;
+import android.os.SystemClock;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_wallet_sendTransfer;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ch5 {
-    public final String a;
-    public final byte[] b;
-    public final byte[] c;
-    public TL_wallet.walletOwnershipProof d;
+public final /* synthetic */ class ch5 implements vwc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public ch5(JSONObject jSONObject) {
-        this.a = jSONObject.getString("clientId");
-        this.b = jSONObject.has("challengeAnswer") ? Base64.decode(jSONObject.getString("challengeAnswer"), 2) : null;
-        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
+    public /* synthetic */ ch5(int i, c cVar, jy7 jy7Var, oh5 oh5Var, String str, byte[] bArr, byte[] bArr2, z6c z6cVar) {
+        this.c = i;
+        this.d = cVar;
+        this.e = oh5Var;
+        this.b = str;
+        this.f = bArr;
+        this.g = bArr2;
+    }
+
+    @Override // vwc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.g;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        Object obj6 = this.d;
+        switch (b) {
+            case 0:
+                c cVar = (c) obj6;
+                oh5 oh5Var = (oh5) obj5;
+                byte[] bArr = (byte[]) obj4;
+                byte[] bArr2 = (byte[]) obj3;
+                TLMethod_wallet_sendTransfer tLMethod_wallet_sendTransfer = (TLMethod_wallet_sendTransfer) obj;
+                String str = (String) obj2;
+                if (!oh5Var.e || oh5Var.d) {
+                    if (tLMethod_wallet_sendTransfer != null) {
+                        int i = this.c;
+                        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_wallet_sendTransfer, new oc((byte) 0), new xr4(i, cVar, this.b, bArr, bArr2, tLMethod_wallet_sendTransfer, oh5Var));
+                        break;
+                    } else {
+                        if (str == null) {
+                            str = uo6.M0(2131742346, null);
+                        }
+                        b61.c0(str);
+                        oh5Var.d = false;
+                        if (!oh5Var.f) {
+                            oh5Var.f = true;
+                            oh5Var.b.a();
+                        }
+                        if (!oh5Var.e) {
+                            oh5Var.a.dismiss();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 1:
+                w78 w78Var = (w78) obj6;
+                Context context = (Context) obj5;
+                z6c z6cVar = (z6c) obj4;
+                b61 b61Var = (b61) obj3;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                HashMap hashMap = j88.c;
+                String str2 = this.b;
+                int i2 = this.c;
+                if (updates == null) {
+                    hashMap.remove(str2);
+                    j88.c();
+                    b98.w(context, i2, z6cVar, b61Var, tL_error, null);
+                    break;
+                } else {
+                    hashMap.put(str2, Long.valueOf(SystemClock.elapsedRealtime() + 60000));
+                    j88.c();
+                    cq7.w1(i2).e4(updates, false);
+                    if (w78Var != null) {
+                        w78Var.run();
+                    }
+                    u51 Q = j88.h().Q(R.raw.contact_check, 36, uo6.M0(2131749463, null));
+                    Q.u = true;
+                    Q.j();
+                    break;
+                }
+            default:
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj6;
+                Context context2 = (Context) obj5;
+                z6c z6cVar2 = (z6c) obj4;
+                u9b u9bVar = (u9b) obj3;
+                se5 se5Var = (se5) obj;
+                Boolean bool = (Boolean) obj2;
+                se5Var.h = new TL_wallet.walletOnchainGiftActionDelist();
+                se5Var.i = tL_starGiftUnique;
+                int i3 = this.c;
+                a88 a88Var = new a88(context2, i3, tL_starGiftUnique, z6cVar2);
+                String str3 = this.b;
+                a88Var.c1(uo6.M0(bool.booleanValue() ? 2131749374 : 2131749375, null), uo6.a0(null, null, 2131749752, str3));
+                a88Var.X1.g(uo6.M0(2131749401, null), b98.l(se5Var.b), null, null);
+                a88Var.Z0(uo6.M0(2131750312, null));
+                a88Var.o2 = 2131749476;
+                a88Var.a1(se5Var);
+                a88Var.Y0(new bh6(u9bVar, tL_starGiftUnique, str3, i3, (byte) 16), new fe5(tL_starGiftUnique, str3, (byte) 18), new o88(context2, i3, z6cVar2, a88Var, bool, (byte) 1));
+                a88Var.show();
+                break;
+        }
+    }
+
+    public /* synthetic */ ch5(String str, int i, w78 w78Var, Context context, z6c z6cVar, b61 b61Var) {
+        this.b = str;
+        this.c = i;
+        this.d = w78Var;
+        this.e = context;
+        this.f = z6cVar;
+        this.g = b61Var;
+    }
+
+    public /* synthetic */ ch5(TL_stars.TL_starGiftUnique tL_starGiftUnique, Context context, int i, z6c z6cVar, String str, u9b u9bVar) {
+        this.d = tL_starGiftUnique;
+        this.e = context;
+        this.c = i;
+        this.f = z6cVar;
+        this.b = str;
+        this.g = u9bVar;
     }
 }

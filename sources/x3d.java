@@ -1,34 +1,35 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x3d implements NativeLifecycleLock.NativePointerRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoTrack b;
-    public final /* synthetic */ VideoSink c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class x3d extends w1 {
+    public static final Parcelable.Creator<x3d> CREATOR = new v1((byte) 4);
+    public int c;
+    public Parcelable d;
+    public final ClassLoader e;
 
-    public /* synthetic */ x3d(VideoTrack videoTrack, VideoSink videoSink, byte b) {
-        this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
+    public x3d(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        classLoader = classLoader == null ? x3d.class.getClassLoader() : classLoader;
+        this.c = parcel.readInt();
+        this.d = parcel.readParcelable(classLoader);
+        this.e = classLoader;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
-        switch (b) {
-            case 0:
-                videoTrack.lambda$removeSink$1(videoSink, j);
-                break;
-            default:
-                videoTrack.lambda$addSink$0(videoSink, j);
-                break;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentPager.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" position=");
+        return bxb.j(sb, this.c, "}");
+    }
+
+    @Override // w1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeParcelable(this.d, i);
     }
 }

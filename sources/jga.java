@@ -1,126 +1,70 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.ui.SecretMediaViewer;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class jga {
+    public static final jga c;
+    public static final jga d;
+    public static final jga e;
+    public static final jga f;
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class jga extends FrameLayout {
-    public float a;
-    public final boolean b;
-    public final boolean c;
-    public boolean d;
-    public int e;
-    public final tt4 f;
-    public final g9b h;
-    public final ro n;
-    public final /* synthetic */ SecretMediaViewer r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jga(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.r = secretMediaViewer;
-        this.a = 1.0f;
-        this.b = true;
-        this.c = true;
-        tt4 tt4Var = new tt4(0.0f);
-        this.f = tt4Var;
-        g9b g9bVar = new g9b(tt4Var);
-        g9bVar.m = ds1.k(0.0f, 750.0f, 1.0f);
-        g9bVar.b(new a40(this, (byte) 15));
-        this.h = g9bVar;
-        this.n = new ro("progress", (byte) 16);
-        setWillNotDraw(false);
+    static {
+        jga jgaVar = new jga(0L, 0L);
+        c = jgaVar;
+        d = new jga(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new jga(Long.MAX_VALUE, 0L);
+        new jga(0L, Long.MAX_VALUE);
+        f = jgaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a = 0.0f;
-        this.e = 0;
+    public jga(long j, long j2) {
+        tjf.f(j >= 0);
+        tjf.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        SecretMediaViewer secretMediaViewer = this.r;
-        secretMediaViewer.S.h(false, secretMediaViewer.H != null ? r1.S() / secretMediaViewer.H.U() : 0.0f);
+    public final long a(long j, long j2, long j3) {
+        long j4 = this.a;
+        long j5 = this.b;
+        if (j4 == 0 && j5 == 0) {
+            return j;
+        }
+        String str = swc.a;
+        long j6 = j - j4;
+        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
+        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
+            j7 = Long.MIN_VALUE;
+        }
+        long a = swc.a(j, j5);
+        boolean z = j7 <= j2 && j2 <= a;
+        boolean z2 = j7 <= j3 && j3 <= a;
+        if (z) {
+            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z2) {
+            return j7;
+        }
+        return j3;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Locale locale;
-        String format;
-        this.d = true;
-        SecretMediaViewer secretMediaViewer = this.r;
-        ((FrameLayout.LayoutParams) secretMediaViewer.U.getLayoutParams()).rightMargin = cn.M(12.0f);
-        this.d = false;
-        super.onMeasure(i, i2);
-        ys8 ys8Var = secretMediaViewer.H;
-        long j = 0;
-        if (ys8Var != null) {
-            long U = ys8Var.U();
-            if (U != -9223372036854775807L) {
-                j = U;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && jga.class == obj.getClass()) {
+            jga jgaVar = (jga) obj;
+            if (this.a == jgaVar.a && this.b == jgaVar.b) {
+                return true;
             }
         }
-        long j2 = j / 1000;
-        long j3 = j2 / 60;
-        if (j3 > 60) {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
-        } else {
-            locale = Locale.ROOT;
-            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
-        }
-        int ceil = (int) Math.ceil(secretMediaViewer.U.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
-        g9b g9bVar = this.h;
-        g9bVar.d();
-        int i3 = this.e;
-        tt4 tt4Var = this.f;
-        if (i3 != 0) {
-            float f = ceil;
-            if (tt4Var.a != f) {
-                g9bVar.m.i = f;
-                g9bVar.h();
-                this.e = ceil;
-            }
-        }
-        u2d u2dVar = secretMediaViewer.S;
-        int y = yz6.y(16.0f, getMeasuredWidth(), ceil);
-        int measuredHeight = getMeasuredHeight();
-        u2dVar.h = y;
-        u2dVar.i = measuredHeight;
-        View view = u2dVar.v;
-        if (view != null) {
-            view.invalidate();
-        }
-        tt4Var.a = ceil;
-        this.e = ceil;
+        return false;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.a < 1.0f) {
-            return false;
-        }
-        SecretMediaViewer secretMediaViewer = this.r;
-        if (secretMediaViewer.S.e(motionEvent.getX() - cn.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            secretMediaViewer.T.invalidate();
-        }
-        return true;
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.d) {
-            return;
-        }
-        super.requestLayout();
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

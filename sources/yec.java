@@ -1,46 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum yec implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("present"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("supported"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("not-supported");
-
-    public static final Parcelable.Creator<yec> CREATOR = new d2e((byte) 8);
-    public final String a;
-
-    yec(String str) {
-        this.a = str;
+public enum yec extends hgc {
+    public yec() {
+        super("Rcdata", 2);
     }
 
-    public static yec a(String str) {
-        for (yec yecVar : values()) {
-            if (str.equals(yecVar.a)) {
-                return yecVar;
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char i = mn1Var.i();
+        if (i == 0) {
+            rdcVar.m(this);
+            mn1Var.a();
+            rdcVar.f((char) 65533);
+        } else {
+            if (i == '&') {
+                rdcVar.a(hgc.d);
+                return;
+            }
+            if (i == '<') {
+                rdcVar.a(hgc.s);
+            } else if (i != 65535) {
+                rdcVar.h(mn1Var.g('&', '<', 0));
+            } else {
+                rdcVar.g(new jdc());
             }
         }
-        throw new zec(yz6.m("TokenBindingStatus ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

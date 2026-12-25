@@ -1,48 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z4b implements dk6, o7 {
-    public final /* synthetic */ b5b a;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ z4b(b5b b5bVar) {
-        this.a = b5bVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class z4b extends lj0 {
+    public final int I;
+    public final gx4 J;
+    public long K;
+    public boolean L;
+
+    public z4b(kc3 kc3Var, qc3 qc3Var, gx4 gx4Var, int i, Object obj, long j, long j2, long j3, int i2, gx4 gx4Var2) {
+        super(kc3Var, qc3Var, gx4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
+        this.I = i2;
+        this.J = gx4Var2;
     }
 
-    @Override // dk6
-    public final void I() {
-        b5b b5bVar = this.a;
-        b5bVar.d();
-        b5bVar.a.invalidate();
-    }
-
-    @Override // o7
-    public final void h(int i) {
-        d6 d6Var = this.a.a.n0;
-        if (d6Var != null) {
-            d6Var.b(i);
+    @Override // tn6
+    public final void a() {
+        rkb rkbVar = this.r;
+        la7 la7Var = this.y;
+        la7Var.getClass();
+        int i = 0;
+        for (aaa aaaVar : (aaa[]) la7Var.c) {
+            if (aaaVar.I != 0) {
+                aaaVar.I = 0L;
+                aaaVar.C = true;
+            }
+        }
+        llc R = la7Var.R(this.I);
+        R.g(this.J);
+        try {
+            long open = rkbVar.open(this.b.b(this.K));
+            if (open != -1) {
+                open += this.K;
+            }
+            vg3 vg3Var = new vg3(rkbVar, this.K, open);
+            while (true) {
+                long j = this.K;
+                if (i == -1) {
+                    R.a(this.h, 1, (int) j, 0, null);
+                    w4f.a(rkbVar);
+                    this.L = true;
+                    return;
+                }
+                this.K = j + i;
+                i = R.f(vg3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
+            }
+        } catch (Throwable th) {
+            w4f.a(rkbVar);
+            throw th;
         }
     }
 
-    @Override // dk6
-    public final boolean j() {
-        return false;
+    @Override // rz6
+    public final boolean c() {
+        return this.L;
     }
 
-    @Override // dk6
-    public final boolean k(float f) {
-        return false;
-    }
-
-    @Override // dk6
-    public final void c() {
-    }
-
-    @Override // dk6
-    public final void o() {
-    }
-
-    @Override // dk6
-    public final void i(boolean z) {
+    @Override // tn6
+    public final void i() {
     }
 }

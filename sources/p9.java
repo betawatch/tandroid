@@ -7,7 +7,7 @@ import android.os.Handler;
 import java.lang.reflect.Method;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class p9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class p9 implements Runnable {
                                     Application application = activity.getApplication();
                                     r9 r9Var = new r9(activity);
                                     application.registerActivityLifecycleCallbacks(r9Var);
-                                    handler.post(new mee(r9Var, obj2, (byte) 1));
+                                    handler.post(new dde(r9Var, obj2, (byte) 1));
                                     try {
                                         if (i == 26 || i == 27) {
                                             Boolean bool = Boolean.FALSE;
@@ -45,10 +45,10 @@ public final /* synthetic */ class p9 implements Runnable {
                                         } else {
                                             activity.recreate();
                                         }
-                                        handler.post(new f25(application, r9Var, (byte) 2));
+                                        handler.post(new d25(application, r9Var, (byte) 2));
                                         break;
                                     } catch (Throwable th) {
-                                        handler.post(new f25(application, r9Var, (byte) 2));
+                                        handler.post(new d25(application, r9Var, (byte) 2));
                                         throw th;
                                     }
                                 }
@@ -68,16 +68,16 @@ public final /* synthetic */ class p9 implements Runnable {
                 cn.O3(activity);
                 break;
             case 2:
-                m31.u(activity, "https://promote.telegram.org/guidelines");
+                k31.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             case 3:
-                m31.u(activity, "https://promote.telegram.org/guidelines");
+                k31.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             case 4:
-                m31.u(activity, "https://promote.telegram.org/guidelines");
+                k31.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             default:
-                m31.u(activity, xo6.M0(2131744416, null));
+                k31.u(activity, uo6.M0(2131744419, null));
                 break;
         }
     }

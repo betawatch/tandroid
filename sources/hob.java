@@ -1,63 +1,272 @@
 // default package
 
-import android.animation.ValueAnimator;
 import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tlgen.TLMethod_bots_deletePreviewMedia;
+import org.telegram.tlgen.TLMethod_bots_getPreviewInfo;
+import org.telegram.tlgen.TLMethod_bots_getPreviewMedias;
+import org.telegram.tlgen.TLMethod_bots_reorderPreviewMedias;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hob implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fr b;
-    public final /* synthetic */ int c;
+public final class hob extends nob {
+    public boolean C;
+    public boolean D;
+    public final String E;
+    public int F;
+    public final ArrayList G;
+    public final ArrayList H;
+    public int I;
 
-    public /* synthetic */ hob(fr frVar, int i, byte b) {
-        this.a = b;
-        this.b = frVar;
-        this.c = i;
+    public hob(int i, long j, String str, znb znbVar) {
+        super(i, j, 4, -1, znbVar);
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.I = 0;
+        this.E = str;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
+    @Override // nob
+    public final void C(ArrayList arrayList, boolean z) {
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        TLMethod_bots_reorderPreviewMedias tLMethod_bots_reorderPreviewMedias = new TLMethod_bots_reorderPreviewMedias();
         int i = this.c;
-        fr frVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) frVar.d;
-                Float f = (Float) valueAnimator.getAnimatedValue();
-                f.getClass();
-                arrayList.set(i, f);
-                break;
-            case 1:
-                ArrayList arrayList2 = (ArrayList) frVar.e;
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                f2.getClass();
-                arrayList2.set(i, f2);
-                break;
-            case 2:
-                ArrayList arrayList3 = (ArrayList) frVar.f;
-                Float f3 = (Float) valueAnimator.getAnimatedValue();
-                f3.getClass();
-                arrayList3.set(i, f3);
-                break;
-            case 3:
-                ArrayList arrayList4 = (ArrayList) frVar.d;
-                Float f4 = (Float) valueAnimator.getAnimatedValue();
-                f4.getClass();
-                arrayList4.set(i, f4);
-                break;
-            case 4:
-                ArrayList arrayList5 = (ArrayList) frVar.e;
-                Float f5 = (Float) valueAnimator.getAnimatedValue();
-                f5.getClass();
-                arrayList5.set(i, f5);
-                break;
-            default:
-                ArrayList arrayList6 = (ArrayList) frVar.f;
-                Float f6 = (Float) valueAnimator.getAnimatedValue();
-                f6.getClass();
-                arrayList6.set(i, f6);
-                break;
+        tLMethod_bots_reorderPreviewMedias.bot = cq7.w1(i).s1(this.d);
+        tLMethod_bots_reorderPreviewMedias.lang_code = this.E;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            qh7 f = f(num.intValue());
+            if (f != null) {
+                tLMethod_bots_reorderPreviewMedias.order.add(cq7.t5(f.l.media));
+                arrayList2.add(f);
+                arrayList3.add(num);
+            }
         }
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_bots_reorderPreviewMedias, null);
+        ArrayList arrayList4 = this.H;
+        if (arrayList4.isEmpty()) {
+            arrayList4.add(new ArrayList());
+        }
+        ((ArrayList) arrayList4.get(0)).clear();
+        ((ArrayList) arrayList4.get(0)).addAll(arrayList3);
+        ArrayList arrayList5 = this.i;
+        arrayList5.clear();
+        arrayList5.addAll(arrayList2);
+    }
+
+    public final void F(ArrayList arrayList) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.i;
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            qh7 qh7Var = (qh7) arrayList2.get(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 >= arrayList.size()) {
+                    break;
+                }
+                if (cq7.t0(qh7Var.l.media, (TLRPC.MessageMedia) arrayList.get(i2))) {
+                    arrayList2.remove(i);
+                    ArrayList arrayList3 = this.H;
+                    if (!arrayList3.isEmpty() && qh7Var.i1() < ((ArrayList) arrayList3.get(0)).size()) {
+                        ((ArrayList) arrayList3.get(0)).remove(qh7Var.i1());
+                    }
+                    i--;
+                } else {
+                    i2++;
+                }
+            }
+            i++;
+        }
+        TLMethod_bots_deletePreviewMedia tLMethod_bots_deletePreviewMedia = new TLMethod_bots_deletePreviewMedia();
+        int i3 = this.c;
+        tLMethod_bots_deletePreviewMedia.bot = cq7.w1(i3).s1(this.d);
+        tLMethod_bots_deletePreviewMedia.lang_code = "";
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            tLMethod_bots_deletePreviewMedia.media.add(cq7.t5((TLRPC.MessageMedia) arrayList.get(i4)));
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(tLMethod_bots_deletePreviewMedia, null);
+        kob kobVar = this.q;
+        cn.r(kobVar);
+        cn.g3(kobVar);
+    }
+
+    public final void G(TLRPC.InputMedia inputMedia, TL_bots.botPreviewMedia botpreviewmedia) {
+        ArrayList arrayList;
+        qh7 qh7Var;
+        int i1;
+        TL_stories.StoryItem storyItem;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.Document document;
+        int i = 0;
+        while (true) {
+            arrayList = this.i;
+            if (i >= arrayList.size()) {
+                qh7Var = null;
+                i = 0;
+                break;
+            }
+            qh7Var = (qh7) arrayList.get(i);
+            if (inputMedia != null && (storyItem = qh7Var.l) != null && (messageMedia = storyItem.media) != null) {
+                if (!(inputMedia instanceof TLRPC.TL_inputMediaPhoto)) {
+                    if ((inputMedia instanceof TLRPC.TL_inputMediaDocument) && (document = messageMedia.document) != null && document.id == ((TLRPC.TL_inputMediaDocument) inputMedia).id.id) {
+                        break;
+                    }
+                } else {
+                    TLRPC.Photo photo = messageMedia.photo;
+                    if (photo != null && photo.id == ((TLRPC.TL_inputMediaPhoto) inputMedia).id.id) {
+                        break;
+                    }
+                }
+            }
+            i++;
+        }
+        ArrayList arrayList2 = this.H;
+        if (qh7Var != null) {
+            arrayList.remove(qh7Var);
+            if (arrayList2.isEmpty()) {
+                arrayList2.add(new ArrayList());
+            }
+            if (i > 0 && i < ((ArrayList) arrayList2.get(0)).size()) {
+                ((ArrayList) arrayList2.get(0)).remove(i);
+            }
+        }
+        qh7 qh7Var2 = new qh7(this.c, new fob(this, this.d, botpreviewmedia));
+        TLRPC.Message message = qh7Var2.k;
+        if (qh7Var == null) {
+            i1 = this.I;
+            this.I = i1 + 1;
+        } else {
+            i1 = qh7Var.i1();
+        }
+        message.id = i1;
+        qh7Var2.l.id = i1;
+        qh7Var2.j = this;
+        qh7Var2.s0(false);
+        if (arrayList2.isEmpty()) {
+            arrayList2.add(new ArrayList());
+        }
+        ((ArrayList) arrayList2.get(0)).add(i, Integer.valueOf(qh7Var2.i1()));
+        arrayList.add(i, qh7Var2);
+        kob kobVar = this.q;
+        cn.r(kobVar);
+        cn.g3(kobVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean H(Runnable runnable) {
+        TLMethod_bots_getPreviewMedias tLMethod_bots_getPreviewMedias;
+        if (this.C || this.D) {
+            return false;
+        }
+        long j = this.d;
+        String str = this.E;
+        int i = this.c;
+        if (str != null) {
+            TLMethod_bots_getPreviewInfo tLMethod_bots_getPreviewInfo = new TLMethod_bots_getPreviewInfo();
+            tLMethod_bots_getPreviewInfo.bot = cq7.w1(i).s1(j);
+            tLMethod_bots_getPreviewInfo.lang_code = str;
+            tLMethod_bots_getPreviewMedias = tLMethod_bots_getPreviewInfo;
+        } else {
+            TLMethod_bots_getPreviewMedias tLMethod_bots_getPreviewMedias2 = new TLMethod_bots_getPreviewMedias();
+            tLMethod_bots_getPreviewMedias2.bot = cq7.w1(i).s1(j);
+            tLMethod_bots_getPreviewMedias = tLMethod_bots_getPreviewMedias2;
+        }
+        this.C = true;
+        this.F = ConnectionsManager.getInstance(i).sendRequest(tLMethod_bots_getPreviewMedias, new g3b(this, runnable, (byte) 12));
+        return true;
+    }
+
+    public final void I(TL_bots.botPreviewMedia botpreviewmedia) {
+        qh7 qh7Var = new qh7(this.c, new fob(this, this.d, botpreviewmedia));
+        TLRPC.Message message = qh7Var.k;
+        int i = this.I;
+        this.I = i + 1;
+        message.id = i;
+        qh7Var.l.id = i;
+        qh7Var.j = this;
+        qh7Var.s0(false);
+        ArrayList arrayList = this.H;
+        if (arrayList.isEmpty()) {
+            arrayList.add(new ArrayList());
+        }
+        ((ArrayList) arrayList.get(0)).add(0, Integer.valueOf(qh7Var.i1()));
+        this.i.add(0, qh7Var);
+        kob kobVar = this.q;
+        cn.r(kobVar);
+        cn.g3(kobVar);
+    }
+
+    @Override // nob
+    public final qh7 f(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.i;
+            if (i2 >= arrayList.size()) {
+                return null;
+            }
+            if (((qh7) arrayList.get(i2)).i1() == i) {
+                return (qh7) arrayList.get(i2);
+            }
+            i2++;
+        }
+    }
+
+    @Override // nob
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override // nob
+    public final ArrayList h() {
+        return this.H;
+    }
+
+    @Override // nob
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // nob
+    public final boolean k() {
+        return this.C;
+    }
+
+    @Override // nob
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // nob
+    public final boolean q(int i, List list, boolean z) {
+        return H(null);
+    }
+
+    @Override // nob
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override // nob
+    public final void j() {
+    }
+
+    @Override // nob
+    public final void s() {
+    }
+
+    @Override // nob
+    public final void x() {
     }
 }

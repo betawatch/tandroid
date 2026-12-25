@@ -1,57 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.res.Resources;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ju9 extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final class ju9 {
+    public final Resources a;
+    public final Resources.Theme b;
 
-    static {
-        gtc.h(new ju9());
+    public ju9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ku9 ku9Var = (ku9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) htcVar.H;
-        int i = htcVar.A;
-        String str = (String) htcVar.m;
-        boolean z2 = htcVar.e;
-        yj9 yj9Var = ku9Var.c;
-        iu9 iu9Var = ku9Var.g0;
-        if (iu9Var == null || ku9Var.f0 != stargiftattributemodel.document.id) {
-            ku9Var.f0 = stargiftattributemodel.document.id;
-            if (iu9Var != null) {
-                iu9Var.o(yj9Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ju9.class == obj.getClass()) {
+            ju9 ju9Var = (ju9) obj;
+            if (this.a.equals(ju9Var.a) && Objects.equals(this.b, ju9Var.b)) {
+                return true;
             }
-            ku9Var.g0 = new iu9(3, ku9Var.e0, stargiftattributemodel.document);
         }
-        if (yj9Var.isAttachedToWindow()) {
-            ku9Var.g0.b(yj9Var);
-        }
-        CharSequence charSequence = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = cn.y1(charSequence, str, ku9Var.S);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new etc(cn.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        ku9Var.k(charSequence, 0, ku9Var.g0);
-        ku9Var.setChecked(z2);
+        return false;
     }
 
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new ku9(i, h8cVar, context);
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

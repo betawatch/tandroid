@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class dc0 extends t43 {
+public final class dc0 extends r43 {
     public final String a;
     public final String b;
 
@@ -15,8 +15,8 @@ public final class dc0 extends t43 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof t43) {
-            dc0 dc0Var = (dc0) ((t43) obj);
+        if (obj instanceof r43) {
+            dc0 dc0Var = (dc0) ((r43) obj);
             if (this.a.equals(dc0Var.a) && this.b.equals(dc0Var.b)) {
                 return true;
             }

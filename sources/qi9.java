@@ -1,194 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class qi9 extends FrameLayout {
-    public final le0 a;
-    public final ImageReceiver b;
-    public final e9b c;
-    public final fl2 d;
-    public final ImageView e;
-    public final h8c f;
-    public boolean h;
-    public final int[] n;
-    public boolean r;
-
-    public qi9(h8c h8cVar, Context context, boolean z) {
-        super(context);
-        this.a = new le0((h8c) null);
-        this.b = new ImageReceiver(this);
-        this.n = new int[1];
-        this.f = h8cVar;
-        setWillNotDraw(false);
-        int i = z ? 42 : 16;
-        e9b e9bVar = new e9b(context);
-        this.c = e9bVar;
-        e9bVar.setLines(2);
-        e9bVar.setEllipsize(TextUtils.TruncateAt.END);
-        n9c.X(e9bVar, l8c.t6, h8cVar);
-        e9bVar.setTextSize(1, 14.0f);
-        boolean z2 = xo6.a0;
-        addView(e9bVar, mgf.d(-1, -2.0f, 7, z2 ? i : 64.0f, 7.0f, z2 ? 64.0f : i, 0.0f));
-        if (z) {
-            ImageView imageView = new ImageView(context);
-            this.e = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setImageResource(R.drawable.list_reorder);
-            n9c.s(imageView, l8c.Di, null, PorterDuff.Mode.MULTIPLY);
-            imageView.setAlpha(0.0f);
-            addView(imageView, mgf.e(50, 50, (xo6.a0 ? 3 : 5) | j38.w1));
-        } else {
-            this.e = null;
-        }
-        fl2 fl2Var = new fl2(21, h8cVar, getContext());
-        this.d = fl2Var;
-        fl2Var.b(-1, l8c.X5, l8c.e7);
-        fl2Var.setDrawUnchecked(false);
-        fl2Var.setDrawBackgroundAsArc(3);
-        addView(fl2Var, mgf.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
-    }
-
-    public final void a(ui9 ui9Var, String str, boolean z) {
-        TLRPC.WebPage webPage;
-        TLRPC.Photo photo;
-        long j;
-        String str2;
-        xz5 xz5Var;
-        String str3 = str;
-        this.h = ui9Var != null ? ui9Var.g : false;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (str3 != null && str3.length() > 0 && !str3.startsWith("/")) {
-            str3 = "/".concat(str3);
-        }
-        spannableStringBuilder.append((CharSequence) "/").append((CharSequence) ui9Var.b);
-        spannableStringBuilder.setSpan(new etc(cn.o()), 0, spannableStringBuilder.length(), 33);
-        int i = l8c.A6;
-        h8c h8cVar = this.f;
-        spannableStringBuilder.setSpan(new fx4(i, h8cVar), 0, spannableStringBuilder.length(), 33);
-        if (str3 != null) {
-            spannableStringBuilder.setSpan(new fx4(l8c.i6, h8cVar), 0, Math.min(str3.length() <= 0 ? 1 : str3.length(), spannableStringBuilder.length()), 33);
-        }
-        fi7 fi7Var = ui9Var.e;
-        e9b e9bVar = this.c;
-        if (fi7Var != null) {
-            spannableStringBuilder.append((CharSequence) " ");
-            CharSequence charSequence = ui9Var.e.z;
-            if (TextUtils.isEmpty(charSequence)) {
-                charSequence = ui9Var.e.v;
-            }
-            CharSequence m = u24.m(new SpannableStringBuilder(charSequence), e9bVar.getPaint().getFontMetricsInt(), false, null, 0);
-            TLRPC.Message message = ui9Var.e.k;
-            if (message != null) {
-                fi7.O5(m, message.entities, e9bVar.getPaint().getFontMetricsInt(), false);
-            }
-            spannableStringBuilder.append(m);
-        }
-        if (ui9Var.a() > 1) {
-            spannableStringBuilder.append((CharSequence) "  ");
-            int M = cn.q.x - cn.M(80.0f);
-            int a = ui9Var.a() - 1;
-            int i2 = s0.d;
-            SpannableString spannableString = new SpannableString("+");
-            s0 s0Var = new s0(a);
-            int M2 = (int) (s0Var.c.c + cn.M(10.0f));
-            this.n[0] = M2;
-            spannableString.setSpan(s0Var, 0, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(TextUtils.ellipsize(spannableStringBuilder, e9bVar.getPaint(), (M * 1.5f) - r13[0], TextUtils.TruncateAt.END));
-            if (spannableStringBuilder2.length() > 0 && spannableStringBuilder2.charAt(spannableStringBuilder2.length() - 1) == 8230) {
-                spannableStringBuilder2.append((CharSequence) "  ");
-            }
-            spannableStringBuilder2.append((CharSequence) spannableString);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        e9bVar.setText(spannableStringBuilder);
-        int i3 = hwc.w0;
-        TLRPC.MessageMedia q1 = fi7.q1(ui9Var.e);
-        ImageReceiver imageReceiver = this.b;
-        if (q1 != null) {
-            TLRPC.Photo photo2 = q1.photo;
-            if (photo2 != null) {
-                TLRPC.PhotoSize y = ok4.y(photo2.sizes, cn.M(36.0f), true, null, true);
-                xz5 f = xz5.f(y, q1.photo);
-                fi7 fi7Var2 = ui9Var.e;
-                imageReceiver.b0(f, "36_36", fi7Var2.I1, y != null ? y.size : 0L, null, fi7Var2, 0);
-                imageReceiver.p0(cn.M(4.0f));
-            } else if (q1.document != null && (fi7.X4(ui9Var.e.k) || ui9Var.e.E4())) {
-                TLRPC.PhotoSize y2 = ok4.y(q1.document.thumbs, cn.M(36.0f), true, null, true);
-                TLRPC.Document document = q1.document;
-                if (y2 == null) {
-                    xz5 b = xz5.b(document);
-                    j = q1.document.size;
-                    xz5Var = b;
-                    str2 = "g";
-                } else {
-                    xz5 f2 = xz5.f(y2, document);
-                    j = y2.size;
-                    str2 = "36_36";
-                    xz5Var = f2;
-                }
-                long j2 = j;
-                fi7 fi7Var3 = ui9Var.e;
-                imageReceiver.b0(xz5Var, str2, fi7Var3.I1, j2, null, fi7Var3, 0);
-                imageReceiver.p0(cn.M(4.0f));
-            }
-            this.r = z;
-            invalidate();
-        }
-        if (q1 == null || (webPage = q1.webpage) == null || (photo = webPage.photo) == null) {
-            TLRPC.User f3 = hwc.h(i3).f();
-            le0 le0Var = this.a;
-            le0Var.q(f3);
-            imageReceiver.T(hwc.h(i3).f(), le0Var, null);
-            imageReceiver.p0(cn.M(36.0f));
-        } else {
-            TLRPC.PhotoSize y3 = ok4.y(photo.sizes, cn.M(36.0f), true, null, true);
-            imageReceiver.b0(xz5.f(y3, q1.webpage.photo), "36_36", ui9Var.e.I1, y3 != null ? y3.size : 0L, null, q1.webpage, 0);
-            imageReceiver.p0(cn.M(4.0f));
-        }
-        this.r = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = xo6.a0 ? getMeasuredWidth() - cn.M(51.0f) : cn.M(15.0f);
-        float M = cn.M(7.0f);
-        float M2 = cn.M(36.0f);
-        float M3 = cn.M(36.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.h0(measuredWidth, M, M2, M3);
-        imageReceiver.g(canvas);
-        super.onDraw(canvas);
-        if (this.r) {
-            Paint V0 = l8c.V0(this.f);
-            if (V0 == null) {
-                V0 = l8c.h0;
-            }
-            canvas.drawRect(cn.M(xo6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - cn.M(xo6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), V0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f) + (this.r ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setReorder(boolean z) {
-        this.e.animate().alpha((!z || this.h) ? 0.0f : 1.0f).start();
-    }
+/* loaded from: classes.dex */
+public abstract class qi9 {
+    public static final int[] a = {R.attr.background, R.attr.backgroundSplit, R.attr.backgroundStacked, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.customNavigationLayout, R.attr.displayOptions, R.attr.divider, R.attr.elevation, R.attr.height, R.attr.hideOnContentScroll, R.attr.homeAsUpIndicator, R.attr.homeLayout, R.attr.icon, R.attr.indeterminateProgressStyle, R.attr.itemPadding, R.attr.logo, R.attr.navigationMode, R.attr.popupTheme, R.attr.progressBarPadding, R.attr.progressBarStyle, R.attr.subtitle, R.attr.subtitleTextStyle, R.attr.title, R.attr.titleTextStyle};
+    public static final int[] b = {android.R.attr.layout_gravity};
+    public static final int[] c = {android.R.attr.minWidth};
+    public static final int[] d = {R.attr.background, R.attr.backgroundSplit, R.attr.closeItemLayout, R.attr.height, R.attr.subtitleTextStyle, R.attr.titleTextStyle};
+    public static final int[] e = {android.R.attr.layout, R.attr.buttonIconDimen, R.attr.buttonPanelSideLayout, R.attr.listItemLayout, R.attr.listLayout, R.attr.multiChoiceItemLayout, R.attr.showTitle, R.attr.singleChoiceItemLayout};
+    public static final int[] f = {android.R.attr.src, R.attr.srcCompat, R.attr.tint, R.attr.tintMode};
+    public static final int[] g = {android.R.attr.thumb, R.attr.tickMark, R.attr.tickMarkTint, R.attr.tickMarkTintMode};
+    public static final int[] h = {android.R.attr.textAppearance, android.R.attr.drawableTop, android.R.attr.drawableBottom, android.R.attr.drawableLeft, android.R.attr.drawableRight, android.R.attr.drawableStart, android.R.attr.drawableEnd};
+    public static final int[] i = {android.R.attr.textAppearance, R.attr.autoSizeMaxTextSize, R.attr.autoSizeMinTextSize, R.attr.autoSizePresetSizes, R.attr.autoSizeStepGranularity, R.attr.autoSizeTextType, R.attr.drawableBottomCompat, R.attr.drawableEndCompat, R.attr.drawableLeftCompat, R.attr.drawableRightCompat, R.attr.drawableStartCompat, R.attr.drawableTint, R.attr.drawableTintMode, R.attr.drawableTopCompat, R.attr.emojiCompatEnabled, R.attr.firstBaselineToTopHeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.lastBaselineToBottomHeight, R.attr.lineHeight, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] j = {android.R.attr.windowIsFloating, android.R.attr.windowAnimationStyle, R.attr.actionBarDivider, R.attr.actionBarItemBackground, R.attr.actionBarPopupTheme, R.attr.actionBarSize, R.attr.actionBarSplitStyle, R.attr.actionBarStyle, R.attr.actionBarTabBarStyle, R.attr.actionBarTabStyle, R.attr.actionBarTabTextStyle, R.attr.actionBarTheme, R.attr.actionBarWidgetTheme, R.attr.actionButtonStyle, R.attr.actionDropDownStyle, R.attr.actionMenuTextAppearance, R.attr.actionMenuTextColor, R.attr.actionModeBackground, R.attr.actionModeCloseButtonStyle, R.attr.actionModeCloseContentDescription, R.attr.actionModeCloseDrawable, R.attr.actionModeCopyDrawable, R.attr.actionModeCutDrawable, R.attr.actionModeFindDrawable, R.attr.actionModePasteDrawable, R.attr.actionModePopupWindowStyle, R.attr.actionModeSelectAllDrawable, R.attr.actionModeShareDrawable, R.attr.actionModeSplitBackground, R.attr.actionModeStyle, R.attr.actionModeTheme, R.attr.actionModeWebSearchDrawable, R.attr.actionOverflowButtonStyle, R.attr.actionOverflowMenuStyle, R.attr.activityChooserViewStyle, R.attr.alertDialogButtonGroupStyle, R.attr.alertDialogCenterButtons, R.attr.alertDialogStyle, R.attr.alertDialogTheme, R.attr.autoCompleteTextViewStyle, R.attr.borderlessButtonStyle, R.attr.buttonBarButtonStyle, R.attr.buttonBarNegativeButtonStyle, R.attr.buttonBarNeutralButtonStyle, R.attr.buttonBarPositiveButtonStyle, R.attr.buttonBarStyle, R.attr.buttonStyle, R.attr.buttonStyleSmall, R.attr.checkboxStyle, R.attr.checkedTextViewStyle, R.attr.colorAccent, R.attr.colorBackgroundFloating, R.attr.colorButtonNormal, R.attr.colorControlActivated, R.attr.colorControlHighlight, R.attr.colorControlNormal, R.attr.colorError, R.attr.colorPrimary, R.attr.colorPrimaryDark, R.attr.colorSwitchThumbNormal, R.attr.controlBackground, R.attr.dialogCornerRadius, R.attr.dialogPreferredPadding, R.attr.dialogTheme, R.attr.dividerHorizontal, R.attr.dividerVertical, R.attr.dropDownListViewStyle, R.attr.dropdownListPreferredItemHeight, R.attr.editTextBackground, R.attr.editTextColor, R.attr.editTextStyle, R.attr.homeAsUpIndicator, R.attr.imageButtonStyle, R.attr.listChoiceBackgroundIndicator, R.attr.listChoiceIndicatorMultipleAnimated, R.attr.listChoiceIndicatorSingleAnimated, R.attr.listDividerAlertDialog, R.attr.listMenuViewStyle, R.attr.listPopupWindowStyle, R.attr.listPreferredItemHeight, R.attr.listPreferredItemHeightLarge, R.attr.listPreferredItemHeightSmall, R.attr.listPreferredItemPaddingEnd, R.attr.listPreferredItemPaddingLeft, R.attr.listPreferredItemPaddingRight, R.attr.listPreferredItemPaddingStart, R.attr.panelBackground, R.attr.panelMenuListTheme, R.attr.panelMenuListWidth, R.attr.popupMenuStyle, R.attr.popupWindowStyle, R.attr.radioButtonStyle, R.attr.ratingBarStyle, R.attr.ratingBarStyleIndicator, R.attr.ratingBarStyleSmall, R.attr.searchViewStyle, R.attr.seekBarStyle, R.attr.selectableItemBackground, R.attr.selectableItemBackgroundBorderless, R.attr.spinnerDropDownItemStyle, R.attr.spinnerStyle, R.attr.switchStyle, R.attr.textAppearanceLargePopupMenu, R.attr.textAppearanceListItem, R.attr.textAppearanceListItemSecondary, R.attr.textAppearanceListItemSmall, R.attr.textAppearancePopupMenuHeader, R.attr.textAppearanceSearchResultSubtitle, R.attr.textAppearanceSearchResultTitle, R.attr.textAppearanceSmallPopupMenu, R.attr.textColorAlertDialogListItem, R.attr.textColorSearchUrl, R.attr.toolbarNavigationButtonStyle, R.attr.toolbarStyle, R.attr.tooltipForegroundColor, R.attr.tooltipFrameBackground, R.attr.viewInflaterClass, R.attr.windowActionBar, R.attr.windowActionBarOverlay, R.attr.windowActionModeOverlay, R.attr.windowFixedHeightMajor, R.attr.windowFixedHeightMinor, R.attr.windowFixedWidthMajor, R.attr.windowFixedWidthMinor, R.attr.windowMinWidthMajor, R.attr.windowMinWidthMinor, R.attr.windowNoTitle};
+    public static final int[] k = {R.attr.allowStacking};
+    public static final int[] l = {android.R.attr.checkMark, R.attr.checkMarkCompat, R.attr.checkMarkTint, R.attr.checkMarkTintMode};
+    public static final int[] m = {android.R.attr.button, R.attr.buttonCompat, R.attr.buttonTint, R.attr.buttonTintMode};
+    public static final int[] n = {android.R.attr.gravity, android.R.attr.orientation, android.R.attr.baselineAligned, android.R.attr.baselineAlignedChildIndex, android.R.attr.weightSum, R.attr.divider, R.attr.dividerPadding, R.attr.measureWithLargestChild, R.attr.showDividers};
+    public static final int[] o = {android.R.attr.dropDownHorizontalOffset, android.R.attr.dropDownVerticalOffset};
+    public static final int[] p = {android.R.attr.enabled, android.R.attr.id, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.checkableBehavior};
+    public static final int[] q = {android.R.attr.icon, android.R.attr.enabled, android.R.attr.id, android.R.attr.checked, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.title, android.R.attr.titleCondensed, android.R.attr.alphabeticShortcut, android.R.attr.numericShortcut, android.R.attr.checkable, android.R.attr.onClick, R.attr.actionLayout, R.attr.actionProviderClass, R.attr.actionViewClass, R.attr.alphabeticModifiers, R.attr.contentDescription, R.attr.iconTint, R.attr.iconTintMode, R.attr.numericModifiers, R.attr.showAsAction, R.attr.tooltipText};
+    public static final int[] r = {android.R.attr.windowAnimationStyle, android.R.attr.itemTextAppearance, android.R.attr.horizontalDivider, android.R.attr.verticalDivider, android.R.attr.headerBackground, android.R.attr.itemBackground, android.R.attr.itemIconDisabledAlpha, R.attr.preserveIconSpacing, R.attr.subMenuArrow};
+    public static final int[] s = {android.R.attr.popupBackground, android.R.attr.popupAnimationStyle, R.attr.overlapAnchor};
+    public static final int[] t = {R.attr.paddingBottomNoButtons, R.attr.paddingTopNoTitle};
+    public static final int[] u = {android.R.attr.focusable, android.R.attr.maxWidth, android.R.attr.inputType, android.R.attr.imeOptions, R.attr.closeIcon, R.attr.commitIcon, R.attr.defaultQueryHint, R.attr.goIcon, R.attr.iconifiedByDefault, R.attr.layout, R.attr.queryBackground, R.attr.queryHint, R.attr.searchHintIcon, R.attr.searchIcon, R.attr.submitBackground, R.attr.suggestionRowLayout, R.attr.voiceIcon};
+    public static final int[] v = {android.R.attr.entries, android.R.attr.popupBackground, android.R.attr.prompt, android.R.attr.dropDownWidth, R.attr.popupTheme};
+    public static final int[] w = {android.R.attr.textSize, android.R.attr.typeface, android.R.attr.textStyle, android.R.attr.textColor, android.R.attr.textColorHint, android.R.attr.textColorLink, android.R.attr.shadowColor, android.R.attr.shadowDx, android.R.attr.shadowDy, android.R.attr.shadowRadius, android.R.attr.fontFamily, android.R.attr.textFontWeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] x = {android.R.attr.gravity, android.R.attr.minHeight, R.attr.buttonGravity, R.attr.collapseContentDescription, R.attr.collapseIcon, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.logo, R.attr.logoDescription, R.attr.maxButtonHeight, R.attr.menu, R.attr.navigationContentDescription, R.attr.navigationIcon, R.attr.popupTheme, R.attr.subtitle, R.attr.subtitleTextAppearance, R.attr.subtitleTextColor, R.attr.title, R.attr.titleMargin, R.attr.titleMarginBottom, R.attr.titleMarginEnd, R.attr.titleMarginStart, R.attr.titleMarginTop, R.attr.titleMargins, R.attr.titleTextAppearance, R.attr.titleTextColor};
+    public static final int[] y = {android.R.attr.theme, android.R.attr.focusable, R.attr.paddingEnd, R.attr.paddingStart, R.attr.theme};
+    public static final int[] z = {android.R.attr.background, R.attr.backgroundTint, R.attr.backgroundTintMode};
+    public static final int[] A = {android.R.attr.id, android.R.attr.layout, android.R.attr.inflatedId};
 }

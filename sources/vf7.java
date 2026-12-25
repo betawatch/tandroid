@@ -1,24 +1,23 @@
 // default package
 
-import android.view.ActionProvider;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vf7 implements ActionProvider.VisibilityListener {
-    public final ActionProvider a;
-    public lo4 b;
+public interface vf7 {
+    boolean b(cxb cxbVar);
 
-    public vf7(yf7 yf7Var, ActionProvider actionProvider) {
-        this.a = actionProvider;
-    }
+    boolean c();
 
-    @Override // android.view.ActionProvider.VisibilityListener
-    public final void onActionProviderVisibilityChanged(boolean z) {
-        lo4 lo4Var = this.b;
-        if (lo4Var != null) {
-            qf7 qf7Var = ((uf7) lo4Var.b).n;
-            qf7Var.h = true;
-            qf7Var.p(true);
-        }
-    }
+    boolean e(ff7 ff7Var);
+
+    void f(bf7 bf7Var, boolean z);
+
+    void h(uf7 uf7Var);
+
+    boolean i(ff7 ff7Var);
+
+    void j();
+
+    void k(Context context, bf7 bf7Var);
 }

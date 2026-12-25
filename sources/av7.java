@@ -1,18 +1,12 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class av7 extends g76 {
+    public final yd8 e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class av7 {
-    public float a;
-    public float[] b;
-    public int[] c;
-    public boolean d;
-    public int[] e;
-    public float f;
-
-    public final String toString() {
-        return (this.d ? "columns " : "rows ") + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
+    public av7(int i, yd8 yd8Var) {
+        super(i, (byte) 1);
+        this.e = yd8Var;
     }
 }

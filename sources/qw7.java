@@ -1,27 +1,39 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import androidx.media3.effect.SingleInputVideoGraph$Factory;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class qw7 extends y13 {
-    public FileOutputStream a;
-    public long b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ nu7 d;
-    public int e;
+public final class qw7 implements a0d {
+    public final /* synthetic */ byte a;
+    public final qzc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qw7(nu7 nu7Var, x13 x13Var) {
-        super(x13Var);
-        this.d = nu7Var;
+    public qw7() {
+        this.a = (byte) 1;
+        this.b = new wv8();
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.i(null, this);
+    @Override // a0d
+    public final c0d a(Context context, rq2 rq2Var, b0d b0dVar, Executor executor, long j, boolean z) {
+        byte b = this.a;
+        qzc qzcVar = this.b;
+        switch (b) {
+            case 0:
+                return new rw7(context, (wj3) qzcVar, rq2Var, b0dVar, executor, z);
+            default:
+                try {
+                    return ((a0d) SingleInputVideoGraph$Factory.class.getConstructor(qzc.class).newInstance((wv8) qzcVar)).a(context, rq2Var, b0dVar, executor, j, z);
+                } catch (Exception e) {
+                    wfa.q(e);
+                    return null;
+                }
+        }
+    }
+
+    public qw7(wj3 wj3Var) {
+        this.a = (byte) 0;
+        this.b = wj3Var;
     }
 }

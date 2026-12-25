@@ -1,51 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import java.util.Collections;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class wpd implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ cqd a;
-    public final /* synthetic */ rqd b;
-    public final /* synthetic */ rqd c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ View e;
+public final class wpd {
+    public static final wpd a;
+    public static final wpd b;
+    public static final wpd c;
+    public static final wpd d;
+    public static final wpd e;
+    public static final wpd f;
+    public static final wpd h;
+    public static final wpd n;
+    public static final wpd r;
+    public static final /* synthetic */ wpd[] s;
 
-    public wpd(cqd cqdVar, rqd rqdVar, rqd rqdVar2, int i, View view) {
-        this.a = cqdVar;
-        this.b = rqdVar;
-        this.c = rqdVar2;
-        this.d = i;
-        this.e = view;
+    static {
+        wpd wpdVar = new wpd("INT", 0);
+        a = wpdVar;
+        wpd wpdVar2 = new wpd("LONG", 1);
+        b = wpdVar2;
+        wpd wpdVar3 = new wpd("FLOAT", 2);
+        c = wpdVar3;
+        wpd wpdVar4 = new wpd("DOUBLE", 3);
+        d = wpdVar4;
+        wpd wpdVar5 = new wpd("BOOLEAN", 4);
+        e = wpdVar5;
+        wpd wpdVar6 = new wpd("STRING", 5);
+        f = wpdVar6;
+        o81 o81Var = o81.c;
+        wpd wpdVar7 = new wpd("BYTE_STRING", 6);
+        h = wpdVar7;
+        wpd wpdVar8 = new wpd("ENUM", 7);
+        n = wpdVar8;
+        wpd wpdVar9 = new wpd("MESSAGE", 8);
+        r = wpdVar9;
+        s = new wpd[]{wpdVar, wpdVar2, wpdVar3, wpdVar4, wpdVar5, wpdVar6, wpdVar7, wpdVar8, wpdVar9};
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float animatedFraction = valueAnimator.getAnimatedFraction();
-        cqd cqdVar = this.a;
-        bqd bqdVar = cqdVar.a;
-        bqdVar.d(animatedFraction);
-        float b = bqdVar.b();
-        PathInterpolator pathInterpolator = ypd.e;
-        int i = Build.VERSION.SDK_INT;
-        rqd rqdVar = this.b;
-        hqd gqdVar = i >= 34 ? new gqd(rqdVar) : i >= 30 ? new fqd(rqdVar) : i >= 29 ? new eqd(rqdVar) : new dqd(rqdVar);
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            int i3 = this.d & i2;
-            oqd oqdVar = rqdVar.a;
-            if (i3 == 0) {
-                gqdVar.c(i2, oqdVar.f(i2));
-            } else {
-                b36 f = oqdVar.f(i2);
-                b36 f2 = this.c.a.f(i2);
-                float f3 = 1.0f - b;
-                gqdVar.c(i2, rqd.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
-            }
-        }
-        ypd.g(this.e, gqdVar.b(), Collections.singletonList(cqdVar));
+    public static wpd valueOf(String str) {
+        return (wpd) Enum.valueOf(wpd.class, str);
+    }
+
+    public static wpd[] values() {
+        return (wpd[]) s.clone();
     }
 }

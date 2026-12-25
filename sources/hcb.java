@@ -1,39 +1,50 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_updateStarGiftPrice;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hcb implements we {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ meb b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+public final class hcb extends View {
+    public final Paint a;
+    public final io b;
+    public final io c;
+    public float d;
+    public float e;
 
-    public /* synthetic */ hcb(meb mebVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
-        this.a = b;
-        this.b = mebVar;
-        this.c = tL_starGiftUnique;
+    public hcb(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        byte b = 5;
+        gab gabVar = new gab(this, b);
+        k93 k93Var = k93.h;
+        this.b = new io(gabVar, 420L, k93Var, 0);
+        this.c = new io(new gab(this, b), 420L, k93Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        meb mebVar = this.b;
-        switch (b) {
-            case 0:
-                l31 h = efVar.h(-1, true, true);
-                h.d();
-                TLMethod_payments_updateStarGiftPrice tLMethod_payments_updateStarGiftPrice = new TLMethod_payments_updateStarGiftPrice();
-                tLMethod_payments_updateStarGiftPrice.stargift = mebVar.t1();
-                tLMethod_payments_updateStarGiftPrice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(mebVar.a).sendRequest(tLMethod_payments_updateStarGiftPrice, new zi8((Object) mebVar, (Object) h, (Object) tL_starGiftUnique, (byte) 20));
-                break;
-            default:
-                m31.w(mebVar.getContext(), "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.b.f(false, this.d);
+        float e = this.c.e(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = cn.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int q1 = d7c.q1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(d7c.q1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
         }
     }
 }

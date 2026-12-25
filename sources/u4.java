@@ -14,7 +14,7 @@ import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class u4 {
     public static boolean a(float[] fArr) {
@@ -23,27 +23,27 @@ public abstract class u4 {
         return f == f2 && f2 == fArr[2];
     }
 
-    public static v53 b(Intent intent) {
+    public static t53 b(Intent intent) {
         CreateCredentialException createCredentialException = (CreateCredentialException) intent.getSerializableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_EXCEPTION", CreateCredentialException.class);
         if (createCredentialException == null) {
             return null;
         }
         String type = createCredentialException.getType();
         type.getClass();
-        return o2f.a(createCredentialException.getMessage(), type);
+        return k1f.a(createCredentialException.getMessage(), type);
     }
 
-    public static d63 c(String str, Intent intent) {
+    public static b63 c(String str, Intent intent) {
         CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_RESPONSE", CreateCredentialResponse.class);
         if (createCredentialResponse == null) {
             return null;
         }
         Bundle data = createCredentialResponse.getData();
         data.getClass();
-        return j4f.a(str, data);
+        return b3f.a(str, data);
     }
 
-    public static w45 d(Intent intent) {
+    public static u45 d(Intent intent) {
         intent.getClass();
         GetCredentialException getCredentialException = (GetCredentialException) intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
         if (getCredentialException == null) {
@@ -51,10 +51,10 @@ public abstract class u4 {
         }
         String type = getCredentialException.getType();
         type.getClass();
-        return o2f.b(getCredentialException.getMessage(), type);
+        return k1f.b(getCredentialException.getMessage(), type);
     }
 
-    public static z45 e(Intent intent) {
+    public static x45 e(Intent intent) {
         intent.getClass();
         GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
         if (getCredentialResponse == null) {
@@ -66,7 +66,7 @@ public abstract class u4 {
         type.getClass();
         Bundle data = credential.getData();
         data.getClass();
-        return new z45(b5f.a(type, data));
+        return new x45(z3f.a(type, data));
     }
 
     public static AccessibilityNodeInfo.AccessibilityAction f() {
@@ -114,6 +114,6 @@ public abstract class u4 {
         bh0Var.h("uGainmapGamma", gamma);
         bh0Var.g("uDisplayRatioHdr", gainmap.getDisplayRatioForFullHdr());
         bh0Var.g("uDisplayRatioSdr", gainmap.getMinDisplayRatioForHdrTransition());
-        q2e.d();
+        i1e.d();
     }
 }

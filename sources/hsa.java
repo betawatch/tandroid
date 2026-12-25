@@ -1,60 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class hsa {
-    public static final gsa Companion = new gsa();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final nc7 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
 
-    public /* synthetic */ hsa(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 != (i & 31)) {
-            wkf.a(i, 31, fsa.a.d());
-            throw null;
-        }
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    static {
+        String str = swc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
+    }
+
+    public hsa(int i2, String str, nc7 nc7Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = nc7Var;
+        this.d = bundle;
+        this.e = token;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (obj instanceof hsa) {
+            hsa hsaVar = (hsa) obj;
+            if (this.a == hsaVar.a && TextUtils.equals(this.b, hsaVar.b) && this.c == hsaVar.c && Objects.equals(this.e, hsaVar.e)) {
+                return true;
+            }
         }
-        if (!(obj instanceof hsa)) {
-            return false;
-        }
-        hsa hsaVar = (hsa) obj;
-        return q46.a(this.a, hsaVar.a) && q46.a(this.b, hsaVar.b) && q46.a(this.c, hsaVar.c) && q46.a(this.d, hsaVar.d) && q46.a(this.e, hsaVar.e);
+        return false;
     }
 
     public final int hashCode() {
-        Boolean bool = this.a;
-        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
-        Double d = this.b;
-        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
-        Integer num = this.c;
-        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
-        Integer num2 = this.d;
-        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
-        Long l = this.e;
-        return hashCode4 + (l != null ? l.hashCode() : 0);
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
     }
 
     public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
-    }
-
-    public hsa(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

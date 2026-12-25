@@ -1,52 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qua extends LinearLayout implements e8c {
-    public final h8c a;
-    public final vj6 b;
-    public final vj6 c;
-    public final f81 d;
-    public final f81 e;
+public final class qua extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
 
-    public qua(Context context, h8c h8cVar) {
+    public qua(Context context, hd9 hd9Var) {
         super(context);
-        this.a = h8cVar;
-        setOrientation(1);
-        int i = l8c.A6;
-        vj6 a = lpf.a(context, 15.0f, i, true, h8cVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, mgf.t(-1, -2, 55, 32, 20, 32, 0));
-        vj6 a2 = lpf.a(context, 13.0f, i, false, h8cVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, mgf.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        f81 g = xyb.g(24, h8cVar, context, true);
-        this.d = g;
-        f81 g2 = xyb.g(24, h8cVar, context, true);
-        this.e = g2;
-        linearLayout.addView(g, mgf.q(0, 42, 1.0f, j38.w1, 0, 0, 12, 0));
-        linearLayout.addView(g2, mgf.q(0, 42, 1.0f, j38.w1, 0, 0, 0, 0));
-        addView(linearLayout, mgf.t(-1, -2, 55, 24, 18, 24, 16));
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.A6));
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
     }
 
-    @Override // e8c
-    public final void updateColors() {
-        int i = l8c.A6;
-        h8c h8cVar = this.a;
-        this.b.setTextColor(l8c.u0(i, h8cVar));
-        this.c.setTextColor(l8c.u0(i, h8cVar));
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(this.a), TLObject.FLAG_30));
+    }
+
+    public void setSize(int i) {
+        this.a = i;
+    }
+
+    public qua(Context context, Object obj) {
+        this(context, (hd9) null);
+    }
+
+    public qua(Context context) {
+        this(context, (hd9) null);
+    }
+
+    public qua(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 }

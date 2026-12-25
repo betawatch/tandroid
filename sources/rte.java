@@ -1,55 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class rte extends bgf {
-    private static final rte zzg;
-    private static volatile qof zzh;
-    private int zzc;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
+public final class rte implements k68 {
+    public static final rte a = new rte();
 
     static {
-        rte rteVar = new rte();
-        zzg = rteVar;
-        bgf.g(rte.class, rteVar);
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, qof] */
-    @Override // bgf
-    public final Object d(int i) {
-        qof qofVar;
-        switch (bve.a[i - 1]) {
-            case 1:
-                return new rte();
-            case 2:
-                return new pte(zzg);
-            case 3:
-                return new fpf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", rve.h, "zze", rve.i, "zzf"});
-            case 4:
-                return zzg;
-            case 5:
-                qof qofVar2 = zzh;
-                if (qofVar2 != null) {
-                    return qofVar2;
-                }
-                synchronized (rte.class) {
-                    qof qofVar3 = zzh;
-                    qofVar = qofVar3;
-                    if (qofVar3 == null) {
-                        ?? wffVar = new wff();
-                        zzh = wffVar;
-                        qofVar = wffVar;
-                    }
-                }
-                return qofVar;
-            case 6:
-                return (byte) 1;
-            default:
-                uod.b();
-            case 7:
-                return null;
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

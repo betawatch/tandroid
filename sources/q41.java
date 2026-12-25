@@ -1,15 +1,21 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class q41 extends FrameLayout implements v41 {
-    @Override // v41
-    public final void a() {
-    }
+public interface q41 {
+    boolean a();
 
-    @Override // v41
-    public final void b() {
-    }
+    void b(float f);
+
+    void c(u51 u51Var);
+
+    boolean d();
+
+    int e(int i);
+
+    boolean f(int i);
+
+    void g(u51 u51Var);
+
+    int h(int i);
 }

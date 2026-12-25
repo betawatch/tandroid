@@ -1,15 +1,16 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class pma {
+    public static final pma d = new pma(new ug1());
+    public final long a;
+    public final String b;
+    public final int c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class pma extends mma {
-    public final /* synthetic */ qma g0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pma(qma qmaVar, lwb lwbVar, Context context, ama amaVar, fz9 fz9Var) {
-        super(lwbVar, context, amaVar, fz9Var);
-        this.g0 = qmaVar;
+    public pma(ug1 ug1Var) {
+        this.a = ug1Var.b;
+        this.b = (String) ug1Var.c;
+        this.c = ug1Var.a;
     }
 }

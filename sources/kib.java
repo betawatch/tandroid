@@ -1,43 +1,46 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.ImageView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class kib extends gtc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class kib extends sib {
+    public final /* synthetic */ boolean q0;
+    public final /* synthetic */ int r0;
+    public final /* synthetic */ vib s0;
 
-    static {
-        gtc.h(new kib());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kib(vib vibVar, Context context, z6c z6cVar, boolean z, int i) {
+        super(context, z6cVar);
+        this.s0 = vibVar;
+        this.q0 = z;
+        this.r0 = i;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        lib libVar = (lib) view;
-        ImageView imageView = libVar.b;
-        kp kpVar = libVar.a;
-        int i = libVar.c;
-        int i2 = htcVar.d;
-        boolean z2 = i == i2;
-        libVar.c = i2;
-        kpVar.c(htcVar.m, z2, true);
-        l8c.t0(htcVar.r ? l8c.i6 : l8c.A6);
-        n9c.U(kpVar, htcVar.r ? l8c.i6 : l8c.A6, null);
-        n9c.s(imageView, htcVar.r ? l8c.i6 : l8c.A6, null, PorterDuff.Mode.SRC_IN);
-        if (z2) {
-            imageView.animate().rotation(htcVar.f ? 0.0f : 180.0f).setDuration(340L).setInterpolator(m93.h);
-        } else {
-            imageView.setRotation(htcVar.f ? 0.0f : 180.0f);
+    @Override // sib
+    public final void e(int i) {
+        long j = i;
+        vib vibVar = this.s0;
+        vibVar.E0(j);
+        d81 d81Var = vibVar.v1;
+        if (d81Var != null) {
+            d81Var.i(eib.h1(false, uo6.a0(null, null, 2131744500, uo6.E(j, ',')), vibVar.L1), true, true);
         }
-        libVar.d = z;
-        libVar.setWillNotDraw(!z);
+        if (this.q0) {
+            sm6 sm6Var = vibVar.z1;
+            sm6Var.g = j;
+            vibVar.A1.set(sm6Var);
+            int i2 = this.r0;
+            f(ls5.b(i2, i, 3), ls5.b(i2, i, 4), true);
+        }
     }
 
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new lib(context);
+    @Override // sib
+    public final void setValue(int i) {
+        super.setValue(i);
+        if (this.q0) {
+            int i2 = this.r0;
+            f(ls5.b(i2, i, 3), ls5.b(i2, i, 4), true);
+        }
     }
 }

@@ -1,20 +1,30 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xn4 extends xr5 {
-    public final nk r;
+public final /* synthetic */ class xn4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yn4 b;
 
-    public xn4(Context context, h8c h8cVar) {
-        super(context);
-        nk nkVar = new nk(context, true, true, true, (byte) 1);
-        this.r = nkVar;
-        nkVar.setGravity(xo6.a0 ? 3 : 5);
-        n9c.U(nkVar, l8c.F6, h8cVar);
-        nkVar.setTextSize(cn.O(15.0f));
-        addView(nkVar, mgf.d(-1, 18.0f, (xo6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
-        anf.b(nkVar, 0.04f, 1.2f);
+    public /* synthetic */ xn4(yn4 yn4Var, byte b) {
+        this.a = b;
+        this.b = yn4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yn4 yn4Var = this.b;
+        switch (b) {
+            case 0:
+                yn4Var.d();
+                break;
+            case 1:
+                yn4Var.a();
+                break;
+            default:
+                yn4Var.b(yn4Var.H);
+                break;
+        }
     }
 }

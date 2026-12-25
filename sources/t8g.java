@@ -1,156 +1,141 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.net.Uri;
+import java.util.HashMap;
+import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
 /* loaded from: classes.dex */
-public final class t8g extends gzd {
-    public final AtomicReference c;
-    public final rq9 d;
+public abstract class t8g {
+    public static HashMap f;
+    public static Object k;
+    public static boolean l;
+    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
+    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
+    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
+    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
+    public static final AtomicBoolean e = new AtomicBoolean();
+    public static final HashMap g = new HashMap();
+    public static final HashMap h = new HashMap();
+    public static final HashMap i = new HashMap();
+    public static final HashMap j = new HashMap();
+    public static final String[] m = new String[0];
 
-    public t8g(k9g k9gVar) {
-        super((byte) 1);
-        this.c = new AtomicReference(k9gVar);
-        this.d = new rq9(k9gVar.i, (byte) 3);
+    public static Object a(HashMap hashMap, String str, Object obj) {
+        synchronized (t8g.class) {
+            if (!hashMap.containsKey(str)) {
+                return null;
+            }
+            Object obj2 = hashMap.get(str);
+            if (obj2 != null) {
+                obj = obj2;
+            }
+            return obj;
+        }
     }
 
-    @Override // gzd
-    public final void T(xt xtVar, String str, String str2, boolean z) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
+    
+        if (r14 != null) goto L54;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static String b(ContentResolver contentResolver, String str) {
+        Cursor query;
+        String str2;
+        synchronized (t8g.class) {
+            c(contentResolver);
+            Object obj = k;
+            if (f.containsKey(str)) {
+                String str3 = (String) f.get(str);
+                return str3 != null ? str3 : null;
+            }
+            for (String str4 : m) {
+                if (str.startsWith(str4)) {
+                    if (!l || f.isEmpty()) {
+                        String[] strArr = m;
+                        HashMap hashMap = f;
+                        query = contentResolver.query(b, null, null, strArr, null);
+                        TreeMap treeMap = new TreeMap();
+                        if (query != null) {
+                            while (query.moveToNext()) {
+                                try {
+                                    treeMap.put(query.getString(0), query.getString(1));
+                                } finally {
+                                    query.close();
+                                }
+                            }
+                        }
+                        hashMap.putAll(treeMap);
+                        l = true;
+                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
+                            r3 = str2;
+                        }
+                    }
+                    return r3;
+                }
+            }
+            query = contentResolver.query(a, null, null, new String[]{str}, null);
+            if (query != null) {
+                try {
+                    if (query.moveToFirst()) {
+                        String string = query.getString(1);
+                        if (string != null && string.equals(null)) {
+                            string = null;
+                        }
+                        d(obj, str, string);
+                        if (string != null) {
+                            r3 = string;
+                        }
+                        return r3;
+                    }
+                } finally {
+                }
+            }
+            d(obj, str, null);
+        }
+    }
+
+    public static void c(ContentResolver contentResolver) {
+        HashMap hashMap = f;
+        AtomicBoolean atomicBoolean = e;
+        if (hashMap == null) {
+            atomicBoolean.set(false);
+            f = new HashMap();
+            k = new Object();
+            l = false;
+            contentResolver.registerContentObserver(a, true, new sg1(null, (byte) 1));
             return;
         }
-        k9gVar.F = xtVar;
-        k9gVar.T = xtVar.a;
-        k9gVar.U = str2;
-        k9gVar.L = str;
-        synchronized (k9g.Y) {
+        if (atomicBoolean.getAndSet(false)) {
+            f.clear();
+            g.clear();
+            h.clear();
+            i.clear();
+            j.clear();
+            k = new Object();
+            l = false;
         }
     }
 
-    @Override // gzd
-    public final void V(int i) {
-        if (((k9g) this.c.get()) == null) {
-            return;
-        }
-        synchronized (k9g.Y) {
-        }
-    }
-
-    @Override // gzd
-    public final void W(int i) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar != null) {
-            k9gVar.T = null;
-            k9gVar.U = null;
-            k9gVar.D(i);
-            if (k9gVar.H != null) {
-                this.d.post(new bi0(k9gVar, i, (byte) 6));
+    public static void d(Object obj, String str, String str2) {
+        synchronized (t8g.class) {
+            if (obj == k) {
+                f.put(str, str2);
             }
         }
     }
 
-    @Override // gzd
-    public final void X(int i) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
-            return;
-        }
-        k9gVar.D(i);
-    }
-
-    @Override // gzd
-    public final void Y(yxd yxdVar) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
-            return;
-        }
-        k9g.X.b("onApplicationStatusChanged", new Object[0]);
-        this.d.post(new f25((Object) k9gVar, (Object) yxdVar, (byte) 25));
-    }
-
-    @Override // gzd
-    public final void Z(int i) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
-            return;
-        }
-        k9gVar.D(i);
-    }
-
-    @Override // gzd
-    public final void a0(String str, byte[] bArr) {
-        if (((k9g) this.c.get()) == null) {
-            return;
-        }
-        k9g.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    @Override // gzd
-    public final void c0(kyd kydVar) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
-            return;
-        }
-        k9g.X.b("onDeviceStatusChanged", new Object[0]);
-        this.d.post(new f25((Object) k9gVar, (Object) kydVar, (byte) 24));
-    }
-
-    @Override // gzd
-    public final void d0(int i) {
-        k9g k9gVar = null;
-        k9g k9gVar2 = (k9g) this.c.getAndSet(null);
-        if (k9gVar2 != null) {
-            k9gVar2.R = -1;
-            k9gVar2.S = -1;
-            k9gVar2.F = null;
-            k9gVar2.L = null;
-            k9gVar2.P = 0.0d;
-            k9gVar2.E();
-            k9gVar2.M = false;
-            k9gVar2.Q = null;
-            k9gVar = k9gVar2;
-        }
-        if (k9gVar != null) {
-            k9g.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
-            if (i != 0) {
-                int i2 = k9gVar.C.get();
-                i4e i4eVar = k9gVar.k;
-                i4eVar.sendMessage(i4eVar.obtainMessage(6, i2, 2));
+    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
+        synchronized (t8g.class) {
+            if (obj == k) {
+                hashMap.put(str, obj2);
+                f.remove(str);
             }
         }
-    }
-
-    @Override // gzd
-    public final void e0(long j) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
-            return;
-        }
-        k9gVar.C(0, j);
-    }
-
-    @Override // gzd
-    public final void f0(int i, long j) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
-            return;
-        }
-        k9gVar.C(i, j);
-    }
-
-    @Override // gzd
-    public final void g0() {
-        k9g.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
-    }
-
-    @Override // gzd
-    public final void i0(String str, String str2) {
-        k9g k9gVar = (k9g) this.c.get();
-        if (k9gVar == null) {
-            return;
-        }
-        k9g.X.b("Receive (type=text, ns=%s) %s", str, str2);
-        this.d.post(new x12(k9gVar, str, str2, false, (byte) 10));
     }
 }

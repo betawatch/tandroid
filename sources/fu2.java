@@ -1,39 +1,43 @@
 // default package
 
-import java.io.Serializable;
 import java.util.Comparator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fu2 extends ua8 implements Serializable {
-    public final Comparator a;
+public final class fu2 extends gu2 {
+    public final int d;
 
-    public fu2(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    public fu2(int i) {
+        this.d = i;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
+    @Override // gu2
+    public final int f() {
+        return this.d;
     }
 
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof fu2) {
-            return this.a.equals(((fu2) obj).a);
-        }
-        return false;
+    @Override // gu2
+    public final gu2 a(int i, int i2) {
+        return this;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // gu2
+    public final gu2 b(long j, long j2) {
+        return this;
     }
 
-    public final String toString() {
-        return this.a.toString();
+    @Override // gu2
+    public final gu2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // gu2
+    public final gu2 e(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // gu2
+    public final gu2 c(Object obj, Object obj2, Comparator comparator) {
+        return this;
     }
 }

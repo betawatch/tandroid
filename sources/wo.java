@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseArray;
 import android.util.StateSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class wo extends Drawable.ConstantState {
     public boolean A;
@@ -20,8 +20,8 @@ public final class wo extends Drawable.ConstantState {
     public boolean F;
     public boolean G;
     public int[][] H;
-    public mv6 I;
-    public v7b J;
+    public jv6 I;
+    public w6b J;
     public final zo a;
     public Resources b;
     public int c;
@@ -60,7 +60,7 @@ public final class wo extends Drawable.ConstantState {
         int i = woVar != null ? woVar.c : 0;
         int i2 = zo.N;
         i = resources != null ? resources.getDisplayMetrics().densityDpi : i;
-        i = i == 0 ? j38.p2 : i;
+        i = i == 0 ? v28.p2 : i;
         this.c = i;
         if (woVar != null) {
             this.d = woVar.d;
@@ -131,8 +131,8 @@ public final class wo extends Drawable.ConstantState {
             this.J = woVar.J;
         } else {
             this.H = new int[this.g.length][];
-            this.I = new mv6();
-            this.J = new v7b();
+            this.I = new jv6();
+            this.J = new w6b();
         }
     }
 
@@ -261,11 +261,11 @@ public final class wo extends Drawable.ConstantState {
         if (i < 0) {
             return 0;
         }
-        v7b v7bVar = this.J;
+        w6b w6bVar = this.J;
         int i2 = 0;
-        v7bVar.getClass();
-        int a = mx3.a(v7bVar.c, i, v7bVar.a);
-        if (a >= 0 && (r3 = v7bVar.b[a]) != c6e.a) {
+        w6bVar.getClass();
+        int a = kx3.a(w6bVar.c, i, w6bVar.a);
+        if (a >= 0 && (r3 = w6bVar.b[a]) != u4e.a) {
             i2 = r3;
         }
         return i2.intValue();

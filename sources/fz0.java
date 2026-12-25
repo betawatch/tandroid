@@ -1,51 +1,61 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class fz0 implements ValueAnimator.AnimatorUpdateListener {
+public final class fz0 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ float b;
     public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ sz0 f;
+    public final /* synthetic */ rz0 d;
 
-    public fz0(sz0 sz0Var, boolean z, float f, float f2, float f3, float f4) {
-        this.f = sz0Var;
+    public fz0(rz0 rz0Var, boolean z, float f, float f2) {
+        this.d = rz0Var;
         this.a = z;
         this.b = f;
         this.c = f2;
-        this.d = f3;
-        this.e = f4;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        sz0 sz0Var = this.f;
-        kz0 kz0Var = sz0Var.H;
-        pz0 pz0Var = sz0Var.b0;
-        jz0 jz0Var = sz0Var.x;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        sz0Var.l0 = floatValue;
-        if (!this.a) {
-            floatValue = 1.0f - floatValue;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        rz0 rz0Var = this.d;
+        jz0 jz0Var = rz0Var.H;
+        oz0 oz0Var = rz0Var.b0;
+        iz0 iz0Var = rz0Var.x;
+        rz0Var.m0 = false;
+        boolean z = this.a;
+        if (z) {
+            iz0Var.setForceOffsetY(-cn.M(24.0f));
+            iz0Var.setTopActionBarOffsetY(-cn.M(24.0f));
+            iz0Var.setSwipeOffsetY(0.0f);
+            f = rz0Var.l0;
+        } else {
+            rz0Var.I();
+            rz0Var.L();
+            float M = cn.M(24.0f);
+            float f2 = this.b;
+            iz0Var.setForceOffsetY(f2 - M);
+            iz0Var.setTopActionBarOffsetY(f2 - cn.M(24.0f));
+            iz0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - rz0Var.l0;
         }
-        sz0Var.k0 = floatValue;
-        pz0Var.setAlpha(1.0f - floatValue);
-        pz0Var.setTranslationY((-a.getCurrentActionBarHeight()) * sz0Var.k0);
-        float f = this.b;
-        float f2 = sz0Var.l0;
-        float f3 = this.c;
-        jz0Var.setTranslationY(cn.V1(f, f3, f2));
-        jz0Var.setTranslationX(cn.V1(this.d, 0.0f, sz0Var.l0));
-        sz0Var.q0.setTranslationX(cn.V1(this.e, 0.0f, sz0Var.l0));
-        sz0Var.r0.setAlpha(sz0Var.k0);
-        sz0Var.f.invalidate();
-        kz0Var.setViewPortHeightOffset(jz0Var.getTranslationY() - f3);
-        kz0Var.l(false, false);
-        sz0Var.H();
+        rz0Var.k0 = f;
+        oz0Var.setAlpha(1.0f - f);
+        oz0Var.setTranslationY((-a.getCurrentActionBarHeight()) * rz0Var.k0);
+        rz0Var.r0.setAlpha(rz0Var.k0);
+        if (z) {
+            oz0Var.setVisibility(8);
+        }
+        iz0Var.setSwipeOffsetAnimationDisallowed(false);
+        iz0Var.setTranslationX(cn.V1(this.c, 0.0f, rz0Var.l0));
+        rz0Var.q0.setTranslationX(0.0f);
+        rz0Var.f.invalidate();
+        jz0Var.setViewPortHeightOffset(0.0f);
+        jz0Var.l(true, true);
+        rz0Var.H();
     }
 }

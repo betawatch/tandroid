@@ -1,107 +1,58 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class kxd extends Fragment implements lg6 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final ov8 a = new ov8();
+public final class kxd extends c4 {
+    public static final Parcelable.Creator<kxd> CREATOR = new jwd(12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    @Override // lg6
-    public final void a(String str, hg6 hg6Var) {
-        this.a.a(str, hg6Var);
+    public kxd(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override // lg6
-    public final hg6 b(Class cls, String str) {
-        return (hg6) cls.cast(((Map) this.a.b).get(str));
-    }
-
-    @Override // android.app.Fragment
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((hg6) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+    public final boolean equals(Object obj) {
+        if (obj instanceof kxd) {
+            kxd kxdVar = (kxd) obj;
+            if (this.a == kxdVar.a && this.b == kxdVar.b && this.c == kxdVar.c && this.d == kxdVar.d) {
+                return true;
+            }
         }
+        return false;
     }
 
-    @Override // lg6
-    public final Activity e() {
-        return getActivity();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
     }
 
-    @Override // android.app.Fragment
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((hg6) it.next()).onActivityResult(i, i2, intent);
-        }
+    public final String toString() {
+        StringBuilder p = yw2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        p.append(this.d);
+        p.append(" system time ms: ");
+        p.append(this.c);
+        return p.toString();
     }
 
-    @Override // android.app.Fragment
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 5;
-        Iterator it = ((Map) ov8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((hg6) it.next()).onDestroy();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 3;
-        Iterator it = ((Map) ov8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((hg6) it.next()).onResume();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 2;
-        Iterator it = ((Map) ov8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((hg6) it.next()).onStart();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        ov8 ov8Var = this.a;
-        ov8Var.a = (byte) 4;
-        Iterator it = ((Map) ov8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((hg6) it.next()).onStop();
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        nlf.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        nlf.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        nlf.s(parcel, r);
     }
 }

@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class m66 extends l86 {
-    public static final /* synthetic */ long f = ez.a.objectFieldOffset(m66.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final c15 e;
-
-    public m66(c15 c15Var) {
-        this.e = c15Var;
+public abstract class m66 extends uj0 {
+    static {
+        or6.a(m66.class);
     }
 
-    @Override // l86
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // l86
-    public final void l(Throwable th) {
-        if (ez.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    public static byte[] e(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
         }
+        return bArr;
     }
 }

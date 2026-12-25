@@ -1,19 +1,18 @@
 // default package
 
-import android.app.Notification;
+import android.content.ComponentName;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class y38 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
-    }
+public final class y38 {
+    public final ComponentName a;
+    public gx5 c;
+    public boolean b = false;
+    public final ArrayDeque d = new ArrayDeque();
+    public int e = 0;
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
-    }
-
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    public y38(ComponentName componentName) {
+        this.a = componentName;
     }
 }

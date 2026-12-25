@@ -2,28 +2,96 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class gs1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
+    public final /* synthetic */ vx1 a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ yx1 d;
+    public final /* synthetic */ q4b c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ kx1 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ wx1 h;
 
-    public gs1(yx1 yx1Var, boolean z, boolean z2, boolean z3) {
-        this.d = yx1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public gs1(wx1 wx1Var, vx1 vx1Var, boolean z, q4b q4bVar, boolean z2, kx1 kx1Var, boolean z3) {
+        this.h = wx1Var;
+        this.a = vx1Var;
+        this.b = z;
+        this.c = q4bVar;
+        this.d = z2;
+        this.e = kx1Var;
+        this.f = z3;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        yx1 yx1Var = this.d;
-        yx1Var.f3 = null;
-        yx1Var.c3.setVisibility(this.a ? 0 : 4);
-        yx1Var.e3.setVisibility(this.b ? 0 : 4);
-        yx1Var.d3.setVisibility(this.c ? 0 : 4);
+        wx1 wx1Var = this.h;
+        vx1[] vx1VarArr = wx1Var.V2;
+        q4b[] q4bVarArr = wx1Var.W2;
+        yg0[] yg0VarArr = wx1Var.U2;
+        Object tag = wx1Var.Y2.getTag();
+        NumberTextView numberTextView = wx1Var.Y2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int i7 = wx1Var.i7();
+            wx1Var.Y2.a(Math.min(i7 - 1, Math.max(1, i7 - wx1Var.e5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
+        }
+        wx1Var.Y2.setTranslationY(0.0f);
+        q4bVarArr[0].setTranslationX(0.0f);
+        q4bVarArr[1].setTranslationX(0.0f);
+        wx1Var.Y2.setTranslationX(wx1Var.Z2 + 0.0f);
+        vx1 vx1Var = this.a;
+        vx1Var.setTranslationY(0.0f);
+        q4b q4bVar = this.c;
+        if (!this.b) {
+            vx1Var.setTranslationY(0.0f);
+            q4bVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        kx1 kx1Var = this.e;
+        if (!z) {
+            kx1Var.setTranslationY(0.0f);
+        }
+        vx1VarArr[0].setTranslationX(0.0f);
+        vx1VarArr[1].setTranslationX(0.0f);
+        yg0VarArr[1].setAlpha(1.0f);
+        yg0VarArr[1].setScaleX(1.0f);
+        yg0VarArr[1].setScaleY(1.0f);
+        yg0VarArr[0].setAlpha(1.0f);
+        yg0VarArr[0].setScaleX(1.0f);
+        yg0VarArr[0].setScaleY(1.0f);
+        q4b q4bVar2 = q4bVarArr[0];
+        q4bVarArr[1] = q4bVar2;
+        q4bVarArr[0] = q4bVar;
+        q4bVar2.setVisibility(4);
+        kx1[] kx1VarArr = wx1Var.X2;
+        kx1 kx1Var2 = kx1VarArr[0];
+        kx1VarArr[1] = kx1Var2;
+        kx1VarArr[0] = kx1Var;
+        kx1Var2.setVisibility(4);
+        vx1 vx1Var2 = vx1VarArr[0];
+        if (vx1Var != vx1Var2) {
+            vx1VarArr[1] = vx1Var2;
+            vx1VarArr[0] = vx1Var;
+            vx1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            yg0VarArr[1].setImageBitmap(null);
+            yg0VarArr[1].setVisibility(4);
+        }
+        yg0 yg0Var = yg0VarArr[1];
+        yg0 yg0Var2 = yg0VarArr[0];
+        yg0VarArr[1] = yg0Var2;
+        yg0VarArr[0] = yg0Var;
+        yg0Var2.setAlpha(1.0f);
+        yg0VarArr[1].setScaleX(1.0f);
+        yg0VarArr[1].setScaleY(1.0f);
+        yg0VarArr[1].setVisibility(4);
+        wx1Var.a3[0] = null;
+        wx1Var.T2 = false;
     }
 }

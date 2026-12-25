@@ -1,28 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class x6f {
-    public static final Class a;
-    public static final boolean b;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
 
-    static {
-        Class<?> cls;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        b = cls2 != null;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class x6f implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    public static boolean a() {
-        return (a == null || b) ? false : true;
+    public static x6f d(byte... bArr) {
+        bArr.getClass();
+        m7f m7fVar = new m7f(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return nvf.a(m7fVar);
+        } finally {
+            try {
+                m7fVar.close();
+            } catch (IOException unused) {
+            }
+        }
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final x6f b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (x6f) cls.cast(this);
+        }
+        throw new n6f(jz6.o("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

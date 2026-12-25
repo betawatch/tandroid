@@ -1,74 +1,91 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasscodeActivity;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_auth_finishPasskeyLogin;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class if8 extends i6b {
-    public final /* synthetic */ FrameLayout a0;
-    public final /* synthetic */ PasscodeActivity b0;
+public final class if8 implements g73 {
+    public final /* synthetic */ uu6 a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public if8(PasscodeActivity passcodeActivity, Context context, FrameLayout frameLayout) {
-        super(context, null);
-        this.b0 = passcodeActivity;
-        this.a0 = frameLayout;
+    public if8(uu6 uu6Var, Context context, int i) {
+        this.a = uu6Var;
+        this.b = context;
+        this.c = i;
     }
 
-    @Override // i6b, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredHeight;
-        v4b v4bVar;
-        PasscodeActivity passcodeActivity = this.b0;
-        int visibility = passcodeActivity.w.getVisibility();
-        FrameLayout frameLayout = this.a0;
-        if (visibility == 8 || J() < cn.M(20.0f)) {
-            if (passcodeActivity.w.getVisibility() != 8) {
-                int measuredWidth = getMeasuredWidth();
-                measuredHeight = getMeasuredHeight() - cn.M(230.0f);
-                frameLayout.layout(0, 0, measuredWidth, measuredHeight);
-            } else {
-                int measuredWidth2 = getMeasuredWidth();
-                measuredHeight = getMeasuredHeight();
-                frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
-            }
-        } else if (passcodeActivity.w0()) {
-            int measuredWidth3 = getMeasuredWidth();
-            measuredHeight = J() + (getMeasuredHeight() - cn.M(230.0f));
-            frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
-        } else {
-            int measuredWidth4 = getMeasuredWidth();
-            measuredHeight = getMeasuredHeight();
-            frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
-        }
-        v4bVar = ((e) passcodeActivity).simpleActionBar;
-        View view = v4bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-        if (view != null && view.getParent() == this) {
-            view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-        }
-        passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), cn.M(230.0f) + measuredHeight);
-        K();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        v4b v4bVar;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        PasscodeActivity passcodeActivity = this.b0;
-        this.a0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || J() >= cn.M(20.0f)) ? size2 : size2 - cn.M(230.0f), TLObject.FLAG_30));
-        passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(230.0f), TLObject.FLAG_30));
-        v4bVar = ((e) passcodeActivity).simpleActionBar;
-        View view = v4bVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
-        if (view == null || view.getParent() != this) {
+    @Override // g73
+    public final void b(Object obj) {
+        u45 u45Var = (u45) obj;
+        boolean z = u45Var instanceof z18;
+        uu6 uu6Var = this.a;
+        if (z) {
+            uu6Var.a(0L, null, "EMPTY");
             return;
         }
-        view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+        if (u45Var instanceof r45) {
+            uu6Var.a(0L, null, "CANCELLED");
+        } else if (u45Var instanceof v45) {
+            uu6Var.a(0L, null, "CANCELLED");
+        } else if (u45Var != null) {
+            uu6Var.a(0L, null, u45Var.getMessage());
+        }
+    }
+
+    @Override // g73
+    public final void onResult(Object obj) {
+        final uu6 uu6Var = this.a;
+        d73 d73Var = ((x45) obj).a;
+        TLMethod_auth_finishPasskeyLogin tLMethod_auth_finishPasskeyLogin = new TLMethod_auth_finishPasskeyLogin();
+        tLMethod_auth_finishPasskeyLogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
+        try {
+            JSONObject jSONObject = new JSONObject(((Bundle) d73Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
+            tLMethod_auth_finishPasskeyLogin.credential.id = jSONObject.getString("id");
+            tLMethod_auth_finishPasskeyLogin.credential.raw_id = jSONObject.getString("rawId");
+            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
+            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
+            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+            inputpasskeyresponselogin.client_data = tL_dataJSON;
+            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
+            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
+            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
+            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
+            inputpasskeyresponselogin.user_handle = str;
+            int parseInt = Integer.parseInt(str.split(":")[0]);
+            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
+            tLMethod_auth_finishPasskeyLogin.credential.response = inputpasskeyresponselogin;
+            ef efVar = new ef(3, null, this.b);
+            efVar.r(500L);
+            int i = this.c;
+            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
+                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
+                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
+                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
+                tLMethod_auth_finishPasskeyLogin.flags |= 1;
+                tLMethod_auth_finishPasskeyLogin.from_dc_id = currentDatacenterId;
+                tLMethod_auth_finishPasskeyLogin.from_auth_key_id = currentAuthKeyId;
+            }
+            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_auth_finishPasskeyLogin, new oc((byte) 0), new e55(efVar, uu6Var, parseLong, (byte) 4), parseInt, 72);
+            final int i2 = this.c;
+            efVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: hf8
+                @Override // android.content.DialogInterface.OnCancelListener
+                public final void onCancel(DialogInterface dialogInterface) {
+                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
+                    uu6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
+                }
+            });
+        } catch (Exception e) {
+            rk4.g(e, true);
+            uu6Var.a(0L, null, e.getMessage());
+        }
     }
 }

@@ -1,42 +1,36 @@
 // default package
 
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class va8 {
-    public final LaunchActivity a;
-    public final ArrayList b = new ArrayList();
-    public int c = TLObject.FLAG_31;
+public final class va8 extends View {
+    public final Paint a;
+    public float b;
 
-    public va8(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public va8(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(cn.M(2.0f));
     }
 
-    public final void a() {
-        boolean isEmpty = this.b.isEmpty();
-        LaunchActivity launchActivity = this.a;
-        try {
-            if (isEmpty || launchActivity.getResources().getConfiguration().smallestScreenWidthDp >= 600 || (Build.VERSION.SDK_INT >= 24 && launchActivity.isInMultiWindowMode())) {
-                int i = this.c;
-                if (i != Integer.MIN_VALUE) {
-                    launchActivity.setRequestedOrientation(i);
-                    this.c = TLObject.FLAG_31;
-                    return;
-                }
-                return;
-            }
-            if (this.c == Integer.MIN_VALUE) {
-                this.c = launchActivity.getRequestedOrientation();
-            }
-            if (launchActivity.getRequestedOrientation() != 1) {
-                launchActivity.setRequestedOrientation(1);
-            }
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + cn.M(cn.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + cn.M(cn.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + cn.M(cn.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + cn.M(cn.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + cn.M(cn.V1(-5.33f, 0.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

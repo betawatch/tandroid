@@ -1,135 +1,27 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class o06 extends FrameLayout {
-    public final n06 a;
-    public final yg0 b;
-    public AnimatorSet c;
-    public boolean d;
-    public boolean e;
-    public final boolean f;
-
-    public o06(Activity activity) {
-        super(activity);
-        n06 n06Var = new n06(cn.M(104.0f), cn.M(111.0f), cn.M(12.0f), 8);
-        this.a = n06Var;
-        n06Var.b(3.0d);
-        if (!n06Var.e) {
-            invalidate();
-        }
-        n06Var.e = true;
-        yg0 yg0Var = new yg0(activity);
-        this.b = yg0Var;
-        addView(yg0Var, mgf.e(j38.S1, j38.S1, 17));
-        setWillNotDraw(false);
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.c = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(this, (Property<o06, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<o06, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
-        this.c.setInterpolator(m93.g);
-        this.c.setDuration(3000L);
-        boolean e = ol6.e(512);
-        this.f = e;
-        if (e) {
-            this.c.start();
-        }
-        setClipChildren(false);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class o06 extends b16 {
+    public static o06 j(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        n06 n06Var = new n06(entrySet != null ? entrySet.size() : 4);
+        n06Var.F(entrySet);
+        return n06Var.D();
     }
 
-    public final void a() {
-        if (this.d) {
-            return;
-        }
-        AnimatorSet animatorSet = this.c;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.d = true;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.c = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<o06, Float>) View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<o06, Float>) View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
-        this.c.setInterpolator(m93.g);
-        this.c.setDuration(400L);
-        this.c.start();
+    @Override // b16
+    /* renamed from: i */
+    public final s06 values() {
+        return ((yp9) this).n.keySet();
     }
 
-    public final void b(boolean z, boolean z2) {
-        ValueAnimator ofFloat;
-        if (this.e != z) {
-            this.e = z;
-            n06 n06Var = this.a;
-            if (z) {
-                n06Var.b(3.0d);
-            }
-            if (n06Var.h != z) {
-                n06Var.h = z;
-                ValueAnimator valueAnimator = n06Var.j;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllUpdateListeners();
-                    n06Var.j.cancel();
-                }
-                if (z) {
-                    ofFloat = ValueAnimator.ofFloat(n06Var.i, 0.0f);
-                    n06Var.j = ofFloat;
-                    n06Var.k = (int) (2000.0f / cn.t);
-                } else {
-                    n06Var.k = 0;
-                    ofFloat = ValueAnimator.ofFloat(n06Var.i, 1.0f);
-                    n06Var.j = ofFloat;
-                }
-                ofFloat.addUpdateListener(new nh4((Object) n06Var, (byte) 23));
-                ValueAnimator valueAnimator2 = n06Var.j;
-                if (z2) {
-                    valueAnimator2.setDuration(150L);
-                } else {
-                    valueAnimator2.setDuration(1000L);
-                }
-                n06Var.j.start();
-                invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f) {
-            n06 n06Var = this.a;
-            n06Var.c();
-            n06Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
-        }
-        super.onDraw(canvas);
-    }
-
-    public void setAmplitude(double d) {
-        if (this.e) {
-            return;
-        }
-        n06 n06Var = this.a;
-        if (d > 1.5d) {
-            n06Var.b(d);
-        } else {
-            n06Var.b(0.0d);
-        }
-    }
-
-    public void setRoundRadius(int i) {
-        this.b.setRoundRadius(i);
-    }
-
-    public void setShowWaves(boolean z) {
-        n06 n06Var = this.a;
-        if (n06Var.e != z) {
-            invalidate();
-        }
-        n06Var.e = z;
+    @Override // b16, java.util.Map
+    public final Collection values() {
+        return ((yp9) this).n.keySet();
     }
 }

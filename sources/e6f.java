@@ -1,71 +1,122 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class e6f {
-    protected int zza;
+public final class e6f extends duc {
+    public final /* synthetic */ byte b;
 
-    public static void a(List list, List list2) {
-        Charset charset = ugf.a;
-        list.getClass();
-        if (list instanceof sjf) {
-            List zzd = ((sjf) list).zzd();
-            sjf sjfVar = (sjf) list2;
-            int size = list2.size();
-            for (Object obj : zzd) {
-                if (obj == null) {
-                    int size2 = sjfVar.size() - size;
-                    StringBuilder sb = new StringBuilder(37);
-                    sb.append("Element at index ");
-                    sb.append(size2);
-                    sb.append(" is null.");
-                    String sb2 = sb.toString();
-                    for (int size3 = sjfVar.size() - 1; size3 >= size; size3--) {
-                        sjfVar.remove(size3);
-                    }
-                    uod.j(sb2);
-                    return;
-                }
-                if (obj instanceof gbf) {
-                    sjfVar.f((gbf) obj);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ e6f(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // duc
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    }
+
+    @Override // duc
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    }
+
+    @Override // duc
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!s6f.g) {
+                    s6f.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
                 } else {
-                    sjfVar.add((String) obj);
+                    s6f.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
                 }
-            }
-            return;
-        }
-        if (list instanceof lof) {
-            list2.addAll(list);
-            return;
-        }
-        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
-            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
-        }
-        int size4 = list2.size();
-        for (Object obj2 : list) {
-            if (obj2 == null) {
-                int size5 = list2.size() - size4;
-                StringBuilder sb3 = new StringBuilder(37);
-                sb3.append("Element at index ");
-                sb3.append(size5);
-                sb3.append(" is null.");
-                String sb4 = sb3.toString();
-                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
-                    list2.remove(size6);
+            default:
+                if (!s6f.g) {
+                    s6f.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    s6f.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
                 }
-                uod.j(sb4);
-                return;
-            }
-            list2.add(obj2);
         }
     }
 
-    public abstract void b(int i);
+    @Override // duc
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!s6f.g) {
+                    s6f.d(obj, j, b);
+                    break;
+                } else {
+                    s6f.c(obj, j, b);
+                    break;
+                }
+            default:
+                if (!s6f.g) {
+                    s6f.d(obj, j, b);
+                    break;
+                } else {
+                    s6f.c(obj, j, b);
+                    break;
+                }
+        }
+    }
 
-    public abstract int c();
+    @Override // duc
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
+    }
+
+    @Override // duc
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
+    }
+
+    @Override // duc
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (!s6f.g) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!s6f.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return s6f.k(obj, j);
+    }
 }

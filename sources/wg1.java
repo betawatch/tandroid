@@ -1,73 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class wg1 {
-    public int a;
-    public long b;
-    public Object c;
+    public final int a;
+    public final boolean b;
+    public int c;
 
-    public wg1(int i, URL url, long j) {
+    public wg1(int i, int i2, boolean z) {
         this.a = i;
-        this.c = url;
-        this.b = j;
-    }
-
-    public final void a(nn0 nn0Var, jk9 jk9Var) {
-        int i;
-        int b = kmf.b(nn0Var);
-        long j = nn0Var != null ? nn0Var.a : Long.MIN_VALUE;
-        boolean z = j == this.b && this.a >= 0;
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (!z || (i = this.a) == b) {
-            this.a = b;
-            jk9Var.a(b);
-            return;
-        }
-        ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-        ofInt.addUpdateListener(new gm(this, jk9Var, (byte) 28));
-        ofInt.setInterpolator(m93.f);
-        ofInt.setDuration(200L);
-        this.c = ofInt;
-        ofInt.start();
-    }
-
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((oyc) this.c).a.getClass();
-            z = System.currentTimeMillis() > this.b;
-        }
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i >= 200 && i < 300) || i == 401 || i == 404) {
-            d();
-            return;
-        }
-        this.a++;
-        long b = b(i);
-        ((oyc) this.c).a.getClass();
-        this.b = System.currentTimeMillis() + b;
+        this.b = z;
+        this.c = i2;
     }
 }

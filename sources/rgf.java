@@ -1,26 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class rgf {
-    public static final void a(r4d r4dVar, pq pqVar, fg6 fg6Var) {
-        AutoCloseable autoCloseable;
-        pqVar.getClass();
-        fg6Var.getClass();
-        s4d s4dVar = r4dVar.a;
-        synchronized (s4dVar.a) {
-            autoCloseable = (AutoCloseable) s4dVar.b.get("androidx.lifecycle.savedstate.vm.tag");
-        }
-        sba sbaVar = (sba) autoCloseable;
-        if (sbaVar == null || sbaVar.c) {
-            return;
-        }
-        sbaVar.a(pqVar, fg6Var);
-        eg6 eg6Var = ((pg6) fg6Var).b;
-        if (eg6Var == eg6.b || eg6Var.compareTo(eg6.d) >= 0) {
-            pqVar.g();
+    public static int a(Context context) {
+        float fraction;
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
+        TypedValue typedValue = new TypedValue();
+        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
+        int i = typedValue.type;
+        if (i == 5) {
+            fraction = typedValue.getDimension(displayMetrics);
         } else {
-            fg6Var.a(new vh3(fg6Var, pqVar, (byte) 1));
+            if (i != 6) {
+                return -2;
+            }
+            int i2 = displayMetrics.widthPixels;
+            fraction = typedValue.getFraction(i2, i2);
         }
+        return (int) fraction;
     }
 }

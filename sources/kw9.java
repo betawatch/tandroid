@@ -1,31 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class kw9 extends gtc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class kw9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pw9 b;
 
-    static {
-        gtc.h(new kw9());
+    public /* synthetic */ kw9(pw9 pw9Var, byte b) {
+        this.a = b;
+        this.b = pw9Var;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ((lw9) view).j((nn0) htcVar.H, (vz9) htcVar.I);
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        lw9 lw9Var = new lw9(i, h8cVar, context);
-        lw9Var.setBackground(new iy9(l8c.u0(l8c.X5, h8cVar)));
-        return lw9Var;
-    }
-
-    @Override // gtc
-    public final boolean f() {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pw9 pw9Var = this.b;
+        switch (b) {
+            case 0:
+                oz9 oz9Var = pw9Var.P2;
+                if (oz9Var != null && pw9Var.j2 != null) {
+                    pw9Var.Q2 = true;
+                    oz9Var.b().a.m(false);
+                    try {
+                        pw9Var.performHapticFeedback(0);
+                    } catch (Exception unused) {
+                    }
+                    ((ay9) pw9Var.j2).a(pw9Var, pw9Var.P2, true);
+                    break;
+                }
+                break;
+            case 1:
+                pw9Var.L();
+                break;
+            default:
+                pw9Var.Q();
+                break;
+        }
     }
 }

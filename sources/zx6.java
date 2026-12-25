@@ -1,21 +1,27 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zx6 {
-    public int a;
-    public int b;
-    public long c;
-    public volatile String g;
-    public boolean e = true;
-    public final CountDownLatch f = new CountDownLatch(1);
-    public int d = 32768;
+public final class zx6 extends n3 {
+    public final /* synthetic */ Map.Entry b;
+    public final /* synthetic */ cy6 c;
 
-    public zx6(int i) {
-        this.b = i;
-        this.a = i;
-        this.c = i << 15;
+    public zx6(Map.Entry entry, cy6 cy6Var) {
+        super((byte) 0, false);
+        this.b = entry;
+        this.c = cy6Var;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b.getKey();
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        Map.Entry entry = this.b;
+        return this.c.c(entry.getKey(), entry.getValue());
     }
 }

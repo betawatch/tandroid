@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class gke {
-    public static final Object a(k23 k23Var, Object obj, Object obj2, q15 q15Var, x13 x13Var) {
-        Object c = g6e.c(k23Var, obj2);
-        try {
-            s9b s9bVar = new s9b(x13Var, k23Var);
-            wsc.a(2, q15Var);
-            Object invoke = q15Var.invoke(obj, s9bVar);
-            g6e.a(k23Var, c);
-            if (invoke == t23.a) {
-                x13Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            g6e.a(k23Var, c);
-            throw th;
+public final class gke implements k68 {
+    public static final gke a = new gke();
+
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)), 4)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

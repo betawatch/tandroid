@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class w00 implements Iterable, Cloneable {
     public static final String[] d = new String[0];
@@ -19,7 +19,7 @@ public final class w00 implements Iterable, Cloneable {
 
     public final int c(String str) {
         if (str == null) {
-            wo6.j("Object must not be null");
+            to6.k("Object must not be null");
             return 0;
         }
         for (int i = 0; i < this.a; i++) {
@@ -46,7 +46,7 @@ public final class w00 implements Iterable, Cloneable {
             this.c = strArr4;
             return w00Var;
         } catch (CloneNotSupportedException e) {
-            w5c.m(e);
+            qac.k(e);
             return null;
         }
     }

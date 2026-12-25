@@ -5,127 +5,127 @@ import android.media.metrics.LogSessionId;
 import j$.util.Objects;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class k60 extends xaa {
-    public final zf3 e;
+public final class k60 extends x9a {
+    public final xf3 e;
     public final d50 f;
-    public final bf3 g;
-    public final bf3 h;
+    public final ze3 g;
+    public final ze3 h;
     public final v20 i;
     public final x20 j;
-    public final ix4 k;
+    public final gx4 k;
     public boolean l;
     public long m;
-    public bf3 n;
+    public ze3 n;
 
-    public k60(ix4 ix4Var, ix4 ix4Var2, unc uncVar, q14 q14Var, b16 b16Var, cyf cyfVar, fp2 fp2Var, by7 by7Var, rq2 rq2Var, LogSessionId logSessionId) {
-        super(ix4Var, by7Var);
+    public k60(gx4 gx4Var, gx4 gx4Var2, mmc mmcVar, o14 o14Var, x06 x06Var, twf twfVar, dp2 dp2Var, nx7 nx7Var, pq2 pq2Var, LogSessionId logSessionId) {
+        super(gx4Var, nx7Var);
         x20 x20Var;
-        r7b r7bVar = new r7b(false);
-        z06 z06Var = new z06(4);
-        z06Var.d(b16Var);
-        z06Var.c(r7bVar);
-        v20 v20Var = new v20(cyfVar, z06Var.g());
+        s6b s6bVar = new s6b(false);
+        v06 v06Var = new v06(4);
+        v06Var.d(x06Var);
+        v06Var.c(s6bVar);
+        v20 v20Var = new v20(twfVar, v06Var.g());
         this.i = v20Var;
-        this.k = ix4Var2;
-        x20 c = v20Var.c(q14Var, ix4Var2);
+        this.k = gx4Var2;
+        x20 c = v20Var.c(o14Var, gx4Var2);
         c50 c50Var = v20Var.c;
         d50 d50Var = c50Var.d;
         boolean equals = d50Var.equals(d50.e);
         int i = d50Var.a;
-        alf.q(!equals);
-        hx4 hx4Var = new hx4();
-        unc uncVar2 = uncVar;
-        String str = uncVar2.b;
+        tjf.q(!equals);
+        fx4 fx4Var = new fx4();
+        mmc mmcVar2 = mmcVar;
+        String str = mmcVar2.b;
         if (str == null) {
-            str = ix4Var.t;
+            str = gx4Var.t;
             str.getClass();
         }
-        hx4Var.s = zt7.n(str);
-        hx4Var.O = i;
-        hx4Var.M = d50Var.b;
-        hx4Var.P = d50Var.c;
-        ix4 ix4Var3 = new ix4(hx4Var);
-        hx4 a = ix4Var3.a();
-        a.s = zt7.n(xaa.i(ix4Var3, ((s16) by7Var.b.a).a(1)));
-        zf3 a2 = fp2Var.a(new ix4(a), logSessionId);
-        ix4 ix4Var4 = a2.c;
+        fx4Var.s = lt7.n(str);
+        fx4Var.O = i;
+        fx4Var.M = d50Var.b;
+        fx4Var.P = d50Var.c;
+        gx4 gx4Var3 = new gx4(fx4Var);
+        fx4 a = gx4Var3.a();
+        a.s = lt7.n(x9a.i(gx4Var3, ((o16) nx7Var.b.a).a(1)));
+        xf3 a2 = dp2Var.a(new gx4(a), logSessionId);
+        gx4 gx4Var4 = a2.c;
         this.e = a2;
         try {
-            int i2 = new d50(zf3.a(a2.d.getInputFormat(), a2.g, ix4Var4.m)).a;
+            int i2 = new d50(xf3.a(a2.d.getInputFormat(), a2.g, gx4Var4.m)).a;
             if (i2 != i) {
                 v20Var.d();
-                alf.f(i2 == -1 || i2 > 0);
-                r7bVar.c = i2;
-                x20Var = v20Var.c(q14Var, ix4Var2);
+                tjf.f(i2 == -1 || i2 > 0);
+                s6bVar.c = i2;
+                x20Var = v20Var.c(o14Var, gx4Var2);
                 d50Var = c50Var.d;
             } else {
                 x20Var = c;
             }
             this.j = x20Var;
             this.f = d50Var;
-            this.g = new bf3(0, 0);
-            this.h = new bf3(0, 0);
-            if (!Objects.equals(ix4Var3.t, ix4Var4.t)) {
-                js a3 = uncVar2.a();
-                String n = zt7.n(ix4Var4.t);
-                alf.h(n == null || zt7.i(n), "Not an audio MIME type: %s", n);
+            this.g = new ze3(0, 0);
+            this.h = new ze3(0, 0);
+            if (!Objects.equals(gx4Var3.t, gx4Var4.t)) {
+                js a3 = mmcVar2.a();
+                String n = lt7.n(gx4Var4.t);
+                tjf.h(n == null || lt7.i(n), "Not an audio MIME type: %s", n);
                 a3.c = n;
-                uncVar2 = a3.e();
+                mmcVar2 = a3.e();
             }
-            rq2Var.C(uncVar2);
+            pq2Var.C(mmcVar2);
         } catch (RuntimeException e) {
-            j3e.c("DefaultCodec", "MediaCodec error", e);
+            b2e.c("DefaultCodec", "MediaCodec error", e);
             throw a2.b(e);
         }
     }
 
-    @Override // xaa
-    public final uh5 j(q14 q14Var, ix4 ix4Var, int i) {
+    @Override // x9a
+    public final qh5 j(o14 o14Var, gx4 gx4Var, int i) {
         if (this.l) {
-            return this.i.c(q14Var, ix4Var);
+            return this.i.c(o14Var, gx4Var);
         }
         this.l = true;
-        alf.q(ix4Var.equals(this.k));
+        tjf.q(gx4Var.equals(this.k));
         return this.j;
     }
 
-    @Override // xaa
-    public final bf3 k() {
-        zf3 zf3Var = this.e;
-        ByteBuffer d = zf3Var.d();
-        bf3 bf3Var = this.h;
-        bf3Var.c = d;
+    @Override // x9a
+    public final ze3 k() {
+        xf3 xf3Var = this.e;
+        ByteBuffer d = xf3Var.d();
+        ze3 ze3Var = this.h;
+        ze3Var.c = d;
         if (d == null) {
             return null;
         }
-        MediaCodec.BufferInfo bufferInfo = zf3Var.g(false) ? zf3Var.a : null;
+        MediaCodec.BufferInfo bufferInfo = xf3Var.g(false) ? xf3Var.a : null;
         bufferInfo.getClass();
-        bf3Var.e = bufferInfo.presentationTimeUs;
-        bf3Var.setFlags(1);
-        return bf3Var;
+        ze3Var.e = bufferInfo.presentationTimeUs;
+        ze3Var.setFlags(1);
+        return ze3Var;
     }
 
-    @Override // xaa
-    public final ix4 l() {
-        zf3 zf3Var = this.e;
-        zf3Var.g(false);
-        return zf3Var.j;
+    @Override // x9a
+    public final gx4 l() {
+        xf3 xf3Var = this.e;
+        xf3Var.g(false);
+        return xf3Var.j;
     }
 
-    @Override // xaa
+    @Override // x9a
     public final boolean m() {
         return this.e.e();
     }
 
-    @Override // xaa
+    @Override // x9a
     public final boolean n() {
         boolean z;
-        bf3 bf3Var = this.n;
-        bf3 bf3Var2 = this.g;
-        zf3 zf3Var = this.e;
-        if (bf3Var == null && !zf3Var.f(bf3Var2)) {
+        ze3 ze3Var = this.n;
+        ze3 ze3Var2 = this.g;
+        xf3 xf3Var = this.e;
+        if (ze3Var == null && !xf3Var.f(ze3Var2)) {
             return false;
         }
         if (!this.i.b()) {
@@ -134,51 +134,51 @@ public final class k60 extends xaa {
         if (this.n != null) {
             q();
         }
-        re3.c();
+        pe3.c();
         if (this.n == null) {
-            ByteBuffer byteBuffer = bf3Var2.c;
+            ByteBuffer byteBuffer = ze3Var2.c;
             byteBuffer.getClass();
             if (byteBuffer.position() == 0) {
                 z = true;
-                alf.q(z);
+                tjf.q(z);
                 long j = this.m;
                 d50 d50Var = this.f;
-                bf3Var2.e = ((j / d50Var.d) * 1000000) / d50Var.a;
-                bf3Var2.addFlag(4);
-                bf3Var2.c();
-                zf3Var.h(bf3Var2);
+                ze3Var2.e = ((j / d50Var.d) * 1000000) / d50Var.a;
+                ze3Var2.addFlag(4);
+                ze3Var2.c();
+                xf3Var.h(ze3Var2);
                 return false;
             }
         }
         z = false;
-        alf.q(z);
+        tjf.q(z);
         long j2 = this.m;
         d50 d50Var2 = this.f;
-        bf3Var2.e = ((j2 / d50Var2.d) * 1000000) / d50Var2.a;
-        bf3Var2.addFlag(4);
-        bf3Var2.c();
-        zf3Var.h(bf3Var2);
+        ze3Var2.e = ((j2 / d50Var2.d) * 1000000) / d50Var2.a;
+        ze3Var2.addFlag(4);
+        ze3Var2.c();
+        xf3Var.h(ze3Var2);
         return false;
     }
 
-    @Override // xaa
+    @Override // x9a
     public final void o() {
         this.i.d();
         this.e.i();
     }
 
-    @Override // xaa
+    @Override // x9a
     public final void p() {
         this.e.j();
     }
 
     public final boolean q() {
         v20 v20Var;
-        bf3 bf3Var = this.n;
-        if (bf3Var == null) {
-            bf3Var = this.g;
+        ze3 ze3Var = this.n;
+        if (ze3Var == null) {
+            ze3Var = this.g;
         }
-        ByteBuffer byteBuffer = bf3Var.c;
+        ByteBuffer byteBuffer = ze3Var.c;
         byteBuffer.getClass();
         while (true) {
             v20Var = this.i;
@@ -193,16 +193,16 @@ public final class k60 extends xaa {
             a.limit(limit);
         }
         if (byteBuffer.remaining() != 0 && !v20Var.b()) {
-            this.n = bf3Var;
+            this.n = ze3Var;
             return false;
         }
         long j = this.m;
         d50 d50Var = this.f;
-        bf3Var.e = ((j / d50Var.d) * 1000000) / d50Var.a;
+        ze3Var.e = ((j / d50Var.d) * 1000000) / d50Var.a;
         this.m = j + byteBuffer.position();
-        bf3Var.setFlags(0);
-        bf3Var.c();
-        this.e.h(bf3Var);
+        ze3Var.setFlags(0);
+        ze3Var.c();
+        this.e.h(ze3Var);
         this.n = null;
         return true;
     }

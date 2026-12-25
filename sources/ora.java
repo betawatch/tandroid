@@ -1,80 +1,51 @@
 // default package
 
-import android.graphics.Paint;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final class ora {
-    public final Paint[] a = new Paint[j19.G(3).length];
-    public h8c b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
+    public static final nra Companion = new nra();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    public ora(h8c h8cVar) {
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i >= paintArr.length) {
-                this.b = h8cVar;
-                return;
-            } else {
-                paintArr[i] = new Paint(5);
-                i++;
-            }
+    public /* synthetic */ ora(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            pjf.a(i, 15, mra.a.d());
+            throw null;
         }
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
-    public final void a(Paint paint, float f) {
-        mra M0 = l8c.M0(this.b);
-        float f2 = this.c;
-        if (f2 <= 0.0f) {
-            f2 = cn.q.x;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float f3 = f2;
-        float f4 = this.d;
-        if (f4 <= 0.0f) {
-            f4 = cn.q.y;
+        if (!(obj instanceof ora)) {
+            return false;
         }
-        float f5 = f4;
-        float f6 = this.e;
-        float f7 = this.f;
-        gb5 gb5Var = M0.e;
-        lra i = M0.i(1);
-        if (!mra.d(i)) {
-            i.c.f(paint, f3, f5, f6, f7, f);
-            return;
-        }
-        gb5Var.b(i.i);
-        fb5 fb5Var = i.h;
-        if (fb5Var == null) {
-            fb5Var = gb5.s;
-        }
-        gb5Var.d = fb5Var;
-        M0.e.f(paint, f3, f5, f6, f7, f * i.k);
+        ora oraVar = (ora) obj;
+        return n46.a(this.a, oraVar.a) && n46.a(this.b, oraVar.b) && this.c == oraVar.c && this.d == oraVar.d;
     }
 
-    public final Paint b(float f, int i) {
-        Paint paint = this.a[j19.F(i)];
-        mra M0 = l8c.M0(this.b);
-        float f2 = this.c;
-        if (f2 <= 0.0f) {
-            f2 = cn.q.x;
-        }
-        float f3 = f2;
-        float f4 = this.d;
-        if (f4 <= 0.0f) {
-            f4 = cn.q.y;
-        }
-        M0.a(i, paint, f3, f4, this.e, this.f, f);
-        return paint;
+    public final int hashCode() {
+        int k = (yw2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return k + ((int) (j ^ (j >>> 32)));
     }
 
-    public final void c(float f, float f2, float f3, float f4) {
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f4;
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public ora(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

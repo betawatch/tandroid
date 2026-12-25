@@ -22,24 +22,24 @@ import android.view.textclassifier.TextClassifier;
 import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ir extends EditText implements q88, zdc {
-    public final y35 a;
+public final class ir extends EditText implements t78, pcc {
+    public final w35 a;
     public final qs b;
     public final is c;
-    public final g7c d;
-    public final bm2 e;
+    public final z5c d;
+    public final zl2 e;
     public hr f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ir(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.editTextStyle);
-        xdc.a(context);
-        ubc.a(getContext(), this);
-        y35 y35Var = new y35(this);
-        this.a = y35Var;
-        y35Var.h(attributeSet, R.attr.editTextStyle);
+        ncc.a(context);
+        lac.a(getContext(), this);
+        w35 w35Var = new w35(this);
+        this.a = w35Var;
+        w35Var.h(attributeSet, R.attr.editTextStyle);
         qs qsVar = new qs(this);
         this.b = qsVar;
         qsVar.f(attributeSet, R.attr.editTextStyle);
@@ -47,10 +47,10 @@ public final class ir extends EditText implements q88, zdc {
         is isVar = new is();
         isVar.a = this;
         this.c = isVar;
-        this.d = new g7c();
-        bm2 bm2Var = new bm2(this);
-        this.e = bm2Var;
-        bm2Var.V(attributeSet, R.attr.editTextStyle);
+        this.d = new z5c();
+        zl2 zl2Var = new zl2(this);
+        this.e = zl2Var;
+        zl2Var.V(attributeSet, R.attr.editTextStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -59,7 +59,7 @@ public final class ir extends EditText implements q88, zdc {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener R = bm2Var.R(keyListener);
+        KeyListener R = zl2Var.R(keyListener);
         if (R != keyListener) {
             super.setKeyListener(R);
             setRawInputType(inputType);
@@ -79,18 +79,18 @@ public final class ir extends EditText implements q88, zdc {
         return hrVar2;
     }
 
-    @Override // q88
-    public final z03 a(z03 z03Var) {
+    @Override // t78
+    public final x03 a(x03 x03Var) {
         this.d.getClass();
-        return g7c.a(this, z03Var);
+        return z5c.a(this, x03Var);
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.b();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.b();
         }
         qs qsVar = this.b;
         if (qsVar != null) {
@@ -100,21 +100,21 @@ public final class ir extends EditText implements q88, zdc {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return qpf.d(super.getCustomSelectionActionModeCallback());
+        return kof.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            return y35Var.f();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            return w35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            return y35Var.g();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            return w35Var.g();
         }
         return null;
     }
@@ -148,10 +148,10 @@ public final class ir extends EditText implements q88, zdc {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         qs.h(editorInfo, onCreateInputConnection, this);
-        jfe.a(editorInfo, onCreateInputConnection, this);
-        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = m4d.g(this)) != null) {
-            v14.b(editorInfo, g);
-            onCreateInputConnection = eef.a(onCreateInputConnection, editorInfo, new g75((Object) this, (byte) 16));
+        bee.a(editorInfo, onCreateInputConnection, this);
+        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = b3d.g(this)) != null) {
+            t14.b(editorInfo, g);
+            onCreateInputConnection = wcf.a(onCreateInputConnection, editorInfo, new w55((Object) this, (byte) 17));
         }
         return this.e.W(onCreateInputConnection, editorInfo);
     }
@@ -161,7 +161,7 @@ public final class ir extends EditText implements q88, zdc {
         Activity activity;
         int i = Build.VERSION.SDK_INT;
         boolean z = false;
-        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && m4d.g(this) != null) {
+        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && b3d.g(this) != null) {
             Context context = getContext();
             while (true) {
                 if (!(context instanceof ContextWrapper)) {
@@ -188,24 +188,24 @@ public final class ir extends EditText implements q88, zdc {
 
     @Override // android.widget.EditText, android.widget.TextView
     public final boolean onTextContextMenuItem(int i) {
-        v03 v03Var;
+        t03 t03Var;
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 || m4d.g(this) == null || !(i == 16908322 || i == 16908337)) {
+        if (i2 >= 31 || b3d.g(this) == null || !(i == 16908322 || i == 16908337)) {
             return super.onTextContextMenuItem(i);
         }
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
         ClipData primaryClip = clipboardManager == null ? null : clipboardManager.getPrimaryClip();
         if (primaryClip != null && primaryClip.getItemCount() > 0) {
             if (i2 >= 31) {
-                v03Var = new u03(primaryClip, 1);
+                t03Var = new s03(primaryClip, 1);
             } else {
-                w03 w03Var = new w03();
-                w03Var.b = primaryClip;
-                w03Var.c = (byte) 1;
-                v03Var = w03Var;
+                u03 u03Var = new u03();
+                u03Var.b = primaryClip;
+                u03Var.c = (byte) 1;
+                t03Var = u03Var;
             }
-            v03Var.d(i == 16908322 ? 0 : 1);
-            m4d.j(this, v03Var.build());
+            t03Var.d(i == 16908322 ? 0 : 1);
+            b3d.j(this, t03Var.build());
         }
         return true;
     }
@@ -213,18 +213,18 @@ public final class ir extends EditText implements q88, zdc {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.i();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.j(i);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.j(i);
         }
     }
 
@@ -248,7 +248,7 @@ public final class ir extends EditText implements q88, zdc {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(qpf.e(callback, this));
+        super.setCustomSelectionActionModeCallback(kof.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -261,27 +261,27 @@ public final class ir extends EditText implements q88, zdc {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.p(colorStateList);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.q(mode);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.q(mode);
         }
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         qs qsVar = this.b;
         qsVar.l(colorStateList);
         qsVar.b();
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         qs qsVar = this.b;
         qsVar.m(mode);

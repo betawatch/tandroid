@@ -1,9 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public @interface d1e {
-    int zza();
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    x0e zzb() default x0e.a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class d1e extends c4 {
+    public static final Parcelable.Creator<d1e> CREATOR = new u0e((byte) 4);
+    public String a;
+    public Bundle b;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.b(parcel, 3, this.b);
+        nlf.s(parcel, r);
+    }
 }

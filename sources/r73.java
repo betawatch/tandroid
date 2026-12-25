@@ -1,61 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r73 implements a15 {
+public final /* synthetic */ class r73 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ v73 b;
+    public final /* synthetic */ JSONException c;
 
-    public /* synthetic */ r73(Object obj, Object obj2, byte b) {
+    public /* synthetic */ r73(v73 v73Var, JSONException jSONException, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = v73Var;
+        this.c = jSONException;
     }
 
-    @Override // a15
-    public final Object invoke() {
-        String[] names;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        nuc nucVar = nuc.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        JSONException jSONException = this.c;
+        v73 v73Var = this.b;
         switch (b) {
             case 0:
-                ((c15) obj2).invoke(((fq9) obj).a);
-                return nucVar;
-            case 1:
-                ((c15) obj2).invoke(((fq9) obj).a);
-                return nucVar;
-            default:
-                fra fraVar = (fra) obj2;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                f3e.a((r96) obj, fraVar);
-                int f = fraVar.f();
-                for (int i = 0; i < f; i++) {
-                    List h = fraVar.h(i);
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj3 : h) {
-                        if (obj3 instanceof aa6) {
-                            arrayList.add(obj3);
-                        }
-                    }
-                    aa6 aa6Var = (aa6) (arrayList.size() == 1 ? arrayList.get(0) : null);
-                    if (aa6Var != null && (names = aa6Var.names()) != null) {
-                        for (String str : names) {
-                            String str2 = q46.a(fraVar.e(), hra.c) ? "enum value" : "property";
-                            if (linkedHashMap.containsKey(str)) {
-                                throw new z96("The suggested name '" + str + "' for " + str2 + ' ' + fraVar.g(i) + " is already one of the names for " + str2 + ' ' + fraVar.g(((Number) uy6.a(linkedHashMap, str)).intValue()) + " in " + fraVar);
-                            }
-                            linkedHashMap.put(str, Integer.valueOf(i));
-                        }
-                    }
+                g73 g73Var = v73Var.f;
+                if (g73Var != null) {
+                    g73Var.b(new q63(new h1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    n46.e("callback");
+                    throw null;
                 }
-                return linkedHashMap.isEmpty() ? z94.a : linkedHashMap;
+            default:
+                g73 g73Var2 = v73Var.f;
+                if (g73Var2 == null) {
+                    n46.e("callback");
+                    throw null;
+                }
+                String message = jSONException.getMessage();
+                g73Var2.b((message == null || message.length() <= 0) ? new q63(new h1((byte) 4), "Unknown error") : new q63(new h1((byte) 4), message));
+                return;
         }
     }
 }

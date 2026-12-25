@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class y8f implements y68 {
-    public static final y8f a = new y8f();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class y8f extends c4 {
+    public static final Parcelable.Creator<y8f> CREATOR = new w8f((byte) 11);
+    public final byte a;
+    public final byte b;
+    public final String c;
+
+    public y8f(byte b, byte b2, String str) {
+        this.a = b;
+        this.b = b2;
+        this.c = str;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (obj == null || y8f.class != obj.getClass()) {
+            return false;
+        }
+        y8f y8fVar = (y8f) obj;
+        return this.a == y8fVar.a && this.b == y8fVar.b && this.c.equals(y8fVar.c);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + ((((this.a + 31) * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return y50.k(yw2.p("AmsEntityUpdateParcelable{, mEntityId=", this.a, ", mAttributeId=", this.b, ", mValue='"), this.c, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        nlf.l(parcel, 4, this.c);
+        nlf.s(parcel, r);
     }
 }

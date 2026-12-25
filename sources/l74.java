@@ -1,69 +1,39 @@
 // default package
 
-import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class l74 extends grc {
-    public final /* synthetic */ p94 b;
+public final class l74 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ n94 c;
 
-    public l74(p94 p94Var) {
-        this.b = p94Var;
+    public /* synthetic */ l74(n94 n94Var, boolean z, byte b) {
+        this.a = b;
+        this.c = n94Var;
+        this.b = z;
     }
 
-    @Override // grc
-    public final boolean a() {
-        return this.b.x1.b();
-    }
-
-    @Override // grc
-    public final String[] b() {
-        return this.b.a1;
-    }
-
-    @Override // grc
-    public final boolean c() {
-        return this.b.x1.d();
-    }
-
-    @Override // grc
-    public final boolean d(zqc zqcVar, MotionEvent motionEvent) {
-        p13 e = p13.e();
-        p94 p94Var = this.b;
-        p94Var.getMeasuredHeight();
-        return e.h(motionEvent, zqcVar, p94Var.j2, p94Var.d2);
-    }
-
-    @Override // grc
-    public final boolean e(zqc zqcVar, ng9 ng9Var, MotionEvent motionEvent) {
-        p13 e = p13.e();
-        p94 p94Var = this.b;
-        p94Var.getMeasuredHeight();
-        return e.i(motionEvent, zqcVar, ng9Var, p94Var.j2, p94Var.d2);
-    }
-
-    @Override // grc
-    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
-        this.b.x1.x(null, document, null, obj, null, z, i);
-    }
-
-    @Override // grc
-    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
-        p94 p94Var = this.b;
-        p94Var.x1.q(stickerSetCovered);
-        if (z) {
-            p94Var.X(true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        n94 n94Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    n94Var.y.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    n94Var.H.setVisibility(4);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // grc
-    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
-        this.b.x1.i(stickerSetCovered);
-    }
-
-    @Override // grc
-    public final void i(String[] strArr) {
-        this.b.a1 = strArr;
     }
 }

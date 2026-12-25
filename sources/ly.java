@@ -11,9 +11,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ly implements zt8 {
+public final class ly implements zs8 {
     public final TLRPC.WebPage a;
     public final List b;
     public final /* synthetic */ o c;
@@ -24,12 +24,12 @@ public final class ly implements zt8 {
         this.b = list;
     }
 
-    @Override // zt8
+    @Override // zs8
     public final boolean a(int i) {
         return i < this.b.size() && i >= 0 && cz.g(this.a, get(i));
     }
 
-    @Override // zt8
+    @Override // zs8
     public final File b(int i) {
         TLRPC.Document a;
         TLRPC.PhotoSize y;
@@ -39,7 +39,7 @@ public final class ly implements zt8 {
             TLRPC.WebPage webPage = this.a;
             if (z) {
                 TLRPC.Photo e = cz.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (y = ok4.y(e.sizes, cn.b1(false), false, null, false)) != null) {
+                if (e != null && (y = mk4.y(e.sizes, cn.b1(false), false, null, false)) != null) {
                     return cz.c(y);
                 }
             } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = cz.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
@@ -49,16 +49,16 @@ public final class ly implements zt8 {
         return null;
     }
 
-    @Override // zt8
+    @Override // zs8
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = ok4.y(((TLRPC.Photo) d).sizes, cn.b1(false), false, null, false);
+            d = mk4.y(((TLRPC.Photo) d).sizes, cn.b1(false), false, null, false);
         }
-        return ok4.t(null, d);
+        return mk4.t(null, d);
     }
 
-    @Override // zt8
+    @Override // zs8
     public final TLObject d(int i) {
         if (i < this.b.size() && i >= 0) {
             TL_iv.PageBlock pageBlock = get(i);
@@ -74,7 +74,7 @@ public final class ly implements zt8 {
         return null;
     }
 
-    @Override // zt8
+    @Override // zs8
     public final boolean e(int i) {
         if (i < this.b.size() && i >= 0 && !cz.g(this.a, get(i))) {
             dz dzVar = this.c.y0[0].c;
@@ -87,11 +87,11 @@ public final class ly implements zt8 {
         return false;
     }
 
-    @Override // zt8
+    @Override // zs8
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         TLRPC.PhotoSize y;
         if (!(tLObject instanceof TLRPC.Photo)) {
-            if (!(tLObject instanceof TLRPC.Document) || (y = ok4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+            if (!(tLObject instanceof TLRPC.Document) || (y = mk4.y(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
                 return null;
             }
             int i = y.size;
@@ -101,7 +101,7 @@ public final class ly implements zt8 {
             }
             return y;
         }
-        TLRPC.PhotoSize y2 = ok4.y(((TLRPC.Photo) tLObject).sizes, cn.b1(false), false, null, false);
+        TLRPC.PhotoSize y2 = mk4.y(((TLRPC.Photo) tLObject).sizes, cn.b1(false), false, null, false);
         if (y2 == null) {
             iArr[0] = -1;
             return null;
@@ -114,22 +114,22 @@ public final class ly implements zt8 {
         return y2;
     }
 
-    @Override // zt8
+    @Override // zs8
     public final Object g() {
         return this.a;
     }
 
-    @Override // zt8
+    @Override // zs8
     public final TL_iv.PageBlock get(int i) {
         return (TL_iv.PageBlock) this.b.get(i);
     }
 
-    @Override // zt8
+    @Override // zs8
     public final List getAll() {
         return this.b;
     }
 
-    @Override // zt8
+    @Override // zs8
     public final void h(TL_iv.PageBlock pageBlock) {
         o oVar = this.c;
         int childCount = oVar.y0[0].b.getChildCount();
@@ -149,7 +149,7 @@ public final class ly implements zt8 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:20:0x0088 A[RETURN] */
     /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // zt8
+    @Override // zs8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -173,11 +173,11 @@ public final class ly implements zt8 {
                     return z;
                 }
                 Spannable spannable = (Spannable) z;
-                a6c[] a6cVarArr = (a6c[]) spannable.getSpans(0, z.length(), a6c.class);
+                t4c[] t4cVarArr = (t4c[]) spannable.getSpans(0, z.length(), t4c.class);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(z.toString());
-                if (a6cVarArr != null && a6cVarArr.length > 0) {
-                    for (int i2 = 0; i2 < a6cVarArr.length; i2++) {
-                        spannableStringBuilder2.setSpan(new ky(this, a6cVarArr[i2].b, (byte) 1), spannable.getSpanStart(a6cVarArr[i2]), spannable.getSpanEnd(a6cVarArr[i2]), 33);
+                if (t4cVarArr != null && t4cVarArr.length > 0) {
+                    for (int i2 = 0; i2 < t4cVarArr.length; i2++) {
+                        spannableStringBuilder2.setSpan(new ky(this, t4cVarArr[i2].b, (byte) 1), spannable.getSpanStart(t4cVarArr[i2]), spannable.getSpanEnd(t4cVarArr[i2]), 33);
                     }
                 }
                 return spannableStringBuilder2;
@@ -188,7 +188,7 @@ public final class ly implements zt8 {
         }
     }
 
-    @Override // zt8
+    @Override // zs8
     public final int j() {
         return this.b.size();
     }

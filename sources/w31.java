@@ -1,53 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class w31 {
-    private int flags;
+public final class w31 {
+    public static final w31 a;
+    public static final w31 b;
+    public static final w31 c;
+    public static final /* synthetic */ w31[] d;
 
-    public final void addFlag(int i) {
-        this.flags |= i;
+    static {
+        w31 w31Var = new w31("SUSPEND", 0);
+        a = w31Var;
+        w31 w31Var2 = new w31("DROP_OLDEST", 1);
+        b = w31Var2;
+        w31 w31Var3 = new w31("DROP_LATEST", 2);
+        c = w31Var3;
+        d = new w31[]{w31Var, w31Var2, w31Var3};
     }
 
-    public void clear() {
-        this.flags = 0;
+    public static w31 valueOf(String str) {
+        return (w31) Enum.valueOf(w31.class, str);
     }
 
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
-    }
-
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
-    }
-
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
-    }
-
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
-
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    public static w31[] values() {
+        return (w31[]) d.clone();
     }
 }

@@ -1,62 +1,71 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class rge {
-    public static boolean a(d50 d50Var) {
-        if (d50Var.a == -1 || d50Var.b == -1) {
-            return false;
+public final class rge extends c4 {
+    public static final Parcelable.Creator<rge> CREATOR = new yge(0);
+    public final Uri a;
+    public final HashMap b;
+    public final byte[] c;
+
+    public rge(Uri uri, Bundle bundle, byte[] bArr) {
+        this.a = uri;
+        HashMap hashMap = new HashMap();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        rjf.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (String str : bundle.keySet()) {
+            Parcelable parcelable = bundle.getParcelable(str);
+            rjf.h(parcelable);
+            hashMap.put(str, (DataItemAssetParcelable) parcelable);
         }
-        int i = d50Var.c;
-        return i == 2 || i == 4;
+        this.b = hashMap;
+        this.c = bArr;
     }
 
-    public static float b(ByteBuffer byteBuffer, boolean z, boolean z2) {
-        if (z2) {
-            if (z) {
-                return byteBuffer.getShort();
-            }
-            float f = byteBuffer.getFloat();
-            return ayc.i(f * (f < 0.0f ? 32768 : 32767), -32768.0f, 32767.0f);
+    public final String toString() {
+        boolean isLoggable = Log.isLoggable("DataItem", 3);
+        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
+        sb.append(Integer.toHexString(hashCode()));
+        byte[] bArr = this.c;
+        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
+        HashMap hashMap = this.b;
+        sb.append(", numAssets=" + hashMap.size());
+        sb.append(", uri=".concat(String.valueOf(this.a)));
+        if (!isLoggable) {
+            sb.append("]");
+            return sb.toString();
         }
-        if (!z) {
-            return byteBuffer.getFloat();
+        sb.append("]\n  assets: ");
+        for (String str : hashMap.keySet()) {
+            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
         }
-        short s = byteBuffer.getShort();
-        return s / (s < 0 ? 32768 : 32767);
+        sb.append("\n  ]");
+        return sb.toString();
     }
 
-    public static void c(ByteBuffer byteBuffer, d50 d50Var, ByteBuffer byteBuffer2, d50 d50Var2, sl1 sl1Var, int i, boolean z) {
-        int i2 = sl1Var.b;
-        boolean z2 = d50Var.c == 2;
-        boolean z3 = d50Var2.c == 2;
-        int i3 = sl1Var.a;
-        float[] fArr = new float[i3];
-        float[] fArr2 = new float[i2];
-        for (int i4 = 0; i4 < i; i4++) {
-            if (z) {
-                int position = byteBuffer2.position();
-                for (int i5 = 0; i5 < i2; i5++) {
-                    fArr2[i5] = b(byteBuffer2, z3, z3);
-                }
-                byteBuffer2.position(position);
-            }
-            for (int i6 = 0; i6 < i3; i6++) {
-                fArr[i6] = b(byteBuffer, z2, z3);
-            }
-            for (int i7 = 0; i7 < i2; i7++) {
-                for (int i8 = 0; i8 < i3; i8++) {
-                    fArr2[i7] = (sl1Var.c[(i8 * i2) + i7] * fArr[i8]) + fArr2[i7];
-                }
-                if (z3) {
-                    byteBuffer2.putShort((short) ayc.i(fArr2[i7], -32768.0f, 32767.0f));
-                } else {
-                    byteBuffer2.putFloat(ayc.i(fArr2[i7], -1.0f, 1.0f));
-                }
-                fArr2[i7] = 0.0f;
-            }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 2, this.a, i);
+        Bundle bundle = new Bundle();
+        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
+        rjf.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        for (Map.Entry entry : this.b.entrySet()) {
+            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
         }
+        nlf.b(parcel, 4, bundle);
+        nlf.c(parcel, 5, this.c);
+        nlf.s(parcel, r);
     }
 }

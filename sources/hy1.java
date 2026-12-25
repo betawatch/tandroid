@@ -1,72 +1,27 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class hy1 extends FrameLayout {
-    public final gy1 a;
-    public final hx5 b;
-    public View c;
-    public int d;
-    public boolean e;
+public final class hy1 extends LinearLayout {
+    public final iy1[] a;
 
-    public hy1(Context context, hx5 hx5Var, Bundle bundle) {
+    public hy1(Context context) {
         super(context);
-        this.e = true;
-        this.b = hx5Var;
-        gy1 gy1Var = new gy1(this, bundle);
-        this.a = gy1Var;
-        gy1Var.xb = true;
+        this.a = new iy1[2];
     }
 
-    public void a() {
-        int i;
-        gy1 gy1Var = this.a;
-        if (gy1Var.onFragmentCreate()) {
-            this.c = gy1Var.fragmentView;
-            gy1Var.setParentLayout(this.b);
-            View view = this.c;
-            if (view == null) {
-                this.c = gy1Var.createView(getContext());
-            } else {
-                ViewGroup viewGroup = (ViewGroup) view.getParent();
-                if (viewGroup != null) {
-                    gy1Var.onRemoveFromParent();
-                    viewGroup.removeView(this.c);
-                }
-            }
-            vt1 vt1Var = gy1Var.E0;
-            if (vt1Var != null && (i = this.d) != 0) {
-                vt1Var.setPadding(0, i, 0, 0);
-            }
-            gy1Var.Na();
-            addView(this.c, mgf.c(-1.0f, -1));
-            if (this.e) {
-                gy1Var.onResume();
-            }
+    public final void a(lu1 lu1Var, LinearLayout.LayoutParams layoutParams) {
+        int childCount = getChildCount();
+        if (childCount < 2) {
+            this.a[childCount] = lu1Var;
+            addView(lu1Var, layoutParams);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    public void setTopPadding(int i) {
-        this.d = i;
-    }
-
-    public void b(boolean z) {
+    public iy1[] getButtons() {
+        return this.a;
     }
 }

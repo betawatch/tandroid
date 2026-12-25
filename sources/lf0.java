@@ -2,7 +2,7 @@
 
 import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class lf0 {
     public int a;
@@ -10,11 +10,11 @@ public class lf0 {
     public int c;
 
     public lf0(String str, String str2) {
-        int n = e6a.n(35633, str);
+        int n = d5a.n(35633, str);
         this.b = n;
-        int n2 = e6a.n(35632, str2);
+        int n2 = d5a.n(35632, str2);
         this.c = n2;
-        int m = e6a.m(n, n2);
+        int m = d5a.m(n, n2);
         this.a = m;
         int glGetUniformLocation = GLES20.glGetUniformLocation(m, "sTexture");
         GLES20.glUseProgram(m);
@@ -22,26 +22,26 @@ public class lf0 {
     }
 
     public static lf0 a(int i, byte[] bArr) {
-        jq5 jq5Var = new jq5();
-        jq5Var.a = bArr;
-        jq5Var.b = Math.min(i, bArr.length);
-        if (jq5Var.b() != -1590787827) {
+        fq5 fq5Var = new fq5();
+        fq5Var.a = bArr;
+        fq5Var.b = Math.min(i, bArr.length);
+        if (fq5Var.b() != -1590787827) {
             return null;
         }
-        jq5Var.c();
-        jq5Var.b();
-        int b = jq5Var.b();
-        if (jq5Var.d || b <= 0) {
+        fq5Var.c();
+        fq5Var.b();
+        int b = fq5Var.b();
+        if (fq5Var.d || b <= 0) {
             return null;
         }
-        int b2 = jq5Var.b();
-        jq5Var.c();
-        int b3 = jq5Var.b();
-        jq5Var.b();
-        if (jq5Var.d || b2 < 0) {
+        int b2 = fq5Var.b();
+        fq5Var.c();
+        int b3 = fq5Var.b();
+        fq5Var.b();
+        if (fq5Var.d || b2 < 0) {
             return null;
         }
-        long j = jq5Var.c + b2;
+        long j = fq5Var.c + b2;
         if (j > i) {
             return null;
         }

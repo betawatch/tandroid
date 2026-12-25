@@ -10,23 +10,23 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qx extends View implements l6c, dy {
-    public final iv5 a;
+public final class qx extends View implements e5c, dy {
+    public final ev5 a;
     public final dz b;
     public ay c;
     public int d;
     public int e;
     public TL_iv.pageBlockSubtitle f;
 
-    public qx(Activity activity, iv5 iv5Var, dz dzVar) {
+    public qx(Activity activity, ev5 ev5Var, dz dzVar) {
         super(activity);
-        this.a = iv5Var;
+        this.a = ev5Var;
         this.b = dzVar;
     }
 
-    @Override // l6c
+    @Override // e5c
     public final void g(ArrayList arrayList) {
         ay ayVar = this.c;
         if (ayVar != null) {
@@ -40,7 +40,7 @@ public final class qx extends View implements l6c, dy {
         if (ayVar == null) {
             return -1;
         }
-        return j19.i(this.a, 18.0f, ayVar.m() + ayVar.s);
+        return k09.i(this.a, 18.0f, ayVar.m() + ayVar.s);
     }
 
     @Override // dy
@@ -49,7 +49,7 @@ public final class qx extends View implements l6c, dy {
         if (ayVar == null) {
             return -1;
         }
-        return j19.D(this.a, 18.0f, ayVar.n() + ayVar.s);
+        return k09.D(this.a, 18.0f, ayVar.n() + ayVar.s);
     }
 
     @Override // dy
@@ -58,11 +58,11 @@ public final class qx extends View implements l6c, dy {
         if (ayVar == null) {
             return -1;
         }
-        return j19.D(this.a, 18.0f, ayVar.o() + ayVar.s);
+        return k09.D(this.a, 18.0f, ayVar.o() + ayVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return j19.a(this);
+        return k09.a(this);
     }
 
     @Override // android.view.View
@@ -111,23 +111,23 @@ public final class qx extends View implements l6c, dy {
         qx qxVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        iv5 iv5Var = this.a;
-        iv5Var.getClass();
+        ev5 ev5Var = this.a;
+        ev5Var.getClass();
         this.d = cn.M(18.0f);
-        iv5Var.getClass();
+        ev5Var.getClass();
         this.e = cn.M(8.0f);
         TL_iv.pageBlockSubtitle pageblocksubtitle = this.f;
         if (pageblocksubtitle != null) {
             TL_iv.RichText richText = pageblocksubtitle.text;
-            iv5 iv5Var2 = this.a;
-            int i4 = j19.i(iv5Var2, 36.0f, size);
+            ev5 ev5Var2 = this.a;
+            int i4 = k09.i(ev5Var2, 36.0f, size);
             TL_iv.pageBlockSubtitle pageblocksubtitle2 = this.f;
             dz dzVar = this.b;
             qxVar = this;
-            ay n = o.n(iv5Var2, qxVar, null, richText, i4, 0, pageblocksubtitle2, (dzVar == null || !dzVar.K) ? Layout.Alignment.ALIGN_NORMAL : ekb.a(), 0, this.b);
+            ay n = o.n(ev5Var2, qxVar, null, richText, i4, 0, pageblocksubtitle2, (dzVar == null || !dzVar.K) ? Layout.Alignment.ALIGN_NORMAL : fjb.a(), 0, this.b);
             qxVar.c = n;
             if (n != null) {
-                iv5Var.getClass();
+                ev5Var.getClass();
                 i3 = qxVar.c.d.getHeight() + cn.M(16.0f);
                 ay ayVar = qxVar.c;
                 ayVar.s = qxVar.d;

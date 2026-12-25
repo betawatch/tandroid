@@ -1,43 +1,156 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class qdb extends FrameLayout {
-    public final /* synthetic */ rdb a;
+public final class qdb extends View {
+    public final pdb a;
+    public float b;
+    public float c;
+    public Drawable d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qdb(rdb rdbVar, Context context) {
+    public qdb(int i, z6c z6cVar, Context context) {
         super(context);
-        this.a = rdbVar;
+        pdb pdbVar = new pdb(i, z6cVar, this);
+        this.a = pdbVar;
+        pdbVar.y.setCallback(this);
+        v28.i(this);
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        rdb rdbVar = this.a;
-        ku5 ku5Var = rdbVar.i;
-        if (ku5Var == null || ku5Var.d.getChildCount() < 2 || rdbVar.u == null || rdbVar.n == null) {
-            return;
+    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, String str, boolean z) {
+        pdb pdbVar = this.a;
+        pn pnVar = pdbVar.e;
+        y85 y85Var = pdbVar.j;
+        ImageReceiver imageReceiver = pdbVar.d;
+        pdbVar.N = false;
+        pdbVar.Q = null;
+        pdbVar.R = null;
+        pdbVar.p = false;
+        pdbVar.k = (TL_stars.starGiftAttributeBackdrop) zfb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class);
+        pdbVar.l = (TL_stars.starGiftAttributePattern) zfb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class);
+        TL_stars.starGiftAttributeModel stargiftattributemodel = pdbVar.m;
+        pdbVar.m = (TL_stars.starGiftAttributeModel) zfb.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class);
+        Paint paint = pdbVar.f;
+        pdbVar.h = null;
+        paint.setShader(null);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = pdbVar.l;
+        if (stargiftattributepattern != null) {
+            pnVar.i(stargiftattributepattern.document, false);
+        } else {
+            pnVar.g(null, false);
         }
-        View childAt = ku5Var.d.getChildAt(1);
-        float f = 0.0f;
-        float f2 = 0.0f;
-        while (childAt != null) {
-            if (childAt == rdbVar.n) {
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) rdbVar.u.getLayoutParams();
-                rdbVar.u.setTranslationY(((f2 - rdbVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - rdbVar.u.getMeasuredHeight());
-                rdbVar.u.q(0.0f, ((r3.getMeasuredWidth() / 2.0f) + ((f - rdbVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - cn.M(12.0f));
-                return;
-            } else {
-                f += childAt.getLeft() - childAt.getScrollX();
-                f2 += childAt.getTop() - childAt.getScrollY();
-                childAt = childAt.getParent() instanceof View ? (View) childAt.getParent() : null;
+        TL_stars.starGiftAttributeModel stargiftattributemodel2 = pdbVar.m;
+        if (stargiftattributemodel2 != null && (stargiftattributemodel == null || stargiftattributemodel.document.id != stargiftattributemodel2.document.id)) {
+            imageReceiver.M(0);
+            imageReceiver.e();
+            imageReceiver.L(0);
+            eib.m1(imageReceiver, pdbVar.m.document, v28.u1);
+        }
+        boolean z2 = tL_starGiftUnique.burned;
+        pdbVar.L = z2;
+        if (z2) {
+            y85Var.f(d7c.u0(d7c.k7, pdbVar.c));
+            pdbVar.M = f8c.b;
+            y85Var.h(11, uo6.M0(2131749759, null), true);
+        } else {
+            y85Var.e(pdbVar.k, true, false);
+            y85Var.h(11, uo6.M0(2131749760, null), true);
+        }
+        if (pdbVar.S) {
+            imageReceiver.H();
+            pnVar.a();
+            pdbVar.y.d.H();
+        }
+        pdbVar.O = y50.z(64.0f, (cn.q.y - a.getCurrentActionBarHeight()) - cn.m, (int) (cn.S1() ? cn.S0() * 0.6f : (cn.q.x * 0.62f) - cn.M(34.0f)));
+        if (!cn.S1()) {
+            pdbVar.O = (int) (pdbVar.O * 1.2f);
+        }
+        pdbVar.O -= cn.M(8.0f);
+        pdbVar.m(tL_starGiftUnique, j, tL_textWithEntities, str);
+        gg4 gg4Var = pdbVar.T;
+        if (z) {
+            int round = Math.round(gg4Var.h ? gg4Var.g : gg4Var.f);
+            int i = pdbVar.O;
+            if (round != i) {
+                gg4Var.a(i);
             }
+        } else {
+            gg4Var.c(pdbVar.O);
         }
+        requestLayout();
+        invalidate();
+    }
+
+    public pdb getLayout() {
+        return this.a;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.h();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.c();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        pdb pdbVar = this.a;
+        this.b = (getWidth() - ((int) pdbVar.T.f)) / 2.0f;
+        float M = pdbVar.T.f + cn.M(8.0f);
+        float width = (getWidth() - M) / 2.0f;
+        float M2 = this.c - cn.M(4.0f);
+        RectF rectF = cn.P;
+        rectF.set(width, M2, M + width, pdbVar.P + M2 + cn.M(8.0f));
+        Rect rect = cn.Q;
+        rectF.round(rect);
+        this.d.setBounds(rect);
+        this.d.draw(canvas);
+        canvas.save();
+        canvas.translate(this.b, this.c);
+        pdbVar.b(canvas);
+        pdbVar.e(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = (int) this.a.T.f;
+        this.b = (size - i3) / 2.0f;
+        float paddingTop = getPaddingTop();
+        this.c = paddingTop;
+        setMeasuredDimension(size, getPaddingBottom() + ((int) paddingTop) + r4.P);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.g(this.b, this.c, motionEvent);
+    }
+
+    public void setLayoutBackground(Drawable drawable) {
+        this.d = drawable;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a.y;
     }
 }

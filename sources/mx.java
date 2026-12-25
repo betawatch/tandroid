@@ -3,16 +3,16 @@
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class mx extends mb8 {
+public final class mx extends na8 {
     public final /* synthetic */ ox c;
 
     public mx(ox oxVar) {
         this.c = oxVar;
     }
 
-    @Override // mb8
+    @Override // na8
     public final int b() {
         TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
         if (pageblockslideshow == null) {
@@ -21,14 +21,14 @@ public final class mx extends mb8 {
         return pageblockslideshow.items.size();
     }
 
-    @Override // mb8
+    @Override // na8
     public final int c(Object obj) {
         return this.c.e.items.contains(((lx) obj).a) ? -1 : -2;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // mb8
-    public final Object e(j5d j5dVar, int i) {
+    @Override // na8
+    public final Object e(y3d y3dVar, int i) {
         wx wxVar;
         ox oxVar = this.c;
         dz dzVar = oxVar.y;
@@ -44,7 +44,7 @@ public final class mx extends mb8 {
             wxVar2.b(pageblockvideo, (xx) oVar.H.f(pageblockvideo.video_id), false, true);
             wxVar = wxVar2;
         }
-        j5dVar.addView(wxVar);
+        y3dVar.addView(wxVar);
         lx lxVar = new lx();
         lxVar.b = wxVar;
         lxVar.a = pageBlock;

@@ -1,54 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class sed extends kp {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ ved w;
+public final /* synthetic */ class sed implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dfd b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sed(ved vedVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = vedVar;
+    public /* synthetic */ sed(dfd dfdVar, byte b) {
+        this.a = b;
+        this.b = dfdVar;
     }
 
-    public final /* synthetic */ void e(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    public final /* synthetic */ void f(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override // kp, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        ved vedVar = this.w;
-        byte b2 = 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        qed j;
+        byte b = this.a;
+        dfd dfdVar = this.b;
         switch (b) {
             case 0:
-                float c = getDrawable().c();
-                float a = vedVar.a();
-                float min = (((c > 0.0f ? Math.min(1.0f, vedVar.c0 / c) : 1.0f) - a) * vedVar.b0) + a;
-                vedVar.b = min;
-                int save = canvas.save();
-                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
-                float f = (1.0f - vedVar.b0) * vedVar.k0.f(false, vedVar.i0);
-                jp drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                vedVar.c(f, new red(drawable, b2), new a9d(this, canvas, (byte) 15));
-                canvas.restoreToCount(save);
+                dfdVar.w0 = false;
+                dfdVar.k0 = null;
+                dfdVar.h0();
+                break;
+            case 1:
+                dfdVar.R();
+                break;
+            case 2:
+                cfd cfdVar = dfdVar.k0;
+                if (cfdVar != null && !dfdVar.q0) {
+                    if (!dfdVar.y0) {
+                        if (dfdVar.t0 && (j = dfdVar.j(cfdVar)) != null) {
+                            dfdVar.T(j);
+                            break;
+                        }
+                    } else {
+                        dfdVar.r0 = true;
+                        dfdVar.l0 = cfdVar;
+                        dfdVar.F0 = Float.NaN;
+                        dfdVar.I0 = Float.NaN;
+                        dfdVar.G0 = 0.0f;
+                        dfdVar.P0 = false;
+                        dfdVar.H0 = cfdVar.i.b;
+                        cfdVar.q.a(0.0f);
+                        cfd cfdVar2 = dfdVar.k0;
+                        afd afdVar = cfdVar2.l;
+                        afdVar.d = 260.0f;
+                        afdVar.e = 0.58f;
+                        afdVar.b = 1.0f;
+                        long j2 = dfdVar.R0 + 1;
+                        dfdVar.R0 = j2;
+                        cfdVar2.I = j2;
+                        in inVar = cfdVar2.c;
+                        inVar.y0 = true;
+                        inVar.v0(false);
+                        dfdVar.performHapticFeedback(0);
+                        dfdVar.h0();
+                        break;
+                    }
+                }
                 break;
             default:
-                float f2 = (1.0f - vedVar.b0) * vedVar.k0.f(false, vedVar.i0);
-                jp drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                vedVar.c(f2, new red(drawable2, b2), new a9d(this, canvas, (byte) 16));
+                if (dfdVar.u0 && dfdVar.k0 != null) {
+                    dfdVar.u0 = false;
+                    dfdVar.t0 = true;
+                    dfdVar.removeCallbacks(dfdVar.F1);
+                    ((ucd) dfdVar.d.b).R();
+                    dfdVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    dfdVar.performHapticFeedback(4);
+                    qed j3 = dfdVar.j(dfdVar.k0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    dfdVar.h0();
+                    break;
+                }
                 break;
         }
     }

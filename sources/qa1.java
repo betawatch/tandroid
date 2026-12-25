@@ -1,97 +1,74 @@
 // default package
 
+import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qa1 extends ma1 {
-    public final ArrayList f;
-    public final /* synthetic */ ab1 h;
+public final class qa1 extends la1 {
+    public final ArrayList n;
+    public final /* synthetic */ ya1 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qa1(ab1 ab1Var) {
-        super(0);
-        this.h = ab1Var;
-        this.f = new ArrayList();
+    public qa1(ya1 ya1Var) {
+        super(ya1Var, 2);
+        this.r = ya1Var;
+        this.n = new ArrayList();
     }
 
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        return true;
-    }
-
-    @Override // ma1
+    @Override // la1, ka1
     public final void F() {
-        ArrayList arrayList = this.f;
+        super.F();
+        ArrayList arrayList = this.n;
         arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        ab1 ab1Var = this.h;
-        if (ab1Var.h != null) {
-            for (int i = 0; i < ab1Var.h.b.size(); i++) {
-                w91 w91Var = (w91) ab1Var.h.b.get(i);
-                ta1 ta1Var = new ta1(1, true);
-                ta1Var.c = w91Var;
-                arrayList2.add(ta1Var);
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                return;
             }
-        }
-        E(arrayList, arrayList2);
-    }
-
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        String G;
-        if (vp9Var.f == 1) {
-            ca1 ca1Var = (ca1) vp9Var.a;
-            ArrayList arrayList = this.e;
-            w91 w91Var = ((ta1) arrayList.get(i)).c;
-            ab1 ab1Var = this.h;
-            TLObject e2 = ab1Var.e.getMessagesController().e2(w91Var.a);
-            w91 w91Var2 = ca1Var.a;
-            boolean z = w91Var2 != null && w91Var2.a == w91Var.a;
-            if (w91Var.a == Long.MAX_VALUE) {
-                G = xo6.M0(2131752590, null);
-                ca1Var.getImageView().getAvatarDrawable().f(14);
-                ca1Var.getImageView().g(null, ca1Var.getImageView().getAvatarDrawable());
-            } else {
-                yg0 imageView = ca1Var.getImageView();
-                G = imageView != null ? km3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), e2) : km3.G(null, null, e2);
-            }
-            ca1Var.a = w91Var;
-            ca1Var.getImageView().setRoundRadius(cn.M(((e2 instanceof TLRPC.Chat) && ((TLRPC.Chat) e2).forum) ? 12.0f : 19.0f));
-            String j0 = cn.j0(w91Var.c, false, false);
-            boolean z2 = i < arrayList.size() - 1;
-            TextView textView = ca1Var.c;
-            textView.setText(u24.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            kp kpVar = ca1Var.d;
-            kpVar.c(j0, false, true);
-            kpVar.setVisibility(0);
-            ca1Var.f = z2;
-            ca1Var.setWillNotDraw(!z2);
-            ca1Var.requestLayout();
-            boolean contains = ab1Var.h.l.contains(Long.valueOf(w91Var.a));
-            if (ca1Var.n == null) {
-                if (!contains) {
-                    return;
-                }
-                fl2 fl2Var = new fl2(21, ca1Var.b, ca1Var.getContext());
-                ca1Var.n = fl2Var;
-                fl2Var.b(-1, l8c.X5, l8c.e7);
-                ca1Var.n.setDrawUnchecked(false);
-                ca1Var.n.setDrawBackgroundAsArc(3);
-                ca1Var.addView(ca1Var.n, mgf.d(24, 24.0f, (xo6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
-            }
-            ca1Var.n.a(contains, z);
+            arrayList.add(new l17(0, ((ra1) arrayList2.get(i)).d.a.getPath(), 0, ((ra1) arrayList2.get(i)).d.d == 1, 0, 0));
+            i++;
         }
     }
 
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        return new eo9(i == 1 ? new ca1(this.h.getContext(), null) : null);
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        View view = vo9Var.a;
+        pa1 pa1Var = (pa1) view;
+        zwa zwaVar = (zwa) pa1Var.b.getChildAt(0);
+        ArrayList arrayList = this.e;
+        ea1 ea1Var = ((ra1) arrayList.get(i)).d;
+        boolean z = ea1Var == view.getTag();
+        boolean z2 = i != arrayList.size() - 1;
+        view.setTag(ea1Var);
+        File file = ea1Var.a;
+        long lastModified = file.lastModified();
+        String M0 = ea1Var.h == 5 ? uo6.M0(2131753894, null) : file.getName();
+        String s = uo6.s(lastModified / 1000, true);
+        String name = file.getName();
+        Pattern pattern = Utilities.a;
+        int lastIndexOf = name.lastIndexOf(46);
+        String substring = lastIndexOf != -1 ? name.substring(lastIndexOf + 1) : null;
+        zwaVar.d(M0, s, substring != null ? substring.toUpperCase() : null, null, 0, z2);
+        if (!z) {
+            zwaVar.setPhoto(file.getPath());
+        }
+        zwaVar.getImageView().setRoundRadius(cn.M(ea1Var.h == 5 ? 20.0f : 4.0f));
+        pa1Var.d = z2;
+        pa1Var.c.setText(cn.j0(ea1Var.c, false, false));
+        pa1Var.a.a(this.r.h.j.contains(ea1Var), z);
+    }
+
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        pa1 pa1Var = new pa1(this, viewGroup.getContext(), (byte) 0);
+        pa1Var.e = (byte) 2;
+        pa1Var.b.addView(new zwa(3, null, viewGroup.getContext()));
+        return new en9(pa1Var);
     }
 }

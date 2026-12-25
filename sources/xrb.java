@@ -1,70 +1,54 @@
 // default package
 
-import android.media.MediaExtractor;
-import android.media.MediaFormat;
-import org.telegram.messenger.MediaController;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xrb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bsb b;
-    public final /* synthetic */ sj7 c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class xrb extends LinearLayout {
+    public final RectF a;
+    public final RectF b;
+    public final RectF c;
+    public final Paint d;
+    public final /* synthetic */ yrb e;
 
-    public /* synthetic */ xrb(bsb bsbVar, sj7 sj7Var, byte b) {
-        this.a = b;
-        this.b = bsbVar;
-        this.c = sj7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xrb(yrb yrbVar, Activity activity) {
+        super(activity);
+        this.e = yrbVar;
+        this.a = new RectF();
+        this.b = new RectF();
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        xrb xrbVar;
-        byte b = this.a;
-        sj7 sj7Var = this.c;
-        bsb bsbVar = this.b;
-        switch (b) {
-            case 0:
-                sj7Var.a(bsbVar.d1);
-                return;
-            default:
-                bsbVar.getClass();
-                byte b2 = 0;
-                try {
-                    try {
-                        asb asbVar = bsbVar.d1;
-                        if (asbVar == null) {
-                            asbVar = new asb();
-                            bsbVar.d1 = asbVar;
-                        }
-                        MediaExtractor mediaExtractor = new MediaExtractor();
-                        mediaExtractor.setDataSource(bsbVar.L.getAbsolutePath());
-                        int r = MediaController.r(mediaExtractor, false);
-                        mediaExtractor.selectTrack(r);
-                        MediaFormat trackFormat = mediaExtractor.getTrackFormat(r);
-                        if (trackFormat.containsKey("color-transfer")) {
-                            asbVar.b = trackFormat.getInteger("color-transfer");
-                        }
-                        if (trackFormat.containsKey("color-standard")) {
-                            asbVar.a = trackFormat.getInteger("color-standard");
-                        }
-                        if (trackFormat.containsKey("color-range")) {
-                            trackFormat.getInteger("color-range");
-                        }
-                        bsbVar.d1 = bsbVar.d1;
-                        xrbVar = new xrb(bsbVar, sj7Var, b2);
-                    } catch (Exception e) {
-                        tk4.g(e, true);
-                        bsbVar.d1 = bsbVar.d1;
-                        xrbVar = new xrb(bsbVar, sj7Var, b2);
-                    }
-                    cn.g3(xrbVar);
-                    return;
-                } catch (Throwable th) {
-                    bsbVar.d1 = bsbVar.d1;
-                    cn.g3(new xrb(bsbVar, sj7Var, b2));
-                    throw th;
-                }
-        }
+    public final void a(RectF rectF, int i) {
+        yrb yrbVar = this.e;
+        FrameLayout frameLayout = i <= -1 ? yrbVar.b : i >= 1 ? yrbVar.f : yrbVar.d;
+        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - cn.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        yrb yrbVar = this.e;
+        int floor = (int) Math.floor(yrbVar.r);
+        RectF rectF = this.a;
+        a(rectF, floor);
+        int ceil = (int) Math.ceil(yrbVar.r);
+        RectF rectF2 = this.b;
+        a(rectF2, ceil);
+        float f = yrbVar.r;
+        float floor2 = f - ((float) Math.floor(f));
+        RectF rectF3 = this.c;
+        cn.Z1(floor2, rectF, rectF2, rectF3);
+        int q1 = d7c.q1(0.15f, mr2.f(yrbVar.n, -1, -16777216));
+        Paint paint = this.d;
+        paint.setColor(q1);
+        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
+        super.dispatchDraw(canvas);
     }
 }

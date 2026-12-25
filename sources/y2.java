@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class y2 implements List, Collection {
     @Override // java.util.List
@@ -32,7 +32,7 @@ public abstract class y2 implements List, Collection {
         }
         Iterator<E> it = iterator();
         while (it.hasNext()) {
-            if (q46.a(it.next(), obj)) {
+            if (n46.a(it.next(), obj)) {
                 return true;
             }
         }
@@ -68,7 +68,7 @@ public abstract class y2 implements List, Collection {
             Iterator it = collection.iterator();
             Iterator<E> it2 = iterator();
             while (it2.hasNext()) {
-                if (!q46.a(it2.next(), it.next())) {
+                if (!n46.a(it2.next(), it.next())) {
                 }
             }
             return true;
@@ -92,7 +92,7 @@ public abstract class y2 implements List, Collection {
         Iterator it = iterator();
         int i = 0;
         while (it.hasNext()) {
-            if (q46.a(it.next(), obj)) {
+            if (n46.a(it.next(), obj)) {
                 return i;
             }
             i++;
@@ -114,7 +114,7 @@ public abstract class y2 implements List, Collection {
     public int lastIndexOf(Object obj) {
         ListIterator listIterator = listIterator(size());
         while (listIterator.hasPrevious()) {
-            if (q46.a(listIterator.previous(), obj)) {
+            if (n46.a(listIterator.previous(), obj)) {
                 return listIterator.nextIndex();
             }
         }
@@ -159,11 +159,11 @@ public abstract class y2 implements List, Collection {
     @Override // java.util.List, java.util.Collection
     public Object[] toArray(Object[] objArr) {
         objArr.getClass();
-        return qe3.c(this, objArr);
+        return oe3.c(this, objArr);
     }
 
     public final String toString() {
-        return jq2.f(this, ", ", "[", "]", new z1((Object) this, (byte) 0), 24);
+        return hq2.f(this, ", ", "[", "]", new z1((Object) this, (byte) 0), 24);
     }
 
     @Override // java.util.List
@@ -188,6 +188,6 @@ public abstract class y2 implements List, Collection {
 
     @Override // java.util.List, java.util.Collection
     public Object[] toArray() {
-        return qe3.b(this);
+        return oe3.b(this);
     }
 }

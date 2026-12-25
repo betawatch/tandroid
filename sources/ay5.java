@@ -1,26 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public enum ay5 {
-    c(-15431455, "BLUE"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(-15497247, "BLUE_ALT"),
-    d(-13276952, "BLUE_DEEP"),
-    e(-15431455, "BLUE_LIGHT"),
-    f(-1996271, "ORANGE"),
-    h(-1940716, "ORANGE_DEEP"),
-    n(-14175180, "GREEN"),
-    r(-2148011, "RED"),
-    s(-14836538, "CYAN"),
-    w(-6335009, "PURPLE"),
-    x(-9534569, "GRAY");
+import java.util.Arrays;
 
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ay5 implements at7 {
+    public final byte[] a;
+    public final String b;
+    public final String c;
 
-    ay5(int i, String str) {
-        this.a = r2;
-        this.b = i;
+    public ay5(byte[] bArr, String str, String str2) {
+        this.a = bArr;
+        this.b = str;
+        this.c = str2;
+    }
+
+    @Override // at7
+    public final gx4 a() {
+        return null;
+    }
+
+    @Override // at7
+    public final void b(j67 j67Var) {
+        String str = this.b;
+        if (str != null) {
+            j67Var.a = str;
+        }
+    }
+
+    @Override // at7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ay5.class != obj.getClass()) {
+            return false;
+        }
+        return Arrays.equals(this.a, ((ay5) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return bxb.j(bxb.m("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
     }
 }

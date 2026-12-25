@@ -1,67 +1,169 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qr2 implements q15 {
-    public final /* synthetic */ byte a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ qr2(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public class qr2 extends Drawable implements Drawable.Callback {
+    public Drawable a;
+    public final Drawable b;
+    public final int c;
+    public final int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public boolean r;
+    public int s;
+    public int w;
+    public boolean x;
+    public float y;
+
+    public qr2(Drawable drawable, Drawable drawable2, int i, int i2) {
+        this.a = drawable;
+        this.b = drawable2;
+        this.c = i;
+        this.d = i2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
+        }
     }
 
-    @Override // q15
-    public final Object invoke(Object obj, Object obj2) {
-        rr2 rr2Var;
-        switch (this.a) {
-            case 0:
-                String str = (String) obj;
-                i23 i23Var = (i23) obj2;
-                str.getClass();
-                i23Var.getClass();
-                if (str.length() == 0) {
-                    return i23Var.toString();
-                }
-                return str + ", " + i23Var;
-            case 1:
-                k23 k23Var = (k23) obj;
-                i23 i23Var2 = (i23) obj2;
-                k23Var.getClass();
-                i23Var2.getClass();
-                k23 minusKey = k23Var.minusKey(i23Var2.getKey());
-                v94 v94Var = v94.a;
-                if (minusKey == v94Var) {
-                    return i23Var2;
-                }
-                bs5 bs5Var = bs5.a;
-                n23 n23Var = (n23) minusKey.get(bs5Var);
-                if (n23Var == null) {
-                    rr2Var = new rr2(i23Var2, minusKey);
+    @Override // android.graphics.drawable.Drawable
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(this.y, 0.0f);
+        if (this.r) {
+            Rect bounds = getBounds();
+            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
+        }
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            this.a.draw(canvas);
+        }
+        Drawable drawable2 = this.b;
+        if (drawable2 != null) {
+            boolean z = this.x;
+            int i = this.d;
+            int i2 = this.c;
+            if (z) {
+                Rect bounds2 = getBounds();
+                if (i2 != 0) {
+                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
                 } else {
-                    k23 minusKey2 = minusKey.minusKey(bs5Var);
-                    if (minusKey2 == v94Var) {
-                        return new rr2(n23Var, i23Var2);
-                    }
-                    rr2Var = new rr2(n23Var, new rr2(i23Var2, minusKey2));
+                    drawable2.setBounds(bounds2);
                 }
-                return rr2Var;
-            case 2:
-                return Boolean.valueOf(((Boolean) obj).booleanValue());
-            case 3:
-                return ((k23) obj).plus((i23) obj2);
-            case 4:
-                return ((k23) obj).plus((i23) obj2);
-            case 5:
-                return Integer.valueOf(((Integer) obj).intValue() + 1);
-            case 6:
-                return obj;
-            case 7:
-                if (obj == null) {
-                    return null;
-                }
-                w5c.o();
-                return null;
-            default:
-                return (xbc) obj;
+            } else if (this.e != 0) {
+                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
+                int centerY = getBounds().centerY();
+                int i3 = this.f;
+                int i4 = (centerY - (i3 / 2)) + i + this.w;
+                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
+            } else {
+                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
+                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
+                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
+            }
+            drawable2.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable.ConstantState getConstantState() {
+        return this.b.getConstantState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        int i = this.n;
+        return i != 0 ? i : this.a.getMinimumHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        int i = this.h;
+        return i != 0 ? i : this.a.getMinimumWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int[] getState() {
+        return this.b.getState();
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean isStateful() {
+        return this.b.isStateful();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        this.b.jumpToCurrentState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean onStateChange(int[] iArr) {
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setState(int[] iArr) {
+        this.b.setState(iArr);
+        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
+    }
+
+    public qr2(Drawable drawable, Drawable drawable2) {
+        this.a = drawable;
+        this.b = drawable2;
+        if (drawable2 != null) {
+            drawable2.setCallback(this);
         }
     }
 }

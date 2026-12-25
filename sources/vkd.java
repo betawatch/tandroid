@@ -1,107 +1,295 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.os.AsyncTask;
+import java.net.URLEncoder;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vkd extends ib4 {
-    public final Paint n;
-    private Path r;
+public final class vkd extends AsyncTask {
+    public final /* synthetic */ byte a;
+    public String b;
+    public final String[] c;
+    public final /* synthetic */ bld d;
 
-    public vkd(wkd wkdVar, Context context) {
-        super(wkdVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public vkd(bld bldVar, String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = bldVar;
+                this.c = new String[4];
+                this.b = str;
+                break;
+            case 2:
+                this.d = bldVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            case 3:
+                this.d = bldVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            case 4:
+                this.d = bldVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+            default:
+                this.d = bldVar;
+                this.c = new String[2];
+                this.b = str;
+                break;
+        }
     }
 
-    @Override // ib4
-    public final int a(float f, float f2) {
-        float M = cn.M(1.0f);
-        float M2 = cn.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float x = ds1.x(getMeasuredHeight(), f4, 2.0f, f3);
-        if (f > f3 - M2 && f2 > x - M2 && f < f3 + M2 && f2 < x + M2) {
-            return 1;
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        byte b = this.a;
+        bld bldVar = this.d;
+        String[] strArr = this.c;
+        switch (b) {
+            case 0:
+                Locale locale = Locale.US;
+                String str = "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b;
+                bldVar.getClass();
+                String c = bld.c(this, str, null, true);
+                if (!isCancelled()) {
+                    try {
+                        Matcher matcher = bld.v0.matcher(c);
+                        if (matcher.find()) {
+                            JSONArray jSONArray = new JSONArray(matcher.group(1));
+                            for (int i = 0; i < jSONArray.length(); i++) {
+                                JSONArray jSONArray2 = jSONArray.getJSONArray(i);
+                                if (jSONArray2.length() != 0) {
+                                    JSONObject jSONObject = jSONArray2.getJSONObject(0);
+                                    if (jSONObject.has("file")) {
+                                        strArr[0] = jSONObject.getString("file");
+                                        strArr[1] = "other";
+                                    }
+                                }
+                            }
+                        }
+                    } catch (Exception e) {
+                        rk4.g(e, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                Locale locale2 = Locale.US;
+                String str2 = "https://coub.com/api/v2/coubs/" + this.b + ".json";
+                bldVar.getClass();
+                String c2 = bld.c(this, str2, null, true);
+                if (!isCancelled()) {
+                    try {
+                        JSONObject jSONObject2 = new JSONObject(c2).getJSONObject("file_versions").getJSONObject("mobile");
+                        String string = jSONObject2.getString(MediaStreamTrack.VIDEO_TRACK_KIND);
+                        String string2 = jSONObject2.getJSONArray(MediaStreamTrack.AUDIO_TRACK_KIND).getString(0);
+                        if (string != null && string2 != null) {
+                            strArr[0] = string;
+                            strArr[1] = "other";
+                            strArr[2] = string2;
+                            strArr[3] = "other";
+                        }
+                    } catch (Exception e2) {
+                        rk4.g(e2, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                String str3 = this.b;
+                bldVar.getClass();
+                String c3 = bld.c(this, str3, null, false);
+                if (!isCancelled()) {
+                    try {
+                        Matcher matcher2 = bld.w0.matcher(c3);
+                        if (matcher2.find()) {
+                            strArr[0] = new JSONObject(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
+                            strArr[1] = "other";
+                        }
+                    } catch (Exception e3) {
+                        rk4.g(e3, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                HashMap hashMap = new HashMap();
+                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
+                int indexOf = this.b.indexOf(38);
+                if (indexOf > 0) {
+                    this.b = this.b.substring(0, indexOf);
+                }
+                Locale locale3 = Locale.US;
+                String str4 = "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all";
+                bldVar.getClass();
+                String c4 = bld.c(this, str4, hashMap, false);
+                if (!isCancelled()) {
+                    try {
+                        new JSONObject(c4).getJSONObject("stream");
+                        JSONObject jSONObject3 = new JSONObject(bld.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
+                        String encode = URLEncoder.encode(jSONObject3.getString("sig"), "UTF-8");
+                        String encode2 = URLEncoder.encode(jSONObject3.getString("token"), "UTF-8");
+                        URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
+                        String str5 = "allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2;
+                        strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + this.b + ".m3u8?" + str5;
+                        strArr[1] = "hls";
+                    } catch (Exception e4) {
+                        rk4.g(e4, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
+            default:
+                Locale locale4 = Locale.US;
+                String str6 = "https://player.vimeo.com/video/" + this.b + "/config";
+                bldVar.getClass();
+                String c5 = bld.c(this, str6, null, true);
+                if (!isCancelled()) {
+                    try {
+                        JSONObject jSONObject4 = new JSONObject(c5).getJSONObject("request").getJSONObject("files");
+                        if (jSONObject4.has("hls")) {
+                            JSONObject jSONObject5 = jSONObject4.getJSONObject("hls");
+                            try {
+                                strArr[0] = jSONObject5.getString("url");
+                            } catch (Exception unused) {
+                                strArr[0] = jSONObject5.getJSONObject("cdns").getJSONObject(jSONObject5.getString("default_cdn")).getString("url");
+                            }
+                            strArr[1] = "hls";
+                        } else if (jSONObject4.has("progressive")) {
+                            strArr[1] = "other";
+                            strArr[0] = jSONObject4.getJSONArray("progressive").getJSONObject(0).getString("url");
+                        }
+                    } catch (Exception e5) {
+                        rk4.g(e5, true);
+                    }
+                    if (!isCancelled()) {
+                        break;
+                    }
+                }
+                break;
         }
-        float f5 = f3 + measuredWidth;
-        return (f <= f5 - M2 || f2 <= x - M2 || f >= f5 + M2 || f2 >= x + M2) ? 0 : 2;
+        return strArr[0];
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        String[] strArr = this.c;
+        bld bldVar = this.d;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                if (str == null) {
+                    if (!isCancelled()) {
+                        bldVar.h();
+                        break;
+                    }
+                } else {
+                    bldVar.x = true;
+                    bldVar.y = str;
+                    bldVar.H = strArr[1];
+                    if (bldVar.s) {
+                        bldVar.i();
+                    }
+                    bldVar.j(false, true);
+                    bldVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            case 1:
+                String str2 = (String) obj;
+                if (str2 == null) {
+                    if (!isCancelled()) {
+                        bldVar.h();
+                        break;
+                    }
+                } else {
+                    bldVar.x = true;
+                    bldVar.y = str2;
+                    bldVar.H = strArr[1];
+                    bldVar.I = strArr[2];
+                    bldVar.J = strArr[3];
+                    if (bldVar.s) {
+                        bldVar.i();
+                    }
+                    bldVar.j(false, true);
+                    bldVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            case 2:
+                String str3 = (String) obj;
+                if (str3 == null) {
+                    if (!isCancelled()) {
+                        bldVar.h();
+                        break;
+                    }
+                } else {
+                    bldVar.x = true;
+                    bldVar.y = str3;
+                    bldVar.H = strArr[1];
+                    if (bldVar.s) {
+                        bldVar.i();
+                    }
+                    bldVar.j(false, true);
+                    bldVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            case 3:
+                String str4 = (String) obj;
+                if (str4 == null) {
+                    if (!isCancelled()) {
+                        bldVar.h();
+                        break;
+                    }
+                } else {
+                    bldVar.x = true;
+                    bldVar.y = str4;
+                    bldVar.H = strArr[1];
+                    if (bldVar.s) {
+                        bldVar.i();
+                    }
+                    bldVar.j(false, true);
+                    bldVar.j0.d(true, true);
+                    break;
+                }
+                break;
+            default:
+                String str5 = (String) obj;
+                if (str5 == null) {
+                    if (!isCancelled()) {
+                        bldVar.h();
+                        break;
+                    }
+                } else {
+                    bldVar.x = true;
+                    bldVar.y = str5;
+                    bldVar.H = strArr[1];
+                    if (bldVar.s) {
+                        bldVar.i();
+                    }
+                    bldVar.j(false, true);
+                    bldVar.j0.d(true, true);
+                    break;
+                }
+                break;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float M = cn.M(2.0f);
-        float O = cn.O(5.66f);
-        float M2 = M + O + cn.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = cn.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = cn.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), j38.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (cn.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + cn.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
     }
 }

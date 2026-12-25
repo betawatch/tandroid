@@ -3,7 +3,7 @@
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tlgen.TLMethod_bots_updateStarRefProgram;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sb implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,10 +21,10 @@ public final /* synthetic */ class sb implements Runnable {
         fc fcVar = this.b;
         switch (b) {
             case 0:
-                m31.u(fcVar.getParentActivity(), xo6.M0((fcVar.c0 || fcVar.e0.end_date != 0) ? 2131754299 : 2131754312, null));
+                k31.u(fcVar.getParentActivity(), uo6.M0((fcVar.c0 || fcVar.e0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                fcVar.Z.g(fcVar.e0.end_date != 0 ? rla.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                fcVar.Z.g(fcVar.e0.end_date != 0 ? qka.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
                 if (fcVar.e0.end_date != 0 && fcVar.h0) {
                     cn.h3(fcVar.b0, 1000L);
                     break;
@@ -32,7 +32,7 @@ public final /* synthetic */ class sb implements Runnable {
                 break;
             default:
                 TLMethod_bots_updateStarRefProgram tLMethod_bots_updateStarRefProgram = new TLMethod_bots_updateStarRefProgram();
-                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().r1(fcVar.V);
+                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().s1(fcVar.V);
                 TL_payments.starRefProgram starrefprogram = fcVar.e0;
                 tLMethod_bots_updateStarRefProgram.commission_permille = starrefprogram.commission_permille;
                 int i = starrefprogram.duration_months;

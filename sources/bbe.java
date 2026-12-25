@@ -1,36 +1,74 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class bbe extends v7e {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public bbe(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+public final class bbe extends ysf {
+    @Override // ysf
+    public final vae a(age ageVar) {
+        vae vaeVar;
+        vae vaeVar2 = vae.d;
+        synchronized (ageVar) {
+            vaeVar = ageVar.b;
+            if (vaeVar != vaeVar2) {
+                ageVar.b = vaeVar2;
+            }
+        }
+        return vaeVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        otf.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // ysf
+    public final dbe b(age ageVar) {
+        dbe dbeVar;
+        dbe dbeVar2 = dbe.c;
+        synchronized (ageVar) {
+            dbeVar = ageVar.c;
+            if (dbeVar != dbeVar2) {
+                ageVar.c = dbeVar2;
+            }
+        }
+        return dbeVar;
     }
 
-    @Override // e7e
-    public final boolean l() {
-        return true;
+    @Override // ysf
+    public final void c(dbe dbeVar, dbe dbeVar2) {
+        dbeVar.b = dbeVar2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.e;
+    @Override // ysf
+    public final void d(dbe dbeVar, Thread thread) {
+        dbeVar.a = thread;
+    }
+
+    @Override // ysf
+    public final boolean e(age ageVar, vae vaeVar, vae vaeVar2) {
+        synchronized (ageVar) {
+            if (ageVar.b != vaeVar) {
+                return false;
+            }
+            ageVar.b = vaeVar2;
+            return true;
+        }
+    }
+
+    @Override // ysf
+    public final boolean f(jbe jbeVar, Object obj, Object obj2) {
+        synchronized (jbeVar) {
+            if (jbeVar.a != obj) {
+                return false;
+            }
+            jbeVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // ysf
+    public final boolean g(jbe jbeVar, dbe dbeVar, dbe dbeVar2) {
+        synchronized (jbeVar) {
+            if (jbeVar.c != dbeVar) {
+                return false;
+            }
+            jbeVar.c = dbeVar2;
+            return true;
+        }
     }
 }

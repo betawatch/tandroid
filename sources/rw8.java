@@ -1,44 +1,30 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class rw8 implements Parcelable {
-    public static final Parcelable.Creator<rw8> CREATOR = new wa7((byte) 11);
-    public final String a;
-    public final CharSequence b;
-    public final int c;
-    public final Bundle d;
+public final class rw8 extends tx4 {
+    public final kbc f;
 
-    public rw8(Parcel parcel) {
-        String readString = parcel.readString();
-        readString.getClass();
-        this.a = readString;
-        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        charSequence.getClass();
-        this.b = charSequence;
-        this.c = parcel.readInt();
-        this.d = parcel.readBundle(ab7.class.getClassLoader());
+    public rw8(lbc lbcVar) {
+        super(lbcVar);
+        this.f = new kbc();
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        TextUtils.writeToParcel(this.b, parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeBundle(this.d);
+    @Override // tx4, lbc
+    public final ibc f(int i, ibc ibcVar, boolean z) {
+        lbc lbcVar = this.e;
+        ibc f = lbcVar.f(i, ibcVar, z);
+        if (!lbcVar.m(f.c, this.f, 0L).a()) {
+            f.f = true;
+            return f;
+        }
+        Object obj = ibcVar.a;
+        Object obj2 = ibcVar.b;
+        int i2 = ibcVar.c;
+        long j = ibcVar.d;
+        long j2 = ibcVar.e;
+        ha haVar = ha.c;
+        f.h(obj, obj2, i2, j, j2, true);
+        return f;
     }
 }

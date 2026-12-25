@@ -1,32 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class al9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jl9 b;
-    public final /* synthetic */ TLObject c;
+public interface al9 {
+    boolean A();
 
-    public /* synthetic */ al9(jl9 jl9Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = jl9Var;
-        this.c = tLObject;
-    }
+    void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        jl9 jl9Var = this.b;
-        switch (b) {
-            case 0:
-                j38.f(jl9Var.b).d(new al9(jl9Var, tLObject, (byte) 1));
-                break;
-            default:
-                jl9Var.b(tLObject);
-                break;
-        }
-    }
+    void M();
+
+    boolean Q();
+
+    void y(View view, pl9 pl9Var, boolean z, boolean z2);
+
+    boolean z();
 }

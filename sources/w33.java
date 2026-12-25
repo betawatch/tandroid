@@ -1,30 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w33 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eg1 b;
-    public final /* synthetic */ lf1 c;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicReference;
 
-    public /* synthetic */ w33(eg1 eg1Var, lf1 lf1Var, byte b) {
-        this.a = b;
-        this.b = eg1Var;
-        this.c = lf1Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class w33 {
+    public static final h5g c = new h5g(16);
+    public final t98 a;
+    public final AtomicReference b = new AtomicReference(null);
+
+    public w33(t98 t98Var) {
+        this.a = t98Var;
+        t98Var.a(new uq2(this, (byte) 4));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lf1 lf1Var = this.c;
-        eg1 eg1Var = this.b;
-        switch (b) {
-            case 0:
-                eg1Var.a(lf1Var);
-                break;
-            default:
-                eg1Var.a(lf1Var);
-                break;
+    public final h5g a() {
+        w33 w33Var = (w33) this.b.get();
+        return w33Var == null ? c : w33Var.a();
+    }
+
+    public final boolean b() {
+        w33 w33Var = (w33) this.b.get();
+        return w33Var != null && w33Var.b();
+    }
+
+    public final boolean c() {
+        w33 w33Var = (w33) this.b.get();
+        return w33Var != null && w33Var.c();
+    }
+
+    public final void d(String str, long j, id0 id0Var) {
+        String i = y50.i("Deferring native open session: ", str);
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", i, null);
         }
+        this.a.a(new lv0((Object) str, j, (Object) id0Var, (byte) 1));
     }
 }

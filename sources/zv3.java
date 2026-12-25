@@ -1,22 +1,21 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zv3 implements aw3 {
-    public final ScheduledFuture a;
+public final class zv3 extends i86 {
+    public final yv3 e;
 
-    public zv3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
+    public zv3(yv3 yv3Var) {
+        this.e = yv3Var;
     }
 
-    @Override // aw3
-    public final void dispose() {
-        this.a.cancel(false);
+    @Override // i86
+    public final boolean k() {
+        return false;
     }
 
-    public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
+    @Override // i86
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

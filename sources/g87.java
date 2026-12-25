@@ -1,107 +1,130 @@
 // default package
 
-import android.app.PendingIntent;
 import android.content.Context;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.a;
-import android.util.Log;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.ContextThemeWrapper;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
+import android.widget.ImageButton;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class g87 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l87 b;
+public final class g87 extends er {
+    public e97 H;
+    public final long I;
+    public long J;
+    public final c1 K;
+    public final g97 f;
+    public final h77 h;
+    public final Context n;
+    public y87 r;
+    public ArrayList s;
+    public f87 w;
+    public RecyclerView x;
+    public boolean y;
 
-    public /* synthetic */ g87(l87 l87Var, byte b) {
-        this.a = b;
-        this.b = l87Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public g87(Context context) {
+        super(r3, r0 == 0 ? vgf.e(r3) : r0);
+        ContextThemeWrapper a = vgf.a(context, false);
+        int g = vgf.g(a, R.attr.mediaRouteTheme);
+        this.r = y87.c;
+        this.K = new c1(this, (byte) 8);
+        Context context2 = getContext();
+        this.f = g97.d(context2);
+        this.h = new h77(this, (byte) 2);
+        this.n = context2;
+        this.I = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        PlaybackStateCompat playbackStateCompat;
-        PendingIntent sessionActivity;
-        byte b = this.a;
-        int i = 0;
-        l87 l87Var = this.b;
-        switch (b) {
-            case 0:
-                Context context = l87Var.s;
-                AccessibilityManager accessibilityManager = l87Var.H0;
-                int id = view.getId();
-                if (id != 16908313 && id != 16908314) {
-                    if (id != R.id.mr_control_playback_ctrl) {
-                        if (id == R.id.mr_close) {
-                            l87Var.dismiss();
-                            break;
-                        }
-                    } else {
-                        aj4 aj4Var = l87Var.m0;
-                        if (aj4Var != null && (playbackStateCompat = l87Var.o0) != null) {
-                            if (playbackStateCompat.a == 3) {
-                                long j = playbackStateCompat.e;
-                                if ((514 & j) != 0) {
-                                    aj4Var.o().a.pause();
-                                    i = R.string.mr_controller_pause;
-                                } else if ((j & 1) != 0) {
-                                    aj4Var.o().a.stop();
-                                    i = R.string.mr_controller_stop;
-                                }
-                            } else if ((playbackStateCompat.e & 516) != 0) {
-                                aj4Var.o().a.play();
-                                i = R.string.mr_controller_play;
-                            }
-                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
-                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
-                                obtain.setPackageName(context.getPackageName());
-                                obtain.setClassName(g87.class.getName());
-                                obtain.getText().add(context.getString(i));
-                                accessibilityManager.sendAccessibilityEvent(obtain);
-                                break;
-                            }
-                        }
-                    }
-                } else {
-                    if (l87Var.r.g()) {
-                        v97 v97Var = l87Var.h;
-                        int i2 = id == 16908313 ? 2 : 1;
-                        v97Var.getClass();
-                        v97.j(i2);
-                    }
-                    l87Var.dismiss();
+    public final void e() {
+        if (this.H == null && this.y) {
+            this.f.getClass();
+            g97.b();
+            ArrayList arrayList = new ArrayList(g97.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
                     break;
                 }
-                break;
-            case 1:
-                l87Var.dismiss();
-                break;
-            case 2:
-                aj4 aj4Var2 = l87Var.m0;
-                if (aj4Var2 != null && (sessionActivity = ((a) aj4Var2.b).a.getSessionActivity()) != null) {
-                    try {
-                        sessionActivity.send();
-                        l87Var.dismiss();
-                        break;
-                    } catch (PendingIntent.CanceledException unused) {
-                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
-                        return;
-                    }
+                e97 e97Var = (e97) arrayList.get(i);
+                if (e97Var.d() || !e97Var.g || !e97Var.h(this.r)) {
+                    arrayList.remove(i);
                 }
-                break;
-            default:
-                boolean z = l87Var.y0;
-                l87Var.y0 = !z;
-                if (!z) {
-                    l87Var.Y.setVisibility(0);
-                }
-                l87Var.E0 = l87Var.y0 ? l87Var.F0 : l87Var.G0;
-                l87Var.t(true);
-                break;
+                size = i;
+            }
+            Collections.sort(arrayList, j77.c);
+            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
+            long j = this.I;
+            if (uptimeMillis < j) {
+                c1 c1Var = this.K;
+                c1Var.removeMessages(1);
+                c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
+            } else {
+                this.J = SystemClock.uptimeMillis();
+                this.s.clear();
+                this.s.addAll(arrayList);
+                this.w.D();
+            }
         }
+    }
+
+    public final void f(y87 y87Var) {
+        if (y87Var == null) {
+            to6.k("selector must not be null");
+            return;
+        }
+        if (this.r.equals(y87Var)) {
+            return;
+        }
+        this.r = y87Var;
+        if (this.y) {
+            g97 g97Var = this.f;
+            h77 h77Var = this.h;
+            g97Var.h(h77Var);
+            g97Var.a(y87Var, h77Var, 1);
+        }
+        e();
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y = true;
+        this.f.a(this.r, this.h, 1);
+        e();
+    }
+
+    @Override // er, iv2, android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        setContentView(R.layout.mr_picker_dialog);
+        View decorView = getWindow().getDecorView();
+        Context context = this.n;
+        decorView.setBackgroundColor(context.getColor(vgf.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
+        this.s = new ArrayList();
+        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new h6(this, (byte) 9));
+        this.w = new f87(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
+        this.x = recyclerView;
+        recyclerView.setAdapter(this.w);
+        this.x.setLayoutManager(new bi6());
+        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : rgf.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+    }
+
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.y = false;
+        this.f.h(this.h);
+        this.K.removeMessages(1);
     }
 }

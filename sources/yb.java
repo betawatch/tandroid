@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yb extends teb {
+public final class yb extends udb {
     public final /* synthetic */ byte r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,87 +13,87 @@ public final class yb extends teb {
         this.r = b;
     }
 
-    @Override // teb
+    @Override // udb
     public final void a() {
         switch (this.r) {
             case 0:
                 super.a();
-                seb sebVar = this.a;
-                sebVar.q = true;
-                sebVar.J = false;
-                sebVar.K = true;
-                sebVar.H = true;
-                sebVar.c();
+                tdb tdbVar = this.a;
+                tdbVar.q = true;
+                tdbVar.J = false;
+                tdbVar.K = true;
+                tdbVar.H = true;
+                tdbVar.c();
                 break;
             case 1:
                 super.a();
-                seb sebVar2 = this.a;
-                sebVar2.q = true;
-                sebVar2.J = false;
-                sebVar2.K = true;
-                sebVar2.H = true;
-                sebVar2.c();
+                tdb tdbVar2 = this.a;
+                tdbVar2.q = true;
+                tdbVar2.J = false;
+                tdbVar2.K = true;
+                tdbVar2.H = true;
+                tdbVar2.c();
                 break;
             case 2:
-                seb sebVar3 = this.a;
-                sebVar3.q = true;
-                sebVar3.J = false;
-                sebVar3.H = true;
-                sebVar3.I = true;
-                sebVar3.k = cn.M(-14.0f);
-                seb sebVar4 = this.a;
-                sebVar4.x = (short) 2000;
-                sebVar4.y = (short) 3000;
-                sebVar4.r = (byte) 16;
-                sebVar4.G = false;
-                sebVar4.N = 28;
-                sebVar4.P = l8c.vk;
-                sebVar4.c();
+                tdb tdbVar3 = this.a;
+                tdbVar3.q = true;
+                tdbVar3.J = false;
+                tdbVar3.H = true;
+                tdbVar3.I = true;
+                tdbVar3.k = cn.M(-14.0f);
+                tdb tdbVar4 = this.a;
+                tdbVar4.x = (short) 2000;
+                tdbVar4.y = (short) 3000;
+                tdbVar4.r = (byte) 16;
+                tdbVar4.G = false;
+                tdbVar4.N = 28;
+                tdbVar4.P = d7c.vk;
+                tdbVar4.c();
                 break;
             case 3:
-                fd5 fd5Var = new fd5(50);
-                this.a = fd5Var;
-                fd5Var.N = 100;
-                fd5Var.L = false;
-                fd5Var.G = false;
-                fd5Var.J = true;
-                fd5Var.H = true;
-                fd5Var.I = false;
-                fd5Var.r = (byte) 4;
-                fd5Var.w = 0.98f;
-                fd5Var.v = 0.98f;
-                fd5Var.u = 0.98f;
-                fd5Var.c();
+                cd5 cd5Var = new cd5(50);
+                this.a = cd5Var;
+                cd5Var.N = 100;
+                cd5Var.L = false;
+                cd5Var.G = false;
+                cd5Var.J = true;
+                cd5Var.H = true;
+                cd5Var.I = false;
+                cd5Var.r = (byte) 4;
+                cd5Var.w = 0.98f;
+                cd5Var.v = 0.98f;
+                cd5Var.u = 0.98f;
+                cd5Var.c();
                 break;
             case 4:
-                seb sebVar5 = this.a;
-                sebVar5.q = true;
-                sebVar5.J = false;
-                sebVar5.H = true;
-                sebVar5.I = true;
-                sebVar5.k = cn.M(-14.0f);
-                seb sebVar6 = this.a;
-                sebVar6.x = (short) 2000;
-                sebVar6.y = (short) 3000;
-                sebVar6.r = (byte) 16;
-                sebVar6.G = false;
-                sebVar6.N = 28;
-                sebVar6.P = l8c.vk;
-                sebVar6.c();
+                tdb tdbVar5 = this.a;
+                tdbVar5.q = true;
+                tdbVar5.J = false;
+                tdbVar5.H = true;
+                tdbVar5.I = true;
+                tdbVar5.k = cn.M(-14.0f);
+                tdb tdbVar6 = this.a;
+                tdbVar6.x = (short) 2000;
+                tdbVar6.y = (short) 3000;
+                tdbVar6.r = (byte) 16;
+                tdbVar6.G = false;
+                tdbVar6.N = 28;
+                tdbVar6.P = d7c.vk;
+                tdbVar6.c();
                 break;
             default:
                 super.a();
-                seb sebVar7 = this.a;
-                sebVar7.q = true;
-                sebVar7.J = false;
-                sebVar7.K = true;
-                sebVar7.H = true;
-                sebVar7.c();
+                tdb tdbVar7 = this.a;
+                tdbVar7.q = true;
+                tdbVar7.J = false;
+                tdbVar7.K = true;
+                tdbVar7.H = true;
+                tdbVar7.c();
                 break;
         }
     }
 
-    @Override // teb
+    @Override // udb
     public final int getStarsRectWidth() {
         switch (this.r) {
             case 0:
@@ -108,7 +108,7 @@ public final class yb extends teb {
         }
     }
 
-    @Override // teb, android.view.View
+    @Override // udb, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.r) {
             case 2:

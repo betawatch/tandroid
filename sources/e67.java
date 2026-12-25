@@ -1,30 +1,26 @@
 // default package
 
-import android.net.Uri;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class e67 {
-    public static final String b;
-    public final Uri a;
+public abstract class e67 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
 
-    static {
-        String str = ayc.a;
-        b = "0";
-    }
-
-    public e67(lo4 lo4Var) {
-        this.a = (Uri) lo4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof e67) && this.a.equals(((e67) obj).a);
+    public static synchronized void a(String str) {
+        synchronized (e67.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    public static synchronized String b() {
+        String str;
+        synchronized (e67.class) {
+            str = b;
+        }
+        return str;
     }
 }

@@ -1,55 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class iy9 extends Drawable {
-    public boolean c;
-    public final Paint a = new Paint(1);
-    public final io b = new io(new hy9(this, 0), 420, m93.h, 0);
-    public int d = j38.d4;
+public final class iy9 {
+    public final /* synthetic */ az9 a;
 
-    public iy9(int i) {
-        a(i);
+    public iy9(az9 az9Var) {
+        this.a = az9Var;
     }
 
-    public final void a(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float e = this.b.e(this.c);
-        if (e <= 0.0f) {
+    public final void a(mn0 mn0Var) {
+        az9 az9Var = this.a;
+        ArrayList arrayList = az9Var.w3;
+        int indexOf = arrayList.indexOf(mn0Var);
+        if (indexOf < 0 || !az9.C3(mn0Var)) {
             return;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.d * e));
-        paint.setShadowLayer(cn.M(12.0f) * e, 0.0f, cn.M(3.0f), l8c.q1(e, 805306368));
-        Rect bounds = getBounds();
-        float M = cn.M(8.0f) * e;
-        float M2 = cn.M(0.0f) * e;
-        float M3 = cn.M(12.0f) * e;
-        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (cn.M(6.0f) * e) + (bounds.bottom - M2), M3, M3, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+        int V3 = az9Var.V3(indexOf);
+        if (V3 >= arrayList.size()) {
+            V3 = arrayList.size() - 1;
+        }
+        ox9 ox9Var = az9Var.U3;
+        if (ox9Var != null) {
+            ox9Var.d();
+        }
+        while (V3 >= indexOf) {
+            arrayList.remove(V3);
+            V3--;
+        }
+        mn0 mn0Var2 = null;
+        mn0 mn0Var3 = indexOf > 0 ? (mn0) arrayList.get(indexOf - 1) : null;
+        if (mn0Var3 != null && !mn0Var3.i && !az9.C3(mn0Var3) && !az9.J3(mn0Var3.b)) {
+            mn0Var2 = mn0Var3;
+        }
+        if (arrayList.isEmpty()) {
+            mn0Var2 = new mn0(new TL_iv.pageBlockParagraph(), 0, 0);
+            arrayList.add(mn0Var2);
+        }
+        az9Var.j3.O(false);
+        ox9 ox9Var2 = az9Var.U3;
+        if (ox9Var2 != null) {
+            ox9Var2.h();
+        }
+        if (mn0Var2 != null) {
+            az9Var.post(new vx9(az9Var, mn0Var2, (byte) 23));
+        }
     }
 }

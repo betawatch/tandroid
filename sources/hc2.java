@@ -1,78 +1,256 @@
 // default package
 
-import android.text.Layout;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import j$.util.Objects;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class hc2 extends jc2 {
-    public dzb H0;
+public abstract class hc2 extends do1 {
+    public q8 B0;
+    public float C0;
+    public float D0;
+    public float E0;
+    public float F0;
+    public final RectF G0;
 
-    @Override // jc2, fo1
+    public hc2(z6c z6cVar, Context context, boolean z) {
+        super(z6cVar, context, z);
+        this.G0 = new RectF();
+    }
+
+    @Override // do1
+    public void E(Canvas canvas) {
+        if (this.B0 == null) {
+            return;
+        }
+        j0();
+        canvas.save();
+        canvas.translate(this.C0, this.D0);
+        this.B0.b(canvas);
+        if (getDelegate() == null || getDelegate().f()) {
+            this.B0.e(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // do1
+    public final void F(Canvas canvas, Paint paint, boolean z) {
+        if (this.B0 == null) {
+            return;
+        }
+        j0();
+        q8 q8Var = this.B0;
+        RectF rectF = this.G0;
+        q8Var.d(rectF);
+        rectF.offset(this.C0, this.D0);
+        Paint paint2 = this.r0;
+        int alpha = paint2.getAlpha();
+        if (this.q0 > 0.0f && z) {
+            paint2.setAlpha((int) (getAlpha() * alpha));
+        }
+        this.B0.k(canvas, rectF, paint, this.q0 > 0.0f ? paint2 : null);
+        paint2.setAlpha(alpha);
+    }
+
+    @Override // do1
+    public final void H(Canvas canvas) {
+        if (this.B0 == null) {
+            return;
+        }
+        j0();
+        canvas.save();
+        canvas.translate(this.C0, this.D0);
+        this.B0.e(canvas);
+        canvas.restore();
+    }
+
+    @Override // do1
+    public int W() {
+        q8 q8Var = this.B0;
+        if (q8Var == null) {
+            return -1;
+        }
+        return this.B0.j() + ((int) (this.B0.getHeight() + q8Var.f(getTextBottom())));
+    }
+
+    @Override // do1
+    public boolean X(MotionEvent motionEvent, boolean z) {
+        q8 q8Var;
+        if (z || (q8Var = this.B0) == null) {
+            return false;
+        }
+        if (!q8Var.g((this.M / 2.0f) + this.C0, this.D0 + getPaddingTop(), motionEvent)) {
+            return false;
+        }
+        if (motionEvent.getAction() == 0) {
+            this.E0 = motionEvent.getX();
+            this.F0 = motionEvent.getY();
+            q();
+            return true;
+        }
+        if (motionEvent.getAction() != 2) {
+            k();
+            return true;
+        }
+        float scaledTouchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
+        if (Math.abs(motionEvent.getX() - this.E0) <= scaledTouchSlop && Math.abs(motionEvent.getY() - this.F0) <= scaledTouchSlop) {
+            return true;
+        }
+        k();
+        return true;
+    }
+
+    @Override // do1, r28
+    public void didReceivedNotification(int i, int i2, Object... objArr) {
+        qh7 messageObject;
+        if (i == v28.P3) {
+            invalidate();
+            return;
+        }
+        if (i == v28.Z2 || i == v28.L3 || i == v28.a3) {
+            qh7 messageObject2 = getMessageObject();
+            if (messageObject2 != null) {
+                c0(messageObject2, true);
+                return;
+            }
+            return;
+        }
+        if (i != v28.A0) {
+            super.didReceivedNotification(i, i2, objArr);
+        } else {
+            if (!Objects.equals(objArr[0], yuc.h(getCurrentAccount()).f0) || (messageObject = getMessageObject()) == null) {
+                return;
+            }
+            c0(messageObject, true);
+        }
+    }
+
+    @Override // do1
     public ImageReceiver getAvatarImage() {
         return null;
     }
 
-    @Override // jc2, fo1, ax5
+    @Override // do1, di0
+    public int getBoundsLeft() {
+        qh7 qh7Var;
+        if (this.B0 == null) {
+            return super.getBoundsLeft();
+        }
+        j0();
+        q8 q8Var = this.B0;
+        RectF rectF = this.G0;
+        q8Var.d(rectF);
+        int i = (int) (this.C0 + rectF.left);
+        int i2 = this.M / 2;
+        if (this.x.b != null && ((qh7Var = this.g0) == null || !qh7Var.k2)) {
+            i = Math.min(getPillLeft(), i);
+        }
+        return i2 + i;
+    }
+
+    @Override // do1, di0
+    public int getBoundsRight() {
+        qh7 qh7Var;
+        if (this.B0 == null) {
+            return super.getBoundsRight();
+        }
+        j0();
+        this.B0.d(this.G0);
+        int ceil = (int) Math.ceil(this.C0 + r1.right);
+        int i = this.M / 2;
+        if (this.x.b != null && ((qh7Var = this.g0) == null || !qh7Var.k2)) {
+            ceil = Math.max(getPillRight(), ceil);
+        }
+        return i + ceil;
+    }
+
+    @Override // do1, ww5
     public float getCheckBoxTranslation() {
         return 0.0f;
     }
 
-    @Override // jc2, fo1
-    public xh7 getCurrentPosition() {
+    @Override // do1
+    public ih7 getCurrentPosition() {
         return null;
     }
 
-    @Override // fo1
-    public fe2 getItemType() {
-        return fe2.M;
-    }
-
-    @Override // jc2, fo1
+    @Override // do1
     public int getLayoutHeight() {
         return getMeasuredHeight();
     }
 
-    @Override // jc2, fo1, ax5
+    @Override // do1, ww5
     public float getSlidingOffsetX() {
         return 0.0f;
     }
 
-    @Override // jc2
-    public final q8 i0(fi7 fi7Var, boolean z) {
-        dzb dzbVar = this.H0;
-        if (dzbVar == null) {
-            dzbVar = new dzb(getCurrentAccount(), this, getResourcesProvider());
-            this.H0 = dzbVar;
+    public abstract q8 i0(qh7 qh7Var, boolean z);
+
+    public void j0() {
+        if (this.B0 != null) {
+            this.C0 = (getWidth() - this.B0.getWidth()) / 2.0f;
+            this.D0 = this.B0.f(getTextBottom());
         }
-        TLRPC.TL_messageActionSuggestBirthday tL_messageActionSuggestBirthday = (TLRPC.TL_messageActionSuggestBirthday) fi7Var.k.action;
-        dzbVar.e = tL_messageActionSuggestBirthday.birthday;
-        z4c z4cVar = new z4c(TextUtils.concat(fi7Var.v, ":"), 13.0f, null);
-        z4cVar.l(6);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        z4cVar.a();
-        z4cVar.o(dzbVar.getWidth() - cn.M(32.0f));
-        dzbVar.f = z4cVar;
-        int i = (tL_messageActionSuggestBirthday.birthday.flags & 1) != 0 ? 3 : 2;
-        z4c[] z4cVarArr = new z4c[i];
-        dzbVar.g = z4cVarArr;
-        dzbVar.h = new z4c[i];
-        z4cVarArr[0] = new z4c(xo6.M0(2131751597, null), 11.0f, null);
-        dzbVar.h[0] = new z4c(String.valueOf(tL_messageActionSuggestBirthday.birthday.day), 11.0f, cn.o());
-        dzbVar.g[1] = new z4c(xo6.M0(2131751596, null), 11.0f, null);
-        z4c[] z4cVarArr2 = dzbVar.h;
-        int i2 = tL_messageActionSuggestBirthday.birthday.month - 1;
-        z4cVarArr2[1] = new z4c((i2 < 0 || i2 >= 12) ? String.valueOf(i2) : xo6.M0(new int[]{2131748725, 2131750752, 2131748319, 2131754126, 2131748298, 2131748703, 2131748705, 2131753849, 2131745118, 2131747392, 2131747397, 2131751528}[i2], null), 11.0f, cn.o());
-        if ((tL_messageActionSuggestBirthday.birthday.flags & 1) != 0) {
-            dzbVar.g[2] = new z4c(xo6.M0(2131751592, null), 11.0f, null);
-            dzbVar.h[2] = new z4c(String.valueOf(tL_messageActionSuggestBirthday.birthday.year), 11.0f, cn.o());
+    }
+
+    @Override // do1, android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        int currentAccount = getCurrentAccount();
+        v28.f(currentAccount).b(this, v28.Z2);
+        v28.f(currentAccount).b(this, v28.a3);
+        v28.f(currentAccount).b(this, v28.L3);
+        v28.f(currentAccount).b(this, v28.A0);
+        v28.e().b(this, v28.P3);
+        q8 q8Var = this.B0;
+        if (q8Var != null) {
+            q8Var.h();
         }
-        dzbVar.i = !fi7Var.a4();
-        h8c h8cVar = dzbVar.c;
-        dzbVar.l.setColor(l8c.q1(0.12f, h8cVar != null ? h8cVar.a() : l8c.I.o() ? -1 : -16777216));
-        dzbVar.j = new z4c(xo6.M0(2131743841, null), 14.0f, cn.o());
-        return this.H0;
+    }
+
+    @Override // do1, android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int currentAccount = getCurrentAccount();
+        v28.f(currentAccount).n(this, v28.Z2);
+        v28.f(currentAccount).n(this, v28.a3);
+        v28.f(currentAccount).n(this, v28.L3);
+        v28.f(currentAccount).n(this, v28.A0);
+        v28.e().n(this, v28.P3);
+        q8 q8Var = this.B0;
+        if (q8Var != null) {
+            q8Var.c();
+        }
+    }
+
+    public final void setCard(q8 q8Var) {
+        q8 q8Var2 = this.B0;
+        if (q8Var2 != q8Var) {
+            if (q8Var2 != null && this.s0) {
+                q8Var2.c();
+            }
+            this.B0 = q8Var;
+            if (q8Var == null || !this.s0) {
+                return;
+            }
+            q8Var.h();
+        }
+    }
+
+    @Override // do1
+    public void t(qh7 qh7Var, boolean z, boolean z2) {
+        setCard(z ? i0(qh7Var, z2) : null);
+    }
+
+    @Override // do1
+    public final boolean x() {
+        q8 q8Var = this.B0;
+        return q8Var != null && q8Var.i();
     }
 }

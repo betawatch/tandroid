@@ -1,25 +1,8 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ln8 extends c4 {
-    public static final Parcelable.Creator<ln8> CREATOR = new wa7((byte) 8);
-    public final PendingIntent a;
-
-    public ln8(PendingIntent pendingIntent) {
-        pendingIntent.getClass();
-        this.a = pendingIntent;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = umf.r(parcel, 20293);
-        umf.k(parcel, 1, this.a, i);
-        umf.s(parcel, r);
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ln8 extends LinearLayout {
 }

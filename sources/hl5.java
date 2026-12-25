@@ -1,165 +1,106 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class hl5 extends uo9 {
-    public final LongSparseIntArray i3;
-    public final /* synthetic */ yl5 j3;
+public final class hl5 extends Dialog {
+    public final dd a;
+    public final wb b;
+    public Bitmap c;
+    public Paint d;
+    public BitmapShader e;
+    public final Matrix f;
+    public float h;
+    public ValueAnimator n;
+    public boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hl5(yl5 yl5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.j3 = yl5Var;
-        this.i3 = new LongSparseIntArray();
+    public hl5(LaunchActivity launchActivity, wb wbVar) {
+        super(launchActivity, R.style.TransparentDialog);
+        this.f = new Matrix();
+        this.b = wbVar;
+        wbVar.setVisibility(4);
+        cn.n2(new fe5((Object) this, (Object) wbVar, (byte) 9), 14.0f);
+        dd ddVar = new dd(this, launchActivity, wbVar);
+        this.a = ddVar;
+        ddVar.setOnClickListener(new w75(this, (byte) 2));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
-    @Override // uo9, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        int i;
-        int i2;
-        View view;
-        hl5 hl5Var = this;
-        yl5 yl5Var = hl5Var.j3;
-        RectF rectF = yl5Var.o2;
-        LongSparseIntArray longSparseIntArray = yl5Var.q4;
-        ol5 ol5Var = yl5Var.P1;
-        boolean z = ol5Var.K != Float.MAX_VALUE;
-        LongSparseIntArray longSparseIntArray2 = hl5Var.i3;
-        longSparseIntArray2.clear();
-        for (int i3 = 0; i3 < longSparseIntArray.size(); i3++) {
-            longSparseIntArray2.put(longSparseIntArray.keyAt(i3), 1);
+    public final void a(float f, gl5 gl5Var) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.n = null;
         }
-        longSparseIntArray.clear();
-        int childCount = hl5Var.getChildCount();
-        float f2 = Float.MAX_VALUE;
-        float f3 = 0.0f;
-        int i4 = 0;
-        boolean z2 = false;
-        while (i4 < childCount) {
-            View childAt = hl5Var.getChildAt(i4);
-            vp9 J = hl5Var.J(childAt);
-            if (J == null || (i2 = J.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
-                i = childCount;
-            } else {
-                if (i2 == 1) {
-                    View view2 = J.a;
-                    if (view2 instanceof mo5) {
-                        mo5 mo5Var = (mo5) view2;
-                        view = childAt;
-                        i = childCount;
-                        longSparseIntArray.append(mo5Var.getPeerId(), 1);
-                        if (longSparseIntArray2.get(mo5Var.getPeerId(), 0) == 0) {
-                            z2 = true;
-                        } else {
-                            longSparseIntArray2.delete(mo5Var.getPeerId());
-                        }
-                        if (z) {
-                            f3 = Math.max(f3, view.getY() + view.getMeasuredHeight());
-                            f2 = Math.min(f2, Math.max(0.0f, view.getY()));
-                        } else if (!ol5Var.I.contains(J)) {
-                            f2 = Math.min(f2, Math.max(0, view.getTop()));
-                            f3 = Math.max(f3, view.getBottom());
-                        }
-                    }
-                }
-                i = childCount;
-                view = childAt;
-                if (z) {
-                }
-            }
-            i4++;
-            hl5Var = this;
-            childCount = i;
-        }
-        if (longSparseIntArray2.size() > 0) {
-            z2 = true;
-        }
-        if (z2) {
-            yl5Var.I1();
-        }
-        if (z) {
-            float f4 = ol5Var.K;
-            float f5 = ol5Var.F;
-            float f6 = 1.0f - f5;
-            f = (f2 * f5) + (f4 * f6);
-            f3 = (f3 * f5) + (f6 * ol5Var.J);
-        } else {
-            f = f2;
-        }
-        if (f2 != Float.MAX_VALUE) {
-            rectF.set((getMeasuredWidth() - (cn.S1() ? Math.min(cn.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
-            canvas.drawRoundRect(rectF, cn.M(13.0f), cn.M(13.0f), yl5Var.v2);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.n = ofFloat;
+        ofFloat.addUpdateListener(new lh4((Object) this, (byte) 18));
+        this.n.addListener(new it4(this, f, gl5Var, (byte) 1));
+        this.n.setDuration(420L);
+        this.n.setInterpolator(k93.h);
+        this.n.start();
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.j3.L4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
+    public final /* synthetic */ void b() {
+        super.dismiss();
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        ol5 ol5Var = this.j3.P1;
-        HashSet hashSet = ol5Var.I;
-        yl5 yl5Var = ol5Var.L;
-        HashSet hashSet2 = ol5Var.H;
-        if (ol5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(ol5Var.q);
-            hashSet.clear();
-            hashSet.addAll(ol5Var.p);
-            ol5Var.J = 0.0f;
-            ol5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
-                return;
-            }
-            hl5 hl5Var = yl5Var.I1;
-            int childCount = hl5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = hl5Var.getChildAt(i6);
-                vp9 J = hl5Var.J(childAt);
-                if (J != null && (i5 = J.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(J)) {
-                    ol5Var.J = Math.max(ol5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    ol5Var.K = Math.min(ol5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            ol5Var.F = 0.0f;
-            hl5Var.invalidate();
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        a(0.0f, new gl5(this, (byte) 0));
+        try {
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 
-    @Override // uo9, android.view.View
-    public final void setVisibility(int i) {
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof fm5) {
-                    this.j3.A0((fm5) childAt, childAt.isAttachedToWindow() && i == 0);
-                }
-            }
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = v28.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = e41.a;
+        attributes.flags = i | (-2013060864);
+        cn.j2();
+        attributes.flags |= 1152;
+        if (Build.VERSION.SDK_INT >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
         }
-        super.setVisibility(i);
+        window.setAttributes(attributes);
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        super.show();
+        a(1.0f, null);
+        cn.h3(new gl5(this, (byte) 1), 16L);
     }
 }

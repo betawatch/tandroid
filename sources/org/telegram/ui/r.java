@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class r extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -40,8 +40,8 @@ public final class r extends AnimatorListenerAdapter {
         }
         photoViewer.J.setVisibility(0);
         if (photoViewer.m2) {
-            ut8 ut8Var = photoViewer.U1;
-            ut8Var.setVisibility(ut8Var.getTag() != null ? 0 : 4);
+            us8 us8Var = photoViewer.U1;
+            us8Var.setVisibility(us8Var.getTag() != null ? 0 : 4);
         }
         if (photoViewer.h2 || photoViewer.i2) {
             return;

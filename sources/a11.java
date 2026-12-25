@@ -1,21 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public interface a11 {
-    void a(boolean z);
+    Context getContext();
 
-    void b(boolean z);
+    RectF getRect();
 
-    u01 c();
+    void setDrawingFromOverlay(boolean z);
 
-    b11 d();
-
-    int e(int i);
-
-    boolean i();
-
-    boolean k(o01 o01Var);
-
-    void release();
+    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
 }

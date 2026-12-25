@@ -1,36 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class m46 extends iy5 {
-    public final String b;
-    public final String c;
-    public final String d;
+public final class m46 extends AbstractOwnableSynchronizer implements Runnable {
+    public final eqc a;
 
-    public m46(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+    public m46(eqc eqcVar) {
+        this.a = eqcVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || m46.class != obj.getClass()) {
-            return false;
-        }
-        m46 m46Var = (m46) obj;
-        return this.c.equals(m46Var.c) && this.b.equals(m46Var.b) && this.d.equals(m46Var.d);
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
     }
 
-    public final int hashCode() {
-        return this.d.hashCode() + ax2.k(ax2.k(527, 31, this.b), 31, this.c);
-    }
-
-    @Override // iy5
     public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
     }
 }

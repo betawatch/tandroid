@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class wcf implements y68 {
-    public static final wcf a = new wcf();
-
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class wcf {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, q26 q26Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new o26(inputConnection, q26Var) : t14.a(editorInfo).length == 0 ? inputConnection : new p26(inputConnection, q26Var);
         }
-        throw null;
+        pod.j("editorInfo must be non-null");
+        return null;
     }
 }

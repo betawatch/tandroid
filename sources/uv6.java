@@ -1,36 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uv6 extends c4 {
-    public static final Parcelable.Creator<uv6> CREATOR = new faf((byte) 3);
-    public int a;
-    public String b;
-    public double c;
-    public String d;
-    public long e;
-    public int f;
+public abstract class uv6 {
+    public final int a;
+    public final int b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        int i2 = this.a;
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        umf.l(parcel, 3, this.b);
-        double d = this.c;
-        umf.q(parcel, 4, 8);
-        parcel.writeDouble(d);
-        umf.l(parcel, 5, this.d);
-        long j = this.e;
-        umf.q(parcel, 6, 8);
-        parcel.writeLong(j);
-        int i3 = this.f;
-        umf.q(parcel, 7, 4);
-        parcel.writeInt(i3);
-        umf.s(parcel, r);
+    public uv6(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public abstract byte[] a();
+
+    public abstract byte[] b(int i, byte[] bArr);
+
+    public final String toString() {
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                sb.append(i5 < 64 ? '#' : i5 < 128 ? '+' : i5 < 192 ? '.' : ' ');
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
     }
 }

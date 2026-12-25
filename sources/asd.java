@@ -1,45 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class asd extends mtd {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
-
-    public /* synthetic */ asd(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
-    }
-
-    @Override // mtd
-    public final void b() {
-        switch (this.h) {
-            case 0:
-                bsd bsdVar = (bsd) ((nra) this.n).b;
-                bsdVar.b.b("unlinkToDeath", new Object[0]);
-                bsdVar.n.asBinder().unlinkToDeath(bsdVar.k, 0);
-                bsdVar.n = null;
-                bsdVar.g = false;
-                return;
-            default:
-                synchronized (((bsd) this.n).f) {
-                    if (((bsd) this.n).l.get() > 0 && ((bsd) this.n).l.decrementAndGet() > 0) {
-                        ((bsd) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    bsd bsdVar2 = (bsd) this.n;
-                    if (bsdVar2.n != null) {
-                        bsdVar2.b.b("Unbind from service.", new Object[0]);
-                        bsd bsdVar3 = (bsd) this.n;
-                        bsdVar3.a.unbindService(bsdVar3.m);
-                        bsdVar2 = (bsd) this.n;
-                        bsdVar2.g = false;
-                        bsdVar2.n = null;
-                        bsdVar2.m = null;
-                    }
-                    bsdVar2.e();
-                    return;
-                }
+public abstract class asd extends erd {
+    @Override // erd
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
         }
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) jrd.a(parcel);
+        jrd.b(parcel);
+        b(bundle);
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
 }

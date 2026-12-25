@@ -1,25 +1,6 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class g83 extends c4 {
-    public static final Parcelable.Creator<g83> CREATOR = new g61((byte) 14);
-    public final Bundle a;
-
-    public g83(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = umf.r(parcel, 20293);
-        umf.b(parcel, 1, this.a);
-        umf.s(parcel, r);
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public interface g83 {
 }

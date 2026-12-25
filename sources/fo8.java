@@ -1,36 +1,276 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Rect;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.BubbleActivity;
+import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fo8 extends NestedScrollView {
-    public View c0;
-    public final /* synthetic */ mo8 d0;
+public final class fo8 extends FrameLayout {
+    public final z6c H;
+    public final co8 I;
+    public final co8 J;
+    public eo8 a;
+    public final b93 b;
+    public final t83 c;
+    public final boolean d;
+    public final ImageReceiver e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public float r;
+    public AnimatorSet s;
+    public AnimatorSet w;
+    public float x;
+    public final Paint y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fo8(mo8 mo8Var, Activity activity) {
-        super(activity);
-        this.d0 = mo8Var;
+    public fo8(ContextThemeWrapper contextThemeWrapper, z6c z6cVar) {
+        super(contextThemeWrapper);
+        this.h = true;
+        this.r = 1.0f;
+        this.x = 0.0f;
+        this.y = new Paint(1);
+        this.I = new co8(this, (byte) 0);
+        this.J = new co8(this, (byte) 1);
+        this.H = z6cVar;
+        this.d = contextThemeWrapper instanceof BubbleActivity;
+        b93 b93Var = new b93(contextThemeWrapper);
+        this.b = b93Var;
+        b93Var.setListener(new mo4((Object) this, (byte) 25));
+        b93Var.setBottomPadding(cn.M(64.0f));
+        addView(b93Var);
+        this.e = new ImageReceiver(this);
+        t83 t83Var = new t83(contextThemeWrapper);
+        this.c = t83Var;
+        t83Var.setListener(new j83(this, (byte) 2));
+        addView(t83Var, eff.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 0.0f));
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final int c(Rect rect) {
-        if (this.c0 == null || this.d0.m1.getTop() != getPaddingTop()) {
-            return 0;
+    public final void a() {
+        b93 b93Var = this.b;
+        b93Var.b.setVisibility(4);
+        CropAreaView cropAreaView = b93Var.a;
+        cropAreaView.setDimVisibility(false);
+        cropAreaView.f(false, false);
+        cropAreaView.invalidate();
+    }
+
+    public final void b(Bitmap bitmap, int i, boolean z, boolean z2, u83 u83Var, xyc xycVar, d17 d17Var) {
+        d17 d17Var2;
+        requestLayout();
+        this.f = false;
+        this.e.f0(null);
+        b93 b93Var = this.b;
+        ImageView imageView = b93Var.b;
+        b93Var.y = z;
+        b93Var.d = xycVar;
+        b93Var.e = u83Var;
+        b93Var.O = i;
+        b93Var.x = bitmap;
+        CropAreaView cropAreaView = b93Var.a;
+        cropAreaView.setIsVideo(xycVar != null);
+        if (bitmap == null && xycVar == null) {
+            b93Var.P = null;
+            imageView.setImageDrawable(null);
+            d17Var2 = d17Var;
+        } else {
+            int currentWidth = b93Var.getCurrentWidth();
+            int currentHeight = b93Var.getCurrentHeight();
+            z83 z83Var = b93Var.P;
+            if (z83Var == null || !z2) {
+                b93Var.P = new z83(b93Var, currentWidth, currentHeight);
+                d17Var2 = d17Var;
+                cropAreaView.getViewTreeObserver().addOnPreDrawListener(new x83(b93Var, d17Var2, currentHeight, currentWidth, (byte) 1));
+            } else {
+                float f = currentWidth;
+                z83Var.e *= z83Var.a / f;
+                z83Var.a = f;
+                z83Var.b = currentHeight;
+                z83Var.h();
+                Matrix matrix = z83Var.k;
+                b93 b93Var2 = z83Var.l;
+                matrix.getValues(b93Var2.L);
+                matrix.reset();
+                float f2 = z83Var.e;
+                matrix.postScale(f2, f2);
+                float[] fArr = b93Var2.L;
+                matrix.postTranslate(fArr[2], fArr[5]);
+                b93Var2.r(false);
+                d17Var2 = d17Var;
+            }
+            imageView.setImageBitmap(xycVar == null ? b93Var.x : null);
         }
-        int c = super.c(rect);
-        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
-        return currentActionBarHeight > 0 ? j19.C(10.0f, currentActionBarHeight, c) : c;
+        t83 t83Var = this.c;
+        t83Var.setFreeform(z);
+        t83Var.b(0.0f);
+        t83Var.setMirrored(false);
+        t83Var.setRotated(false);
+        if (d17Var2 != null) {
+            t83Var.b(d17Var2.d);
+            t83Var.setRotated(d17Var2.k != 0);
+            t83Var.setMirrored(d17Var2.l);
+        } else {
+            t83Var.setRotated(false);
+            t83Var.setMirrored(false);
+        }
+        t83Var.setVisibility(z ? 0 : 4);
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
-        this.c0 = view2;
-        super.requestChildFocus(view, view2);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        b93 b93Var;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (this.f && view == (b93Var = this.b)) {
+            RectF actualRect = b93Var.getActualRect();
+            int M = cn.M(32.0f);
+            rq8 rq8Var = (rq8) this.a;
+            rq8Var.getClass();
+            int M2 = cn.M(2.0f) + (((int) (((r1.c8.getMeasuredWidth() - cn.M(32.0f)) * rq8Var.a.G8) + cn.M(16.0f))) - (M / 2));
+            int measuredHeight = getMeasuredHeight() - cn.M(156.0f);
+            float f = actualRect.left;
+            float f2 = this.r;
+            float f3 = ((M2 - f) * f2) + f;
+            float f4 = actualRect.top;
+            float z = pl4.z(measuredHeight, f4, f2, f4);
+            float width = ((M - actualRect.width()) * this.r) + actualRect.width();
+            ImageReceiver imageReceiver = this.e;
+            imageReceiver.p0((int) (width / 2.0f));
+            imageReceiver.h0(f3, z, width, width);
+            imageReceiver.setAlpha(this.n);
+            imageReceiver.g(canvas);
+            float f5 = this.x;
+            Paint paint = this.y;
+            if (f5 > 0.0f) {
+                paint.setColor(-1);
+                paint.setAlpha((int) (this.x * 255.0f));
+                canvas.drawCircle(actualRect.centerX(), actualRect.centerY(), actualRect.width() / 2.0f, paint);
+            }
+            paint.setColor(d7c.u0(d7c.ig, this.H));
+            paint.setAlpha(Math.min(v28.d4, (int) (this.r * 255.0f * this.n)));
+            canvas.drawCircle(M2 + r1, cn.M(8.0f) + measuredHeight + M, cn.M(3.0f), paint);
+        }
+        return drawChild;
+    }
+
+    public float getRectSizeX() {
+        return this.b.getCropWidth();
+    }
+
+    public float getRectSizeY() {
+        return this.b.getCropHeight();
+    }
+
+    public float getRectX() {
+        return this.b.getCropLeft() - cn.M(14.0f);
+    }
+
+    public float getRectY() {
+        return (this.b.getCropTop() - cn.M(14.0f)) - (!this.d ? cn.m : 0);
+    }
+
+    public Bitmap getVideoThumb() {
+        if (this.f && this.h) {
+            return this.e.m();
+        }
+        return null;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.h && this.f) {
+            if (this.e.G(motionEvent.getX(), motionEvent.getY())) {
+                if (motionEvent.getAction() == 1) {
+                    ((rq8) this.a).c();
+                }
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        z83 z83Var;
+        super.onLayout(z, i, i2, i3, i4);
+        b93 b93Var = this.b;
+        CropAreaView cropAreaView = b93Var.a;
+        float cropWidth = cropAreaView.getCropWidth();
+        if (cropWidth == 0.0f || (z83Var = b93Var.P) == null) {
+            return;
+        }
+        cropAreaView.a(b93Var.h, z83Var.a / z83Var.b);
+        cropAreaView.setActualRect(cropAreaView.getAspectRatio());
+        cropAreaView.d(b93Var.f);
+        b93Var.P.f(cropAreaView.getCropWidth() / cropWidth, 0.0f, 0.0f);
+        b93Var.r(false);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.h && this.f) {
+            if (this.e.G(motionEvent.getX(), motionEvent.getY())) {
+                if (motionEvent.getAction() == 1) {
+                    ((rq8) this.a).c();
+                }
+                return true;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setAspectRatio(float f) {
+        this.b.setAspectRatio(f);
+    }
+
+    public void setDelegate(eo8 eo8Var) {
+        this.a = eo8Var;
+    }
+
+    public void setFreeform(boolean z) {
+        this.b.setFreeform(z);
+    }
+
+    public void setSubtitle(String str) {
+        this.b.setSubtitle(str);
+    }
+
+    public void setVideoThumbFlashAlpha(float f) {
+        this.x = f;
+        invalidate();
+    }
+
+    public void setVideoThumbVisible(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        AnimatorSet animatorSet = this.w;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.w = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, this.J, z ? 1.0f : 0.0f));
+        this.w.setDuration(180L);
+        this.w.addListener(new do8(this, (byte) 1));
+        this.w.start();
     }
 }

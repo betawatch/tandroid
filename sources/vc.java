@@ -3,7 +3,7 @@
 import android.graphics.Color;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class vc {
     public final float a;
@@ -30,7 +30,7 @@ public final class vc {
                     pow = (((float) Math.exp((-r4) / (tcVar.b * 0.9f))) - 0.011743626f) / 0.9882564f;
                     break;
             }
-            iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), j38.d4, j38.d4, j38.d4);
+            iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), v28.d4, v28.d4, v28.d4);
         }
         return new uc(fArr, iArr);
     }

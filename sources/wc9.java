@@ -1,112 +1,134 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.net.Uri;
+import android.os.Looper;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class wc9 extends r5d {
-    public boolean a;
-    public final /* synthetic */ gza b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class wc9 extends nj0 {
+    public final ic3 i;
+    public final dc8 j;
+    public final jy3 k;
+    public final jxe l;
+    public final int m;
+    public final gx4 n;
+    public boolean o = true;
+    public long p = -9223372036854775807L;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public kmc t;
+    public d67 u;
 
-    public wc9(gza gzaVar) {
-        this.b = gzaVar;
+    public wc9(d67 d67Var, ic3 ic3Var, dc8 dc8Var, jy3 jy3Var, jxe jxeVar, int i, gx4 gx4Var) {
+        this.u = d67Var;
+        this.i = ic3Var;
+        this.j = dc8Var;
+        this.k = jy3Var;
+        this.l = jxeVar;
+        this.m = i;
+        this.n = gx4Var;
     }
 
-    @Override // r5d
-    public final void a(ArrayList arrayList) {
-        gza gzaVar = this.b;
-        y5d y5dVar = gzaVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2 && intValue != 0) {
-                arrayList2.add(num);
+    @Override // nj0
+    public final boolean a(d67 d67Var) {
+        y57 y57Var = i().b;
+        y57Var.getClass();
+        y57 y57Var2 = d67Var.b;
+        return y57Var2 != null && y57Var2.a.equals(y57Var.a) && y57Var2.h == y57Var.h && Objects.equals(y57Var2.f, y57Var.f);
+    }
+
+    @Override // nj0
+    public final u67 c(qc7 qc7Var, z63 z63Var, long j) {
+        kc3 createDataSource = this.i.createDataSource();
+        kmc kmcVar = this.t;
+        if (kmcVar != null) {
+            createDataSource.addTransferListener(kmcVar);
+        }
+        y57 y57Var = i().b;
+        y57Var.getClass();
+        Uri uri = y57Var.a;
+        this.g.getClass();
+        return new uc9(uri, createDataSource, new ma7(this.j.b, (byte) 11), this.k, new gy3(this.d.c, 0, qc7Var), this.l, b(qc7Var), this, z63Var, y57Var.f, this.m, this.n, swc.X(y57Var.h), null);
+    }
+
+    @Override // nj0
+    public final synchronized d67 i() {
+        return this.u;
+    }
+
+    @Override // nj0
+    public final void m(kmc kmcVar) {
+        this.t = kmcVar;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        jw8 jw8Var = this.g;
+        jw8Var.getClass();
+        jy3 jy3Var = this.k;
+        jy3Var.g0(myLooper, jw8Var);
+        jy3Var.d();
+        u();
+    }
+
+    @Override // nj0
+    public final void o(u67 u67Var) {
+        uc9 uc9Var = (uc9) u67Var;
+        if (uc9Var.S) {
+            for (aaa aaaVar : uc9Var.P) {
+                aaaVar.l();
+                dy3 dy3Var = aaaVar.h;
+                if (dy3Var != null) {
+                    dy3Var.c(aaaVar.e);
+                    aaaVar.h = null;
+                    aaaVar.g = null;
+                }
             }
         }
-        int f = f(y5dVar.getCurrentPosition());
-        gzaVar.c.e(arrayList2);
-        if (f >= 0) {
-            int i2 = i(f);
-            y5dVar.g(0.0f, i2, i2);
-        }
+        uc9Var.y.l0(uc9Var);
+        uc9Var.L.removeCallbacksAndMessages(null);
+        uc9Var.M = null;
+        uc9Var.n0 = true;
     }
 
-    @Override // r5d
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        return (this.a && i == e() - 1) ? false : true;
+    @Override // nj0
+    public final void q() {
+        this.k.release();
     }
 
-    @Override // r5d
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        return new View(this.b.getContext());
+    @Override // nj0
+    public final synchronized void t(d67 d67Var) {
+        this.u = d67Var;
     }
 
-    @Override // r5d
-    public final int e() {
-        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    public final void u() {
+        long j = this.p;
+        boolean z = this.q;
+        boolean z2 = this.r;
+        d67 i = i();
+        lbc t4bVar = new t4b(-9223372036854775807L, -9223372036854775807L, j, j, 0L, 0L, z, false, false, null, i, z2 ? i.c : null);
+        if (this.o) {
+            t4bVar = new mv6(t4bVar, (byte) 1);
+        }
+        n(t4bVar);
     }
 
-    @Override // r5d
-    public final int f(int i) {
-        if (i == 0) {
-            return 0;
+    public final void v(long j, iga igaVar, boolean z) {
+        if (this.s && igaVar.e()) {
+            return;
         }
-        if (this.a && i == e() - 1) {
-            return -1;
+        this.s = !igaVar.e();
+        if (j == -9223372036854775807L) {
+            j = this.p;
         }
-        return ((npb) this.b.c.h.get(i - 1)).a;
-    }
-
-    @Override // r5d
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return xo6.M0(2131744236, null);
+        boolean c = igaVar.c();
+        if (!this.o && this.p == j && this.q == c && this.r == z) {
+            return;
         }
-        if (!this.a || i != e() - 1) {
-            return ((npb) this.b.c.h.get(i - 1)).b;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-        spannableStringBuilder.append((CharSequence) xo6.M0(2131744257, null));
-        pr2 pr2Var = new pr2(R.drawable.poll_add_plus, 0);
-        pr2Var.K = 0.8f;
-        spannableStringBuilder.setSpan(pr2Var, 0, 1, 33);
-        return spannableStringBuilder;
-    }
-
-    @Override // r5d
-    public final int h(int i) {
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        int c = this.b.c.c(i);
-        if (c == -1) {
-            return -1;
-        }
-        return c + 1;
-    }
-
-    @Override // r5d
-    public final void b(View view, int i, int i2) {
+        this.p = j;
+        this.q = c;
+        this.r = z;
+        this.o = false;
+        u();
     }
 }

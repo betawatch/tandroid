@@ -1,38 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class eba {
-    public final long a;
-    public final long b;
-    public final long c;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public eba(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class eba extends gba {
+    public final /* synthetic */ TLRPC.User b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eba(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // gba
+    public final String b() {
+        return lvc.r(this.b);
+    }
+
+    @Override // gba
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id != yuc.h(yuc.w0).e()) {
+            eVar.presentFragment(ProfileActivity.m3(user.id));
+            return;
         }
-        if (obj == null || eba.class != obj.getClass()) {
-            return false;
-        }
-        eba ebaVar = (eba) obj;
-        return this.a == ebaVar.a && this.c == ebaVar.c && this.b == ebaVar.b;
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        bundle.putBoolean("my_profile", true);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    @Override // gba
+    public final void d(ImageReceiver imageReceiver) {
+        le0 le0Var = new le0((z6c) null);
+        TLRPC.User user = this.b;
+        le0Var.q(user);
+        imageReceiver.T(user, le0Var, null);
     }
 }

@@ -1,68 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ul3 extends hqb {
-    public final /* synthetic */ cm3 S;
+public final class ul3 implements Interpolator {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ul3(cm3 cm3Var) {
-        super(null, false);
-        this.S = cm3Var;
+    public /* synthetic */ ul3(byte b) {
+        this.a = b;
     }
 
-    @Override // hqb
-    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
-        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.R0) ? false : true;
-    }
-
-    @Override // hqb
-    public final boolean d(long j) {
-        cm3 cm3Var = this.S;
-        gq3 gq3Var = cm3Var.G4;
-        if (gq3Var == null || cm3Var.R0) {
-            return false;
-        }
-        int i = cm3Var.I0;
-        if (j > 0) {
-            TLRPC.User a2 = pq7.v1(i).a2(Long.valueOf(j));
-            if (a2 == null || a2.linked_community_id == 0) {
-                return false;
-            }
-            gq3Var.showDialog(new qt2(gq3Var, a2.linked_community_id));
-            return true;
-        }
-        TLRPC.Chat N0 = pq7.v1(i).N0(Long.valueOf(-j));
-        if (N0 == null || N0.linked_community_id == 0) {
-            return false;
-        }
-        gq3Var.showDialog(new qt2(gq3Var, N0.linked_community_id));
-        return true;
-    }
-
-    @Override // hqb
-    public final void e() {
-        cm3 cm3Var = this.S;
-        yl3 yl3Var = cm3Var.g0;
-        if (yl3Var == null) {
-            return;
-        }
-        yl3Var.u(cm3Var);
-    }
-
-    @Override // hqb
-    public final void f(long j) {
-        cm3 cm3Var = this.S;
-        yl3 yl3Var = cm3Var.g0;
-        if (yl3Var == null) {
-            return;
-        }
-        if (cm3Var.M0 != 0) {
-            yl3Var.r();
-        } else {
-            yl3Var.k(cm3Var);
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                if (f < 0.33f) {
+                    return (f / 0.33f) * 0.1f;
+                }
+                float f2 = f - 0.33f;
+                return f2 < 0.33f ? bxb.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+            case 1:
+                return f * f * f * f * f;
+            case 2:
+            case 3:
+            default:
+                float f3 = f - 1.0f;
+                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
+            case 4:
+                return (float) Math.pow(f, 2.0d);
         }
     }
 }

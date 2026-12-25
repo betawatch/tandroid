@@ -1,19 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class za1 extends FrameLayout {
-    public final uo9 a;
-
-    public za1(uo9 uo9Var, Context context) {
-        super(context);
-        this.a = uo9Var;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(uo9Var, new FrameLayout.LayoutParams(-1, -1));
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface za1 {
+    Set b();
 }

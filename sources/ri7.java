@@ -1,34 +1,154 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ri7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aj7 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ ri7(aj7 aj7Var, byte b) {
-        this.a = b;
-        this.b = aj7Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ri7 extends View implements w6c {
+    public final jp a;
+    public final z6c b;
+    public final ni7 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
+
+    public ri7(Context context, int i, String str, int i2, String str2, z6c z6cVar) {
+        super(context);
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = z6cVar;
+        int i3 = d7c.c6;
+        k3a d0 = d7c.d0(d7c.u0(i3, z6cVar), 2, -1);
+        b8c M = f8c.M(i3);
+        setBackground(d0);
+        f8c.j(this, d0, null, M, z6cVar);
+        jp jpVar = new jp(true, true, true);
+        this.a = jpVar;
+        jpVar.n(0.35f, 300L, k93.h);
+        jpVar.w(cn.M(16.0f));
+        jpVar.u(d7c.u0(d7c.y8, z6cVar));
+        jpVar.setCallback(this);
+        jpVar.q(!uo6.a0);
+        if (uo6.a0) {
+            jpVar.b = 5;
+        }
+        float M2 = cn.M(77.0f);
+        TextPaint textPaint = jpVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
+        this.n = max;
+        jpVar.N = max;
+        ni7 ni7Var = new ni7((byte) 0);
+        vi9 vi9Var = new vi9(i, cn.M(24.0f), cn.M(24.0f));
+        ni7Var.c = vi9Var;
+        vi9Var.N(this);
+        vi9Var.F(true);
+        vi9Var.h = true;
+        vi9Var.G(0);
+        vi9 vi9Var2 = new vi9(i2, cn.M(24.0f), cn.M(24.0f));
+        ni7Var.d = vi9Var2;
+        vi9Var2.N(this);
+        vi9Var2.F(true);
+        vi9Var2.h = true;
+        vi9Var2.G(0);
+        ni7Var.e = vi9Var;
+        this.c = ni7Var;
+        f8c.x(this, ni7Var, d7c.z8, z6cVar, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        aj7 aj7Var = this.b;
-        switch (b) {
-            case 0:
-                boolean z = aj7Var.g0.d.r;
-                ew ewVar = aj7Var.f;
-                if (!z) {
-                    ewVar.D0(ewVar.computeVerticalScrollRange() - (ewVar.computeVerticalScrollExtent() + ewVar.computeVerticalScrollOffset()), j38.Y3, gf2.V);
-                    break;
-                } else {
-                    ewVar.D0(-ewVar.computeVerticalScrollOffset(), j38.Y3, gf2.V);
-                    break;
+    public final void a(boolean z, boolean z2) {
+        if (this.d || z != this.e) {
+            this.e = z;
+            String str = z ? this.f : this.h;
+            boolean z3 = z2 && !uo6.a0;
+            jp jpVar = this.a;
+            jpVar.t(str, z3, true);
+            ni7 ni7Var = this.c;
+            vi9 vi9Var = (vi9) ni7Var.d;
+            vi9 vi9Var2 = (vi9) ni7Var.c;
+            ni7Var.b = z;
+            if (z2) {
+                ni7Var.e = z ? vi9Var2 : vi9Var;
+                vi9Var2.I(0);
+                vi9Var.I(0);
+                ((vi9) ni7Var.e).start();
+            } else {
+                if (z) {
+                    vi9Var = vi9Var2;
                 }
-            default:
-                aj7Var.g(true, false);
-                break;
+                ni7Var.e = vi9Var;
+                vi9Var.I(vi9Var.e[0] - 1);
+            }
+            this.d = false;
+            setContentDescription(jpVar.i);
         }
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.y8));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = uo6.a0;
+        jp jpVar = this.a;
+        ni7 ni7Var = this.c;
+        if (z) {
+            ni7Var.setBounds(getMeasuredWidth() - cn.M(41.0f), k09.E(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - cn.M(17.0f), (cn.M(24.0f) + getMeasuredHeight()) / 2);
+            jpVar.setBounds(0, 0, getMeasuredWidth() - cn.M(59.0f), getMeasuredHeight());
+        } else {
+            ni7Var.setBounds(cn.M(17.0f), k09.E(24.0f, getMeasuredHeight(), 2), cn.M(41.0f), (cn.M(24.0f) + getMeasuredHeight()) / 2);
+            jpVar.setBounds(cn.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+        jpVar.draw(canvas);
+        ni7Var.draw(canvas);
+    }
+
+    public boolean getState() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() != 0 || getAlpha() < 0.5f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        try {
+            jp jpVar = this.a;
+            if (jpVar != null) {
+                jpVar.u(d7c.u0(d7c.y8, this.b));
+                invalidate();
+            }
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

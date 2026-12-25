@@ -1,38 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public enum ahc extends rhc {
-    public ahc() {
-        super("BeforeDoctypePublicIdentifier", 55);
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ahc extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public tsb d;
+
+    public final void a() {
+        if (this.a == null) {
+            return;
+        }
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i2 += view2.getTop();
+            i += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
+        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - cn.M(16.0f) : width : 0);
+        setTranslationY(i2 - getMeasuredHeight());
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        char d = on1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            bfcVar.c = rhc.x0;
-            return;
-        }
-        if (d == '\'') {
-            bfcVar.c = rhc.y0;
-            return;
-        }
-        mfc mfcVar = rhc.a;
-        if (d == '>') {
-            bfcVar.m(this);
-            bfcVar.j();
-            bfcVar.c = mfcVar;
-        } else if (d != 65535) {
-            bfcVar.m(this);
-            bfcVar.c = rhc.G0;
-        } else {
-            bfcVar.l(this);
-            bfcVar.j();
-            bfcVar.c = mfcVar;
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

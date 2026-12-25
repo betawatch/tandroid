@@ -1,54 +1,43 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class t91 extends i01 {
-    public static final /* synthetic */ int l1 = 0;
-    public final /* synthetic */ byte k1;
+public final class t91 extends View implements w6c {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public io d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t91(int i, h8c h8cVar, Context context, boolean z) {
-        super(i, h8cVar, context, z);
-        this.k1 = (byte) 2;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cn.M(3.0f), cn.M(3.0f), this.b);
+        rectF.set(0.0f, 0.0f, this.d.f(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cn.M(3.0f), cn.M(3.0f), this.a);
     }
 
-    @Override // i01
-    public final boolean B() {
-        switch (this.k1) {
-            case 0:
-                return false;
-            default:
-                return super.B();
+    @Override // w6c
+    public final void updateColors() {
+        try {
+            Paint paint = this.a;
+            int i = d7c.H6;
+            paint.setColor(d7c.v0(null, i, false));
+            this.b.setColor(d7c.q1(0.2f, d7c.v0(null, i, false)));
+            invalidate();
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 
-    @Override // i01
-    public final void l0() {
-        switch (this.k1) {
-            case 2:
-                super.l0();
-                try {
-                    int u0 = l8c.u0(l8c.b5, this.K0);
-                    if (this.I0 != u0) {
-                        F(u0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    return;
-                }
-                break;
-            default:
-                super.l0();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t91(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

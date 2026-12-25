@@ -1,21 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public interface am9 {
-    boolean A();
+public final class am9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ zl9 a;
+    public final /* synthetic */ bm9 b;
 
-    void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+    public am9(bm9 bm9Var, zl9 zl9Var) {
+        this.b = bm9Var;
+        this.a = zl9Var;
+    }
 
-    void M();
-
-    boolean Q();
-
-    void y(View view, pm9 pm9Var, boolean z, boolean z2);
-
-    boolean z();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        zl9 zl9Var = this.a;
+        zl9Var.setLayerType(0, null);
+        this.b.d.removeView(zl9Var);
+    }
 }

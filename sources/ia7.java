@@ -1,32 +1,20 @@
 // default package
 
-import java.util.List;
+import android.media.MediaDescription;
+import android.media.session.MediaSession;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ia7 {
-    public final b16 a;
-    public final int b;
-    public final long c;
-
-    public ia7(List list, int i, long j) {
-        this.a = b16.q(list);
-        this.b = i;
-        this.c = j;
+public abstract class ia7 {
+    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
+        return new MediaSession.QueueItem(mediaDescription, j);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ia7)) {
-            return false;
-        }
-        ia7 ia7Var = (ia7) obj;
-        return this.a.equals(ia7Var.a) && this.b == ia7Var.b && this.c == ia7Var.c;
+    public static MediaDescription b(MediaSession.QueueItem queueItem) {
+        return queueItem.getDescription();
     }
 
-    public final int hashCode() {
-        return ghf.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    public static long c(MediaSession.QueueItem queueItem) {
+        return queueItem.getQueueId();
     }
 }

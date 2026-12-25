@@ -1,57 +1,54 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vz0 implements Runnable {
+public final /* synthetic */ class vz0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ i01 b;
+    public final /* synthetic */ h01 b;
 
-    public /* synthetic */ vz0(i01 i01Var, byte b) {
+    public /* synthetic */ vz0(h01 h01Var, byte b) {
         this.a = b;
-        this.b = i01Var;
+        this.b = h01Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        i01 i01Var = this.b;
+        h01 h01Var = this.b;
         switch (b) {
             case 0:
-                zz0 zz0Var = i01Var.c;
-                cn.F2(zz0Var);
-                i01Var.i1.getLayoutContainer().addView(zz0Var);
+                h01Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yz0 yz0Var = h01Var.c;
+                if (yz0Var != null) {
+                    yz0Var.invalidate();
+                    break;
+                }
                 break;
             case 1:
-                i01Var.dismiss();
+                h01Var.b0();
                 break;
             case 2:
-                try {
-                    i01Var.D();
+                h01Var.E0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yz0 yz0Var2 = h01Var.c;
+                if (yz0Var2 != null) {
+                    yz0Var2.invalidate();
                     break;
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                    return;
                 }
+                break;
             case 3:
-                i01Var.dismiss();
-                e T = LaunchActivity.T();
-                if (T != null) {
-                    T.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    break;
-                }
+                h01Var.b0();
                 break;
             case 4:
-                i01Var.dismiss();
-                j38.f(hwc.w0).k(j38.W2, new Object[0]);
-                cn.h3(new hz6((byte) 17), 220L);
+                h01Var.b0();
+                break;
+            case 5:
+                h01Var.b0();
                 break;
             default:
-                i01Var.e0 = true;
-                i01Var.f0 = true;
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                h01Var.s0(h01Var.a0.intValue(), intValue, intValue);
                 break;
         }
     }

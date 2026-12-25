@@ -1,27 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class h0a {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class h0a implements xz5 {
+    public final /* synthetic */ i0a a;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    public h0a(i0a i0aVar) {
+        this.a = i0aVar;
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        return hashMap != null && hashMap.containsKey(str);
+    @Override // xz5
+    public final void r(ImageReceiver imageReceiver) {
+        i0a i0aVar = this.a;
+        i0aVar.m(i0aVar.W, true);
+    }
+
+    @Override // xz5
+    public final void A(int i, Drawable drawable) {
+    }
+
+    @Override // xz5
+    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

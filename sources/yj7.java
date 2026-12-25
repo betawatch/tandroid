@@ -1,164 +1,85 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yj7 implements am9 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ fk7 b;
+public final class yj7 extends xjb {
+    public final /* synthetic */ zj7 w;
 
-    public yj7(fk7 fk7Var, e eVar) {
-        this.b = fk7Var;
-        this.a = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yj7(zj7 zj7Var, Context context, int i, ii0 ii0Var, z6c z6cVar) {
+        super(context, i, ii0Var, z6cVar);
+        this.w = zj7Var;
     }
 
-    @Override // am9
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // am9
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override // am9
-    public final void y(View view, pm9 pm9Var, boolean z, boolean z2) {
-        byte b;
-        long j;
-        boolean z3;
-        e eVar;
-        boolean z4;
-        pm9 pm9Var2 = pm9Var;
-        if (pm9Var2 != null) {
-            fk7 fk7Var = this.b;
-            xj7 xj7Var = fk7Var.h0;
-            vj7 vj7Var = fk7Var.d0;
-            int i = fk7Var.c;
-            if (xj7Var != null) {
-                boolean z5 = !hwc.h(i).p() && pm9Var2.d;
-                eg2 eg2Var = fk7Var.T;
-                if (eg2Var != null) {
-                    fi7 messageObject = eg2Var.getMessageObject();
-                    if (messageObject == null) {
-                        return;
-                    }
-                    TLRPC.Message message = messageObject.k;
-                    long j2 = message.effect;
-                    long j3 = pm9Var2.c;
-                    b = 4;
-                    int i2 = message.flags2;
-                    if (j3 == j2) {
-                        message.flags2 = i2 & (-5);
-                        message.effect = 0L;
-                        z4 = true;
-                    } else {
-                        message.flags2 = i2 | 4;
-                        message.effect = j3;
-                        z4 = false;
-                    }
-                    if (!z5) {
-                        fk7Var.T.L3(messageObject, fk7Var.j(messageObject), fk7Var.Q.size() > 1, false, false);
-                        fk7Var.h0.setSelectedReactionAnimated(z4 ? null : pm9Var2);
-                        if (fk7Var.h0.getReactionsWindow() != null && fk7Var.h0.getReactionsWindow().m != null) {
-                            ca3 ca3Var = fk7Var.h0.getReactionsWindow().m;
-                            if (z4) {
-                                pm9Var2 = null;
-                            }
-                            ca3Var.setSelectedReaction(pm9Var2);
-                            fk7Var.h0.getReactionsWindow().a.invalidate();
-                        }
-                    }
-                    vj7Var.c();
-                    if (!z4) {
-                        vj7Var.n(fk7Var.T, 0, false, false);
-                    }
-                    if (z5) {
-                        TLRPC.Message message2 = messageObject.k;
-                        message2.effect = j2;
-                        if (j2 == 0) {
-                            message2.flags2 &= -5;
-                        }
-                    }
-                    wj7 wj7Var = fk7Var.a0;
-                    if (wj7Var != null) {
-                        wj7Var.setEffect(messageObject.k.effect);
-                    }
-                    fk7Var.m(messageObject.k.effect);
-                } else {
-                    b = 4;
-                    if (fk7Var.o0 != null) {
-                        long j4 = pm9Var2.c;
-                        if (j4 == fk7Var.L) {
-                            fk7Var.L = 0L;
-                            z3 = true;
-                            j = 0;
-                        } else {
-                            fk7Var.L = j4;
-                            j = j4;
-                            z3 = false;
-                        }
-                        wj7 wj7Var2 = fk7Var.a0;
-                        if (wj7Var2 != null) {
-                            wj7Var2.setEffect(j);
-                        }
-                        fk7Var.m(fk7Var.L);
-                        if (!z5) {
-                            TLRPC.TL_availableEffect a1 = fk7Var.L == 0 ? null : pq7.v1(i).a1(fk7Var.L);
-                            pn pnVar = fk7Var.M;
-                            if (pnVar != null) {
-                                if (fk7Var.L == 0 || a1 == null) {
-                                    pnVar.g(null, true);
-                                } else {
-                                    pnVar.g(u24.g(a1.emoticon), true);
-                                }
-                            }
-                            fk7Var.h0.setSelectedReactionAnimated(z3 ? null : pm9Var2);
-                            if (fk7Var.h0.getReactionsWindow() != null && fk7Var.h0.getReactionsWindow().m != null) {
-                                ca3 ca3Var2 = fk7Var.h0.getReactionsWindow().m;
-                                if (z3) {
-                                    pm9Var2 = null;
-                                }
-                                ca3Var2.setSelectedReaction(pm9Var2);
-                                fk7Var.h0.getReactionsWindow().a.invalidate();
-                            }
-                        }
-                        vj7Var.c();
-                        if (!z3) {
-                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                            long j5 = fk7Var.L;
-                            tL_message.effect = j5;
-                            if (j5 != 0) {
-                                tL_message.flags2 |= 4;
-                            }
-                            fk7Var.d0.d(null, 0, null, new fi7(i, tL_message, false, false), 0, false, false, 0.0f, 0.0f, true);
-                        }
-                    }
+    @Override // xjb
+    public final void c() {
+        int i;
+        int i2;
+        int i3;
+        bk7 bk7Var = this.w.d;
+        if (this.r.c <= 0) {
+            performClick();
+            ji0 ji0Var = this.b;
+            if (ji0Var.x0.K) {
+                long selectedDate = ji0Var.getSelectedDate();
+                zjb zjbVar = this.r;
+                if (this.s == 4) {
+                    zjbVar.e = new u8b(zjbVar.d, selectedDate);
+                    g(false);
+                    return;
                 }
-                if (z5 && (eVar = this.a) != null) {
-                    new d61(fk7Var.J, fk7Var.b).Q(R.raw.star_premium_2, 36, cn.R2(xo6.M0(2131754206, null), -1, 2, new ti0(eVar, b), null)).j();
+                if (zjbVar.g == null) {
+                    return;
                 }
-                fk7Var.K.invalidate();
+                f();
+                String str = this.r.g + "_" + selectedDate;
+                sn1 sn1Var = (sn1) bk7Var.w.j(str);
+                if (sn1Var != null) {
+                    this.r.e = sn1Var;
+                    g(false);
+                    return;
+                }
+                TLMethod_stats_loadAsyncGraph tLMethod_stats_loadAsyncGraph = new TLMethod_stats_loadAsyncGraph();
+                tLMethod_stats_loadAsyncGraph.token = this.r.g;
+                if (selectedDate != 0) {
+                    tLMethod_stats_loadAsyncGraph.x = selectedDate;
+                    tLMethod_stats_loadAsyncGraph.flags |= 1;
+                }
+                lz lzVar = new lz();
+                bk7Var.x = lzVar;
+                bk7Var.f.getClass();
+                lzVar.a = RecyclerView.U(this);
+                ji0Var.x0.d(true, false);
+                i = ((e) bk7Var).currentAccount;
+                int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod_stats_loadAsyncGraph, new vi5(this, str, lzVar, (byte) 15), null, null, 0, bk7Var.a.stats_dc, 1, true);
+                i2 = ((e) bk7Var).currentAccount;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                i3 = ((e) bk7Var).classGuid;
+                connectionsManager.bindRequestToGuid(sendRequest, i3);
             }
         }
     }
 
-    @Override // am9
-    public final boolean z() {
-        return true;
-    }
-
-    @Override // am9
-    public final void M() {
-    }
-
-    @Override // am9
-    public final void H(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // xjb
+    public final void f() {
+        bk7 bk7Var = this.w.d;
+        lz lzVar = bk7Var.x;
+        if (lzVar != null) {
+            lzVar.b = true;
+        }
+        int childCount = bk7Var.f.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = bk7Var.f.getChildAt(i);
+            if (childAt instanceof xjb) {
+                ((xjb) childAt).b.x0.d(false, true);
+            }
+        }
     }
 }

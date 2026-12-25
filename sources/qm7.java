@@ -1,161 +1,64 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qm7 implements Runnable {
+public final /* synthetic */ class qm7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pq7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ qm7(pq7 pq7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
+    public /* synthetic */ qm7(Object obj, int i, int i2, Object obj2, byte b) {
         this.a = b;
-        this.b = pq7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = arrayList;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
+        this.e = obj2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ArrayList arrayList = this.f;
-        pq7 pq7Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                long j = this.c;
-                long j2 = this.d;
-                int i = this.e;
-                if (j != 0) {
-                    int C = pq7Var.getMessagesController().m4.C(i, j2, j, true);
-                    if (C >= 0) {
-                        pq7Var.getMessagesStorage().n2(C, j2, j, true);
-                        pq7Var.getNotificationCenter().k(j38.i5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(C), arrayList);
-                        break;
-                    }
-                } else {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) pq7Var.W.f(j2);
-                    if (dialog != null) {
-                        int i2 = dialog.unread_poll_votes_count + i;
-                        dialog.unread_poll_votes_count = i2;
-                        if (i2 < 0) {
-                            dialog.unread_poll_votes_count = 0;
-                        }
-                        pq7Var.getMessagesStorage().n2(dialog.unread_poll_votes_count, j2, 0L, false);
-                        pq7Var.getNotificationCenter().k(j38.i5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
-                        break;
-                    } else {
-                        pq7Var.getMessagesStorage().V1(j2, i, true, false);
+                cq7 cq7Var = (cq7) obj2;
+                cl7 cl7Var = (cl7) obj;
+                if (tL_error == null) {
+                    TLRPC.messages_Dialogs messages_dialogs = (TLRPC.messages_Dialogs) tLObject;
+                    cq7Var.Z3(messages_dialogs, null, null, this.b, 0, this.c, 0, false, false, false);
+                    if (cl7Var != null && messages_dialogs.dialogs.isEmpty()) {
+                        cn.g3(cl7Var);
                         break;
                     }
                 }
                 break;
             case 1:
-                long j3 = this.c;
-                long j4 = this.d;
-                int i3 = this.e;
-                if (j3 != 0) {
-                    int D = pq7Var.getMessagesController().m4.D(i3, j4, j3, true);
-                    if (D >= 0) {
-                        pq7Var.getMessagesStorage().o2(D, j4, j3, true);
-                        if (pq7Var.y2(j4) || pq7Var.E2(j4) || j4 > 0) {
-                            pq7Var.getNotificationCenter().k(j38.h5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(D), arrayList);
-                            break;
+                xza xzaVar = (xza) obj2;
+                String str = (String) obj;
+                ArrayList arrayList = new ArrayList();
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    for (int i = 0; i < messages_messages.messages.size(); i++) {
+                        TLRPC.Message message = messages_messages.messages.get(i);
+                        int i2 = this.b;
+                        if (i2 == 0 || message.id <= i2) {
+                            arrayList.add(new qh7(xzaVar.w.k1.getCurrentAccount(), message, false, true));
                         }
                     }
-                } else {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) pq7Var.W.f(j4);
-                    if (dialog2 != null) {
-                        int i4 = dialog2.unread_reactions_count + i3;
-                        dialog2.unread_reactions_count = i4;
-                        if (i4 < 0) {
-                            dialog2.unread_reactions_count = 0;
-                        }
-                        pq7Var.getMessagesStorage().o2(dialog2.unread_reactions_count, j4, 0L, false);
-                        if (pq7Var.y2(j4) || pq7Var.E2(j4) || j4 > 0) {
-                            pq7Var.getNotificationCenter().k(j38.h5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
-                            break;
-                        }
-                    } else {
-                        pq7Var.getMessagesStorage().V1(j4, i3, true, true);
-                        break;
-                    }
                 }
-                break;
-            case 2:
-                mv6 mv6Var = pq7Var.W;
-                long j5 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) mv6Var.f(j5);
-                int i5 = this.e;
-                if (dialog3 != null) {
-                    dialog3.unread_reactions_count = i5;
-                    et7 messagesStorage = pq7Var.getMessagesStorage();
-                    long j6 = this.d;
-                    messagesStorage.o2(i5, j5, j6, false);
-                    pq7Var.getNotificationCenter().k(j38.h5, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i5), arrayList);
-                    break;
-                } else {
-                    pq7Var.getMessagesStorage().V1(j5, i5, false, true);
-                    break;
-                }
-            case 3:
-                qjc qjcVar = pq7Var.getMessagesController().m4;
-                int i6 = this.e;
-                long j7 = this.c;
-                long j8 = this.d;
-                qjcVar.D(i6, j7, j8, false);
-                pq7Var.getMessagesStorage().o2(i6, j7, j8, false);
-                pq7Var.getNotificationCenter().k(j38.h5, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i6), arrayList);
-                break;
-            case 4:
-                mv6 mv6Var2 = pq7Var.W;
-                long j9 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) mv6Var2.f(j9);
-                int i7 = this.e;
-                if (dialog4 != null) {
-                    dialog4.unread_poll_votes_count = i7;
-                    et7 messagesStorage2 = pq7Var.getMessagesStorage();
-                    long j10 = this.d;
-                    messagesStorage2.n2(i7, j9, j10, false);
-                    pq7Var.getNotificationCenter().k(j38.i5, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i7), arrayList);
-                    break;
-                } else {
-                    pq7Var.getMessagesStorage().V1(j9, i7, false, false);
-                    break;
-                }
-            case 5:
-                qjc qjcVar2 = pq7Var.getMessagesController().m4;
-                int i8 = this.e;
-                long j11 = this.c;
-                long j12 = this.d;
-                qjcVar2.C(i8, j11, j12, false);
-                pq7Var.getMessagesStorage().n2(i8, j11, j12, false);
-                pq7Var.getNotificationCenter().k(j38.i5, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i8), arrayList);
+                cn.g3(new qwa((Object) xzaVar, this.c, (Object) arrayList, (Object) str, (byte) 4));
                 break;
             default:
-                qjc qjcVar3 = pq7Var.getMessagesController().m4;
-                int i9 = this.e;
-                long j13 = this.c;
-                long j14 = this.d;
-                qjcVar3.D(i9, j13, j14, false);
-                pq7Var.getMessagesStorage().o2(i9, j13, j14, false);
-                pq7Var.getNotificationCenter().k(j38.h5, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i9), arrayList);
+                cn.g3(new e21(tLObject, (ut9) obj2, this.b, this.c, (String) obj));
                 break;
         }
-    }
-
-    public /* synthetic */ qm7(pq7 pq7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = pq7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = arrayList;
     }
 }

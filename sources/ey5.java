@@ -1,53 +1,29 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ey5 implements ot7 {
-    public final byte[] a;
-    public final String b;
-    public final String c;
+public abstract class ey5 implements at7 {
+    public final String a;
 
-    public ey5(byte[] bArr, String str, String str2) {
-        this.a = bArr;
-        this.b = str;
-        this.c = str2;
+    public ey5(String str) {
+        this.a = str;
     }
 
-    @Override // ot7
-    public final ix4 a() {
+    @Override // at7
+    public final gx4 a() {
         return null;
     }
 
-    @Override // ot7
-    public final void b(y67 y67Var) {
-        String str = this.b;
-        if (str != null) {
-            y67Var.a = str;
-        }
-    }
-
-    @Override // ot7
+    @Override // at7
     public final byte[] c() {
         return null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ey5.class != obj.getClass()) {
-            return false;
-        }
-        return Arrays.equals(this.a, ((ey5) obj).a);
+    public String toString() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
-
-    public final String toString() {
-        return xyb.i(xyb.l("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
+    @Override // at7
+    public void b(j67 j67Var) {
     }
 }

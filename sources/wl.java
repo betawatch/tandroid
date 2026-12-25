@@ -8,20 +8,20 @@ import android.os.Build;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class wl {
     public static final Uri g = Uri.parse("content://androidx.car.app.connection");
     public final Context a;
-    public final jb7 b;
+    public final ua7 b;
     public final Executor c;
     public final vl d;
     public final AtomicBoolean e;
     public final AtomicBoolean f;
 
-    public wl(Context context, jb7 jb7Var) {
+    public wl(Context context, ua7 ua7Var) {
         this.a = context.getApplicationContext();
-        this.b = jb7Var;
+        this.b = ua7Var;
         Executor a = lg0.a();
         this.c = a;
         this.d = new vl(this, (byte) 0);

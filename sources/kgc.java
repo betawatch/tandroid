@@ -1,35 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public enum kgc extends rhc {
-    public kgc() {
-        super("AfterAttributeValue_quoted", 40);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class kgc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lgc b;
+
+    public /* synthetic */ kgc(lgc lgcVar, byte b) {
+        this.a = b;
+        this.b = lgcVar;
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        char d = on1Var.d();
-        cgc cgcVar = rhc.a0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            bfcVar.c = cgcVar;
-            return;
-        }
-        if (d == '/') {
-            bfcVar.c = rhc.i0;
-            return;
-        }
-        mfc mfcVar = rhc.a;
-        if (d == '>') {
-            bfcVar.k();
-            bfcVar.c = mfcVar;
-        } else if (d == 65535) {
-            bfcVar.l(this);
-            bfcVar.c = mfcVar;
-        } else {
-            bfcVar.m(this);
-            on1Var.q();
-            bfcVar.c = cgcVar;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lgc lgcVar = this.b;
+        switch (b) {
+            case 0:
+                lgcVar.b.s.setVisibility(8);
+                break;
+            default:
+                lgcVar.b.a.setVisibility(8);
+                break;
         }
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class yne implements y68 {
+public final class yne implements k68 {
     public static final yne a = new yne();
-    public static final jj4 b = new jj4("logEventKey", y50.o(ide.h(bde.class, new tbe(1))));
-    public static final jj4 c = new jj4("eventCount", y50.o(ide.h(bde.class, new tbe(2))));
-    public static final jj4 d = new jj4("inferenceDurationStats", y50.o(ide.h(bde.class, new tbe(3))));
 
-    @Override // na4
-    public final void a(Object obj, Object obj2) {
-        eie eieVar = (eie) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, eieVar.a);
-        z68Var.a(c, eieVar.b);
-        z68Var.a(d, eieVar.c);
+    static {
+        bxb.w(bxb.p(uzd.class, new nyd(1)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,50 +1,81 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.widget.TextView;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class r44 implements InputFilter {
-    public final TextView a;
-    public q44 b;
+public final class r44 {
+    public static final ThreadLocal d = new ThreadLocal();
+    public final int a;
+    public final qqa b;
+    public volatile byte c = 0;
 
-    public r44(TextView textView) {
-        this.a = textView;
+    public r44(qqa qqaVar, int i) {
+        this.b = qqaVar;
+        this.a = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = k44.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return k44.a().e(0, charSequence.length(), charSequence);
-                    }
-                }
-            }
-            k44 a = k44.a();
-            q44 q44Var = this.b;
-            if (q44Var == null) {
-                q44Var = new q44(textView, this);
-                this.b = q44Var;
-            }
-            a.f(q44Var);
-            return charSequence;
+    public final int a(int i) {
+        ft7 b = b();
+        int a = b.a(16);
+        if (a == 0) {
+            return 0;
         }
-        return charSequence;
+        ByteBuffer byteBuffer = b.b;
+        int i2 = a + b.a;
+        return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
+    }
+
+    public final ft7 b() {
+        ThreadLocal threadLocal = d;
+        ft7 ft7Var = (ft7) threadLocal.get();
+        if (ft7Var == null) {
+            ft7Var = new ft7();
+            threadLocal.set(ft7Var);
+        }
+        gt7 gt7Var = (gt7) this.b.b;
+        int a = gt7Var.a(6);
+        if (a != 0) {
+            int i = a + gt7Var.a;
+            int i2 = gt7Var.b.getInt(i) + i + 4 + (this.a << 2);
+            int i3 = gt7Var.b.getInt(i2) + i2;
+            ByteBuffer byteBuffer = gt7Var.b;
+            ft7Var.b = byteBuffer;
+            if (byteBuffer != null) {
+                ft7Var.a = i3;
+                int i4 = i3 - byteBuffer.getInt(i3);
+                ft7Var.c = i4;
+                ft7Var.d = ft7Var.b.getShort(i4);
+                return ft7Var;
+            }
+            ft7Var.a = 0;
+            ft7Var.c = 0;
+            ft7Var.d = 0;
+        }
+        return ft7Var;
+    }
+
+    public final String toString() {
+        int i;
+        StringBuilder sb = new StringBuilder();
+        sb.append(super.toString());
+        sb.append(", id:");
+        ft7 b = b();
+        int a = b.a(4);
+        sb.append(Integer.toHexString(a != 0 ? b.b.getInt(a + b.a) : 0));
+        sb.append(", codepoints:");
+        ft7 b2 = b();
+        int a2 = b2.a(16);
+        if (a2 != 0) {
+            int i2 = a2 + b2.a;
+            i = b2.b.getInt(b2.b.getInt(i2) + i2);
+        } else {
+            i = 0;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(Integer.toHexString(a(i3)));
+            sb.append(" ");
+        }
+        return sb.toString();
     }
 }

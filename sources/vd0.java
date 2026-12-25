@@ -9,9 +9,9 @@ import org.telegram.messenger.FilesMigrationService;
 import org.telegram.messenger.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vd0 extends i01 {
+public final class vd0 extends h01 {
     public final /* synthetic */ byte k1 = 1;
     public e l1;
 
@@ -21,7 +21,7 @@ public final class vd0 extends i01 {
         this.l1 = ie0Var;
     }
 
-    @Override // i01
+    @Override // h01
     public final boolean A() {
         switch (this.k1) {
             case 1:
@@ -31,7 +31,7 @@ public final class vd0 extends i01 {
         }
     }
 
-    @Override // i01
+    @Override // h01
     public final boolean B() {
         switch (this.k1) {
             case 1:
@@ -41,7 +41,7 @@ public final class vd0 extends i01 {
         }
     }
 
-    @Override // i01
+    @Override // h01
     public final void D() {
         switch (this.k1) {
             case 0:
@@ -56,13 +56,13 @@ public final class vd0 extends i01 {
         }
     }
 
-    @Override // i01, android.app.Dialog, android.content.DialogInterface, vi0
+    @Override // h01, android.app.Dialog, android.content.DialogInterface, vi0
     public final void dismiss() {
         switch (this.k1) {
             case 0:
                 super.dismiss();
                 ie0 ie0Var = (ie0) this.l1;
-                ie0Var.M.H1(ie0Var.h0);
+                ie0Var.M.I1(ie0Var.h0);
                 ie0Var.f = true;
                 ie0Var.fragmentView.invalidate();
                 ie0Var.e.animate().setListener(new g0(this, (byte) 19)).alpha(0.0f).setDuration(200L).start();
@@ -75,7 +75,7 @@ public final class vd0 extends i01 {
     }
 
     public final void z0() {
-        Activity parentActivity = ((gq3) this.l1).getParentActivity();
+        Activity parentActivity = ((eq3) this.l1).getParentActivity();
         boolean z = false;
         boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
         int i = Build.VERSION.SDK_INT;

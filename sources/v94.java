@@ -1,40 +1,55 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class v94 implements k23, Serializable {
+public final class v94 implements ListIterator {
     public static final v94 a = new v94();
 
-    @Override // k23
-    public final i23 get(j23 j23Var) {
-        j23Var.getClass();
-        return null;
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void add(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public final int hashCode() {
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return false;
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
         return 0;
     }
 
-    @Override // k23
-    public final k23 minusKey(j23 j23Var) {
-        j23Var.getClass();
-        return this;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        throw new NoSuchElementException();
     }
 
-    @Override // k23
-    public final k23 plus(k23 k23Var) {
-        k23Var.getClass();
-        return k23Var;
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return -1;
     }
 
-    public final String toString() {
-        return "EmptyCoroutineContext";
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // k23
-    public final Object fold(Object obj, q15 q15Var) {
-        return obj;
+    @Override // java.util.ListIterator
+    public final /* bridge */ /* synthetic */ void set(Object obj) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

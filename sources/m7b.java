@@ -1,50 +1,18 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class m7b extends dw8 {
-    public View c;
-
-    @Override // dw8
-    public final void C2() {
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
-        }
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.C2();
-    }
-
-    @Override // dw8
-    public final void n2() {
-        View view = this.c;
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController == null) {
-            super.n2();
-            return;
-        }
-        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: l7b
-            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
-            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                atomicBoolean.set((i & 8) != 0);
-            }
-        };
-        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        if (!atomicBoolean.get() && view != null) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
-        }
-        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        windowInsetsController.hide(WindowInsets.Type.ime());
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class m7b {
+    public int g;
+    public final RectF a = new RectF();
+    public final RectF b = new RectF();
+    public final Paint c = new Paint();
+    public final ArrayList e = new ArrayList();
+    public float f = 1.0f;
+    public final float h = 1000.0f / cn.r;
+    public final float[] d = new float[800];
 }

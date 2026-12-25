@@ -1,53 +1,84 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c71 extends FrameLayout {
-    public int a;
-    public final Rect b;
-    public final io c;
-    public final /* synthetic */ g71 d;
+public final class c71 extends t04 {
+    public final /* synthetic */ byte I;
+    public final /* synthetic */ e J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c71(g71 g71Var, Context context) {
-        super(context);
-        this.d = g71Var;
-        this.a = -1;
-        this.b = new Rect();
-        this.c = new io(220L, this, m93.h);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float width = getWidth() / 2.0f;
-        g71 g71Var = this.d;
-        float f = this.c.f(false, g71Var.n.getWidth()) / 2.0f;
-        int scaleX = (int) (width - (g71Var.n.getScaleX() * f));
-        int scaleY = (int) (((1.0f - g71Var.n.getScaleY()) * g71Var.n.getHeight()) + g71Var.n.getY());
-        int scaleX2 = (int) ((g71Var.n.getScaleX() * f) + width);
-        int y = (int) (g71Var.n.getY() + g71Var.n.getHeight());
-        Rect rect = this.b;
-        rect.set(scaleX, scaleY, scaleX2, y);
-        g71Var.r.setBounds(rect);
-        g71Var.r.draw(canvas);
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        g71 g71Var = this.d;
-        g71Var.n.measure(i, i2);
-        invalidate();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(this.a, cn.M(36.0f) + g71Var.n.getMeasuredHeight()), TLObject.FLAG_30));
-        if (this.a < 0) {
-            this.a = getMeasuredHeight();
+    public c71(e71 e71Var, Context context, String str, int i, z6c z6cVar, byte b) {
+        super(context, str, false, false, i, z6cVar);
+        this.I = b;
+        switch (b) {
+            case 1:
+                this.J = e71Var;
+                super(context, str, true, false, i, z6cVar);
+                break;
+            default:
+                this.J = e71Var;
+                break;
         }
+    }
+
+    @Override // t04
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.I;
+        e eVar = this.J;
+        switch (b) {
+            case 0:
+                if (z && (zaVar = ((e71) eVar).a) != null) {
+                    zaVar.E0(2);
+                    break;
+                }
+                break;
+            case 1:
+                if (z && (zaVar2 = ((e71) eVar).a) != null) {
+                    zaVar2.E0(3);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // t04
+    public final void b(Editable editable) {
+        c71 c71Var;
+        byte b = this.I;
+        e eVar = this.J;
+        switch (b) {
+            case 0:
+                e71 e71Var = (e71) eVar;
+                e71Var.n.c(e71Var.s.getText().toString(), e71Var.w.getText().toString());
+                e71Var.n0(true);
+                break;
+            case 1:
+                e71 e71Var2 = (e71) eVar;
+                e71Var2.n.c(e71Var2.s.getText().toString(), e71Var2.w.getText().toString());
+                e71Var2.n0(true);
+                break;
+            default:
+                lh1 lh1Var = (lh1) eVar;
+                y3b y3bVar = lh1Var.c;
+                if (y3bVar != null && (c71Var = lh1Var.a) != null) {
+                    y3bVar.a(!TextUtils.isEmpty(c71Var.getText()), true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c71(lh1 lh1Var, Context context, String str, z6c z6cVar) {
+        super(context, str, false, false, -1, z6cVar);
+        this.I = (byte) 2;
+        this.J = lh1Var;
     }
 }

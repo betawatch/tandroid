@@ -1,23 +1,17 @@
 // default package
 
-import android.view.ContentInfo;
-import android.view.View;
-import j$.util.Objects;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class k4d {
-    public static String[] a(View view) {
-        return view.getReceiveContentMimeTypes();
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class k4d {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public static z03 b(View view, z03 z03Var) {
-        ContentInfo e = z03Var.a.e();
-        Objects.requireNonNull(e);
-        ContentInfo performReceiveContent = view.performReceiveContent(e);
-        if (performReceiveContent == null) {
-            return null;
-        }
-        return performReceiveContent == e ? z03Var : new z03(new x03(performReceiveContent));
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(ss5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

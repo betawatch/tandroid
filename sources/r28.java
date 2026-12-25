@@ -1,17 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class r28 extends um9 {
-    public static final r28 c;
-
-    static {
-        r28 r28Var = new r28();
-        c = r28Var;
-        r28Var.setStackTrace(um9.b);
-    }
-
-    public static r28 a() {
-        return um9.a ? new r28() : c;
-    }
+public interface r28 {
+    void didReceivedNotification(int i, int i2, Object... objArr);
 }

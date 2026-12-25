@@ -1,23 +1,57 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c74 extends d94 {
-    public final /* synthetic */ p94 L;
+public final class c74 extends FrameLayout {
+    public final Paint a;
+    public final /* synthetic */ n94 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c74(p94 p94Var, Context context) {
-        super(p94Var, context, 0);
-        this.L = p94Var;
+    public c74(n94 n94Var, Context context) {
+        super(context);
+        this.b = n94Var;
+        this.a = new Paint();
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.L.B0.invalidate();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        n94 n94Var = this.b;
+        b74 b74Var = n94Var.F0;
+        float M = cn.M(50.0f) * n94Var.x1.o();
+        if (M > getMeasuredHeight()) {
+            return;
         }
+        canvas.save();
+        if (M != 0.0f) {
+            canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
+        }
+        int y = n94Var.y(d7c.tf);
+        Paint paint = this.a;
+        paint.setColor(y);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), b74Var.getExpandedOffset() + cn.M(36.0f), paint);
+        super.dispatchDraw(canvas);
+        if (b74Var.s != null) {
+            canvas.save();
+            float f = b74Var.g0 - b74Var.h0;
+            float f2 = b74Var.w;
+            if (f2 > 0.0f) {
+                f = ((b74Var.s.getX() - b74Var.getScrollX()) * b74Var.w) + ((1.0f - f2) * f);
+            }
+            canvas.translate(f, 0.0f);
+            b74Var.s.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.b.Y();
     }
 }

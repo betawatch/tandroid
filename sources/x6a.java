@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class x6a {
-    public final y6a a;
-    public final y6a b;
-    public final int c;
-    public final float d;
+import org.telegram.messenger.voip.NativeInstance;
 
-    public x6a(y6a y6aVar, y6a y6aVar2, int i, float f) {
-        this.a = y6aVar;
-        this.b = y6aVar2;
-        this.c = i;
-        this.d = f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class x6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ NativeInstance b;
+
+    public /* synthetic */ x6a(NativeInstance nativeInstance, byte b) {
+        this.a = b;
+        this.b = nativeInstance;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

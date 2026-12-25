@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class p6f implements y68 {
-    public static final p6f a = new p6f();
-
-    static {
-        xyb.w(xyb.p(xae.class, ide.i(xyb.p(xae.class, new s8e(1)), 2)));
-    }
-
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class p6f {
+    public static Exception a(h1 h1Var, String str, Exception exc) {
+        if (exc instanceof q63) {
+            return new q63(h1Var, str);
         }
-        throw null;
+        if (exc instanceof a55) {
+            return new a55(h1Var, str);
+        }
+        throw new s05();
     }
 }

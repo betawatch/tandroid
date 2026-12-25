@@ -1,53 +1,103 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v8d implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class v8d extends ss5 {
+    public final /* synthetic */ byte o1 = 1;
+    public final Object p1;
+    public final Object q1;
 
-    public /* synthetic */ v8d(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public v8d(Activity activity) {
+        super(activity, 3);
+        this.p1 = new vi9[2];
+        this.q1 = new int[2];
+        r(true);
+        this.O = Layout.Alignment.ALIGN_NORMAL;
+        this.d = 3200L;
+        this.a0 = true;
+        this.e = true;
+        o(8.0f, 6.0f, 10.0f, 6.0f);
+        this.y0 = 0.0f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i = 0;
+        while (i < 2) {
+            ((vi9[]) this.p1)[i] = new vi9(i == 0 ? R.raw.ticks_single : R.raw.ticks_double, cn.M(24.0f), cn.M(24.0f));
+            ((vi9[]) this.p1)[i].setCallback(this);
+            if (i > 0) {
+                spannableStringBuilder.append((CharSequence) "\n");
+            }
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) "x");
+            spannableStringBuilder.setSpan(new il2(((vi9[]) this.p1)[i]), length, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.append((CharSequence) uo6.M0(i == 0 ? 2131748940 : 2131748941, null));
+            i++;
+        }
+        v(spannableStringBuilder);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
+    @Override // ss5
+    public final void c(Canvas canvas, float f) {
+        switch (this.o1) {
             case 0:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                break;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                break;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                break;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                break;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                break;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                break;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                Paint paint = (Paint) this.p1;
+                d5d d5dVar = (d5d) this.q1;
+                paint.setShader(d5dVar.b().getShader());
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.J.getAlpha(), d5dVar.b().getAlpha()) * f), 31);
+                canvas.drawPath(this.I0, paint);
+                if (d5dVar.e) {
+                    paint.setShader(((Paint) d5dVar.d.a).getShader());
+                    canvas.drawPath(this.I0, paint);
+                }
+                canvas.restore();
                 break;
             default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                super.c(canvas, f);
                 break;
+        }
+    }
+
+    @Override // ss5, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.o1) {
+            case 0:
+                ((d5d) this.q1).d(getX(), getY());
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // ss5, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.o1) {
+            case 1:
+                vi9[] vi9VarArr = (vi9[]) this.p1;
+                return (vi9VarArr != null && (drawable == vi9VarArr[0] || drawable == vi9VarArr[1])) || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    public v8d(Activity activity, int i, d5d d5dVar, boolean z) {
+        super(activity, i);
+        Paint paint = new Paint(1);
+        this.p1 = paint;
+        this.q1 = d5dVar;
+        d5dVar.a(this);
+        paint.setPathEffect(new CornerPathEffect(this.w));
+        if (z) {
+            j(true);
         }
     }
 }

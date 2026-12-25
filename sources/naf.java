@@ -1,35 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class naf {
-    public static wi4 a(long j, int i, long j2, float f, float f2, float f3, float f4, vi4 vi4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 <= 0.0f || max >= min) {
-            return null;
-        }
-        float f6 = f2 - f;
-        if (min - max >= Math.min(f6, f5) / 2.0f) {
-            return new wi4(j, i, j2, max - f, min - f, f6, f5, vi4Var);
-        }
-        return null;
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class naf implements k68 {
+    public static final naf a = new naf();
+    public static final hj4 b = new hj4("appId", y50.o(u9e.i(tbe.class, new lae(1))));
+    public static final hj4 c = new hj4("appVersion", y50.o(u9e.i(tbe.class, new lae(2))));
+    public static final hj4 d = new hj4("firebaseProjectId", y50.o(u9e.i(tbe.class, new lae(3))));
+    public static final hj4 e = new hj4("mlSdkVersion", y50.o(u9e.i(tbe.class, new lae(4))));
+    public static final hj4 f = new hj4("tfliteSchemaVersion", y50.o(u9e.i(tbe.class, new lae(5))));
+    public static final hj4 g = new hj4("gcmSenderId", y50.o(u9e.i(tbe.class, new lae(6))));
+    public static final hj4 h = new hj4("apiKey", y50.o(u9e.i(tbe.class, new lae(7))));
+    public static final hj4 i = new hj4("languages", y50.o(u9e.i(tbe.class, new lae(8))));
+    public static final hj4 j = new hj4("mlSdkInstanceId", y50.o(u9e.i(tbe.class, new lae(9))));
+    public static final hj4 k = new hj4("isClearcutClient", y50.o(u9e.i(tbe.class, new lae(10))));
+    public static final hj4 l = new hj4("isStandaloneMlkit", y50.o(u9e.i(tbe.class, new lae(11))));
+    public static final hj4 m = new hj4("isJsonLogging", y50.o(u9e.i(tbe.class, new lae(12))));
+    public static final hj4 n = new hj4("buildLevel", y50.o(u9e.i(tbe.class, new lae(13))));
+    public static final hj4 o = new hj4("optionalModuleVersion", y50.o(u9e.i(tbe.class, new lae(14))));
 
-    public static String b(String str, boolean z) {
-        if (str == null) {
-            return null;
-        }
-        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
-        String lowerCase2 = str.toLowerCase();
-        if (str.startsWith("@") || lowerCase.equals("tg")) {
-            return "in_app";
-        }
-        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
-            return null;
-        }
-        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
+    @Override // la4
+    public final void a(Object obj, Object obj2) {
+        isf isfVar = (isf) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.a(b, isfVar.a);
+        l68Var.a(c, isfVar.b);
+        l68Var.a(d, null);
+        l68Var.a(e, isfVar.c);
+        l68Var.a(f, isfVar.d);
+        l68Var.a(g, null);
+        l68Var.a(h, null);
+        l68Var.a(i, isfVar.e);
+        l68Var.a(j, isfVar.f);
+        l68Var.a(k, isfVar.g);
+        l68Var.a(l, isfVar.h);
+        l68Var.a(m, isfVar.i);
+        l68Var.a(n, isfVar.j);
+        l68Var.a(o, isfVar.k);
     }
 }

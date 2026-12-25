@@ -1,72 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.PhotoViewer;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class il1 extends RadialProgressView {
-    public final /* synthetic */ byte R;
-    public final /* synthetic */ Object S;
+public final class il1 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jl1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ il1(l06 l06Var, Context context, byte b) {
-        super(context, null);
-        this.R = b;
-        this.S = l06Var;
+    public /* synthetic */ il1(jl1 jl1Var, byte b) {
+        this.a = b;
+        this.b = jl1Var;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.R) {
-            case 3:
-                super.invalidate();
-                yt8 yt8Var = ((PhotoViewer) this.S).i0;
-                if (yt8Var != null) {
-                    yt8Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
-    public final void setAlpha(float f) {
-        byte b = this.R;
-        Object obj = this.S;
-        switch (b) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        hl1 hl1Var;
+        switch (this.a) {
             case 0:
-                super.setAlpha(f);
-                ((ll1) obj).f.invalidate();
-                break;
-            case 1:
-                super.setAlpha(f);
-                ((jp5) obj).e.invalidate();
-                break;
-            case 2:
-                super.setAlpha(f);
-                ((qt6) obj).h.invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                yt8 yt8Var = ((PhotoViewer) obj).i0;
-                if (yt8Var != null) {
-                    yt8Var.invalidate();
+                jl1 jl1Var = this.b;
+                y3b y3bVar = jl1Var.a;
+                if (y3bVar != null && jl1Var.l0 == 0 && (hl1Var = jl1Var.c) != null) {
+                    y3bVar.a(hl1Var.a.length() > 0, true);
                     break;
                 }
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public il1(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper, h8c h8cVar) {
-        super(contextThemeWrapper, h8cVar);
-        this.R = (byte) 3;
-        this.S = photoViewer;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                jl1 jl1Var = this.b;
+                jl1Var.j0(jl1Var.x.getText().toString());
+                break;
+        }
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

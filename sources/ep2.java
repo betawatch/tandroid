@@ -1,204 +1,66 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.media.MediaFormat;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class ep2 extends EditTextBoldCursor {
-    public static final m5b h2;
-    public static final m5b i2;
-    public static final m5b j2;
-    public static final m5b k2;
-    public float Q1;
-    public float R1;
-    public float S1;
-    public float T1;
-    public g9b U1;
-    public g9b V1;
-    public g9b W1;
-    public g9b X1;
-    public boolean Y1;
-    public float Z1;
-    public float a2;
-    public boolean b2;
-    public Bitmap c2;
-    public Canvas d2;
-    public ValueAnimator e2;
-    public ValueAnimator f2;
-    public boolean g2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ep2 {
+    public static final ep2 b = new ep2(new HashMap());
+    public final Map a;
 
-    static {
-        m5b m5bVar = new m5b(new b02((byte) 20), new b02((byte) 21));
-        m5bVar.c = 100.0f;
-        h2 = m5bVar;
-        m5b m5bVar2 = new m5b(new b02((byte) 22), new b02((byte) 23));
-        m5bVar2.c = 100.0f;
-        i2 = m5bVar2;
-        m5b m5bVar3 = new m5b(new b02((byte) 24), new b02((byte) 25));
-        m5bVar3.c = 100.0f;
-        j2 = m5bVar3;
-        m5b m5bVar4 = new m5b(new b02((byte) 26), new b02((byte) 27));
-        m5bVar4.c = 100.0f;
-        k2 = m5bVar4;
+    public ep2(HashMap hashMap) {
+        this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public static void D(g9b g9bVar, float f) {
-        h9b h9bVar = g9bVar.m;
-        if (h9bVar == null || f != ((float) h9bVar.i)) {
-            g9bVar.d();
-            h9b h9bVar2 = new h9b(f);
-            h9bVar2.b(400.0f);
-            h9bVar2.a(1.0f);
-            h9bVar2.i = f;
-            g9bVar.m = h9bVar2;
-            g9bVar.h();
-        }
-    }
-
-    public final void B(float f) {
-        D(this.V1, f * 100.0f);
-    }
-
-    public final void C(float f) {
-        D(this.U1, f * 100.0f);
-    }
-
-    public final void E(float f) {
-        D(this.W1, f * 100.0f);
-        g9b g9bVar = this.X1;
-        g9bVar.d();
-        if (f == 0.0f) {
-            this.T1 = 1.0f;
-            return;
-        }
-        h9b k = ds1.k(1.0f, 500.0f, 0.75f);
-        k.i = 100.0d;
-        g9bVar.m = k;
-        g9bVar.b = 100.0f;
-        g9bVar.c = true;
-        g9bVar.a = 4000.0f;
-        g9bVar.h();
-    }
-
-    public final void F() {
-        if (getMeasuredHeight() == 0 || getMeasuredWidth() == 0 || getLayout() == null) {
-            return;
-        }
-        Bitmap bitmap = this.c2;
-        if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.c2.getWidth() != getMeasuredWidth()) {
-            Bitmap bitmap2 = this.c2;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            }
-            this.c2 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-            this.d2 = new Canvas(this.c2);
-        }
-        this.c2.eraseColor(0);
-        StaticLayout staticLayout = new StaticLayout(getTransformationMethod().getTransformation(getText(), this), getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(r4, 0, r4.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
-        this.d2.save();
-        this.d2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
-        staticLayout.draw(this.d2);
-        this.d2.restore();
-        this.a2 = 0.0f;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f2 = ofFloat;
-        ofFloat.addUpdateListener(new cv1(this, (byte) 15));
-        this.f2.setDuration(220L);
-        this.f2.start();
-    }
-
-    public float getErrorProgress() {
-        return this.R1;
-    }
-
-    public float getFocusedProgress() {
-        return this.Q1;
-    }
-
-    public float getSuccessProgress() {
-        return this.S1;
-    }
-
-    public float getSuccessScaleProgress() {
-        return this.T1;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, x04, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.U1.d();
-        this.V1.d();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        if (isFocused()) {
-            return;
-        }
-        m();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ClipDescription primaryClipDescription;
-        int i;
-        if (motionEvent.getAction() == 0) {
-            this.g2 = true;
-            motionEvent.getX();
-            motionEvent.getY();
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            ro2 ro2Var = getParent() instanceof ro2 ? (ro2) getParent() : null;
-            byte b = 0;
-            if (motionEvent.getAction() == 1 && this.g2) {
-                if (!isFocused() || ro2Var == null) {
-                    requestFocus();
-                } else {
-                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
-                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
-                        return false;
-                    }
-                    primaryClipDescription.hasMimeType("text/plain");
-                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
-                    try {
-                        i = Integer.parseInt((itemAt == null || itemAt.getText() == null) ? "" : itemAt.getText().toString());
-                    } catch (Exception unused) {
-                        i = -1;
-                    }
-                    if (i > 0) {
-                        startActionMode(new dp2(this, b));
+    public static oq9 a(MediaFormat mediaFormat, Set set) {
+        oq9 oq9Var = new oq9();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (mediaFormat.containsKey(str)) {
+                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
+                HashMap hashMap = oq9Var.a;
+                if (valueTypeForKey == 1) {
+                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
+                } else if (valueTypeForKey == 2) {
+                    hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
+                } else if (valueTypeForKey == 3) {
+                    hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
+                } else if (valueTypeForKey == 4) {
+                    hashMap.put(str, mediaFormat.getString(str));
+                } else if (valueTypeForKey == 5) {
+                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                    if (byteBuffer == null) {
+                        hashMap.put(str, null);
+                    } else {
+                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
+                        allocate.put(byteBuffer.duplicate());
+                        allocate.flip();
+                        hashMap.put(str, allocate);
                     }
                 }
-                setSelection(0);
-                if (this.Y1) {
-                    cn.I3(this);
-                }
             }
-            this.g2 = false;
         }
-        return this.g2;
+        return oq9Var;
     }
 
-    @Override // android.view.View
-    public final boolean requestFocus(int i, Rect rect) {
-        ((ViewGroup) getParent()).invalidate();
-        return super.requestFocus(i, rect);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ep2) {
+            return this.a.equals(((ep2) obj).a);
+        }
+        return false;
     }
 
-    public void setShowSoftInputOnFocusCompat(boolean z) {
-        this.Y1 = z;
-        setShowSoftInputOnFocus(z);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

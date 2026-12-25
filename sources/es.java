@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class es extends View.BaseSavedState {
-    public static final Parcelable.Creator<es> CREATOR = new g61((byte) 3);
+    public static final Parcelable.Creator<es> CREATOR = new e61((byte) 3);
     public boolean a;
 
     @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable

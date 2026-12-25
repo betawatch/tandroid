@@ -1,33 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p7c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r7c b;
-    public final /* synthetic */ q7c c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ p7c(r7c r7cVar, q7c q7cVar, byte b) {
-        this.a = b;
-        this.b = r7cVar;
-        this.c = q7cVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class p7c extends View {
+    public static final /* synthetic */ int c = 0;
+    public final Paint a;
+    public int[] b;
+
+    public p7c(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        q7c q7cVar = this.c;
-        r7c r7cVar = this.b;
-        switch (b) {
-            case 0:
-                r7cVar.a(q7cVar);
-                break;
-            case 1:
-                r7cVar.a(q7cVar);
-                break;
-            default:
-                r7cVar.a(q7cVar);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = cn.M(5.0f);
+        float M2 = cn.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
+            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle(sin, cos, M, paint);
+            d += 1.0471975511965976d;
         }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(uo6.M0(2131751938, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(cn.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(62.0f), TLObject.FLAG_30));
     }
 }

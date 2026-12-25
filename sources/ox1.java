@@ -1,47 +1,57 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ox1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ox1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ px1 b;
+    public final /* synthetic */ ux1 b;
 
-    public /* synthetic */ ox1(px1 px1Var, byte b) {
+    public /* synthetic */ ox1(ux1 ux1Var, byte b) {
         this.a = b;
-        this.b = px1Var;
+        this.b = ux1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        dx5 dx5Var;
+        dx5 dx5Var2;
         byte b = this.a;
-        px1 px1Var = this.b;
+        ux1 ux1Var = this.b;
         switch (b) {
             case 0:
-                px1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = px1Var.b.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
+                wx1 wx1Var = ux1Var.B;
+                ux1Var.e = new SparseIntArray();
+                if (ux1Var.a.isEmpty()) {
+                    ux1Var.n = true;
+                    ux1Var.n();
+                    ux1Var.o();
                 }
-                break;
-            case 1:
-                px1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view2 = px1Var.b.fragmentView;
-                if (view2 != null) {
-                    view2.invalidate();
-                    break;
-                }
+                qg7 qg7Var = (qg7) wx1Var.getThemedDrawable("drawableMsgOut");
+                ux1Var.o = qg7Var;
+                dx5Var = ((e) wx1Var).parentLayout;
+                qg7Var.J = dx5Var.getMessageDrawableOutStart();
+                qg7 qg7Var2 = (qg7) wx1Var.getThemedDrawable("drawableMsgOutMedia");
+                ux1Var.p = qg7Var2;
+                dx5Var2 = ((e) wx1Var).parentLayout;
+                qg7Var2.J = dx5Var2.getMessageDrawableOutMediaStart();
+                ux1Var.o.K = 0.0f;
+                ux1Var.p.K = 0.0f;
+                wx1Var.rd();
+                ux1Var.v(0.0f);
                 break;
             default:
-                px1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view3 = px1Var.b.fragmentView;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
+                ux1Var.o.J = null;
+                ux1Var.p.J = null;
+                ux1Var.e = null;
+                if (ux1Var.n) {
+                    ux1Var.n = false;
+                    ux1Var.a.clear();
+                    ux1Var.b.clear();
                 }
+                ux1Var.v(1.0f);
                 break;
         }
     }

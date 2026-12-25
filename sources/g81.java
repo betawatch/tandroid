@@ -1,42 +1,80 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class g81 extends ua8 implements Serializable {
-    public final m15 a;
-    public final ua8 b;
+public final class g81 extends mi0 {
+    public final f81 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public g81(m15 m15Var, ua8 ua8Var) {
-        this.a = m15Var;
-        this.b = ua8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g81(byte[] bArr) {
+        super(false);
+        f81 f81Var = new f81(bArr);
+        this.a = f81Var;
+        tjf.f(bArr.length > 0);
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        m15 m15Var = this.a;
-        return this.b.compare(m15Var.apply(obj), m15Var.apply(obj2));
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // kc3
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
         }
-        if (!(obj instanceof g81)) {
-            return false;
+        this.b = null;
+        this.c = null;
+    }
+
+    @Override // kc3
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // kc3
+    public final long open(qc3 qc3Var) {
+        transferInitializing(qc3Var);
+        Uri uri = qc3Var.a;
+        long j = qc3Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = qc3Var.e;
+        if (j2 > bArr.length) {
+            throw new nc3(2008);
         }
-        g81 g81Var = (g81) obj;
-        return this.a.equals(g81Var.a) && this.b.equals(g81Var.b);
+        int i = (int) j2;
+        this.d = i;
+        int length = bArr.length - i;
+        this.e = length;
+        if (j != -1) {
+            this.e = (int) Math.min(length, j);
+        }
+        this.f = true;
+        transferStarted(qc3Var);
+        return j != -1 ? j : this.e;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return this.b + ".onResultOf(" + this.a + ")";
+    @Override // cc3
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

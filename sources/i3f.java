@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class i3f implements y68 {
-    public static final i3f a = new i3f();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class i3f extends c4 {
+    public static final Parcelable.Creator<i3f> CREATOR = new xpe((byte) 29);
+    public final String a;
+    public final String b;
+    public final float c;
+    public final int d;
+
+    public i3f(float f, int i, String str, String str2) {
+        this.b = str2;
+        this.c = f;
+        this.a = str;
+        this.d = i;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.b);
+        nlf.q(parcel, 3, 4);
+        parcel.writeFloat(this.c);
+        nlf.l(parcel, 4, this.a);
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        nlf.s(parcel, r);
     }
 }

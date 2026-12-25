@@ -1,20 +1,17 @@
 // default package
 
-import java.nio.charset.Charset;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class qn1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = v28.d4;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class qn1 {
-    public static final Charset a;
-
-    static {
-        Charset forName = Charset.forName("UTF-8");
-        forName.getClass();
-        a = forName;
-        Charset.forName("UTF-16").getClass();
-        Charset.forName("UTF-16BE").getClass();
-        Charset.forName("UTF-16LE").getClass();
-        Charset.forName("US-ASCII").getClass();
-        Charset.forName("ISO-8859-1").getClass();
+    public qn1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

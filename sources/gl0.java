@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class gl0 {
     public final long a;
@@ -27,6 +27,6 @@ public final class gl0 {
             return j4;
         }
         long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return ayc.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+        return swc.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
     }
 }

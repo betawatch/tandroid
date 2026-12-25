@@ -1,42 +1,29 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cc7 {
-    public gc7 a;
+public final /* synthetic */ class cc7 implements kc7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kc7 b;
 
-    public cc7(String str, int i, int i2) {
-        if (str == null) {
-            uod.j("package shouldn't be null");
-            throw null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            wo6.j("packageName should be nonempty");
-            throw null;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            this.a = new gc7(str, i, i2);
-            return;
-        }
-        fc7 fc7Var = new fc7(str, i, i2);
-        qf5.b(i, i2, str);
-        this.a = fc7Var;
+    public /* synthetic */ cc7(kc7 kc7Var, byte b) {
+        this.a = b;
+        this.b = kc7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // kc7
+    public final Object j(ta7 ta7Var, s97 s97Var, int i) {
+        byte b = this.a;
+        kc7 kc7Var = this.b;
+        switch (b) {
+            case 0:
+                if (ta7Var != null) {
+                    throw new ClassCastException();
+                }
+                nc7.e(null, s97Var, i, kc7Var, new ri((Object) s97Var, i, (byte) 14));
+                throw null;
+            default:
+                return nc7.e(ta7Var, s97Var, i, kc7Var, new xg(ta7Var, s97Var, i, (byte) 9));
         }
-        if (obj instanceof cc7) {
-            return this.a.equals(((cc7) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements f38 {
+public class NotificationImageProvider extends ContentProvider implements r28 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
         return 0;
     }
 
-    @Override // f38
+    @Override // r28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.a2) {
+        if (i == v28.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < hwc.c(); i++) {
-            j38.f(i).a(this, j38.a2);
+        for (int i = 0; i < yuc.c(); i++) {
+            v28.f(i).a(this, v28.a2);
         }
         return true;
     }
@@ -104,8 +104,8 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
             }
             while (!file.exists()) {
                 if (System.currentTimeMillis() - longValue >= 3000) {
-                    if (g41.a) {
-                        tk4.l("Waiting for " + str3 + " to download timed out");
+                    if (e41.a) {
+                        rk4.l("Waiting for " + str3 + " to download timed out");
                     }
                     if (TextUtils.isEmpty(queryParameter2)) {
                         throw new FileNotFoundException("Download timed out");
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements f38 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < hwc.c(); i++) {
-            j38.f(i).n(this, j38.a2);
+        for (int i = 0; i < yuc.c(); i++) {
+            v28.f(i).n(this, v28.a2);
         }
     }
 

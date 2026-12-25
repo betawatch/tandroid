@@ -1,47 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class eif {
-    public static ax8 a(ax8 ax8Var, ax8 ax8Var2) {
-        if (ax8Var != null) {
-            ht4 ht4Var = ax8Var.a;
-            if (ax8Var2 != null) {
-                zw8 zw8Var = new zw8();
-                for (int i = 0; i < ht4Var.a.size(); i++) {
-                    if (ax8Var2.a(ht4Var.a(i))) {
-                        zw8Var.a.b(ht4Var.a(i));
-                    }
-                }
-                return zw8Var.b();
-            }
-        }
-        return ax8.b;
-    }
+    public static final oif a = new oif();
+    public static final cjf b = new cjf();
 
-    public static void b(ex8 ex8Var, ia7 ia7Var) {
-        int i = ia7Var.b;
-        long j = ia7Var.c;
-        b16 b16Var = ia7Var.a;
-        if (i == -1) {
-            if (ex8Var.m0(20)) {
-                ex8Var.N0(b16Var);
+    public abstract void a(sef sefVar, sef sefVar2, long j);
+
+    public void b(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) nrf.l(obj, j);
+        if (list instanceof jif) {
+            unmodifiableList = ((jif) list).zze();
+        } else {
+            if (oif.c.isAssignableFrom(list.getClass())) {
                 return;
-            } else {
-                if (b16Var.isEmpty()) {
+            }
+            if ((list instanceof dnf) && (list instanceof pgf)) {
+                pgf pgfVar = (pgf) list;
+                if (pgfVar.zza()) {
+                    pgfVar.zzb();
                     return;
                 }
-                ex8Var.D0((s67) b16Var.get(0));
                 return;
             }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        if (ex8Var.m0(20)) {
-            ex8Var.T(b16Var, ia7Var.b, j);
-        } else {
-            if (b16Var.isEmpty()) {
-                return;
-            }
-            ex8Var.r((s67) b16Var.get(0), j);
-        }
+        nrf.d(j, obj, unmodifiableList);
     }
 }

@@ -1,37 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xqf implements ne9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mqc b;
+import org.xmlpull.v1.XmlPullParser;
 
-    public /* synthetic */ xqf(mqc mqcVar, byte b) {
-        this.a = b;
-        this.b = mqcVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class xqf {
+    public static String a(XmlPullParser xmlPullParser, String str) {
+        int attributeCount = xmlPullParser.getAttributeCount();
+        for (int i = 0; i < attributeCount; i++) {
+            if (xmlPullParser.getAttributeName(i).equals(str)) {
+                return xmlPullParser.getAttributeValue(i);
+            }
+        }
+        return null;
     }
 
-    @Override // ne9
-    public final Object get() {
-        byte b = this.a;
-        mqc mqcVar = this.b;
-        switch (b) {
-            case 0:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("json"), cyf.y);
-            case 1:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("proto"), vrf.y);
-            case 2:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("json"), ho2.H);
-            case 3:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("proto"), q6g.H);
-            case 4:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("json"), sye.y);
-            case 5:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("proto"), nu7.y);
-            case 6:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("json"), wuf.I);
-            default:
-                return mqcVar.a("FIREBASE_ML_SDK", new ra4("proto"), vrf.I);
-        }
+    public static boolean b(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 3 && xmlPullParser.getName().equals(str);
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        return xmlPullParser.getEventType() == 2 && xmlPullParser.getName().equals(str);
     }
 }

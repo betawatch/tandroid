@@ -1,48 +1,50 @@
 // default package
 
 import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class nm2 {
-    public final vof a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class nm2 extends c4 {
+    public static final Parcelable.Creator<nm2> CREATOR = new q7e((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
-    public nm2(vof vofVar) {
-        zkf.h(vofVar);
-        this.a = vofVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof nm2)) {
-            return false;
-        }
-        try {
-            vof vofVar = this.a;
-            vof vofVar2 = ((nm2) obj).a;
-            cff cffVar = (cff) vofVar;
-            Parcel R = cffVar.R();
-            j9e.c(R, vofVar2);
-            Parcel Q = cffVar.Q(R, 17);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            uod.k(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            cff cffVar = (cff) this.a;
-            Parcel Q = cffVar.Q(cffVar.R(), 18);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            uod.k(e);
-            return 0;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 2, this.a, i);
+        double d = this.b;
+        nlf.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        nlf.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        nlf.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        nlf.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        nlf.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        nlf.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        nlf.p(parcel, 10, this.r);
+        nlf.s(parcel, r);
     }
 }

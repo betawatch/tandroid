@@ -1,23 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class dob extends mmb {
-    public final /* synthetic */ eob S;
+public final class dob implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ tc6 b;
+    public final /* synthetic */ uob c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dob(eob eobVar, Context context, h8c h8cVar) {
-        super(h8cVar, context, false);
-        this.S = eobVar;
+    public dob(uob uobVar, long j, tc6 tc6Var) {
+        this.c = uobVar;
+        this.a = j;
+        this.b = tc6Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        iob iobVar = this.S.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(iobVar.H1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(iobVar.H1, TLObject.FLAG_30));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        cn.g3(new th9(this, tLObject, this.a, this.b, (byte) 11));
     }
 }

@@ -1,60 +1,109 @@
 // default package
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class t77 extends MediaRouter2$RouteCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v77 b;
+public final class t77 implements IBinder.DeathRecipient {
+    public final u17 a = new u17(this);
+    public dg3 b;
+    public v17 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ er e;
 
-    public /* synthetic */ t77(v77 v77Var, byte b) {
-        this.a = b;
-        this.b = v77Var;
+    public t77(er erVar, byte b) {
+        this.d = b;
+        this.e = erVar;
     }
 
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        er erVar = this.e;
+        switch (b) {
             case 0:
-                this.b.q();
+                w77 w77Var = (w77) erVar;
+                w77Var.p0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                w77Var.r();
+                w77Var.q(false);
                 break;
             default:
-                super.onRoutesAdded(list);
+                r87 r87Var = (r87) erVar;
+                r87Var.f0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                r87Var.f();
+                r87Var.k();
                 break;
         }
     }
 
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
             case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesChanged(list);
+                w77 w77Var = (w77) this.e;
+                w77Var.o0 = playbackStateCompat;
+                w77Var.q(false);
                 break;
         }
     }
 
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        er erVar = this.e;
+        switch (b) {
             case 0:
-                this.b.q();
+                w77 w77Var = (w77) erVar;
+                yi4 yi4Var = w77Var.m0;
+                if (yi4Var != null) {
+                    yi4Var.G(w77Var.n0);
+                    w77Var.m0 = null;
+                    break;
+                }
                 break;
             default:
-                super.onRoutesRemoved(list);
+                r87 r87Var = (r87) erVar;
+                yi4 yi4Var2 = r87Var.d0;
+                if (yi4Var2 != null) {
+                    yi4Var2.G(r87Var.e0);
+                    r87Var.d0 = null;
+                    break;
+                }
                 break;
         }
     }
 
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesUpdated(list);
-                break;
+    public final void e(int i, Object obj, Bundle bundle) {
+        dg3 dg3Var = this.b;
+        if (dg3Var != null) {
+            Message obtainMessage = dg3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
         }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            dg3 dg3Var = new dg3(this, handler.getLooper());
+            this.b = dg3Var;
+            dg3Var.b = true;
+        } else {
+            dg3 dg3Var2 = this.b;
+            if (dg3Var2 != null) {
+                dg3Var2.b = false;
+                dg3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
+            }
+        }
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

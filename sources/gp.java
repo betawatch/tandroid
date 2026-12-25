@@ -5,7 +5,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class gp {
     public final yn a;
@@ -36,9 +36,9 @@ public final class gp {
         jp jpVar = this.i;
         int i = jpVar.C;
         TextPaint textPaint = jpVar.a;
-        int max = Math.max(0, Math.min(j38.d4, (int) (i * f)));
+        int max = Math.max(0, Math.min(v28.d4, (int) (i * f)));
         if (max != 0) {
-            textPaint.setAlpha(j38.d4);
+            textPaint.setAlpha(v28.d4);
             if (jpVar.V) {
                 textPaint.setShadowLayer(jpVar.W, 0.0f, jpVar.X, jpVar.Y);
             }

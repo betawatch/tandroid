@@ -1,269 +1,146 @@
 // default package
 
-import android.content.Context;
+import android.app.DownloadManager;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Environment;
+import android.text.TextUtils;
 import android.util.Pair;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class js0 extends r41 {
-    public final h8c a;
-    public final hs0 b;
-    public final is0 c;
-    public final TextView d;
-    public final TextView e;
-    public ks0 f;
-    public int h;
+public final class js0 {
+    public Long a;
+    public final String b;
+    public final String c;
+    public File d;
+    public final String e;
+    public long f;
+    public long g;
+    public boolean h;
+    public boolean i;
+    public long j;
+    public boolean k;
+    public boolean l;
+    public final Runnable m = new h00(this, 24);
+    public final /* synthetic */ ks0 n;
 
-    public js0(Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.h = 0;
-        this.a = h8cVar;
-        hs0 hs0Var = new hs0(cn.M(10.0f));
-        hs0Var.a.setColor(l8c.u0(l8c.oj, h8cVar));
-        this.b = hs0Var;
-        setBackground(hs0Var);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        is0 is0Var = new is0(context, imageView);
-        this.c = is0Var;
-        imageView.setImageDrawable(is0Var);
-        addView(imageView, mgf.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, mgf.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        int i = l8c.qj;
-        n9c.X(textView, i, h8cVar);
-        textView.setTypeface(cn.o());
-        TextView l = dg9.l(linearLayout, textView, mgf.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.e = l;
-        l.setTextSize(1, 13.0f);
-        n9c.X(l, i, h8cVar);
-        linearLayout.addView(l, mgf.t(-1, -2, 55, 0, 0, 0, 0));
+    public js0(ks0 ks0Var, String str, String str2) {
+        this.n = ks0Var;
+        this.b = str;
+        this.c = str2;
+        TLRPC.User b2 = cq7.w1(ks0Var.b).b2(Long.valueOf(ks0Var.c));
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
+        request.setTitle(lvc.r(b2));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : jz6.n("Downloading ", str2, "..."));
+        request.setNotificationVisibility(0);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
+        this.a = Long.valueOf(ks0Var.d.enqueue(request));
     }
 
-    private void setButton(int i) {
-        if (this.h != i) {
-            this.h = i;
-            if (i == 0) {
-                setButton((q41) null);
-                return;
-            }
-            h8c h8cVar = this.a;
-            final byte b = 1;
-            if (i == 1) {
-                u51 u51Var = new u51(h8cVar, getContext(), true);
-                u51Var.e(xo6.M0(2131753029, null));
-                final byte b2 = 0;
-                u51Var.b = new Runnable(this) { // from class: gs0
-                    public final /* synthetic */ js0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        File file;
-                        byte b3 = b2;
-                        js0 js0Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                w51 bulletin = js0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                ks0 ks0Var = js0Var.f;
-                                if (ks0Var != null) {
-                                    ks0Var.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                w51 bulletin2 = js0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                ks0 ks0Var2 = js0Var.f;
-                                if (ks0Var2 != null && (file = ks0Var2.d) != null && file.exists()) {
-                                    File file2 = ks0Var2.d;
-                                    cn.w2(file2, file2.getName(), null, LaunchActivity.O1, null, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    u51Var.d = getBulletin();
-                }
-                setButton(u51Var);
-                return;
-            }
-            if (i == 2) {
-                u51 u51Var2 = new u51(h8cVar, getContext(), true);
-                u51Var2.e(xo6.M0(2131753028, null));
-                u51Var2.b = new Runnable(this) { // from class: gs0
-                    public final /* synthetic */ js0 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        File file;
-                        byte b3 = b;
-                        js0 js0Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                w51 bulletin = js0Var.getBulletin();
-                                if (bulletin != null) {
-                                    bulletin.j = 2750;
-                                    bulletin.i(true);
-                                }
-                                ks0 ks0Var = js0Var.f;
-                                if (ks0Var != null) {
-                                    ks0Var.a();
-                                    break;
-                                }
-                                break;
-                            default:
-                                w51 bulletin2 = js0Var.getBulletin();
-                                if (bulletin2 != null) {
-                                    bulletin2.b();
-                                }
-                                ks0 ks0Var2 = js0Var.f;
-                                if (ks0Var2 != null && (file = ks0Var2.d) != null && file.exists()) {
-                                    File file2 = ks0Var2.d;
-                                    cn.w2(file2, file2.getName(), null, LaunchActivity.O1, null, true);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                };
-                if (getBulletin() != null) {
-                    u51Var2.d = getBulletin();
-                }
-                setButton(u51Var2);
-            }
+    public final void a() {
+        ks0 ks0Var = this.n;
+        ks0Var.getClass();
+        this.i = true;
+        Long l = this.a;
+        if (l != null) {
+            ks0Var.d.remove(l.longValue());
+            this.a = null;
         }
+        ks0Var.e.remove(this);
+        ks0Var.e();
     }
 
-    public final boolean g(ks0 ks0Var) {
-        ks0 ks0Var2 = this.f;
-        is0 is0Var = this.c;
-        if (ks0Var2 != ks0Var) {
-            io ioVar = is0Var.k;
-            is0Var.h = false;
-            ioVar.getClass();
-            ioVar.f(true, 0.0f);
-            vj9 vj9Var = is0Var.l;
-            if (vj9Var != null) {
-                vj9Var.y(true);
-                is0Var.l = null;
-            }
-            io ioVar2 = is0Var.i;
-            is0Var.f = false;
-            ioVar2.getClass();
-            ioVar2.f(true, 0.0f);
+    public final Pair b() {
+        if (this.h) {
+            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
         }
-        this.f = ks0Var;
-        this.d.setText(ks0Var.c);
-        boolean c = ks0Var.c();
-        TextView textView = this.e;
-        if (c) {
-            Pair b = ks0Var.b();
-            is0Var.getClass();
-            boolean z = ((Long) b.second).longValue() > 0;
-            is0Var.f = z;
-            if (z) {
-                is0Var.g = Utilities.i(((Long) b.first).longValue() / ((Long) b.second).longValue(), 1.0f, 0.0f);
-            }
-            is0Var.invalidateSelf();
-            if (((Long) b.first).longValue() <= 0) {
-                textView.setText(xo6.M0(2131753026, null));
-            } else {
-                long longValue = ((Long) b.second).longValue();
-                Object obj = b.first;
-                if (longValue <= 0) {
-                    textView.setText(cn.j0(((Long) obj).longValue(), false, false));
-                } else {
-                    textView.setText(cn.j0(((Long) obj).longValue(), false, false) + " / " + cn.j0(((Long) b.second).longValue(), false, false));
-                }
-            }
-            setButton(1);
-            return false;
+        if (this.a == null || this.i) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
         }
-        if (ks0Var.i) {
-            w51 bulletin = getBulletin();
-            if (bulletin != null) {
-                bulletin.b();
-            }
-            return true;
+        if (System.currentTimeMillis() - this.j < 150) {
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
         }
-        if (ks0Var.h) {
-            textView.setText(xo6.M0(2131753027, null));
-            setButton(2);
-            if (!is0Var.h) {
-                is0Var.h = true;
-                vj9 vj9Var2 = new vj9(R.raw.contact_check, cn.M(40.0f), cn.M(40.0f));
-                is0Var.l = vj9Var2;
-                vj9Var2.N(is0Var.a);
-                is0Var.l.F(true);
-                is0Var.l.start();
-                is0Var.g = 1.0f;
-            }
-            w51 bulletin2 = getBulletin();
-            if (bulletin2 != null) {
-                bulletin2.i(false);
-                bulletin2.j = 5000;
-                bulletin2.i(true);
-            }
-        }
-        return false;
+        d();
+        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
     }
 
-    @Override // r41, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(68.0f), TLObject.FLAG_30));
+    public final boolean c() {
+        return (this.h || this.a == null) ? false : true;
     }
 
-    public void setArrow(int i) {
-        hs0 hs0Var = this.b;
-        hs0Var.getClass();
-        boolean z = i >= 0;
-        hs0Var.e = z;
-        if (z) {
-            hs0Var.f = i;
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00a7, code lost:
+    
+        if (0 == 0) goto L29;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        ks0 ks0Var = this.n;
+        if (this.h || this.i) {
+            return;
         }
-        hs0Var.invalidateSelf();
-    }
-
-    @Override // a51, e8c
-    public final void updateColors() {
-        super.updateColors();
-        hs0 hs0Var = this.b;
-        if (hs0Var != null) {
+        Runnable runnable = this.m;
+        cn.r(runnable);
+        this.j = System.currentTimeMillis();
+        DownloadManager.Query query = new DownloadManager.Query();
+        query.setFilterById(this.a.longValue());
+        Cursor cursor = null;
+        try {
             try {
-                hs0Var.a.setColor(l8c.u0(l8c.oj, this.a));
-                hs0Var.invalidateSelf();
+                cursor = ks0Var.d.query(query);
+                if (cursor.moveToFirst()) {
+                    int i = cursor.getInt(cursor.getColumnIndex("status"));
+                    if (i == 8) {
+                        File file = new File(Uri.parse(cursor.getString(cursor.getColumnIndex("local_uri"))).getPath());
+                        this.d = file;
+                        this.h = true;
+                        long length = file.length();
+                        this.g = length;
+                        if (length <= 0) {
+                            a();
+                        }
+                        ks0Var.f();
+                    } else if (i == 16) {
+                        a();
+                        cursor.close();
+                        return;
+                    } else {
+                        this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
+                        this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
+                        cn.h3(runnable, 160L);
+                    }
+                } else if (!this.h) {
+                    a();
+                }
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
+            cursor.close();
+            ks0Var.e();
+        } catch (Throwable th) {
+            if (0 != 0) {
+                cursor.close();
+            }
+            throw th;
         }
+    }
+
+    public js0(ks0 ks0Var, JSONObject jSONObject) {
+        this.n = ks0Var;
+        this.b = jSONObject.optString("url");
+        this.c = jSONObject.optString("file_name");
+        this.g = jSONObject.optLong("size");
+        this.h = jSONObject.optBoolean("done");
+        this.e = jSONObject.optString("mime");
+        String optString = jSONObject.optString("path");
+        if (TextUtils.isEmpty(optString)) {
+            return;
+        }
+        this.d = new File(optString);
     }
 }

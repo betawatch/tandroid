@@ -2,43 +2,42 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class wzb implements vzb, Serializable {
-    public final transient Object a = new Object();
-    public final vzb b;
-    public volatile transient boolean c;
-    public transient Object d;
+public final class wzb implements jf6, Serializable {
+    public y05 a;
+    public volatile Object b;
+    public final Object c;
 
-    public wzb(vzb vzbVar) {
-        this.b = vzbVar;
+    public wzb(y05 y05Var) {
+        y05Var.getClass();
+        this.a = y05Var;
+        this.b = jxe.c;
+        this.c = this;
     }
 
-    @Override // vzb
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
+    @Override // jf6
+    public final Object getValue() {
+        Object obj;
+        Object obj2 = this.b;
+        jxe jxeVar = jxe.c;
+        if (obj2 != jxeVar) {
+            return obj2;
+        }
+        synchronized (this.c) {
+            obj = this.b;
+            if (obj == jxeVar) {
+                y05 y05Var = this.a;
+                y05Var.getClass();
+                obj = y05Var.invoke();
+                this.b = obj;
+                this.a = null;
             }
         }
-        return this.d;
+        return obj;
     }
 
     public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+        return this.b != jxe.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

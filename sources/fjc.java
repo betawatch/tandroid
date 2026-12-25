@@ -1,49 +1,118 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fjc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qjc b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class fjc extends g76 {
+    public boolean e;
+    public final /* synthetic */ gjc f;
 
-    public /* synthetic */ fjc(qjc qjcVar, byte b) {
-        this.a = b;
-        this.b = qjcVar;
+    public fjc(gjc gjcVar) {
+        this.f = gjcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qjc qjcVar = this.b;
-        switch (b) {
-            case 0:
-                j38 f = j38.f(qjcVar.currentAccount);
-                int i = pq7.A5;
-                f.k(2, 512);
-                break;
-            default:
-                qjcVar.a.b();
-                qjcVar.b.b();
-                qjcVar.d.clear();
-                SharedPreferences.Editor edit = qjcVar.getUserConfig().j().edit();
-                for (String str : qjcVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
+    @Override // g76
+    public final void a(RecyclerView recyclerView, vo9 vo9Var) {
+        super.a(recyclerView, vo9Var);
+        vo9Var.a.setPressed(false);
+    }
+
+    @Override // g76
+    public final int f(RecyclerView recyclerView, vo9 vo9Var) {
+        gjc gjcVar = this.f;
+        ArrayList arrayList = gjcVar.b;
+        int m = g76.m(0, 0);
+        int b = vo9Var.b();
+        if (b >= 0 && b < arrayList.size() && ((zic) arrayList.get(b)).c != null && fh2.y(15, gjcVar.e())) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((zic) arrayList.get(b)).c;
+            if (gjcVar.e0.isEmpty()) {
+                View view = vo9Var.a;
+                if ((view instanceof djc) && tL_forumTopic.id == 1) {
+                    this.e = true;
+                    ((djc) view).setSliding(true);
+                    return g76.m(0, 4);
                 }
-                edit.apply();
-                break;
+            }
+            if (tL_forumTopic.pinned) {
+                return g76.m(3, 0);
+            }
+        }
+        return m;
+    }
+
+    @Override // g76
+    public final boolean l() {
+        return !this.f.e0.isEmpty();
+    }
+
+    @Override // g76
+    public final boolean o(RecyclerView recyclerView, vo9 vo9Var, vo9 vo9Var2) {
+        int b;
+        gjc gjcVar = this.f;
+        ArrayList arrayList = gjcVar.b;
+        if (vo9Var.f != vo9Var2.f || (b = vo9Var2.b()) < 0 || b >= arrayList.size() || ((zic) arrayList.get(b)).c == null || !((zic) arrayList.get(b)).c.pinned) {
+            return false;
+        }
+        yic yicVar = gjcVar.r;
+        int b2 = vo9Var.b();
+        int b3 = vo9Var2.b();
+        gjc gjcVar2 = yicVar.d;
+        ArrayList arrayList2 = gjcVar2.b;
+        arrayList2.add(b3, (zic) arrayList2.remove(b2));
+        eo9 itemAnimator = gjcVar2.R.getItemAnimator();
+        vic vicVar = gjcVar2.M0;
+        if (itemAnimator != vicVar) {
+            gjcVar2.R.setItemAnimator(vicVar);
+        }
+        yicVar.j(b2, b3);
+        return true;
+    }
+
+    @Override // g76
+    public final void q(vo9 vo9Var, int i) {
+        gjc gjcVar = this.f;
+        if (i != 0) {
+            gjcVar.R.P0(false);
+            vo9Var.a.setPressed(true);
+            return;
+        }
+        ArrayList arrayList = gjcVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            TLRPC.TL_forumTopic tL_forumTopic = ((zic) arrayList.get(i2)).c;
+            if (tL_forumTopic != null && tL_forumTopic.pinned) {
+                arrayList2.add(Integer.valueOf(tL_forumTopic.id));
+            }
+        }
+        gjcVar.getMessagesController().m4.x(arrayList2, gjcVar.a);
+    }
+
+    @Override // g76
+    public final void r(vo9 vo9Var) {
+        if (vo9Var != null) {
+            djc djcVar = (djc) vo9Var.a;
+            TLRPC.TL_forumTopic tL_forumTopic = djcVar.Q;
+            gjc gjcVar = this.f;
+            if (tL_forumTopic != null) {
+                gic gicVar = gjcVar.getMessagesController().m4;
+                long j = gjcVar.a;
+                TLRPC.TL_forumTopic tL_forumTopic2 = djcVar.Q;
+                gicVar.B(tL_forumTopic2.id, j, tL_forumTopic2.hidden);
+            }
+            gjcVar.g1 = djcVar;
+            tic ticVar = gjcVar.R;
+            boolean z = !djcVar.Q.hidden;
+            int i = ejc.r3;
+            ticVar.K1(z, djcVar);
+            gjcVar.h1(true, true);
+            TLRPC.TL_forumTopic tL_forumTopic3 = djcVar.f5;
+            if (tL_forumTopic3 != null) {
+                djcVar.setTopicIcon(tL_forumTopic3);
+            }
         }
     }
 }

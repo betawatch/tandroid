@@ -11,7 +11,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class ed extends FrameLayout {
     public final TextView a;
@@ -21,8 +21,8 @@ public final class ed extends FrameLayout {
     public ed(fd fdVar, Context context) {
         super(context);
         setMinimumHeight(cn.M(55.0f));
-        int i = xo6.a0 ? 5 : 3;
-        int u0 = l8c.u0(l8c.y8, fdVar.d);
+        int i = uo6.a0 ? 5 : 3;
+        int u0 = d7c.u0(d7c.y8, fdVar.d);
         TextView textView = new TextView(context);
         this.a = textView;
         textView.setTextSize(1, 16.0f);
@@ -32,26 +32,26 @@ public final class ed extends FrameLayout {
         textView.setEllipsize(truncateAt);
         textView.setGravity(i);
         int i2 = i | 48;
-        addView(textView, mgf.d(-1, -2.0f, i2, 16.0f, 7.0f, 16.0f, 0.0f));
+        addView(textView, eff.d(-1, -2.0f, i2, 16.0f, 7.0f, 16.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(l8c.q1(0.5f, u0));
+        textView2.setTextColor(d7c.q1(0.5f, u0));
         textView2.setMaxLines(3);
         textView2.setEllipsize(truncateAt);
         textView2.setGravity(i);
-        addView(textView2, mgf.d(-1, -2.0f, i2, 16.0f, 30.0f, 16.0f, 9.0f));
+        addView(textView2, eff.d(-1, -2.0f, i2, 16.0f, 30.0f, 16.0f, 9.0f));
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setImageResource(R.drawable.msg_text_check);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-        addView(imageView, mgf.d(24, 24.0f, (xo6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(imageView, eff.d(24, 24.0f, (uo6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
     public static void b(TextView textView, int i) {
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) textView.getLayoutParams();
-        boolean z = xo6.a0;
+        boolean z = uo6.a0;
         if ((z ? marginLayoutParams.leftMargin : marginLayoutParams.rightMargin) == i) {
             return;
         }

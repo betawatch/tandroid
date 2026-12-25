@@ -1,81 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class k16 extends n16 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ l16 e;
+public final class k16 extends c4 {
+    public static final Parcelable.Creator<k16> CREATOR = new e61((byte) 22);
+    public final Bundle a;
 
-    public /* synthetic */ k16(l16 l16Var, byte b) {
-        this.d = b;
-        this.e = l16Var;
+    public k16(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
-    @Override // w06, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        l16 l16Var = this.e;
-        switch (b) {
-            case 0:
-                if (obj instanceof u68) {
-                    u68 u68Var = (u68) obj;
-                    if (u68Var.a() > 0) {
-                        if (((fr9) l16Var).e.b(u68Var.a) == u68Var.a()) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return ((fr9) l16Var).contains(obj);
-        }
-    }
-
-    @Override // w06
-    public final int g(int i, Object[] objArr) {
-        return c().g(i, objArr);
-    }
-
-    @Override // n16, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
-    }
-
-    @Override // w06
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final fvc iterator() {
-        return c().listIterator(0);
-    }
-
-    @Override // n16
-    public final b16 r() {
-        return new b26(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.d;
-        l16 l16Var = this.e;
-        switch (b) {
-            case 0:
-                return l16Var.o().size();
-            default:
-                return ((fr9) l16Var).e.c;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = nlf.r(parcel, 20293);
+        nlf.b(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

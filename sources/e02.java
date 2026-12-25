@@ -1,99 +1,103 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.messenger.beta.R;
+import android.animation.AnimatorSet;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class e02 extends g22 {
-    public final /* synthetic */ byte C0 = 0;
-    public final /* synthetic */ ChatActivityEnterView D0;
+public final class e02 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e02(ChatActivityEnterView chatActivityEnterView, Context context, h8c h8cVar) {
-        super(R.drawable.input_done, h8cVar, context, true);
-        this.D0 = chatActivityEnterView;
+    public /* synthetic */ e02(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
-    @Override // g22
-    public final boolean b() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.d();
-            default:
-                return super.b();
-        }
-    }
-
-    @Override // g22
-    public final boolean c() {
-        byte b = this.C0;
-        ChatActivityEnterView chatActivityEnterView = this.D0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        long j2;
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                return !chatActivityEnterView.d() && chatActivityEnterView.K0 == Integer.MAX_VALUE;
-            default:
-                return !chatActivityEnterView.i4;
-        }
-    }
-
-    @Override // g22, android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.C0) {
-            case 0:
-                if (!this.D0.G7) {
-                    super.draw(canvas);
-                    break;
+                e02 e02Var = chatActivityEnterView.j4;
+                if ((chatActivityEnterView.N0() && chatActivityEnterView.C()) || e.hasSheets(chatActivityEnterView.H3) || chatActivityEnterView.Q2 || chatActivityEnterView.I0 == null || !chatActivityEnterView.c4 || chatActivityEnterView.r3 || cn.D || cn.E) {
+                    return;
                 }
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // g22
-    public final boolean f() {
-        switch (this.C0) {
-            case 0:
-                fk7 fk7Var = this.D0.P0;
-                if ((fk7Var == null || fk7Var.x0) && this.w <= 0) {
+                y12 y12Var = chatActivityEnterView.R3;
+                if (y12Var != null) {
+                    y12Var.I0();
                 }
-                break;
-        }
-        return true;
-    }
-
-    @Override // g22
-    public final boolean j() {
-        switch (this.C0) {
-            case 0:
-                return this.D0.l6;
+                chatActivityEnterView.I0.requestFocus();
+                cn.I3(chatActivityEnterView.I0);
+                cn.r(e02Var);
+                cn.h3(e02Var, 100L);
+                return;
+            case 1:
+                ju3 ju3Var = chatActivityEnterView.B6;
+                if (ju3Var == null || !ju3Var.d) {
+                    j = 0;
+                } else {
+                    long j3 = ju3Var.e;
+                    if (j3 == 0) {
+                        j2 = 0;
+                    } else {
+                        j2 = j3 + ju3Var.a + (ju3Var.C ? 180L : 0L);
+                    }
+                    j = j2 - SystemClock.uptimeMillis();
+                }
+                if (j > 0) {
+                    cn.h3(this, j + 16);
+                    return;
+                }
+                chatActivityEnterView.F6 = null;
+                chatActivityEnterView.D6 = false;
+                chatActivityEnterView.E6 = true;
+                chatActivityEnterView.G6 = SystemClock.uptimeMillis();
+                ju3 ju3Var2 = chatActivityEnterView.B6;
+                if (ju3Var2 != null) {
+                    ju3Var2.c();
+                }
+                try {
+                    chatActivityEnterView.K1();
+                    return;
+                } finally {
+                    chatActivityEnterView.E6 = false;
+                    cn.h3(new gz1(chatActivityEnterView, (byte) 28), 450L);
+                }
+            case 2:
+                c02 c02Var = chatActivityEnterView.N0;
+                if (chatActivityEnterView.Q2 || chatActivityEnterView.x3 || chatActivityEnterView.I0 == null || c02Var == null) {
+                    return;
+                }
+                st3 st3Var = chatActivityEnterView.m1;
+                if (st3Var == null || !st3Var.s()) {
+                    if (chatActivityEnterView.I0.length() == 0) {
+                        return;
+                    }
+                    if (c02Var.getVisibility() == 0 && c02Var.getAlpha() >= 0.99f && chatActivityEnterView.s2.getVisibility() == 0 && chatActivityEnterView.j3 == null) {
+                        chatActivityEnterView.q1(c02Var);
+                        return;
+                    }
+                }
+                int i = chatActivityEnterView.Y6 + 1;
+                chatActivityEnterView.Y6 = i;
+                if (i < 40) {
+                    cn.h3(this, 50L);
+                    return;
+                }
+                return;
             default:
-                return super.j();
+                AnimatorSet animatorSet = chatActivityEnterView.Z0;
+                if (animatorSet == null || animatorSet.isRunning()) {
+                    return;
+                }
+                chatActivityEnterView.Z0.start();
+                return;
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.C0) {
-            case 0:
-                super.setAlpha(f);
-                float f2 = ChatActivityEnterView.s9;
-                this.D0.y2();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e02(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, h8c h8cVar) {
-        super(i, h8cVar, activity, true);
-        this.D0 = chatActivityEnterView;
     }
 }

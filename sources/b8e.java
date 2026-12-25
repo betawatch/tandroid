@@ -1,19 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class b8e implements y68 {
-    public static final b8e a = new b8e();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
+/* loaded from: classes.dex */
+public final class b8e extends c4 {
+    public static final Parcelable.Creator<b8e> CREATOR = new q7e((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
+
+    public b8e(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (obj instanceof b8e) {
+            b8e b8eVar = (b8e) obj;
+            if (this.a == b8eVar.a && this.b == b8eVar.b && this.c == b8eVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return jz6.q(sb, this.c, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        nlf.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        nlf.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        nlf.s(parcel, r);
     }
 }

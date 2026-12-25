@@ -1,72 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.view.Surface;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class k1d {
-    public final Context a;
-    public boolean b;
-    public h1d c;
-    public boolean d;
-    public Surface e;
-    public float f;
-    public float g;
-    public float h = 1.0f;
-    public int i = 0;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public long p;
-    public long q;
+public final /* synthetic */ class k1d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t7b b;
+    public final /* synthetic */ we3 c;
 
-    public k1d(Context context) {
-        this.a = context;
+    public /* synthetic */ k1d(t7b t7bVar, we3 we3Var, byte b) {
+        this.a = b;
+        this.b = t7bVar;
+        this.c = we3Var;
     }
 
-    public final void a() {
-        Surface surface;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
-            return;
-        }
-        this.g = 0.0f;
-        g3b.x(this.e, 0.0f);
-    }
-
-    public final void b() {
-        this.o = -1L;
-        this.l = -1L;
-        this.n = -9223372036854775807L;
-        this.j = 0L;
-        this.k = 0L;
-    }
-
-    public final void c(boolean z) {
-        Surface surface;
-        float f;
-        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
-            return;
-        }
-        if (this.d) {
-            float f2 = this.f;
-            if (f2 != -1.0f) {
-                f = f2 * this.h;
-                if (z && this.g == f) {
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                t7b t7bVar = this.b;
+                we3 we3Var = this.c;
+                m1d m1dVar = (m1d) t7bVar.c;
+                String str = swc.a;
+                lf3 lf3Var = ((sd4) m1dVar).a.s;
+                pl U = lf3Var.U();
+                lf3Var.V(U, 1015, new hf3(U, we3Var, (byte) 28));
+                break;
+            default:
+                t7b t7bVar2 = this.b;
+                we3 we3Var2 = this.c;
+                synchronized (we3Var2) {
                 }
-                this.g = f;
-                g3b.x(this.e, f);
-            }
+                m1d m1dVar2 = (m1d) t7bVar2.c;
+                String str2 = swc.a;
+                yd4 yd4Var = ((sd4) m1dVar2).a;
+                lf3 lf3Var2 = yd4Var.s;
+                pl R = lf3Var2.R((qc7) lf3Var2.d.e);
+                lf3Var2.V(R, 1020, new uq2(R, we3Var2, (byte) 18));
+                yd4Var.S = null;
+                break;
         }
-        f = 0.0f;
-        if (z) {
-        }
-        this.g = f;
-        g3b.x(this.e, f);
     }
 }

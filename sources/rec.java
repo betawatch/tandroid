@@ -1,23 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class rec extends j76 {
-    public final StringBuilder e;
-
+public enum rec extends hgc {
     public rec() {
-        super(4, (byte) 2);
-        this.e = new StringBuilder();
+        super("ScriptDataDoubleEscapeEnd", 32);
     }
 
-    @Override // j76
-    public final j76 s() {
-        j76.t(this.e);
-        return this;
-    }
-
-    @Override // j76
-    public final String toString() {
-        return "<!--" + this.e.toString() + "-->";
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        hgc.a(rdcVar, mn1Var, hgc.O, hgc.V);
     }
 }

@@ -1,81 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class j7a {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public final float[] h = new float[4];
-    public float i;
+import java.util.ArrayList;
 
-    public final void a(float f, float f2, float[] fArr) {
-        float f3 = this.a;
-        float f4 = f3 * f;
-        float f5 = this.b;
-        float f6 = f5 * f2;
-        float f7 = this.c;
-        float f8 = f * f7;
-        float f9 = this.d;
-        float f10 = f2 * f9;
-        if (f3 > 0.0f) {
-            f4 += 2.0f;
-        }
-        if (f5 > 0.0f) {
-            f6 += 2.0f;
-        }
-        if (f7 < 1.0f) {
-            f8 -= 2.0f;
-        }
-        if (f9 < 1.0f) {
-            f10 -= 2.0f;
-        }
-        float z = xyb.z(f10, f6, f8 - f4, 0.001f);
-        fArr[0] = ((f4 + f8) - z) / 2.0f;
-        fArr[1] = ((f6 + f10) - z) / 2.0f;
-        fArr[2] = z;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class j7a implements m8a {
+    public final /* synthetic */ l7a a;
+
+    public j7a(l7a l7aVar) {
+        this.a = l7aVar;
     }
 
-    public final boolean b(j7a j7aVar) {
-        if (this.a == j7aVar.a && this.b == j7aVar.b && this.c == j7aVar.c && this.d == j7aVar.d && this.e == j7aVar.e && this.f == j7aVar.f && this.g == j7aVar.g && this.i == j7aVar.i) {
-            int i = 0;
-            while (true) {
-                float[] fArr = this.h;
-                if (i >= fArr.length) {
-                    return true;
-                }
-                if (fArr[i] != j7aVar.h[i]) {
-                    break;
-                }
-                i++;
-            }
-        }
-        return false;
+    @Override // m8a
+    public final void onRejoinRequested() {
+        cn.g3(new ov9(this, (byte) 15));
     }
 
-    public final void c(j7a j7aVar) {
-        this.a = j7aVar.a;
-        this.b = j7aVar.b;
-        this.c = j7aVar.c;
-        this.d = j7aVar.d;
-        this.e = j7aVar.e;
-        this.f = j7aVar.f;
-        this.g = j7aVar.g;
-        float[] fArr = j7aVar.h;
-        float[] fArr2 = this.h;
-        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
-        this.i = j7aVar.i;
-    }
-
-    public final void d(float f, float[] fArr) {
-        int i = 0;
-        while (i < 4) {
-            this.h[i] = (fArr[i] * f) + (i == 0 ? 1.0f - f : 0.0f);
-            i++;
-        }
+    @Override // m8a
+    public final void onStreamChannels(ArrayList arrayList) {
+        cn.g3(new qy9(this, arrayList, (byte) 17));
     }
 }

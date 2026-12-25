@@ -1,121 +1,111 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e79 implements kyc {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ f38 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+public final class e79 implements yh2 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ TLRPC.ChatParticipant b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ ProfileActivity e;
 
-    public /* synthetic */ e79(xja xjaVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = xjaVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
+    public e79(ProfileActivity profileActivity, int i, TLRPC.ChatParticipant chatParticipant, boolean z, boolean[] zArr) {
+        this.e = profileActivity;
+        this.a = i;
+        this.b = chatParticipant;
+        this.c = z;
+        this.d = zArr;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        f38 f38Var = this.d;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) f38Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
-                RectF rectF = ProfileActivity.o7;
-                boolean z = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.B3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z);
-                    break;
+    @Override // yh2
+    public final void a(TLRPC.User user) {
+        ProfileActivity profileActivity = this.e;
+        profileActivity.P.m(-profileActivity.i1, user, profileActivity.I2.megagroup ? 10 : 9);
+    }
+
+    @Override // yh2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.ChatFull chatFull;
+        boolean z;
+        TLRPC.ChannelParticipant tL_channelParticipant;
+        int i2 = 0;
+        TLRPC.ChatParticipant chatParticipant = this.b;
+        ProfileActivity profileActivity = this.e;
+        int i3 = this.a;
+        if (i3 == 0) {
+            if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
+                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
+                if (i == 1) {
+                    tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
+                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
+                    tL_channelParticipant.flags |= 4;
                 } else {
-                    profileActivity.B3(num.intValue(), user, chatParticipant, null, null, str, z);
-                    break;
+                    tL_channelParticipant = new TLRPC.TL_channelParticipant();
+                    tL_chatChannelParticipant.channelParticipant = tL_channelParticipant;
                 }
-            case 1:
-                xja xjaVar = (xja) f38Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = xjaVar.c0;
-                if (this.b) {
-                    ArrayList u0 = x57.e0(i).u0(5);
-                    for (int i2 = 0; i2 < u0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) u0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) u0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String W = fi7.W(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (W != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(W.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
-                    }
-                    ArrayList arrayList4 = x57.e0(i).w0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String W2 = fi7.W(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (W2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(W2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
-                    }
-                    runnable.run();
-                    break;
-                } else {
-                    x57.e0(i).Y(xja.f2, str2, false, new si(xjaVar, linkedHashSet, hashMap, arrayList3, runnable), true, xjaVar.d0 == 3, false, false, 30);
-                    break;
+                tL_channelParticipant.inviter_id = profileActivity.getUserConfig().e();
+                tL_chatChannelParticipant.channelParticipant.peer = new TLRPC.TL_peerUser();
+                TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+                channelParticipant.peer.user_id = chatParticipant.user_id;
+                channelParticipant.date = chatParticipant.date;
+                channelParticipant.banned_rights = tL_chatBannedRights;
+                channelParticipant.admin_rights = tL_chatAdminRights;
+                channelParticipant.rank = str;
+            } else if (chatParticipant != null) {
+                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
+                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
+                tL_chatParticipantAdmin.date = chatParticipant.date;
+                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
+                int indexOf = profileActivity.y2.participants.participants.indexOf(chatParticipant);
+                if (indexOf >= 0) {
+                    profileActivity.y2.participants.participants.set(indexOf, tL_chatParticipantAdmin);
                 }
-                break;
-            default:
-                ((eqa) f38Var).O((TLMethod) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (qpa) obj2, this.b);
-                break;
+            }
+            if (i != 1 || this.c) {
+                return;
+            }
+            this.d[0] = true;
+            return;
         }
-    }
-
-    public /* synthetic */ e79(eqa eqaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, qpa qpaVar, boolean z) {
-        this.d = eqaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = qpaVar;
-        this.b = z;
-    }
-
-    public /* synthetic */ e79(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
+        if (i3 == 1 && i == 0 && profileActivity.I2.megagroup && (chatFull = profileActivity.y2) != null && chatFull.participants != null) {
+            int i4 = 0;
+            while (true) {
+                if (i4 >= profileActivity.y2.participants.participants.size()) {
+                    z = false;
+                    break;
+                } else {
+                    if (qh7.F1(((TLRPC.TL_chatChannelParticipant) profileActivity.y2.participants.participants.get(i4)).channelParticipant.peer) == chatParticipant.user_id) {
+                        TLRPC.ChatFull chatFull2 = profileActivity.y2;
+                        chatFull2.participants_count--;
+                        chatFull2.participants.participants.remove(i4);
+                        z = true;
+                        break;
+                    }
+                    i4++;
+                }
+            }
+            TLRPC.ChatFull chatFull3 = profileActivity.y2;
+            if (chatFull3 != null && chatFull3.participants != null) {
+                while (true) {
+                    if (i2 >= profileActivity.y2.participants.participants.size()) {
+                        break;
+                    }
+                    if (profileActivity.y2.participants.participants.get(i2).user_id == chatParticipant.user_id) {
+                        profileActivity.y2.participants.participants.remove(i2);
+                        z = true;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            if (z) {
+                profileActivity.z4(true);
+                profileActivity.C4();
+                profileActivity.d.f();
+            }
+        }
     }
 }

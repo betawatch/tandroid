@@ -1,295 +1,246 @@
 // default package
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.UnsupportedEncodingException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.URLEncoder;
-import java.security.Security;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
-import javax.net.ssl.HttpsURLConnection;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class pxb {
-    public static final rxb a = new rxb();
+public final class pxb implements rf4 {
+    public final uxb a;
+    public final gx4 b;
+    public final ArrayList c;
+    public llc f;
+    public tf4 g;
+    public v16 h;
+    public int i;
+    public byte j;
+    public long[] k;
+    public long l;
+    public byte[] e = swc.b;
+    public final yd8 d = new yd8();
 
-    public static HttpURLConnection a(String str, e36 e36Var) {
-        Throwable th;
-        OutputStream outputStream;
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.stripe.com/v1/tokens").openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(80000);
-        httpURLConnection.setUseCaches(false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Accept-Charset", "UTF-8");
-        hashMap.put("Accept", "application/json");
-        hashMap.put("User-Agent", "Stripe/v1 JavaBindings/3.5.0");
-        hashMap.put("Authorization", "Bearer " + e36Var.b);
-        String[] strArr = {"os.name", "os.version", "os.arch", "java.version", "java.vendor", "java.vm.version", "java.vm.vendor"};
-        HashMap hashMap2 = new HashMap();
-        for (int i = 0; i < 7; i++) {
-            String str2 = strArr[i];
-            hashMap2.put(str2, System.getProperty(str2));
+    public pxb(uxb uxbVar, gx4 gx4Var) {
+        gx4 gx4Var2;
+        this.a = uxbVar;
+        if (gx4Var != null) {
+            fx4 a = gx4Var.a();
+            a.s = lt7.n("application/x-media3-cues");
+            a.k = gx4Var.t;
+            a.T = uxbVar.t();
+            gx4Var2 = new gx4(a);
+        } else {
+            gx4Var2 = null;
         }
-        hashMap2.put("bindings.version", "3.5.0");
-        hashMap2.put("lang", "Java");
-        hashMap2.put("publisher", "Stripe");
-        hashMap.put("X-Stripe-Client-User-Agent", new JSONObject(hashMap2).toString());
-        for (Map.Entry entry : hashMap.entrySet()) {
-            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
-        }
-        if (httpURLConnection instanceof HttpsURLConnection) {
-            ((HttpsURLConnection) httpURLConnection).setSSLSocketFactory(a);
-        }
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
-        try {
-            outputStream = httpURLConnection.getOutputStream();
-            try {
-                outputStream.write(str.getBytes("UTF-8"));
-                outputStream.close();
-                return httpURLConnection;
-            } catch (Throwable th2) {
-                th = th2;
-                if (outputStream == null) {
-                    throw th;
-                }
-                outputStream.close();
-                throw th;
-            }
-        } catch (Throwable th3) {
-            th = th3;
-            outputStream = null;
-        }
+        this.b = gx4Var2;
+        this.c = new ArrayList();
+        this.j = (byte) 0;
+        this.k = swc.c;
+        this.l = -9223372036854775807L;
     }
 
-    public static String b(HashMap hashMap) {
-        StringBuilder sb = new StringBuilder();
-        for (oxb oxbVar : d(null, hashMap)) {
-            if (sb.length() > 0) {
-                sb.append("&");
-            }
-            String str = oxbVar.a;
-            String str2 = oxbVar.b;
-            sb.append((str == null ? null : URLEncoder.encode(str, "UTF-8")) + "=" + (str2 == null ? null : URLEncoder.encode(str2, "UTF-8")));
-        }
-        return sb.toString();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x005d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0078, code lost:
     
-        if (r4 == null) goto L40;
+        if (r19.i != r13) goto L32;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0081, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x007d, code lost:
     
-        java.security.Security.setProperty("networkaddress.cache.ttl", r4);
+        if (r1 == (-1)) goto L71;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x007d, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x007f, code lost:
     
-        java.security.Security.setProperty("networkaddress.cache.ttl", "-1");
+        r3 = r19.l;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x007b, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0083, code lost:
     
-        if (r4 == null) goto L40;
+        if (r3 == (-9223372036854775807L)) goto L36;
      */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0020 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0085  */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x0085, code lost:
+    
+        r1 = new txb(r3, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x008d, code lost:
+    
+        r17 = r1;
+        r1 = new java.util.concurrent.atomic.AtomicLong(-9223372036854775807L);
+        r19.a.s(r19.e, 0, r19.i, r17, new l8a(r19, r1, (byte) 11));
+        java.util.Collections.sort(r8);
+        r19.k = new long[r8.size()];
+        r3 = r21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x00ba, code lost:
+    
+        if (r3 >= r8.size()) goto L75;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x00bc, code lost:
+    
+        r19.k[r3] = ((oxb) r8.get(r3)).a;
+        r3 = r3 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x00d1, code lost:
+    
+        if (r1.get() == (-9223372036854775807L)) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x00d3, code lost:
+    
+        r3 = r19.f;
+        r3.getClass();
+        r3.d(r1.get());
+        r3 = r19.h;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x00e1, code lost:
+    
+        if (r3 == null) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x00e3, code lost:
+    
+        r3.c = r1.get();
+        r1 = r19.g;
+        r1.getClass();
+        r1.z1(r19.h);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x00f3, code lost:
+    
+        r19.e = swc.b;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x00f7, code lost:
+    
+        r19.j = 4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x008b, code lost:
+    
+        r1 = txb.c;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:69:0x00fa, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x0101, code lost:
+    
+        throw be8.a("SubtitleParser failed.", r0);
+     */
+    @Override // rf4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static xh8 c(HashMap hashMap, e36 e36Var) {
-        String str;
+    public final int b(sf4 sf4Var, u41 u41Var) {
         int i;
-        String str2;
-        String str3;
-        Boolean bool = Boolean.TRUE;
-        xh8 xh8Var = null;
-        try {
-            str = Security.getProperty("networkaddress.cache.ttl");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        try {
-            Security.setProperty("networkaddress.cache.ttl", "0");
-        } catch (SecurityException unused2) {
-            bool = Boolean.FALSE;
-            if (!e36Var.b.trim().isEmpty()) {
+        byte b = this.j;
+        tjf.q((b == 0 || b == 5) ? false : true);
+        byte b2 = this.j;
+        if (b2 == 1) {
+            int b3 = ((vg3) sf4Var).c != -1 ? hdf.b(((vg3) sf4Var).c) : 1024;
+            if (b3 > this.e.length) {
+                this.e = new byte[b3];
             }
+            this.i = 0;
+            this.j = (byte) 2;
+            b2 = 2;
         }
-        if (!e36Var.b.trim().isEmpty()) {
-            throw new q70("No API key provided. (HINT: set your API key using 'Stripe.apiKey = <API-KEY>'. You can generate API keys from the Stripe web interface. See https://stripe.com/api for details or email support@stripe.com if you have questions.", null);
-        }
-        try {
-            lr f = f(hashMap, e36Var);
-            i = f.b;
-            str2 = (String) f.c;
-            Map map = (Map) f.d;
-            List list = map == null ? null : (List) map.get("Request-Id");
-            str3 = (list == null || list.size() <= 0) ? null : (String) list.get(0);
-        } catch (JSONException unused3) {
-            if (bool.booleanValue()) {
+        ArrayList arrayList = this.c;
+        if (b2 == 2) {
+            byte[] bArr = this.e;
+            if (bArr.length == this.i) {
+                bArr = Arrays.copyOf(bArr, bArr.length + 1024);
+                this.e = bArr;
             }
-        } catch (Throwable th) {
-            if (bool.booleanValue()) {
-                if (str == null) {
-                    Security.setProperty("networkaddress.cache.ttl", "-1");
-                } else {
-                    Security.setProperty("networkaddress.cache.ttl", str);
+            int i2 = this.i;
+            vg3 vg3Var = (vg3) sf4Var;
+            int read = vg3Var.read(bArr, i2, bArr.length - i2);
+            if (read != -1) {
+                this.i += read;
+            }
+            long j = vg3Var.c;
+            if (j != -1) {
+                i = 0;
+            } else {
+                i = 0;
+            }
+        } else {
+            i = 0;
+        }
+        if (this.j == 3) {
+            if (((vg3) sf4Var).g(((vg3) sf4Var).c != -1 ? hdf.b(((vg3) sf4Var).c) : 1024) == -1) {
+                long j2 = this.l;
+                for (int f = j2 == -9223372036854775807L ? i : swc.f(this.k, j2, true); f < arrayList.size(); f++) {
+                    g((oxb) arrayList.get(f));
                 }
+                this.j = (byte) 4;
             }
-            throw th;
         }
-        if (i < 200 || i >= 300) {
-            g(i, str2, str3);
-            throw null;
+        if (this.j == 4) {
+            return -1;
         }
-        xh8Var = aqf.a(str2);
-        if (bool.booleanValue()) {
-        }
-        return xh8Var;
+        return i;
     }
 
-    public static LinkedList d(String str, Map map) {
-        LinkedList linkedList = new LinkedList();
-        for (Map.Entry entry : map.entrySet()) {
-            String str2 = (String) entry.getKey();
-            Object value = entry.getValue();
-            if (str != null) {
-                str2 = yz6.n(str, "[", str2, "]");
-            }
-            linkedList.addAll(e(value, str2));
-        }
-        return linkedList;
+    @Override // rf4
+    public final boolean c(sf4 sf4Var) {
+        return true;
     }
 
-    public static List e(Object obj, String str) {
-        if (obj instanceof Map) {
-            return d(str, (Map) obj);
+    @Override // rf4
+    public final void d(long j, long j2) {
+        byte b = this.j;
+        byte b2 = 1;
+        tjf.q((b == 0 || b == 5) ? false : true);
+        this.l = j2;
+        byte b3 = this.j;
+        if (b3 == 2) {
+            this.j = (byte) 1;
+        } else {
+            b2 = b3;
         }
-        if (!(obj instanceof List)) {
-            if ("".equals(obj)) {
-                throw new fg1(y50.j("You cannot set '", str, "' to an empty string. We interpret empty strings as null in requests. You may set '", str, "' to null to delete the property."), null, null);
-            }
-            if (obj == null) {
-                LinkedList linkedList = new LinkedList();
-                linkedList.add(new oxb(str, ""));
-                return linkedList;
-            }
-            LinkedList linkedList2 = new LinkedList();
-            linkedList2.add(new oxb(str, obj.toString()));
-            return linkedList2;
-        }
-        List list = (List) obj;
-        LinkedList linkedList3 = new LinkedList();
-        Iterator it = list.iterator();
-        String q = rl4.q(str, "[]");
-        if (list.isEmpty()) {
-            linkedList3.add(new oxb(str, ""));
-            return linkedList3;
-        }
-        while (it.hasNext()) {
-            linkedList3.addAll(e(it.next(), q));
-        }
-        return linkedList3;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0081  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static lr f(HashMap hashMap, e36 e36Var) {
-        HttpURLConnection httpURLConnection;
-        String next;
-        HttpURLConnection httpURLConnection2 = null;
-        try {
-            try {
-                httpURLConnection = a(b(hashMap), e36Var);
-                try {
-                    try {
-                        int responseCode = httpURLConnection.getResponseCode();
-                        if (responseCode < 200 || responseCode >= 300) {
-                            InputStream errorStream = httpURLConnection.getErrorStream();
-                            next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
-                            errorStream.close();
-                        } else {
-                            InputStream inputStream = httpURLConnection.getInputStream();
-                            next = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
-                            inputStream.close();
-                        }
-                        Map<String, List<String>> headerFields = httpURLConnection.getHeaderFields();
-                        lr lrVar = new lr((byte) 17, false);
-                        lrVar.b = responseCode;
-                        lrVar.c = next;
-                        lrVar.d = headerFields;
-                        httpURLConnection.disconnect();
-                        return lrVar;
-                    } catch (IOException e) {
-                        e = e;
-                        throw new e1("IOException during API request to Stripe (https://api.stripe.com/v1/tokens): " + e.getMessage() + " Please check your internet connection and try again. If this problem persists, you should check Stripe's service status at https://twitter.com/stripestatus, or let us know at support@stripe.com.", null, e);
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    httpURLConnection2 = httpURLConnection;
-                    if (httpURLConnection2 != null) {
-                        httpURLConnection2.disconnect();
-                    }
-                    throw th;
-                }
-            } catch (IOException e2) {
-                e = e2;
-                httpURLConnection = null;
-            } catch (Throwable th2) {
-                th = th2;
-                if (httpURLConnection2 != null) {
-                }
-                throw th;
-            }
-        } catch (UnsupportedEncodingException e3) {
-            throw new fg1("Unable to encode parameters to UTF-8. Please contact support@stripe.com for assistance.", null, e3);
+        if (b2 == 4) {
+            this.j = (byte) 3;
         }
     }
 
-    public static void g(int i, String str, String str2) {
-        String str3;
-        try {
-            JSONObject jSONObject = new JSONObject(str).getJSONObject("error");
-            ynf.a(jSONObject.optString("charge"));
-            ynf.a(jSONObject.optString("code"));
-            ynf.a(jSONObject.optString("decline_code"));
-            str3 = ynf.a(jSONObject.optString("message"));
-            ynf.a(jSONObject.optString("param"));
-            ynf.a(jSONObject.optString(TeXSymbolParser.TYPE_ATTR));
-        } catch (JSONException unused) {
-            str3 = "An improperly formatted error response was found.";
+    @Override // rf4
+    public final List e() {
+        zv4 zv4Var = x06.b;
+        return zp9.e;
+    }
+
+    @Override // rf4
+    public final void f(tf4 tf4Var) {
+        tjf.q(this.j == 0);
+        this.g = tf4Var;
+        llc m1 = tf4Var.m1(0, 3);
+        this.f = m1;
+        gx4 gx4Var = this.b;
+        if (gx4Var != null) {
+            m1.g(gx4Var);
+            tf4Var.Z();
+            v16 v16Var = new v16(-9223372036854775807L, new long[]{0}, new long[]{0});
+            this.h = v16Var;
+            tf4Var.z1(v16Var);
         }
-        if (i == 429) {
-            throw new nk9(str3, str2, null);
+        this.j = (byte) 1;
+    }
+
+    public final void g(oxb oxbVar) {
+        this.f.getClass();
+        byte[] bArr = oxbVar.b;
+        int length = bArr.length;
+        int length2 = bArr.length;
+        yd8 yd8Var = this.d;
+        yd8Var.L(length2, bArr);
+        this.f.e(length, yd8Var);
+        this.f.a(oxbVar.a, 1, length, 0, null);
+    }
+
+    @Override // rf4
+    public final void release() {
+        if (this.j == 5) {
+            return;
         }
-        switch (i) {
-            case 400:
-                throw new fg1(str3, str2, null);
-            case 401:
-                throw new q70(str3, str2);
-            case 402:
-                throw new fg1(str3, str2, null);
-            case 403:
-                throw new sn8(str3, str2);
-            case 404:
-                throw new fg1(str3, str2, null);
-            default:
-                throw new f1(str3, str2, null);
-        }
+        this.a.reset();
+        this.j = (byte) 5;
+    }
+
+    @Override // rf4
+    public final rf4 a() {
+        return this;
     }
 }

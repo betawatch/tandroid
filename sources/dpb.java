@@ -1,24 +1,51 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class dpb implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ kyc b;
-    public final /* synthetic */ upb c;
+public final /* synthetic */ class dpb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gpb b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public dpb(upb upbVar, long j, kyc kycVar) {
-        this.c = upbVar;
-        this.a = j;
-        this.b = kycVar;
+    public /* synthetic */ dpb(gpb gpbVar, long j, int i, byte b) {
+        this.a = b;
+        this.b = gpbVar;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cn.g3(new ti9((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        gpb gpbVar = this.b;
+        switch (b) {
+            case 0:
+                qs7 qs7Var = gpbVar.b;
+                SQLiteDatabase sQLiteDatabase = qs7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    break;
+                } catch (Throwable th) {
+                    qs7Var.p(th, true);
+                    return;
+                }
+            default:
+                qs7 qs7Var2 = gpbVar.b;
+                SQLiteDatabase sQLiteDatabase2 = qs7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    break;
+                } catch (Throwable th2) {
+                    qs7Var2.p(th2, true);
+                }
+        }
     }
 }

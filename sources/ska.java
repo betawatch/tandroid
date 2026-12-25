@@ -1,77 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class ska extends d6 {
-    public final /* synthetic */ t7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ tka c;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public ska(tka tkaVar, t7 t7Var, long j) {
-        this.c = tkaVar;
-        this.a = t7Var;
-        this.b = j;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class ska {
+    public final ImageReceiver a;
+    public int b;
+    public StaticLayout c;
+    public final TextPaint d;
+    public sla e;
+    public final /* synthetic */ tka f;
+
+    public ska(tka tkaVar) {
+        this.f = tkaVar;
+        ImageReceiver imageReceiver = new ImageReceiver(tkaVar);
+        this.a = imageReceiver;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        imageReceiver.C1 = true;
+        imageReceiver.p0(cn.M(6.0f));
+        textPaint.setColor(-1);
+        textPaint.setTextSize(cn.M(13.0f));
     }
 
-    @Override // d6
-    public final void b(int i) {
-        c8 c8Var;
-        c8 c8Var2;
-        tka tkaVar = this.c;
-        pgb pgbVar = tkaVar.S1;
-        if (i != 1) {
-            if (i == -1) {
-                tkaVar.dismiss();
-                return;
-            }
+    public final void a(int i) {
+        tka tkaVar = this.f;
+        ArrayList arrayList = tkaVar.I;
+        if (i < 0 || i >= arrayList.size()) {
             return;
         }
-        g76 g76Var = tkaVar.X1;
-        if (g76Var != null) {
-            g76Var.v();
+        this.e = (sla) arrayList.get(i);
+        boolean z = tkaVar.w;
+        ImageReceiver imageReceiver = this.a;
+        if (z) {
+            imageReceiver.H();
         }
-        g76 I = g76.I(tkaVar.c, tkaVar.K0, this.a);
-        tkaVar.X1 = I;
-        long e = hwc.h(tkaVar.a).e();
-        long j = this.b;
-        boolean w = j == e ? true : j >= 0 ? false : hh2.w(5, pq7.v1(tkaVar.a).N0(Long.valueOf(-j)));
-        c8 c8Var3 = new c8(0, I.d, I.e, false, false);
-        I.c(c8Var3);
-        I.k();
-        c8 g = I.g();
-        g.setText(xo6.M0(2131750074, null));
-        c8 g2 = I.g();
-        g2.setText(xo6.M0(2131750078, null));
-        c8 g3 = I.g();
-        g3.setText(xo6.M0(2131750073, null));
-        c8 g4 = I.g();
-        g4.setText(xo6.M0(2131750075, null));
-        if (w) {
-            I.k();
-            c8 g5 = I.g();
-            g5.setText(xo6.M0(2131750080, null));
-            c8 g6 = I.g();
-            g6.setText(xo6.M0(2131750079, null));
-            c8Var2 = g6;
-            c8Var = g5;
+        sla slaVar = this.e;
+        TL_stories.StoryItem storyItem = slaVar.a;
+        if (storyItem != null) {
+            lpb.x(imageReceiver, storyItem);
         } else {
-            c8Var = null;
-            c8Var2 = null;
+            tob tobVar = slaVar.b;
+            gd5[] gd5VarArr = lpb.a;
+            if (tobVar.c.K) {
+                imageReceiver.Y(tz5.g(tobVar.f), "320_180", null, null, null, 0L, null, null, 0);
+            } else {
+                imageReceiver.Y(tz5.g(tobVar.e), "320_180", null, null, null, 0L, null, null, 0);
+            }
         }
-        rka rkaVar = new rka(this, c8Var3, g, g2, g3, g4, w, c8Var, c8Var2);
-        rkaVar.run();
-        c8Var3.setOnClickListener(new s69(this, rkaVar, (byte) 11));
-        sb9.l(g, pgbVar, rkaVar, 1);
-        sb9.l(g2, pgbVar, rkaVar, 2);
-        sb9.l(g3, pgbVar, rkaVar, 4);
-        sb9.l(g4, pgbVar, rkaVar, 8);
-        if (w) {
-            sb9.l(c8Var, pgbVar, rkaVar, 256);
-            sb9.l(c8Var2, pgbVar, rkaVar, 512);
+        b();
+    }
+
+    public final void b() {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        TL_stories.StoryItem storyItem = this.e.a;
+        if (storyItem != null) {
+            tka.a(spannableStringBuilder, storyItem.views, false);
         }
-        I.q0 = true;
-        I.Q = false;
-        I.s = (short) 0;
-        I.c0();
+        if (spannableStringBuilder.length() == 0) {
+            this.c = null;
+            return;
+        }
+        tka tkaVar = this.f;
+        int i = (int) (tkaVar.N + 1.0f);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        TextPaint textPaint = this.d;
+        StaticLayout c = fjb.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
+        this.c = c;
+        if (c.getLineCount() > 1) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
+            tka.a(spannableStringBuilder2, this.e.a.views, true);
+            this.c = fjb.c(spannableStringBuilder2, textPaint, (int) (tkaVar.N + 1.0f), alignment, 0.0f, null, ConnectionsManager.DEFAULT_DATACENTER_ID, 2, true);
+        }
     }
 }

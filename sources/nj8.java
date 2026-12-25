@@ -1,64 +1,72 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
-import org.telegram.ui.p;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class nj8 implements wj8 {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ p b;
+public final /* synthetic */ class nj8 implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oj8 b;
 
-    public nj8(p pVar, Runnable runnable) {
-        this.b = pVar;
-        this.a = runnable;
+    public /* synthetic */ nj8(oj8 oj8Var, byte b) {
+        this.a = b;
+        this.b = oj8Var;
     }
 
-    @Override // wj8
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        String str3;
-        p pVar = this.b;
-        pVar.C0 = tL_paymentSavedCredentialsCard;
-        pVar.A0 = str;
-        pVar.Y0 = z;
-        pVar.B0 = str2;
-        pVar.N0 = tL_inputPaymentCredentialsGooglePay;
-        n5c[] n5cVarArr = pVar.c0;
-        n5c n5cVar = n5cVarArr[0];
-        if (n5cVar != null) {
-            n5cVar.setVisibility(0);
-            n5c n5cVar2 = n5cVarArr[0];
-            String str4 = pVar.B0;
-            if (str4 == null || str4.length() <= 1) {
-                str3 = pVar.B0;
-            } else {
-                str3 = pVar.B0.substring(0, 1).toUpperCase() + pVar.B0.substring(1);
-            }
-            n5cVar2.b(R.drawable.msg_payment_card, str3, xo6.M0(2131746976, null), true);
-            n5c n5cVar3 = n5cVarArr[1];
-            if (n5cVar3 != null) {
-                n5cVar3.setVisibility(0);
-            }
+    @Override // cxc
+    public final void a(Object obj) {
+        int i;
+        ak8 ak8Var;
+        vj8 vj8Var;
+        byte b = this.a;
+        oj8 oj8Var = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                vj8 vj8Var2 = oj8Var.e;
+                TL_stars.StarGift starGift = num.intValue() == 0 ? null : (TL_stars.StarGift) vj8Var2.Q.get(num);
+                vj8Var2.O = starGift;
+                ck8 ck8Var = vj8Var2.t0;
+                ot9 ot9Var = vj8Var2.N;
+                if (starGift == null) {
+                    if (ot9Var != null) {
+                        ot9Var.i();
+                        vj8Var2.N = null;
+                    }
+                } else if (ot9Var == null || !ot9Var.k(starGift.id)) {
+                    i = ((e) ck8Var).currentAccount;
+                    ot9 ot9Var2 = new ot9(i, vj8Var2.O.id, new nj8(oj8Var, (byte) 2));
+                    ot9Var2.x = true;
+                    vj8Var2.N = ot9Var2;
+                    ot9Var2.q(false);
+                }
+                vj8Var2.e();
+                (ck8Var.M.getCurrentPosition() == 1 ? ck8Var.n : ck8Var.h).d();
+                break;
+            case 1:
+                vj8 vj8Var3 = oj8Var.e;
+                vj8Var3.h = ((Integer) obj).intValue();
+                vj8Var3.r = null;
+                vj8Var3.s = null;
+                vj8Var3.M = null;
+                vj8Var3.j(true);
+                vj8Var3.i();
+                vj8Var3.f(true);
+                uj8 uj8Var = vj8Var3.H;
+                if (uj8Var != null) {
+                    uj8Var.invalidate();
+                }
+                ck8 ck8Var2 = vj8Var3.t0;
+                vj8 vj8Var4 = ck8Var2.n;
+                if (vj8Var4 != null && (ak8Var = vj8Var4.a) != null && (vj8Var = ck8Var2.h) != null) {
+                    ak8Var.a(vj8Var.h);
+                    break;
+                }
+                break;
+            default:
+                oj8Var.e.d();
+                break;
         }
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-        }
-        return false;
-    }
-
-    @Override // wj8
-    public final void b() {
-    }
-
-    @Override // wj8
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override // wj8
-    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
     }
 }

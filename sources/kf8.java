@@ -1,63 +1,50 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.PasscodeActivity;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_initPasskeyRegistration;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kf8 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
-
-    public /* synthetic */ kf8(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                ff8 ff8Var = passcodeActivity.W;
-                if (passcodeActivity.V) {
-                    passcodeActivity.n.removeCallbacks(ff8Var);
-                    ff8Var.run();
-                    break;
-                }
-                break;
-            default:
-                ff8 ff8Var2 = passcodeActivity.W;
-                if (passcodeActivity.V) {
-                    passcodeActivity.n.removeCallbacks(ff8Var2);
-                    ff8Var2.run();
-                    break;
-                }
-                break;
+public abstract class kf8 {
+    public static void a(Context context, int i, vwc vwcVar) {
+        if (e41.i) {
+            context.getClass();
+            h73 h73Var = new h73(context, (byte) 0);
+            ef efVar = new ef(3, null, context);
+            efVar.r(500L);
+            ConnectionsManager.getInstance(i).sendRequestTyped(new TLMethod_account_initPasskeyRegistration(), new oc((byte) 0), new hg5(efVar, vwcVar, h73Var, context, i));
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(Editable editable) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public static void b(boolean[] zArr, uu6 uu6Var, boolean z, h73 h73Var, Context context, int i, Runnable[] runnableArr, TL_account.passkeyLoginOptions passkeyloginoptions, TLRPC.TL_error tL_error) {
+        if (zArr[0]) {
+            return;
+        }
+        if (tL_error != null) {
+            uu6Var.a(0L, null, tL_error.text);
+            return;
+        }
+        try {
+            b55 b55Var = new b55(new JSONObject(passkeyloginoptions.options.data).getJSONObject("publicKey").toString());
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(b55Var);
+            w45 w45Var = new w45(hq2.k(arrayList), !z);
+            try {
+                CancellationSignal cancellationSignal = new CancellationSignal();
+                h73Var.e(context, w45Var, cancellationSignal, context.getMainExecutor(), new if8(uu6Var, context, i));
+                runnableArr[0] = new yo4(cancellationSignal, (byte) 6);
+            } catch (Exception e) {
+                uu6Var.a(0L, null, e.getMessage());
+            }
+        } catch (Exception e2) {
+            rk4.g(e2, true);
+            uu6Var.a(0L, null, e2.getMessage());
+        }
     }
 }

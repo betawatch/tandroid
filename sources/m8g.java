@@ -1,33 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class m8g implements p8g {
-    public final p8g[] a;
+public abstract class m8g extends i0e implements Set {
+    public transient m6g f;
 
-    public m8g(p8g... p8gVarArr) {
-        this.a = p8gVarArr;
-    }
-
-    @Override // p8g
-    public final e9g zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            p8g p8gVar = this.a[i];
-            if (p8gVar.zzc(cls)) {
-                return p8gVar.zzb(cls);
-            }
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        yid.d("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override // p8g
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
         return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
+    }
+
+    public final m6g l() {
+        m6g m6gVar = this.f;
+        if (m6gVar != null) {
+            return m6gVar;
+        }
+        c9g c9gVar = new c9g((rwd) this);
+        this.f = c9gVar;
+        return c9gVar;
     }
 }

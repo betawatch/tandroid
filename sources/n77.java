@@ -1,89 +1,11 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class n77 extends c4 {
-    public static final Parcelable.Creator<n77> CREATOR = new z8e((byte) 12);
-    public int a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public double e;
-
-    public final JSONObject b() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            int i = this.a;
-            if (i == 0) {
-                jSONObject.put("containerType", "GENERIC_CONTAINER");
-            } else if (i == 1) {
-                jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
-            }
-            if (!TextUtils.isEmpty(this.b)) {
-                jSONObject.put("title", this.b);
-            }
-            ArrayList arrayList = this.c;
-            if (arrayList != null && !arrayList.isEmpty()) {
-                JSONArray jSONArray = new JSONArray();
-                ArrayList arrayList2 = this.c;
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    jSONArray.put(((z67) obj).e());
-                }
-                jSONObject.put("sections", jSONArray);
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                jSONObject.put("containerImages", zxd.b(this.d));
-            }
-            jSONObject.put("containerDuration", this.e);
-        } catch (JSONException unused) {
-        }
-        return jSONObject;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof n77)) {
-            return false;
-        }
-        n77 n77Var = (n77) obj;
-        return this.a == n77Var.a && TextUtils.equals(this.b, n77Var.b) && tjf.a(this.c, n77Var.c) && tjf.a(this.d, n77Var.d) && this.e == n77Var.e;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        int i2 = this.a;
-        umf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        umf.l(parcel, 3, this.b);
-        ArrayList arrayList = this.c;
-        umf.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
-        ArrayList arrayList2 = this.d;
-        umf.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
-        double d = this.e;
-        umf.q(parcel, 6, 8);
-        parcel.writeDouble(d);
-        umf.s(parcel, r);
+public final class n77 implements View.OnClickListener {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
     }
 }

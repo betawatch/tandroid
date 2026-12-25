@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class pm0 {
-    public final lx5 a;
+    public final hx5 a;
 
-    public pm0(lx5 lx5Var, byte b) {
+    public pm0(hx5 hx5Var, byte b) {
         switch (b) {
             case 1:
-                zkf.h(lx5Var);
-                this.a = lx5Var;
+                rjf.h(hx5Var);
+                this.a = hx5Var;
                 break;
             default:
-                zkf.h(lx5Var);
-                this.a = lx5Var;
+                rjf.h(hx5Var);
+                this.a = hx5Var;
                 break;
         }
     }

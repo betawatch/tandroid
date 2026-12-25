@@ -1,9 +1,18 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.os.Build;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uba extends r4d {
-    public final LinkedHashMap b = new LinkedHashMap();
+public final class uba {
+    public final tba a;
+
+    public uba(NestedScrollView nestedScrollView) {
+        if (Build.VERSION.SDK_INT >= 35) {
+            this.a = new sba(nestedScrollView);
+        } else {
+            this.a = new ntf((byte) 26);
+        }
+    }
 }

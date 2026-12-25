@@ -1,26 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class p02 implements mz3 {
-    public boolean a = false;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ g5b c;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-    public p02(float f, g5b g5bVar) {
-        this.b = f;
-        this.c = g5bVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class p02 extends o8 {
+    public final /* synthetic */ ChatActivityEnterView p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p02(ChatActivityEnterView chatActivityEnterView, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = chatActivityEnterView;
     }
 
-    @Override // mz3
-    public final void a(g9b g9bVar, float f, float f2) {
-        if (this.a || f < this.b) {
-            return;
-        }
-        this.a = true;
-        try {
-            this.c.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        this.p.N0.invalidate();
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class b97 extends vp9 {
-    public final TextView v;
+public final /* synthetic */ class b97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c97 b;
 
-    public b97(View view) {
-        super(view);
-        this.v = (TextView) view.findViewById(R.id.mr_cast_header_name);
+    public /* synthetic */ b97(c97 c97Var, byte b) {
+        this.a = b;
+        this.b = c97Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.b();
     }
 }

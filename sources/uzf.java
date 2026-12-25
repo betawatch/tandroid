@@ -1,45 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uzf {
-    public Object a;
-    public u6g b;
-    public r8g c;
-    public boolean d;
+public final class uzf extends y5g {
+    private static final uzf zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private int zzi;
+    private int zzj;
+    private boolean zzk;
 
-    public final void a(Object obj) {
-        this.d = true;
-        u6g u6gVar = this.b;
-        if (u6gVar != null) {
-            g5g g5gVar = u6gVar.b;
-            g5gVar.getClass();
-            if (obj == null) {
-                obj = mxf.h;
-            }
-            if (mxf.f.d(g5gVar, null, obj)) {
-                mxf.d(g5gVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        uzf uzfVar = new uzf();
+        zzb = uzfVar;
+        y5g.e(uzf.class, uzfVar);
     }
 
-    public final void finalize() {
-        r8g r8gVar;
-        u6g u6gVar = this.b;
-        if (u6gVar != null) {
-            g5g g5gVar = u6gVar.b;
-            if (!g5gVar.isDone()) {
-                if (mxf.f.d(g5gVar, null, new pye(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    mxf.d(g5gVar);
-                }
-            }
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (this.d || (r8gVar = this.c) == null) {
-            return;
+        if (i2 == 2) {
+            twf twfVar = twf.w;
+            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", twfVar, "zzj", twfVar, "zzk"});
         }
-        r8gVar.i(null);
+        if (i2 == 3) {
+            return new uzf();
+        }
+        if (i2 == 4) {
+            return new a0f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

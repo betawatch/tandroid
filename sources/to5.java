@@ -1,37 +1,22 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class to5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ep5 b;
-
-    public /* synthetic */ to5(ep5 ep5Var, byte b) {
-        this.a = b;
-        this.b = ep5Var;
+public final class to5 implements Comparator {
+    public static String a(TLObject tLObject) {
+        if (!(tLObject instanceof TLRPC.User)) {
+            return tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
+        }
+        TLRPC.User user = (TLRPC.User) tLObject;
+        return h03.m(0, user.first_name, user.last_name);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ep5 ep5Var = this.b;
-        switch (b) {
-            case 0:
-                ep5Var.finishFragment();
-                break;
-            case 1:
-                ep5Var.r0();
-                ep5Var.n0();
-                break;
-            case 2:
-                ep5Var.getClass();
-                ep5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            default:
-                ep5Var.n.postOnAnimation(new to5(ep5Var, (byte) 1));
-                break;
-        }
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return a((TLObject) obj).compareTo(a((TLObject) obj2));
     }
 }

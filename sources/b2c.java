@@ -1,63 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class b2c extends teb {
-    public Paint[] r;
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ boolean w;
+public final class b2c {
+    public static final b2c e = new b2c(false, new y1c(TLObject.FLAG_31, -2147483647), e2c.a0, 0.0f);
+    public final boolean a;
+    public final y1c b;
+    public final q1c c;
+    public final float d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public b2c(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public b2c(boolean z, y1c y1cVar, q1c q1cVar, float f) {
+        this.a = z;
+        this.b = y1cVar;
+        this.c = q1cVar;
+        this.d = f;
     }
 
-    @Override // teb
-    public final void a() {
-        seb sebVar = new seb(this.s);
-        this.a = sebVar;
-        sebVar.N = j38.q1;
-        int i = 0;
-        sebVar.L = false;
-        sebVar.G = false;
-        sebVar.J = true;
-        sebVar.H = true;
-        sebVar.I = false;
-        sebVar.m = true;
-        sebVar.h = true;
-        if (this.w) {
-            sebVar.k = cn.M(24.0f);
-        }
-        this.r = new Paint[20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i >= paintArr.length) {
-                seb sebVar2 = this.a;
-                sebVar2.l = new c52(this, (byte) 11);
-                sebVar2.r = (byte) 17;
-                sebVar2.s = (byte) 18;
-                sebVar2.t = (byte) 19;
-                sebVar2.P = l8c.A6;
-                sebVar2.c();
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            this.r[i].setColorFilter(new PorterDuffColorFilter(or2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
-            i++;
-        }
+    public final q1c a(boolean z) {
+        q1c q1cVar = e2c.a0;
+        q1c q1cVar2 = this.c;
+        return q1cVar2 != q1cVar ? q1cVar2 : this.d == 0.0f ? z ? e2c.b0 : e2c.c0 : e2c.d0;
     }
 
-    @Override // teb
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || b2c.class != obj.getClass()) {
+            return false;
+        }
+        b2c b2cVar = (b2c) obj;
+        return this.c.equals(b2cVar.c) && this.b.equals(b2cVar.b);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

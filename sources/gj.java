@@ -12,7 +12,7 @@ import org.telegram.tlgen.TLMethod_payments_assignPlayMarketTransaction;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gj implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -64,7 +64,7 @@ public final /* synthetic */ class gj implements RequestDelegate {
                     cn.g3(new ge(efVar, (byte) 3));
                     break;
                 } else {
-                    cn.g3(new fl7((Object) sharedPreferences, tLObject, (Object) efVar, this.b, (Object) eVar, (byte) 2));
+                    cn.g3(new pk7((Object) sharedPreferences, tLObject, (Object) efVar, this.b, (Object) eVar, (byte) 2));
                     break;
                 }
             case 1:
@@ -74,42 +74,42 @@ public final /* synthetic */ class gj implements RequestDelegate {
                 cn.g3(new pg(obj3, (Object) tLObject, this.b, obj2, obj, (Object) tL_error, (byte) 3));
                 break;
             case 3:
-                cn.g3(new fl7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 11));
+                cn.g3(new pk7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 11));
                 break;
             case 4:
-                String str4 = LaunchActivity.J1;
-                cn.h3(new fl7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 19), 2L);
+                String str4 = LaunchActivity.I1;
+                cn.h3(new pk7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 17), 2L);
                 break;
             case 5:
-                x57 x57Var = (x57) obj3;
+                i57 i57Var = (i57) obj3;
                 String str5 = (String) obj2;
                 String str6 = (String) obj;
                 if (tLObject == null) {
-                    cn.g3(new l37(x57Var, str6, (byte) 2));
+                    cn.g3(new x27(i57Var, str6, (byte) 2));
                     break;
                 } else {
                     TLRPC.TL_emojiKeywordsDifference tL_emojiKeywordsDifference = (TLRPC.TL_emojiKeywordsDifference) tLObject;
                     if (i != -1 && !tL_emojiKeywordsDifference.lang_code.equals(str5)) {
-                        x57Var.getMessagesStorage().a.b(new l37(x57Var, str6, (byte) 1));
+                        i57Var.getMessagesStorage().a.b(new x27(i57Var, str6, (byte) 1));
                         break;
                     } else {
-                        x57Var.getMessagesStorage().a.b(new yt6((Object) x57Var, (Object) tL_emojiKeywordsDifference, (Object) str6, (byte) 13));
-                        cn.g3(new w27(x57Var, (byte) 10));
+                        i57Var.getMessagesStorage().a.b(new vt6((Object) i57Var, (Object) tL_emojiKeywordsDifference, (Object) str6, b2));
+                        cn.g3(new i27(i57Var, (byte) 10));
                         break;
                     }
                 }
                 break;
             case 6:
-                pq7 pq7Var = (pq7) obj3;
+                cq7 cq7Var = (cq7) obj3;
                 String str7 = (String) obj2;
                 String str8 = (String) obj;
-                int i2 = pq7Var.u2;
+                int i2 = cq7Var.u2;
                 int i3 = this.b;
                 if (i3 == i2) {
                     String str9 = "proxyDialogAddress";
                     if (tLObject instanceof TLRPC.TL_help_promoDataEmpty) {
-                        pq7Var.r2 = ((TLRPC.TL_help_promoDataEmpty) tLObject).expires;
-                        cn.g3(new cm7(pq7Var, b2));
+                        cq7Var.r2 = ((TLRPC.TL_help_promoDataEmpty) tLObject).expires;
+                        cn.g3(new ml7(cq7Var, b2));
                         z = true;
                         str = "proxyDialogAddress";
                         str2 = "proxy_dialog";
@@ -163,58 +163,58 @@ public final /* synthetic */ class gj implements RequestDelegate {
                             str3 = str9;
                             z = false;
                         }
-                        pq7Var.x2 = j3;
+                        cq7Var.x2 = j3;
                         if (tL_help_promoData.proxy) {
-                            pq7Var.y2 = 0;
+                            cq7Var.y2 = 0;
                         } else if (TextUtils.isEmpty(tL_help_promoData.psa_type)) {
-                            pq7Var.y2 = 2;
+                            cq7Var.y2 = 2;
                         } else {
-                            pq7Var.y2 = 1;
-                            pq7Var.A2 = tL_help_promoData.psa_type;
+                            cq7Var.y2 = 1;
+                            cq7Var.A2 = tL_help_promoData.psa_type;
                         }
-                        pq7Var.B2 = rl4.q(str7, str8);
-                        pq7Var.z2 = tL_help_promoData.psa_message;
-                        pq7Var.r2 = tL_help_promoData.expires;
-                        SharedPreferences.Editor edit = pq7.f1().edit();
-                        edit.putLong("proxy_dialog", pq7Var.x2);
+                        cq7Var.B2 = pl4.q(str7, str8);
+                        cq7Var.z2 = tL_help_promoData.psa_message;
+                        cq7Var.r2 = tL_help_promoData.expires;
+                        SharedPreferences.Editor edit = cq7.g1().edit();
+                        edit.putLong("proxy_dialog", cq7Var.x2);
                         str = str3;
-                        edit.putString(str, pq7Var.B2);
-                        edit.putInt("promo_dialog_type", pq7Var.y2);
-                        String str10 = pq7Var.z2;
+                        edit.putString(str, cq7Var.B2);
+                        edit.putInt("promo_dialog_type", cq7Var.y2);
+                        String str10 = cq7Var.z2;
                         if (str10 != null) {
                             edit.putString("promo_psa_message", str10);
                         } else {
                             edit.remove("promo_psa_message");
                         }
-                        String str11 = pq7Var.A2;
+                        String str11 = cq7Var.A2;
                         if (str11 != null) {
                             edit.putString("promo_psa_type", str11);
                         } else {
                             edit.remove("promo_psa_type");
                         }
-                        edit.putInt("nextPromoInfoCheckTime", pq7Var.r2);
+                        edit.putInt("nextPromoInfoCheckTime", cq7Var.r2);
                         edit.commit();
-                        cn.g3(new fe7(pq7Var, tL_help_promoData, (byte) 13));
+                        cn.g3(new td7(cq7Var, tL_help_promoData, (byte) 12));
                         str2 = "proxy_dialog";
                         if (z) {
                             j = j2;
                         } else {
                             j = j2;
-                            cn.g3(new ll7((Object) pq7Var, j3, (Object) tL_help_promoData, i3, (byte) 9));
+                            cn.g3(new vk7((Object) cq7Var, j3, (Object) tL_help_promoData, i3, (byte) 9));
                         }
                     } else {
                         str = "proxyDialogAddress";
                         str2 = "proxy_dialog";
                         j = 0;
-                        pq7Var.r2 = pq7Var.getConnectionsManager().getCurrentTime() + 3600;
+                        cq7Var.r2 = cq7Var.getConnectionsManager().getCurrentTime() + 3600;
                         z = true;
                     }
                     if (z) {
-                        pq7Var.x2 = j;
-                        pq7.f1().edit().putLong(str2, pq7Var.x2).remove(str).putInt("nextPromoInfoCheckTime", pq7Var.r2).commit();
-                        pq7Var.t2 = 0;
-                        pq7Var.s2 = false;
-                        cn.g3(new co7(pq7Var, (byte) 18));
+                        cq7Var.x2 = j;
+                        cq7.g1().edit().putLong(str2, cq7Var.x2).remove(str).putInt("nextPromoInfoCheckTime", cq7Var.r2).commit();
+                        cq7Var.t2 = 0;
+                        cq7Var.s2 = false;
+                        cn.g3(new on7(cq7Var, (byte) 18));
                         break;
                     }
                 }
@@ -225,38 +225,38 @@ public final /* synthetic */ class gj implements RequestDelegate {
                 TLMethod_payments_assignPlayMarketTransaction tLMethod_payments_assignPlayMarketTransaction = (TLMethod_payments_assignPlayMarketTransaction) obj2;
                 if (!(tLObject instanceof TLRPC.Updates)) {
                     if (tL_error != null) {
-                        cn.g3(new dh6(i, tL_error, eVar2, tLMethod_payments_assignPlayMarketTransaction));
+                        cn.g3(new bh6(i, tL_error, eVar2, tLMethod_payments_assignPlayMarketTransaction));
                         break;
                     }
                 } else {
-                    pq7.v1(i).d4((TLRPC.Updates) tLObject, false);
+                    cq7.w1(i).e4((TLRPC.Updates) tLObject, false);
                     cn.g3(ti0Var);
                     break;
                 }
                 break;
             case 8:
-                cn.g3(new fl7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
+                cn.g3(new pk7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
                 break;
             case 9:
-                a2b a2bVar = (a2b) obj3;
+                a1b a1bVar = (a1b) obj3;
                 TLMethod_messages_editMessage tLMethod_messages_editMessage = (TLMethod_messages_editMessage) obj;
                 cn.g3(new sk0((ef[]) obj2, (byte) 9));
                 int i6 = this.b;
                 if (tL_error != null) {
-                    cn.g3(new qxa((Object) a2bVar, i6, (Object) tL_error, (Object) tLMethod_messages_editMessage, (byte) 1));
+                    cn.g3(new qwa((Object) a1bVar, i6, (Object) tL_error, (Object) tLMethod_messages_editMessage, (byte) 1));
                     break;
                 } else {
-                    pq7.v1(i6).d4((TLRPC.Updates) tLObject, false);
+                    cq7.w1(i6).e4((TLRPC.Updates) tLObject, false);
                     break;
                 }
             default:
                 TLMethod_messages_getAttachedStickers tLMethod_messages_getAttachedStickers = (TLMethod_messages_getAttachedStickers) obj2;
-                ax0 ax0Var = (ax0) obj;
-                if (tL_error != null && ql4.r(tL_error.text) && obj3 != null) {
-                    ql4.n(i).u(new Object[]{tLMethod_messages_getAttachedStickers, ax0Var}, obj3);
+                zw0 zw0Var = (zw0) obj;
+                if (tL_error != null && ol4.r(tL_error.text) && obj3 != null) {
+                    ol4.n(i).u(new Object[]{tLMethod_messages_getAttachedStickers, zw0Var}, obj3);
                     break;
                 } else {
-                    ax0Var.run(tLObject, tL_error);
+                    zw0Var.run(tLObject, tL_error);
                     break;
                 }
         }

@@ -3,7 +3,7 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public enum s00 implements Parcelable {
     /* JADX INFO: Fake field, exist only in values array */
@@ -11,7 +11,7 @@ public enum s00 implements Parcelable {
     /* JADX INFO: Fake field, exist only in values array */
     EF17("cross-platform");
 
-    public static final Parcelable.Creator<s00> CREATOR = new vtd((byte) 26);
+    public static final Parcelable.Creator<s00> CREATOR = new msd((byte) 26);
     public final String a;
 
     s00(String str) {
@@ -24,7 +24,7 @@ public enum s00 implements Parcelable {
                 return s00Var;
             }
         }
-        throw new r00(yz6.m("Attachment ", str, " not supported"));
+        throw new r00(jz6.n("Attachment ", str, " not supported"));
     }
 
     @Override // android.os.Parcelable

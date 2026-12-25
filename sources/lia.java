@@ -1,42 +1,27 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class lia extends ai5 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ xja R;
+public final /* synthetic */ class lia implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g10 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lia(xja xjaVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = xjaVar;
+    public /* synthetic */ lia(g10 g10Var, byte b) {
+        this.a = b;
+        this.b = g10Var;
     }
 
-    @Override // gp9
-    public final void u0(RecyclerView recyclerView, sp9 sp9Var, int i) {
-        switch (this.Q) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g10 g10Var = this.b;
+        switch (b) {
             case 0:
-                try {
-                    f34 f34Var = new f34((byte) 3, recyclerView.getContext(), this);
-                    f34Var.a = i;
-                    v0(f34Var);
-                    break;
-                } catch (Exception e) {
-                    tk4.g(e, true);
-                }
+                cn.I3(((oha) g10Var.j2).h);
+                break;
             default:
-                try {
-                    f34 f34Var2 = new f34((byte) 5, recyclerView.getContext(), this);
-                    f34Var2.a = i;
-                    v0(f34Var2);
-                    break;
-                } catch (Exception e2) {
-                    tk4.g(e2, true);
-                    return;
-                }
+                g10Var.requestFocus();
+                break;
         }
     }
 }

@@ -1,35 +1,68 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sl3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cm3 b;
+public final class sl3 extends ipb {
+    public final /* synthetic */ am3 S;
 
-    public /* synthetic */ sl3(cm3 cm3Var, byte b) {
-        this.a = b;
-        this.b = cm3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sl3(am3 am3Var) {
+        super(null, false);
+        this.S = am3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cm3 cm3Var = this.b;
-        switch (b) {
-            case 0:
-                cm3Var.Y3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cm3Var.invalidate();
-                break;
-            case 1:
-                cm3Var.Z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cm3Var.invalidate();
-                break;
-            default:
-                cm3Var.B4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cm3Var.invalidate();
-                break;
+    @Override // ipb
+    public final boolean c(TLRPC.Chat chat, TLRPC.User user) {
+        return (((chat == null || chat.linked_community_id == 0) && (user == null || user.linked_community_id == 0)) || this.S.R0) ? false : true;
+    }
+
+    @Override // ipb
+    public final boolean d(long j) {
+        am3 am3Var = this.S;
+        eq3 eq3Var = am3Var.G4;
+        if (eq3Var == null || am3Var.R0) {
+            return false;
+        }
+        int i = am3Var.I0;
+        if (j > 0) {
+            TLRPC.User b2 = cq7.w1(i).b2(Long.valueOf(j));
+            if (b2 == null || b2.linked_community_id == 0) {
+                return false;
+            }
+            eq3Var.showDialog(new ot2(eq3Var, b2.linked_community_id));
+            return true;
+        }
+        TLRPC.Chat O0 = cq7.w1(i).O0(Long.valueOf(-j));
+        if (O0 == null || O0.linked_community_id == 0) {
+            return false;
+        }
+        eq3Var.showDialog(new ot2(eq3Var, O0.linked_community_id));
+        return true;
+    }
+
+    @Override // ipb
+    public final void e() {
+        am3 am3Var = this.S;
+        wl3 wl3Var = am3Var.g0;
+        if (wl3Var == null) {
+            return;
+        }
+        wl3Var.u(am3Var);
+    }
+
+    @Override // ipb
+    public final void f(long j) {
+        am3 am3Var = this.S;
+        wl3 wl3Var = am3Var.g0;
+        if (wl3Var == null) {
+            return;
+        }
+        if (am3Var.M0 != 0) {
+            wl3Var.r();
+        } else {
+            wl3Var.k(am3Var);
         }
     }
 }

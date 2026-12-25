@@ -1,9 +1,75 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public interface l75 {
-    void a(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class l75 extends View {
+    public final k75 a;
+
+    public l75(Context context) {
+        super(context);
+        k75 k75Var = new k75();
+        this.a = k75Var;
+        k75Var.r = this;
+        k75Var.d.o0(this);
+    }
+
+    public k75 getDrawable() {
+        return this.a;
+    }
+
+    public TextPaint getTextPaint() {
+        return this.a.c;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        k75 k75Var = this.a;
+        k75Var.d.J();
+        co.release((View) null, k75Var.q);
+        k75Var.q = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        int width = getWidth() - getPaddingRight();
+        int height = getHeight() - getPaddingBottom();
+        k75 k75Var = this.a;
+        k75Var.setBounds(paddingLeft, paddingTop, width, height);
+        k75Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        k75 k75Var = this.a;
+        k75Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + k75Var.t, getPaddingBottom() + getPaddingTop() + k75Var.u);
+    }
+
+    public void setMessage(CharSequence charSequence) {
+        k75 k75Var = this.a;
+        k75Var.m = charSequence;
+        k75Var.s = -1;
+        requestLayout();
+    }
+
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
+    }
 }

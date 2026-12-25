@@ -2,9 +2,9 @@
 
 import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class qm0 extends df3 {
+public final class qm0 extends bf3 {
     public Bitmap a;
     public final /* synthetic */ sm0 b;
 
@@ -12,13 +12,13 @@ public final class qm0 extends df3 {
         this.b = sm0Var;
     }
 
-    @Override // df3, w31
+    @Override // bf3, u31
     public final void clear() {
         this.a = null;
         super.clear();
     }
 
-    @Override // df3
+    @Override // bf3
     public final void release() {
         this.b.o(this);
     }

@@ -1,104 +1,205 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class hlc extends FrameLayout {
-    public final yg0 a;
-    public final Paint b;
-    public final RectF c;
-    public final io d;
-    public glc e;
-    public String f;
-    public rn h;
-    public int n;
-    public boolean r;
-    public final /* synthetic */ jlc s;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class hlc {
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final String b;
+    public final int c;
+    public final gx4[] d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hlc(jlc jlcVar, Context context) {
-        super(context);
-        this.s = jlcVar;
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new io(this, 0L, 260L, m93.h);
-        setWillNotDraw(false);
-        anf.a(this);
-        yg0 yg0Var = new yg0(context);
-        this.a = yg0Var;
-        addView(yg0Var, mgf.d(20, 20.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
+    static {
+        String str = swc.a;
+        f = "0";
+        g = "1";
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0027  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(boolean z) {
-        boolean z2;
-        glc glcVar = this.e;
-        if (glcVar != null) {
-            long j = glcVar.a;
-            jlc jlcVar = this.s;
-            if (j == 0 ? glcVar.b.equals(jlcVar.c0) : j == jlcVar.b0) {
-                z2 = true;
-                this.r = z2;
-                if (!z) {
-                    this.d.f(true, z2 ? 1.0f : 0.0f);
+    public hlc(String str, gx4... gx4VarArr) {
+        tjf.f(gx4VarArr.length > 0);
+        this.b = str;
+        this.d = gx4VarArr;
+        this.a = gx4VarArr.length;
+        String str2 = gx4VarArr[0].t;
+        this.c = TextUtils.isEmpty(str2) ? lt7.h(gx4VarArr[0].s) : lt7.h(str2);
+        String str3 = gx4VarArr[0].d;
+        str3 = (str3 == null || str3.equals("und")) ? "" : str3;
+        int i = gx4VarArr[0].f | TLObject.FLAG_14;
+        for (int i2 = 1; i2 < gx4VarArr.length; i2++) {
+            String str4 = gx4VarArr[i2].d;
+            if (!str3.equals((str4 == null || str4.equals("und")) ? "" : str4)) {
+                b("languages", i2, gx4VarArr[0].d, gx4VarArr[i2].d);
+                return;
+            } else {
+                if (i != (gx4VarArr[i2].f | TLObject.FLAG_14)) {
+                    b("role flags", i2, Integer.toBinaryString(gx4VarArr[0].f), Integer.toBinaryString(gx4VarArr[i2].f));
+                    return;
                 }
-                invalidate();
             }
         }
-        z2 = false;
-        this.r = z2;
-        if (!z) {
-        }
-        invalidate();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        jlc jlcVar = this.s;
-        TextPaint textPaint = jlcVar.o0;
-        h8c h8cVar = jlcVar.e;
-        float f = this.d.f(false, this.r ? 1.0f : 0.0f);
-        int u0 = l8c.u0(l8c.lk, h8cVar);
-        RectF rectF = this.c;
-        rectF.set(cn.M(3.0f), (getHeight() - cn.M(28.0f)) / 2.0f, getWidth() - cn.M(3.0f), (cn.M(28.0f) + getHeight()) / 2.0f);
-        int f2 = or2.f(f, l8c.u0(l8c.I5, h8cVar), u0);
-        Paint paint = this.b;
-        paint.setColor(f2);
-        canvas.drawRoundRect(rectF, cn.M(10.0f), cn.M(10.0f), paint);
-        int f3 = or2.f(f, l8c.u0(l8c.A6, h8cVar), l8c.u0(l8c.ok, h8cVar));
-        rn rnVar = this.h;
-        if (rnVar != null && this.n != f3) {
-            this.n = f3;
-            rnVar.setColorFilter(new PorterDuffColorFilter(f3, PorterDuff.Mode.SRC_IN));
-            this.a.invalidate();
-        }
-        if (this.f != null) {
-            textPaint.setColor(f3);
-            canvas.drawText(this.f, cn.M(15.0f), rectF.centerY() - ((textPaint.ascent() + textPaint.descent()) / 2.0f), textPaint);
+    public static void b(String str, int i, String str2, String str3) {
+        StringBuilder m = bxb.m("Different ", str, " combined in one TrackGroup: '", str2, "' (track 0) and '");
+        m.append(str3);
+        m.append("' (track ");
+        m.append(i);
+        m.append(")");
+        b2e.e("TrackGroup", "", new IllegalStateException(m.toString()));
+    }
+
+    public final int a(gx4 gx4Var) {
+        int i = 0;
+        while (true) {
+            gx4[] gx4VarArr = this.d;
+            if (i >= gx4VarArr.length) {
+                return -1;
+            }
+            if (gx4Var == gx4VarArr[i]) {
+                return i;
+            }
+            i++;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        if (this.f == null) {
-            M = cn.M(44.0f);
-        } else {
-            M = cn.M(15.0f) + cn.M(15.0f) + ((int) Math.ceil(this.s.o0.measureText(this.f)));
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        gx4[] gx4VarArr = this.d;
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(gx4VarArr.length);
+        int length = gx4VarArr.length;
+        int i = 0;
+        while (i < length) {
+            gx4 gx4Var = gx4VarArr[i];
+            List list = gx4Var.w;
+            Bundle bundle2 = new Bundle();
+            bundle2.putString(gx4.a0, gx4Var.a);
+            bundle2.putString(gx4.b0, gx4Var.b);
+            String str = gx4.F0;
+            x06 x06Var = gx4Var.c;
+            ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(x06Var.size());
+            int size = x06Var.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = x06Var.get(i2);
+                i2++;
+                xb6 xb6Var = (xb6) obj;
+                xb6Var.getClass();
+                Bundle bundle3 = new Bundle();
+                gx4[] gx4VarArr2 = gx4VarArr;
+                String str2 = xb6Var.a;
+                int i3 = length;
+                if (str2 != null) {
+                    bundle3.putString(xb6.c, str2);
+                }
+                bundle3.putString(xb6.d, xb6Var.b);
+                arrayList2.add(bundle3);
+                gx4VarArr = gx4VarArr2;
+                length = i3;
+            }
+            gx4[] gx4VarArr3 = gx4VarArr;
+            int i4 = length;
+            bundle2.putParcelableArrayList(str, arrayList2);
+            bundle2.putString(gx4.c0, gx4Var.d);
+            bundle2.putInt(gx4.d0, gx4Var.e);
+            bundle2.putInt(gx4.e0, gx4Var.f);
+            bundle2.putFloat(gx4.O0, gx4Var.g);
+            int i5 = gx4Var.h;
+            if (i5 != gx4.Z.h) {
+                bundle2.putInt(gx4.G0, i5);
+            }
+            bundle2.putInt(gx4.f0, gx4Var.i);
+            bundle2.putInt(gx4.g0, gx4Var.j);
+            bundle2.putString(gx4.h0, gx4Var.l);
+            String str3 = gx4Var.n;
+            if (str3 != null) {
+                bundle2.putString(gx4.K0, str3);
+            }
+            bundle2.putString(gx4.i0, gx4Var.s);
+            bundle2.putString(gx4.j0, gx4Var.t);
+            bundle2.putInt(gx4.k0, gx4Var.u);
+            for (int i6 = 0; i6 < list.size(); i6++) {
+                bundle2.putByteArray(gx4.l0 + "_" + Integer.toString(i6, 36), (byte[]) list.get(i6));
+            }
+            bundle2.putParcelable(gx4.m0, gx4Var.x);
+            bundle2.putLong(gx4.n0, gx4Var.y);
+            bundle2.putInt(gx4.o0, gx4Var.A);
+            bundle2.putInt(gx4.p0, gx4Var.B);
+            bundle2.putInt(gx4.N0, gx4Var.C);
+            bundle2.putInt(gx4.I0, gx4Var.D);
+            bundle2.putInt(gx4.J0, gx4Var.E);
+            bundle2.putFloat(gx4.q0, gx4Var.F);
+            bundle2.putInt(gx4.r0, gx4Var.G);
+            bundle2.putBoolean(gx4.M0, gx4Var.H);
+            bundle2.putFloat(gx4.s0, gx4Var.I);
+            bundle2.putByteArray(gx4.t0, gx4Var.J);
+            bundle2.putInt(gx4.u0, gx4Var.K);
+            rq2 rq2Var = gx4Var.L;
+            if (rq2Var != null) {
+                String str4 = gx4.v0;
+                Bundle bundle4 = new Bundle();
+                bundle4.putInt(rq2.j, rq2Var.a);
+                bundle4.putInt(rq2.k, rq2Var.b);
+                bundle4.putInt(rq2.l, rq2Var.c);
+                bundle4.putByteArray(rq2.m, rq2Var.d);
+                bundle4.putInt(rq2.n, rq2Var.e);
+                bundle4.putInt(rq2.o, rq2Var.f);
+                bundle2.putBundle(str4, bundle4);
+            }
+            bundle2.putInt(gx4.H0, gx4Var.M);
+            bundle2.putInt(gx4.w0, gx4Var.N);
+            bundle2.putInt(gx4.L0, gx4Var.O);
+            bundle2.putInt(gx4.x0, gx4Var.P);
+            bundle2.putInt(gx4.y0, gx4Var.Q);
+            bundle2.putInt(gx4.z0, gx4Var.R);
+            bundle2.putInt(gx4.A0, gx4Var.S);
+            bundle2.putInt(gx4.B0, gx4Var.T);
+            bundle2.putInt(gx4.D0, gx4Var.V);
+            bundle2.putInt(gx4.E0, gx4Var.W);
+            bundle2.putInt(gx4.C0, gx4Var.X);
+            arrayList.add(bundle2);
+            i++;
+            gx4VarArr = gx4VarArr3;
+            length = i4;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), i2);
+        bundle.putParcelableArrayList(f, arrayList);
+        bundle.putString(g, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && hlc.class == obj.getClass()) {
+            hlc hlcVar = (hlc) obj;
+            if (this.b.equals(hlcVar.b) && Arrays.equals(this.d, hlcVar.d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.e;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = Arrays.hashCode(this.d) + yw2.k(527, 31, this.b);
+        this.e = hashCode;
+        return hashCode;
+    }
+
+    public final String toString() {
+        return this.b + ": " + Arrays.toString(this.d);
     }
 }

@@ -1,29 +1,27 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class bt3 implements ct3 {
-    public long a;
+public final class bt3 {
+    public final String a;
+    public final String b;
+    public final String c;
 
-    @Override // ct3
-    public final int c(int i, int i2, float[] fArr) {
-        int nativeDecodeRead;
-        long j = this.a;
-        if (j == 0) {
-            return 0;
-        }
-        nativeDecodeRead = DictationAsr.nativeDecodeRead(j, fArr, i, i2);
-        return Math.max(0, nativeDecodeRead);
+    public bt3(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str2.isEmpty() ? str : jz6.n(str, "/", str2);
     }
 
-    @Override // java.lang.AutoCloseable
-    public final synchronized void close() {
-        long j = this.a;
-        if (j != 0) {
-            DictationAsr.nativeDecodeClose(j);
-            this.a = 0L;
-        }
+    public final boolean a() {
+        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b) && TextUtils.isEmpty(this.c);
+    }
+
+    public bt3(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 }

@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class sj3 implements q95, y0d {
+public final /* synthetic */ class sj3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d1d b;
+    public final /* synthetic */ yj3 b;
+    public final /* synthetic */ InterruptedException c;
 
-    public /* synthetic */ sj3(d1d d1dVar, byte b) {
+    public /* synthetic */ sj3(yj3 yj3Var, InterruptedException interruptedException, byte b) {
         this.a = b;
-        this.b = d1dVar;
+        this.b = yj3Var;
+        this.c = interruptedException;
     }
 
-    @Override // q95
-    public final void c(v0d v0dVar) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        this.b.c(v0dVar);
+        InterruptedException interruptedException = this.c;
+        yj3 yj3Var = this.b;
+        switch (b) {
+            case 0:
+                yj3Var.h.c(jzc.a(interruptedException, -9223372036854775807L));
+                break;
+            default:
+                yj3Var.h.c(new jzc(interruptedException));
+                break;
+        }
     }
 }

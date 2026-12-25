@@ -1,37 +1,9 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class i4c {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final cyf f;
-
-    static {
-        String str;
-        int i = n1c.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = iof.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = n1c.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = iof.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = iof.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(iof.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = cyf.d;
-    }
+    public static final l61 a = new l61((zt7) null, false);
+    public static final l61 b = new l61((zt7) null, true);
+    public static final l61 c = new l61(zt7.c, false);
 }

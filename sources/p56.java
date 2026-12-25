@@ -1,35 +1,31 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class p56 extends ClickableSpan {
-    public final /* synthetic */ i01[] a;
-    public final /* synthetic */ TLRPC.TL_chatInviteImporter b;
+public final /* synthetic */ class p56 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r56 b;
 
-    public p56(i01[] i01VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
-        this.a = i01VarArr;
-        this.b = tL_chatInviteImporter;
+    public /* synthetic */ p56(r56 r56Var, byte b) {
+        this.a = b;
+        this.b = r56Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e T = LaunchActivity.T();
-        if (T != null) {
-            T.presentFragment(ProfileActivity.m3(this.b.user_id));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        r56 r56Var = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new h56(r56Var, tL_error, tLObject, (byte) 1));
+                break;
+            default:
+                cn.g3(new af5(r56Var, tL_error, (byte) 24));
+                break;
         }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
     }
 }

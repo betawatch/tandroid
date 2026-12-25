@@ -1,122 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_searchGlobal;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qq3 extends FrameLayout {
-    public boolean a;
-    public final /* synthetic */ rq3 b;
+public final /* synthetic */ class qq3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qq3(rq3 rq3Var, Context context) {
-        super(context);
-        this.b = rq3Var;
+    public /* synthetic */ qq3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 4;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        rq3 rq3Var = this.b;
-        int size = rq3Var.Q.size();
-        int i5 = rq3Var.r;
-        boolean z = i5 == 0 && rq3Var.h == 0 && pq7.v1(rq3Var.J).W.f(2305843009213693953L) != null;
-        View view = (View) getParent();
-        int i6 = view instanceof so0 ? ((so0) view).i3 : 0;
-        boolean z2 = rq3Var.N;
-        int paddingTop = view.getPaddingTop();
-        int paddingBottom = view.getPaddingBottom();
-        int i7 = paddingTop - i6;
-        if (i5 == 1 && size == 1 && ((pq3) rq3Var.Q.get(0)).a == 19) {
-            i3 = View.MeasureSpec.getSize(i2);
-            if (i3 == 0) {
-                i3 = view.getMeasuredHeight();
-            }
-            if (i3 == 0) {
-                i3 = (cn.q.y - a.getCurrentActionBarHeight()) - cn.m;
-            }
-            if (rq3Var.V.O) {
-                i3 += cn.M(81.0f);
-            }
-        } else {
-            if (size != 0 && (i7 != 0 || z)) {
-                int size2 = View.MeasureSpec.getSize(i2);
-                if (size2 == 0) {
-                    size2 = view.getMeasuredHeight();
-                }
-                if (size2 == 0) {
-                    size2 = (cn.q.y - a.getCurrentActionBarHeight()) - cn.m;
-                }
-                int i8 = size2 - i6;
-                int M = cn.M(yxa.l1 ? 76.0f : 70.0f);
-                int i9 = 0;
-                for (int i10 = 0; i10 < size; i10++) {
-                    int i11 = ((pq3) rq3Var.Q.get(i10)).a;
-                    ArrayList arrayList = rq3Var.Q;
-                    if (i11 == 0) {
-                        if (((pq3) arrayList.get(i10)).f && !z2) {
-                            i9 += cn.M(yxa.l1 ? 86.0f : 91.0f);
-                        }
-                        i9 += M;
-                    } else {
-                        if (((pq3) arrayList.get(i10)).a != 1) {
-                        }
-                        i9 += M;
-                    }
-                }
-                int i12 = (size - 1) + i9;
-                ArrayList arrayList2 = rq3Var.d;
-                if (arrayList2 != null) {
-                    i12 = dg9.w(52.0f, (rq3Var.d.size() - 1) + (cn.M(58.0f) * arrayList2.size()), i12);
-                }
-                int i13 = z ? M + 1 : 0;
-                if (i12 < i8) {
-                    i3 = ((i8 - i12) + i13) - paddingBottom;
-                    if (i7 != 0) {
-                        i3 -= cn.m;
-                        if (!z2) {
-                            if (!rq3Var.W) {
-                                i3 -= a.getCurrentActionBarHeight();
-                                if (getParent() instanceof cq3) {
-                                    i4 = ((cq3) getParent()).D3;
-                                    i3 -= i4;
-                                }
-                            }
-                        }
-                        i3 -= i7;
-                    }
-                } else {
-                    int i14 = i12 - i8;
-                    if (i14 < i13) {
-                        i3 = (i13 - i14) - paddingBottom;
-                        if (i7 != 0) {
-                            i3 -= cn.m;
-                            if (!z2) {
-                                if (!rq3Var.W) {
-                                    i3 -= a.getCurrentActionBarHeight();
-                                    if (getParent() instanceof cq3) {
-                                        i4 = ((cq3) getParent()).D3;
-                                        i3 -= i4;
-                                    }
-                                }
-                            }
-                            i3 -= i7;
-                        }
-                    }
-                }
-            }
-            i3 = 0;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                cn.g3(new rq3((wq3) obj2, this.b, (TLMethod_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
+                break;
+            case 1:
+                cn.g3(new rq3((yq3) obj2, this.b, (TLMethod_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
+                break;
+            case 2:
+                cn.g3(new rq3((epa) obj2, tLObject, (qoa) obj, this.d, this.b));
+                break;
+            case 3:
+                cn.g3(new rq3((qfb) obj2, (int[]) obj, tLObject, this.b, this.d));
+                break;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                break;
         }
-        int i15 = i3 >= 0 ? i3 : 0;
-        if (rq3Var.W) {
-            i15 += cn.M(1000.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i15, TLObject.FLAG_30));
+    }
+
+    public /* synthetic */ qq3(epa epaVar, qoa qoaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = epaVar;
+        this.c = qoaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public /* synthetic */ qq3(qfb qfbVar, int[] iArr, int i, boolean z) {
+        this.a = (byte) 3;
+        this.e = qfbVar;
+        this.c = iArr;
+        this.b = i;
+        this.d = z;
+    }
+
+    public /* synthetic */ qq3(jtc jtcVar, int i, TLMethod_messages_searchGlobal tLMethod_messages_searchGlobal, boolean z, byte b) {
+        this.a = b;
+        this.e = jtcVar;
+        this.b = i;
+        this.c = tLMethod_messages_searchGlobal;
+        this.d = z;
     }
 }

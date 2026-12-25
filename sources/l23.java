@@ -1,83 +1,64 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l23 implements c15 {
-    public final /* synthetic */ byte a;
+public abstract class l23 extends c2 implements g23 {
+    public static final k23 b = new k23(xr5.a, new j23((byte) 0));
 
-    public /* synthetic */ l23(fs5 fs5Var) {
-        this.a = (byte) 2;
+    public l23() {
+        super(xr5.a);
     }
 
-    @Override // c15
-    public final Object invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                i23 i23Var = (i23) obj;
-                if (i23Var instanceof n23) {
-                    return (n23) i23Var;
-                }
-                return null;
-            case 1:
-                x23 x23Var = (x23) obj;
-                x23Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", x23Var);
-                return ho2.e;
-            default:
-                qx7 qx7Var = (qx7) obj;
-                Map a = qx7Var.a();
-                LinkedHashMap linkedHashMap = qx7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            a19 a19Var = (a19) entry.getKey();
-                            Set set = (Set) entry.getValue();
-                            String c = fs5.c(System.currentTimeMillis());
-                            if (set.contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    qx7Var.c(a19Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    wo6.i(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                a19Var.getClass();
-                                qx7Var.b();
-                                linkedHashMap.remove(a19Var);
-                            }
-                        }
-                    } else {
-                        a19 a19Var2 = fs5.c;
-                        if (j == 0) {
-                            a19Var2.getClass();
-                            qx7Var.b();
-                            linkedHashMap.remove(a19Var2);
-                        } else {
-                            qx7Var.c(a19Var2, Long.valueOf(j));
-                        }
-                    }
-                }
-                return null;
+    public void d(i23 i23Var, Runnable runnable) {
+        ih3.d.d(i23Var, runnable);
+    }
+
+    public boolean e(i23 i23Var) {
+        return !(this instanceof msc);
+    }
+
+    public l23 f(int i) {
+        sff.a(i);
+        return new qh6(this, i);
+    }
+
+    @Override // c2, i23
+    public final g23 get(h23 h23Var) {
+        g23 g23Var;
+        h23Var.getClass();
+        if (!(h23Var instanceof k23)) {
+            if (xr5.a == h23Var) {
+                return this;
+            }
+            return null;
         }
+        k23 k23Var = (k23) h23Var;
+        h23 h23Var2 = this.a;
+        if ((h23Var2 == k23Var || k23Var.b == h23Var2) && (g23Var = (g23) k23Var.a.invoke(this)) != null) {
+            return g23Var;
+        }
+        return null;
     }
 
-    public /* synthetic */ l23(byte b) {
-        this.a = b;
+    @Override // c2, i23
+    public final i23 minusKey(h23 h23Var) {
+        h23Var.getClass();
+        if (h23Var instanceof k23) {
+            k23 k23Var = (k23) h23Var;
+            h23 h23Var2 = this.a;
+            if (h23Var2 != k23Var && k23Var.b != h23Var2) {
+                return this;
+            }
+            if (((g23) k23Var.a.invoke(this)) == null) {
+                return this;
+            }
+        } else if (xr5.a != h23Var) {
+            return this;
+        }
+        return t94.a;
+    }
+
+    public String toString() {
+        return getClass().getSimpleName() + '@' + oe3.a(this);
     }
 }

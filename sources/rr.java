@@ -9,11 +9,11 @@ import android.view.DragEvent;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class rr {
     public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        v03 v03Var;
+        t03 t03Var;
         activity.requestDragAndDropPermissions(dragEvent);
         int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
         textView.beginBatchEdit();
@@ -21,14 +21,14 @@ public abstract class rr {
             Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
             ClipData clipData = dragEvent.getClipData();
             if (Build.VERSION.SDK_INT >= 31) {
-                v03Var = new u03(clipData, 3);
+                t03Var = new s03(clipData, 3);
             } else {
-                w03 w03Var = new w03();
-                w03Var.b = clipData;
-                w03Var.c = (byte) 3;
-                v03Var = w03Var;
+                u03 u03Var = new u03();
+                u03Var.b = clipData;
+                u03Var.c = (byte) 3;
+                t03Var = u03Var;
             }
-            m4d.j(textView, v03Var.build());
+            b3d.j(textView, t03Var.build());
             textView.endBatchEdit();
             return true;
         } catch (Throwable th) {
@@ -38,18 +38,18 @@ public abstract class rr {
     }
 
     public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        v03 v03Var;
+        t03 t03Var;
         activity.requestDragAndDropPermissions(dragEvent);
         ClipData clipData = dragEvent.getClipData();
         if (Build.VERSION.SDK_INT >= 31) {
-            v03Var = new u03(clipData, 3);
+            t03Var = new s03(clipData, 3);
         } else {
-            w03 w03Var = new w03();
-            w03Var.b = clipData;
-            w03Var.c = (byte) 3;
-            v03Var = w03Var;
+            u03 u03Var = new u03();
+            u03Var.b = clipData;
+            u03Var.c = (byte) 3;
+            t03Var = u03Var;
         }
-        m4d.j(view, v03Var.build());
+        b3d.j(view, t03Var.build());
         return true;
     }
 }

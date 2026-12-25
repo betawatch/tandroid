@@ -1,46 +1,53 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kq6 implements RequestDelegate {
+public final /* synthetic */ class kq6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sq6 b;
+    public final /* synthetic */ pq6 b;
+    public final /* synthetic */ oq6 c;
 
-    public /* synthetic */ kq6(sq6 sq6Var, byte b) {
+    public /* synthetic */ kq6(pq6 pq6Var, oq6 oq6Var, byte b) {
         this.a = b;
-        this.b = sq6Var;
+        this.b = pq6Var;
+        this.c = oq6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        sq6 sq6Var = this.b;
+        oq6 oq6Var = this.c;
+        pq6 pq6Var = this.b;
         switch (b) {
             case 0:
-                if (tL_error == null) {
-                    sq6Var.getMessagesController().d4((TLRPC.Updates) tLObject, false);
-                    break;
+                ArrayList arrayList = pq6Var.M;
+                arrayList.remove(oq6Var);
+                pq6Var.N.l(oq6Var.a);
+                if (arrayList.isEmpty()) {
+                    pq6.s();
                 }
+                v28.e().k(v28.M4, new Object[0]);
                 break;
             case 1:
-                if (tL_error == null) {
-                    sq6Var.getMessagesController().d4((TLRPC.Updates) tLObject, false);
-                    break;
+                ArrayList arrayList2 = pq6Var.M;
+                arrayList2.remove(oq6Var);
+                pq6Var.N.l(oq6Var.a);
+                if (arrayList2.isEmpty()) {
+                    pq6.s();
                 }
+                v28.e().k(v28.M4, new Object[0]);
                 break;
             default:
-                if (!(tLObject instanceof TLRPC.TL_messages_affectedMessages)) {
-                    sq6Var.getClass();
-                    break;
-                } else {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    sq6Var.getMessagesController().b4(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
-                    break;
+                ArrayList arrayList3 = pq6Var.M;
+                arrayList3.remove(oq6Var);
+                pq6Var.N.l(oq6Var.a);
+                if (arrayList3.isEmpty()) {
+                    pq6.s();
                 }
+                v28.e().k(v28.M4, new Object[0]);
+                break;
         }
     }
 }

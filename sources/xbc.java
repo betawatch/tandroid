@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class xbc {
-    public final Object[] a;
-    public final g23[] b;
+import android.graphics.Bitmap;
 
-    public xbc(int i, k23 k23Var) {
-        this.a = new Object[i];
-        this.b = new g23[i];
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class xbc {
+    public final Bitmap a;
+    public final io b;
+
+    public xbc(ybc ybcVar, Bitmap bitmap) {
+        this.b = new io(0.0f, ybcVar.q, 0L, 240L, k93.h);
+        this.a = bitmap;
     }
 }

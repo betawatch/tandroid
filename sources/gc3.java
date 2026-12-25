@@ -1,43 +1,42 @@
 // default package
 
+import android.content.DialogInterface;
+import android.content.SharedPreferences;
 import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gc3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataSettingsActivity b;
+public final /* synthetic */ class gc3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ DataSettingsActivity a;
+    public final /* synthetic */ SharedPreferences b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ gc3(DataSettingsActivity dataSettingsActivity, byte b) {
-        this.a = b;
-        this.b = dataSettingsActivity;
+    public /* synthetic */ gc3(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
+        this.a = dataSettingsActivity;
+        this.b = sharedPreferences;
+        this.c = i;
     }
 
-    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        ?? r9;
-        byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                dataSettingsActivity.getMediaDataController().H(true);
-                break;
-            case 1:
-                dataSettingsActivity.a0 = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.A0(r9 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            default:
-                da1.n0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                gc3 gc3Var = new gc3(dataSettingsActivity2, b2);
-                cn.h3(gc3Var, 100L);
-                da1.k0(new vpc((Object) dataSettingsActivity2, (Object) gc3Var, System.currentTimeMillis(), (byte) 1));
-                break;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        int i2;
+        DataSettingsActivity dataSettingsActivity = this.a;
+        dataSettingsActivity.getClass();
+        if (i != 0) {
+            i2 = 3;
+            if (i != 1) {
+                i2 = i != 2 ? i != 3 ? -1 : 2 : 1;
+            }
+        } else {
+            i2 = 0;
+        }
+        if (i2 != -1) {
+            this.b.edit().putInt("VoipDataSaving", i2).commit();
+            dataSettingsActivity.Y = true;
+        }
+        ra2 ra2Var = dataSettingsActivity.a;
+        if (ra2Var != null) {
+            ra2Var.g(this.c);
         }
     }
 }

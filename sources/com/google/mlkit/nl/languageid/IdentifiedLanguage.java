@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,18 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        g5e g5eVar = new g5e("IdentifiedLanguage", (byte) 11);
-        g5e g5eVar2 = new g5e((byte) 5);
-        ((g5e) g5eVar.d).d = g5eVar2;
-        g5eVar.d = g5eVar2;
-        g5eVar2.c = this.a;
-        g5eVar2.b = "languageTag";
+        x3e x3eVar = new x3e("IdentifiedLanguage", (byte) 11);
+        x3e x3eVar2 = new x3e((byte) 5);
+        ((x3e) x3eVar.d).d = x3eVar2;
+        x3eVar.d = x3eVar2;
+        x3eVar2.c = this.a;
+        x3eVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        l9e l9eVar = new l9e((byte) 5);
-        ((g5e) g5eVar.d).d = l9eVar;
-        g5eVar.d = l9eVar;
-        l9eVar.c = valueOf;
-        l9eVar.b = "confidence";
-        return g5eVar.toString();
+        c8e c8eVar = new c8e((byte) 5);
+        ((x3e) x3eVar.d).d = c8eVar;
+        x3eVar.d = c8eVar;
+        c8eVar.c = valueOf;
+        c8eVar.b = "confidence";
+        return x3eVar.toString();
     }
 }

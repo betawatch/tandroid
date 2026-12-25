@@ -1,54 +1,42 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ko1 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ko1 implements uwc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yx1 b;
+    public final /* synthetic */ wx1 b;
 
-    public /* synthetic */ ko1(yx1 yx1Var, byte b) {
+    public /* synthetic */ ko1(wx1 wx1Var, byte b) {
         this.a = b;
-        this.b = yx1Var;
+        this.b = wx1Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // uwc
+    public final Object run() {
         byte b = this.a;
-        yx1 yx1Var = this.b;
+        wx1 wx1Var = this.b;
         switch (b) {
             case 0:
-                fu1 fu1Var = yx1Var.q2;
-                if (fu1Var != null) {
-                    fu1Var.c(false);
-                    break;
-                }
-                break;
-            case 1:
-                yx1Var.K9();
-                break;
-            case 2:
-                yx1Var.E6(false, true, 0.0f);
-                break;
-            case 3:
-                yx1Var.E6(false, true, 0.0f);
-                break;
-            case 4:
-                yx1Var.E6(false, true, 0.0f);
-                break;
-            case 5:
-                yx1Var.E6(false, true, 0.0f);
-                break;
-            case 6:
-                yx1Var.E6(false, true, 0.0f);
-                break;
-            case 7:
-                yx1Var.Pc = null;
-                break;
+                return wx1Var.getSimpleMenuOverlay();
             default:
-                yx1Var.E6(false, true, 0.0f);
-                break;
+                if (ml6.e(65536) && m6c.c()) {
+                    m6c m6cVar = wx1Var.C0;
+                    if (m6cVar == null || m6cVar.e) {
+                        if (wx1Var.getParentActivity() != null && m6c.c() && wx1Var.E0 != null && wx1Var.q1 != null) {
+                            m6c m6cVar2 = wx1Var.C0;
+                            if (m6cVar2 != null) {
+                                cn.F2(m6cVar2);
+                            }
+                            m6c m6cVar3 = new m6c(wx1Var.getParentActivity(), new bl1(wx1Var, r1, (byte) 5));
+                            wx1Var.C0 = m6cVar3;
+                            m6c[] m6cVarArr = {m6cVar3};
+                            jw1 jw1Var = wx1Var.q1;
+                            jw1Var.addView(m6cVar3, jw1Var.indexOfChild(wx1Var.E0) + 1, eff.c(-1.0f, -1));
+                        }
+                    }
+                    return wx1Var.C0;
+                }
+                return null;
         }
     }
 }

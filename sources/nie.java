@@ -1,89 +1,49 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nie extends sue {
-    private static final nie zzb;
-    private qve zzd = d3f.e;
+public final class nie extends uie {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ uie e;
 
-    static {
-        nie nieVar = new nie();
-        zzb = nieVar;
-        sue.k(nie.class, nieVar);
+    public nie(uie uieVar, int i, int i2) {
+        this.e = uieVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static gie n() {
-        return (gie) zzb.f();
+    @Override // hie
+    public final int g() {
+        return this.e.h() + this.c + this.d;
     }
 
-    public static void o(nie nieVar, ArrayList arrayList) {
-        qve qveVar = nieVar.zzd;
-        if (!((ske) qveVar).a) {
-            qveVar = qveVar.zzd(qveVar.size() << 1);
-            nieVar.zzd = qveVar;
-        }
-        Charset charset = xve.a;
-        int size = arrayList.size();
-        if (qveVar instanceof ArrayList) {
-            ((ArrayList) qveVar).ensureCapacity(qveVar.size() + size);
-        } else if (qveVar instanceof d3f) {
-            d3f d3fVar = (d3f) qveVar;
-            int i = d3fVar.c + size;
-            int length = d3fVar.b.length;
-            if (i > length) {
-                if (length != 0) {
-                    while (length < i) {
-                        length = Math.max(((length * 3) / 2) + 1, 10);
-                    }
-                    d3fVar.b = Arrays.copyOf(d3fVar.b, length);
-                } else {
-                    d3fVar.b = new Object[Math.max(i, 10)];
-                }
-            }
-        }
-        int size2 = qveVar.size();
-        int size3 = arrayList.size();
-        for (int i2 = 0; i2 < size3; i2++) {
-            Object obj = arrayList.get(i2);
-            if (obj == null) {
-                String p = rl4.p(qveVar.size() - size2, "Element at index ", " is null.");
-                int size4 = qveVar.size();
-                while (true) {
-                    size4--;
-                    if (size4 < size2) {
-                        uod.j(p);
-                        return;
-                    }
-                    qveVar.remove(size4);
-                }
-            } else {
-                qveVar.add(obj);
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        gtf.a(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    @Override // sue
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new j3f(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", zhe.class});
-        }
-        if (i2 == 3) {
-            return new nie();
-        }
-        if (i2 == 4) {
-            return new gie(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // hie
+    public final int h() {
+        return this.e.h() + this.c;
+    }
+
+    @Override // hie
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override // uie, java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final uie subList(int i, int i2) {
+        gtf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

@@ -1,17 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class gfd {
-    public final float a;
-    public final float b;
-    public final boolean c;
-    public final boolean d;
+import android.graphics.Bitmap;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
 
-    public gfd(float f, float f2, boolean z, boolean z2) {
-        this.a = f;
-        this.b = f2;
-        this.c = z;
-        this.d = z2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gfd implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ gfd(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override // cxc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                hfd hfdVar = (hfd) obj3;
+                c cVar = (c) obj2;
+                String str = (String) obj;
+                hfdVar.d.setLoading(false);
+                if (str != null) {
+                    b61.b0(hfdVar).f0(str, false);
+                    break;
+                } else {
+                    hfdVar.finishFragment();
+                    cVar.Z();
+                    break;
+                }
+            case 1:
+                pfd pfdVar = (pfd) obj3;
+                e eVar = (e) obj2;
+                String str2 = (String) obj;
+                if (str2 != null) {
+                    b61.b0(pfdVar).f0(str2, false);
+                    break;
+                } else {
+                    pfdVar.finishFragment();
+                    if (eVar instanceof ycd) {
+                        cn.h3(new p89(eVar, (byte) 10), 300L);
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                tgd tgdVar = (tgd) obj3;
+                String str3 = (String) obj;
+                tgdVar.getClass();
+                ((cxc) obj2).a(str3);
+                if (str3 == null && !tgdVar.r) {
+                    if (tgdVar.getParentLayout() != null) {
+                        for (e eVar2 : tgdVar.getParentLayout().getFragmentStack()) {
+                            if (eVar2 instanceof ycd) {
+                                ((ycd) eVar2).h1();
+                            }
+                        }
+                    }
+                    tgdVar.finishFragment();
+                    break;
+                }
+                break;
+            case 3:
+                ((jhd) obj3).k0((TL_wallet.tonConnectSession) obj2, (cxc) obj);
+                break;
+            case 4:
+                akd akdVar = (akd) obj3;
+                l31 l31Var = (l31) obj;
+                ((vs5[]) obj2)[0].finishFragment();
+                wu wuVar = akdVar.f;
+                if (wuVar != null) {
+                    akdVar.finishFragment();
+                    wuVar.a(l31Var);
+                    break;
+                } else {
+                    k31.u(akdVar.getParentActivity(), l31Var.c);
+                    break;
+                }
+            default:
+                jkd jkdVar = (jkd) obj3;
+                jkdVar.getClass();
+                cn.g3(new l1d(jkdVar, (ikd) obj2, (Bitmap) obj, (byte) 22));
+                break;
+        }
     }
 }

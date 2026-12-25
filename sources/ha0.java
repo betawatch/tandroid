@@ -10,32 +10,32 @@ import android.util.Log;
 import com.google.android.gms.tasks.Task;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class ha0 {
     public static final long a = SystemClock.elapsedRealtime();
     public static final /* synthetic */ int b = 0;
 
     public static void a(Task task, Activity activity) {
-        v9e v9eVar = new v9e();
-        int incrementAndGet = v9e.f.incrementAndGet();
-        v9eVar.a = incrementAndGet;
-        v9e.e.put(incrementAndGet, v9eVar);
-        v9e.d.postDelayed(v9eVar, 600000L);
-        task.addOnCompleteListener(v9eVar);
+        m8e m8eVar = new m8e();
+        int incrementAndGet = m8e.f.incrementAndGet();
+        m8eVar.a = incrementAndGet;
+        m8e.e.put(incrementAndGet, m8eVar);
+        m8e.d.postDelayed(m8eVar, 600000L);
+        task.addOnCompleteListener(m8eVar);
         FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = v9eVar.a;
+        int i = m8eVar.a;
         Bundle bundle = new Bundle();
         bundle.putInt("resolveCallId", i);
         bundle.putInt("requestCode", 991);
         bundle.putLong("initializationElapsedRealtime", a);
-        yfe yfeVar = new yfe();
-        yfeVar.setArguments(bundle);
-        int i2 = v9eVar.a;
+        pee peeVar = new pee();
+        peeVar.setArguments(bundle);
+        int i2 = m8eVar.a;
         StringBuilder sb = new StringBuilder(58);
         sb.append("com.google.android.gms.wallet.AutoResolveHelper");
         sb.append(i2);
-        beginTransaction.add(yfeVar, sb.toString()).commit();
+        beginTransaction.add(peeVar, sb.toString()).commit();
     }
 
     public static void b(Activity activity, int i, int i2, Intent intent) {

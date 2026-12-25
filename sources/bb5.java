@@ -1,30 +1,30 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class bb5 {
-    public final boolean a;
-    public final boolean b;
+public final class bb5 extends BitmapShader {
+    public final Bitmap a;
+    public final cb5 b;
+    public final Matrix c;
 
-    public bb5(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public bb5(Bitmap bitmap) {
+        super(bitmap, r0, r0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new cb5();
+        this.c = new Matrix();
+        this.a = bitmap;
+        if (Build.VERSION.SDK_INT >= 33) {
+            setFilterMode(2);
         }
-        if (!(obj instanceof bb5)) {
-            return false;
-        }
-        bb5 bb5Var = (bb5) obj;
-        return this.a == bb5Var.a && this.b == bb5Var.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
     }
 }

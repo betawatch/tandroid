@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class iq {
     public final int a;
@@ -28,7 +28,7 @@ public final class iq {
             return false;
         }
         iq iqVar = (iq) obj;
-        return tjf.a(this.b, iqVar.b) && tjf.a(this.c, iqVar.c) && tjf.a(this.d, iqVar.d);
+        return lif.a(this.b, iqVar.b) && lif.a(this.c, iqVar.c) && lif.a(this.d, iqVar.d);
     }
 
     public final int hashCode() {

@@ -1,362 +1,282 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
 import android.os.SystemClock;
-import android.text.TextUtils;
-import android.util.Base64;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.util.ArrayList;
+import android.text.Layout;
 import java.util.Arrays;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.zip.GZIPInputStream;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getTranscriptionModels;
-import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class ju3 {
-    public static ArrayList a;
-    public static long b;
-    public static CountDownLatch c;
-    public static long d;
+public final class ju3 {
+    public static final k93 J = new k93(0.42d, 0.0d, 0.22d, 1.0d);
+    public final int[] A;
+    public final float B;
+    public boolean C;
+    public boolean D;
+    public float E;
+    public float F;
+    public int[] G;
+    public Runnable H;
+    public boolean I;
+    public final u02 b;
+    public boolean d;
+    public long e;
+    public float f;
+    public float g;
+    public Bitmap h;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public final Paint p;
+    public final Paint q;
+    public final LinearGradient r;
+    public final LinearGradient s;
+    public final LinearGradient t;
+    public final Matrix u;
+    public int v;
+    public int w;
+    public int x;
+    public float y;
+    public float z;
+    public long a = 900;
+    public final ceb c = new ceb(2600);
+    public float[] i = new float[0];
+    public float[] j = new float[0];
+    public final Paint o = new Paint(2);
 
-    public static synchronized ArrayList a() {
-        synchronized (ju3.class) {
-            if (a == null) {
-                String string = pq7.f1().getString("speech_models", null);
-                if (string == null) {
-                    return null;
-                }
-                try {
-                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
-                    int readInt32 = serializedData.readInt32(true);
-                    ArrayList arrayList = new ArrayList(readInt32);
-                    for (int i = 0; i < readInt32; i++) {
-                        arrayList.add(TLRPC.TL_transcriptionModel.TLdeserialize(serializedData, serializedData.readInt32(true), true));
-                    }
-                    serializedData.cleanup();
-                    a = arrayList;
-                } catch (Throwable th) {
-                    tk4.e("Dictation: speech models: cached list unreadable", th);
-                    pq7.f1().edit().remove("speech_models").apply();
-                }
-            }
-            return a;
-        }
+    public ju3(u02 u02Var) {
+        Paint paint = new Paint();
+        this.p = paint;
+        Paint paint2 = new Paint();
+        this.q = paint2;
+        this.u = new Matrix();
+        this.A = new int[2];
+        this.F = 0.06f;
+        this.b = u02Var;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.r = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 0, -16777216, tileMode);
+        this.s = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -16777216, 0, tileMode);
+        this.t = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 16777215, -1, tileMode);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        this.B = cn.M(22.0f);
     }
 
-    public static boolean b() {
-        ix3 q = ix3.q(hwc.k());
-        int e = a.e();
-        hx3 p = e == 1 ? q.p() : e == 2 ? q.o() : q.n();
-        return p != null && p.g;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x00e2, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x004b, code lost:
     
-        tk4.b("Dictation: speech models: " + r17 + " download stalled");
+        if (r1 != null) goto L12;
      */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x012f  */
-    /* JADX WARN: Removed duplicated region for block: B:89:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r4v11 */
-    /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    /* JADX WARN: Type inference failed for: r4v6, types: [java.io.File] */
-    /* JADX WARN: Type inference failed for: r4v7 */
-    /* JADX WARN: Type inference failed for: r4v8 */
-    /* JADX WARN: Type inference failed for: r4v9 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int c(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file, boolean z, iu3 iu3Var) {
-        int i;
-        int i2;
-        us7 us7Var;
-        File file2;
-        BufferedInputStream bufferedInputStream;
-        int i3 = 0;
-        if (tL_transcriptionModel != null) {
-            TLRPC.Document document = tL_transcriptionModel.document;
-            String str = "speech_doc_" + file.getName();
-            if (file.exists()) {
-                if (pq7.f1().getLong(str, 0L) != document.id) {
-                    if (!z && (!a.o() || !ix3.q(hwc.k()).p().g)) {
-                        tk4.b("Dictation: speech models: " + file.getName() + " has an update, not on Wi-Fi / auto-download");
-                        return 0;
-                    }
-                }
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            int k = hwc.k();
-            ok4 I = ok4.I(k);
-            File M = ok4.M(document, null, true, true);
-            if (M.exists()) {
-                i2 = 0;
-                file2 = M;
-                i = -1;
-            } else {
-                String t = ok4.t(null, document);
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                File[] fileArr = new File[1];
-                long[] jArr = {SystemClock.elapsedRealtime()};
-                hu3 hu3Var = new hu3(t, jArr, iu3Var, fileArr, M, countDownLatch);
-                int[] iArr = {j38.Z1, j38.a2, j38.b2};
-                i = -1;
-                cn.g3(new fl7(k, (Object) iArr, (Object) hu3Var, (Object) I, (Object) document, (byte) 13));
-                while (true) {
-                    try {
-                        try {
-                            i2 = i3;
-                        } catch (InterruptedException unused) {
-                            i2 = i3;
-                        }
-                        try {
-                            if (countDownLatch.await(10L, TimeUnit.SECONDS)) {
-                                break;
-                            }
-                            if (SystemClock.elapsedRealtime() - jArr[i2] > 120000) {
-                                break;
-                            }
-                            i3 = i2;
-                        } catch (InterruptedException unused2) {
-                            us7Var = new us7(k, (Object) iArr, (Object) hu3Var, (byte) 21);
-                            cn.g3(us7Var);
-                            File file3 = fileArr[i2];
-                            if (file3 == null) {
-                            }
-                            if (file2 != null) {
-                            }
-                        }
-                    } catch (Throwable th) {
-                        cn.g3(new us7(k, (Object) iArr, (Object) hu3Var, (byte) 21));
-                        throw th;
-                    }
-                }
-                us7Var = new us7(k, (Object) iArr, (Object) hu3Var, (byte) 21);
-                cn.g3(us7Var);
-                File file32 = fileArr[i2];
-                file2 = (file32 == null && file32.exists()) ? fileArr[i2] : null;
-            }
-            if (file2 != null) {
-                return i;
-            }
-            File parentFile = file.getParentFile();
-            StringBuilder sb = new StringBuilder();
-            sb.append(file.getName());
-            ?? r4 = ".part";
-            sb.append(".part");
-            File file4 = new File(parentFile, sb.toString());
+    public final void a(long j) {
+        this.a = j;
+        u02 u02Var = this.b;
+        Layout layout = u02Var.getLayout();
+        this.l = 0;
+        if (layout != null && layout.getWidth() > 0 && layout.getHeight() > 0) {
+            Bitmap bitmap = null;
             try {
-                try {
-                    file.getParentFile().mkdirs();
-                    bufferedInputStream = new BufferedInputStream(new FileInputStream(file2));
-                } catch (Throwable th2) {
-                    th = th2;
-                    try {
-                        tk4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
-                        return i;
-                    } finally {
-                        file4.delete();
-                        file2.delete();
-                    }
-                }
-            } catch (Throwable th3) {
-                th = th3;
-                r4 = file;
-                tk4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
-                return i;
+                bitmap = Bitmap.createBitmap(layout.getWidth() + cn.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(bitmap);
+                u02Var.getPaint().setColor(u02Var.getCurrentTextColor());
+                layout.draw(canvas);
+                this.l = f(1100, bitmap, false);
+            } catch (Throwable unused) {
             }
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file4);
-                try {
-                    bufferedInputStream.mark(2);
-                    int i4 = (bufferedInputStream.read() == 31 && bufferedInputStream.read() == 139) ? 1 : i2;
-                    bufferedInputStream.reset();
-                    InputStream gZIPInputStream = i4 != 0 ? new GZIPInputStream(bufferedInputStream, 65536) : bufferedInputStream;
-                    byte[] bArr = new byte[65536];
-                    while (true) {
-                        int read = gZIPInputStream.read(bArr);
-                        if (read <= 0) {
-                            break;
-                        }
-                        fileOutputStream.write(bArr, i2, read);
-                    }
-                    fileOutputStream.close();
-                    bufferedInputStream.close();
-                    if (!file4.renameTo(file)) {
-                        tk4.b("Dictation: speech models: couldn't store " + file.getName());
-                        return i;
-                    }
-                    pq7.f1().edit().putLong(str, document.id).apply();
-                    tk4.b("Dictation: speech models: " + file.getName() + " (" + TextUtils.join(",", tL_transcriptionModel.languages) + " v" + tL_transcriptionModel.version + "), " + file2.length() + " → " + file.length() + " bytes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
-                    return 1;
-                } catch (Throwable th4) {
-                    r4 = file;
-                    try {
-                        try {
-                            fileOutputStream.close();
-                            throw th4;
-                        } catch (Throwable th5) {
-                            th4.addSuppressed(th5);
-                            throw th4;
-                        }
-                    } catch (Throwable th6) {
-                        th = th6;
-                        Throwable th7 = th;
-                        try {
-                            bufferedInputStream.close();
-                            throw th7;
-                        } catch (Throwable th8) {
-                            th7.addSuppressed(th8);
-                            throw th7;
-                        }
-                    }
-                }
-            } catch (Throwable th9) {
-                th = th9;
-                r4 = file;
-            }
-        } else if (!file.exists()) {
-            return -1;
+            bitmap.recycle();
         }
-        return 0;
+        this.n = 0;
+        this.m = 0;
+        this.e = SystemClock.uptimeMillis();
+        this.I = false;
+        this.d = true;
+        u02Var.invalidate();
     }
 
-    public static boolean d() {
-        ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - pq7.f1().getLong("speech_models_checked", 0L);
-        if (a2 == null) {
-            return true;
-        }
-        if (currentTimeMillis > (a2.isEmpty() ? 3600000L : 86400000L)) {
-            return true;
-        }
-        if (a2.isEmpty() && b == 0) {
-            return true;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(g41.c);
-        sb.append("/");
-        sb.append(DictationAsr.N0());
-        return !sb.toString().equals(pq7.f1().getString("speech_models_build", null));
-    }
-
-    public static synchronized CountDownLatch e() {
-        synchronized (ju3.class) {
-            CountDownLatch countDownLatch = c;
-            if (countDownLatch != null) {
-                return countDownLatch;
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = b;
-            if (j != 0 && elapsedRealtime - j < 60000) {
-                return null;
-            }
-            int k = hwc.k();
-            if (!hwc.q(k)) {
-                return null;
-            }
-            b = elapsedRealtime;
-            CountDownLatch countDownLatch2 = new CountDownLatch(1);
-            c = countDownLatch2;
-            TLMethod_messages_getTranscriptionModels tLMethod_messages_getTranscriptionModels = new TLMethod_messages_getTranscriptionModels();
-            tLMethod_messages_getTranscriptionModels.version = DictationAsr.N0();
-            ConnectionsManager.getInstance(k).sendRequest(tLMethod_messages_getTranscriptionModels, new ug(countDownLatch2, (byte) 20));
-            return countDownLatch2;
-        }
-    }
-
-    public static TLRPC.TL_transcriptionModel f(ArrayList arrayList, String... strArr) {
-        if (arrayList == null) {
-            return null;
-        }
-        String[] strArr2 = (String[]) strArr.clone();
-        Arrays.sort(strArr2);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.TL_transcriptionModel tL_transcriptionModel = (TLRPC.TL_transcriptionModel) obj;
-            String[] strArr3 = (String[]) tL_transcriptionModel.languages.toArray(new String[0]);
-            Arrays.sort(strArr3);
-            if (Arrays.equals(strArr2, strArr3)) {
-                return tL_transcriptionModel;
-            }
-        }
-        return null;
-    }
-
-    public static void g(File file) {
-        pq7.f1().edit().remove("speech_doc_" + file.getName()).apply();
-    }
-
-    public static boolean h() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = d;
-        if (j == 0 || elapsedRealtime - j > 60000) {
-            d = elapsedRealtime;
-            if (d()) {
-                e();
-            }
-        }
-        ArrayList a2 = a();
-        if (a2 != null) {
-            int size = a2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = a2.get(i);
-                i++;
-                if (j((TLRPC.TL_transcriptionModel) obj)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean i(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file) {
-        if (tL_transcriptionModel == null || !file.exists()) {
+    public final boolean b(float f, float f2, int i, boolean z) {
+        c();
+        u02 u02Var = this.b;
+        Layout layout = u02Var.getLayout();
+        if (layout == null || layout.getWidth() <= 0 || layout.getHeight() <= 0) {
             return false;
         }
-        SharedPreferences f1 = pq7.f1();
-        StringBuilder sb = new StringBuilder("speech_doc_");
-        sb.append(file.getName());
-        return f1.getLong(sb.toString(), 0L) != tL_transcriptionModel.document.id;
-    }
-
-    public static boolean j(TLRPC.TL_transcriptionModel tL_transcriptionModel) {
-        return (tL_transcriptionModel.languages.isEmpty() || tL_transcriptionModel.languages.contains("tinylid") || tL_transcriptionModel.languages.contains("silero-vad") || tL_transcriptionModel.languages.contains("tinypar")) ? false : true;
-    }
-
-    public static void k() {
-        CountDownLatch e = e();
-        if (e != null) {
-            new Thread(new gu3(e, (byte) 0), "DictationModels").start();
+        try {
+            this.h = Bitmap.createBitmap(layout.getWidth() + cn.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(this.h);
+            u02Var.getPaint().setColor(u02Var.getCurrentTextColor());
+            layout.draw(canvas);
+            this.w = u02Var.getScrollY();
+            this.x = Math.max(1, (u02Var.getHeight() - u02Var.getTotalPaddingTop()) - u02Var.getTotalPaddingBottom());
+            this.k = f(1200, this.h, true);
+            u02Var.getLocationInWindow(this.A);
+            this.y = (k09.B(u02Var) ? u02Var.getOffsetY() : 0.0f) + ((u02Var.getTotalPaddingTop() + r1[1]) - this.w);
+            this.f = f;
+            this.g = f2;
+            int i2 = this.v;
+            Paint paint = this.q;
+            if (i2 != i || paint.getColorFilter() == null) {
+                this.v = i;
+                paint.setColorFilter(new PorterDuffColorFilter(this.v, PorterDuff.Mode.SRC_IN));
+            }
+            ceb cebVar = this.c;
+            cebVar.a();
+            cebVar.e(z);
+            cebVar.b = wt3.k(z);
+            cebVar.R = cn.M(10.0f);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
     }
 
-    public static void l(ArrayList arrayList) {
-        SerializedData serializedData = new SerializedData();
-        serializedData.writeInt32(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((TLRPC.TL_transcriptionModel) obj).serializeToStream(serializedData);
+    public final void c() {
+        this.d = false;
+        this.e = 0L;
+        Bitmap bitmap = this.h;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.h = null;
         }
-        pq7.f1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis()).putString("speech_models_build", g41.c + "/" + DictationAsr.N0()).apply();
-        serializedData.cleanup();
+        this.c.a();
+    }
+
+    public final float d(float f) {
+        float interpolation = J.getInterpolation(Math.max(0.0f, Math.min(1.0f, (f * 1000.0f) / (this.a - (this.F * 1000.0f)))));
+        float f2 = this.f;
+        return pl4.z(this.g, f2, interpolation, f2);
+    }
+
+    public final void e(LinearGradient linearGradient, float f, float f2) {
+        float f3 = f / 1.3453624f;
+        Matrix matrix = this.u;
+        matrix.reset();
+        matrix.setScale(Math.max(0.01f, (f2 / 1.3453624f) - f3), 1.0f);
+        matrix.postRotate(41.987213f);
+        matrix.postTranslate(0.7432941f * f3, f3 * 0.6689647f);
+        linearGradient.setLocalMatrix(matrix);
+    }
+
+    public final int f(int i, Bitmap bitmap, boolean z) {
+        int i2;
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        int[] iArr = this.G;
+        if (iArr == null || iArr.length < width * height) {
+            iArr = new int[width * height];
+            this.G = iArr;
+        }
+        int[] iArr2 = iArr;
+        bitmap.getPixels(iArr2, 0, width, 0, 0, width, height);
+        int max = Math.max(1, Math.round(cn.p * 0.8f));
+        int i3 = 0;
+        int i4 = 0;
+        while (true) {
+            i2 = 90;
+            if (i3 >= height) {
+                break;
+            }
+            for (int i5 = 0; i5 < width; i5 += max) {
+                if ((iArr2[(i3 * width) + i5] >>> 24) > 90) {
+                    i4++;
+                }
+            }
+            i3 += max;
+        }
+        float f = i4 > i ? i / i4 : 1.0f;
+        float[] fArr = z ? this.i : this.j;
+        int i6 = i + 32;
+        if (fArr.length < Math.min(i4, i6) * 3) {
+            fArr = new float[Math.min(i4, i6) * 3];
+        }
+        int i7 = 0;
+        int i8 = 0;
+        while (i7 < height) {
+            int i9 = 0;
+            while (i9 < width) {
+                if ((iArr2[(i7 * width) + i9] >>> 24) > i2) {
+                    if (z) {
+                        int i10 = this.w;
+                        if (i7 >= i10 - max) {
+                            if (i7 > i10 + this.x + max) {
+                            }
+                        }
+                    }
+                    ceb cebVar = this.c;
+                    if (cebVar.d() <= f) {
+                        int i11 = i8 + 1;
+                        if (i11 * 3 <= fArr.length) {
+                            float f2 = max;
+                            float d = ((cebVar.d() - 0.5f) * f2) + i9;
+                            float d2 = ((cebVar.d() - 0.5f) * f2) + i7;
+                            int i12 = i8 * 3;
+                            fArr[i12] = d;
+                            fArr[i12 + 1] = d2;
+                            fArr[i12 + 2] = (d2 * 0.9f) + d;
+                            i8 = i11;
+                        }
+                    }
+                }
+                i9 += max;
+                i2 = 90;
+            }
+            i7 += max;
+            i2 = 90;
+        }
+        Integer[] numArr = new Integer[i8];
+        for (int i13 = 0; i13 < i8; i13++) {
+            numArr[i13] = Integer.valueOf(i13);
+        }
+        Arrays.sort(numArr, new qs3(fArr, (byte) 2));
+        float[] copyOf = Arrays.copyOf(fArr, i8 * 3);
+        for (int i14 = 0; i14 < i8; i14++) {
+            int i15 = i14 * 3;
+            int intValue = numArr[i14].intValue() * 3;
+            fArr[i15] = copyOf[intValue];
+            fArr[i15 + 1] = copyOf[intValue + 1];
+            fArr[i15 + 2] = copyOf[intValue + 2];
+        }
+        if (z) {
+            this.i = fArr;
+            return i8;
+        }
+        this.j = fArr;
+        return i8;
+    }
+
+    public final float g() {
+        if (!this.d) {
+            return -1.0f;
+        }
+        if (this.e == 0) {
+            return 0.0f;
+        }
+        return J.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.e) / this.a));
+    }
+
+    public final long h(float f) {
+        if (this.g <= this.f) {
+            return 0L;
+        }
+        float f2 = this.a / 1000.0f;
+        float f3 = 0.0f;
+        for (int i = 0; i < 24; i++) {
+            float f4 = (f3 + f2) / 2.0f;
+            if (d(f4) < f) {
+                f3 = f4;
+            } else {
+                f2 = f4;
+            }
+        }
+        return (long) (f2 * 1000.0f);
     }
 }

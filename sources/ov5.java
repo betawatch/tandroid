@@ -1,21 +1,117 @@
 // default package
 
-import java.nio.charset.Charset;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum ov5 {
-    c(Charset.forName("ISO-8859-1"), 1),
-    d(Charset.forName("UTF-16"), 2),
-    e(Charset.forName("UTF-16BE"), 2),
-    f(Charset.forName("UTF-8"), 1);
+public final class ov5 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final int g;
 
-    public final Charset a;
-    public final byte b;
+    public ov5(z63 z63Var) {
+        int M;
+        byte b;
+        byte b2;
+        hj9 hj9Var = (hj9) z63Var.b;
+        long j = hj9Var.b;
+        mo4 mo4Var = (mo4) z63Var.d;
+        j81 j81Var = (j81) mo4Var.b;
+        int i = ((qv5) z63Var.c).a;
+        byte b3 = 2;
+        if (i == 2) {
+            byte[] bArr = new byte[3];
+            int i2 = 0;
+            while (i2 < 3) {
+                int read = j81Var.read(bArr, i2, 3 - i2);
+                if (read <= 0) {
+                    throw new EOFException();
+                }
+                i2 += read;
+            }
+            this.a = new String(bArr, "ISO-8859-1");
+        } else {
+            byte[] bArr2 = new byte[4];
+            int i3 = 0;
+            while (i3 < 4) {
+                int read2 = j81Var.read(bArr2, i3, 4 - i3);
+                if (read2 <= 0) {
+                    throw new EOFException();
+                }
+                i3 += read2;
+            }
+            this.a = new String(bArr2, "ISO-8859-1");
+        }
+        byte b4 = 8;
+        if (i == 2) {
+            M = ((mo4Var.H() & 255) << 16) | ((mo4Var.H() & 255) << 8) | (mo4Var.H() & 255);
+            this.c = M;
+        } else if (i == 3) {
+            M = mo4Var.K();
+            this.c = M;
+        } else {
+            M = mo4Var.M();
+            this.c = M;
+        }
+        if (i > 2) {
+            mo4Var.H();
+            byte H = mo4Var.H();
+            byte b5 = 64;
+            if (i == 3) {
+                b4 = 128;
+                b2 = 0;
+                b = 32;
+                b3 = 0;
+            } else {
+                b = 64;
+                b2 = 1;
+                b5 = 4;
+            }
+            boolean z = (b4 & H) != 0;
+            this.e = z;
+            this.d = (b3 & H) != 0;
+            boolean z2 = (b5 & H) != 0;
+            this.f = z2;
+            if (i == 3) {
+                if (z) {
+                    this.g = mo4Var.K();
+                    M -= 4;
+                    this.c = M;
+                }
+                if (z2) {
+                    mo4Var.H();
+                    M--;
+                    this.c = M;
+                }
+                if ((H & b) != 0) {
+                    mo4Var.H();
+                    this.c = M - 1;
+                }
+            } else {
+                if ((b & H) != 0) {
+                    mo4Var.H();
+                    M--;
+                    this.c = M;
+                }
+                if (z2) {
+                    mo4Var.H();
+                    M--;
+                    this.c = M;
+                }
+                if ((H & b2) != 0) {
+                    this.g = mo4Var.M();
+                    this.c = M - 4;
+                }
+            }
+        }
+        this.b = (int) (hj9Var.b - j);
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    ov5(Charset charset, int i) {
-        this.a = charset;
-        this.b = i;
+    public final String toString() {
+        return String.format("%s[id=%s, bodysize=%d]", ov5.class.getSimpleName(), this.a, Integer.valueOf(this.c));
     }
 }

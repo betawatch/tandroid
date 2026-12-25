@@ -1,48 +1,40 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ro5 implements pz4, we, x78 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ep5 b;
+public final class ro5 extends qz4 {
+    public final /* synthetic */ ap5 r;
 
-    public /* synthetic */ ro5(ep5 ep5Var, byte b) {
-        this.a = b;
-        this.b = ep5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ro5(ap5 ap5Var, Context context, int i) {
+        super(context, i);
+        this.r = ap5Var;
     }
 
-    @Override // x78
-    public final rqd A1(View view, rqd rqdVar) {
-        int i = cn.J0(rqdVar, false).d;
-        ep5 ep5Var = this.b;
-        ep5Var.q0 = i;
-        fb1 fb1Var = ep5Var.J;
-        if (fb1Var != null) {
-            fb1Var.setPadding(0, 0, 0, i);
+    @Override // qz4
+    public final void a(hp5 hp5Var) {
+        super.a(hp5Var);
+        this.r.D0();
+    }
+
+    @Override // qz4
+    public final void b() {
+        super.b();
+        this.r.D0();
+    }
+
+    @Override // qz4
+    public final void c(hp5 hp5Var) {
+        ap5 ap5Var = this.r;
+        if (hp5Var == ap5Var.b0) {
+            ap5Var.b0 = null;
         }
-        ep5Var.s0();
-        ep5Var.q0();
-        return rqd.b;
-    }
-
-    @Override // pz4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.g0));
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        byte b = this.a;
-        ep5 ep5Var = this.b;
-        switch (b) {
-            case 1:
-                ep5Var.A0();
-                break;
-            default:
-                ep5Var.finishFragment();
-                break;
+        if (hp5Var == ap5Var.c0) {
+            ap5Var.c0 = null;
         }
+        super.c(hp5Var);
+        ap5Var.D0();
     }
 }

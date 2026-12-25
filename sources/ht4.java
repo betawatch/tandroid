@@ -1,56 +1,52 @@
 // default package
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ht4 {
-    public final SparseBooleanArray a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class ht4 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lt4 b;
 
-    public ht4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ht4(lt4 lt4Var, Activity activity, byte b) {
+        super(activity);
+        this.a = b;
+        this.b = lt4Var;
     }
 
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        alf.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        lt4 lt4Var = this.b;
+        switch (b) {
+            case 0:
+                lt4Var.q.reset();
+                lt4Var.b(canvas, true);
+                break;
+            default:
+                Matrix matrix = lt4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + cn.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                lt4Var.b(canvas, false);
+                break;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        if (obj instanceof ht4) {
-            ht4 ht4Var = (ht4) obj;
-            SparseBooleanArray sparseBooleanArray = ht4Var.a;
-            int i = Build.VERSION.SDK_INT;
-            SparseBooleanArray sparseBooleanArray2 = this.a;
-            if (i >= 24) {
-                return sparseBooleanArray2.equals(sparseBooleanArray);
-            }
-            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                    if (a(i2) == ht4Var.a(i2)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i >= 24) {
-            return sparseBooleanArray.hashCode();
-        }
-        int size = sparseBooleanArray.size();
-        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-            size = (size * 31) + a(i2);
-        }
-        return size;
     }
 }

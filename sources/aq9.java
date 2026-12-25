@@ -1,46 +1,38 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class aq9 extends FrameLayout {
-    public View a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class aq9 extends x06 {
+    public final /* synthetic */ bq9 c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = this.a;
-        if (view == null) {
-            ViewParent parent = getParent();
-            while (true) {
-                if (!(parent instanceof View)) {
-                    view = null;
-                    break;
-                } else {
-                    if (parent instanceof RecyclerView) {
-                        view = (RecyclerView) parent;
-                        break;
-                    }
-                    parent = parent.getParent();
-                }
-            }
-        }
-        int max = view != null ? Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom()) : 0;
-        if (max > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public aq9(bq9 bq9Var) {
+        this.c = bq9Var;
     }
 
-    public void setViewportView(View view) {
-        if (this.a == view) {
-            return;
-        }
-        this.a = view;
-        requestLayout();
+    @Override // java.util.List
+    public final Object get(int i) {
+        bq9 bq9Var = this.c;
+        tjf.j(i, bq9Var.h);
+        Object[] objArr = bq9Var.e;
+        int i2 = i << 1;
+        boolean z = bq9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // s06
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.h;
     }
 }

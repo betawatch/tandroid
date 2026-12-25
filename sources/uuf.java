@@ -1,55 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class uuf {
-    public static String a(v5e v5eVar) {
-        String str;
-        StringBuilder sb = new StringBuilder(v5eVar.size());
-        for (int i = 0; i < v5eVar.size(); i++) {
-            int h = v5eVar.h(i);
-            if (h == 34) {
-                str = "\\\"";
-            } else if (h == 39) {
-                str = "\\'";
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        str = "\\a";
-                        break;
-                    case 8:
-                        str = "\\b";
-                        break;
-                    case 9:
-                        str = "\\t";
-                        break;
-                    case 10:
-                        str = "\\n";
-                        break;
-                    case 11:
-                        str = "\\v";
-                        break;
-                    case 12:
-                        str = "\\f";
-                        break;
-                    case 13:
-                        str = "\\r";
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            h = (h & 7) + 48;
-                        }
-                        sb.append((char) h);
-                        continue;
-                }
-            } else {
-                str = "\\\\";
-            }
-            sb.append(str);
+public final class uuf {
+    public final ruf a;
+    public final Integer b;
+
+    public /* synthetic */ uuf(t7b t7bVar) {
+        this.a = (ruf) t7bVar.b;
+        this.b = (Integer) t7bVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return sb.toString();
+        if (!(obj instanceof uuf)) {
+            return false;
+        }
+        uuf uufVar = (uuf) obj;
+        return lif.a(this.a, uufVar.a) && lif.a(this.b, uufVar.b) && lif.a(null, null) && lif.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

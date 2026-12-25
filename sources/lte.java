@@ -1,33 +1,19 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lte extends cvf {
-    public final e6b a = new e6b((byte) 18);
+public final class lte implements k68 {
+    public static final lte a = new lte();
 
-    @Override // cvf
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        e6b e6bVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) e6bVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) e6bVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new ate(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw null;
     }
 }

@@ -1,42 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class as9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bs9 b;
+import android.content.Context;
 
-    public /* synthetic */ as9(bs9 bs9Var, byte b) {
-        this.a = b;
-        this.b = bs9Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class as9 implements cs9 {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ b61 b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ z6c d;
+    public final /* synthetic */ Runnable e;
+
+    public as9(Runnable runnable, b61 b61Var, Context context, z6c z6cVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = b61Var;
+        this.c = context;
+        this.d = z6cVar;
+        this.e = runnable2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bs9 bs9Var = this.b;
-        switch (b) {
-            case 0:
-                ds9 ds9Var = bs9Var.b.d;
-                if (ds9Var != null) {
-                    ds9Var.postRunnable(ds9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                ds9 ds9Var2 = bs9Var.b.d;
-                if (ds9Var2 != null) {
-                    ds9Var2.postRunnable(ds9Var2.x);
-                    break;
-                }
-                break;
-            default:
-                fs9 fs9Var = bs9Var.b;
-                ds9 ds9Var3 = fs9Var.d;
-                ds9Var3.getClass();
-                ds9Var3.postRunnable(new cs9(ds9Var3, (byte) 1));
-                fs9Var.d = null;
-                break;
-        }
+    @Override // cs9
+    public final void e() {
+        cn.h3(new yr9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    }
+
+    @Override // cs9
+    public final void f() {
+        cn.h3(new jg9(this.a, this.b, (byte) 16), 200L);
+    }
+
+    @Override // cs9
+    public final void l() {
+        this.e.run();
     }
 }

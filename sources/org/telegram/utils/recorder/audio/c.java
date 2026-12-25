@@ -3,7 +3,7 @@ package org.telegram.utils.recorder.audio;
 import android.os.SystemClock;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class c implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,7 +66,7 @@ public final /* synthetic */ class c implements Runnable {
                     a60Var.h.a("waveform extraction failed", th);
                     bArr = null;
                 }
-                a60Var.i.post(new o57(a60Var, x50Var, bArr, (byte) 11));
+                a60Var.i.post(new z47(a60Var, x50Var, bArr, (byte) 11));
                 return;
         }
     }

@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class nme implements y68 {
-    public static final nme a = new nme();
+public abstract class nme {
+    public static final Class a;
+    public static final qpe b;
+    public static final qpe c;
+    public static final qpe d;
 
     static {
-        xyb.w(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, ide.j(ide.h(bde.class, new tbe(1)), 2)), 3)), 4)), 5)));
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new qpe();
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void a(qpe qpeVar, eae eaeVar, eae eaeVar2) {
+        qpeVar.getClass();
+        kpe kpeVar = eaeVar.zzjp;
+        kpe kpeVar2 = eaeVar2.zzjp;
+        if (!kpeVar2.equals(kpe.e)) {
+            int i = kpeVar.a + kpeVar2.a;
+            int[] copyOf = Arrays.copyOf(kpeVar.b, i);
+            System.arraycopy(kpeVar2.b, 0, copyOf, kpeVar.a, kpeVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(kpeVar.c, i);
+            System.arraycopy(kpeVar2.c, 0, copyOf2, kpeVar.a, kpeVar2.a);
+            kpeVar = new kpe(i, copyOf, copyOf2, true);
         }
-        throw null;
+        eaeVar.zzjp = kpeVar;
+    }
+
+    public static qpe b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (qpe) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

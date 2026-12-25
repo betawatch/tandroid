@@ -6,20 +6,20 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class bf extends Drawable implements e8c {
-    public final yj9 a;
+public final class bf extends Drawable implements w6c {
+    public final yi9 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final h8c e;
+    public final z6c e;
 
-    public bf(yj9 yj9Var, int i, int i2, int i3, h8c h8cVar) {
-        this.a = yj9Var;
+    public bf(yi9 yi9Var, int i, int i2, int i3, z6c z6cVar) {
+        this.a = yi9Var;
         this.c = i2;
         this.d = i3;
-        this.e = h8cVar;
+        this.e = z6cVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -50,16 +50,16 @@ public final class bf extends Drawable implements e8c {
         this.b.setColorFilter(colorFilter);
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(l8c.u0(i, this.e));
+            this.b.setColor(d7c.u0(i, this.e));
             invalidateSelf();
         }
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,61 +1,128 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.os.Bundle;
 import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class wo9 extends uo9 {
-    public boolean i3;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class wo9 extends r4 {
+    public final /* synthetic */ byte d = 0;
+    public final Object e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // uo9
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        super.Q0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof vo9) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    mmb mmbVar = (mmb) ((vo9) childAt);
-                    if (mmbVar.P) {
-                        mmbVar.b(canvas, this);
+    public wo9(xo9 xo9Var) {
+        this.e = xo9Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0022, code lost:
+    
+        if (r1.b() <= 1) goto L10;
+     */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        boolean z;
+        na8 na8Var;
+        switch (this.d) {
+            case 1:
+                y3d y3dVar = (y3d) this.e;
+                super.b(view, accessibilityEvent);
+                accessibilityEvent.setClassName(y3d.class.getName());
+                na8 na8Var2 = y3dVar.e;
+                if (na8Var2 != null) {
+                    z = true;
+                    break;
+                }
+                z = false;
+                accessibilityEvent.setScrollable(z);
+                if (accessibilityEvent.getEventType() == 4096 && (na8Var = y3dVar.e) != null) {
+                    accessibilityEvent.setItemCount(na8Var.b());
+                    accessibilityEvent.setFromIndex(y3dVar.f);
+                    accessibilityEvent.setToIndex(y3dVar.f);
+                    break;
+                }
+                break;
+            default:
+                super.b(view, accessibilityEvent);
+                break;
+        }
+    }
+
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                xo9 xo9Var = (xo9) obj;
+                boolean e = xo9Var.e();
+                RecyclerView recyclerView = xo9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    break;
+                }
+                break;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(y3d.class.getName());
+                y3d y3dVar = (y3d) obj;
+                na8 na8Var = y3dVar.e;
+                accessibilityNodeInfo.setScrollable(na8Var != null && na8Var.b() > 1);
+                if (y3dVar.canScrollHorizontally(1)) {
+                    v4Var.a(TLObject.FLAG_12);
+                }
+                if (y3dVar.canScrollHorizontally(-1)) {
+                    v4Var.a(TLObject.FLAG_13);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // r4
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                xo9 xo9Var = (xo9) obj;
+                if (!super.d(view, i, bundle)) {
+                    boolean e = xo9Var.e();
+                    RecyclerView recyclerView = xo9Var.d;
+                    if (!e && recyclerView.getLayoutManager() != null) {
+                        cm2 cm2Var = recyclerView.getLayoutManager().b.b;
                     }
-                    canvas.restore();
+                    break;
                 }
-            }
+                break;
+            default:
+                y3d y3dVar = (y3d) obj;
+                if (!super.d(view, i, bundle)) {
+                    if (i == 4096) {
+                        if (y3dVar.canScrollHorizontally(1)) {
+                            y3dVar.setCurrentItem(y3dVar.f + 1);
+                            break;
+                        }
+                    } else if (i == 8192 && y3dVar.canScrollHorizontally(-1)) {
+                        y3dVar.setCurrentItem(y3dVar.f - 1);
+                        break;
+                    }
+                    break;
+                }
+                break;
         }
+        return false;
     }
 
-    @Override // uo9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        this.i3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof vo9) {
-                vo9 vo9Var = (vo9) getChildAt(i);
-                canvas.save();
-                canvas.translate(vo9Var.getX(), vo9Var.getY());
-                mmb mmbVar = (mmb) vo9Var;
-                if (mmbVar.P) {
-                    mmbVar.b(canvas, this);
-                }
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.i3) {
-            return;
-        }
-        super.invalidate();
-        this.i3 = true;
+    public wo9(y3d y3dVar) {
+        this.e = y3dVar;
     }
 }

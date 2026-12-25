@@ -1,56 +1,47 @@
 // default package
 
-import android.util.Log;
-import org.telegram.utils.twidget.x;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rod implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class rod extends sod {
+    public final WindowInsetsAnimation e;
 
-    public /* synthetic */ rod(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public rod(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x005f, code lost:
-    
-        if (r1.l != false) goto L23;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                sod sodVar = (sod) obj;
-                synchronized (sodVar.H.a) {
-                    if (!sodVar.n && sodVar.e <= 0) {
-                        if (sodVar.H.s() <= 1) {
-                            x xVar = sodVar.H;
-                            if (xVar.k) {
-                                break;
-                            }
-                        }
-                        sodVar.H.p(sodVar);
-                        sodVar.H.w();
-                        return;
-                    }
-                    return;
-                }
-            case 1:
-                hrd hrdVar = (hrd) obj;
-                Log.w("FirebaseMessaging", "Service took too long to process intent: " + hrdVar.a.getAction() + " finishing.");
-                hrdVar.b.trySetResult(null);
-                return;
-            default:
-                omd omdVar = (omd) obj;
-                ((daa) omdVar.e).i(new red(omdVar, (byte) 11));
-                return;
-        }
+    public static x26 e(WindowInsetsAnimation.Bounds bounds) {
+        return x26.c(bounds.getUpperBound());
+    }
+
+    public static x26 f(WindowInsetsAnimation.Bounds bounds) {
+        return x26.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, fod fodVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new qod(fodVar));
+    }
+
+    @Override // sod
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override // sod
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // sod
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // sod
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

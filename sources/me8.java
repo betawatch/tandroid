@@ -1,34 +1,23 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class me8 {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class me8 extends FrameLayout {
+    public final yi9 a;
 
-    public me8(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof me8)) {
-            return false;
-        }
-        me8 me8Var = (me8) obj;
-        return Objects.equals(me8Var.a, this.a) && Objects.equals(me8Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = obj == null ? 0 : obj.hashCode();
-        Object obj2 = this.b;
-        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+    public me8(Context context) {
+        super(context);
+        yi9 yi9Var = new yi9(context);
+        this.a = yi9Var;
+        yi9Var.setOnClickListener(new tw6(this, (byte) 12));
+        int M = cn.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView(yi9Var, layoutParams);
+        setPadding(0, cn.M(32.0f), 0, 0);
+        setLayoutParams(new ho9(-1, -2));
     }
 }

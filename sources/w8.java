@@ -12,37 +12,37 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class w8 extends TextView {
     public final /* synthetic */ byte a = 5;
     public final Object b;
     public final Object c;
 
-    public w8(Activity activity, o6d o6dVar) {
+    public w8(Activity activity, d5d d5dVar) {
         super(activity);
         this.b = new RectF();
-        this.c = o6dVar;
-        o6dVar.a(this);
-        setText(xo6.M0(2131742745, null));
-        setContentDescription(xo6.M0(2131742745, null));
+        this.c = d5dVar;
+        d5dVar.a(this);
+        setText(uo6.M0(2131742748, null));
+        setContentDescription(uo6.M0(2131742748, null));
         setTextColor(-1);
         setTypeface(cn.o());
         setPadding(cn.M(14.0f), cn.M(4.0f), cn.M(14.0f), cn.M(4.0f));
     }
 
     public final void a() {
-        do6 do6Var = (do6) this.c;
-        lj6 lj6Var = (lj6) this.b;
-        if (lj6Var == null || do6Var == null) {
+        ao6 ao6Var = (ao6) this.c;
+        jj6 jj6Var = (jj6) this.b;
+        if (jj6Var == null || ao6Var == null) {
             return;
         }
-        lj6Var.rewind();
+        jj6Var.rewind();
         if (getLayout() != null && getLayout().getText() != null) {
-            lj6Var.e(getLayout(), 0, getPaddingLeft(), getPaddingTop());
-            getLayout().getSelectionPath(0, getLayout().getText().length(), lj6Var);
+            jj6Var.e(getLayout(), 0, getPaddingLeft(), getPaddingTop());
+            getLayout().getSelectionPath(0, getLayout().getText().length(), jj6Var);
         }
-        do6Var.l();
+        ao6Var.l();
     }
 
     @Override // android.view.View
@@ -57,7 +57,7 @@ public final class w8 extends TextView {
                 int max = Math.max(1, cn.M(0.66f));
                 Layout layout = getLayout();
                 if (layout != null) {
-                    paint.setColor(l8c.q1(0.45f, l8c.u0(l8c.s6, ((du0) obj).J.c)));
+                    paint.setColor(d7c.q1(0.45f, d7c.u0(d7c.s6, ((cu0) obj).J.c)));
                     float f = M;
                     float f2 = max / 2.0f;
                     float f3 = f - f2;
@@ -73,7 +73,7 @@ public final class w8 extends TextView {
                 int max2 = Math.max(1, cn.M(0.66f));
                 Layout layout2 = getLayout();
                 if (layout2 != null) {
-                    paint2.setColor(l8c.q1(0.45f, l8c.u0(l8c.s6, (h8c) obj)));
+                    paint2.setColor(d7c.q1(0.45f, d7c.u0(d7c.s6, (z6c) obj)));
                     float f5 = M2;
                     float f6 = max2 / 2.0f;
                     float f7 = f5 - f6;
@@ -85,10 +85,10 @@ public final class w8 extends TextView {
                 break;
             case 7:
                 Paint paint3 = (Paint) obj2;
-                int i = l8c.t6;
-                rh6 rh6Var = ((ph6) obj).e;
-                int i2 = rh6.Q2;
-                paint3.setColor(l8c.q1(0.8f, l8c.u0(i, rh6Var.K0)));
+                int i = d7c.t6;
+                ph6 ph6Var = ((nh6) obj).e;
+                int i2 = ph6.Q2;
+                paint3.setColor(d7c.q1(0.8f, d7c.u0(i, ph6Var.K0)));
                 paint3.setStyle(Paint.Style.STROKE);
                 paint3.setStrokeWidth(1.0f);
                 float height = getHeight() / 2.0f;
@@ -118,7 +118,7 @@ public final class w8 extends TextView {
                 super.draw(canvas);
                 break;
             case 6:
-                ((w46) obj).h.draw(canvas);
+                ((t46) obj).h.draw(canvas);
                 super.draw(canvas);
                 break;
             default:
@@ -132,7 +132,7 @@ public final class w8 extends TextView {
         switch (this.a) {
             case 10:
                 super.onDetachedFromWindow();
-                ((do6) this.c).b = -1L;
+                ((ao6) this.c).b = -1L;
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -152,7 +152,7 @@ public final class w8 extends TextView {
                 if (((x8) obj).x) {
                     RectF rectF = cn.P;
                     rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    ((jh1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF, null);
+                    ((hh1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF, null);
                     invalidate();
                     break;
                 }
@@ -165,49 +165,49 @@ public final class w8 extends TextView {
                 break;
             case 3:
                 Paint paint = (Paint) obj2;
-                paint.setColor(((qs2) obj).getThemedColor(l8c.xi));
+                paint.setColor(((os2) obj).getThemedColor(d7c.xi));
                 canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - cn.M(14.0f), getWidth(), cn.M(14.0f) + (getHeight() / 2.0f), cn.M(14.0f), cn.M(14.0f), paint);
                 super.onDraw(canvas);
                 break;
             case 4:
                 Paint paint2 = (Paint) obj2;
-                paint2.setColor(l8c.u0(l8c.xi, ((p33) obj).K0));
+                paint2.setColor(d7c.u0(d7c.xi, ((n33) obj).K0));
                 canvas.drawRoundRect(0.0f, (getHeight() / 2.0f) - cn.M(14.0f), getWidth(), (getHeight() / 2.0f) + cn.M(14.0f), cn.M(14.0f), cn.M(14.0f), paint2);
                 super.onDraw(canvas);
                 break;
             case 5:
                 RectF rectF2 = (RectF) obj2;
                 rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                o6d o6dVar = (o6d) obj;
-                o6dVar.d(((View) getParent()).getX() + getX(), ((View) getParent()).getY() + getY());
-                canvas.drawRoundRect(rectF2, cn.M(16.0f), cn.M(16.0f), o6dVar.b());
+                d5d d5dVar = (d5d) obj;
+                d5dVar.d(((View) getParent()).getX() + getX(), ((View) getParent()).getY() + getY());
+                canvas.drawRoundRect(rectF2, cn.M(16.0f), cn.M(16.0f), d5dVar.b());
                 super.onDraw(canvas);
                 break;
             case 6:
                 super.onDraw(canvas);
                 RectF rectF3 = cn.P;
                 rectF3.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                ((jh1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF3, null);
+                ((hh1) obj2).a(getMeasuredHeight() / 2.0f, canvas, rectF3, null);
                 invalidate();
                 break;
             case 8:
                 RectF rectF4 = cn.P;
                 rectF4.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
                 Paint[] paintArr = (Paint[]) obj2;
-                d59 d59Var = (d59) obj;
-                paintArr[d59Var.y].setAlpha(j38.d4);
-                canvas.drawRoundRect(rectF4, cn.M(6.0f), cn.M(6.0f), paintArr[d59Var.y]);
-                float f = d59Var.x;
-                if (f > 0.0f && (i = d59Var.y + 1) < paintArr.length) {
+                e49 e49Var = (e49) obj;
+                paintArr[e49Var.y].setAlpha(v28.d4);
+                canvas.drawRoundRect(rectF4, cn.M(6.0f), cn.M(6.0f), paintArr[e49Var.y]);
+                float f = e49Var.x;
+                if (f > 0.0f && (i = e49Var.y + 1) < paintArr.length) {
                     paintArr[i].setAlpha((int) (f * 255.0f));
-                    canvas.drawRoundRect(rectF4, cn.M(6.0f), cn.M(6.0f), paintArr[d59Var.y + 1]);
+                    canvas.drawRoundRect(rectF4, cn.M(6.0f), cn.M(6.0f), paintArr[e49Var.y + 1]);
                 }
                 super.onDraw(canvas);
                 break;
             case 9:
                 Paint paint3 = (Paint) obj2;
-                nn0 nn0Var = ((w3a) obj).y;
-                if (nn0Var != null && nn0Var.c > 0 && nn0Var.d == 0 && !nn0Var.e) {
+                mn0 mn0Var = ((v2a) obj).y;
+                if (mn0Var != null && mn0Var.c > 0 && mn0Var.d == 0 && !mn0Var.e) {
                     paint3.setColor(getCurrentTextColor());
                     canvas.drawCircle(getWidth() / 2.0f, getBaseline() - (getTextSize() * 0.35f), cn.O(4.3f) / 2.0f, paint3);
                     break;
@@ -258,17 +258,17 @@ public final class w8 extends TextView {
                 x8 x8Var = (x8) obj2;
                 x8Var.b.setBounds(0, 0, i, i2);
                 x8Var.b.setCornerRadius(Math.min(i, i2) / 2.0f);
-                ((jh1) obj).f = i;
+                ((hh1) obj).f = i;
                 break;
             case 6:
                 super.onSizeChanged(i, i2, i3, i4);
-                w46 w46Var = (w46) obj2;
-                w46Var.h.setBounds(0, 0, i, i2);
-                w46Var.h.setCornerRadius(Math.min(i, i2) / 2.0f);
-                ((jh1) obj).f = i;
+                t46 t46Var = (t46) obj2;
+                t46Var.h.setBounds(0, 0, i, i2);
+                t46Var.h.setCornerRadius(Math.min(i, i2) / 2.0f);
+                ((hh1) obj).f = i;
                 break;
             case 8:
-                boolean z = ((d59) obj2).H;
+                boolean z = ((e49) obj2).H;
                 Paint[] paintArr = (Paint[]) obj;
                 super.onSizeChanged(i, i2, i3, i4);
                 for (int i7 = 0; i7 < paintArr.length; i7++) {
@@ -314,8 +314,8 @@ public final class w8 extends TextView {
     public final void setTextColor(int i) {
         switch (this.a) {
             case 10:
-                super.setTextColor(l8c.q1(0.2f, i));
-                ((do6) this.c).h(l8c.q1(0.03f, i), l8c.q1(0.175f, i), l8c.q1(0.2f, i), l8c.q1(0.45f, i));
+                super.setTextColor(d7c.q1(0.2f, i));
+                ((ao6) this.c).h(d7c.q1(0.03f, i), d7c.q1(0.175f, i), d7c.q1(0.2f, i), d7c.q1(0.45f, i));
                 break;
             default:
                 super.setTextColor(i);
@@ -324,10 +324,10 @@ public final class w8 extends TextView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(d59 d59Var, Context context) {
+    public w8(e49 e49Var, Context context) {
         super(context);
-        this.c = d59Var;
-        this.b = new Paint[d59Var.f.length];
+        this.c = e49Var;
+        this.b = new Paint[e49Var.f.length];
         int i = 0;
         while (true) {
             Paint[] paintArr = (Paint[]) this.b;
@@ -340,76 +340,76 @@ public final class w8 extends TextView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(w3a w3aVar, Context context) {
+    public w8(v2a v2aVar, Context context) {
         super(context);
-        this.c = w3aVar;
+        this.c = v2aVar;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(p33 p33Var, Context context) {
+    public w8(n33 n33Var, Context context) {
         super(context);
-        this.c = p33Var;
+        this.c = n33Var;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(qs2 qs2Var, Context context) {
+    public w8(os2 os2Var, Context context) {
         super(context);
-        this.c = qs2Var;
+        this.c = os2Var;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(w46 w46Var, Context context) {
+    public w8(t46 t46Var, Context context) {
         super(context);
-        this.c = w46Var;
-        jh1 jh1Var = new jh1();
-        this.b = jh1Var;
-        jh1Var.k = false;
-        jh1Var.m = 2.0f;
+        this.c = t46Var;
+        hh1 hh1Var = new hh1();
+        this.b = hh1Var;
+        hh1Var.k = false;
+        hh1Var.m = 2.0f;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public w8(x8 x8Var, Context context) {
         super(context);
         this.c = x8Var;
-        jh1 jh1Var = new jh1();
-        this.b = jh1Var;
-        jh1Var.k = false;
-        jh1Var.m = 2.0f;
+        hh1 hh1Var = new hh1();
+        this.b = hh1Var;
+        hh1Var.k = false;
+        hh1Var.m = 2.0f;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(du0 du0Var, Context context) {
+    public w8(cu0 cu0Var, Context context) {
         super(context);
-        this.c = du0Var;
+        this.c = cu0Var;
         this.b = new Paint(1);
     }
 
     public w8(Context context) {
         super(context);
-        lj6 lj6Var = new lj6(true);
-        this.b = lj6Var;
-        do6 do6Var = new do6();
-        this.c = do6Var;
-        do6Var.m(lj6Var);
-        do6Var.u = 0.65f;
-        do6Var.k(4.0f);
-        setBackground(do6Var);
+        jj6 jj6Var = new jj6(true);
+        this.b = jj6Var;
+        ao6 ao6Var = new ao6();
+        this.c = ao6Var;
+        ao6Var.m(jj6Var);
+        ao6Var.u = 0.65f;
+        ao6Var.k(4.0f);
+        setBackground(ao6Var);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(Context context, h8c h8cVar) {
+    public w8(Context context, z6c z6cVar) {
         super(context);
-        this.c = h8cVar;
+        this.c = z6cVar;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w8(ph6 ph6Var, Context context) {
+    public w8(nh6 nh6Var, Context context) {
         super(context);
-        this.c = ph6Var;
+        this.c = nh6Var;
         this.b = new Paint(1);
     }
 }

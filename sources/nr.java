@@ -13,34 +13,34 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.MultiAutoCompleteTextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nr extends MultiAutoCompleteTextView implements zdc {
+public final class nr extends MultiAutoCompleteTextView implements pcc {
     public static final int[] d = {R.attr.popupBackground};
-    public final y35 a;
+    public final w35 a;
     public final qs b;
-    public final bm2 c;
+    public final zl2 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public nr(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        xdc.a(context);
-        ubc.a(getContext(), this);
-        xh8 R = xh8.R(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        ncc.a(context);
+        lac.a(getContext(), this);
+        xg8 R = xg8.R(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         if (((TypedArray) R.c).hasValue(0)) {
             setDropDownBackgroundDrawable(R.G(0));
         }
         R.X();
-        y35 y35Var = new y35(this);
-        this.a = y35Var;
-        y35Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        w35 w35Var = new w35(this);
+        this.a = w35Var;
+        w35Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         qs qsVar = new qs(this);
         this.b = qsVar;
         qsVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         qsVar.b();
-        bm2 bm2Var = new bm2(this);
-        this.c = bm2Var;
-        bm2Var.V(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        zl2 zl2Var = new zl2(this);
+        this.c = zl2Var;
+        zl2Var.V(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -49,7 +49,7 @@ public final class nr extends MultiAutoCompleteTextView implements zdc {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener R2 = bm2Var.R(keyListener);
+        KeyListener R2 = zl2Var.R(keyListener);
         if (R2 != keyListener) {
             super.setKeyListener(R2);
             setRawInputType(inputType);
@@ -62,9 +62,9 @@ public final class nr extends MultiAutoCompleteTextView implements zdc {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.b();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.b();
         }
         qs qsVar = this.b;
         if (qsVar != null) {
@@ -73,17 +73,17 @@ public final class nr extends MultiAutoCompleteTextView implements zdc {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            return y35Var.f();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            return w35Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            return y35Var.g();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            return w35Var.g();
         }
         return null;
     }
@@ -99,25 +99,25 @@ public final class nr extends MultiAutoCompleteTextView implements zdc {
     @Override // android.widget.TextView, android.view.View
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        jfe.a(editorInfo, onCreateInputConnection, this);
+        bee.a(editorInfo, onCreateInputConnection, this);
         return this.c.W(onCreateInputConnection, editorInfo);
     }
 
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.i();
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.j(i);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.j(i);
         }
     }
 
@@ -141,7 +141,7 @@ public final class nr extends MultiAutoCompleteTextView implements zdc {
 
     @Override // android.widget.AutoCompleteTextView
     public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(kfe.a(getContext(), i));
+        setDropDownBackgroundDrawable(fee.a(getContext(), i));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -154,27 +154,27 @@ public final class nr extends MultiAutoCompleteTextView implements zdc {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.p(colorStateList);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        y35 y35Var = this.a;
-        if (y35Var != null) {
-            y35Var.q(mode);
+        w35 w35Var = this.a;
+        if (w35Var != null) {
+            w35Var.q(mode);
         }
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         qs qsVar = this.b;
         qsVar.l(colorStateList);
         qsVar.b();
     }
 
-    @Override // zdc
+    @Override // pcc
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         qs qsVar = this.b;
         qsVar.m(mode);

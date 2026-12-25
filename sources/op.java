@@ -22,9 +22,9 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class op extends ku2 implements Animatable {
+public final class op extends iu2 implements Animatable {
     public final Context d;
     public final lp e = new lp(this, (byte) 0);
     public final mp c = new mp();
@@ -33,7 +33,7 @@ public final class op extends ku2 implements Animatable {
         this.d = context;
     }
 
-    @Override // ku2, android.graphics.drawable.Drawable
+    @Override // iu2, android.graphics.drawable.Drawable
     public final void applyTheme(Resources.Theme theme) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {
@@ -107,7 +107,7 @@ public final class op extends ku2 implements Animatable {
         return drawable != null ? drawable.getIntrinsicWidth() : this.c.a.getIntrinsicWidth();
     }
 
-    @Override // ku2, android.graphics.drawable.Drawable
+    @Override // iu2, android.graphics.drawable.Drawable
     public final int getOpacity() {
         Drawable drawable = (Drawable) this.b;
         return drawable != null ? drawable.getOpacity() : this.c.a.getOpacity();
@@ -158,15 +158,15 @@ public final class op extends ku2 implements Animatable {
                 String name = xmlPullParser.getName();
                 XmlResourceParser xmlResourceParser = null;
                 if ("animated-vector".equals(name)) {
-                    TypedArray d = pqf.d(resources, theme, attributeSet, lg0.f);
+                    TypedArray d = ipf.d(resources, theme, attributeSet, lg0.f);
                     int resourceId = d.getResourceId(0, 0);
                     if (resourceId != 0) {
-                        mzc c = mzc.c(resources, resourceId, theme);
+                        eyc c = eyc.c(resources, resourceId, theme);
                         c.h = false;
                         c.setCallback(this.e);
-                        mzc mzcVar = mpVar.a;
-                        if (mzcVar != null) {
-                            mzcVar.setCallback(null);
+                        eyc eycVar = mpVar.a;
+                        if (eycVar != null) {
+                            eycVar.setCallback(null);
                         }
                         mpVar.a = c;
                     }
@@ -179,7 +179,7 @@ public final class op extends ku2 implements Animatable {
                         Context context = this.d;
                         if (context == null) {
                             obtainAttributes.recycle();
-                            w5c.h("Context can't be null when inflating animators");
+                            qac.g("Context can't be null when inflating animators");
                             return;
                         }
                         if (Build.VERSION.SDK_INT >= 24) {
@@ -194,7 +194,7 @@ public final class op extends ku2 implements Animatable {
                                     th = th;
                                 }
                                 try {
-                                    a = zee.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    a = rde.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                     animation.close();
                                 } catch (IOException e) {
                                     e = e;
@@ -275,7 +275,7 @@ public final class op extends ku2 implements Animatable {
         }
     }
 
-    @Override // ku2, android.graphics.drawable.Drawable
+    @Override // iu2, android.graphics.drawable.Drawable
     public final boolean onLevelChange(int i) {
         Drawable drawable = (Drawable) this.b;
         return drawable != null ? drawable.setLevel(i) : this.c.a.setLevel(i);
@@ -287,7 +287,7 @@ public final class op extends ku2 implements Animatable {
         return drawable != null ? drawable.setState(iArr) : this.c.a.setState(iArr);
     }
 
-    @Override // ku2, android.graphics.drawable.Drawable
+    @Override // iu2, android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {
@@ -307,7 +307,7 @@ public final class op extends ku2 implements Animatable {
         }
     }
 
-    @Override // ku2, android.graphics.drawable.Drawable
+    @Override // iu2, android.graphics.drawable.Drawable
     public final void setColorFilter(ColorFilter colorFilter) {
         Drawable drawable = (Drawable) this.b;
         if (drawable != null) {

@@ -12,21 +12,21 @@ import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uz implements k07 {
+public final class uz implements vz6 {
     public final MediaCodec a;
     public final xz b;
-    public final m07 c;
-    public final sv6 d;
+    public final xz6 c;
+    public final pv6 d;
     public boolean e;
     public byte f = 0;
 
-    public uz(MediaCodec mediaCodec, HandlerThread handlerThread, m07 m07Var, sv6 sv6Var) {
+    public uz(MediaCodec mediaCodec, HandlerThread handlerThread, xz6 xz6Var, pv6 pv6Var) {
         this.a = mediaCodec;
         this.b = new xz(handlerThread);
-        this.c = m07Var;
-        this.d = sv6Var;
+        this.c = xz6Var;
+        this.d = pv6Var;
     }
 
     public static String a(int i, String str) {
@@ -44,10 +44,10 @@ public final class uz implements k07 {
     }
 
     public final void b(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        sv6 sv6Var;
+        pv6 pv6Var;
         xz xzVar = this.b;
         HandlerThread handlerThread = xzVar.b;
-        alf.q(xzVar.c == null);
+        tjf.q(xzVar.c == null);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -60,28 +60,28 @@ public final class uz implements k07 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (sv6Var = this.d) != null) {
-            sv6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (pv6Var = this.d) != null) {
+            pv6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
 
-    @Override // k07
-    public final void c(int i, i93 i93Var, long j, int i2) {
-        this.c.c(i, i93Var, j, i2);
+    @Override // vz6
+    public final void c(int i, g93 g93Var, long j, int i2) {
+        this.c.c(i, g93Var, j, i2);
     }
 
-    @Override // k07
+    @Override // vz6
     public final void e(int i, int i2, int i3, long j) {
         this.c.e(i, i2, i3, j);
     }
 
-    @Override // k07
+    @Override // vz6
     public final void f(int i) {
         this.a.releaseOutputBuffer(i, false);
     }
 
-    @Override // k07
+    @Override // vz6
     public final void flush() {
         this.c.flush();
         this.a.flush();
@@ -89,28 +89,28 @@ public final class uz implements k07 {
         synchronized (xzVar.a) {
             xzVar.l++;
             Handler handler = xzVar.c;
-            String str = ayc.a;
+            String str = swc.a;
             handler.post(new b1(xzVar, (byte) 29));
         }
         this.a.start();
     }
 
-    @Override // k07
+    @Override // vz6
     public final void g() {
         this.a.detachOutputSurface();
     }
 
-    @Override // k07
+    @Override // vz6
     public final ByteBuffer getInputBuffer(int i) {
         return this.a.getInputBuffer(i);
     }
 
-    @Override // k07
+    @Override // vz6
     public final ByteBuffer getOutputBuffer(int i) {
         return this.a.getOutputBuffer(i);
     }
 
-    @Override // k07
+    @Override // vz6
     public final MediaFormat getOutputFormat() {
         MediaFormat mediaFormat;
         xz xzVar = this.b;
@@ -123,23 +123,23 @@ public final class uz implements k07 {
         return mediaFormat;
     }
 
-    @Override // k07
-    public final boolean h(oo4 oo4Var) {
+    @Override // vz6
+    public final boolean h(mo4 mo4Var) {
         xz xzVar = this.b;
         synchronized (xzVar.a) {
-            xzVar.o = oo4Var;
+            xzVar.o = mo4Var;
         }
         return true;
     }
 
-    @Override // k07
+    @Override // vz6
     public final void i(int i, long j) {
         this.a.releaseOutputBuffer(i, j);
     }
 
-    @Override // k07
+    @Override // vz6
     public final int j() {
-        this.c.i1();
+        this.c.h1();
         xz xzVar = this.b;
         synchronized (xzVar.a) {
             xzVar.b();
@@ -161,9 +161,9 @@ public final class uz implements k07 {
         }
     }
 
-    @Override // k07
+    @Override // vz6
     public final int k(MediaCodec.BufferInfo bufferInfo) {
-        this.c.i1();
+        this.c.h1();
         xz xzVar = this.b;
         synchronized (xzVar.a) {
             xzVar.b();
@@ -192,37 +192,37 @@ public final class uz implements k07 {
         }
     }
 
-    @Override // k07
-    public final void l(bcc bccVar) {
+    @Override // vz6
+    public final void l(tac tacVar) {
         xz xzVar = this.b;
         synchronized (xzVar.a) {
             xzVar.b();
-            this.c.i1();
-            bccVar.run();
+            this.c.h1();
+            tacVar.run();
         }
     }
 
-    @Override // k07
+    @Override // vz6
     public final void m(int i) {
         this.a.setVideoScalingMode(i);
     }
 
-    @Override // k07
+    @Override // vz6
     public final void n(Surface surface) {
         this.a.setOutputSurface(surface);
     }
 
-    @Override // k07
+    @Override // vz6
     public final void o(ArrayList arrayList) {
         this.a.subscribeToVendorParameters(arrayList);
     }
 
-    @Override // k07
-    public final void p(b17 b17Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new rz(this, b17Var, (byte) 0), handler);
+    @Override // vz6
+    public final void p(m07 m07Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new rz(this, m07Var, (byte) 0), handler);
     }
 
-    @Override // k07
+    @Override // vz6
     public final void q(ArrayList arrayList) {
         this.a.unsubscribeFromVendorParameters(arrayList);
     }
@@ -239,14 +239,14 @@ public final class uz implements k07 {
     
         if (r1 != null) goto L51;
      */
-    @Override // k07
+    @Override // vz6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void release() {
-        sv6 sv6Var;
-        sv6 sv6Var2;
-        sv6 sv6Var3;
+        pv6 pv6Var;
+        pv6 pv6Var2;
+        pv6 pv6Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
@@ -269,15 +269,15 @@ public final class uz implements k07 {
                 if (i >= 30 && i < 33) {
                     this.a.stop();
                 }
-                if (i >= 35 && (sv6Var3 = this.d) != null) {
-                    sv6Var3.c(this.a);
+                if (i >= 35 && (pv6Var3 = this.d) != null) {
+                    pv6Var3.c(this.a);
                 }
                 this.a.release();
                 this.e = true;
             } catch (Throwable th) {
                 th = th;
                 if (Build.VERSION.SDK_INT >= 35) {
-                    sv6Var = this.d;
+                    pv6Var = this.d;
                 }
                 this.a.release();
                 this.e = true;
@@ -290,15 +290,15 @@ public final class uz implements k07 {
                     if (i2 >= 30 && i2 < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (sv6Var2 = this.d) != null) {
-                        sv6Var2.c(this.a);
+                    if (i2 >= 35 && (pv6Var2 = this.d) != null) {
+                        pv6Var2.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
                 } catch (Throwable th3) {
                     th = th3;
                     if (Build.VERSION.SDK_INT >= 35) {
-                        sv6Var = this.d;
+                        pv6Var = this.d;
                     }
                     this.a.release();
                     this.e = true;
@@ -309,7 +309,7 @@ public final class uz implements k07 {
         }
     }
 
-    @Override // k07
+    @Override // vz6
     public final void setParameters(Bundle bundle) {
         this.c.setParameters(bundle);
     }

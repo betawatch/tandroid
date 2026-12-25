@@ -1,16 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class aj3 implements hj3 {
-    public final /* synthetic */ fj3 a;
+public final class aj3 extends gj3 implements Comparable {
+    public final int e;
+    public final int f;
 
-    @Override // hj3
-    public final zq9 e(int i, rmc rmcVar, int[] iArr) {
-        z06 p = b16.p();
-        for (int i2 = 0; i2 < rmcVar.a; i2++) {
-            p.c(new cj3(i, rmcVar, i2, this.a, iArr[i2]));
-        }
-        return p.g();
+    public aj3(int i, hlc hlcVar, int i2, dj3 dj3Var, int i3) {
+        super(i, hlcVar, i2);
+        this.e = hd9.c(i3, dj3Var.B0) ? 1 : 0;
+        this.f = this.d.b();
+    }
+
+    @Override // gj3
+    public final int a() {
+        return this.e;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.f, ((aj3) obj).f);
     }
 }

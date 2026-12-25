@@ -1,14 +1,57 @@
 // default package
 
-import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class i61 extends Binder {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ l61 a;
+public final class i61 {
+    public static final int b = p81.a;
+    public final d61 a;
 
-    public i61(l61 l61Var) {
-        this.a = l61Var;
+    public i61(byte[] bArr) {
+        v06 p = x06.p();
+        int length = bArr.length;
+        int i = b;
+        int g = swc.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
+        }
+        this.a = new d61(p.g());
+    }
+
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(j61.g);
+        if (binder != null) {
+            try {
+                x06 a = d61.a(binder);
+                if (a.isEmpty()) {
+                    return swc.b;
+                }
+                byte[] byteArray = ((Bundle) sdf.c(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                b2e.h("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
+        }
+        return null;
     }
 }

@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ee4 {
-    public final /* synthetic */ ke4 a;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final k2b d;
 
-    public ee4(ke4 ke4Var) {
-        this.a = ke4Var;
-    }
-
-    public final void a() {
-        ke4 ke4Var = this.a;
-        if (!ke4Var.P) {
-            if (ke4Var.X) {
-                ke4Var.W.getClass();
-            } else if (!ke4Var.n0) {
-                return;
-            }
-        }
-        ke4Var.h.j(2);
+    public ee4(int i, int i2, int i3, k2b k2bVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = k2bVar;
     }
 }

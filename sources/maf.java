@@ -1,8 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class maf {
-    public static final maf b = new maf();
-    public final m7e a = new m7e(new bbf());
+public abstract class maf {
+    public final /* synthetic */ byte a = 1;
+
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
+        }
+    }
 }

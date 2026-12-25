@@ -1,43 +1,24 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class j86 extends v86 {
-    public final boolean d;
+public final class j86 extends xd1 {
+    public final s86 r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j86() {
-        super(true);
-        boolean z = true;
-        y(null);
-        Unsafe unsafe = ez.a;
-        long j = v86.a;
-        nl2 nl2Var = (nl2) unsafe.getObjectVolatile(this, j);
-        ol2 ol2Var = nl2Var instanceof ol2 ? (ol2) nl2Var : null;
-        if (ol2Var != null) {
-            v86 j2 = ol2Var.j();
-            while (!j2.s()) {
-                nl2 nl2Var2 = (nl2) ez.a.getObjectVolatile(j2, j);
-                ol2 ol2Var2 = nl2Var2 instanceof ol2 ? (ol2) nl2Var2 : null;
-                if (ol2Var2 != null) {
-                    j2 = ol2Var2.j();
-                }
-            }
-            this.d = z;
-        }
-        z = false;
-        this.d = z;
+    public j86(v13 v13Var, s86 s86Var) {
+        super(1, v13Var);
+        this.r = s86Var;
     }
 
-    @Override // v86
-    public final boolean s() {
-        return this.d;
+    @Override // xd1
+    public final Throwable p(s86 s86Var) {
+        Throwable c;
+        Object v = this.r.v();
+        return (!(v instanceof l86) || (c = ((l86) v).c()) == null) ? v instanceof pu2 ? ((pu2) v).a : s86Var.getCancellationException() : c;
     }
 
-    @Override // v86
-    public final boolean t() {
-        return true;
+    @Override // xd1
+    public final String y() {
+        return "AwaitContinuation";
     }
 }

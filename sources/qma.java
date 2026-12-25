@@ -1,48 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class qma extends mb8 {
-    public final /* synthetic */ lwb c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ tma e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qma implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ epa b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
 
-    public qma(tma tmaVar, lwb lwbVar, Context context) {
-        this.e = tmaVar;
-        this.c = lwbVar;
-        this.d = context;
+    public /* synthetic */ qma(epa epaVar, long j, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = epaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
-    @Override // mb8
-    public final void a(j5d j5dVar, Object obj) {
-        j5dVar.removeView((View) obj);
-        this.e.K.remove(obj);
-    }
-
-    @Override // mb8
-    public final int b() {
-        return this.e.J.size();
-    }
-
-    @Override // mb8
-    public final Object e(j5d j5dVar, int i) {
-        tma tmaVar = this.e;
-        pma pmaVar = new pma(this, this.c, this.d, tmaVar.L, new fz9(this, (byte) 5));
-        pmaVar.setTag(Integer.valueOf(i));
-        pmaVar.setShadowDrawable(tmaVar.s);
-        pmaVar.setPadding(0, cn.M(16.0f), 0, 0);
-        pmaVar.f(tmaVar.H, (sma) tmaVar.J.get(i));
-        pmaVar.setListBottomPadding(tmaVar.d);
-        j5dVar.addView(pmaVar);
-        tmaVar.K.add(pmaVar);
-        return pmaVar;
-    }
-
-    @Override // mb8
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        epa epaVar = this.b;
+        switch (b) {
+            case 0:
+                epaVar.getMessagesController().y3(arrayList, j);
+                break;
+            case 1:
+                epaVar.getMessagesController().y3(arrayList, j);
+                break;
+            default:
+                epaVar.getMessagesController().y3(arrayList, j);
+                break;
+        }
     }
 }

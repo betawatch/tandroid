@@ -1,15 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface j46 {
-    Object a(sd3 sd3Var);
+public final class j46 extends ey5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    Object b(x13 x13Var);
+    public j46(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+    }
 
-    Object c(c15 c15Var, x13 x13Var);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || j46.class != obj.getClass()) {
+            return false;
+        }
+        j46 j46Var = (j46) obj;
+        return this.c.equals(j46Var.c) && this.b.equals(j46Var.b) && this.d.equals(j46Var.d);
+    }
 
-    iv4 d();
+    public final int hashCode() {
+        return this.d.hashCode() + yw2.k(yw2.k(527, 31, this.b), 31, this.c);
+    }
 
-    Object e(q15 q15Var, x13 x13Var);
+    @Override // ey5
+    public final String toString() {
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    }
 }

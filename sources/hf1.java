@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hf1 implements mrb, nf1 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jf1 b;
+public interface hf1 {
+    nf1 A();
 
-    public /* synthetic */ hf1(jf1 jf1Var, byte b) {
-        this.a = b;
-        this.b = jf1Var;
-    }
+    void B0(hb4 hb4Var);
 
-    @Override // mrb, nf1
-    public final long get() {
-        byte b = this.a;
-        return this.b.K();
-    }
+    nf1 F();
+
+    long K();
+
+    FrameLayout V();
+
+    long X();
+
+    long m0();
+
+    void o(boolean z);
+
+    void o0(nf1 nf1Var);
+
+    FrameLayout t();
+
+    z6c u();
+
+    void y0(long j);
 }

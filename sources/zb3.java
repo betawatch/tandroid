@@ -1,22 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.io.Serializable;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zb3 extends g2 {
-    public static final /* synthetic */ up4 e;
+public final class zb3 extends w13 {
+    public Serializable a;
+    public Iterator b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ jxe d;
+    public int e;
 
-    static {
-        jg4 jg4Var = new jg4(zb3.class, "DataEntryUrlBox.java");
-        e = jg4Var.e(jg4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zb3(jxe jxeVar, w13 w13Var) {
+        super(w13Var);
+        this.d = jxeVar;
     }
 
-    @Override // y1
-    public final long getContentSize() {
-        return 4L;
-    }
-
-    public final String toString() {
-        ds1.q(jg4.b(e, this, this));
-        return "DataEntryUrlBox[]";
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.p(null, null, this);
     }
 }

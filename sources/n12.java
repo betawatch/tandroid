@@ -1,26 +1,32 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class n12 extends nt0 {
-    public final /* synthetic */ ChatActivityEnterView H;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class n12 extends wx1 {
+    public boolean ie;
+    public final /* synthetic */ TLRPC.User je;
+    public final /* synthetic */ TLRPC.User ke;
+    public final /* synthetic */ long le;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n12(ChatActivityEnterView chatActivityEnterView, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.H = chatActivityEnterView;
+    public n12(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.je = user;
+        this.ke = user2;
+        this.le = j;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.Z0 == null || chatActivityEnterView.g4 != 1) {
+    @Override // wx1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.ie) {
             return;
         }
-        chatActivityEnterView.R3.i(f);
+        this.ie = true;
+        b61.b0(this).I(R.raw.contact_check, uo6.a0(null, null, 2131751662, lvc.r(this.je)), cn.R2(uo6.a0(null, null, 2131751663, lvc.r(this.ke)), -1, 0, new jv(this, this.le, (byte) 6), null)).j();
     }
 }

@@ -1,130 +1,30 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tlgen.TLMethod_stories_searchPosts;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class hpb extends mpb {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+public final class hpb extends ImageReceiver {
+    public final /* synthetic */ Runnable[] Q1;
+    public final /* synthetic */ iy0 R1;
 
-    public hpb(int i, String str, String str2) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hpb(Runnable[] runnableArr, iy0 iy0Var) {
+        super(null);
+        this.Q1 = runnableArr;
+        this.R1 = iy0Var;
     }
 
-    @Override // mpb
-    public final fi7 f(int i) {
-        if (i < 0) {
-            return null;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean g0 = super.g0(drawable, str, i, z, i2);
+        Runnable runnable = this.Q1[0];
+        if (runnable != null) {
+            cn.r(runnable);
+            ((epb) this.R1.d).run();
         }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (fi7) arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // mpb
-    public final int g() {
-        return this.J;
-    }
-
-    @Override // mpb
-    public final ArrayList h() {
-        return this.F;
-    }
-
-    @Override // mpb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // mpb
-    public final boolean k() {
-        return this.G;
-    }
-
-    @Override // mpb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // mpb
-    public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TLMethod_stories_searchPosts tLMethod_stories_searchPosts = new TLMethod_stories_searchPosts();
-        tLMethod_stories_searchPosts.offset = this.H;
-        tLMethod_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tLMethod_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tLMethod_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject f2 = pq7.v1(i2).f2(str2);
-            if (f2 == null) {
-                pq7.v1(i2).d2().a(str2, null, new s62(this, z, i, list));
-                return true;
-            }
-            tLObject = f2;
-        }
-        if (tLObject != null) {
-            tLMethod_stories_searchPosts.peer = pq7.n1(tLObject);
-        }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tLMethod_stories_searchPosts, new aka(this, (byte) 9));
-        return true;
-    }
-
-    @Override // mpb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    public hpb(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
-    }
-
-    @Override // mpb
-    public final void j() {
-    }
-
-    @Override // mpb
-    public final void s() {
-    }
-
-    @Override // mpb
-    public final void x() {
+        cn.g3(new gab(this, (byte) 23));
+        return g0;
     }
 }

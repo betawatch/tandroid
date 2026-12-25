@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nb0 extends w43 {
+public final class nb0 extends u43 {
     public final long a;
     public final String b;
     public final pb0 c;
@@ -35,10 +35,10 @@ public final class nb0 extends w43 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof w43)) {
+        if (!(obj instanceof u43)) {
             return false;
         }
-        nb0 nb0Var = (nb0) ((w43) obj);
+        nb0 nb0Var = (nb0) ((u43) obj);
         if (this.a != nb0Var.a || !this.b.equals(nb0Var.b) || !this.c.equals(nb0Var.c) || !this.d.equals(nb0Var.d)) {
             return false;
         }

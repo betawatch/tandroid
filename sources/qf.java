@@ -5,9 +5,9 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qf implements we, Continuation, bq7 {
+public final /* synthetic */ class qf implements we, Continuation, op7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Runnable b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class qf implements we, Continuation, bq7 {
         this.b = runnable;
     }
 
-    @Override // bq7
+    @Override // op7
     public final boolean b(TLRPC.TL_error tL_error) {
         byte b = this.a;
         Runnable runnable = this.b;
@@ -77,12 +77,6 @@ public final /* synthetic */ class qf implements we, Continuation, bq7 {
                 runnable.run();
                 break;
             case 6:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
             default:
                 runnable.run();
                 break;
@@ -94,9 +88,6 @@ public final /* synthetic */ class qf implements we, Continuation, bq7 {
                     runnable.run();
                     break;
                 }
-                break;
-            case 15:
-                runnable.run();
                 break;
         }
     }

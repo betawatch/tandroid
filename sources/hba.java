@@ -1,228 +1,330 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class hba extends oa {
-    public final /* synthetic */ SaveToGallerySettingsActivity d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class hba extends View {
+    public boolean H;
+    public gba I;
+    public iub J;
+    public Object K;
+    public vcc L;
+    public String M;
+    public final int[] N;
+    public final int[] O;
+    public boolean P;
+    public final int a;
+    public final dtb b;
+    public ftb c;
+    public final io d;
+    public final RectF e;
+    public final RectF f;
+    public final ImageReceiver h;
+    public boolean n;
+    public t3c r;
+    public t3c s;
+    private final Path w;
+    public final Paint x;
+    public final t71 y;
 
-    public hba(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.d = saveToGallerySettingsActivity;
+    public hba(Activity activity, int i, dtb dtbVar) {
+        super(activity);
+        this.d = new io(this, 0L, 320L, k93.h);
+        this.e = new RectF();
+        this.f = new RectF();
+        this.h = new ImageReceiver(this);
+        this.w = new Path();
+        this.x = new Paint(1);
+        this.y = new t71(this);
+        this.N = new int[2];
+        this.O = new int[2];
+        this.a = i;
+        this.b = dtbVar;
     }
 
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        int i = vp9Var.f;
-        return i == 1 || i == 2 || i == 4 || i == 6;
-    }
-
-    @Override // zo9
-    public final int b() {
-        return this.d.s.size();
-    }
-
-    @Override // zo9
-    public final int d(int i) {
-        return ((iba) this.d.s.get(i)).a;
-    }
-
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        String str;
-        View view = vp9Var.a;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((iba) arrayList.get(i)).a == 1) {
-            ((c5c) view).setNeedDivider(saveToGallerySettingsActivity.w.size() > 0);
+    public final void a() {
+        gba gbaVar = this.I;
+        if (gbaVar == null) {
             return;
         }
-        if (((iba) arrayList.get(i)).a == 6) {
-            g5c g5cVar = (g5c) view;
-            lba j0 = saveToGallerySettingsActivity.j0();
-            if (i == saveToGallerySettingsActivity.e) {
-                g5cVar.f(xo6.M0(2131745479, null), j0.a, true);
-                int i2 = l8c.Uj;
-                g5cVar.c(saveToGallerySettingsActivity.getThemedColor(i2), R.drawable.msg_filled_data_photos);
-                saveToGallerySettingsActivity.i0(g5cVar, i2);
-                return;
-            }
-            g5cVar.f(xo6.M0(2131745472, null), j0.b, false);
-            int i3 = l8c.Rj;
-            g5cVar.c(saveToGallerySettingsActivity.getThemedColor(i3), R.drawable.msg_filled_data_videos);
-            saveToGallerySettingsActivity.i0(g5cVar, i3);
-            return;
+        this.r = new t3c(gbaVar.b(), 16.0f, cn.o());
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.I.a());
+        if (spannableStringBuilder.toString().contains(">")) {
+            spannableStringBuilder.clear();
+            spannableStringBuilder.append((CharSequence) cn.H2(this.I.a(), false));
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.append((CharSequence) ">");
+            nr2 nr2Var = new nr2(R.drawable.settings_arrow, 0);
+            nr2Var.L = 1.25f;
+            nr2Var.M = 1.25f;
+            spannableStringBuilder.setSpan(nr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
         }
-        if (((iba) arrayList.get(i)).a == 7) {
-            s5c s5cVar = (s5c) view;
-            if (i != saveToGallerySettingsActivity.h) {
-                s5cVar.setText(((iba) arrayList.get(i)).d);
-                return;
-            }
-            long j = saveToGallerySettingsActivity.j0().c;
-            if (saveToGallerySettingsActivity.c != null) {
-                s5cVar.setText(xo6.a0("SaveToGalleryVideoHintCurrent", null, 2131745475, new Object[0]));
-                return;
-            }
-            int i4 = saveToGallerySettingsActivity.a;
-            if (i4 == 1) {
-                s5cVar.setText(xo6.a0("SaveToGalleryVideoHintUser", null, 2131745473, new Object[0]));
-                return;
-            } else if (i4 == 4) {
-                s5cVar.setText(xo6.a0("SaveToGalleryVideoHintChannels", null, 2131745476, new Object[0]));
-                return;
-            } else {
-                if (i4 == 2) {
-                    s5cVar.setText(xo6.a0("SaveToGalleryVideoHintGroup", null, 2131745474, new Object[0]));
-                    return;
-                }
-                return;
-            }
-        }
-        if (((iba) arrayList.get(i)).a == 5) {
-            ((xr5) view).setText(((iba) arrayList.get(i)).d);
-            return;
-        }
-        if (((iba) arrayList.get(i)).a == 2) {
-            ewc ewcVar = (ewc) view;
-            kba kbaVar = ((iba) arrayList.get(i)).c;
-            TLObject e2 = saveToGallerySettingsActivity.getMessagesController().e2(kbaVar.d);
-            if (e2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) e2;
-                str = user.self ? xo6.M0(2131745460, null) : j03.m(0, user.first_name, user.last_name);
-            } else {
-                str = e2 instanceof TLRPC.Chat ? ((TLRPC.Chat) e2).title : null;
-            }
-            ewcVar.setSelfAsSavedMessages(true);
-            StringBuilder sb = new StringBuilder();
-            if (kbaVar.a()) {
-                if (kbaVar.a) {
-                    sb.append(xo6.M0(2131745479, null));
-                }
-                if (kbaVar.b) {
-                    if (sb.length() != 0) {
-                        sb.append(", ");
-                    }
-                    long j2 = kbaVar.c;
-                    if (j2 <= 0 || j2 >= 4194304000L) {
-                        sb.append(xo6.a0("SaveToGalleryVideos", null, 2131745472, new Object[0]));
-                    } else {
-                        sb.append(xo6.a0("SaveToGalleryVideosUpTo", null, 2131745471, cn.j0(j2, true, false)));
-                    }
-                }
-            } else {
-                sb.append(xo6.M0(2131745480, null));
-            }
-            ewcVar.d(e2, str, sb, i == arrayList.size() - 1 || ((iba) arrayList.get(i + 1)).a == 2);
-        }
+        this.s = new t3c(spannableStringBuilder, 14.0f, null);
+        this.I.d(this.h);
+        this.n = true;
     }
 
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        int i2;
-        TLObject N0;
-        int i3;
-        View view;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        View view2 = null;
-        switch (i) {
-            case 1:
-                c5c c5cVar = new c5c(viewGroup.getContext());
-                c5cVar.o(R.drawable.msg_contact_add, xo6.M0(2131747485, null), true);
-                c5cVar.g(l8c.p6, l8c.o6);
-                n9c.h(l8c.X5, null, c5cVar);
-                view2 = c5cVar;
-                break;
-            case 2:
-                View ewcVar = new ewc(4, 0, null, viewGroup.getContext(), false, false);
-                n9c.h(l8c.X5, null, ewcVar);
-                view2 = ewcVar;
-                break;
-            case 3:
-                view = new qva(viewGroup.getContext(), (dg9) null);
-                view2 = view;
-                break;
-            case 4:
-                c5c c5cVar2 = new c5c(viewGroup.getContext());
-                c5cVar2.k(xo6.M0(2131747477, null), false);
-                c5cVar2.g(-1, l8c.j7);
-                n9c.h(l8c.X5, null, c5cVar2);
-                view = c5cVar2;
-                view2 = view;
-                break;
-            case 5:
-                View xr5Var = new xr5(viewGroup.getContext());
-                n9c.h(l8c.X5, null, xr5Var);
-                view = xr5Var;
-                view2 = view;
-                break;
-            case 6:
-                View g5cVar = new g5c(viewGroup.getContext());
-                n9c.h(l8c.X5, null, g5cVar);
-                view = g5cVar;
-                view2 = view;
-                break;
-            case 7:
-                view2 = new s5c(viewGroup.getContext());
-                break;
-            case 8:
-                LinearLayout linearLayout = new LinearLayout(saveToGallerySettingsActivity.getParentActivity());
-                linearLayout.setOrientation(1);
-                dha dhaVar = new dha(saveToGallerySettingsActivity.getParentActivity());
-                FrameLayout frameLayout = new FrameLayout(saveToGallerySettingsActivity.getParentActivity());
-                jba jbaVar = new jba(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                jbaVar.setTextSize(cn.M(13.0f));
-                jbaVar.setText(cn.j0(524288L, true, false));
-                frameLayout.addView(jbaVar, mgf.e(-2, -2, 83));
-                jba jbaVar2 = new jba(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                jbaVar2.setTextSize(cn.M(13.0f));
-                frameLayout.addView(jbaVar2, mgf.e(-2, -2, 81));
-                jba jbaVar3 = new jba(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                jbaVar3.setTextSize(cn.M(13.0f));
-                long j = 4194304000L;
-                jbaVar3.setText(cn.j0(4194304000L, true, false));
-                frameLayout.addView(jbaVar3, mgf.e(-2, -2, 85));
-                linearLayout.addView(frameLayout, mgf.t(-1, 20, 0, 21, 10, 21, 0));
-                linearLayout.addView(dhaVar, mgf.t(-1, 38, 0, 5, 0, 5, 4));
-                long j2 = saveToGallerySettingsActivity.j0().c;
-                if (j2 >= 0 && j2 <= 4194304000L) {
-                    j = j2;
-                }
-                dhaVar.setReportChanges(true);
-                dhaVar.setDelegate(new rq2((byte) 14, this, dhaVar, jbaVar, jbaVar2, jbaVar3, false));
-                dhaVar.setProgress(((float) j) > 7.340032E7f ? y50.B(j - 104857600, 4.0894464E9f, 0.3f, 0.7f) : ((j - 524288) / 1.0433331E8f) * 0.7f);
-                dhaVar.y.n(false, dhaVar.getProgress());
-                n9c.h(l8c.X5, null, linearLayout);
-                view2 = linearLayout;
-                break;
-            case 9:
-                dwc dwcVar = new dwc(saveToGallerySettingsActivity.getParentActivity(), saveToGallerySettingsActivity.getResourceProvider());
-                if (km3.D(saveToGallerySettingsActivity.b)) {
-                    i3 = ((e) saveToGallerySettingsActivity).currentAccount;
-                    N0 = pq7.v1(i3).a2(Long.valueOf(saveToGallerySettingsActivity.b));
-                } else {
-                    i2 = ((e) saveToGallerySettingsActivity).currentAccount;
-                    N0 = pq7.v1(i2).N0(Long.valueOf(-saveToGallerySettingsActivity.b));
-                }
-                dwcVar.a(null, N0);
-                n9c.h(l8c.X5, saveToGallerySettingsActivity.getResourceProvider(), dwcVar);
-                view = dwcVar;
-                view2 = view;
-                break;
-            case 10:
-                view = new qva(viewGroup.getContext(), (dg9) null);
-                view2 = view;
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        Object obj;
+        float e = this.d.e(this.H);
+        t3c t3cVar = this.r;
+        if (t3cVar == null || this.s == null || e <= 0.0f) {
+            return;
         }
-        return yz6.g(view2, view2, -1, -2);
+        t3cVar.p = getWidth() * 0.7f;
+        this.s.p = getWidth() * 0.7f;
+        float M = cn.M(5.0f);
+        float M2 = cn.M(10.0f);
+        float M3 = cn.M(32.0f);
+        float M4 = cn.M(2.0f);
+        float M5 = cn.M(11.0f);
+        float max = Math.max(Math.min(cn.M(200.0f), getWidth() * 0.8f), Math.max(this.r.c, this.s.c) + (this.n ? M5 + M3 + M5 : 0.0f) + M + cn.M(15.0f) + M);
+        float max2 = Math.max(this.n ? M3 : 0.0f, this.s.h() + this.r.h() + M4) + M2 + M2;
+        float V1 = cn.V1(0.6f, 1.0f, e) * this.y.a(0.05f);
+        float M6 = (1.0f - e) * cn.M(15.0f);
+        float width = (getWidth() - max) / 2.0f;
+        float height = (getHeight() - max2) / 2.0f;
+        float width2 = (getWidth() + max) / 2.0f;
+        float height2 = (getHeight() + max2) / 2.0f;
+        RectF rectF = this.e;
+        rectF.set(width, height, width2, height2);
+        RectF rectF2 = this.f;
+        rectF2.set(rectF);
+        cn.i3(rectF2, V1, rectF2.centerX(), rectF2.centerY());
+        rectF2.offset(0.0f, M6);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.x;
+        if (i < 29 || (obj = this.K) == null || this.J == null) {
+            f = M;
+            f2 = 2.0f;
+            paint.setColor(d7c.q1(e, -587202560));
+            canvas.drawRoundRect(rectF2, cn.M(12.0f), cn.M(12.0f), paint);
+        } else {
+            RenderNode f3 = oo0.f(obj);
+            this.w.rewind();
+            f2 = 2.0f;
+            f = M;
+            this.w.addRoundRect(rectF2, cn.M(12.0f), cn.M(12.0f), Path.Direction.CW);
+            getLocationOnScreen(this.N);
+            this.J.getLocationOnScreen(this.O);
+            canvas.saveLayerAlpha(rectF2, (int) (255.0f * e), 31);
+            canvas.clipPath(this.w);
+            canvas.translate(r8[0] - r4[0], r8[1] - r4[1]);
+            float max3 = Math.max(this.J.getWidth() / f3.getWidth(), this.J.getHeight() / f3.getHeight());
+            canvas.scale(max3, max3);
+            canvas.drawRenderNode(f3);
+            canvas.restore();
+            paint.setColor(d7c.q1(e, 1879048192));
+            canvas.drawRoundRect(rectF2, cn.M(12.0f), cn.M(12.0f), paint);
+        }
+        canvas.save();
+        canvas.translate(0.0f, M6);
+        canvas.scale(V1, V1, rectF.centerX(), rectF.centerY());
+        if (this.n) {
+            float f4 = M3 / f2;
+            ImageReceiver imageReceiver = this.h;
+            imageReceiver.p0((int) f4);
+            imageReceiver.h0(rectF.left + f + M5, rectF.centerY() - f4, M3, M3);
+            imageReceiver.setAlpha(e);
+            imageReceiver.g(canvas);
+        }
+        float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + M4)) / f2);
+        t3c t3cVar2 = this.r;
+        t3cVar2.c(rectF.left + (this.n ? M5 + M3 + M5 : 0.0f) + f, (t3cVar2.h() / f2) + centerY, e, -1, canvas);
+        this.s.c(rectF.left + (this.n ? M3 + M5 + M5 : 0.0f) + f, (this.s.h() / f2) + this.r.h() + centerY + M4, e, d7c.s(-16777216, -1610612737), canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        ftb ftbVar;
+        boolean z = this.H;
+        t71 t71Var = this.y;
+        if (!z || this.I == null) {
+            this.P = false;
+            t71Var.c(false);
+            return false;
+        }
+        int action = motionEvent.getAction();
+        RectF rectF = this.e;
+        byte b = 1;
+        if (action == 0) {
+            if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.P = true;
+                t71Var.c(true);
+            }
+        } else if (motionEvent.getAction() == 2) {
+            if (t71Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                t71Var.c(false);
+            }
+        } else if (motionEvent.getAction() == 1) {
+            if (t71Var.i && (ftbVar = this.c) != null && this.I != null) {
+                ftbVar.a(new dba(this, b));
+            }
+            t71Var.c(false);
+            this.P = false;
+        } else if (motionEvent.getAction() == 3) {
+            t71Var.c(false);
+            this.P = false;
+        }
+        return this.P || t71Var.i;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.h.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.h.J();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x003f, code lost:
+    
+        r0 = r9.L;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0041, code lost:
+    
+        if (r0 == null) goto L26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0043, code lost:
+    
+        r0.run();
+        r9.L = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0048, code lost:
+    
+        r9.I = null;
+        r9.M = r10;
+        r0 = r9.a;
+        r1 = new dba(r9, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0053, code lost:
+    
+        r0 = cq7.w1(r0);
+        r5 = r0.S2;
+        r6 = android.net.Uri.parse(r10);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0065, code lost:
+    
+        if (android.text.TextUtils.equals(r6.getHost(), r5) == false) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0067, code lost:
+    
+        r5 = r6.getPathSegments();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x006f, code lost:
+    
+        if (r5.isEmpty() != false) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0071, code lost:
+    
+        r2 = r5.get(0);
+        r5 = r6.getQueryParameter("ref");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0081, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r5) == false) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0083, code lost:
+    
+        r6 = r0.g2(r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0089, code lost:
+    
+        if ((r6 instanceof org.telegram.tgnet.TLRPC.User) == false) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x008b, code lost:
+    
+        r1.a(new eba(r10, (org.telegram.tgnet.TLRPC.User) r6));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0098, code lost:
+    
+        if ((r6 instanceof org.telegram.tgnet.TLRPC.Chat) == false) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x009a, code lost:
+    
+        r1.a(new fba(r10, (org.telegram.tgnet.TLRPC.Chat) r6));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x00a5, code lost:
+    
+        r3 = r0.e2().a(r2, r5, new z08((java.lang.Object) r1, (java.lang.Object) r0, (java.lang.Object) r10, (byte) 6));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x00b4, code lost:
+    
+        r10 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00b5, code lost:
+    
+        rk4.g(r10, true);
+        r1.a(r3);
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setLink(String str) {
+        gba gbaVar;
+        boolean isEmpty = TextUtils.isEmpty(str);
+        dtb dtbVar = this.b;
+        byte b = 0;
+        vcc vccVar = null;
+        if (isEmpty) {
+            vcc vccVar2 = this.L;
+            if (vccVar2 != null) {
+                vccVar2.run();
+                this.L = null;
+            }
+            if (this.H) {
+                invalidate();
+            }
+            this.H = false;
+            this.M = null;
+            if (dtbVar != null) {
+                dtbVar.run();
+                return;
+            }
+            return;
+        }
+        if ((r0 = this.I) != null) {
+            gbaVar = this.I;
+            if (gbaVar == null) {
+                return;
+            } else {
+                return;
+            }
+        }
+        gbaVar = this.I;
+        if (gbaVar == null && !this.H && TextUtils.equals(gbaVar.a, str)) {
+            this.H = true;
+            a();
+            invalidate();
+            if (dtbVar != null) {
+                dtbVar.run();
+                return;
+            }
+            return;
+        }
+        return;
+        this.L = vccVar;
     }
 }

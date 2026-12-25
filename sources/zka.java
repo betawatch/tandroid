@@ -1,116 +1,42 @@
 // default package
 
+import android.content.Context;
 import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zka extends na {
-    public TLRPC.User c;
-    public TLRPC.InputPeer d;
-    public TLRPC.TL_help_country e;
-    public String f;
-    public String g;
-    public byte h;
-    public int i;
-    public boolean j;
-    public int k;
-    public o2c l;
-    public o2c m;
-    public xwc n;
-    public xwc o;
-    public View p;
+public final class zka extends ida {
+    public yka f;
+    public final /* synthetic */ mla h;
 
-    public zka(int i, boolean z) {
-        super(i, z);
-        this.k = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zka(mla mlaVar, Context context, ab3 ab3Var) {
+        super(context, 13.0f, ab3Var);
+        this.h = mlaVar;
     }
 
-    public static zka b(String str) {
-        zka zkaVar = new zka(8, false);
-        zkaVar.f = str;
-        return zkaVar;
-    }
-
-    public static zka c(TLRPC.User user, boolean z) {
-        zka zkaVar = new zka(3, true);
-        zkaVar.c = user;
-        zkaVar.d = null;
-        zkaVar.j = z;
-        return zkaVar;
-    }
-
-    @Override // na
-    public final boolean a(na naVar) {
-        if (this != naVar) {
-            if (zka.class == naVar.getClass()) {
-                zka zkaVar = (zka) naVar;
-                if (this.j == zkaVar.j) {
-                    if (this.a == 8) {
-                        if (TextUtils.equals(this.g, zkaVar.g)) {
-                            if ((this.l == null) != (zkaVar.l == null)) {
-                            }
-                        }
-                    }
-                }
+    @Override // ida
+    public final void a(String str) {
+        yka ykaVar = this.f;
+        if (ykaVar != null) {
+            cn.r(ykaVar);
+        }
+        this.f = new yka((Object) this, (Object) str, (byte) 0);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        yka ykaVar2 = this.f;
+        if (isEmpty) {
+            ykaVar2.run();
+        } else {
+            cn.h3(ykaVar2, 300L);
+        }
+        if (this.f != null) {
+            mla mlaVar = this.h;
+            if (mlaVar.U) {
+                return;
             }
-            return false;
+            mlaVar.U = true;
+            mlaVar.x.E();
+            mlaVar.y.g1(0, -mlaVar.r.getPaddingTop());
         }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        long m;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || zka.class != obj.getClass()) {
-            return false;
-        }
-        zka zkaVar = (zka) obj;
-        int i = this.a;
-        if (i != zkaVar.a) {
-            return false;
-        }
-        if (i == -1 && this.k != zkaVar.k) {
-            return false;
-        }
-        if (i == 3) {
-            TLRPC.User user = this.c;
-            long j = 0;
-            if (user != null) {
-                m = user.id;
-            } else {
-                TLRPC.InputPeer inputPeer = this.d;
-                m = inputPeer != null ? km3.m(inputPeer) : 0L;
-            }
-            TLRPC.User user2 = zkaVar.c;
-            if (user2 != null) {
-                j = user2.id;
-            } else {
-                TLRPC.InputPeer inputPeer2 = zkaVar.d;
-                if (inputPeer2 != null) {
-                    j = km3.m(inputPeer2);
-                }
-            }
-            if (m != j) {
-                return false;
-            }
-        }
-        int i2 = this.a;
-        if (i2 == 6 && this.e != zkaVar.e) {
-            return false;
-        }
-        if (i2 == 7 && !TextUtils.equals(this.f, zkaVar.f)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.f, zkaVar.f)) {
-            return false;
-        }
-        if (this.a != 9 || (TextUtils.equals(this.f, zkaVar.f) && this.h == zkaVar.h && this.i == zkaVar.i)) {
-            return this.a != 10 || this.p == zkaVar.p;
-        }
-        return false;
     }
 }

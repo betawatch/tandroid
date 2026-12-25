@@ -1,21 +1,13 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface tf4 {
-    tf4 a();
+    public static final jxe v = new jxe();
 
-    int b(uf4 uf4Var, w41 w41Var);
+    void Z();
 
-    boolean c(uf4 uf4Var);
+    llc m1(int i, int i2);
 
-    void d(long j, long j2);
-
-    List e();
-
-    void f(vf4 vf4Var);
-
-    void release();
+    void z1(iga igaVar);
 }

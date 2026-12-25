@@ -1,20 +1,32 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class axa extends mxa {
-    public final /* synthetic */ cxa R;
+public final /* synthetic */ class axa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cxa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public axa(cxa cxaVar, Context context, h8c h8cVar) {
-        super(0, h8cVar, context);
-        this.R = cxaVar;
+    public /* synthetic */ axa(cxa cxaVar, byte b) {
+        this.a = b;
+        this.b = cxaVar;
     }
 
-    @Override // mxa
-    public final String a() {
-        return this.R.f.U1 ? xo6.M0(2131745743, null) : xo6.M0(2131750369, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        cxa cxaVar = this.b;
+        switch (b) {
+            case 0:
+                cxaVar.post(new axa(cxaVar, b2));
+                break;
+            default:
+                cxaVar.f0.N0 = true;
+                cxaVar.L.clear();
+                cxaVar.M.clear();
+                cxaVar.N.clear();
+                cxaVar.invalidate();
+                break;
+        }
     }
 }

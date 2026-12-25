@@ -1,40 +1,45 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class w39 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w39 implements j45, kn9, vo5 {
+    public final /* synthetic */ a49 a;
 
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(v39.a, 0);
-        hashMap.put(v39.b, 1);
-        hashMap.put(v39.c, 2);
-        for (v39 v39Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(v39Var)).intValue(), v39Var);
-        }
+    public /* synthetic */ w39(a49 a49Var) {
+        this.a = a49Var;
     }
 
-    public static int a(v39 v39Var) {
-        Integer num = (Integer) b.get(v39Var);
-        if (num != null) {
-            return num.intValue();
+    @Override // vo5
+    public final void a(ArrayList arrayList, boolean z, boolean z2) {
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
         }
-        jr4.g(v39Var, "PriorityMapping is missing known Priority value ");
-        return 0;
+        this.a.h0();
     }
 
-    public static v39 b(int i) {
-        v39 v39Var = (v39) a.get(i);
-        if (v39Var != null) {
-            return v39Var;
+    @Override // kn9
+    public final boolean d(int i, View view) {
+        a49 a49Var = this.a;
+        if (i < a49Var.r || i >= a49Var.s) {
+            return false;
         }
-        wo6.j(dg9.m(i, "Unknown Priority for value "));
+        if (!a49Var.H) {
+            throw null;
+        }
+        a49Var.g0(Long.valueOf(a49Var.getMessagesController().C0.keyAt(i - a49Var.r)), view);
+        return true;
+    }
+
+    @Override // j45
+    public final Object l(Object obj) {
+        if (((Integer) obj).intValue() == this.a.x) {
+            return Integer.valueOf(d7c.q1(0.12f, d7c.v0(null, d7c.j7, false)));
+        }
         return null;
     }
 }

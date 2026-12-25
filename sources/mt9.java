@@ -1,35 +1,37 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class mt9 extends nt9 {
-    public final ik9 f;
-    public final dw8 h;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class mt9 extends c8 {
+    public final int e0;
+    public long f0;
+    public kt9 g0;
 
-    public mt9(ix4 ix4Var, b16 b16Var, wha whaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(ix4Var, b16Var, whaVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((sj0) b16Var.get(0)).a);
-        long j = whaVar.e;
-        ik9 ik9Var = j <= 0 ? null : new ik9(whaVar.d, j, null);
-        this.f = ik9Var;
-        this.h = ik9Var == null ? new dw8(new ik9(0L, -1L, null), (byte) 19) : null;
+    public mt9(int i, z6c z6cVar, Context context) {
+        super(0, z6cVar, context, false, false);
+        this.e0 = i;
+        setPadding(cn.M(18.0f), 0, cn.M(18.0f), 0);
+        int i2 = d7c.y8;
+        int i3 = d7c.z8;
+        c(i2, i3);
+        h(d7c.u0(i3, z6cVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(cn.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new ke(this, (byte) 16));
     }
 
-    @Override // nt9
-    public final String a() {
-        return null;
-    }
-
-    @Override // nt9
-    public final ob3 b() {
-        return this.h;
-    }
-
-    @Override // nt9
-    public final ik9 c() {
-        return this.f;
+    @Override // c8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = cn.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

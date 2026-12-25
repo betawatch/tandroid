@@ -1,218 +1,47 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.VelocityTracker;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class v0a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y0a b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class v0a extends o0a {
+    public final Paint c0;
 
-    public /* synthetic */ v0a(y0a y0aVar, byte b) {
-        this.a = b;
-        this.b = y0aVar;
+    public v0a(s1a s1aVar, Rect rect, int i) {
+        super(s1aVar, rect, i);
+        this.c0 = new Paint(1);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        nn0 nn0Var;
-        nn0 nn0Var2;
-        TL_iv.pageBlockSlideshow pageblockslideshow;
-        byte b = this.a;
-        final byte b2 = 1;
-        final y0a y0aVar = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = y0aVar.I;
-                int indexOf = arrayList.indexOf(view);
-                if (y0aVar.R != null && y0aVar.a != null) {
-                    List o = y0aVar.o();
-                    if (indexOf >= 0 && indexOf < o.size() && indexOf < arrayList.size()) {
-                        final ae7 ae7Var = (ae7) o.get(indexOf);
-                        g76 W = y0aVar.R.a.s3.W((View) arrayList.get(indexOf));
-                        if (ae7Var.n) {
-                            i = R.drawable.msg_spoiler_off;
-                            i2 = 2131751353;
-                        } else {
-                            i = R.drawable.msg_spoiler;
-                            i2 = 2131751077;
-                        }
-                        W.b(i, xo6.M0(i2, null), new Runnable() { // from class: w0a
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                nn0 nn0Var3;
-                                nn0 nn0Var4;
-                                byte b4 = b3;
-                                ae7 ae7Var2 = ae7Var;
-                                y0a y0aVar2 = y0aVar;
-                                switch (b4) {
-                                    case 0:
-                                        uz9 uz9Var = y0aVar2.R;
-                                        if (uz9Var != null && (nn0Var3 = y0aVar2.a) != null) {
-                                            b0a b0aVar = uz9Var.a;
-                                            py9 py9Var = b0aVar.U3;
-                                            if (py9Var != null) {
-                                                py9Var.d();
-                                            }
-                                            ae7Var2.n = !ae7Var2.n;
-                                            TL_iv.PageBlock R3 = b0a.R3(nn0Var3, ae7Var2);
-                                            if (R3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) R3).spoiler = ae7Var2.n;
-                                            } else if (R3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) R3).spoiler = ae7Var2.n;
-                                            }
-                                            b0aVar.w4(nn0Var3);
-                                            py9 py9Var2 = b0aVar.U3;
-                                            if (py9Var2 != null) {
-                                                py9Var2.h();
-                                            }
-                                            b0aVar.s3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        uz9 uz9Var2 = y0aVar2.R;
-                                        if (uz9Var2 != null && (nn0Var4 = y0aVar2.a) != null) {
-                                            uz9Var2.a.v2(nn0Var4, ae7Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, false);
-                        W.b(R.drawable.msg_delete, xo6.M0(2131751521, null), new Runnable() { // from class: w0a
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                nn0 nn0Var3;
-                                nn0 nn0Var4;
-                                byte b4 = b2;
-                                ae7 ae7Var2 = ae7Var;
-                                y0a y0aVar2 = y0aVar;
-                                switch (b4) {
-                                    case 0:
-                                        uz9 uz9Var = y0aVar2.R;
-                                        if (uz9Var != null && (nn0Var3 = y0aVar2.a) != null) {
-                                            b0a b0aVar = uz9Var.a;
-                                            py9 py9Var = b0aVar.U3;
-                                            if (py9Var != null) {
-                                                py9Var.d();
-                                            }
-                                            ae7Var2.n = !ae7Var2.n;
-                                            TL_iv.PageBlock R3 = b0a.R3(nn0Var3, ae7Var2);
-                                            if (R3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) R3).spoiler = ae7Var2.n;
-                                            } else if (R3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) R3).spoiler = ae7Var2.n;
-                                            }
-                                            b0aVar.w4(nn0Var3);
-                                            py9 py9Var2 = b0aVar.U3;
-                                            if (py9Var2 != null) {
-                                                py9Var2.h();
-                                            }
-                                            b0aVar.s3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        uz9 uz9Var2 = y0aVar2.R;
-                                        if (uz9Var2 != null && (nn0Var4 = y0aVar2.a) != null) {
-                                            uz9Var2.a.v2(nn0Var4, ae7Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, true);
-                        W.d0(0.0f, -cn.M(38.0f));
-                        if (y0aVar.L) {
-                            W.u = false;
-                            W.v = true;
-                            W.s = (short) 0;
-                        }
-                        W.c0();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                uz9 uz9Var = y0aVar.R;
-                if (uz9Var != null && (nn0Var = y0aVar.a) != null) {
-                    b0a b0aVar = uz9Var.a;
-                    b0aVar.m4 = nn0Var;
-                    b0aVar.s3.k(0);
-                    break;
-                }
-                break;
-            default:
-                uz9 uz9Var2 = y0aVar.R;
-                if (uz9Var2 != null && (nn0Var2 = y0aVar.a) != null) {
-                    b0a b0aVar2 = uz9Var2.a;
-                    if (b0a.F3(nn0Var2.b)) {
-                        py9 py9Var = b0aVar2.U3;
-                        if (py9Var != null) {
-                            py9Var.d();
-                        }
-                        ArrayList<TL_iv.PageBlock> k3 = b0a.k3(nn0Var2.b);
-                        TL_iv.PageBlock pageBlock = nn0Var2.b;
-                        TL_iv.PageCaption pageCaption = pageBlock.caption;
-                        if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                            TL_iv.pageBlockCollage pageblockcollage = new TL_iv.pageBlockCollage();
-                            if (k3 == null) {
-                                k3 = new ArrayList<>();
-                            }
-                            pageblockcollage.items = k3;
-                            pageblockcollage.caption = pageCaption;
-                            pageblockslideshow = pageblockcollage;
-                        } else {
-                            TL_iv.pageBlockSlideshow pageblockslideshow2 = new TL_iv.pageBlockSlideshow();
-                            if (k3 == null) {
-                                k3 = new ArrayList<>();
-                            }
-                            pageblockslideshow2.items = k3;
-                            pageblockslideshow2.caption = pageCaption;
-                            pageblockslideshow = pageblockslideshow2;
-                        }
-                        nn0Var2.b = pageblockslideshow;
-                        py9 py9Var2 = b0aVar2.U3;
-                        if (py9Var2 != null) {
-                            py9Var2.h();
-                        }
-                        View K1 = b0aVar2.K1(nn0Var2);
-                        if (K1 instanceof y0a) {
-                            y0a y0aVar2 = (y0a) K1;
-                            ValueAnimator valueAnimator = y0aVar2.m0;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                                y0aVar2.m0 = null;
-                            }
-                            if (y0aVar2.getParent() != null) {
-                                y0aVar2.getParent().requestDisallowInterceptTouchEvent(false);
-                            }
-                            VelocityTracker velocityTracker = y0aVar2.l0;
-                            if (velocityTracker != null) {
-                                velocityTracker.recycle();
-                                y0aVar2.l0 = null;
-                            }
-                            y0aVar2.d0 = 0;
-                            y0aVar2.e0 = 0.0f;
-                            y0aVar2.q(true);
-                            y0aVar2.requestLayout();
-                            y0aVar2.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // o0a
+    public final int J() {
+        Rect rect = this.b;
+        return hd9.v(6.0f, rect.top, 1) + rect.bottom;
+    }
+
+    @Override // o0a
+    public final int L() {
+        Rect rect = this.b;
+        return cn.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override // o0a
+    public final void X(Canvas canvas) {
+        s1a s1aVar = this.a;
+        int u0 = d7c.u0(s1aVar.D() ? d7c.pl : d7c.ol, s1aVar.D);
+        Paint paint = this.c0;
+        paint.setColor(u0);
+        float f = -s1aVar.S;
+        int i = s1aVar.C + s1aVar.T;
+        Rect rect = this.b;
+        float f2 = (i - rect.left) - rect.right;
+        if (s1aVar.s) {
+            r2 = cn.V1(this.X ? 1.0f : 0.0f, this.W ? 1.0f : 0.0f, s1aVar.t);
+        } else if (this.W) {
+            r2 = 1.0f;
         }
+        float V1 = cn.V1((-1.0f) - (this.R != null ? r8.b.bottom : 0), cn.M(6.0f), r2);
+        canvas.drawRect(f, V1, f2, V1 + 1.0f, paint);
     }
 }

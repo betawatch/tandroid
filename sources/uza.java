@@ -1,21 +1,157 @@
 // default package
 
 import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class uza extends omb {
-    public final /* synthetic */ a2b O;
+public final class uza extends tn9 {
+    public final Context c;
+    public final wca e;
+    public tza f;
+    public final TLRPC.Chat n;
+    public final /* synthetic */ a1b s;
+    public ArrayList d = new ArrayList();
+    public int h = 0;
+    public int r = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uza(a2b a2bVar, Context context, sza szaVar, h8c h8cVar) {
-        super(context, szaVar, 1, h8cVar);
-        this.O = a2bVar;
+    public uza(a1b a1bVar, Context context) {
+        this.s = a1bVar;
+        this.c = context;
+        wca wcaVar = new wca(true);
+        this.e = wcaVar;
+        wcaVar.a = new sza(this);
+        this.n = a1bVar.s1.e();
     }
 
-    @Override // omb
-    public final void a() {
-        invalidate();
-        this.O.Q0();
+    @Override // zn9
+    public final void A(vo9 vo9Var) {
+        View view = vo9Var.a;
+        if (view instanceof ww6) {
+            ((ww6) view).a();
+        }
+    }
+
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        return true;
+    }
+
+    public final TLObject E(int i) {
+        wca wcaVar = this.e;
+        int size = wcaVar.g.size();
+        if (i < 0 || i >= size) {
+            return null;
+        }
+        return (TLObject) wcaVar.g.get(i);
+    }
+
+    public final void F(String str, boolean z) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        this.d.clear();
+        this.e.f(null, null);
+        this.e.g(null, true, false, true, false, fh2.T(this.n) ? this.n.id : 0L, false, 2, 0);
+        f();
+        byte b = 0;
+        int i = 0;
+        while (true) {
+            wza[] wzaVarArr = this.s.b0;
+            if (i >= wzaVarArr.length) {
+                break;
+            }
+            if (wzaVarArr[i].y == 7 && !TextUtils.isEmpty(str)) {
+                this.s.b0[i].r.e(true, z);
+            }
+            i++;
+        }
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        nv3 nv3Var = Utilities.g;
+        tza tzaVar = new tza(this, str, b);
+        this.f = tzaVar;
+        nv3Var.c(tzaVar, 300L);
+    }
+
+    @Override // zn9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // zn9
+    public final int d(int i) {
+        return 22;
+    }
+
+    @Override // zn9
+    public final void f() {
+        int size = this.e.g.size();
+        this.h = size;
+        if (size > 0) {
+            a1b a1bVar = this.s;
+            if (a1bVar.M0) {
+                wza wzaVar = a1bVar.b0[0];
+                if (wzaVar.y == 7 && wzaVar.h.getAdapter() != this) {
+                    a1bVar.D1(false);
+                }
+            }
+        }
+        super.f();
+    }
+
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        TLRPC.User b2;
+        SpannableStringBuilder spannableStringBuilder;
+        a1b a1bVar = this.s;
+        e eVar = a1bVar.k1;
+        TLObject E = E(i);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            b2 = eVar.getMessagesController().b2(Long.valueOf(qh7.F1(((TLRPC.ChannelParticipant) E).peer)));
+        } else if (!(E instanceof TLRPC.ChatParticipant)) {
+            return;
+        } else {
+            b2 = eVar.getMessagesController().b2(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
+        }
+        lvc.p(b2);
+        wca wcaVar = this.e;
+        wcaVar.g.size();
+        String str = wcaVar.n;
+        if (str != null) {
+            String r = lvc.r(b2);
+            spannableStringBuilder = new SpannableStringBuilder(r);
+            int C1 = cn.C1(r, str);
+            if (C1 != -1) {
+                spannableStringBuilder.setSpan(new dx4(d7c.k6, a1bVar.u1), C1, str.length() + C1, 33);
+            }
+        } else {
+            spannableStringBuilder = null;
+        }
+        View view = vo9Var.a;
+        if (view instanceof ww6) {
+            ww6 ww6Var = (ww6) view;
+            ww6Var.setTag(Integer.valueOf(i));
+            ww6Var.c(b2, spannableStringBuilder, null, false);
+        }
+    }
+
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        a1b a1bVar = this.s;
+        ww6 ww6Var = new ww6(9, 5, a1bVar.u1, this.c, true);
+        f8c.h(d7c.X5, a1bVar.u1, ww6Var);
+        ww6Var.setDelegate(new sza(this));
+        return new en9(ww6Var);
     }
 }

@@ -1,29 +1,146 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yr8 implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ds8 b;
-    public final /* synthetic */ boolean c;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-    public /* synthetic */ yr8(ds8 ds8Var, boolean z, byte b) {
-        this.a = b;
-        this.b = ds8Var;
-        this.c = z;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class yr8 extends a1d {
+    public final /* synthetic */ byte v0;
+    public final /* synthetic */ r28 w0;
+
+    public /* synthetic */ yr8(r28 r28Var, byte b) {
+        this.v0 = b;
+        this.w0 = r28Var;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        ds8 ds8Var = this.b;
+    @Override // a1d
+    public final void f0() {
+        byte b = this.v0;
+        r28 r28Var = this.w0;
         switch (b) {
             case 0:
-                d61.F(ds8Var.b.i0, z).j();
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) r28Var;
+                if (photoViewer.w4 == 0) {
+                    photoViewer.r1(false);
+                }
+                if (!photoViewer.Y8) {
+                    hq.F(S());
+                    hq.z(false);
+                    break;
+                }
                 break;
             default:
-                d61.F(ds8Var.b.i0, z).j();
+                super.f0();
+                ((SecretMediaViewer) r28Var).Y.a(false, true);
+                break;
+        }
+    }
+
+    @Override // a1d
+    public final void g0() {
+        byte b = this.v0;
+        r28 r28Var = this.w0;
+        switch (b) {
+            case 0:
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) r28Var;
+                Drawable[] drawableArr = PhotoViewer.i9;
+                photoViewer.r1(true);
+                if (!photoViewer.Y8) {
+                    hq.F(S());
+                    hq.z(true);
+                    break;
+                }
+                break;
+            default:
+                super.g0();
+                ((SecretMediaViewer) r28Var).Y.a(true, true);
+                break;
+        }
+    }
+
+    @Override // a1d
+    public final void o0(long j) {
+        switch (this.v0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.w0;
+                if (photoViewer.v1) {
+                    photoViewer.C1(j);
+                }
+                if (!photoViewer.Y8) {
+                    hq.F(j);
+                    break;
+                }
+                break;
+            default:
+                super.o0(j);
+                break;
+        }
+    }
+
+    @Override // a1d, cw8
+    public final void onRenderedFirstFrame() {
+        ov8 j;
+        switch (this.v0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.w0;
+                boolean z = true;
+                photoViewer.V = true;
+                if (photoViewer.H2) {
+                    photoViewer.i0.invalidate();
+                }
+                photoViewer.O2();
+                if (!hq.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.Y8) {
+                    hq.F(S());
+                    yd4 yd4Var = this.d;
+                    float f = 1.0f;
+                    if (yd4Var != null && (j = yd4Var.j()) != null) {
+                        f = j.a;
+                    }
+                    hq.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.onRenderedFirstFrame();
+                break;
+        }
+    }
+
+    @Override // a1d
+    public final void t0(boolean z) {
+        switch (this.v0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.w0).Y.a(z, true);
+                break;
+            default:
+                super.t0(z);
+                break;
+        }
+    }
+
+    @Override // a1d
+    public final void u0(float f) {
+        switch (this.v0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.w0).Y8) {
+                    hq.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.u0(f);
                 break;
         }
     }

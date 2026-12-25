@@ -1,163 +1,157 @@
 // default package
 
-import java.util.NoSuchElementException;
-import org.telegram.tgnet.TLObject;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.util.Log;
+import java.io.File;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class obf {
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x006a  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0034  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(iv4 iv4Var, y13 y13Var) {
-        yv4 yv4Var;
-        int i;
-        e36 e36Var;
-        fq9 fq9Var;
-        i1 e;
-        xv4 xv4Var;
-        Object obj;
-        if (y13Var instanceof yv4) {
-            yv4Var = (yv4) y13Var;
-            int i2 = yv4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                yv4Var.d = i2 - TLObject.FLAG_31;
-                Object obj2 = yv4Var.c;
-                i = yv4Var.d;
-                e36Var = l4e.a;
-                if (i != 0) {
-                    jmf.b(obj2);
-                    fq9 fq9Var2 = new fq9();
-                    fq9Var2.a = e36Var;
-                    xv4 xv4Var2 = new xv4(fq9Var2, (byte) 0);
-                    try {
-                        yv4Var.a = fq9Var2;
-                        yv4Var.b = xv4Var2;
-                        yv4Var.d = 1;
-                        Object e2 = iv4Var.e(xv4Var2, yv4Var);
-                        Object obj3 = t23.a;
-                        if (e2 == obj3) {
-                            return obj3;
-                        }
-                        fq9Var = fq9Var2;
-                    } catch (i1 e3) {
-                        fq9Var = fq9Var2;
-                        e = e3;
-                        xv4Var = xv4Var2;
-                        if (e.a != xv4Var) {
-                        }
-                        obj = fq9Var.a;
-                        if (obj == e36Var) {
-                        }
-                    }
-                } else {
-                    if (i != 1) {
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    xv4Var = yv4Var.b;
-                    fq9Var = yv4Var.a;
-                    try {
-                        jmf.b(obj2);
-                    } catch (i1 e4) {
-                        e = e4;
-                        if (e.a != xv4Var) {
-                            throw e;
-                        }
-                        obj = fq9Var.a;
-                        if (obj == e36Var) {
-                        }
-                    }
-                }
-                obj = fq9Var.a;
-                if (obj == e36Var) {
-                    return obj;
-                }
-                throw new NoSuchElementException("Expected at least one element");
+public final class obf extends vb5 {
+    public final ExecutorService F;
+    public final yce G;
+    public final yce H;
+    public final yce I;
+    public final yce J;
+    public final yce K;
+    public final yce L;
+    public final yce M;
+    public final yce N;
+    public final yce O;
+    public final yce P;
+    public final ycf Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public obf(yl4 yl4Var, bc5 bc5Var, cc5 cc5Var, Context context, Looper looper) {
+        super(14, yl4Var, bc5Var, cc5Var, context, looper);
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+        ycf a = ycf.a(context);
+        this.G = new yce((byte) 2);
+        this.H = new yce((byte) 2);
+        this.I = new yce((byte) 2);
+        this.J = new yce((byte) 2);
+        this.K = new yce((byte) 2);
+        this.L = new yce((byte) 2);
+        this.M = new yce((byte) 2);
+        this.N = new yce((byte) 2);
+        this.O = new yce((byte) 2);
+        this.P = new yce((byte) 2);
+        rjf.h(unconfigurableExecutorService);
+        this.F = unconfigurableExecutorService;
+        this.Q = a;
+        File file = new File(new File(context.getFilesDir(), "wearos_assets"), "streamtmp");
+        file.mkdirs();
+        File[] listFiles = file.listFiles();
+        if (listFiles != null) {
+            for (File file2 : listFiles) {
+                file2.delete();
             }
-        }
-        yv4Var = new yv4(y13Var);
-        Object obj22 = yv4Var.c;
-        i = yv4Var.d;
-        e36Var = l4e.a;
-        if (i != 0) {
-        }
-        obj = fq9Var.a;
-        if (obj == e36Var) {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005b  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object b(iv4 iv4Var, y13 y13Var) {
-        zv4 zv4Var;
-        int i;
-        fq9 fq9Var;
-        i1 e;
-        xv4 xv4Var;
-        if (y13Var instanceof zv4) {
-            zv4Var = (zv4) y13Var;
-            int i2 = zv4Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                zv4Var.d = i2 - TLObject.FLAG_31;
-                Object obj = zv4Var.c;
-                i = zv4Var.d;
-                if (i != 0) {
-                    jmf.b(obj);
-                    fq9 fq9Var2 = new fq9();
-                    xv4 xv4Var2 = new xv4(fq9Var2, (byte) 1);
-                    try {
-                        zv4Var.a = fq9Var2;
-                        zv4Var.b = xv4Var2;
-                        zv4Var.d = 1;
-                        Object e2 = iv4Var.e(xv4Var2, zv4Var);
-                        Object obj2 = t23.a;
-                        if (e2 == obj2) {
-                            return obj2;
-                        }
-                        fq9Var = fq9Var2;
-                    } catch (i1 e3) {
-                        fq9Var = fq9Var2;
-                        e = e3;
-                        xv4Var = xv4Var2;
-                        if (e.a != xv4Var) {
-                        }
-                        return fq9Var.a;
+    @Override // dj0
+    public final void a(bj0 bj0Var) {
+        z2e z2eVar = this.k;
+        AtomicInteger atomicInteger = this.C;
+        Context context = this.h;
+        if (!v()) {
+            try {
+                Bundle bundle = context.getPackageManager().getApplicationInfo("com.google.android.wearable.app.cn", 128).metaData;
+                int i = bundle != null ? bundle.getInt("com.google.android.wearable.api.version", 0) : 0;
+                if (i < 8600000) {
+                    Log.w("WearableClient", "The Wear OS app is out of date. Requires API version 8600000 but found " + i);
+                    Intent intent = new Intent("com.google.android.wearable.app.cn.UPDATE_ANDROID_WEAR").setPackage("com.google.android.wearable.app.cn");
+                    if (context.getPackageManager().resolveActivity(intent, 65536) == null) {
+                        intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
                     }
-                } else {
-                    if (i != 1) {
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    xv4Var = zv4Var.b;
-                    fq9Var = zv4Var.a;
-                    try {
-                        jmf.b(obj);
-                    } catch (i1 e4) {
-                        e = e4;
-                        if (e.a != xv4Var) {
-                            throw e;
-                        }
-                        return fq9Var.a;
-                    }
+                    PendingIntent activity = PendingIntent.getActivity(context, 0, intent, nee.a);
+                    rjf.i(bj0Var, "Connection progress callbacks cannot be null.");
+                    this.o = bj0Var;
+                    z2eVar.sendMessage(z2eVar.obtainMessage(3, atomicInteger.get(), 6, activity));
+                    return;
                 }
-                return fq9Var.a;
+            } catch (PackageManager.NameNotFoundException unused) {
+                rjf.i(bj0Var, "Connection progress callbacks cannot be null.");
+                this.o = bj0Var;
+                z2eVar.sendMessage(z2eVar.obtainMessage(3, atomicInteger.get(), 16, null));
+                return;
             }
         }
-        zv4Var = new zv4(y13Var);
-        Object obj3 = zv4Var.c;
-        i = zv4Var.d;
-        if (i != 0) {
+        super.a(bj0Var);
+    }
+
+    @Override // dj0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return fq9Var.a;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+        return queryLocalInterface instanceof sqe ? (sqe) queryLocalInterface : new sqe(iBinder, "com.google.android.gms.wearable.internal.IWearableService", (byte) 9);
+    }
+
+    @Override // dj0
+    public final ng4[] f() {
+        return ibe.a;
+    }
+
+    @Override // dj0
+    public final int i() {
+        return 8600000;
+    }
+
+    @Override // dj0
+    public final String l() {
+        return "com.google.android.gms.wearable.internal.IWearableService";
+    }
+
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.wearable.BIND";
+    }
+
+    @Override // dj0
+    public final String o() {
+        return this.Q.b() ? "com.google.android.wearable.app.cn" : "com.google.android.gms";
+    }
+
+    @Override // dj0
+    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
+        if (Log.isLoggable("WearableClient", 2)) {
+            Log.v("WearableClient", "onPostInitHandler: statusCode " + i);
+        }
+        if (i == 0) {
+            this.G.l(iBinder);
+            this.H.l(iBinder);
+            this.I.l(iBinder);
+            this.K.l(iBinder);
+            this.L.l(iBinder);
+            this.M.l(iBinder);
+            this.N.l(iBinder);
+            this.O.l(iBinder);
+            this.P.l(iBinder);
+            this.J.l(iBinder);
+            i = 0;
+        }
+        super.u(i, iBinder, bundle, i2);
+    }
+
+    @Override // dj0
+    public final boolean v() {
+        return !this.Q.b();
+    }
+
+    @Override // dj0
+    public final boolean x() {
+        return true;
     }
 }

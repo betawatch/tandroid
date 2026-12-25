@@ -1,36 +1,43 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class gz2 extends pda {
-    public final /* synthetic */ ContactsActivity O;
+public final class gz2 extends lo9 {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ ContactsActivity c;
 
-    public gz2(ContactsActivity contactsActivity, Context context, mv6 mv6Var, boolean z, boolean z2, boolean z3) {
-        this.O = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.L = new ArrayList();
-        this.c = context;
-        this.h = mv6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        wda wdaVar = new wda(true);
-        this.f = wdaVar;
-        wdaVar.a = new nda(this);
+    public gz2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
-    @Override // pda
-    public final void F() {
-        if (this.H || this.f.e() || b() != 0) {
+    @Override // lo9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i != 1) {
+            this.b = false;
             return;
         }
-        this.O.c.e(false, true);
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.H && contactsActivity.y) {
+            cn.x1(contactsActivity.getParentActivity().getCurrentFocus());
+        }
+        this.b = true;
+    }
+
+    @Override // lo9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s == null || contactsActivity.H) {
+            return;
+        }
+        boolean z = i2 > 0;
+        if (i2 != 0 && this.a && (z || this.b)) {
+            contactsActivity.w = !z;
+            contactsActivity.l0();
+        }
+        this.a = true;
     }
 }

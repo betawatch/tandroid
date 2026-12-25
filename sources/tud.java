@@ -1,22 +1,42 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface tud {
-    boolean a(swd swdVar);
+public final class tud implements bc5, cc5 {
+    public final bq a;
+    public final boolean b;
+    public ctd c;
 
-    void b();
+    public tud(bq bqVar, boolean z) {
+        this.a = bqVar;
+        this.b = z;
+    }
 
-    fj0 c(fj0 fj0Var);
+    @Override // bc5
+    public final void onConnected(Bundle bundle) {
+        rjf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
+    }
 
-    void d();
+    @Override // cc5
+    public final void onConnectionFailed(tx2 tx2Var) {
+        bq bqVar = this.a;
+        boolean z = this.b;
+        rjf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        ctd ctdVar = this.c;
+        ctdVar.a.lock();
+        try {
+            ctdVar.m.V(tx2Var, bqVar, z);
+        } finally {
+            ctdVar.a.unlock();
+        }
+    }
 
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    @Override // bc5
+    public final void onConnectionSuspended(int i) {
+        rjf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
+    }
 }

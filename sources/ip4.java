@@ -1,122 +1,89 @@
 // default package
 
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ip4 extends wt8 {
-    public final /* synthetic */ xp4 a;
+public final class ip4 extends lo9 {
+    public final /* synthetic */ vp4 a;
 
-    public ip4(xp4 xp4Var) {
-        this.a = xp4Var;
+    public ip4(vp4 vp4Var) {
+        this.a = vp4Var;
     }
 
-    @Override // wt8, cu8
-    public final CharSequence B(int i) {
-        return xo6.s(((fi7) this.a.f.get(i)).k.date, false);
+    @Override // lo9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            cn.x1(this.a.O.getCurrentFocus());
+        }
     }
 
-    @Override // wt8, cu8
-    public final du8 M(fi7 fi7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver photoImage;
-        View pinnedHeader;
-        if (fi7Var != null) {
-            ew ewVar = this.a.b;
-            int childCount = ewVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = ewVar.getChildAt(i2);
-                int[] iArr = new int[2];
-                if (childAt instanceof e2b) {
-                    e2b e2bVar = (e2b) childAt;
-                    photoImage = null;
-                    int i3 = 0;
-                    while (i3 < 6) {
-                        fi7 fi7Var2 = i3 >= e2bVar.e ? null : e2bVar.b[i3];
-                        if (fi7Var2 == null) {
-                            break;
-                        }
-                        if (fi7Var2.i1() == fi7Var.i1()) {
-                            yg0 yg0Var = i3 >= e2bVar.e ? null : e2bVar.a[i3].a;
-                            ImageReceiver imageReceiver = yg0Var.getImageReceiver();
-                            yg0Var.getLocationInWindow(iArr);
-                            photoImage = imageReceiver;
-                        }
-                        i3++;
+    @Override // lo9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        vp4 vp4Var = this.a;
+        lp4 lp4Var = vp4Var.q0;
+        bi6 bi6Var = vp4Var.n0;
+        ep0 ep0Var = vp4Var.a;
+        yo4 yo4Var = vp4Var.r0;
+        if (recyclerView.getAdapter() == null || vp4Var.d == null) {
+            return;
+        }
+        int K0 = bi6Var.K0();
+        int M0 = bi6Var.M0();
+        int abs = Math.abs(M0 - K0) + 1;
+        int b = recyclerView.getAdapter().b();
+        if (!vp4Var.Q && abs > 0 && M0 >= b - 10 && !vp4Var.R) {
+            cn.g3(new yo4(this, (byte) 2));
+        }
+        if (vp4Var.d != vp4Var.b0) {
+            View pinnedHeader = vp4Var.b.getPinnedHeader();
+            if (pinnedHeader instanceof rh5) {
+                rh5 rh5Var = (rh5) pinnedHeader;
+                CharSequence text = rh5Var.getText();
+                if (!TextUtils.isEmpty(text) && rh5Var.getAlpha() > 0.0f) {
+                    String charSequence = text.toString();
+                    if (!TextUtils.equals(lp4Var.c, charSequence)) {
+                        lp4Var.c = charSequence;
+                        lp4Var.a.t(charSequence, true, true);
                     }
-                } else if (childAt instanceof aya) {
-                    aya ayaVar = (aya) childAt;
-                    if (ayaVar.getMessage().i1() == fi7Var.i1()) {
-                        yg0 imageView = ayaVar.getImageView();
-                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
-                        imageView.getLocationInWindow(iArr);
-                        photoImage = imageReceiver2;
+                    if (i2 != 0) {
+                        cn.r(yo4Var);
+                        cn.h3(yo4Var, 1650L);
+                        ep0Var.a(true, true);
+                        return;
                     }
-                    photoImage = null;
-                } else {
-                    if (childAt instanceof t13) {
-                        t13 t13Var = (t13) childAt;
-                        fi7 fi7Var3 = (fi7) t13Var.getParentObject();
-                        if (fi7Var3 != null && fi7Var3.i1() == fi7Var.i1()) {
-                            photoImage = t13Var.getPhotoImage();
-                            t13Var.getLocationInWindow(iArr);
-                        }
-                    }
-                    photoImage = null;
-                }
-                if (photoImage != null) {
-                    du8 du8Var = new du8();
-                    du8Var.b = iArr[0];
-                    du8Var.c = iArr[1];
-                    du8Var.d = ewVar;
-                    ewVar.getLocationInWindow(iArr);
-                    du8Var.n = -iArr[1];
-                    du8Var.a = photoImage;
-                    du8Var.o = false;
-                    du8Var.h = photoImage.y();
-                    du8Var.e = du8Var.a.o();
-                    du8Var.d.getLocationInWindow(iArr);
-                    du8Var.j = 0;
-                    if (PhotoViewer.Q0(fi7Var) && (pinnedHeader = ewVar.getPinnedHeader()) != null) {
-                        int M = (childAt instanceof aya ? cn.M(8.0f) : 0) - du8Var.c;
-                        if (M > childAt.getHeight()) {
-                            ewVar.scrollBy(0, -(pinnedHeader.getHeight() + M));
-                            return du8Var;
-                        }
-                        int height = du8Var.c - ewVar.getHeight();
-                        if (childAt instanceof aya) {
-                            height -= cn.M(8.0f);
-                        }
-                        if (height >= 0) {
-                            ewVar.scrollBy(0, childAt.getHeight() + height);
-                        }
-                    }
-                    return du8Var;
+                    return;
                 }
             }
+            cn.r(yo4Var);
+            ep0Var.a(false, true);
+            return;
         }
-        return null;
-    }
-
-    @Override // wt8, cu8
-    public final boolean a0() {
-        xp4 xp4Var = this.a;
-        if (xp4Var.R) {
-            return true;
+        if (i2 != 0 && !vp4Var.f.isEmpty() && TextUtils.isEmpty(vp4Var.U)) {
+            cn.r(yo4Var);
+            cn.h3(yo4Var, 1650L);
+            ep0Var.a(true, true);
         }
-        xp4Var.h(xp4Var.I, xp4Var.J, xp4Var.L, xp4Var.K, xp4Var.H, xp4Var.N, xp4Var.x, false);
-        return true;
-    }
-
-    @Override // wt8, cu8
-    public final CharSequence d0(int i) {
-        return xp4.c((fi7) this.a.f.get(i), true, 0, null);
-    }
-
-    @Override // wt8, cu8
-    public final int x() {
-        return this.a.S;
+        vo9 N = recyclerView.N(K0);
+        if (N == null || N.f != 0) {
+            return;
+        }
+        View view = N.a;
+        if (view instanceof e1b) {
+            e1b e1bVar = (e1b) view;
+            qh7 qh7Var = e1bVar.e <= 0 ? null : e1bVar.b[0];
+            if (qh7Var != null) {
+                int i3 = qh7Var.k.date;
+                lp4Var.getClass();
+                String u = uo6.u(i3, false);
+                if (TextUtils.equals(lp4Var.c, u)) {
+                    return;
+                }
+                lp4Var.c = u;
+                lp4Var.a.t(u, true, true);
+            }
+        }
     }
 }

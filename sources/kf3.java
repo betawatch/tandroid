@@ -1,47 +1,142 @@
 // default package
 
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import java.lang.reflect.Constructor;
+import java.util.Set;
+import org.scilab.forge.jlatexmath.XMLResourceParseException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kf3 implements hl6, ko9, fo9 {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kf3 implements fl6, kv2, we, c8c, d8c {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ kf3(pl plVar, int i, dx8 dx8Var, dx8 dx8Var2) {
-        this.b = plVar;
-        this.a = i;
+    public static /* synthetic */ void c(String str, String str2, String str3, String str4) {
+        throw new XMLResourceParseException(str, str2, str3, str4);
     }
 
-    @Override // ko9
-    public final boolean d(int i, View view) {
-        am9 am9Var;
-        bm9 bm9Var = (bm9) this.b;
-        if (this.a == 5 || (am9Var = bm9Var.k0) == null || !(view instanceof zl9)) {
-            return false;
+    @Override // d8c
+    public final void a(int i, View view) {
+        Drawable background = view.getBackground();
+        if (background instanceof qr2) {
+            Drawable drawable = ((qr2) background).a;
+            if (drawable instanceof ColorDrawable) {
+                ((ColorDrawable) drawable).setColor(i);
+                view.invalidate();
+            }
         }
-        am9Var.y(bm9Var, ((zl9) view).e, true, false);
-        return true;
     }
 
-    @Override // hl6
+    public final Constructor b() {
+        switch (this.a) {
+            case 17:
+                if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
+                    return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(rf4.class).getConstructor(Integer.TYPE);
+                }
+                return null;
+            default:
+                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(rf4.class).getConstructor(null);
+        }
+    }
+
+    @Override // c8c
+    public final int d(View view) {
+        Drawable background = view.getBackground();
+        if (!(background instanceof qr2)) {
+            return 0;
+        }
+        Drawable drawable = ((qr2) background).a;
+        if (drawable instanceof ColorDrawable) {
+            return ((ColorDrawable) drawable).getColor();
+        }
+        return 0;
+    }
+
+    @Override // fl6
     public final void invoke(Object obj) {
-        pl plVar = (pl) this.b;
         ql qlVar = (ql) obj;
-        qlVar.getClass();
-        qlVar.v(plVar, this.a);
+        switch (this.a) {
+            case 0:
+                qlVar.getClass();
+                break;
+            case 1:
+                qlVar.getClass();
+                break;
+            case 2:
+                qlVar.getClass();
+                break;
+            case 3:
+                qlVar.getClass();
+                break;
+            case 4:
+                qlVar.getClass();
+                break;
+            case 5:
+                qlVar.getClass();
+                break;
+            case 6:
+                qlVar.getClass();
+                break;
+            case 7:
+                qlVar.getClass();
+                break;
+            case 8:
+                qlVar.getClass();
+                break;
+            case 9:
+                qlVar.getClass();
+                break;
+            case 10:
+                qlVar.getClass();
+                break;
+            case 11:
+                qlVar.getClass();
+                break;
+            case 12:
+                qlVar.getClass();
+                break;
+            case 13:
+                qlVar.getClass();
+                break;
+            case 14:
+                qlVar.getClass();
+                break;
+            default:
+                qlVar.getClass();
+                break;
+        }
     }
 
-    @Override // fo9
-    public final int run() {
-        g8b g8bVar = (g8b) this.b;
-        return g8bVar.a.I1(this.a);
+    @Override // kv2
+    public final Object w(pq2 pq2Var) {
+        Set H = pq2Var.H(uc0.class);
+        ob5 ob5Var = ob5.b;
+        if (ob5Var == null) {
+            synchronized (ob5.class) {
+                ob5Var = ob5.b;
+                if (ob5Var == null) {
+                    ob5Var = new ob5((byte) 0);
+                    ob5.b = ob5Var;
+                }
+            }
+        }
+        return new jj3(H, ob5Var);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ kf3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    @Override // we
+    public final void y(ef efVar, int i) {
+        switch (this.a) {
+            case 22:
+                cq7.h1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
+                break;
+            default:
+                cq7.h1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
+                break;
+        }
+    }
+
+    public /* synthetic */ kf3(byte b) {
+        this.a = b;
     }
 }

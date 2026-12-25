@@ -13,33 +13,33 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_messages_getArchivedStickers;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class iu extends e implements f38 {
+public final class iu extends e implements r28 {
     public int H;
     public int I;
     public int J;
     public int K;
     public final byte L;
     public boolean M;
-    public final mv6 a;
+    public final jv6 a;
     public hu b;
-    public ca4 c;
-    public di6 d;
-    public uo9 e;
+    public aa4 c;
+    public bi6 d;
+    public un9 e;
     public final HashSet f;
     public final ArrayList h;
     public boolean n;
     public boolean r;
     public boolean s;
-    public jj2 w;
+    public hj2 w;
     public int x;
     public int y;
 
     /* JADX WARN: Multi-variable type inference failed */
     public iu(int i) {
         super(null);
-        this.a = new mv6();
+        this.a = new jv6();
         this.f = new HashSet();
         this.h = new ArrayList();
         this.L = i;
@@ -48,91 +48,91 @@ public final class iu extends e implements f38 {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(l8c.xi));
-        hashSet.add(Integer.valueOf(l8c.Bi));
-        hashSet.add(Integer.valueOf(l8c.Ai));
-        hashSet.add(Integer.valueOf(l8c.v6));
-        hashSet.add(Integer.valueOf(l8c.t6));
-        hashSet.add(Integer.valueOf(l8c.A6));
-        hashSet.add(Integer.valueOf(l8c.X6));
-        hashSet.add(Integer.valueOf(l8c.c6));
-        hashSet.add(Integer.valueOf(l8c.n8));
-        hashSet.add(Integer.valueOf(l8c.u8));
-        hashSet.add(Integer.valueOf(l8c.p8));
-        hashSet.add(Integer.valueOf(l8c.m8));
-        hashSet.add(Integer.valueOf(l8c.X5));
+        hashSet.add(Integer.valueOf(d7c.xi));
+        hashSet.add(Integer.valueOf(d7c.Bi));
+        hashSet.add(Integer.valueOf(d7c.Ai));
+        hashSet.add(Integer.valueOf(d7c.v6));
+        hashSet.add(Integer.valueOf(d7c.t6));
+        hashSet.add(Integer.valueOf(d7c.A6));
+        hashSet.add(Integer.valueOf(d7c.X6));
+        hashSet.add(Integer.valueOf(d7c.c6));
+        hashSet.add(Integer.valueOf(d7c.n8));
+        hashSet.add(Integer.valueOf(d7c.u8));
+        hashSet.add(Integer.valueOf(d7c.p8));
+        hashSet.add(Integer.valueOf(d7c.m8));
+        hashSet.add(Integer.valueOf(d7c.X5));
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        v4b v4bVar = this.simpleActionBar;
+        v3b v3bVar = this.simpleActionBar;
         byte b = 5;
         byte b2 = this.L;
         if (b2 == 0) {
-            v4bVar.setTitle(xo6.M0(2131754081, null));
+            v3bVar.setTitle(uo6.M0(2131754081, null));
         } else if (b2 == 5) {
-            v4bVar.setTitle(xo6.M0(2131754087, null));
+            v3bVar.setTitle(uo6.M0(2131754087, null));
         } else {
-            v4bVar.setTitle(xo6.M0(2131754086, null));
+            v3bVar.setTitle(uo6.M0(2131754086, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 2));
         this.b = new hu(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        ca4 ca4Var = new ca4(context, null);
-        this.c = ca4Var;
+        aa4 aa4Var = new aa4(context, null);
+        this.c = aa4Var;
         if (b2 == 0) {
-            ca4Var.setText(xo6.M0(2131754078, null));
+            aa4Var.setText(uo6.M0(2131754078, null));
         } else {
-            ca4Var.setText(xo6.M0(2131754083, null));
+            aa4Var.setText(uo6.M0(2131754083, null));
         }
         boolean z = this.M;
-        ca4 ca4Var2 = this.c;
+        aa4 aa4Var2 = this.c;
         if (z) {
-            ca4Var2.b();
+            aa4Var2.b();
         } else {
-            ca4Var2.c();
+            aa4Var2.c();
         }
-        uo9 uo9Var = new uo9(context, null);
-        this.e = uo9Var;
-        uo9Var.setFocusable(true);
+        un9 un9Var = new un9(context, null);
+        this.e = un9Var;
+        un9Var.setFocusable(true);
         this.e.setEmptyView(this.c);
-        uo9 uo9Var2 = this.e;
-        di6 di6Var = new di6(1, false);
-        this.d = di6Var;
-        uo9Var2.setLayoutManager(di6Var);
+        un9 un9Var2 = this.e;
+        bi6 bi6Var = new bi6(1, false);
+        this.d = bi6Var;
+        un9Var2.setLayoutManager(bi6Var);
         this.e.z1();
         this.e.setSectionsDrawBackground(true);
-        frameLayout.addView(this.e, mgf.c(-1.0f, -1));
-        frameLayout.addView(this.c, mgf.c(-1.0f, -1));
+        frameLayout.addView(this.e, eff.c(-1.0f, -1));
+        frameLayout.addView(this.c, eff.c(-1.0f, -1));
         this.e.setAdapter(this.b);
         this.e.setOnItemClickListener(new t(this, b));
         this.e.setOnScrollListener(new x(this, (byte) 3));
         return this.fragmentView;
     }
 
-    @Override // f38
+    @Override // r28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        uo9 uo9Var;
+        un9 un9Var;
         fu fuVar;
         TLRPC.StickerSetCovered stickersSet;
         ArrayList arrayList;
-        if (i != j38.a1) {
-            if (i != j38.z0 || (uo9Var = this.e) == null) {
+        if (i != v28.a1) {
+            if (i != v28.z0 || (un9Var = this.e) == null) {
                 return;
             }
-            int childCount = uo9Var.getChildCount();
+            int childCount = un9Var.getChildCount();
             for (int i3 = 0; i3 < childCount; i3++) {
                 View childAt = this.e.getChildAt(i3);
                 if ((childAt instanceof fu) && (stickersSet = (fuVar = (fu) childAt).getStickersSet()) != null) {
-                    boolean E0 = x57.e0(this.currentAccount).E0(stickersSet.set.id, true);
+                    boolean E0 = i57.e0(this.currentAccount).E0(stickersSet.set.id, true);
                     if (E0) {
                         this.a.l(stickersSet.set.id);
-                        md9 md9Var = fuVar.f;
-                        if (md9Var != null) {
-                            md9Var.a(false, true);
+                        mc9 mc9Var = fuVar.f;
+                        if (mc9Var != null) {
+                            mc9Var.a(false, true);
                         }
                     }
                     fuVar.a(E0, true, false);
@@ -173,19 +173,19 @@ public final class iu extends e implements f38 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final uo9 getListViewForSimpleGlass() {
+    public final un9 getListViewForSimpleGlass() {
         return this.e;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new p9c(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, l8c.W6));
-        ca4 ca4Var = this.c;
-        int i = l8c.b6;
-        arrayList.add(new p9c(ca4Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (o9c) null, i));
-        arrayList.add(new p9c(this.e, 0, new Class[]{co6.class}, new String[]{"progressBar"}, (Drawable[]) null, (o9c) null, i));
-        arrayList.add(new p9c(this.e, 196608, new Class[]{fu.class}, new String[]{"addButton"}, (Drawable[]) null, (o9c) null, l8c.zi));
+        arrayList.add(new h8c(this.c, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, d7c.W6));
+        aa4 aa4Var = this.c;
+        int i = d7c.b6;
+        arrayList.add(new h8c(aa4Var, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (g8c) null, i));
+        arrayList.add(new h8c(this.e, 0, new Class[]{zn6.class}, new String[]{"progressBar"}, (Drawable[]) null, (g8c) null, i));
+        arrayList.add(new h8c(this.e, 196608, new Class[]{fu.class}, new String[]{"addButton"}, (Drawable[]) null, (g8c) null, d7c.zi));
         return arrayList;
     }
 
@@ -195,9 +195,9 @@ public final class iu extends e implements f38 {
         }
         byte b = 1;
         this.M = true;
-        ca4 ca4Var = this.c;
-        if (ca4Var != null && !this.n) {
-            ca4Var.b();
+        aa4 aa4Var = this.c;
+        if (aa4Var != null && !this.n) {
+            aa4Var.b();
         }
         hu huVar = this.b;
         if (huVar != null) {
@@ -220,7 +220,7 @@ public final class iu extends e implements f38 {
 
     public final void j0(TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers) {
         if (this.s) {
-            this.w = new jj2(this, tL_messages_archivedStickers, (byte) 26);
+            this.w = new hj2(this, tL_messages_archivedStickers, (byte) 26);
             return;
         }
         ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_archivedStickers.sets;
@@ -242,9 +242,9 @@ public final class iu extends e implements f38 {
         this.r = i <= 0;
         this.M = false;
         this.n = true;
-        ca4 ca4Var = this.c;
-        if (ca4Var != null) {
-            ca4Var.c();
+        aa4 aa4Var = this.c;
+        if (aa4Var != null) {
+            aa4Var.c();
         }
         k0();
         hu huVar = this.b;
@@ -294,16 +294,16 @@ public final class iu extends e implements f38 {
         super.onFragmentCreate();
         i0();
         k0();
-        j38.f(this.currentAccount).b(this, j38.a1);
-        j38.f(this.currentAccount).b(this, j38.z0);
+        v28.f(this.currentAccount).b(this, v28.a1);
+        v28.f(this.currentAccount).b(this, v28.z0);
         return true;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        j38.f(this.currentAccount).n(this, j38.a1);
-        j38.f(this.currentAccount).n(this, j38.z0);
+        v28.f(this.currentAccount).n(this, v28.a1);
+        v28.f(this.currentAccount).n(this, v28.z0);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -318,21 +318,21 @@ public final class iu extends e implements f38 {
     @Override // org.telegram.ui.ActionBar.e
     public final void onThemeColorsChanged() {
         try {
-            ca4 ca4Var = this.c;
-            if (ca4Var != null) {
-                ca4Var.setProgressBarColor(l8c.v0(null, l8c.b6, false));
+            aa4 aa4Var = this.c;
+            if (aa4Var != null) {
+                aa4Var.setProgressBarColor(d7c.v0(null, d7c.b6, false));
             }
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onTransitionAnimationEnd(boolean z, boolean z2) {
         this.s = false;
-        jj2 jj2Var = this.w;
-        if (jj2Var != null) {
-            jj2Var.run();
+        hj2 hj2Var = this.w;
+        if (hj2Var != null) {
+            hj2Var.run();
             this.w = null;
         }
     }

@@ -1,66 +1,68 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ks1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a = 1;
-    public boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class ks1 extends ws8 {
+    public final /* synthetic */ wx1 a;
 
-    public ks1(yl5 yl5Var, gh2 gh2Var, boolean z) {
-        this.d = yl5Var;
-        this.c = gh2Var;
-        this.b = z;
+    public ks1(wx1 wx1Var) {
+        this.a = wx1Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                yx1 yx1Var = (yx1) obj2;
-                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
-                if (viewTreeObserver.isAlive()) {
-                    viewTreeObserver.removeOnPreDrawListener(this);
-                }
-                qt1 qt1Var = yx1Var.t1;
-                if (qt1Var != null) {
-                    qt1Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                if (this.b) {
-                    return true;
-                }
-                this.b = true;
-                return yx1Var.V6();
-            default:
-                yl5 yl5Var = (yl5) obj2;
-                hl5 hl5Var = yl5Var.I1;
-                hl5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                yl5Var.h4 = null;
-                gh2 gh2Var = (gh2) obj;
-                yl5Var.S3.h(gh2Var);
-                if (yl5Var.k2) {
-                    yl5Var.k2 = false;
-                    yl5Var.z0(true);
-                    if (this.b && gh2Var != null) {
-                        hl5Var.B0(0);
-                    }
-                    yl5Var.k2 = true;
-                } else {
-                    yl5Var.z0(true);
-                }
-                yl5Var.b.requestLayout();
-                return false;
+    @Override // ws8, ct8
+    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            wx1 wx1Var = this.a;
+            if (i < wx1Var.qb.size()) {
+                wx1Var.Hb((TLRPC.BotInlineResult) wx1Var.qb.get(i), z, i2, 0L);
+            }
         }
     }
 
-    public ks1(yx1 yx1Var, ViewTreeObserver viewTreeObserver) {
-        this.d = yx1Var;
-        this.c = viewTreeObserver;
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0075 A[LOOP:0: B:10:0x0029->B:17:0x0075, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x004a A[SYNTHETIC] */
+    @Override // ws8, ct8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        bu1 bu1Var;
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            wx1 wx1Var = this.a;
+            if (i < wx1Var.qb.size() && (bu1Var = wx1Var.b2) != null && bu1Var.getListView() != null) {
+                int childCount = wx1Var.b2.getListView().getChildCount();
+                Object obj = wx1Var.qb.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = wx1Var.b2.getListView().getChildAt(i2);
+                    if (childAt instanceof r13) {
+                        r13 r13Var = (r13) childAt;
+                        if (r13Var.getResult() == obj) {
+                            imageReceiver = r13Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                dt8 dt8Var = new dt8();
+                                dt8Var.b = iArr[0];
+                                dt8Var.c = iArr[1];
+                                dt8Var.d = wx1Var.b2.getListView();
+                                dt8Var.a = imageReceiver;
+                                dt8Var.e = imageReceiver.o();
+                                dt8Var.h = imageReceiver.y();
+                                return dt8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
+            }
+        }
+        return null;
     }
 }

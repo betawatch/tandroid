@@ -1,51 +1,53 @@
 // default package
 
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class bq5 implements vda {
-    public final /* synthetic */ cq5 a;
+public final class bq5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dq5 b;
 
-    public bq5(cq5 cq5Var) {
-        this.a = cq5Var;
+    public /* synthetic */ bq5(dq5 dq5Var, byte b) {
+        this.a = b;
+        this.b = dq5Var;
     }
 
-    @Override // vda
-    public final mv6 H0() {
-        return null;
-    }
-
-    @Override // vda
-    public final boolean i1(int i) {
-        return true;
-    }
-
-    @Override // vda
-    public final void l(int i) {
-        cq5 cq5Var = this.a;
-        dq5 dq5Var = cq5Var.x;
-        if (i < 0 || i != cq5Var.n || cq5Var.h) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dq5 dq5Var = this.b;
+        switch (b) {
+            case 0:
+                if (dq5Var.f0 == animator) {
+                    dq5Var.f0 = null;
+                    dq5Var.b();
+                    break;
+                }
+                break;
+            default:
+                if (dq5Var.e0 == animator) {
+                    dq5Var.e0 = null;
+                    break;
+                }
+                break;
         }
-        int i2 = cq5Var.f - 1;
-        boolean z = dq5Var.s1.getVisibility() == 0;
-        cq5Var.f();
-        if (cq5Var.f > i2) {
-            dq5Var.F0(i2);
-        }
-        if (cq5Var.d.e() || !dq5Var.m1.Z0()) {
-            return;
-        }
-        dq5Var.s1.e(false, z);
     }
 
-    @Override // vda
-    public final mv6 u0() {
-        return this.a.x.X1;
-    }
-
-    @Override // vda
-    public final void l1(ArrayList arrayList) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                cq5 cq5Var = this.b.d0;
+                if (cq5Var != null) {
+                    ((gr8) cq5Var).a.i0.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

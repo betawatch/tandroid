@@ -5,21 +5,21 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class p20 {
-    public final vzb a;
+    public final oyb a;
     public final Handler b;
-    public ke4 c;
+    public ie4 c;
     public e20 d;
     public byte f;
     public s20 h;
     public float g = 1.0f;
     public byte e = 0;
 
-    public p20(Context context, Looper looper, ke4 ke4Var) {
-        this.a = eof.a(new o20(context, (byte) 0));
-        this.c = ke4Var;
+    public p20(Context context, Looper looper, ie4 ie4Var) {
+        this.a = wmf.a(new o20(context, (byte) 0));
+        this.c = ie4Var;
         this.b = new Handler(looper);
     }
 
@@ -38,9 +38,9 @@ public final class p20 {
             float f = i == 4 ? 0.2f : 1.0f;
             if (this.g != f) {
                 this.g = f;
-                ke4 ke4Var = this.c;
-                if (ke4Var != null) {
-                    ke4Var.h.j(34);
+                ie4 ie4Var = this.c;
+                if (ie4Var != null) {
+                    ie4Var.h.j(34);
                 }
             }
         }

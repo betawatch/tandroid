@@ -1,78 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class uz0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final j5d f;
-    public final int h;
-    public int n;
-    public int r;
+public final /* synthetic */ class uz0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h01 b;
 
-    public uz0(Context context, j5d j5dVar, int i) {
-        super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = j5dVar;
-        this.h = i;
+    public /* synthetic */ uz0(h01 h01Var, byte b) {
+        this.a = b;
+        this.b = h01Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        cn.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((l8c.v0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(l8c.B0().o() ? -11184811 : -4473925);
-        }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h01 h01Var = this.b;
+        switch (b) {
+            case 0:
+                yz0 yz0Var = h01Var.c;
+                cn.F2(yz0Var);
+                h01Var.i1.getLayoutContainer().addView(yz0Var);
                 break;
-            }
-            if (i2 != this.d) {
-                rectF.set(cn.M(11.0f) * i2, 0.0f, cn.M(5.0f) + r5, cn.M(5.0f));
-                canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
-            }
-            i2++;
+            case 1:
+                h01Var.dismiss();
+                break;
+            case 2:
+                try {
+                    h01Var.D();
+                    break;
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                    return;
+                }
+            case 3:
+                h01Var.dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
+                    break;
+                }
+                break;
+            case 4:
+                h01Var.dismiss();
+                v28.f(yuc.w0).k(v28.W2, new Object[0]);
+                cn.h3(new sy6((byte) 17), 220L);
+                break;
+            default:
+                h01Var.e0 = true;
+                h01Var.f0 = true;
+                break;
         }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(l8c.v0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = cn.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, cn.M(5.0f) + M, cn.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (cn.M(11.0f) * this.b) + cn.M(5.0f) + M, cn.M(5.0f));
-        } else {
-            rectF.set(dg9.d(1.0f, this.b, cn.M(11.0f), M), 0.0f, cn.M(5.0f) + M, cn.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, cn.M(2.5f), cn.M(2.5f), paint);
-    }
-
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
     }
 }

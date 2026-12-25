@@ -1,46 +1,35 @@
 // default package
 
-import android.os.LocaleList;
-import java.util.Locale;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cp6 implements bp6 {
-    public final LocaleList a;
+public final class cp6 {
+    public final Uri a;
+    public final String b;
 
-    public cp6(Object obj) {
-        this.a = (LocaleList) obj;
-    }
-
-    @Override // bp6
-    public final String a() {
-        return this.a.toLanguageTags();
-    }
-
-    @Override // bp6
-    public final Object b() {
-        return this.a;
+    public cp6(Uri uri) {
+        this(uri, uri.toString());
     }
 
     public final boolean equals(Object obj) {
-        return this.a.equals(((bp6) obj).b());
-    }
-
-    @Override // bp6
-    public final Locale get(int i) {
-        return this.a.get(i);
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof cp6)) {
+            return false;
+        }
+        cp6 cp6Var = (cp6) obj;
+        return Objects.equals(this.a, cp6Var.a) && Objects.equals(this.b, cp6Var.b);
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(this.a, this.b);
     }
 
-    @Override // bp6
-    public final int size() {
-        return this.a.size();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public cp6(Uri uri, String str) {
+        this.a = uri;
+        this.b = str;
     }
 }

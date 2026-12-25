@@ -1,91 +1,100 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Parcel;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.MotionEvent;
-import android.view.TextureView;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.Scroller;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.DesugarCollections;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.concurrent.locks.ReentrantLock;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Locale;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class r39 implements k2d, zu8, b06, uw9, sn2, iv4, le9, cha, OnCompleteListener, o45, x78, qo8, ir9, sud, OnFailureListener {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class r39 extends tn9 {
+    public final Context c;
+    public final /* synthetic */ PrivacyControlActivity d;
 
-    public r39(Context context) {
-        boolean isEmpty;
-        this.a = (byte) 18;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.android.gms.appid", 0);
-        this.b = sharedPreferences;
-        File file = new File(context.getNoBackupFilesDir(), "com.google.android.gms.appid-no-backup");
-        if (file.exists()) {
-            return;
-        }
-        try {
-            if (file.createNewFile()) {
-                synchronized (this) {
-                    isEmpty = sharedPreferences.getAll().isEmpty();
-                }
-                if (isEmpty) {
-                    return;
-                }
-                Log.i("FirebaseMessaging", "App restored, clearing state");
-                c();
+    public r39(PrivacyControlActivity privacyControlActivity, Context context) {
+        this.d = privacyControlActivity;
+        this.c = context;
+    }
+
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int b = vo9Var.b();
+        PrivacyControlActivity privacyControlActivity = this.d;
+        if (b == privacyControlActivity.g0) {
+            i7 = ((e) privacyControlActivity).currentAccount;
+            if (!h03.r(i7).t(3)) {
+                return true;
             }
-        } catch (IOException e) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Error creating file in no backup dir: " + e.getMessage());
+        }
+        i = privacyControlActivity.currentPhotoForRestRow;
+        if (b == i || b == privacyControlActivity.e0) {
+            return true;
+        }
+        i2 = privacyControlActivity.photoForRestRow;
+        if (b == i2) {
+            return true;
+        }
+        i3 = privacyControlActivity.readRow;
+        if (b == i3) {
+            return true;
+        }
+        i4 = privacyControlActivity.showGiftIconRow;
+        if (b == i4 || b == privacyControlActivity.j0 || b == privacyControlActivity.s0 || b == privacyControlActivity.t0 || b == privacyControlActivity.u0 || b == privacyControlActivity.r0 || b == privacyControlActivity.q0) {
+            return true;
+        }
+        if (privacyControlActivity.H == 12 && privacyControlActivity.G0()) {
+            return false;
+        }
+        i5 = privacyControlActivity.nobodyRow;
+        if (b == i5 || b == privacyControlActivity.T || b == privacyControlActivity.l0) {
+            return true;
+        }
+        i6 = privacyControlActivity.everybodyRow;
+        return b == i6 || b == privacyControlActivity.Y || b == privacyControlActivity.X;
+    }
+
+    public final int E(ArrayList arrayList) {
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            long longValue = ((Long) arrayList.get(i2)).longValue();
+            if (longValue > 0) {
+                i++;
+            } else {
+                TLRPC.Chat O0 = this.d.getMessagesController().O0(Long.valueOf(-longValue));
+                if (O0 != null) {
+                    i += O0.participants_count;
+                }
             }
         }
+        return i;
     }
 
-    @Override // b06
-    public final void A(int i, Drawable drawable) {
-        byte b = this.a;
+    @Override // zn9
+    public final int b() {
+        return this.d.w0;
     }
 
-    @Override // x78
-    public final rqd A1(View view, rqd rqdVar) {
-        kec kecVar = (kec) this.b;
-        b36 g = rqdVar.a.g(519);
-        kecVar.n = g;
-        kecVar.c.setPadding(g.a, g.b, g.c, g.d);
-        kecVar.b.requestLayout();
-        return rqd.b;
-    }
-
-    public final void B(int i, int i2) {
+    @Override // zn9
+    public final int d(int i) {
+        int i2;
         int i3;
         int i4;
         int i5;
@@ -93,1066 +102,682 @@ public final class r39 implements k2d, zu8, b06, uw9, sn2, iv4, le9, cha, OnComp
         int i7;
         int i8;
         int i9;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        int X = recyclerView.e.X();
-        int i10 = -1;
-        if (i < i2) {
-            i4 = i;
-            i3 = i2;
-            i5 = -1;
-        } else {
-            i3 = i;
-            i4 = i2;
-            i5 = 1;
-        }
-        for (int i11 = 0; i11 < X; i11++) {
-            vp9 X2 = RecyclerView.X(recyclerView.e.W(i11));
-            if (X2 != null && (i9 = X2.c) >= i4 && i9 <= i3) {
-                if (i9 == i) {
-                    X2.n(i2 - i, false);
-                } else {
-                    X2.n(i5, false);
-                }
-                recyclerView.y0.f = true;
-            }
-        }
-        ArrayList arrayList = (ArrayList) recyclerView.b.e;
-        if (i < i2) {
-            i7 = i;
-            i6 = i2;
-        } else {
-            i6 = i;
-            i7 = i2;
-            i10 = 1;
-        }
-        int size = arrayList.size();
-        for (int i12 = 0; i12 < size; i12++) {
-            vp9 vp9Var = (vp9) arrayList.get(i12);
-            if (vp9Var != null && (i8 = vp9Var.c) >= i7 && i8 <= i6) {
-                if (i8 == i) {
-                    vp9Var.n(i2 - i, false);
-                } else {
-                    vp9Var.n(i10, false);
-                }
-            }
-        }
-        recyclerView.requestLayout();
-        recyclerView.B0 = true;
-    }
-
-    @Override // sn2
-    public final boolean D() {
-        return true;
-    }
-
-    public final void E(af4 af4Var, xe4 xe4Var) {
-        ync yncVar = (ync) this.b;
-        yncVar.c();
-        yncVar.f.e(-1, new l9a(this, af4Var, xe4Var));
-        if (yncVar.a()) {
-            z50 z50Var = new z50();
-            if (Looper.myLooper() != yncVar.k) {
-                w5c.h("Transformer is accessed on the wrong thread.");
-                return;
-            }
-            wg3 wg3Var = yncVar.o;
-            int i = (wg3Var == null ? 0 : wg3Var.b(z50Var)) == 2 ? z50Var.a : -1;
-            if (yncVar.s == null) {
-                yncVar.d();
-            }
-            u14 u14Var = yncVar.s;
-            u14Var.getClass();
-            u14Var.f(i, xe4Var, af4Var);
-        }
-        yncVar.o = null;
-    }
-
-    @Override // uw9
-    public final m6c E0() {
-        wz9 wz9Var = ((jx9) this.b).W;
-        if (wz9Var == null) {
-            return null;
-        }
-        return wz9Var.a.getTextSelectionHelper();
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void F(int i) {
-        TLRPC.TL_exportedNoPaidMessagesToken c;
-        qh9 qh9Var = ((mh9) this.b).e;
-        if (qh9Var == null || qh9Var.d == i) {
-            return;
-        }
-        byte b = i;
-        b = i;
-        if (qh9Var.c.d && i == 2) {
-            b = 1;
-        }
-        qh9Var.d = b;
-        qh9Var.f().edit().putBoolean("qrNoPaidPermanent", qh9Var.d == 2).apply();
-        byte b2 = qh9Var.d;
-        if (b2 == 0) {
-            if (qh9Var.n != 0) {
-                ConnectionsManager.getInstance(qh9Var.a).cancelRequest(qh9Var.n, true);
-                qh9Var.n = 0;
-                return;
-            }
-            return;
-        }
-        if (b2 == 2 && (c = qh9Var.c()) != null) {
-            qh9Var.f = c;
-            qh9Var.b.setFreeLink(qh9Var.d(c));
-        }
-        qh9Var.n(false, qh9Var.d == 1);
-    }
-
-    @Override // zu8
-    public final TextureView J() {
-        return null;
-    }
-
-    @Override // qo8
-    public final void L() {
-        try {
-            Intent intent = new Intent("android.intent.action.PICK");
-            intent.setType("image/*");
-            ((Activity) ((rq2) this.b).c).startActivityForResult(intent, 11);
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    @Override // uw9
-    public final void N0(CharSequence charSequence) {
-        wz9 wz9Var = ((jx9) this.b).W;
-        if (wz9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
-        }
-        wz9Var.a.C4(charSequence.toString());
-    }
-
-    @Override // sud
-    public final void O(Bundle bundle) {
-        gwd gwdVar = (gwd) this.b;
-        ReentrantLock reentrantLock = gwdVar.o;
-        reentrantLock.lock();
-        try {
-            gwdVar.m = vx2.f;
-            gwdVar.j();
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // sn2
-    public final void P() {
-        r1a r1aVar = (r1a) this.b;
-        r1aVar.m0(r1aVar.g0);
-    }
-
-    @Override // sn2
-    public final void U() {
-        r1a r1aVar = (r1a) this.b;
-        r1aVar.m0(null);
-        r1aVar.g0 = null;
-    }
-
-    @Override // uw9
-    public final l6c W0() {
-        return (jx9) this.b;
-    }
-
-    @Override // zu8
-    public final void Z(fi7 fi7Var) {
-        ha9 ha9Var = ((ProfileActivity) this.b).q0;
-        if (ha9Var == null || !ha9Var.a) {
-            return;
-        }
-        ha9Var.O.f(true, 0.0f);
-        ha9Var.invalidate();
-    }
-
-    @Override // uw9, ox9
-    public final void a(px9 px9Var) {
-        wz9 wz9Var = ((jx9) this.b).W;
-        if (wz9Var != null) {
-            b0a b0aVar = wz9Var.a;
-            b0aVar.q4(px9Var);
-            b0aVar.s3.B(px9Var, true);
-        }
-    }
-
-    @Override // uw9
-    public final nn0 a1() {
-        return ((jx9) this.b).a;
-    }
-
-    @Override // ir9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 26:
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                svd svdVar = (svd) ((iud) obj).k();
-                hud hudVar = (hud) this.b;
-                Parcel c = svdVar.c();
-                yud.b(c, hudVar);
-                try {
-                    svdVar.b.transact(1, c, null, 1);
-                    c.recycle();
-                    taskCompletionSource.setResult(null);
-                    return;
-                } catch (Throwable th) {
-                    c.recycle();
-                    throw th;
-                }
-            default:
-                lre lreVar = new lre((TaskCompletionSource) obj2, (byte) 0);
-                c5g c5gVar = (c5g) ((c0g) obj).k();
-                nf9 nf9Var = (nf9) this.b;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(c5gVar.b);
-                int i = e9e.a;
-                obtain.writeStrongBinder(lreVar);
-                obtain.writeInt(1);
-                nf9Var.writeToParcel(obtain, 0);
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    c5gVar.a.transact(1, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                    obtain.recycle();
-                    obtain2.recycle();
-                }
-        }
-    }
-
-    public final int b(int[] iArr, int i) {
-        int[] iArr2;
-        int[] iArr3;
-        int i2;
-        int i3;
-        j45 j45Var = (j45) this.b;
-        if (iArr.length == 0) {
-            qf8.d();
+        int i10;
+        PrivacyControlActivity privacyControlActivity = this.d;
+        if (i == privacyControlActivity.X || i == privacyControlActivity.Y || i == privacyControlActivity.g0 || i == privacyControlActivity.j0) {
             return 0;
         }
-        int length = iArr.length;
-        if (length <= 1 || iArr[0] != 0) {
-            iArr2 = iArr;
-        } else {
-            int i4 = 1;
-            while (i4 < length && iArr[i4] == 0) {
-                i4++;
-            }
-            if (i4 == length) {
-                iArr2 = new int[]{0};
-            } else {
-                int i5 = length - i4;
-                int[] iArr4 = new int[i5];
-                System.arraycopy(iArr, i4, iArr4, 0, i5);
-                iArr2 = iArr4;
-            }
+        if (i == privacyControlActivity.Z || i == privacyControlActivity.U || i == privacyControlActivity.V || i == privacyControlActivity.o0 || i == privacyControlActivity.h0 || i == privacyControlActivity.e0 || i == privacyControlActivity.i0 || i == privacyControlActivity.k0) {
+            return 1;
         }
-        int[] iArr5 = new int[i];
-        int i6 = 0;
-        boolean z = true;
-        while (i6 < i) {
-            int i7 = j45Var.a[(j45Var.g ? 1 : 0) + i6];
-            if (i7 == 0) {
-                i3 = iArr2[iArr2.length - 1];
-            } else {
-                if (i7 == 1) {
-                    i2 = 0;
-                    for (int i8 : iArr2) {
-                        j45 j45Var2 = j45.h;
-                        i2 ^= i8;
-                    }
-                } else {
-                    i2 = iArr2[0];
-                    int length2 = iArr2.length;
-                    for (int i9 = 1; i9 < length2; i9++) {
-                        i2 = j45Var.c(i7, i2) ^ iArr2[i9];
-                    }
-                }
-                i3 = i2;
-            }
-            iArr5[(i - 1) - i6] = i3;
-            if (i3 != 0) {
-                z = false;
-            }
-            i6++;
-            z = z;
+        i2 = privacyControlActivity.setBirthdayRow;
+        if (i == i2 || i == privacyControlActivity.p0 || i == privacyControlActivity.v0) {
+            return 1;
         }
-        if (z) {
-            return 0;
+        if (i == privacyControlActivity.S || i == privacyControlActivity.m0 || i == privacyControlActivity.W || i == privacyControlActivity.f0 || i == privacyControlActivity.a0) {
+            return 2;
         }
-        k45 k45Var = new k45(j45Var, iArr5);
-        k45 a = j45Var.a(i, 1);
-        k45 k45Var2 = j45Var.c;
-        if (a.d() >= k45Var.d()) {
-            a = k45Var;
-            k45Var = a;
+        i3 = privacyControlActivity.giftTypesHeaderRow;
+        if (i == i3) {
+            return 2;
         }
-        k45 k45Var3 = j45Var.d;
-        k45 k45Var4 = a;
-        k45 k45Var5 = k45Var;
-        k45 k45Var6 = k45Var4;
-        k45 k45Var7 = k45Var2;
-        while ((k45Var6.d() << 1) >= i) {
-            if (k45Var6.e()) {
-                throw new bq9("r_{i-1} was zero");
-            }
-            int b = j45Var.b(k45Var6.c(k45Var6.d()));
-            k45 k45Var8 = k45Var2;
-            while (k45Var5.d() >= k45Var6.d() && !k45Var5.e()) {
-                int d = k45Var5.d() - k45Var6.d();
-                int c = j45Var.c(k45Var5.c(k45Var5.d()), b);
-                k45Var8 = k45Var8.a(j45Var.a(d, c));
-                k45Var5 = k45Var5.a(k45Var6.h(d, c));
-            }
-            k45 a2 = k45Var8.g(k45Var3).a(k45Var7);
-            if (k45Var5.d() >= k45Var6.d()) {
-                throw new IllegalStateException("Division algorithm failed to reduce polynomial? r: " + k45Var5 + ", rLast: " + k45Var6);
-            }
-            k45 k45Var9 = k45Var5;
-            k45Var5 = k45Var6;
-            k45Var6 = k45Var9;
-            k45Var7 = k45Var3;
-            k45Var3 = a2;
+        i4 = privacyControlActivity.everybodyRow;
+        if (i == i4 || i == privacyControlActivity.T) {
+            return 3;
         }
-        int c2 = k45Var3.c(0);
-        if (c2 == 0) {
-            throw new bq9("sigmaTilde(0) was zero");
+        i5 = privacyControlActivity.nobodyRow;
+        if (i == i5 || i == privacyControlActivity.l0 || i == privacyControlActivity.b0 || i == privacyControlActivity.c0) {
+            return 3;
         }
-        int b2 = j45Var.b(c2);
-        k45[] k45VarArr = {k45Var3.f(b2), k45Var6.f(b2)};
-        k45 k45Var10 = k45VarArr[0];
-        k45 k45Var11 = k45VarArr[1];
-        int d2 = k45Var10.d();
-        if (d2 == 1) {
-            iArr3 = new int[]{k45Var10.c(1)};
-        } else {
-            int[] iArr6 = new int[d2];
-            int i10 = 0;
-            for (int i11 = 1; i11 < j45Var.e && i10 < d2; i11++) {
-                if (k45Var10.b(i11) == 0) {
-                    iArr6[i10] = j45Var.b(i11);
-                    i10++;
-                }
-            }
-            if (i10 != d2) {
-                throw new bq9("Error locator degree does not match number of roots");
-            }
-            iArr3 = iArr6;
+        if (i == privacyControlActivity.R) {
+            return 4;
         }
-        int length3 = iArr3.length;
-        int[] iArr7 = new int[length3];
-        for (int i12 = 0; i12 < length3; i12++) {
-            int b3 = j45Var.b(iArr3[i12]);
-            int i13 = 1;
-            for (int i14 = 0; i14 < length3; i14++) {
-                if (i12 != i14) {
-                    int c3 = j45Var.c(iArr3[i14], b3);
-                    i13 = j45Var.c(i13, (c3 & 1) == 0 ? c3 | 1 : c3 & (-2));
-                }
-            }
-            int c4 = j45Var.c(k45Var11.b(b3), j45Var.b(i13));
-            iArr7[i12] = c4;
-            if (j45Var.g) {
-                iArr7[i12] = j45Var.c(c4, b3);
-            }
+        if (i == privacyControlActivity.d0) {
+            return 5;
         }
-        for (int i15 = 0; i15 < iArr3.length; i15++) {
-            int length4 = iArr.length - 1;
-            int i16 = iArr3[i15];
-            if (i16 == 0) {
-                qf8.d();
-                return 0;
-            }
-            int i17 = length4 - j45Var.b[i16];
-            if (i17 < 0) {
-                throw new bq9("Bad error location");
-            }
-            iArr[i17] = iArr[i17] ^ iArr7[i15];
+        i6 = privacyControlActivity.photoForRestRow;
+        if (i == i6) {
+            return 6;
         }
-        return iArr3.length;
+        i7 = privacyControlActivity.currentPhotoForRestRow;
+        if (i == i7) {
+            return 7;
+        }
+        i8 = privacyControlActivity.readRow;
+        if (i == i8) {
+            return 8;
+        }
+        i9 = privacyControlActivity.showGiftIconRow;
+        if (i == i9 || i == privacyControlActivity.s0 || i == privacyControlActivity.t0 || i == privacyControlActivity.u0 || i == privacyControlActivity.q0 || i == privacyControlActivity.r0) {
+            return 8;
+        }
+        i10 = privacyControlActivity.priceRow;
+        if (i == i10) {
+            return 9;
+        }
+        return i == privacyControlActivity.n0 ? 10 : 0;
     }
 
-    @Override // uw9
-    public final boolean b1() {
-        wz9 wz9Var = ((jx9) this.b).W;
-        return wz9Var != null && wz9Var.a.d5();
-    }
-
-    public final synchronized void c() {
-        ((SharedPreferences) this.b).edit().clear().commit();
-    }
-
-    @Override // uw9
-    public final void c2() {
-        wz9 wz9Var = ((jx9) this.b).W;
-        if (wz9Var != null) {
-            wz9Var.a.e4();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0021  */
-    @Override // iv4
+    /* JADX WARN: Code restructure failed: missing block: B:153:0x0237, code lost:
+    
+        if (r16.d.getUserConfig().p() == false) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:186:0x031d, code lost:
+    
+        if (r16.d.getUserConfig().p() == false) goto L166;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x0254  */
+    /* JADX WARN: Removed duplicated region for block: B:127:0x0276  */
+    /* JADX WARN: Removed duplicated region for block: B:171:0x033a  */
+    /* JADX WARN: Removed duplicated region for block: B:176:0x034e  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0367  */
+    /* JADX WARN: Removed duplicated region for block: B:88:? A[RETURN, SYNTHETIC] */
+    @Override // zn9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object e(jv4 jv4Var, x13 x13Var) {
-        f2 f2Var;
-        int i;
-        gaa gaaVar;
-        if (x13Var instanceof f2) {
-            f2Var = (f2) x13Var;
-            int i2 = f2Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                f2Var.d = i2 - TLObject.FLAG_31;
-                Object obj = f2Var.b;
-                i = f2Var.d;
-                nuc nucVar = nuc.a;
-                if (i != 0) {
-                    jmf.b(obj);
-                    gaa gaaVar2 = new gaa(jv4Var, f2Var.getContext());
-                    try {
-                        f2Var.a = gaaVar2;
-                        f2Var.d = 1;
-                        try {
-                            Object invoke = ((q15) this.b).invoke(gaaVar2, f2Var);
-                            t23 t23Var = t23.a;
-                            if (invoke != t23Var) {
-                                invoke = nucVar;
-                            }
-                            if (invoke == t23Var) {
-                                return t23Var;
-                            }
-                            gaaVar = gaaVar2;
-                        } catch (Throwable th) {
-                            th = th;
-                            gaaVar = gaaVar2;
-                            gaaVar.releaseIntercepted();
-                            throw th;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                } else {
-                    if (i != 1) {
-                        w5c.h("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    gaaVar = f2Var.a;
-                    try {
-                        jmf.b(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
-                        gaaVar.releaseIntercepted();
-                        throw th;
-                    }
-                }
-                gaaVar.releaseIntercepted();
-                return nucVar;
-            }
-        }
-        f2Var = new f2(this, x13Var);
-        Object obj2 = f2Var.b;
-        i = f2Var.d;
-        nuc nucVar2 = nuc.a;
-        if (i != 0) {
-        }
-        gaaVar.releaseIntercepted();
-        return nucVar2;
-    }
-
-    @Override // sn2
-    public final boolean e0(float f, float f2) {
-        r1a r1aVar = (r1a) this.b;
-        q1a j0 = r1aVar.j0(f, f2);
-        if (j0 == null || j0.b) {
-            j0 = null;
-        }
-        r1aVar.g0 = j0;
-        return j0 != null;
-    }
-
-    @Override // sud
-    public final void f(vx2 vx2Var) {
-        gwd gwdVar = (gwd) this.b;
-        ReentrantLock reentrantLock = gwdVar.o;
-        reentrantLock.lock();
-        try {
-            gwdVar.m = vx2Var;
-            gwdVar.j();
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // cha
-    public final int f0() {
-        m6b m6bVar = ((n6b) this.b).r;
-        if (m6bVar == null) {
-            return 0;
-        }
-        return m6bVar.c != null ? (r0.length - 1) * m6bVar.d : m6bVar.a() - m6bVar.b();
-    }
-
-    @Override // me9
-    public final Object get() {
-        return new lsa((vsa) ((le9) this.b).get());
-    }
-
-    @Override // cha
-    public final CharSequence getContentDescription() {
-        eyc eycVar;
-        n6b n6bVar = (n6b) this.b;
-        try {
-            StringBuilder sb = new StringBuilder();
-            if (!TextUtils.isEmpty(n6bVar.s)) {
-                sb.append(n6bVar.s);
-            }
-            m6b m6bVar = n6bVar.r;
-            if (m6bVar != null && (eycVar = m6bVar.e) != null) {
-                CharSequence charSequence = (CharSequence) eycVar.i(0, Integer.valueOf(n6bVar.f));
-                if (!TextUtils.isEmpty(charSequence)) {
-                    if (sb.length() > 0) {
-                        sb.append(", ");
-                    }
-                    sb.append(charSequence);
-                }
-                CharSequence charSequence2 = (CharSequence) n6bVar.r.e.i(-1, Integer.valueOf(n6bVar.r.b()));
-                CharSequence charSequence3 = (CharSequence) n6bVar.r.e.i(1, Integer.valueOf(n6bVar.r.a()));
-                if (!TextUtils.isEmpty(charSequence2) && !TextUtils.isEmpty(charSequence3)) {
-                    if (sb.length() > 0) {
-                        sb.append(", ");
-                    }
-                    sb.append(charSequence2);
-                    sb.append(" – ");
-                    sb.append(charSequence3);
-                }
-            }
-            if (sb.length() > 0) {
-                return sb.toString();
-            }
-            return null;
-        } catch (Throwable th) {
-            tk4.g(th, true);
-            return n6bVar.s;
-        }
-    }
-
-    @Override // sn2
-    public final long getLongPressDuration() {
-        return ViewConfiguration.getLongPressTimeout();
-    }
-
-    @Override // sn2
-    public final boolean i0(View view, float f, float f2) {
-        r1a r1aVar = (r1a) this.b;
-        if (r1aVar.g0 == null) {
-            return false;
-        }
-        q1a j0 = r1aVar.j0(f, f2);
-        q1a q1aVar = r1aVar.g0;
-        if (j0 != q1aVar) {
-            return false;
-        }
-        t2a t2aVar = r1aVar.a;
-        xf2 xf2Var = t2aVar.F;
-        if (xf2Var == null) {
-            return true;
-        }
-        xf2Var.j0(t2aVar.E, q1aVar.c);
-        return true;
-    }
-
-    @Override // sud
-    public final void j(int i) {
-        gwd gwdVar = (gwd) this.b;
-        ReentrantLock reentrantLock = gwdVar.o;
-        reentrantLock.lock();
-        try {
-            if (gwdVar.n) {
-                gwdVar.n = false;
-                gwdVar.b.j(i);
-                gwdVar.m = null;
-                gwdVar.l = null;
-            } else {
-                gwdVar.n = true;
-                gwdVar.d.onConnectionSuspended(i);
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // qo8
-    public final void k(ArrayList arrayList) {
-        rq2 rq2Var = (rq2) this.b;
-        try {
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            dqa dqaVar = (dqa) arrayList.get(0);
-            if (dqaVar.c != null) {
-                rq2Var.f = new File(ok4.B(4), Utilities.b.nextInt() + ".jpg");
-                Point f1 = cn.f1();
-                Bitmap H = wz5.H(dqaVar.c, null, (float) f1.x, (float) f1.y, true);
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream((File) rq2Var.f));
-                ((sjd) rq2Var.e).b((File) rq2Var.f, H, true);
-            }
-        } catch (Throwable th) {
-            tk4.g(th, true);
-        }
-    }
-
-    @Override // uw9
-    public final void k1(int i, int i2) {
-        py9 py9Var;
-        wz9 wz9Var = ((jx9) this.b).W;
-        if (wz9Var == null || (py9Var = wz9Var.a.U3) == null) {
-            return;
-        }
-        py9Var.f(i, i2);
-    }
-
-    @Override // sn2
-    public final void m(float f, float f2) {
-        r1a r1aVar = (r1a) this.b;
-        q1a j0 = r1aVar.j0(f, f2);
-        q1a q1aVar = r1aVar.g0;
-        if (j0 != q1aVar) {
-            q1aVar = null;
-        }
-        r1aVar.m0(q1aVar);
-    }
-
-    @Override // cha
-    public final void n(boolean z, float f) {
-        int round;
-        n6b n6bVar = (n6b) this.b;
-        m6b m6bVar = n6bVar.r;
-        if (m6bVar == null || n6bVar.n == null) {
-            return;
-        }
-        if (m6bVar.c != null) {
-            double length = f * (r0.length - 1);
-            int j = Utilities.j((int) Math.floor(length), n6bVar.r.c.length - 1, 0);
-            int j2 = Utilities.j((int) Math.ceil(length), n6bVar.r.c.length - 1, 0);
-            int[] iArr = n6bVar.r.c;
-            round = Math.round(cn.Y1(Math.round(((float) (length - Math.floor(length))) * n6bVar.r.d) / n6bVar.r.d, iArr[j], iArr[j2]));
-        } else {
-            round = Math.round(((n6bVar.r.a() - n6bVar.r.b()) * f) + m6bVar.b());
-        }
-        int i = n6bVar.h;
-        if (i != Integer.MIN_VALUE) {
-            round = Math.max(round, i);
-        }
-        int i2 = n6bVar.f;
-        if (i2 != round) {
-            if (n6bVar.c(i2) != n6bVar.c(round)) {
-                cn.b4(n6bVar.e);
-            }
-            n6bVar.f = round;
-            n6bVar.e(round, true);
-            kyc kycVar = n6bVar.n;
-            if (kycVar != null) {
-                kycVar.a(Integer.valueOf(n6bVar.f));
-            }
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        zd1 zd1Var = (zd1) this.b;
-        Exception exception = task.getException();
-        if (exception != null) {
-            zd1Var.resumeWith(new tv9(exception));
-        } else if (task.isCanceled()) {
-            zd1Var.m(null);
-        } else {
-            zd1Var.resumeWith(task.getResult());
-        }
-    }
-
-    @Override // o45
-    public final boolean onDown(MotionEvent motionEvent) {
-        Scroller scroller = ((hbc) this.b).c;
-        if (scroller == null) {
-            return true;
-        }
-        scroller.abortAnimation();
-        return true;
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        p6e p6eVar = (p6e) this.b;
-        p6eVar.getClass();
-        sr6 sr6Var = p6e.i;
-        Log.w(sr6Var.a, sr6Var.d("Fail to store SessionState", new Object[0]), exc);
-        p6eVar.b(100);
-    }
-
-    @Override // o45
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        hbc hbcVar = (hbc) this.b;
-        Scroller scroller = hbcVar.c;
-        if (scroller == null) {
-            return true;
-        }
-        scroller.abortAnimation();
-        hbcVar.c.fling((int) hbcVar.c2, 0, Math.round(-f), Math.round(f2), 0, (int) hbcVar.b2, 0, ConnectionsManager.DEFAULT_DATACENTER_ID);
-        hbcVar.C0.postInvalidate();
-        return true;
-    }
-
-    @Override // o45
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        hbc hbcVar = (hbc) this.b;
-        Scroller scroller = hbcVar.c;
-        if (scroller != null) {
-            scroller.abortAnimation();
-        }
-        hbcVar.c2 = Utilities.i(hbcVar.c2 + f, hbcVar.b2, 0.0f);
-        hbcVar.f1();
-        hbcVar.C0.invalidate();
-        return true;
-    }
-
-    @Override // o45
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // k2d
-    public final void onStateChanged(boolean z, int i) {
-        s39 s39Var = (s39) this.b;
-        m2d m2dVar = s39Var.y;
-        if (m2dVar == null) {
-            return;
-        }
-        boolean c0 = m2dVar.c0();
-        q39 q39Var = s39Var.Q;
-        if (c0) {
-            cn.g3(q39Var);
-        } else {
-            cn.r(q39Var);
-        }
-    }
-
-    @Override // k2d
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        return false;
-    }
-
-    @Override // k2d
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        r7a r7aVar = ((s39) this.b).x;
-        if (r7aVar != null) {
-            float f2 = i / i2;
-            if (Math.abs(r7aVar.D0 - f2) >= 1.0E-4f) {
-                r7aVar.D0 = f2;
-                r7aVar.requestLayout();
-            }
-        }
-    }
-
-    @Override // uw9
-    public final void p() {
-        jx9 jx9Var = (jx9) this.b;
-        wz9 wz9Var = jx9Var.W;
-        if (wz9Var != null) {
-            wz9Var.a.b4(jx9Var.a);
-        }
-    }
-
-    @Override // b06
-    public final void r(ImageReceiver imageReceiver) {
-        switch (this.a) {
-            case 2:
-                la9 la9Var = ((oa9) this.b).h.K0;
-                if (la9Var != null) {
-                    la9Var.d();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // b06
-    public final void s(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        vj9 x;
-        switch (this.a) {
-            case 2:
-                break;
-            default:
-                boolean[] zArr = (boolean[]) this.b;
-                if (z && (x = imageReceiver.x()) != null) {
-                    byte b = 0;
-                    if (!zArr[0]) {
-                        x.J(0, false, false);
-                        cn.g3(new n55(x, b));
-                        zArr[0] = true;
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // zu8
-    public final void t(fi7 fi7Var) {
-        ProfileActivity profileActivity = (ProfileActivity) this.b;
-        profileActivity.a.P0(true);
-        f79 f79Var = profileActivity.R;
-        if (f79Var != null && f79Var.getCurrentListView() != null) {
-            profileActivity.R.getCurrentListView().P0(true);
-        }
-        profileActivity.g1.setBackgroundColor(or2.f(0.1f, profileActivity.l2(profileActivity.h5.f), l8c.u0(l8c.U6, profileActivity.D0)));
-    }
-
-    public final void u(ka kaVar) {
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        byte b = kaVar.a;
-        if (b == 1) {
-            recyclerView.y.U(recyclerView, kaVar.b, kaVar.d);
-            return;
-        }
-        if (b == 2) {
-            recyclerView.y.X(recyclerView, kaVar.b, kaVar.d);
-        } else if (b == 4) {
-            recyclerView.y.Z(recyclerView, kaVar.b, kaVar.d, kaVar.c);
-        } else {
-            if (b != 8) {
-                return;
-            }
-            recyclerView.y.W(recyclerView, kaVar.b, kaVar.d);
-        }
-    }
-
-    @Override // sn2
-    public final void v(float f, float f2) {
-        t2a t2aVar;
-        xf2 xf2Var;
-        r1a r1aVar = (r1a) this.b;
-        q1a q1aVar = r1aVar.g0;
-        if (q1aVar == null || (xf2Var = (t2aVar = r1aVar.a).F) == null) {
-            return;
-        }
-        xf2Var.I0(t2aVar.E, q1aVar.c);
-    }
-
-    public final r4d x(Class cls) {
-        String str;
-        String a;
-        an2 a2 = iq9.a(cls);
-        xh8 xh8Var = (xh8) this.b;
-        Map map = an2.b;
-        Class cls2 = a2.a;
-        cls2.getClass();
-        if (cls2.isAnonymousClass() || cls2.isLocalClass()) {
-            str = null;
-        } else if (cls2.isArray()) {
-            Class<?> componentType = cls2.getComponentType();
-            str = (!componentType.isPrimitive() || (a = uke.a(componentType.getName())) == null) ? null : a.concat("Array");
-            if (str == null) {
-                str = "kotlin.Array";
-            }
-        } else {
-            String a3 = uke.a(cls2.getName());
-            str = a3 == null ? cls2.getCanonicalName() : a3;
-        }
-        if (str != null) {
-            return xh8Var.O(a2, "androidx.lifecycle.ViewModelProvider.DefaultKey:".concat(str));
-        }
-        wo6.j("Local and anonymous classes can not be ViewModels");
-        return null;
-    }
-
-    @Override // sn2
-    public final boolean x0() {
-        return true;
-    }
-
-    public final void y(int i, int i2, Object obj) {
+    public final void t(vo9 vo9Var, int i) {
+        int i2;
         int i3;
         int i4;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        int X = recyclerView.e.X();
-        int i5 = i2 + i;
-        for (int i6 = 0; i6 < X; i6++) {
-            View W = recyclerView.e.W(i6);
-            vp9 X2 = RecyclerView.X(W);
-            if (X2 != null && !X2.r() && (i4 = X2.c) >= i && i4 < i5) {
-                X2.a(2);
-                if (obj == null) {
-                    X2.a(1024);
-                } else if ((X2.l & 1024) == 0) {
-                    if (X2.m == null) {
-                        ArrayList arrayList = new ArrayList();
-                        X2.m = arrayList;
-                        X2.n = DesugarCollections.unmodifiableList(arrayList);
-                    }
-                    X2.m.add(obj);
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        int i14;
+        int i15 = vo9Var.f;
+        final byte b = 1;
+        r14 = 0;
+        int i16 = 0;
+        r14 = 0;
+        int i17 = 0;
+        r14 = 0;
+        int i18 = 0;
+        r14 = 0;
+        int i19 = 0;
+        r14 = 0;
+        int i20 = 0;
+        if (i15 == 0) {
+            u5c u5cVar = (u5c) vo9Var.a;
+            f8c.X(u5cVar.getTextView(), d7c.A6, this.d.getResourceProvider());
+            PrivacyControlActivity privacyControlActivity = this.d;
+            if (i == privacyControlActivity.X) {
+                String G = privacyControlActivity.L.size() != 0 ? uo6.G(E(this.d.L), "Users", new Object[0]) : uo6.M0(2131751084, null);
+                PrivacyControlActivity privacyControlActivity2 = this.d;
+                if (privacyControlActivity2.I[privacyControlActivity2.N == 2 ? (char) 0 : (char) 1]) {
+                    ArrayList arrayList = privacyControlActivity2.L;
+                    G = (arrayList == null || arrayList.isEmpty()) ? uo6.a0(null, null, 2131746346, new Object[0]) : uo6.a0(null, null, 2131746345, G);
                 }
-                ((hp9) W.getLayoutParams()).c = true;
+                PrivacyControlActivity privacyControlActivity3 = this.d;
+                if (privacyControlActivity3.H != 10) {
+                    boolean[] zArr = privacyControlActivity3.J;
+                    byte b2 = privacyControlActivity3.N;
+                    if (zArr[b2] && b2 != 0) {
+                        ArrayList arrayList2 = privacyControlActivity3.L;
+                        G = (arrayList2 == null || arrayList2.isEmpty()) ? uo6.a0(null, null, 2131746333, new Object[0]) : uo6.a0(null, null, 2131746332, G);
+                    }
+                }
+                int i21 = this.d.H;
+                if (i21 == 10) {
+                    u5cVar.c(uo6.M0(2131746315, null), G, false, false);
+                } else if (i21 == 0 || i21 == 4 || i21 == 9 || i21 == 14) {
+                    u5cVar.c(uo6.M0(2131754221, null), G, false, this.d.Y != -1);
+                } else {
+                    u5cVar.c(uo6.M0(2131754222, null), G, false, this.d.Y != -1);
+                }
+                if (this.d.H == 12) {
+                    u5cVar.setEnabled(!r0.G0());
+                    return;
+                }
+                return;
+            }
+            if (i != privacyControlActivity.Y) {
+                if (i == privacyControlActivity.g0) {
+                    i2 = ((e) privacyControlActivity).currentAccount;
+                    u5cVar.c(uo6.M0(2131746365, null), h03.r(i2).t(3) ? uo6.M0(2131748418, null) : PrivacySettingsActivity.I0(this.d.getAccountInstance(), 3), false, false);
+                    return;
+                } else {
+                    if (i == privacyControlActivity.j0) {
+                        u5cVar.b(uo6.M0(privacyControlActivity.getUserConfig().p() ? 2131746379 : 2131746380, null), false);
+                        f8c.X(u5cVar.getTextView(), d7c.h6, this.d.getResourceProvider());
+                        return;
+                    }
+                    return;
+                }
+            }
+            String G2 = privacyControlActivity.M.size() != 0 ? uo6.G(E(this.d.M), "Users", new Object[0]) : uo6.M0(2131751084, null);
+            PrivacyControlActivity privacyControlActivity4 = this.d;
+            boolean[] zArr2 = privacyControlActivity4.J;
+            byte b3 = privacyControlActivity4.N;
+            if (zArr2[b3] && b3 == 0) {
+                ArrayList arrayList3 = privacyControlActivity4.M;
+                G2 = (arrayList3 == null || arrayList3.isEmpty()) ? uo6.a0(null, null, 2131746333, new Object[0]) : uo6.a0(null, null, 2131746332, G2);
+            }
+            int i22 = this.d.H;
+            if (i22 == 0 || i22 == 4 || i22 == 9 || i22 == 14) {
+                u5cVar.c(uo6.M0(2131747925, null), G2, false, false);
+            } else {
+                u5cVar.c(uo6.M0(2131747926, null), G2, false, false);
+            }
+            if (this.d.H == 12) {
+                u5cVar.setEnabled(!r0.G0());
+                return;
+            }
+            return;
+        }
+        if (i15 == 1) {
+            m4c m4cVar = (m4c) vo9Var.a;
+            PrivacyControlActivity privacyControlActivity5 = this.d;
+            if (i == privacyControlActivity5.V) {
+                m4cVar.setText(uo6.M0(2131746316, null));
+            } else {
+                if (i == privacyControlActivity5.U) {
+                    int i23 = privacyControlActivity5.H;
+                    if (i23 == 10) {
+                        String M0 = uo6.M0(2131746374, null);
+                        final byte b4 = r14 ? (byte) 1 : (byte) 0;
+                        m4cVar.setText(cn.R2(M0, -1, 0, new Runnable(this) { // from class: o39
+                            public final /* synthetic */ r39 b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b5 = b4;
+                                r39 r39Var = this.b;
+                                switch (b5) {
+                                    case 0:
+                                        r39Var.d.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                                        break;
+                                    default:
+                                        PrivacyControlActivity privacyControlActivity6 = r39Var.d;
+                                        privacyControlActivity6.showDialog((h01) el.l(privacyControlActivity6.getParentActivity(), uo6.M0(2131751161, null), uo6.M0(2131751166, null), null, new p39(r39Var, (byte) 1), null, false, false, privacyControlActivity6.getResourceProvider()).b);
+                                        break;
+                                }
+                            }
+                        }, null));
+                    } else if (i23 == 8) {
+                        m4cVar.setText(uo6.M0(2131746323, null));
+                    }
+                }
+                i3 = privacyControlActivity5.setBirthdayRow;
+                if (i == i3) {
+                    m4cVar.setText(cn.H2(cn.R2(uo6.M0(2131746423, null), -1, 0, new Runnable(this) { // from class: o39
+                        public final /* synthetic */ r39 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b5 = b;
+                            r39 r39Var = this.b;
+                            switch (b5) {
+                                case 0:
+                                    r39Var.d.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                                    break;
+                                default:
+                                    PrivacyControlActivity privacyControlActivity6 = r39Var.d;
+                                    privacyControlActivity6.showDialog((h01) el.l(privacyControlActivity6.getParentActivity(), uo6.M0(2131751161, null), uo6.M0(2131751166, null), null, new p39(r39Var, (byte) 1), null, false, false, privacyControlActivity6.getResourceProvider()).b);
+                                    break;
+                            }
+                        }
+                    }, null), true));
+                } else {
+                    PrivacyControlActivity privacyControlActivity6 = this.d;
+                    if (i == privacyControlActivity6.U) {
+                        int i24 = privacyControlActivity6.H;
+                        if (i24 == 6) {
+                            if (privacyControlActivity6.N == 1 && privacyControlActivity6.O == 1) {
+                                m4cVar.setText(uo6.M0(2131746353, null));
+                            } else {
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                                Locale locale = Locale.ENGLISH;
+                                String concat = "https://t.me/+".concat(this.d.getUserConfig().d());
+                                SpannableString spannableString = new SpannableString(concat);
+                                spannableString.setSpan(new q1((Object) this, (Object) concat, (byte) 7), 0, concat.length(), 33);
+                                spannableStringBuilder.append((CharSequence) uo6.M0(2131746355, null)).append((CharSequence) "\n\n").append((CharSequence) uo6.M0(2131746352, null)).append((CharSequence) "\n").append((CharSequence) spannableString);
+                                m4cVar.setText(spannableStringBuilder);
+                            }
+                        } else if (i24 == 5) {
+                            m4cVar.setText(uo6.M0(2131746400, null));
+                        } else if (i24 == 4) {
+                            m4cVar.setText(uo6.M0(2131746342, null));
+                        } else if (i24 == 9) {
+                            m4cVar.setText(uo6.M0(2131746431, null));
+                        } else if (i24 == 14) {
+                            m4cVar.setText(uo6.M0(2131746368, null));
+                        } else if (i24 == 11) {
+                            m4cVar.setText(uo6.M0(2131746425, null));
+                        } else if (i24 == 12) {
+                            m4cVar.setText(uo6.M0(2131746394, null));
+                        } else if (i24 == 3) {
+                            m4cVar.setText(uo6.M0(2131746414, null));
+                        } else if (i24 == 2) {
+                            m4cVar.setText(uo6.M0(2131742225, null));
+                        } else if (i24 == 1) {
+                            m4cVar.setText(uo6.M0(2131742227, null));
+                        } else {
+                            m4cVar.setText(uo6.M0(2131751608, null));
+                        }
+                    } else if (i == privacyControlActivity6.Z) {
+                        int i25 = privacyControlActivity6.H;
+                        if (i25 == 6) {
+                            m4cVar.setText(uo6.M0(2131746354, null));
+                        } else if (i25 == 5) {
+                            m4cVar.setText(uo6.M0(2131746399, null));
+                        } else if (i25 == 4) {
+                            byte b5 = privacyControlActivity6.N;
+                            if (b5 == 2) {
+                                m4cVar.setText(cn.W2(uo6.M0(2131746339, null)));
+                            } else if (b5 == 0) {
+                                m4cVar.setText(cn.W2(uo6.M0(2131746341, null)));
+                            } else {
+                                m4cVar.setText(uo6.M0(2131746340, null));
+                            }
+                        } else if (i25 == 3) {
+                            m4cVar.setText(uo6.M0(2131751606, null));
+                        } else if (i25 == 9) {
+                            m4cVar.setText(uo6.M0(2131746432, null));
+                        } else if (i25 == 14) {
+                            m4cVar.setText(uo6.M0(2131746369, null));
+                        } else if (i25 == 11) {
+                            m4cVar.setText(uo6.M0(2131746424, null));
+                        } else if (i25 == 2) {
+                            m4cVar.setText(uo6.M0(2131751609, null));
+                        } else if (i25 == 1) {
+                            m4cVar.setText(uo6.M0(2131751604, null));
+                        } else if (i25 == 12) {
+                            m4cVar.setText(uo6.M0(2131751605, null));
+                        } else if (i25 == 8) {
+                            m4cVar.setText(uo6.M0(2131746322, null));
+                        } else if (i25 == 10) {
+                            m4cVar.setText(uo6.M0(2131746313, null));
+                        } else {
+                            m4cVar.setText(uo6.M0(2131751603, null));
+                        }
+                    } else if (i == privacyControlActivity6.e0) {
+                        m4cVar.setText(uo6.M0(2131746831, null));
+                    } else if (i == privacyControlActivity6.i0) {
+                        m4cVar.setText(uo6.M0(2131748954, null));
+                    } else if (i == privacyControlActivity6.k0) {
+                        m4cVar.setText(uo6.M0(privacyControlActivity6.getUserConfig().p() ? 2131746377 : 2131746378, null));
+                    } else if (i == privacyControlActivity6.o0) {
+                        float f = privacyControlActivity6.getMessagesController().r4.X1.f() / 1000.0f;
+                        PrivacyControlActivity privacyControlActivity7 = this.d;
+                        m4cVar.setText(uo6.a0(null, null, 2131746311, fc.R0(this.d.getMessagesController().r4.X1.f()), String.valueOf(((int) (((privacyControlActivity7.Q * f) / 1000.0d) * privacyControlActivity7.getMessagesController().r4.H3.i)) / 100.0d)));
+                    } else if (i == privacyControlActivity6.p0) {
+                        SpannableString spannableString2 = new SpannableString("g");
+                        nr2 nr2Var = new nr2(R.drawable.msg_input_gift, 0);
+                        nr2Var.L = 0.583f;
+                        nr2Var.M = 0.583f;
+                        spannableString2.setSpan(nr2Var, 0, 1, 33);
+                        m4cVar.setText(uo6.V(null, null, 2131746392, spannableString2));
+                    } else if (i == privacyControlActivity6.v0) {
+                        m4cVar.setText(uo6.M0(2131746388, null));
+                    }
+                }
+            }
+            f8c.h(d7c.U6, null, m4cVar);
+            return;
+        }
+        if (i15 == 2) {
+            tr5 tr5Var = (tr5) vo9Var.a;
+            PrivacyControlActivity privacyControlActivity8 = this.d;
+            if (i != privacyControlActivity8.S) {
+                if (i == privacyControlActivity8.W) {
+                    if (privacyControlActivity8.H == 10) {
+                        tr5Var.setText(uo6.M0(2131746314, null));
+                        return;
+                    } else {
+                        tr5Var.setText(uo6.M0(2131754424, null));
+                        return;
+                    }
+                }
+                if (i == privacyControlActivity8.f0) {
+                    tr5Var.setText(uo6.M0(2131746364, null));
+                    return;
+                }
+                if (i == privacyControlActivity8.a0) {
+                    tr5Var.setText(uo6.M0(2131746350, null));
+                    return;
+                }
+                if (i == privacyControlActivity8.m0) {
+                    tr5Var.setText(uo6.M0(2131746312, null));
+                    return;
+                }
+                i4 = privacyControlActivity8.giftTypesHeaderRow;
+                if (i == i4) {
+                    tr5Var.setText(uo6.M0(2131746389, null));
+                    return;
+                }
+                return;
+            }
+            int i26 = privacyControlActivity8.H;
+            if (i26 == 6) {
+                tr5Var.setText(uo6.M0(2131746351, null));
+                return;
+            }
+            if (i26 == 5) {
+                tr5Var.setText(uo6.M0(2131746396, null));
+                return;
+            }
+            if (i26 == 4) {
+                tr5Var.setText(uo6.M0(2131746338, null));
+                return;
+            }
+            if (i26 == 9) {
+                tr5Var.setText(uo6.M0(2131746430, null));
+                return;
+            }
+            if (i26 == 14) {
+                tr5Var.setText(uo6.M0(2131746367, null));
+                return;
+            }
+            if (i26 == 3) {
+                tr5Var.setText(uo6.M0(2131747319, null));
+                return;
+            }
+            if (i26 == 2) {
+                tr5Var.setText(uo6.M0(2131742226, null));
+                return;
+            }
+            if (i26 == 1) {
+                tr5Var.setText(uo6.M0(2131742228, null));
+                return;
+            }
+            if (i26 == 8) {
+                tr5Var.setText(uo6.M0(2131746320, null));
+                return;
+            }
+            if (i26 == 10) {
+                tr5Var.setText(uo6.M0(2131746373, null));
+                return;
+            }
+            if (i26 == 11) {
+                tr5Var.setText(uo6.M0(2131746420, null));
+                return;
+            } else if (i26 == 12) {
+                tr5Var.setText(uo6.M0(2131746391, null));
+                return;
+            } else {
+                tr5Var.setText(uo6.M0(2131748651, null));
+                return;
             }
         }
-        em2 em2Var = recyclerView.b;
-        ArrayList arrayList2 = (ArrayList) em2Var.e;
-        for (int size = arrayList2.size() - 1; size >= 0; size--) {
-            vp9 vp9Var = (vp9) arrayList2.get(size);
-            if (vp9Var != null && (i3 = vp9Var.c) >= i && i3 < i5) {
-                vp9Var.a(2);
-                em2Var.g(size);
+        if (i15 != 3) {
+            if (i15 != 8) {
+                if (i15 == 9) {
+                    o5b o5bVar = (o5b) vo9Var.a;
+                    i14 = this.d.priceRow;
+                    if (i == i14) {
+                        int[] a = o5b.a(new int[]{1, 10, 50, 100, v28.d3, v28.Y3, 400, 500, 1000, 2500, 5000, 7500, 9000, 10000}, (int) this.d.getMessagesController().r4.W1.f());
+                        dc8 dc8Var = new dc8(this, (byte) 19);
+                        n5b n5bVar = new n5b();
+                        n5bVar.c = a;
+                        n5bVar.d = (byte) 20;
+                        n5bVar.e = dc8Var;
+                        PrivacyControlActivity privacyControlActivity9 = this.d;
+                        o5bVar.d((int) Utilities.k(privacyControlActivity9.Q, privacyControlActivity9.getMessagesController().r4.W1.f(), 1L), n5bVar, new p39(this, r14 ? (byte) 1 : (byte) 0));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            a4c a4cVar = (a4c) vo9Var.a;
+            a4cVar.setCheckBoxIcon(0);
+            i12 = this.d.readRow;
+            if (i == i12) {
+                a4cVar.f(uo6.M0(2131748955, null), this.d.G0, false);
+                return;
+            }
+            i13 = this.d.showGiftIconRow;
+            if (i == i13) {
+                a4cVar.f(uo6.M0(2131746393, null), this.d.I0, false);
+                return;
+            }
+            PrivacyControlActivity privacyControlActivity10 = this.d;
+            if (i == privacyControlActivity10.q0) {
+                a4cVar.f(uo6.M0(2131746384, null), this.d.K0, true);
+                if (!this.d.getUserConfig().p() && this.d.K0) {
+                    i16 = R.drawable.permission_locked;
+                }
+                a4cVar.setCheckBoxIcon(i16);
+                return;
+            }
+            if (i == privacyControlActivity10.r0) {
+                a4cVar.f(uo6.M0(2131746387, null), this.d.M0, true);
+                if (!this.d.getUserConfig().p() && this.d.M0) {
+                    i17 = R.drawable.permission_locked;
+                }
+                a4cVar.setCheckBoxIcon(i17);
+                return;
+            }
+            if (i == privacyControlActivity10.s0) {
+                a4cVar.f(uo6.M0(2131746385, null), this.d.O0, true);
+                if (!this.d.getUserConfig().p() && this.d.O0) {
+                    i18 = R.drawable.permission_locked;
+                }
+                a4cVar.setCheckBoxIcon(i18);
+                return;
+            }
+            if (i == privacyControlActivity10.t0) {
+                a4cVar.f(uo6.M0(2131746390, null), this.d.Q0, true);
+                if (!this.d.getUserConfig().p() && this.d.Q0) {
+                    i19 = R.drawable.permission_locked;
+                }
+                a4cVar.setCheckBoxIcon(i19);
+                return;
+            }
+            if (i == privacyControlActivity10.u0) {
+                a4cVar.f(uo6.M0(2131746386, null), this.d.S0, false);
+                if (!this.d.getUserConfig().p() && this.d.S0) {
+                    i20 = R.drawable.permission_locked;
+                }
+                a4cVar.setCheckBoxIcon(i20);
+                return;
+            }
+            return;
+        }
+        cj9 cj9Var = (cj9) vo9Var.a;
+        cj9Var.setRadioIcon(null);
+        i5 = this.d.everybodyRow;
+        if (i != i5) {
+            PrivacyControlActivity privacyControlActivity11 = this.d;
+            if (i != privacyControlActivity11.T) {
+                i11 = privacyControlActivity11.nobodyRow;
+                if (i != i11) {
+                    PrivacyControlActivity privacyControlActivity12 = this.d;
+                    if (i != privacyControlActivity12.l0) {
+                        if (i == privacyControlActivity12.c0) {
+                            cj9Var.c(uo6.M0(2131748668, null), this.d.O == 1, false);
+                        } else if (i == privacyControlActivity12.b0) {
+                            cj9Var.c(uo6.M0(2131748658, null), this.d.O == 0, true);
+                        }
+                        if (this.d.H != 12) {
+                            cj9Var.b(null, !r0.G0());
+                            return;
+                        }
+                        return;
+                    }
+                }
             }
         }
-        recyclerView.C0 = true;
-    }
-
-    public final void z(int i, int i2) {
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        int X = recyclerView.e.X();
-        for (int i3 = 0; i3 < X; i3++) {
-            vp9 X2 = RecyclerView.X(recyclerView.e.W(i3));
-            if (X2 != null && !X2.r() && X2.c >= i) {
-                X2.n(i2, false);
-                recyclerView.y0.f = true;
+        i6 = this.d.everybodyRow;
+        PrivacyControlActivity privacyControlActivity13 = this.d;
+        if (i == i6) {
+            if (privacyControlActivity13.H == 3) {
+                cj9Var.c(uo6.M0(2131747318, null), this.d.N == 0, true);
+            } else {
+                cj9Var.c(uo6.M0(2131748658, null), this.d.N == 0, true);
+            }
+        } else if (i == privacyControlActivity13.T) {
+            if (privacyControlActivity13.H != 8 || privacyControlActivity13.getUserConfig().p()) {
+                PrivacyControlActivity privacyControlActivity14 = this.d;
+                if (privacyControlActivity14.H == 10) {
+                    if (!privacyControlActivity14.getMessagesController().r4.C2.f) {
+                    }
+                }
+                i7 = this.d.H;
+                if (i7 != 3) {
+                    String M02 = uo6.M0(2131747323, null);
+                    PrivacyControlActivity privacyControlActivity15 = this.d;
+                    boolean z = privacyControlActivity15.N == 2;
+                    i10 = privacyControlActivity15.nobodyRow;
+                    cj9Var.c(M02, z, (i10 == -1 && this.d.l0 == -1) ? false : true);
+                } else if (i7 == 10) {
+                    String M03 = uo6.M0(2131746375, null);
+                    PrivacyControlActivity privacyControlActivity16 = this.d;
+                    boolean z2 = privacyControlActivity16.N == 2;
+                    i9 = privacyControlActivity16.nobodyRow;
+                    cj9Var.c(M03, z2, (i9 == -1 && this.d.l0 == -1) ? false : true);
+                } else {
+                    String M04 = uo6.M0(2131748668, null);
+                    PrivacyControlActivity privacyControlActivity17 = this.d;
+                    boolean z3 = privacyControlActivity17.N == 2;
+                    i8 = privacyControlActivity17.nobodyRow;
+                    cj9Var.c(M04, z3, (i8 == -1 && this.d.l0 == -1) ? false : true);
+                }
+            }
+            cj9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
+            i7 = this.d.H;
+            if (i7 != 3) {
+            }
+        } else {
+            int i27 = privacyControlActivity13.l0;
+            int i28 = privacyControlActivity13.H;
+            if (i == i27) {
+                if (i28 == 10 && !privacyControlActivity13.getUserConfig().p()) {
+                    cj9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
+                }
+                cj9Var.c(uo6.M0(2131746317, null), this.d.N == 3, false);
+            } else {
+                if (i28 != 8 || privacyControlActivity13.getUserConfig().p()) {
+                    PrivacyControlActivity privacyControlActivity18 = this.d;
+                    if (privacyControlActivity18.H == 10) {
+                        if (!privacyControlActivity18.getMessagesController().r4.C2.f) {
+                        }
+                    }
+                    if (this.d.H != 3) {
+                        cj9Var.c(uo6.M0(2131747316, null), this.d.N == 1, false);
+                    } else {
+                        cj9Var.c(uo6.M0(2131748655, null), this.d.N == 1, false);
+                    }
+                }
+                cj9Var.setRadioIcon(this.d.getParentActivity().getResources().getDrawable(R.drawable.mini_switch_lock).mutate());
+                if (this.d.H != 3) {
+                }
             }
         }
-        ArrayList arrayList = (ArrayList) recyclerView.b.e;
-        int size = arrayList.size();
-        for (int i4 = 0; i4 < size; i4++) {
-            vp9 vp9Var = (vp9) arrayList.get(i4);
-            if (vp9Var != null && vp9Var.c >= i) {
-                vp9Var.n(i2, true);
-            }
-        }
-        recyclerView.requestLayout();
-        recyclerView.B0 = true;
-    }
-
-    @Override // uw9
-    public final void z1() {
-        wz9 wz9Var = ((jx9) this.b).W;
-        if (wz9Var != null) {
-            b0a b0aVar = wz9Var.a;
-            py9 py9Var = b0aVar.U3;
-            if (py9Var != null) {
-                py9Var.g();
-            }
-            b0aVar.s3.onContentChanged();
+        if (this.d.H != 12) {
         }
     }
 
-    @Override // k2d
-    public final void onRenderedFirstFrame() {
-    }
-
-    @Override // o45
-    public final void d() {
-    }
-
-    @Override // cha
-    public final void w() {
-    }
-
-    private final void C(ImageReceiver imageReceiver) {
-    }
-
-    @Override // o45
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // k2d
-    public final void onRenderedFirstFrame(pl plVar) {
-    }
-
-    @Override // k2d
-    public final void onSeekFinished(pl plVar) {
-    }
-
-    @Override // k2d
-    public final void onSeekStarted(pl plVar) {
-    }
-
-    @Override // k2d
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void i(int i, Drawable drawable) {
-    }
-
-    private final void o(int i, Drawable drawable) {
-    }
-
-    @Override // k2d
-    public final void onError(m2d m2dVar, Exception exc) {
-    }
-
-    @Override // sn2
-    public final void h(View view, float f, float f2) {
-    }
-
-    @Override // sn2
-    public final void q(View view, float f, float f2) {
-    }
-
-    @Override // sn2
-    public final void r0(View view, float f, float f2) {
-    }
-
-    public /* synthetic */ r39(hj4 hj4Var, nf9 nf9Var) {
-        this.a = (byte) 28;
-        this.b = nf9Var;
-    }
-
-    public /* synthetic */ r39(eg9 eg9Var) {
-        this.a = (byte) 4;
-        this.b = (v7e) eg9Var.b;
-    }
-
-    public /* synthetic */ r39(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public r39(w4d w4dVar, u4d u4dVar) {
-        this(w4dVar, u4dVar, d73.b);
-        this.a = (byte) 23;
-        w4dVar.getClass();
-    }
-
-    public /* synthetic */ r39(byte b) {
-        this.a = b;
-    }
-
-    public r39(w4d w4dVar, u4d u4dVar, f73 f73Var) {
-        this.a = (byte) 23;
-        w4dVar.getClass();
-        u4dVar.getClass();
-        f73Var.getClass();
-        this.b = new xh8(w4dVar, u4dVar, f73Var);
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public r39(hy4 hy4Var) {
-        this(hy4Var.f(), hy4Var.c(), hy4Var.d());
-        this.a = (byte) 23;
-        hy4Var.getClass();
-    }
-
-    public r39(ArrayList arrayList) {
-        this.a = (byte) 16;
-        this.b = DesugarCollections.unmodifiableList(arrayList);
-    }
-
-    private final void g(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        int i2;
+        int i3;
+        z6c z6cVar;
+        z6c z6cVar2;
+        z6c z6cVar3;
+        View view;
+        Context context = this.c;
+        PrivacyControlActivity privacyControlActivity = this.d;
+        switch (i) {
+            case 0:
+                u5c u5cVar = new u5c(context);
+                u5cVar.setCanDisable(true);
+                view = u5cVar;
+                break;
+            case 1:
+                view = new m4c(context);
+                break;
+            case 2:
+                view = new tr5(context);
+                break;
+            case 3:
+                view = new cj9(context, null);
+                break;
+            case 4:
+                view = privacyControlActivity.d;
+                break;
+            case 5:
+            default:
+                view = new qua(context, (hd9) null);
+                break;
+            case 6:
+                w3c w3cVar = new w3c(privacyControlActivity.getParentActivity());
+                privacyControlActivity.z0 = w3cVar;
+                if (privacyControlActivity.C0 == null) {
+                    w3cVar.o(R.drawable.msg_addphoto, uo6.a0(null, null, 2131745073, new Object[0]), false);
+                } else {
+                    w3cVar.o(R.drawable.msg_addphoto, uo6.a0("UpdatePhotoForRest", null, 2131743266, new Object[0]), true);
+                }
+                privacyControlActivity.z0.setBackgroundDrawable(d7c.L0(false));
+                privacyControlActivity.z0.g(d7c.p6, d7c.o6);
+                privacyControlActivity.y0 = new vi9(R.raw.camera_outline, cn.M(50.0f), cn.M(50.0f), false, null);
+                privacyControlActivity.z0.e.setTranslationX(-cn.M(8.0f));
+                privacyControlActivity.z0.e.setAnimation(privacyControlActivity.y0);
+                view = privacyControlActivity.z0;
+                break;
+            case 7:
+                privacyControlActivity.A0 = new yg0(privacyControlActivity.getParentActivity());
+                privacyControlActivity.B0 = new xy2(this, privacyControlActivity.getParentActivity());
+                TLRPC.PhotoSize photoSize = privacyControlActivity.C0;
+                if (photoSize != null) {
+                    TLRPC.Photo photo = privacyControlActivity.D0;
+                    yg0 yg0Var = privacyControlActivity.A0;
+                    if (photo != null) {
+                        tz5 i4 = tz5.i(photoSize, photo);
+                        i3 = ((e) privacyControlActivity).currentAccount;
+                        yg0Var.m(i4, "50_50", null, yuc.h(i3).f());
+                    } else {
+                        tz5 e = tz5.e(photoSize.location);
+                        i2 = ((e) privacyControlActivity).currentAccount;
+                        yg0Var.m(e, "50_50", null, yuc.h(i2).f());
+                    }
+                }
+                privacyControlActivity.B0.addView(privacyControlActivity.A0, eff.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
+                privacyControlActivity.B0.k(uo6.M0(2131745853, null), false);
+                privacyControlActivity.B0.getImageView().setVisibility(0);
+                privacyControlActivity.B0.setBackgroundDrawable(d7c.L0(false));
+                xy2 xy2Var = privacyControlActivity.B0;
+                int i5 = d7c.j7;
+                xy2Var.g(i5, i5);
+                view = privacyControlActivity.B0;
+                break;
+            case 8:
+                z6cVar = ((e) privacyControlActivity).resourceProvider;
+                view = new a4c(context, z6cVar);
+                break;
+            case 9:
+                z6cVar2 = ((e) privacyControlActivity).resourceProvider;
+                view = new o5b(context, z6cVar2);
+                break;
+            case 10:
+                FrameLayout frameLayout = new FrameLayout(context);
+                z6cVar3 = ((e) privacyControlActivity).resourceProvider;
+                d81 d81Var = new d81(z6cVar3, context, true);
+                d81Var.setRoundRadius(24);
+                nr2 nr2Var = new nr2(R.drawable.msg_mini_lock3, 0);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uo6.M0(2131746318, null));
+                spannableStringBuilder.append((CharSequence) " l");
+                spannableStringBuilder.setSpan(nr2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                d81Var.i(spannableStringBuilder, false, true);
+                d81Var.setOnClickListener(new uy8(this, (byte) 6));
+                frameLayout.addView(d81Var, eff.d(-1, 48.0f, v28.D1, 18.0f, 0.0f, 18.0f, 16.0f));
+                view = frameLayout;
+                break;
+        }
+        return new en9(view);
     }
 }

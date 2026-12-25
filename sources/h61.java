@@ -1,52 +1,90 @@
 // default package
 
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.ArrayMap;
-import android.util.Log;
-import java.util.ArrayDeque;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class h61 implements Parcelable {
-    public static final Parcelable.Creator<h61> CREATOR = new g61(0);
-    public final Bundle a;
+public final class h61 {
+    public final SharedMemory a;
 
-    public h61(Object obj) {
-        ArrayMap arrayMap = v61.a;
-        String i = v61.i(obj.getClass());
-        if (Log.isLoggable("CarApp.Bun", 3)) {
-            Log.d("CarApp.Bun", "Bundling ".concat(i));
-        }
-        this.a = v61.o(obj, i, new t61(null, "", new ArrayDeque()));
+    public h61(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    public final Object a() {
-        ArrayMap arrayMap = v61.a;
-        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
-        Bundle bundle = this.a;
-        if (isLoggable) {
-            String str = (String) v61.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
-            if (str == null) {
-                str = "unknown";
+    public static h61 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
+        }
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new h61(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            b2e.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
             }
-            Log.d("CarApp.Bun", "Unbundling ".concat(str));
+            return null;
         }
-        return v61.f(bundle, new t61(null, "", new ArrayDeque()));
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public h61(Bundle bundle) {
-        this.a = bundle;
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] b(Bundle bundle) {
+        ByteBuffer byteBuffer;
+        Throwable th;
+        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(j61.f);
+        if (sharedMemory == null) {
+            return null;
+        }
+        try {
+            byteBuffer = sharedMemory.mapReadOnly();
+            try {
+                try {
+                    byte[] bArr = new byte[sharedMemory.getSize()];
+                    byteBuffer.get(bArr);
+                    SharedMemory.unmap(byteBuffer);
+                    sharedMemory.close();
+                    return bArr;
+                } catch (Exception e) {
+                    e = e;
+                    b2e.h("BundleableByteArray", "Failed to read byte array from shared memory", e);
+                    if (byteBuffer != null) {
+                        SharedMemory.unmap(byteBuffer);
+                    }
+                    sharedMemory.close();
+                    return null;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                if (byteBuffer != null) {
+                    SharedMemory.unmap(byteBuffer);
+                }
+                sharedMemory.close();
+                throw th;
+            }
+        } catch (Exception e2) {
+            e = e2;
+            byteBuffer = null;
+        } catch (Throwable th3) {
+            byteBuffer = null;
+            th = th3;
+            if (byteBuffer != null) {
+            }
+            sharedMemory.close();
+            throw th;
+        }
     }
 }

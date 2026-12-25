@@ -1,22 +1,32 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class e96 extends FrameLayout {
-    public View a;
-    public TextView b;
+public final /* synthetic */ class e96 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i96 b;
+    public final /* synthetic */ boolean c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cn.M(80.0f), TLObject.FLAG_30));
+    public /* synthetic */ e96(i96 i96Var, boolean z, byte b) {
+        this.a = b;
+        this.b = i96Var;
+        this.c = z;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.c;
+        i96 i96Var = this.b;
+        switch (b) {
+            case 0:
+                i96.A0(i96Var.getContext(), i96Var.m1, i96Var.r1, z);
+                break;
+            default:
+                i96.A0(i96Var.getContext(), i96Var.m1, i96Var.r1, z);
+                break;
+        }
     }
 }

@@ -1,10 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class hn1 extends ln1 {
-    @Override // ln1
-    public ln1 c() {
-        return new kn1(this);
+public final class hn1 extends fn1 {
+    public final char a;
+    public final char b;
+
+    public hn1(char c, char c2) {
+        this.a = c;
+        this.b = c2;
+    }
+
+    @Override // jn1
+    public final boolean b(char c) {
+        return c == this.a || c == this.b;
+    }
+
+    public final String toString() {
+        return "CharMatcher.anyOf(\"" + jn1.d(this.a) + jn1.d(this.b) + "\")";
     }
 }

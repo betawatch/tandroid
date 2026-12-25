@@ -1,98 +1,36 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class sha extends xha {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class sha extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ xia c;
 
-    public sha(ik9 ik9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(ik9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public sha(xia xiaVar, Integer num) {
+        this.c = xiaVar;
+        this.b = num;
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        return e != -1 ? e : (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        long e = e(j);
-        long j3 = this.d;
-        if (e == -1) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        xia xiaVar = this.c;
+        byte b = xiaVar.h1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + cn.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean l = xiaVar.l();
+        Rect rect = this.a;
+        if (l) {
+            rect.set((int) ((width - (xiaVar.e1 * width)) + view.getPaddingLeft()), (int) pl4.z(1.0f, xiaVar.f1, cn.M(b), pl4.z(1.0f, xiaVar.f1, height, view.getPaddingTop())), (int) (((width2 - width) * xiaVar.e1) + view.getPaddingLeft() + width), (int) pl4.z(1.0f, xiaVar.f1, cn.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (xiaVar.e1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * xiaVar.e1) + view.getPaddingLeft() + width), (int) ((height * xiaVar.f1) + view.getPaddingTop()));
         }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((vha) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        return (e == -1 || j != (j4 + e) - 1) ? (this.e * 1000000) / j3 : j2 - h(j);
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        long j3 = this.d;
-        if (e != 0) {
-            if (this.f != null) {
-                long j4 = (e + j3) - 1;
-                long j5 = j3;
-                while (j5 <= j4) {
-                    long j6 = ((j4 - j5) / 2) + j5;
-                    long h = h(j6);
-                    if (h < j) {
-                        j5 = j6 + 1;
-                    } else {
-                        if (h <= j) {
-                            return j6;
-                        }
-                        j4 = j6 - 1;
-                    }
-                }
-                return j5 == j3 ? j5 : j4;
-            }
-            long j7 = (j / ((this.e * 1000000) / this.b)) + j3;
-            if (j7 >= j3) {
-                return e == -1 ? j7 : Math.min(j7, (j3 + e) - 1);
-            }
-        }
-        return j3;
-    }
-
-    public final long h(long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((vha) arrayList.get((int) j2)).a - this.c : j2 * this.e;
-        String str = ayc.a;
-        return ayc.g0(j3, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract ik9 i(lt9 lt9Var, long j);
-
-    public boolean j() {
-        return this.f != null;
+        outline.setRoundRect(rect, cn.M(12.0f));
     }
 }

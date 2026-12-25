@@ -1,26 +1,11 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class kg9 {
-    public Bitmap a;
-    public int b;
-    public final Rect c = new Rect();
-    public int d;
-    public int e;
-    public float f;
-    public boolean[] g;
-    public float[] h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public float[] m;
-    public float[] n;
-    public float[] o;
-    public boolean[] p;
-    public int[] q;
+    public final /* synthetic */ ng9 a;
+
+    public kg9(ng9 ng9Var) {
+        this.a = ng9Var;
+    }
 }

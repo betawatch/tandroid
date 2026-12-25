@@ -1,54 +1,87 @@
 // default package
 
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g29 implements uj6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class g29 extends FrameLayout {
+    public float a;
+    public final f29 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final /* synthetic */ u09 w;
 
-    public /* synthetic */ g29(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g29(u09 u09Var, Context context) {
+        super(context);
+        this.w = u09Var;
+        this.f = true;
+        f29 f29Var = new f29(this, context);
+        this.b = f29Var;
+        ImageReceiver imageReceiver = new ImageReceiver(f29Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(f29Var);
+        this.d = imageReceiver2;
+        imageReceiver.x0 = false;
+        imageReceiver2.x0 = false;
+        setClipChildren(false);
+        addView(f29Var, eff.e(-1, -2, 21));
     }
 
-    @Override // uj6
-    public final void a(ClickableSpan clickableSpan) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                n29 n29Var = (n29) callback;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(n29Var.w2);
-                mx0 mx0Var = new mx0(n29Var, (byte) 10);
-                e eVar = n29Var.n2;
-                if (eVar != null) {
-                    mx0Var.setParentFragment(eVar);
-                }
-                new k29(n29Var, mx0Var, n29Var.getContext(), n29Var.K0, arrayList).show();
-                break;
-            case 1:
-                w4c w4cVar = (w4c) callback;
-                if (!(clickableSpan instanceof URLSpan)) {
-                    clickableSpan.onClick(w4cVar.a);
-                    break;
-                } else {
-                    m31.o(w4cVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
-                    break;
-                }
-            default:
-                gpc gpcVar = (gpc) callback;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(gpcVar.b);
-                    break;
-                }
-                break;
+    public final void a(boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.e;
+        f29 f29Var = this.b;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                this.h = z2 ? 1.0f : 0.0f;
+            }
+            f29Var.invalidate();
         }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                this.n = z ? 1.0f : 0.0f;
+            }
+            f29Var.invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.H();
+        this.d.H();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.J();
+        this.d.J();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.v3 * 0.6f);
+        f29 f29Var = this.b;
+        ViewGroup.LayoutParams layoutParams = f29Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = f29Var.getLayoutParams();
+        int M = i3 - cn.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
     }
 }

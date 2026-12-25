@@ -1,75 +1,89 @@
 // default package
 
-import android.os.CountDownTimer;
-import android.view.View;
 import java.util.ArrayList;
-import java.util.Date;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xm9 extends CountDownTimer {
-    public final /* synthetic */ cn9 a;
+public abstract class xm9 extends tn9 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xm9(cn9 cn9Var) {
-        super(Long.MAX_VALUE, 1000L);
-        this.a = cn9Var;
-    }
-
-    @Override // android.os.CountDownTimer
-    public final void onTick(long j) {
-        cn9 cn9Var = this.a;
-        uo9 uo9Var = cn9Var.m1;
-        ArrayList arrayList = cn9Var.S1;
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
-            if (tL_myBoost.cooldown_until_date > 0) {
-                arrayList2.add(tL_myBoost);
-            }
-            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
-                tL_myBoost.cooldown_until_date = 0;
-            }
-        }
-        if (arrayList2.isEmpty()) {
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
             return;
         }
-        for (int i2 = 0; i2 < uo9Var.getChildCount(); i2++) {
-            View childAt = uo9Var.getChildAt(i2);
-            if (childAt instanceof rla) {
-                rla rlaVar = (rla) childAt;
-                if (arrayList2.contains(rlaVar.getBoost())) {
-                    p5b p5bVar = rlaVar.e;
-                    ai0 ai0Var = rlaVar.d;
-                    int i3 = rlaVar.N.cooldown_until_date;
-                    if (i3 > 0) {
-                        rlaVar.setSubtitle(xo6.a0(null, null, 2131753549, rla.f((i3 * 1000) - System.currentTimeMillis())));
-                        ai0Var.setAlpha(0.65f);
-                        p5bVar.setAlpha(0.65f);
-                        rlaVar.i(false, 0.3f);
-                    } else {
-                        rlaVar.setSubtitle(xo6.a0(null, null, 2131753616, xo6.D0().n0().format(new Date(rlaVar.N.expires * 1000))));
-                        if (ai0Var.getAlpha() < 1.0f) {
-                            ai0Var.animate().alpha(1.0f).start();
-                            p5bVar.animate().alpha(1.0f).start();
-                            rlaVar.i(true, 1.0f);
-                        } else {
-                            ai0Var.setAlpha(1.0f);
-                            p5bVar.setAlpha(1.0f);
-                            rlaVar.i(false, 1.0f);
-                        }
-                    }
-                }
-            }
+        ((ew1) this).J(false);
+    }
+
+    @Override // zn9
+    public void f() {
+        if (this.c) {
+            this.d = true;
+        } else {
+            super.f();
         }
     }
 
-    @Override // android.os.CountDownTimer
-    public final void onFinish() {
+    @Override // zn9
+    public void g(int i) {
+        if (this.c) {
+            return;
+        }
+        super.g(i);
+    }
+
+    @Override // zn9
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
+        }
+    }
+
+    @Override // zn9
+    public void m(int i, int i2) {
+        if (this.c) {
+            return;
+        }
+        super.m(i, i2);
+    }
+
+    @Override // zn9
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
+        }
+    }
+
+    @Override // zn9
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(Integer.valueOf(i2));
+        }
+    }
+
+    @Override // zn9
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+        } else {
+            arrayList.add(Integer.valueOf(i));
+            arrayList.add(1);
+        }
     }
 }

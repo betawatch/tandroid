@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class oee implements y68 {
-    public static final oee a = new oee();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        xyb.w(xyb.o(d1e.class, new wzd(1)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class oee extends c4 {
+    public static final Parcelable.Creator<oee> CREATOR = new yge((byte) 15);
+    public final long a;
+    public final vq5[] b;
+    public final int c;
+    public final boolean d;
+
+    public oee(long j, vq5[] vq5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = vq5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        nlf.o(parcel, 3, this.b, i);
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

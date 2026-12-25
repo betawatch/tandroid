@@ -1,34 +1,45 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vl8 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class vl8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jn8 b;
+    public final /* synthetic */ em8 b;
 
-    public /* synthetic */ vl8(jn8 jn8Var, byte b) {
+    public /* synthetic */ vl8(em8 em8Var, byte b) {
         this.a = b;
-        this.b = jn8Var;
+        this.b = em8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jn8 jn8Var = this.b;
+        em8 em8Var = this.b;
         switch (b) {
             case 0:
-                jn8Var.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jn8Var.invalidate();
+                jm8 jm8Var = em8Var.x;
+                fm8 fm8Var = jm8Var.u1;
+                if (fm8Var != null) {
+                    nvb nvbVar = ((evb) fm8Var).d;
+                    nvbVar.c1 = false;
+                    nvbVar.U();
+                }
+                jm8Var.W0(false);
+                jm8Var.L2 = true;
+                jm8Var.o0.E(true);
                 break;
             case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jn8Var.X2 = floatValue;
-                jn8Var.V2.setTransitionProgress(floatValue);
+                jm8 jm8Var2 = em8Var.x;
+                jm8Var2.x3 = true;
+                jm8Var2.setActive(false);
+                break;
+            case 2:
+                jm8 jm8Var3 = em8Var.x;
+                jm8Var3.x3 = true;
+                jm8Var3.setActive(false);
                 break;
             default:
-                jn8Var.x0(valueAnimator);
+                ((evb) em8Var.x.u1).g(false);
                 break;
         }
     }

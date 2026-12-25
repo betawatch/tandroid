@@ -1,46 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zm6 extends an6 implements kg6 {
-    public final ng6 e;
-    public final /* synthetic */ px7 f;
+public final /* synthetic */ class zm6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cn6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zm6(px7 px7Var, ng6 ng6Var, b78 b78Var) {
-        super(px7Var, b78Var);
-        this.f = px7Var;
-        this.e = ng6Var;
+    public /* synthetic */ zm6(cn6 cn6Var, byte b) {
+        this.a = b;
+        this.b = cn6Var;
     }
 
-    @Override // kg6
-    public final void b(ng6 ng6Var, dg6 dg6Var) {
-        ng6 ng6Var2 = this.e;
-        eg6 eg6Var = ng6Var2.m().b;
-        if (eg6Var == eg6.a) {
-            this.f.h(this.a);
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        cn6 cn6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.Updates) {
+                    cq7.w1(cn6Var.e).e4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 1:
+                cn.g3(new h56(cn6Var, tLObject, tL_error, (byte) 19));
+                break;
+            case 2:
+                int i = cn6Var.e;
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                        cn.g3(new an6(cn6Var, (byte) 7));
+                        break;
+                    }
+                } else {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    cq7.w1(i).p4(updates.users, false);
+                    cq7.w1(i).i4(updates.chats, false);
+                    cq7.w1(i).e4(updates, false);
+                    break;
+                }
+                break;
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    cq7.w1(cn6Var.e).e4((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
         }
-        eg6 eg6Var2 = null;
-        while (eg6Var2 != eg6Var) {
-            a(e());
-            eg6Var2 = eg6Var;
-            eg6Var = ng6Var2.m().b;
-        }
-    }
-
-    @Override // an6
-    public final void c() {
-        this.e.m().b(this);
-    }
-
-    @Override // an6
-    public final boolean d(ng6 ng6Var) {
-        return this.e == ng6Var;
-    }
-
-    @Override // an6
-    public final boolean e() {
-        return this.e.m().b.compareTo(eg6.d) >= 0;
     }
 }

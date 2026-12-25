@@ -1,32 +1,38 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kxa extends le0 {
-    public final /* synthetic */ byte M;
-    public final /* synthetic */ FrameLayout N;
+public final /* synthetic */ class kxa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a1b b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kxa(FrameLayout frameLayout, h8c h8cVar, byte b) {
-        super(h8cVar);
-        this.M = b;
-        this.N = frameLayout;
+    public /* synthetic */ kxa(a1b a1bVar, int i, byte b) {
+        this.a = b;
+        this.b = a1bVar;
+        this.c = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.M;
-        FrameLayout frameLayout = this.N;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        a1b a1bVar = this.b;
         switch (b) {
             case 0:
-                super.invalidateSelf();
-                ((mxa) frameLayout).a.invalidate();
+                a1bVar.a1(i, a1bVar.c1, a1bVar.k1);
+                break;
+            case 1:
+                a1bVar.t1(i, false);
+                break;
+            case 2:
+                a1bVar.u1(i);
+                break;
+            case 3:
+                a1bVar.b1(i, a1bVar.c1, a1bVar.k1);
                 break;
             default:
-                super.invalidateSelf();
-                ((uxa) frameLayout).a.invalidate();
+                a1bVar.u1(i);
                 break;
         }
     }

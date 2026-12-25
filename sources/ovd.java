@@ -1,32 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ovd extends c4 implements vv9 {
-    public static final Parcelable.Creator<ovd> CREATOR = new vtd((byte) 10);
-    public final ArrayList a;
-    public final String b;
-
-    public ovd(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
-    }
-
-    @Override // vv9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.n(parcel, 1, this.a);
-        umf.l(parcel, 2, this.b);
-        umf.s(parcel, r);
-    }
+public final class ovd extends pqd {
 }

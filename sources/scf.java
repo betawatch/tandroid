@@ -1,8 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class scf {
-    public static int a = 22336;
-    public static uf5 b;
+    public static evd a(Context context) {
+        rjf.h(context);
+        return new evd(context, new yvd());
+    }
 }

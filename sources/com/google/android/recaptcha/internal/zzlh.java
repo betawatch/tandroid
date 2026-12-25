@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-final class zzlh extends i0c implements q15 {
+final class zzlh extends bzb implements o15 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -10,22 +10,22 @@ final class zzlh extends i0c implements q15 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlh(zzly zzlyVar, zzxn zzxnVar, x13 x13Var) {
-        super(2, x13Var);
+    public zzlh(zzly zzlyVar, zzxn zzxnVar, v13 v13Var) {
+        super(2, v13Var);
         this.zzc = zzlyVar;
         this.zzd = zzxnVar;
     }
 
     @Override // ki0
-    public final x13 create(Object obj, x13 x13Var) {
-        zzlh zzlhVar = new zzlh(this.zzc, this.zzd, x13Var);
+    public final v13 create(Object obj, v13 v13Var) {
+        zzlh zzlhVar = new zzlh(this.zzc, this.zzd, v13Var);
         zzlhVar.zze = obj;
         return zzlhVar;
     }
 
-    @Override // q15
+    @Override // o15
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlh) create((zzhk) obj, (x13) obj2)).invokeSuspend(nuc.a);
+        return ((zzlh) create((zzhk) obj, (v13) obj2)).invokeSuspend(etc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
@@ -41,13 +41,13 @@ final class zzlh extends i0c implements q15 {
         zzhk zzhkVar2;
         zzcr zzD;
         int i = this.zzb;
-        t23 t23Var = t23.a;
+        r23 r23Var = r23.a;
         try {
         } catch (zzcg e) {
-            ((ou2) this.zzc.zzz()).P(e);
+            ((mu2) this.zzc.zzz()).P(e);
         }
         if (i == 0) {
-            jmf.b(obj);
+            blf.b(obj);
             zzhkVar = (zzhk) this.zze;
             zzib zzp = zzly.zzp(this.zzc);
             zzxn zzxnVar = this.zzd;
@@ -55,22 +55,22 @@ final class zzlh extends i0c implements q15 {
             this.zza = zzhkVar;
             this.zzb = 1;
             obj = zzp.zzc(zzxnVar, this);
-            if (obj != t23Var) {
+            if (obj != r23Var) {
                 zzhkVar2 = zzhkVar;
             }
-            return t23Var;
+            return r23Var;
         }
         if (i != 1) {
             zzhkVar = (zzhk) this.zze;
-            jmf.b(obj);
+            blf.b(obj);
             zzly zzlyVar = this.zzc;
             zzD = zzlyVar.zzD();
-            bje.b(zzD.zzb(), new zzlg(zzlyVar, zzhkVar, (String) obj, null));
-            return nuc.a;
+            the.b(zzD.zzb(), new zzlg(zzlyVar, zzhkVar, (String) obj, null));
+            return etc.a;
         }
         zzhk zzhkVar3 = (zzhk) this.zza;
         zzhk zzhkVar4 = (zzhk) this.zze;
-        jmf.b(obj);
+        blf.b(obj);
         zzhkVar2 = zzhkVar3;
         zzhkVar = zzhkVar4;
         this.zze = zzhkVar;

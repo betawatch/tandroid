@@ -1,6 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xof extends yrd {
+public final class xof {
+    public static v8g j;
+    public static final qxd k;
+    public final String a;
+    public final String b;
+    public final dof c;
+    public final f1b d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new qxd(objArr);
+    }
+
+    public xof(Context context, f1b f1bVar, dof dofVar, String str) {
+        this.a = context.getPackageName();
+        this.b = yr2.a(context);
+        this.d = f1bVar;
+        this.c = dofVar;
+        mqf.A4();
+        this.g = str;
+        bw6.b0();
+        this.e = bw6.g0(new au7(this, (byte) 5));
+        bw6.b0();
+        f1bVar.getClass();
+        this.f = bw6.g0(new mof(f1bVar, (byte) 0));
+        qxd qxdVar = k;
+        this.h = qxdVar.containsKey(str) ? pz3.d(context, (String) qxdVar.get(str), false) : -1;
+    }
 }

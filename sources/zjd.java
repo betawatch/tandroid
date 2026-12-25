@@ -1,111 +1,87 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class zjd {
-    public String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public int f;
-    public TLRPC.TL_wallPaper g;
-    public float h;
-    public final boolean i;
-    public final boolean j;
-    public TLRPC.WallPaper k;
-    public Bitmap l;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class zjd extends FrameLayout implements w6c {
+    public final ImageView a;
+    public final TextView b;
+    public final zz0 c;
+    public rn d;
+    public String e;
+    public boolean f;
+    public ShapeDrawable h;
 
-    public zjd(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i6 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i6;
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.f = i6 == 0 ? 45 : i5;
-        this.h = f;
-        this.i = z;
+    public zjd(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        addView(imageView, eff.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        f8c.X(textView, d7c.A6, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setMaxLines(1);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        addView(textView, eff.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
+        zz0 zz0Var = new zz0((byte) 12, context, this);
+        this.c = zz0Var;
+        f8c.X(zz0Var, d7c.s6, null);
+        zz0Var.setTextSize(1, 13.0f);
+        zz0Var.setMaxLines(1);
+        zz0Var.setEllipsize(truncateAt);
+        zz0Var.setPivotX(0.0f);
+        addView(zz0Var, eff.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(R.drawable.ic_ab_other);
+        f8c.s(imageView2, d7c.u6, null, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, eff.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    public final String a() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.valueOf(this.b));
-        sb.append(this.c);
-        sb.append(this.d);
-        sb.append(this.e);
-        sb.append(this.f);
-        sb.append(this.h);
-        String str = this.a;
-        if (str == null) {
-            str = "";
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawRect(cn.M(64.0f), getHeight() - 1, getWidth(), getHeight(), d7c.h0);
         }
-        sb.append(str);
-        return Utilities.a(sb.toString());
     }
 
-    public final String b() {
-        int i = this.c;
-        String lowerCase = i != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & j38.d4))).toLowerCase() : null;
-        int i2 = this.b;
-        String lowerCase2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & j38.d4))).toLowerCase();
-        int i3 = this.d;
-        String lowerCase3 = i3 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & j38.d4))).toLowerCase() : null;
-        int i4 = this.e;
-        String lowerCase4 = i4 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & j38.d4))).toLowerCase() : null;
-        if (lowerCase != null) {
-            if (lowerCase3 == null) {
-                String r = rl4.r(lowerCase2, "-", lowerCase);
-                if (this.g != null) {
-                    StringBuilder l = y50.l(r, "&rotation=");
-                    l.append(cn.u1(this.f, true));
-                    lowerCase2 = l.toString();
-                } else {
-                    StringBuilder l2 = y50.l(r, "?rotation=");
-                    l2.append(cn.u1(this.f, true));
-                    lowerCase2 = l2.toString();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.h;
+            if (shapeDrawable != null) {
+                d7c.B1(d7c.q1(0.1f, d7c.v0(null, d7c.A6, false)), shapeDrawable);
+                ImageView imageView = this.a;
+                if (imageView != null) {
+                    imageView.invalidate();
                 }
-            } else if (lowerCase4 != null) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(lowerCase2);
-                sb.append("~");
-                sb.append(lowerCase);
-                sb.append("~");
-                sb.append(lowerCase3);
-                lowerCase2 = y50.k(sb, "~", lowerCase4);
-            } else {
-                lowerCase2 = lowerCase2 + "~" + lowerCase + "~" + lowerCase3;
             }
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
-        TLRPC.TL_wallPaper tL_wallPaper = this.g;
-        int i5 = hwc.w0;
-        if (tL_wallPaper == null) {
-            return yz6.o(pq7.v1(i5).S2, "/bg/", lowerCase2, new StringBuilder("https://"));
-        }
-        String str = "https://" + pq7.v1(i5).S2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase2;
-        return this.i ? str.concat("&mode=motion") : str;
     }
 
-    public zjd(int i, int i2, int i3, int i4, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        this.c = i2 == 0 ? 0 : i2 | (-16777216);
-        this.d = i3 == 0 ? 0 : i3 | (-16777216);
-        this.e = i4 != 0 ? i4 | (-16777216) : 0;
-        this.h = 1.0f;
-        this.j = true;
-    }
-
-    public zjd(int i, int i2, int i3, String str) {
-        this.a = str;
-        this.b = i | (-16777216);
-        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
-        this.c = i4;
-        this.f = i4 == 0 ? 0 : i3;
-        this.h = 1.0f;
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

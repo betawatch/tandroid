@@ -1,39 +1,26 @@
 // default package
 
-import android.text.TextPaint;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class itc extends ltc {
-    public static boolean h = true;
-    public final int e;
-    public final c7c f;
+public final class itc extends ColorDrawable {
+    public final int a;
+    public final z6c b;
 
-    public itc(String str, int i, c7c c7cVar) {
-        super(str, (c7c) null);
-        this.e = i;
-        this.f = c7cVar;
+    public itc(int i, z6c z6cVar) {
+        super(d7c.u0(i, z6cVar));
+        this.a = i;
+        this.b = z6cVar;
     }
 
-    @Override // ltc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(l8c.v0(null, z ? l8c.Sc : l8c.Qc, false));
-            } else {
-                textPaint.setColor(l8c.v0(null, z ? l8c.Rc : l8c.Pc, false));
-            }
+    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int u0 = d7c.u0(this.a, this.b);
+        if (getColor() != u0) {
+            setColor(u0);
         }
-        c7c c7cVar = this.f;
-        if (c7cVar != null) {
-            c7cVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+        super.draw(canvas);
     }
 }

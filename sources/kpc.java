@@ -1,41 +1,30 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kpc extends ScrollView {
-    public Drawable a;
-    public io b;
-    public boolean c;
+public final class kpc implements i5b {
+    public int a;
+    public boolean b;
+    public final /* synthetic */ lpc c;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.b.f(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
-        if (f > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (f * 255.0f));
-            this.a.draw(canvas);
-        }
+    public kpc(lpc lpcVar) {
+        this.c = lpcVar;
     }
 
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
+    @Override // i5b
+    public final void Q(int i, boolean z) {
+        if (this.a == i && this.b == z) {
+            return;
+        }
+        this.a = i;
+        this.b = z;
+        if (i > cn.M(20.0f)) {
+            lpc lpcVar = this.c;
+            if (lpcVar.b0) {
+                return;
+            }
+            lpcVar.i0.s0 = false;
+            lpcVar.b0 = true;
         }
     }
 }

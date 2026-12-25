@@ -1,108 +1,122 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.AlphaAnimation;
-import android.view.animation.AnimationSet;
-import android.view.animation.TranslateAnimation;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class f87 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ HashMap a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ l87 c;
+public final class f87 extends zn9 {
+    public final ArrayList c = new ArrayList();
+    public final LayoutInflater d;
+    public final Drawable e;
+    public final Drawable f;
+    public final Drawable h;
+    public final Drawable n;
+    public final /* synthetic */ g87 r;
 
-    public f87(l87 l87Var, HashMap hashMap, HashMap hashMap2) {
-        this.c = l87Var;
-        this.a = hashMap;
-        this.b = hashMap2;
+    public f87(g87 g87Var) {
+        this.r = g87Var;
+        Context context = g87Var.n;
+        this.d = LayoutInflater.from(context);
+        this.e = vgf.d(context, R.attr.mediaRouteDefaultIconDrawable);
+        this.f = vgf.d(context, R.attr.mediaRouteTvIconDrawable);
+        this.h = vgf.d(context, R.attr.mediaRouteSpeakerIconDrawable);
+        this.n = vgf.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
+        D();
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        HashMap hashMap;
-        HashMap hashMap2;
-        cb8 cb8Var;
-        t97 t97Var;
-        l87 l87Var = this.c;
-        l87Var.Y.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-        HashSet hashSet = l87Var.b0;
-        if (hashSet == null || l87Var.c0 == null) {
+    public final void D() {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        g87 g87Var = this.r;
+        arrayList.add(new d87(g87Var.n.getString(R.string.mr_chooser_title)));
+        ArrayList arrayList2 = g87Var.s;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            arrayList.add(new d87((e97) obj));
+        }
+        f();
+    }
+
+    @Override // zn9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // zn9
+    public final int d(int i) {
+        return ((d87) this.c.get(i)).b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
+    
+        if (r1 != null) goto L25;
+     */
+    @Override // zn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(vo9 vo9Var, int i) {
+        Drawable createFromStream;
+        int d = d(i);
+        d87 d87Var = (d87) this.c.get(i);
+        byte b = 1;
+        if (d == 1) {
+            ((c87) vo9Var).v.setText(d87Var.a.toString());
             return;
         }
-        int size = hashSet.size() - l87Var.c0.size();
-        boolean z = true;
-        b87 b87Var = new b87(l87Var, 1 == true ? 1 : 0);
-        int firstVisiblePosition = l87Var.Y.getFirstVisiblePosition();
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            int childCount = l87Var.Y.getChildCount();
-            hashMap = this.a;
-            hashMap2 = this.b;
-            if (i >= childCount) {
-                break;
-            }
-            View childAt = l87Var.Y.getChildAt(i);
-            t97 t97Var2 = (t97) l87Var.Z.getItem(firstVisiblePosition + i);
-            Rect rect = (Rect) hashMap.get(t97Var2);
-            int top = childAt.getTop();
-            int i2 = rect != null ? rect.top : (l87Var.i0 * size) + top;
-            AnimationSet animationSet = new AnimationSet(z);
-            HashSet hashSet2 = l87Var.b0;
-            if (hashSet2 == null || !hashSet2.contains(t97Var2)) {
-                t97Var = t97Var2;
-            } else {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                t97Var = t97Var2;
-                alphaAnimation.setDuration(l87Var.C0);
-                animationSet.addAnimation(alphaAnimation);
-                i2 = top;
-            }
-            TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i2 - top, 0.0f);
-            translateAnimation.setDuration(l87Var.B0);
-            animationSet.addAnimation(translateAnimation);
-            z = true;
-            animationSet.setFillAfter(true);
-            animationSet.setFillEnabled(true);
-            animationSet.setInterpolator(l87Var.E0);
-            if (!z2) {
-                animationSet.setAnimationListener(b87Var);
-                z2 = true;
-            }
-            childAt.clearAnimation();
-            childAt.startAnimation(animationSet);
-            t97 t97Var3 = t97Var;
-            hashMap.remove(t97Var3);
-            hashMap2.remove(t97Var3);
-            i++;
+        if (d != 2) {
+            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
+            return;
         }
-        for (Map.Entry entry : hashMap2.entrySet()) {
-            t97 t97Var4 = (t97) entry.getKey();
-            BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
-            Rect rect2 = (Rect) hashMap.get(t97Var4);
-            if (l87Var.c0.contains(t97Var4)) {
-                cb8Var = new cb8(bitmapDrawable, rect2);
-                cb8Var.h = 0.0f;
-                cb8Var.e = l87Var.D0;
-                cb8Var.d = l87Var.E0;
-            } else {
-                int i3 = l87Var.i0 * size;
-                cb8 cb8Var2 = new cb8(bitmapDrawable, rect2);
-                cb8Var2.g = i3;
-                cb8Var2.e = l87Var.B0;
-                cb8Var2.d = l87Var.E0;
-                cb8Var2.l = new aj4(l87Var, t97Var4, false, (byte) 12);
-                l87Var.d0.add(t97Var4);
-                cb8Var = cb8Var2;
+        e87 e87Var = (e87) vo9Var;
+        e97 e97Var = (e97) d87Var.a;
+        View view = e87Var.v;
+        view.setVisibility(0);
+        e87Var.x.setVisibility(4);
+        view.setOnClickListener(new ui3(e87Var, e97Var, b));
+        e87Var.y.setText(e97Var.d);
+        ImageView imageView = e87Var.w;
+        f87 f87Var = e87Var.z;
+        Uri uri = e97Var.f;
+        if (uri != null) {
+            try {
+                createFromStream = Drawable.createFromStream(f87Var.r.n.getContentResolver().openInputStream(uri), null);
+            } catch (IOException e) {
+                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
             }
-            l87Var.Y.a.add(cb8Var);
         }
+        int i2 = e97Var.n;
+        createFromStream = i2 != 1 ? i2 != 2 ? e97Var.e() ? f87Var.n : f87Var.e : f87Var.h : f87Var.f;
+        imageView.setImageDrawable(createFromStream);
+    }
+
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        LayoutInflater layoutInflater = this.d;
+        if (i != 1) {
+            if (i == 2) {
+                return new e87(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
+            }
+            qac.e();
+            return null;
+        }
+        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
+        c87 c87Var = new c87(inflate);
+        c87Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
+        return c87Var;
     }
 }

@@ -1,76 +1,40 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-import android.widget.RelativeLayout;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xu4 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ fv4 e;
+public final class xu4 extends ArrayAdapter {
+    public final /* synthetic */ dv4 a;
 
-    public /* synthetic */ xu4(fv4 fv4Var, int i, int i2, float f, byte b) {
-        this.a = b;
-        this.e = fv4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xu4(dv4 dv4Var, Context context) {
+        super(context, 0);
+        this.a = dv4Var;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        float f2 = this.d;
-        fv4 fv4Var = this.e;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                int i3 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout = fv4Var.f;
-                fv4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
-                if (fv4Var.M) {
-                    fv4Var.f.setY(f2 - r4.getHeight());
-                    fv4Var.g();
-                    break;
-                }
-                break;
-            case 1:
-                RelativeLayout relativeLayout2 = fv4Var.f;
-                fv4.l(relativeLayout2, ((int) (f * (i2 - i))) + i, relativeLayout2.getLayoutParams().height);
-                fv4Var.f.setX(f2 - r5.getWidth());
-                fv4Var.g.setX(r5.getWidth() - i);
-                fv4Var.h.setX(r5.getWidth() - i2);
-                break;
-            case 2:
-                int i4 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout3 = fv4Var.f;
-                fv4.l(relativeLayout3, relativeLayout3.getLayoutParams().width, i4 + i);
-                if (fv4Var.M) {
-                    fv4Var.f.setY(f2 - (r4.getHeight() - i));
-                    fv4Var.g();
-                    break;
-                }
-                break;
-            default:
-                RelativeLayout relativeLayout4 = fv4Var.f;
-                fv4.l(relativeLayout4, ((int) (f * (i2 - i))) + i, relativeLayout4.getLayoutParams().height);
-                fv4Var.f.setX(f2 - r5.getWidth());
-                fv4Var.g.setX(r5.getWidth() - i2);
-                fv4Var.h.setX(r5.getWidth() - i);
-                break;
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        dv4 dv4Var = this.a;
+        cv4 cv4Var = dv4Var.q;
+        MenuItem menuItem = (MenuItem) getItem(i);
+        int width = dv4Var.I.getWidth();
+        if (view != null) {
+            int i2 = cv4Var.b;
+            fv4.e(view, menuItem, cv4Var.e.Q.j != null);
+        } else {
+            fv4 fv4Var = cv4Var.e.Q;
+            Context context = cv4Var.d;
+            ru4 ru4Var = fv4.p;
+            view = fv4Var.b(context, menuItem, true, false, false);
+            int i3 = cv4Var.c;
+            view.setPadding(i3, 0, i3, 0);
         }
-    }
-
-    public /* synthetic */ xu4(fv4 fv4Var, int i, int i2, float f, float f2, byte b) {
-        this.a = b;
-        this.e = fv4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f2;
+        view.setMinimumWidth(width);
+        return view;
     }
 }

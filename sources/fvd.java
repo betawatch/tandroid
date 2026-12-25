@@ -1,43 +1,62 @@
 // default package
 
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fvd extends rq9 {
-    public final Context a;
-    public final /* synthetic */ cc5 b;
+public final class fvd extends vb5 {
+    public final Bundle F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fvd(cc5 cc5Var, Context context) {
-        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
-        this.b = cc5Var;
-        this.a = context.getApplicationContext();
+    public fvd(yl4 yl4Var, bc5 bc5Var, cc5 cc5Var, Context context, Looper looper) {
+        super(v28.p3, yl4Var, bc5Var, cc5Var, context, looper);
+        this.F = new Bundle();
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    @Override // dj0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        int i2 = dc5.a;
-        cc5 cc5Var = this.b;
-        Context context = this.a;
-        int c = cc5Var.c(context, i2);
-        int i3 = xc5.e;
-        if (c == 1 || c == 2 || c == 3 || c == 9) {
-            Intent a = cc5Var.a(c, context, "n");
-            cc5Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
-        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        return queryLocalInterface instanceof zvd ? (zvd) queryLocalInterface : new zvd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override // dj0
+    public final ng4[] f() {
+        return p5e.b;
+    }
+
+    @Override // dj0
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override // dj0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // dj0
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override // dj0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // dj0
+    public final boolean x() {
+        return true;
     }
 }

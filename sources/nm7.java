@@ -1,79 +1,219 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getHistory;
+import org.telegram.tlgen.TLMethod_messages_getReplies;
+import org.telegram.tlgen.TLMethod_messages_getSavedHistory;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nm7 implements Runnable {
+public final /* synthetic */ class nm7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pq7 b;
-    public final /* synthetic */ SparseArray c;
+    public final /* synthetic */ cq7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int g;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ long i;
+    public final /* synthetic */ int j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ int l;
+    public final /* synthetic */ int m;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ long o;
+    public final /* synthetic */ int p;
+    public final /* synthetic */ boolean q;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ boolean t;
+    public final /* synthetic */ TLMethod u;
 
-    public /* synthetic */ nm7(pq7 pq7Var, SparseArray sparseArray, byte b) {
+    public /* synthetic */ nm7(cq7 cq7Var, long j, int i, int i2, int i3, long j2, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLMethod tLMethod, byte b) {
         this.a = b;
-        this.b = pq7Var;
-        this.c = sparseArray;
+        this.b = cq7Var;
+        this.h = j;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.i = j2;
+        this.f = i4;
+        this.g = i5;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
+        this.u = tLMethod;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        int i2;
         byte b = this.a;
-        SparseArray sparseArray = this.c;
-        pq7 pq7Var = this.b;
-        char c = 2;
+        TLMethod tLMethod = this.u;
+        int i3 = this.d;
         switch (b) {
             case 0:
-                int i = 0;
-                while (i < sparseArray.size()) {
-                    int keyAt = sparseArray.keyAt(i);
-                    long[] jArr = (long[]) sparseArray.valueAt(i);
-                    pq7Var.getSendMessagesHelper().c0((int) jArr[1]);
-                    j38 notificationCenter = pq7Var.getNotificationCenter();
-                    Integer valueOf = Integer.valueOf((int) jArr[1]);
-                    Integer valueOf2 = Integer.valueOf(keyAt);
-                    Long valueOf3 = Long.valueOf(jArr[0]);
-                    Boolean bool = Boolean.FALSE;
-                    char c2 = c;
-                    Object[] objArr = new Object[7];
-                    objArr[0] = valueOf;
-                    objArr[1] = valueOf2;
-                    objArr[c2] = null;
-                    objArr[3] = valueOf3;
-                    objArr[4] = 0L;
-                    objArr[5] = -1;
-                    objArr[6] = bool;
-                    notificationCenter.k(21, objArr);
-                    j38 notificationCenter2 = pq7Var.getNotificationCenter();
-                    Integer valueOf4 = Integer.valueOf((int) jArr[1]);
-                    Integer valueOf5 = Integer.valueOf(keyAt);
-                    Long valueOf6 = Long.valueOf(jArr[0]);
-                    Object[] objArr2 = new Object[7];
-                    objArr2[0] = valueOf4;
-                    objArr2[1] = valueOf5;
-                    objArr2[c2] = null;
-                    objArr2[3] = valueOf6;
-                    objArr2[4] = 0L;
-                    objArr2[5] = -1;
-                    objArr2[6] = bool;
-                    notificationCenter2.k(22, objArr2);
-                    i++;
-                    c = c2;
+                TLMethod_messages_getSavedHistory tLMethod_messages_getSavedHistory = (TLMethod_messages_getSavedHistory) tLMethod;
+                cq7 cq7Var = this.b;
+                int i4 = this.f;
+                if (tLObject != null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                    long j = this.h;
+                    cq7Var.v4(arrayList, j);
+                    int size = messages_messages.messages.size();
+                    int i5 = this.c;
+                    if (size > i5) {
+                        messages_messages.messages.remove(0);
+                    }
+                    int i6 = this.e;
+                    if (i6 != 0 && !messages_messages.messages.isEmpty()) {
+                        i3 = ((TLRPC.Message) y50.g(1, messages_messages.messages)).id;
+                        int size2 = messages_messages.messages.size() - 1;
+                        while (true) {
+                            if (size2 >= 0) {
+                                TLRPC.Message message = messages_messages.messages.get(size2);
+                                if (message.date > i6) {
+                                    i3 = message.id;
+                                } else {
+                                    size2--;
+                                }
+                            }
+                        }
+                    }
+                    cq7Var.a4(messages_messages, messages_messages.messages.size(), j, this.i, i5, i3, i6, false, i4, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                    break;
+                } else {
+                    cn.g3(new bh6(cq7Var, i4, tLMethod_messages_getSavedHistory, tL_error, (byte) 8));
+                    break;
+                }
+            case 1:
+                TLMethod_messages_getReplies tLMethod_messages_getReplies = (TLMethod_messages_getReplies) tLMethod;
+                cq7 cq7Var2 = this.b;
+                int i7 = this.j;
+                if (tLObject == null) {
+                    cn.g3(new bh6(cq7Var2, i7, tLMethod_messages_getReplies, tL_error, (byte) 7));
+                    break;
+                } else {
+                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
+                    int size3 = messages_messages2.messages.size();
+                    int i8 = this.c;
+                    if (size3 > i8) {
+                        messages_messages2.messages.remove(0);
+                    }
+                    boolean isEmpty = messages_messages2.messages.isEmpty();
+                    int i9 = this.e;
+                    int i10 = this.g;
+                    if (!isEmpty) {
+                        if (i9 == 0) {
+                            int i11 = this.f;
+                            if (i11 != 0 && i10 == 2 && i3 > 0) {
+                                for (int size4 = messages_messages2.messages.size() - 1; size4 >= 0; size4--) {
+                                    TLRPC.Message message2 = messages_messages2.messages.get(size4);
+                                    int i12 = message2.id;
+                                    if (i12 > i11 && !message2.out) {
+                                        i2 = i3;
+                                        i = i12;
+                                        cq7Var2.a4(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                                        break;
+                                    }
+                                }
+                            }
+                        } else {
+                            int i13 = ((TLRPC.Message) y50.g(1, messages_messages2.messages)).id;
+                            int size5 = messages_messages2.messages.size() - 1;
+                            while (true) {
+                                if (size5 >= 0) {
+                                    TLRPC.Message message3 = messages_messages2.messages.get(size5);
+                                    if (message3.date > i9) {
+                                        i3 = message3.id;
+                                    } else {
+                                        size5--;
+                                    }
+                                } else {
+                                    i3 = i13;
+                                }
+                            }
+                        }
+                    }
+                    i = 0;
+                    i2 = i3;
+                    cq7Var2.a4(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                 }
                 break;
             default:
-                for (int i2 = 0; i2 < sparseArray.size(); i2++) {
-                    int keyAt2 = sparseArray.keyAt(i2);
-                    long[] jArr2 = (long[]) sparseArray.valueAt(i2);
-                    pq7Var.getSendMessagesHelper().c0((int) jArr2[1]);
-                    j38 notificationCenter3 = pq7Var.getNotificationCenter();
-                    Integer valueOf7 = Integer.valueOf((int) jArr2[1]);
-                    Integer valueOf8 = Integer.valueOf(keyAt2);
-                    Long valueOf9 = Long.valueOf(jArr2[0]);
-                    Boolean bool2 = Boolean.FALSE;
-                    notificationCenter3.k(21, valueOf7, valueOf8, null, valueOf9, 0L, -1, bool2);
-                    pq7Var.getNotificationCenter().k(22, Integer.valueOf((int) jArr2[1]), Integer.valueOf(keyAt2), null, Long.valueOf(jArr2[0]), 0L, -1, bool2);
+                TLMethod_messages_getHistory tLMethod_messages_getHistory = (TLMethod_messages_getHistory) tLMethod;
+                cq7 cq7Var3 = this.b;
+                int i14 = this.f;
+                if (tLObject != null) {
+                    TLRPC.messages_Messages messages_messages3 = (TLRPC.messages_Messages) tLObject;
+                    ArrayList<TLRPC.Message> arrayList2 = messages_messages3.messages;
+                    long j2 = this.h;
+                    cq7Var3.v4(arrayList2, j2);
+                    int size6 = messages_messages3.messages.size();
+                    int i15 = this.c;
+                    if (size6 > i15) {
+                        messages_messages3.messages.remove(0);
+                    }
+                    int i16 = this.e;
+                    if (i16 != 0 && !messages_messages3.messages.isEmpty()) {
+                        i3 = ((TLRPC.Message) y50.g(1, messages_messages3.messages)).id;
+                        int size7 = messages_messages3.messages.size() - 1;
+                        while (true) {
+                            if (size7 >= 0) {
+                                TLRPC.Message message4 = messages_messages3.messages.get(size7);
+                                if (message4.date > i16) {
+                                    i3 = message4.id;
+                                } else {
+                                    size7--;
+                                }
+                            }
+                        }
+                    }
+                    cq7Var3.a4(messages_messages3, messages_messages3.messages.size(), j2, this.i, i15, i3, i16, false, i14, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                    break;
+                } else {
+                    cn.g3(new bh6(cq7Var3, i14, tLMethod_messages_getHistory, tL_error, (byte) 6));
+                    break;
                 }
-                break;
         }
+    }
+
+    public /* synthetic */ nm7(cq7 cq7Var, int i, int i2, int i3, int i4, int i5, long j, long j2, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLMethod_messages_getReplies tLMethod_messages_getReplies) {
+        this.a = (byte) 1;
+        this.b = cq7Var;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = j;
+        this.i = j2;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
+        this.u = tLMethod_messages_getReplies;
     }
 }

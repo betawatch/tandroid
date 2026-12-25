@@ -1,85 +1,159 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class ctb extends to9 {
-    public final /* synthetic */ dtb c;
+public final class ctb extends trb {
+    public final pl9 M;
+    public final btb N;
+    public final kk9 O;
+    public final ImageReceiver P;
+    public final io Q;
+    public final jp R;
+    public boolean S;
 
-    public ctb(dtb dtbVar) {
-        this.c = dtbVar;
-    }
-
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        return vp9Var.f == 2;
-    }
-
-    @Override // zo9
-    public final int b() {
-        return this.c.l1.size() + 2;
-    }
-
-    @Override // zo9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    public ctb(Context context, vrb vrbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction, w24 w24Var) {
+        super(context, vrbVar, tL_mediaAreaSuggestedReaction);
+        TLRPC.TL_availableReaction tL_availableReaction;
+        ArrayList arrayList;
+        btb btbVar = new btb(this);
+        this.N = btbVar;
+        kk9 kk9Var = new kk9(this);
+        this.O = kk9Var;
+        this.P = new ImageReceiver(this);
+        this.Q = new io(this);
+        this.R = new jp(false, false, false);
+        pl9 d = pl9.d(tL_mediaAreaSuggestedReaction.reaction);
+        this.M = d;
+        if (tL_mediaAreaSuggestedReaction.flipped) {
+            btbVar.b(true, false);
         }
-        return i == 1 ? 1 : 2;
+        btbVar.c(getScaleX());
+        kk9Var.e(d);
+        w24Var.getClass();
+        String str = d.f;
+        str = str == null ? qh7.V(rn.e(w24Var.b, d.g)) : str;
+        if (str != null && (arrayList = (ArrayList) w24Var.e.get(str)) != null && !arrayList.isEmpty()) {
+            int min = Math.min(1, arrayList.size());
+            for (int i = 0; i < min; i++) {
+                w24Var.m((TLRPC.Document) arrayList.get(i));
+            }
+        }
+        if (this.M.f != null && (tL_availableReaction = (TLRPC.TL_availableReaction) i57.e0(yuc.w0).r.get(this.M.f)) != null) {
+            this.P.c0(tz5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", null, "webp", tL_availableReaction, 1);
+        }
+        jp jpVar = this.R;
+        jpVar.b = 17;
+        jpVar.x(cn.r1("fonts/rcondensedbold.ttf"));
+        this.R.w(cn.M(18.0f));
+        this.R.N = cn.q.x;
+        if (tL_mediaAreaSuggestedReaction.dark) {
+            this.N.a();
+            this.R.u(-1);
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
-    @Override // zo9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(vp9 vp9Var, int i) {
-        boolean z;
-        dtb dtbVar = this.c;
-        int i2 = dtbVar.k1;
-        if (vp9Var.f == 2) {
-            vtb vtbVar = (vtb) vp9Var.a;
-            vtbVar.d(true, true);
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) dtbVar.l1.get(i - 2);
-            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
-            if (z2) {
-                vtbVar.setUser(hwc.h(i2).f());
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-                vtbVar.setUser(pq7.v1(i2).a2(Long.valueOf(inputPeer.user_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                vtbVar.a(0, pq7.v1(i2).N0(Long.valueOf(inputPeer.chat_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                vtbVar.a(0, pq7.v1(i2).N0(Long.valueOf(inputPeer.channel_id)));
-            }
-            vtbVar.f.setVisibility(8);
-            vtbVar.h.setVisibility(0);
-            TLRPC.InputPeer inputPeer2 = dtbVar.m1;
-            if (inputPeer2 != null || i != 2) {
-                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? hwc.h(dtbVar.k1).e() : km3.m(inputPeer2)) != (z2 ? hwc.h(dtbVar.k1).e() : km3.m(inputPeer))) {
-                    z = false;
-                    vtbVar.c(z, false);
-                    vtbVar.setDivider(i != b() - 1);
+    @Override // trb
+    public final void a(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        btb btbVar = this.N;
+        btbVar.setBounds(0, 0, measuredWidth, measuredHeight);
+        btbVar.draw(canvas);
+        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
+        float centerX = btbVar.getBounds().centerX() - measuredWidth2;
+        float centerY = btbVar.getBounds().centerY() - measuredWidth2;
+        float centerX2 = btbVar.getBounds().centerX() + measuredWidth2;
+        float centerY2 = btbVar.getBounds().centerY() + measuredWidth2;
+        float height = (btbVar.getBounds().height() * 0.427f) + btbVar.getBounds().top;
+        float f = height - measuredWidth2;
+        float f2 = height + measuredWidth2;
+        float f3 = this.Q.f(false, this.S ? 1.0f : 0.0f);
+        Rect rect = cn.Q;
+        rect.set((int) centerX, (int) cn.V1(centerY, f, f3), (int) centerX2, (int) cn.V1(centerY2, f2, f3));
+        int i = btbVar.a == 1 ? -1 : -16777216;
+        kk9 kk9Var = this.O;
+        kk9Var.d(i);
+        kk9Var.c(rect);
+        kk9Var.a(canvas);
+        float height2 = (btbVar.getBounds().height() * 0.839f) + btbVar.getBounds().top;
+        jp jpVar = this.R;
+        jpVar.setBounds(btbVar.getBounds().left, (int) (height2 - cn.M(10.0f)), btbVar.getBounds().right, (int) (cn.M(10.0f) + height2));
+        canvas.save();
+        canvas.scale(f3, f3, btbVar.getBounds().centerX(), height2);
+        jpVar.draw(canvas);
+        canvas.restore();
+    }
+
+    public final void c(TL_stories.StoryViews storyViews, boolean z) {
+        io ioVar = this.Q;
+        if (storyViews != null) {
+            for (int i = 0; i < storyViews.reactions.size(); i++) {
+                if (sl9.c(storyViews.reactions.get(i).reaction, this.M)) {
+                    boolean z2 = z && this.S;
+                    this.S = storyViews.reactions.get(i).count > 0;
+                    this.R.t(cn.p0(storyViews.reactions.get(i).count, 0), z2, true);
+                    if (z) {
+                        return;
+                    }
+                    ioVar.f(true, this.S ? 1.0f : 0.0f);
+                    return;
                 }
             }
-            z = true;
-            vtbVar.c(z, false);
-            vtbVar.setDivider(i != b() - 1);
+        }
+        this.S = false;
+        invalidate();
+        if (z) {
+            return;
+        }
+        ioVar.f(true, this.S ? 1.0f : 0.0f);
+    }
+
+    public rn getAnimatedEmojiDrawable() {
+        return this.O.b;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
         }
     }
 
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View view;
-        dtb dtbVar = this.c;
-        if (i == 0 || i == 1) {
-            view = new View(dtbVar.getContext());
-            view.setLayoutParams(new hp9(-1, i == 0 ? (cn.q.y + cn.m) - cn.M(306.0f) : cn.M(54.0f)));
-        } else {
-            view = new vtb(dtbVar.getContext(), dtbVar.K0);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O.b(true);
+        this.P.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.O.b(false);
+        this.P.J();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.R.w(Math.min(cn.M(18.0f), getMeasuredHeight() * 0.156f));
+    }
+
+    @Override // android.view.View
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            this.N.c(f);
+            super.setScaleX(f);
         }
-        return new eo9(view);
     }
 }

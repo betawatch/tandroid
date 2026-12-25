@@ -1,44 +1,29 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class nqc {
-    public final nd0 a;
-    public final String b;
-    public final ra4 c;
-    public final xnc d;
-    public final oqc e;
+    public final String a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-    public nqc(nd0 nd0Var, String str, ra4 ra4Var, xnc xncVar, oqc oqcVar) {
-        this.a = nd0Var;
-        this.b = str;
-        this.c = ra4Var;
-        this.d = xncVar;
-        this.e = oqcVar;
-    }
-
-    public final void a(jc0 jc0Var, pqc pqcVar) {
-        xnc xncVar = this.d;
-        if (xncVar == null) {
-            uod.j("Null transformer");
-            return;
-        }
-        oqc oqcVar = this.e;
-        ni3 ni3Var = oqcVar.c;
-        nd0 b = this.a.b(jc0Var.c);
-        kc0 kc0Var = new kc0();
-        kc0Var.h = new HashMap();
-        kc0Var.f = Long.valueOf(oqcVar.a.u());
-        kc0Var.g = Long.valueOf(oqcVar.b.u());
-        kc0Var.a = this.b;
-        kc0Var.e = new ka4(this.c, (byte[]) xncVar.apply(jc0Var.b));
-        kc0Var.c = jc0Var.a;
-        dd0 dd0Var = jc0Var.d;
-        if (dd0Var != null) {
-            kc0Var.d = dd0Var.a;
-        }
-        ni3Var.b.execute(new dr1(ni3Var, b, pqcVar, kc0Var.b(), (byte) 12));
+    public nqc(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

@@ -1,34 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yya implements we, ct7 {
-    public final /* synthetic */ a2b a;
-    public final /* synthetic */ TL_stories.StoryItem b;
+public final class yya extends ScrollSlidingTextTabStrip {
+    public final /* synthetic */ a1b u0;
 
-    public /* synthetic */ yya(a2b a2bVar, TL_stories.StoryItem storyItem) {
-        this.a = a2bVar;
-        this.b = storyItem;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yya(a1b a1bVar, Context context, z6c z6cVar) {
+        super(context, z6cVar);
+        this.u0 = a1bVar;
     }
 
-    @Override // ct7
-    public final void a(String str) {
-        this.a.E0(this.b, str);
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        a2b a2bVar = this.a;
-        e eVar = a2bVar.k1;
-        eVar.getMessagesController().R1().r(arrayList, a2bVar.c1);
-        d61.b0(eVar).Q(R.raw.ic_delete, 36, xo6.G(1, "StoriesDeleted", new Object[0])).j();
-        a2bVar.E(false);
+    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
+    public final int f(int i) {
+        return this.u0.i1(i);
     }
 }

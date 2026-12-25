@@ -1,18 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ih4 {
-    public final ArrayList a;
-    public final HashSet b;
-    public final d08 c;
+public final /* synthetic */ class ih4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vh4 b;
 
-    public ih4(ArrayList arrayList, HashSet hashSet, d08 d08Var) {
-        this.a = new ArrayList(arrayList);
-        this.b = new HashSet(hashSet);
-        this.c = d08Var;
+    public /* synthetic */ ih4(vh4 vh4Var, byte b) {
+        this.a = b;
+        this.b = vh4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vh4 vh4Var = this.b;
+        switch (b) {
+            case 0:
+                vh4Var.C();
+                break;
+            default:
+                vh4Var.requestLayout();
+                break;
+        }
     }
 }

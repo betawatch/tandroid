@@ -2,68 +2,68 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class pf0 implements tf4 {
+public final class pf0 implements rf4 {
     public final /* synthetic */ byte a;
-    public final ye8 b;
-    public final x5b c;
+    public final yd8 b;
+    public final y4b c;
 
     public pf0(byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new ye8(4);
-                this.c = new x5b(-1, -1, "image/webp");
+                this.b = new yd8(4);
+                this.c = new y4b(-1, -1, "image/webp");
                 break;
             default:
-                this.b = new ye8(4);
-                this.c = new x5b(-1, -1, "image/avif");
+                this.b = new yd8(4);
+                this.c = new y4b(-1, -1, "image/avif");
                 break;
         }
     }
 
-    @Override // tf4
-    public final tf4 a() {
+    @Override // rf4
+    public final rf4 a() {
         byte b = this.a;
         return this;
     }
 
-    @Override // tf4
-    public final int b(uf4 uf4Var, w41 w41Var) {
+    @Override // rf4
+    public final int b(sf4 sf4Var, u41 u41Var) {
         byte b = this.a;
-        x5b x5bVar = this.c;
+        y4b y4bVar = this.c;
         switch (b) {
         }
-        return x5bVar.b(uf4Var, w41Var);
+        return y4bVar.b(sf4Var, u41Var);
     }
 
-    @Override // tf4
-    public final boolean c(uf4 uf4Var) {
+    @Override // rf4
+    public final boolean c(sf4 sf4Var) {
         byte b = this.a;
-        ye8 ye8Var = this.b;
+        yd8 yd8Var = this.b;
         switch (b) {
             case 0:
-                xg3 xg3Var = (xg3) uf4Var;
-                xg3Var.a(4, false);
-                ye8Var.K(4);
-                xg3Var.h(ye8Var.a, 0, 4, false);
-                if (ye8Var.C() == 1718909296) {
-                    ye8Var.K(4);
-                    xg3Var.h(ye8Var.a, 0, 4, false);
-                    if (ye8Var.C() == 1635150182) {
+                vg3 vg3Var = (vg3) sf4Var;
+                vg3Var.a(4, false);
+                yd8Var.K(4);
+                vg3Var.h(yd8Var.a, 0, 4, false);
+                if (yd8Var.C() == 1718909296) {
+                    yd8Var.K(4);
+                    vg3Var.h(yd8Var.a, 0, 4, false);
+                    if (yd8Var.C() == 1635150182) {
                     }
                 }
                 break;
             default:
-                ye8Var.K(4);
-                xg3 xg3Var2 = (xg3) uf4Var;
-                xg3Var2.h(ye8Var.a, 0, 4, false);
-                if (ye8Var.C() == 1380533830) {
-                    xg3Var2.a(4, false);
-                    ye8Var.K(4);
-                    xg3Var2.h(ye8Var.a, 0, 4, false);
-                    if (ye8Var.C() == 1464156752) {
+                yd8Var.K(4);
+                vg3 vg3Var2 = (vg3) sf4Var;
+                vg3Var2.h(yd8Var.a, 0, 4, false);
+                if (yd8Var.C() == 1380533830) {
+                    vg3Var2.a(4, false);
+                    yd8Var.K(4);
+                    vg3Var2.h(yd8Var.a, 0, 4, false);
+                    if (yd8Var.C() == 1464156752) {
                     }
                 }
                 break;
@@ -71,42 +71,42 @@ public final class pf0 implements tf4 {
         return false;
     }
 
-    @Override // tf4
+    @Override // rf4
     public final void d(long j, long j2) {
         byte b = this.a;
-        x5b x5bVar = this.c;
+        y4b y4bVar = this.c;
         switch (b) {
             case 0:
-                x5bVar.d(j, j2);
+                y4bVar.d(j, j2);
                 break;
             default:
-                x5bVar.d(j, j2);
+                y4bVar.d(j, j2);
                 break;
         }
     }
 
-    @Override // tf4
+    @Override // rf4
     public final List e() {
         byte b = this.a;
-        bw4 bw4Var = b16.b;
-        return zq9.e;
+        zv4 zv4Var = x06.b;
+        return zp9.e;
     }
 
-    @Override // tf4
-    public final void f(vf4 vf4Var) {
+    @Override // rf4
+    public final void f(tf4 tf4Var) {
         byte b = this.a;
-        x5b x5bVar = this.c;
+        y4b y4bVar = this.c;
         switch (b) {
             case 0:
-                x5bVar.f(vf4Var);
+                y4bVar.f(tf4Var);
                 break;
             default:
-                x5bVar.f(vf4Var);
+                y4bVar.f(tf4Var);
                 break;
         }
     }
 
-    @Override // tf4
+    @Override // rf4
     public final void release() {
         byte b = this.a;
     }

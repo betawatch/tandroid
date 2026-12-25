@@ -1,158 +1,89 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class hm8 implements u42 {
-    public final /* synthetic */ jn8 a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class hm8 {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public final ColorDrawable f;
+    public final fr g = new fr((byte) 1);
+    public final RectF h = new RectF();
+    public final RectF i = new RectF();
+    public final RectF j = new RectF();
+    public final RectF k = new RectF();
+    public final Paint l = new Paint();
+    public final Drawable m;
+    public final Drawable n;
+    public final Drawable o;
+    public final Drawable p;
+    public final Drawable q;
+    public final Drawable r;
+    public final Drawable s;
+    public final vi9 t;
+    public final vi9 u;
 
-    public hm8(jn8 jn8Var) {
-        this.a = jn8Var;
+    public hm8(Context context) {
+        this.m = context.getDrawable(R.drawable.media_share);
+        this.o = context.getDrawable(R.drawable.media_like);
+        this.n = context.getDrawable(R.drawable.media_repost);
+        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
+        this.p = drawable;
+        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
+        this.q = context.getDrawable(R.drawable.media_more);
+        this.r = context.getDrawable(R.drawable.menu_stream_pip);
+        this.s = context.getDrawable(R.drawable.msg_delete);
+        this.u = new vi9(R.raw.media_mute_unmute, cn.M(28.0f), cn.M(28.0f), true, null);
+        vi9 vi9Var = new vi9(R.raw.media_mute_unmute, cn.M(28.0f), cn.M(28.0f), true, null);
+        this.t = vi9Var;
+        vi9Var.J(20, false, true);
+        vi9Var.stop();
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(1442840575);
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        paint2.setColor(-1);
+        int p = mr2.p(-16777216, v28.m1);
+        this.d = context.getDrawable(R.drawable.shadow_story_top);
+        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
+        Paint paint3 = new Paint();
+        this.c = paint3;
+        paint3.setColor(p);
+        this.f = new ColorDrawable(mr2.f(0.1f, -16777216, -1));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v5, types: [java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v2, types: [int] */
-    /* JADX WARN: Type inference failed for: r6v3 */
-    @Override // u42
-    public final void J0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        TL_stories.StoryItem storyItem;
-        k5 accountInstance;
-        boolean z5;
-        String str;
-        jn8 jn8Var = this.a;
-        if (!jn8Var.n0.q0 || (storyItem = jn8Var.s1.a) == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+    public final void a(boolean z, boolean z2) {
+        vi9 vi9Var = this.u;
+        if (!z2) {
+            vi9Var.J(z ? 20 : 0, false, false);
+            vi9Var.L(z ? 20 : 0);
             return;
         }
-        if (i != 8 && i != 7 && (i != 4 || jn8Var.m2.s1.getSelectedPhotos().isEmpty())) {
-            f71 f71Var = jn8Var.m2;
-            if (f71Var != null) {
-                f71Var.X(i);
-                return;
+        if (z) {
+            if (vi9Var.e0 > 20) {
+                vi9Var.J(0, false, false);
             }
+            vi9Var.L(20);
+            vi9Var.start();
             return;
         }
-        boolean z6 = true;
-        if (i != 8) {
-            jn8Var.m2.V(true);
-        }
-        HashMap<Object, Object> selectedPhotos = jn8Var.m2.s1.getSelectedPhotos();
-        ArrayList<Object> selectedPhotosOrder = jn8Var.m2.s1.getSelectedPhotosOrder();
-        if (selectedPhotos.isEmpty()) {
+        int i = vi9Var.e0;
+        if (i == 0 || i >= 43) {
             return;
         }
-        ?? r6 = 0;
-        int i4 = 0;
-        while (i4 < Math.ceil(selectedPhotos.size() / 10.0f)) {
-            int i5 = i4 * 10;
-            int min = Math.min(10, selectedPhotos.size() - i5);
-            ?? arrayList = new ArrayList();
-            for (int i6 = r6; i6 < min; i6++) {
-                int i7 = i5 + i6;
-                if (i7 < selectedPhotosOrder.size()) {
-                    a27 a27Var = (a27) selectedPhotos.get(selectedPhotosOrder.get(i7));
-                    dqa dqaVar = new dqa();
-                    boolean z7 = a27Var.b;
-                    if (z7 || (str = a27Var.h) == null) {
-                        String str2 = a27Var.I;
-                        if (str2 != null) {
-                            dqaVar.c = str2;
-                        }
-                    } else {
-                        dqaVar.c = str;
-                    }
-                    dqaVar.e = a27Var.c;
-                    dqaVar.f = a27Var.g;
-                    dqaVar.o = z7;
-                    CharSequence charSequence = a27Var.a;
-                    dqaVar.d = charSequence != null ? charSequence.toString() : null;
-                    dqaVar.i = a27Var.n;
-                    dqaVar.j = a27Var.r;
-                    dqaVar.h = a27Var.x;
-                    dqaVar.k = a27Var.s;
-                    dqaVar.r = a27Var.L;
-                    dqaVar.t = eqa.h(a27Var.a);
-                    dqaVar.u = a27Var.M;
-                    arrayList.add(dqaVar);
-                    a27Var.e();
-                }
-            }
-            boolean z8 = i4 == 0 ? ((dqa) arrayList.get(r6)).t : r6;
-            HashMap<Object, Object> hashMap = selectedPhotos;
-            accountInstance = jn8Var.getAccountInstance();
-            ArrayList<Object> arrayList2 = selectedPhotosOrder;
-            boolean z9 = r6;
-            long j3 = jn8Var.f1;
-            if (i == 4 || z4) {
-                z5 = z9;
-                z9 = true;
-            } else {
-                z5 = z9;
-            }
-            eqa.W(accountInstance, arrayList, j3, null, null, storyItem, null, z9, z, null, null, z2, i2, i3, z8, null, null, 0L, false, 0L, jn8Var.F1.getSendMonoForumPeerId(), jn8Var.F1.getSendMessageSuggestionParams(), null, false);
-            i4++;
-            z6 = true;
-            selectedPhotos = hashMap;
-            selectedPhotosOrder = arrayList2;
-            r6 = z5;
-        }
-        boolean z10 = z6;
-        boolean z11 = r6;
-        jn8Var.F1.setFieldText("");
-        jn8Var.U(j2 <= 0 ? z10 : z11);
-    }
-
-    @Override // u42
-    public final boolean K() {
-        return this.a.A0();
-    }
-
-    @Override // u42
-    public final boolean N0() {
-        return false;
-    }
-
-    @Override // u42
-    public final void k0() {
-        this.a.F1.W();
-    }
-
-    @Override // u42
-    public final void u(o1 o1Var) {
-        j38.f(this.a.g2).d(o1Var);
-    }
-
-    @Override // u42
-    public final void z0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        jn8 jn8Var = this.a;
-        TL_stories.StoryItem storyItem = jn8Var.s1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
-        }
-        accountInstance = jn8Var.getAccountInstance();
-        Editable editable2 = editable != null ? editable : null;
-        long j3 = jn8Var.f1;
-        pv3 pv3Var = eqa.M;
-        new Thread(new boa(null, arrayList, j3, accountInstance, editable2, false, null, null, null, null, z, i, i2, storyItem, null, j, z2, j2, null)).start();
-        jn8Var.U(j2 <= 0);
-    }
-
-    @Override // u42
-    public final void h0() {
-    }
-
-    @Override // u42
-    public final void B0(TLRPC.User user) {
-    }
-
-    @Override // u42
-    public final void y0(Object obj) {
+        vi9Var.L(43);
+        vi9Var.start();
     }
 }

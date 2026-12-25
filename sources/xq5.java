@@ -1,37 +1,41 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class xq5 {
-    private static volatile Choreographer choreographer;
-
-    static {
-        Object tv9Var;
-        try {
-            tv9Var = new wq5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            tv9Var = new tv9(th);
-        }
-        if (tv9Var instanceof tv9) {
-            tv9Var = null;
-        }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class xq5 implements qza {
+    @Override // qza
+    public final un9 d() {
+        return null;
     }
 
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT < 28) {
-            try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
-                return new Handler(looper);
-            }
-        }
-        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-        invoke.getClass();
-        return (Handler) invoke;
+    @Override // qza
+    public final TLRPC.Chat e() {
+        return null;
+    }
+
+    @Override // qza
+    public final boolean e0() {
+        return false;
+    }
+
+    @Override // qza
+    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // qza
+    public final boolean x() {
+        return true;
+    }
+
+    @Override // qza
+    public final void N() {
+    }
+
+    @Override // qza
+    public final void c0() {
     }
 }

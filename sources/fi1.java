@@ -1,94 +1,70 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import j$.util.function.Function$-CC;
+import java.util.List;
+import java.util.function.Function;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fi1 implements RequestDelegate {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fi1 implements Function {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ aj1 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ fi1(aj1 aj1Var, byte b) {
+    public /* synthetic */ fi1(Object obj, byte b) {
         this.a = b;
-        this.b = aj1Var;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final /* synthetic */ Function andThen(Function function) {
         byte b = this.a;
-        final byte b2 = 0;
-        final aj1 aj1Var = this.b;
+        return Function$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    final byte b3 = 1;
-                    cn.g3(new Runnable() { // from class: di1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b3;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = tL_channels_adminLogResults;
-                            aj1 aj1Var2 = aj1Var;
-                            switch (b4) {
-                                case 0:
-                                    aj1Var2.d1(tL_channels_adminLogResults2);
-                                    break;
-                                default:
-                                    aj1Var2.e1(tL_channels_adminLogResults2);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
+                yi1 yi1Var = (yi1) obj2;
+                Long l = (Long) obj;
+                if (l.longValue() >= 0) {
+                    return lvc.l(yi1Var.getMessagesController().b2(l));
                 }
-                break;
-            case 1:
-                aj1Var.getClass();
-                if (tLObject instanceof Vector) {
-                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        if (arrayList.get(i) instanceof TLRPC.User) {
-                            arrayList2.add((TLRPC.User) arrayList.get(i));
-                        }
-                    }
-                    aj1Var.getMessagesController().o4(arrayList2, false);
-                    break;
+                TLRPC.Chat O0 = yi1Var.getMessagesController().O0(Long.valueOf(-l.longValue()));
+                if (O0 != null) {
+                    return O0.title;
                 }
-                break;
-            case 2:
-                aj1Var.getClass();
-                cn.g3(new h31(aj1Var, tLObject, (byte) 22));
-                break;
-            case 3:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    cn.g3(new Runnable() { // from class: di1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults22 = tL_channels_adminLogResults2;
-                            aj1 aj1Var2 = aj1Var;
-                            switch (b4) {
-                                case 0:
-                                    aj1Var2.d1(tL_channels_adminLogResults22);
-                                    break;
-                                default:
-                                    aj1Var2.e1(tL_channels_adminLogResults22);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
-                break;
+                return null;
             default:
-                cn.g3(new ky0(aj1Var, tL_error, tLObject, (byte) 15));
-                break;
+                nb0 nb0Var = (nb0) obj2;
+                d43 d43Var = (d43) obj;
+                mb0 a = nb0Var.a();
+                pb0 pb0Var = nb0Var.c;
+                ob0 a2 = pb0Var.a();
+                qb0 qb0Var = pb0Var.a;
+                List list = qb0Var.a;
+                sb0 sb0Var = qb0Var.b;
+                y33 y33Var = qb0Var.c;
+                tb0 tb0Var = qb0Var.e;
+                List list2 = qb0Var.f;
+                if (list2 != null) {
+                    a2.a = new qb0(list, sb0Var, y33Var, d43Var, tb0Var, list2);
+                    a.d = a2.a();
+                    return a.a();
+                }
+                StringBuilder sb = new StringBuilder();
+                if (list2 == null) {
+                    sb.append(" binaries");
+                }
+                qac.g(yw2.o("Missing required properties:", sb));
+                return null;
         }
+    }
+
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

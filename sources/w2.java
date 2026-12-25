@@ -2,7 +2,7 @@
 
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class w2 extends v2 implements ListIterator {
     public final /* synthetic */ y2 d;
@@ -13,7 +13,7 @@ public final class w2 extends v2 implements ListIterator {
         this.d = y2Var;
         int c = y2Var.c();
         if (i < 0 || i > c) {
-            hv3.e(y50.h(i, c, "index: ", ", size: "));
+            fv3.g(y50.h(i, c, "index: ", ", size: "));
             throw null;
         }
         this.b = i;
@@ -37,7 +37,7 @@ public final class w2 extends v2 implements ListIterator {
     @Override // java.util.ListIterator
     public final Object previous() {
         if (!hasPrevious()) {
-            ff5.o();
+            bf5.n();
             return null;
         }
         int i = this.b - 1;

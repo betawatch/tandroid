@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class mff {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final o6f a;
+    public final r7f b;
+    public final mef c;
 
-    public /* synthetic */ mff(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(int i) {
+    public /* synthetic */ mff(x3e x3eVar) {
+        this.a = (o6f) x3eVar.b;
+        this.b = (r7f) x3eVar.c;
+        this.c = (mef) x3eVar.d;
     }
 }

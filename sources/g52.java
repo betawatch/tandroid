@@ -1,25 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class g52 extends FragmentContextView {
-    public final /* synthetic */ FrameLayout a1;
-    public final /* synthetic */ k52 b1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g52(k52 k52Var, Context context, e eVar, FrameLayout frameLayout, h8c h8cVar, FrameLayout frameLayout2) {
-        super(context, eVar, frameLayout, false, h8cVar);
-        this.b1 = k52Var;
-        this.a1 = frameLayout2;
+public final class g52 extends xrc {
+    static {
+        xrc.h(new g52());
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        this.b1.R.j(this.a1, i == 0, true);
+    public static yrc i(CharSequence charSequence, String str) {
+        yrc M = yrc.M(g52.class);
+        M.m = str;
+        M.n = charSequence;
+        return M;
+    }
+
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        h52 h52Var = (h52) view;
+        CharSequence charSequence = yrcVar.m;
+        CharSequence charSequence2 = yrcVar.n;
+        h52Var.b.setText(charSequence);
+        h52Var.c.setText(charSequence2);
+    }
+
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new h52(context, z6cVar);
+    }
+
+    @Override // xrc
+    public final boolean f() {
+        return false;
     }
 }

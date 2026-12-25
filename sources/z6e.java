@@ -1,16 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class z6e {
-    public static final pg4 a;
-    public static final pg4[] b;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        pg4 pg4Var = new pg4("sms_code_autofill", 2L);
-        pg4 pg4Var2 = new pg4("sms_code_browser", 2L);
-        pg4 pg4Var3 = new pg4("sms_retrieve", 1L);
-        a = pg4Var3;
-        b = new pg4[]{pg4Var, pg4Var2, pg4Var3, new pg4("user_consent", 3L)};
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class z6e extends k4e {
+    public final transient ryd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public z6e(ryd rydVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = rydVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // i0e
+    public final int c(Object[] objArr) {
+        v3e v3eVar = this.f;
+        if (v3eVar == null) {
+            v3eVar = new u6e(this);
+            this.f = v3eVar;
+        }
+        return v3eVar.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        v3e v3eVar = this.f;
+        if (v3eVar == null) {
+            v3eVar = new u6e(this);
+            this.f = v3eVar;
+        }
+        return v3eVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

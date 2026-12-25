@@ -1,246 +1,184 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.os.Build;
+import android.util.Log;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uyb implements tf4 {
-    public final azb a;
-    public final ix4 b;
-    public final ArrayList c;
-    public vmc f;
-    public vf4 g;
-    public z16 h;
+public final class uyb {
+    public CharSequence A;
+    public CharSequence B;
+    public final /* synthetic */ vyb E;
+    public final Menu a;
+    public boolean h;
     public int i;
-    public byte j;
-    public long[] k;
-    public long l;
-    public byte[] e = ayc.b;
-    public final ye8 d = new ye8();
+    public int j;
+    public CharSequence k;
+    public CharSequence l;
+    public int m;
+    public char n;
+    public int o;
+    public char p;
+    public int q;
+    public int r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public String x;
+    public String y;
+    public gf7 z;
+    public ColorStateList C = null;
+    public PorterDuff.Mode D = null;
+    public int b = 0;
+    public int c = 0;
+    public int d = 0;
+    public int e = 0;
+    public boolean f = true;
+    public boolean g = true;
 
-    public uyb(azb azbVar, ix4 ix4Var) {
-        ix4 ix4Var2;
-        this.a = azbVar;
-        if (ix4Var != null) {
-            hx4 a = ix4Var.a();
-            a.s = zt7.n("application/x-media3-cues");
-            a.k = ix4Var.t;
-            a.T = azbVar.t();
-            ix4Var2 = new ix4(a);
-        } else {
-            ix4Var2 = null;
-        }
-        this.b = ix4Var2;
-        this.c = new ArrayList();
-        this.j = (byte) 0;
-        this.k = ayc.c;
-        this.l = -9223372036854775807L;
+    public uyb(vyb vybVar, Menu menu) {
+        this.E = vybVar;
+        this.a = menu;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0078, code lost:
-    
-        if (r19.i != r13) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x007d, code lost:
-    
-        if (r1 == (-1)) goto L71;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x007f, code lost:
-    
-        r3 = r19.l;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0083, code lost:
-    
-        if (r3 == (-9223372036854775807L)) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x0085, code lost:
-    
-        r1 = new zyb(r3, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x008d, code lost:
-    
-        r17 = r1;
-        r1 = new java.util.concurrent.atomic.AtomicLong(-9223372036854775807L);
-        r19.a.s(r19.e, 0, r19.i, r17, new l9a(r19, r1, (byte) 11));
-        java.util.Collections.sort(r8);
-        r19.k = new long[r8.size()];
-        r3 = r21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00ba, code lost:
-    
-        if (r3 >= r8.size()) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x00bc, code lost:
-    
-        r19.k[r3] = ((tyb) r8.get(r3)).a;
-        r3 = r3 + 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x00d1, code lost:
-    
-        if (r1.get() == (-9223372036854775807L)) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x00d3, code lost:
-    
-        r3 = r19.f;
-        r3.getClass();
-        r3.d(r1.get());
-        r3 = r19.h;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00e1, code lost:
-    
-        if (r3 == null) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x00e3, code lost:
-    
-        r3.c = r1.get();
-        r1 = r19.g;
-        r1.getClass();
-        r1.A1(r19.h);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00f3, code lost:
-    
-        r19.e = ayc.b;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00f7, code lost:
-    
-        r19.j = 4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x008b, code lost:
-    
-        r1 = zyb.c;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:69:0x00fa, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x0101, code lost:
-    
-        throw bf8.a("SubtitleParser failed.", r0);
-     */
-    @Override // tf4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(uf4 uf4Var, w41 w41Var) {
-        int i;
-        byte b = this.j;
-        alf.q((b == 0 || b == 5) ? false : true);
-        byte b2 = this.j;
-        if (b2 == 1) {
-            int b3 = ((xg3) uf4Var).c != -1 ? oef.b(((xg3) uf4Var).c) : 1024;
-            if (b3 > this.e.length) {
-                this.e = new byte[b3];
-            }
-            this.i = 0;
-            this.j = (byte) 2;
-            b2 = 2;
+    public final Object a(String str, Class[] clsArr, Object[] objArr) {
+        try {
+            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
+            constructor.setAccessible(true);
+            return constructor.newInstance(objArr);
+        } catch (Exception e) {
+            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
+            return null;
         }
-        ArrayList arrayList = this.c;
-        if (b2 == 2) {
-            byte[] bArr = this.e;
-            if (bArr.length == this.i) {
-                bArr = Arrays.copyOf(bArr, bArr.length + 1024);
-                this.e = bArr;
-            }
-            int i2 = this.i;
-            xg3 xg3Var = (xg3) uf4Var;
-            int read = xg3Var.read(bArr, i2, bArr.length - i2);
-            if (read != -1) {
-                this.i += read;
-            }
-            long j = xg3Var.c;
-            if (j != -1) {
-                i = 0;
-            } else {
-                i = 0;
-            }
-        } else {
-            i = 0;
+    }
+
+    public final void b(MenuItem menuItem) {
+        vyb vybVar = this.E;
+        Context context = vybVar.c;
+        boolean z = false;
+        menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u).setCheckable(this.r >= 1).setTitleCondensed(this.l).setIcon(this.m);
+        int i = this.v;
+        if (i >= 0) {
+            menuItem.setShowAsAction(i);
         }
-        if (this.j == 3) {
-            if (((xg3) uf4Var).g(((xg3) uf4Var).c != -1 ? oef.b(((xg3) uf4Var).c) : 1024) == -1) {
-                long j2 = this.l;
-                for (int f = j2 == -9223372036854775807L ? i : ayc.f(this.k, j2, true); f < arrayList.size(); f++) {
-                    g((tyb) arrayList.get(f));
+        if (this.y != null) {
+            if (context.isRestricted()) {
+                qac.g("The android:onClick attribute cannot be used within a restricted context");
+                return;
+            }
+            Object obj = vybVar.d;
+            if (obj == null) {
+                obj = vyb.a(context);
+                vybVar.d = obj;
+            }
+            String str = this.y;
+            tyb tybVar = new tyb();
+            tybVar.b = obj;
+            Class<?> cls = obj.getClass();
+            try {
+                tybVar.c = cls.getMethod(str, tyb.d);
+                menuItem.setOnMenuItemClickListener(tybVar);
+            } catch (Exception e) {
+                StringBuilder p = k09.p("Couldn't resolve menu item onClick handler ", str, " in class ");
+                p.append(cls.getName());
+                InflateException inflateException = new InflateException(p.toString());
+                inflateException.initCause(e);
+                throw inflateException;
+            }
+        }
+        if (this.r >= 2) {
+            if (menuItem instanceof ff7) {
+                ff7 ff7Var = (ff7) menuItem;
+                ff7Var.x = (ff7Var.x & (-5)) | 4;
+            } else if (menuItem instanceof jf7) {
+                jf7 jf7Var = (jf7) menuItem;
+                wyb wybVar = jf7Var.c;
+                try {
+                    Method method = jf7Var.d;
+                    if (method == null) {
+                        method = wybVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
+                        jf7Var.d = method;
+                    }
+                    method.invoke(wybVar, Boolean.TRUE);
+                } catch (Exception e2) {
+                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
                 }
-                this.j = (byte) 4;
             }
         }
-        if (this.j == 4) {
-            return -1;
+        String str2 = this.x;
+        if (str2 != null) {
+            menuItem.setActionView((View) a(str2, vyb.e, vybVar.a));
+            z = true;
         }
-        return i;
-    }
-
-    @Override // tf4
-    public final boolean c(uf4 uf4Var) {
-        return true;
-    }
-
-    @Override // tf4
-    public final void d(long j, long j2) {
-        byte b = this.j;
-        byte b2 = 1;
-        alf.q((b == 0 || b == 5) ? false : true);
-        this.l = j2;
-        byte b3 = this.j;
-        if (b3 == 2) {
-            this.j = (byte) 1;
-        } else {
-            b2 = b3;
+        int i2 = this.w;
+        if (i2 > 0) {
+            if (z) {
+                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
+            } else {
+                menuItem.setActionView(i2);
+            }
         }
-        if (b2 == 4) {
-            this.j = (byte) 3;
+        gf7 gf7Var = this.z;
+        if (gf7Var != null) {
+            if (menuItem instanceof wyb) {
+                ((wyb) menuItem).a(gf7Var);
+            } else {
+                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
+            }
         }
-    }
-
-    @Override // tf4
-    public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
-    }
-
-    @Override // tf4
-    public final void f(vf4 vf4Var) {
-        alf.q(this.j == 0);
-        this.g = vf4Var;
-        vmc n1 = vf4Var.n1(0, 3);
-        this.f = n1;
-        ix4 ix4Var = this.b;
-        if (ix4Var != null) {
-            n1.g(ix4Var);
-            vf4Var.a0();
-            z16 z16Var = new z16(-9223372036854775807L, new long[]{0}, new long[]{0});
-            this.h = z16Var;
-            vf4Var.A1(z16Var);
+        CharSequence charSequence = this.A;
+        boolean z2 = menuItem instanceof wyb;
+        if (z2) {
+            ((wyb) menuItem).setContentDescription(charSequence);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.l(menuItem, charSequence);
         }
-        this.j = (byte) 1;
-    }
-
-    public final void g(tyb tybVar) {
-        this.f.getClass();
-        byte[] bArr = tybVar.b;
-        int length = bArr.length;
-        int length2 = bArr.length;
-        ye8 ye8Var = this.d;
-        ye8Var.L(length2, bArr);
-        this.f.e(length, ye8Var);
-        this.f.a(tybVar.a, 1, length, 0, null);
-    }
-
-    @Override // tf4
-    public final void release() {
-        if (this.j == 5) {
-            return;
+        CharSequence charSequence2 = this.B;
+        if (z2) {
+            ((wyb) menuItem).setTooltipText(charSequence2);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.p(menuItem, charSequence2);
         }
-        this.a.reset();
-        this.j = (byte) 5;
-    }
-
-    @Override // tf4
-    public final tf4 a() {
-        return this;
+        char c = this.n;
+        int i3 = this.o;
+        if (z2) {
+            ((wyb) menuItem).setAlphabeticShortcut(c, i3);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.k(menuItem, c, i3);
+        }
+        char c2 = this.p;
+        int i4 = this.q;
+        if (z2) {
+            ((wyb) menuItem).setNumericShortcut(c2, i4);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            b30.o(menuItem, c2, i4);
+        }
+        PorterDuff.Mode mode = this.D;
+        if (mode != null) {
+            if (z2) {
+                ((wyb) menuItem).setIconTintMode(mode);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                b30.n(menuItem, mode);
+            }
+        }
+        ColorStateList colorStateList = this.C;
+        if (colorStateList != null) {
+            if (z2) {
+                ((wyb) menuItem).setIconTintList(colorStateList);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                b30.m(menuItem, colorStateList);
+            }
+        }
     }
 }

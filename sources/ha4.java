@@ -1,200 +1,68 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ha4 {
+    public static final ha4 H;
+    public static final /* synthetic */ ha4[] I;
+    public static final ha4 a;
+    public static final ha4 b;
+    public static final ha4 c;
+    public static final ha4 d;
+    public static final ha4 e;
+    public static final ha4 f;
+    public static final ha4 h;
+    public static final ha4 n;
+    public static final ha4 r;
+    public static final ha4 s;
+    public static final ha4 w;
+    public static final ha4 x;
+    public static final ha4 y;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class ha4 extends LinearLayout implements e8c {
-    public final h8c a;
-    public final FrameLayout[] b;
-    public final yg0[] c;
-    public final FrameLayout[] d;
-    public final FrameLayout[] e;
-    public final float[] f;
-    public final int[] h;
-    public kyc n;
-    public htc r;
-    public int s;
-    public ValueAnimator w;
-    public int x;
-    public static final int[] y = {R.raw.topics_tabs, R.raw.topics_list, R.raw.topics_sidebar};
-    public static final int[] H = {2131743431, 2131743432, 2131743428};
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v5 */
-    public ha4(Context context, h8c h8cVar) {
-        super(context);
-        int i = 3;
-        this.b = new FrameLayout[3];
-        this.c = new yg0[3];
-        this.d = new FrameLayout[3];
-        this.e = new FrameLayout[3];
-        this.f = new float[3];
-        this.h = new int[3];
-        int i2 = -1;
-        this.s = -1;
-        this.a = h8cVar;
-        ?? r5 = 0;
-        setOrientation(0);
-        setPadding(cn.M(8.0f), 0, cn.M(8.0f), 0);
-        setClipChildren(false);
-        int i3 = 0;
-        while (i3 < i) {
-            FrameLayout frameLayout = new FrameLayout(context);
-            frameLayout.setClipChildren(r5);
-            anf.b(frameLayout, 0.05f, 1.25f);
-            frameLayout.setOnClickListener(new v0(this, i3, (byte) 6));
-            addView(frameLayout, mgf.p(r5, i2, 1.0f, j38.D1));
-            this.b[i3] = frameLayout;
-            yg0 yg0Var = new yg0(context);
-            yg0Var.setImageDrawable(new vj9(y[i3], cn.M(160.0f), cn.M(160.0f)));
-            frameLayout.addView(yg0Var, mgf.d(j38.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
-            this.c[i3] = yg0Var;
-            FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = lpf.b(context, 14.0f, l8c.t6, true, null);
-            int[] iArr = H;
-            b.setText(xo6.M0(iArr[i3], null));
-            b.setSingleLine();
-            b.setPadding(cn.M(10.0f), r5, cn.M(10.0f), r5);
-            frameLayout2.addView(b, mgf.e(-2, -2, 17));
-            FrameLayout frameLayout3 = new FrameLayout(context);
-            frameLayout3.setPadding(cn.M(10.0f), r5, cn.M(10.0f), r5);
-            int M = cn.M(13.0f);
-            int i4 = l8c.xi;
-            ShapeDrawable Z = l8c.Z(M, l8c.u0(i4, h8cVar));
-            j9c M2 = n9c.M(i4);
-            frameLayout3.setBackground(Z);
-            n9c.j(frameLayout3, Z, M2, null, h8cVar);
-            frameLayout2.addView(frameLayout3, mgf.e(-2, 26, 17));
-            TextView b2 = lpf.b(context, 14.0f, l8c.a6, true, null);
-            b2.setText(xo6.M0(iArr[i3], null));
-            b2.setSingleLine();
-            frameLayout3.addView(b2, mgf.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, mgf.e(-2, 26, 49));
-            this.d[i3] = frameLayout2;
-            this.e[i3] = frameLayout3;
-            i3++;
-            i = 3;
-            i2 = -1;
-            r5 = 0;
-        }
-        boolean z = r5;
-        b(z ? 1 : 0, z);
+    static {
+        ha4 ha4Var = new ha4("ERROR_CORRECTION", 0);
+        a = ha4Var;
+        ha4 ha4Var2 = new ha4("CHARACTER_SET", 1);
+        b = ha4Var2;
+        ha4 ha4Var3 = new ha4("DATA_MATRIX_SHAPE", 2);
+        ha4 ha4Var4 = new ha4("DATA_MATRIX_COMPACT", 3);
+        ha4 ha4Var5 = new ha4("MIN_SIZE", 4);
+        ha4 ha4Var6 = new ha4("MAX_SIZE", 5);
+        ha4 ha4Var7 = new ha4("MARGIN", 6);
+        c = ha4Var7;
+        ha4 ha4Var8 = new ha4("PDF417_COMPACT", 7);
+        d = ha4Var8;
+        ha4 ha4Var9 = new ha4("PDF417_COMPACTION", 8);
+        e = ha4Var9;
+        ha4 ha4Var10 = new ha4("PDF417_DIMENSIONS", 9);
+        f = ha4Var10;
+        ha4 ha4Var11 = new ha4("PDF417_AUTO_ECI", 10);
+        h = ha4Var11;
+        ha4 ha4Var12 = new ha4("AZTEC_LAYERS", 11);
+        n = ha4Var12;
+        ha4 ha4Var13 = new ha4("QR_VERSION", 12);
+        r = ha4Var13;
+        ha4 ha4Var14 = new ha4("QR_MASK_PATTERN", 13);
+        s = ha4Var14;
+        ha4 ha4Var15 = new ha4("QR_COMPACT", 14);
+        w = ha4Var15;
+        ha4 ha4Var16 = new ha4("GS1_FORMAT", 15);
+        x = ha4Var16;
+        ha4 ha4Var17 = new ha4("FORCE_CODE_SET", 16);
+        y = ha4Var17;
+        ha4 ha4Var18 = new ha4("FORCE_C40", 17);
+        ha4 ha4Var19 = new ha4("CODE128_COMPACT", 18);
+        H = ha4Var19;
+        I = new ha4[]{ha4Var, ha4Var2, ha4Var3, ha4Var4, ha4Var5, ha4Var6, ha4Var7, ha4Var8, ha4Var9, ha4Var10, ha4Var11, ha4Var12, ha4Var13, ha4Var14, ha4Var15, ha4Var16, ha4Var17, ha4Var18, ha4Var19};
     }
 
-    public final void a() {
-        for (int i = 0; i < 3; i++) {
-            int i2 = l8c.w6;
-            h8c h8cVar = this.a;
-            int f = or2.f(this.f[i], l8c.u0(i2, h8cVar), l8c.u0(l8c.xi, h8cVar));
-            int[] iArr = this.h;
-            if (f != iArr[i]) {
-                iArr[i] = f;
-                yg0[] yg0VarArr = this.c;
-                yg0VarArr[i].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-                yg0VarArr[i].invalidate();
-            }
-        }
+    public static ha4 valueOf(String str) {
+        return (ha4) Enum.valueOf(ha4.class, str);
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.w6));
-    }
-
-    /* JADX WARN: Type inference failed for: r9v6, types: [float[], java.io.Serializable] */
-    public final void b(int i, boolean z) {
-        if (this.s != i) {
-            this.s = i;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            int i2 = 0;
-            while (true) {
-                if (i2 >= 3) {
-                    break;
-                }
-                float f = i2 != i ? 0.0f : 1.0f;
-                FrameLayout[] frameLayoutArr = this.e;
-                if (z) {
-                    j19.u(frameLayoutArr[i2].animate().scaleX(f).scaleY(f).alpha(f), m93.h, 320L);
-                } else {
-                    frameLayoutArr[i2].animate().cancel();
-                    frameLayoutArr[i2].setScaleX(f);
-                    frameLayoutArr[i2].setScaleY(f);
-                    frameLayoutArr[i2].setAlpha(f);
-                }
-                i2++;
-            }
-            float[] fArr = this.f;
-            if (z) {
-                ?? r9 = (float[]) fArr.clone();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.w = ofFloat;
-                ofFloat.addUpdateListener(new fa4(this, (Serializable) r9, i, (byte) 0));
-                this.w.addListener(new zi2(this, (byte) 24));
-                this.w.setInterpolator(m93.h);
-                this.w.setDuration(320L);
-                this.w.start();
-            } else {
-                int i3 = 0;
-                while (i3 < 3) {
-                    fArr[i3] = i3 == i ? 1.0f : 0.0f;
-                    i3++;
-                }
-                a();
-            }
-            vj9 x = this.c[i].getImageReceiver().x();
-            if (x != null) {
-                if (x.p() > 0.8f) {
-                    x.P(false, 0.0f);
-                }
-                x.D(true);
-            }
-        }
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int max = Math.max(cn.M(48.0f), Math.min(cn.M(160.0f), (int) (((((size - getPaddingLeft()) - getPaddingRight()) / 3) - cn.M(8.0f)) / 0.61f)));
-        if (max != this.x) {
-            this.x = max;
-            for (int i3 = 0; i3 < 3; i3++) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c[i3].getLayoutParams();
-                layoutParams.height = max;
-                layoutParams.width = max;
-                ((FrameLayout.LayoutParams) this.d[i3].getLayoutParams()).topMargin = cn.M(22.0f) + max;
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(66.0f) + max, TLObject.FLAG_30));
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        try {
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator == null || !valueAnimator.isRunning()) {
-                a();
-            }
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
+    public static ha4[] values() {
+        return (ha4[]) I.clone();
     }
 }

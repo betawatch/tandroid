@@ -3,7 +3,7 @@
 import android.view.View;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ih implements View.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -24,18 +24,18 @@ public final /* synthetic */ class ih implements View.OnClickListener {
             case 0:
                 int childCount = linearLayout.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    dk9 dk9Var = (dk9) linearLayout.getChildAt(i);
-                    dk9Var.c.a(dk9Var == view, true);
+                    dj9 dj9Var = (dj9) linearLayout.getChildAt(i);
+                    dj9Var.c.a(dj9Var == view, true);
                 }
-                iArr[0] = i5c.f[((Integer) view.getTag()).intValue()];
+                iArr[0] = c4c.f[((Integer) view.getTag()).intValue()];
                 break;
             default:
                 iArr[0] = ((Integer) view.getTag()).intValue();
                 int childCount2 = linearLayout.getChildCount();
                 for (int i2 = 0; i2 < childCount2; i2++) {
                     View childAt = linearLayout.getChildAt(i2);
-                    if (childAt instanceof dk9) {
-                        ((dk9) childAt).c.a(childAt == view, true);
+                    if (childAt instanceof dj9) {
+                        ((dj9) childAt).c.a(childAt == view, true);
                     }
                 }
                 break;

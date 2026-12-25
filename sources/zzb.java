@@ -1,40 +1,27 @@
 // default package
 
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
+import android.os.Message;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class zzb extends hm3 {
-    public AlertDialog E0;
-    public DialogInterface.OnCancelListener F0;
-    public AlertDialog G0;
+public final class zzb {
+    public Message a;
 
-    @Override // hm3
-    public final Dialog P() {
-        AlertDialog alertDialog = this.E0;
-        if (alertDialog != null) {
-            return alertDialog;
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = a0c.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
         }
-        this.v0 = false;
-        AlertDialog alertDialog2 = this.G0;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Context n = n();
-        zkf.h(n);
-        AlertDialog create = new AlertDialog.Builder(n).create();
-        this.G0 = create;
-        return create;
     }
 
-    @Override // hm3, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.F0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xj0 implements bl6 {
-    public final bl6 a;
+public final class xj0 implements zk6 {
+    public final zk6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public xj0(bl6 bl6Var) {
-        this.a = bl6Var;
+    public xj0(zk6 zk6Var) {
+        this.a = zk6Var;
     }
 
-    @Override // bl6
-    public final void D0(int i, int i2) {
+    @Override // zk6
+    public final void C0(int i, int i2) {
         int i3;
         if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
             this.d += i2;
@@ -26,7 +26,7 @@ public final class xj0 implements bl6 {
         }
     }
 
-    @Override // bl6
+    @Override // zk6
     public final void M(int i, int i2) {
         int i3;
         if (this.b == 1 && i >= (i3 = this.c)) {
@@ -43,8 +43,8 @@ public final class xj0 implements bl6 {
         this.b = (byte) 1;
     }
 
-    @Override // bl6
-    public final void W0(int i, int i2) {
+    @Override // zk6
+    public final void V0(int i, int i2) {
         int i3;
         int i4;
         int i5;
@@ -64,18 +64,18 @@ public final class xj0 implements bl6 {
         if (b == 0) {
             return;
         }
-        bl6 bl6Var = this.a;
+        zk6 zk6Var = this.a;
         if (b == 1) {
-            bl6Var.M(this.c, this.d);
+            zk6Var.M(this.c, this.d);
         } else if (b == 2) {
-            bl6Var.D0(this.c, this.d);
+            zk6Var.C0(this.c, this.d);
         } else if (b == 3) {
-            bl6Var.W0(this.c, this.d);
+            zk6Var.V0(this.c, this.d);
         }
         this.b = (byte) 0;
     }
 
-    @Override // bl6
+    @Override // zk6
     public final void x(int i, int i2) {
         a();
         this.a.x(i, i2);

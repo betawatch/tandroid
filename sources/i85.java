@@ -1,41 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i85 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c95 b;
-    public final /* synthetic */ kyc c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ i85(c95 c95Var, kyc kycVar, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i85 implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+
+    public /* synthetic */ i85(e eVar, byte b) {
         this.a = b;
-        this.b = c95Var;
-        this.c = kycVar;
+        this.b = eVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cxc
+    public final void a(Object obj) {
         byte b = this.a;
-        kyc kycVar = this.c;
-        c95 c95Var = this.b;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                if (kycVar != null) {
-                    kycVar.a(Boolean.FALSE);
-                }
-                c95Var.dismiss();
+                wi0 wi0Var = new wi0();
+                wi0Var.a = true;
+                eVar.showAsSheet((e) obj, wi0Var);
                 break;
             case 1:
-                if (kycVar != null) {
-                    kycVar.a(Boolean.FALSE);
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.m3(l.longValue()), true);
+                        break;
+                    } else {
+                        cn.g3(new sy6((byte) 16));
+                        break;
+                    }
                 }
-                c95Var.dismiss();
                 break;
             default:
-                if (kycVar != null) {
-                    kycVar.a(Boolean.FALSE);
+                if (((Integer) obj).intValue() == 1) {
+                    e3b.l0(eVar, new wd((byte) 10));
+                    break;
                 }
-                c95Var.dismiss();
                 break;
         }
     }

@@ -1,61 +1,46 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class j1d extends h1d implements Choreographer$VsyncCallback {
-    public final Handler e;
+public final /* synthetic */ class j1d implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ t7b b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public j1d(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = ayc.r(null);
+    public /* synthetic */ j1d(t7b t7bVar, int i, long j) {
+        this.b = t7bVar;
+        this.d = i;
+        this.c = j;
     }
 
-    @Override // h1d
-    public final void a() {
-        this.b.registerDisplayListener(this, ayc.r(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
-    }
-
-    @Override // h1d
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    public final /* synthetic */ void c() {
-        this.a.postVsyncCallback(this);
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        t7b t7bVar = this.b;
+        switch (b) {
+            case 0:
+                m1d m1dVar = (m1d) t7bVar.c;
+                String str = swc.a;
+                lf3 lf3Var = ((sd4) m1dVar).a.s;
+                pl R = lf3Var.R((qc7) lf3Var.d.e);
+                lf3Var.V(R, 1018, new hf3(R, i, j));
+                break;
+            default:
+                m1d m1dVar2 = (m1d) t7bVar.c;
+                String str2 = swc.a;
+                lf3 lf3Var2 = ((sd4) m1dVar2).a.s;
+                pl R2 = lf3Var2.R((qc7) lf3Var2.d.e);
+                lf3Var2.V(R2, 1021, new hf3(R2, j, i));
+                break;
         }
     }
 
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new bpc(this, (byte) 13), 500L);
+    public /* synthetic */ j1d(t7b t7bVar, long j, int i) {
+        this.b = t7bVar;
+        this.c = j;
+        this.d = i;
     }
 }

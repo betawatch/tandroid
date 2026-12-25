@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class txe implements y68 {
-    public static final txe a = new txe();
+import java.util.Iterator;
 
-    static {
-        xyb.w(xyb.n(b0e.class, new azd(1)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class txe extends xve {
+    public final transient fye s;
+    public final transient zxe w;
+
+    public txe(fye fyeVar, zxe zxeVar) {
+        super((byte) 5);
+        this.s = fyeVar;
+        this.w = zxeVar;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override // vqd
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.h;
     }
 }

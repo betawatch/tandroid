@@ -1,48 +1,35 @@
 // default package
 
-import java.util.ArrayList;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sv1 extends wt8 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ yx1 c;
+public final class sv1 extends e95 {
+    public final /* synthetic */ wx1 l1;
 
-    public sv1(yx1 yx1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = yx1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sv1(wx1 wx1Var, Activity activity, e eVar) {
+        super(activity, eVar);
+        this.l1 = wx1Var;
     }
 
-    @Override // wt8, cu8
-    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
+    @Override // e95
+    public final void A0() {
+        wx1 wx1Var = this.l1;
+        wx1Var.getMessagesController().Q(wx1Var.getParentActivity(), wx1Var.e, wx1Var, new ye1(this, (byte) 11));
+    }
+
+    @Override // e95
+    public final void z0() {
+        wx1 wx1Var = this.l1;
+        wx1Var.o6();
+        UndoView undoView = wx1Var.R3;
+        if (undoView == null) {
+            return;
         }
-        this.c.Jb(i2, arrayList, z, z2);
-    }
-
-    @Override // wt8, cu8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // wt8, cu8
-    public final zz5 k(int i) {
-        return null;
-    }
-
-    @Override // wt8, cu8
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override // wt8, cu8
-    public final int D(int i, n0d n0dVar) {
-        return i;
+        undoView.j(75, 0L, null);
+        wx1Var.getMessagesController().B4(wx1Var.p6, "CONVERT_GIGAGROUP");
     }
 }

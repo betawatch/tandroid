@@ -4,129 +4,99 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class h62 extends po9 {
-    public final int r = hwc.w0;
-    public final Context s;
-    public final /* synthetic */ n62 w;
+public final class h62 extends tn9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public g62 f;
+    public int h;
+    public final /* synthetic */ l62 n;
 
-    public h62(n62 n62Var, Context context) {
-        this.w = n62Var;
-        this.s = context;
+    public h62(l62 l62Var, Context context) {
+        this.n = l62Var;
+        this.c = context;
     }
 
-    @Override // po9
-    public final int M(int i) {
-        if (i == 0 || i == R() - 1) {
-            return 1;
-        }
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        return vo9Var.f == 0;
+    }
+
+    public final Object E(int i) {
         int i2 = i - 1;
-        int i3 = this.r;
-        HashMap hashMap = j03.r(i3).f0;
-        ArrayList arrayList = j03.r(i3).g0;
-        if (i2 < arrayList.size()) {
-            return ((ArrayList) hashMap.get(arrayList.get(i2))).size();
-        }
-        return 0;
-    }
-
-    @Override // po9
-    public final Object O(int i, int i2) {
-        if (i == 0) {
+        if (i2 < 0 || i2 >= this.d.size()) {
             return null;
         }
-        int i3 = i - 1;
-        int i4 = this.r;
-        HashMap hashMap = j03.r(i4).f0;
-        ArrayList arrayList = j03.r(i4).g0;
-        if (i3 < arrayList.size()) {
-            ArrayList arrayList2 = (ArrayList) hashMap.get(arrayList.get(i3));
-            if (i2 < arrayList2.size()) {
-                return arrayList2.get(i2);
-            }
-        }
-        return null;
+        return this.d.get(i2);
     }
 
-    @Override // po9
-    public final int P(int i, int i2) {
+    @Override // zn9
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override // zn9
+    public final int d(int i) {
         if (i == 0) {
             return 1;
         }
-        return i == R() - 1 ? 2 : 0;
+        return i == b() - 1 ? 2 : 0;
     }
 
-    @Override // po9
-    public final int R() {
-        return j03.r(this.r).g0.size() + 2;
+    @Override // zn9
+    public final void f() {
+        super.f();
+        this.n.f0();
     }
 
-    @Override // po9
-    public final boolean V(int i, int i2, vp9 vp9Var) {
-        if (i == 0 || i == R() - 1) {
-            return false;
-        }
-        int i3 = this.r;
-        return i2 < ((ArrayList) j03.r(i3).f0.get(j03.r(i3).g0.get(i + (-1)))).size();
-    }
-
-    @Override // po9
-    public final void W(int i, int i2, vp9 vp9Var) {
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
         TLRPC.User user;
-        if (vp9Var.f == 0) {
-            m62 m62Var = (m62) vp9Var.a;
-            Object O = O(i, i2);
-            boolean z = true;
-            if (i == R() - 2 && i2 == M(i) - 1) {
-                z = false;
-            }
-            if (O instanceof g03) {
-                g03 g03Var = (g03) O;
-                user = g03Var.m;
+        if (vo9Var.f == 0) {
+            k62 k62Var = (k62) vo9Var.a;
+            boolean z = i != b() + (-2);
+            Object E = E(i);
+            if (E instanceof e03) {
+                e03 e03Var = (e03) E;
+                user = e03Var.m;
                 if (user == null) {
-                    m62Var.setCurrentId(g03Var.a);
-                    m62Var.a(null, j03.m(0, g03Var.i, g03Var.j), new f62(g03Var, (byte) 0), z);
+                    k62Var.setCurrentId(e03Var.a);
+                    k62Var.a(null, (CharSequence) this.e.get(i - 1), new d62(e03Var, (byte) 1), z);
                     user = null;
                 }
             } else {
-                user = (TLRPC.User) O;
+                user = (TLRPC.User) E;
             }
             if (user != null) {
-                m62Var.a(user, null, new g62(user, (byte) 0), z);
+                k62Var.a(user, (CharSequence) this.e.get(i - 1), new e62(user, (byte) 1), z);
             }
-            boolean containsKey = this.w.Q.containsKey(d62.a(O));
-            fl2 fl2Var = m62Var.d;
-            if (fl2Var.getVisibility() != 0) {
-                fl2Var.setVisibility(0);
+            boolean containsKey = this.n.Q.containsKey(b62.a(E));
+            dl2 dl2Var = k62Var.d;
+            if (dl2Var.getVisibility() != 0) {
+                dl2Var.setVisibility(0);
             }
-            fl2Var.a(containsKey, false);
+            dl2Var.a(containsKey, false);
         }
     }
 
-    @Override // po9, zo9
-    public final void f() {
-        X(false);
-        this.w.f0();
-    }
-
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        View m62Var;
-        Context context = this.s;
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        View k62Var;
+        Context context = this.c;
         if (i == 0) {
-            m62Var = new m62(context, this.w.c);
+            k62Var = new k62(context, this.n.c);
         } else if (i != 1) {
-            m62Var = new View(context);
-            m62Var.setTag(-33024);
+            k62Var = new View(context);
+            k62Var.setTag(-33024);
         } else {
-            m62Var = new View(context);
-            m62Var.setLayoutParams(new hp9(-1, cn.M(56.0f)));
-            m62Var.setTag(-33024);
+            k62Var = new View(context);
+            k62Var.setLayoutParams(new ho9(-1, cn.M(56.0f)));
+            k62Var.setTag(-33024);
         }
-        return new eo9(m62Var);
+        return new en9(k62Var);
     }
 }

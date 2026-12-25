@@ -1,38 +1,66 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class tbc extends FrameLayout {
-    public TextView a;
-    public ImageView b;
-    public boolean c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class tbc {
+    public int a;
+    public boolean b;
+    public ybc c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final io k;
+    public final /* synthetic */ acc l;
 
-    public final void a(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.setVisibility(z ? 0 : 4);
-        this.c = z2;
+    public tbc(acc accVar) {
+        this.l = accVar;
+        this.k = new io(360L, accVar, k93.h);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(xo6.a0 ? 0.0f : cn.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (xo6.a0 ? cn.M(20.0f) : 0), getMeasuredHeight() - 1, l8c.h0);
+    public final void a(boolean z) {
+        acc accVar = this.l;
+        if (accVar.getMeasuredWidth() > 0) {
+            ybc ybcVar = this.c;
+            if (ybcVar != null) {
+                if (!z) {
+                    return;
+                }
+                ybcVar.a();
+                this.c = null;
+            }
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = accVar.H1;
+            int i2 = accVar.K1;
+            int i3 = (i - i2) - i2;
+            int M = cn.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new ybc(accVar, z2, str, i3, M, l, accVar.getMaxScrollDuration(), accVar.d1, accVar.e1, new tsb(this, (byte) 24));
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setTypeChecked(boolean z) {
-        this.b.setVisibility(z ? 0 : 4);
+    public final void b() {
+        acc accVar = this.l;
+        ArrayList arrayList = accVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        rbc rbcVar = (rbc) arrayList.get(this.a);
+        if (accVar.getMeasuredWidth() <= 0 || rbcVar != null) {
+            return;
+        }
+        arrayList.set(this.a, new rbc(accVar, this.d, (accVar.getMeasuredWidth() - accVar.getPaddingLeft()) - accVar.getPaddingRight()));
     }
 }

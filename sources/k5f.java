@@ -1,23 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class k5f implements y68 {
-    public static final k5f a = new k5f();
-    public static final jj4 b = new jj4("detectorOptions", y50.o(ide.h(bde.class, new tbe(1))));
-    public static final jj4 c = new jj4("errorCodes", y50.o(ide.h(bde.class, new tbe(2))));
-    public static final jj4 d = new jj4("totalInitializationMs", y50.o(ide.h(bde.class, new tbe(3))));
-    public static final jj4 e = new jj4("loggingInitializationMs", y50.o(ide.h(bde.class, new tbe(4))));
-    public static final jj4 f = new jj4("otherErrors", y50.o(ide.h(bde.class, new tbe(5))));
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
+import android.content.pm.ResolveInfo;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
 
-    @Override // na4
-    public final void a(Object obj, Object obj2) {
-        opf opfVar = (opf) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, opfVar.a);
-        z68Var.a(c, opfVar.b);
-        z68Var.a(d, null);
-        z68Var.a(e, null);
-        z68Var.a(f, null);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class k5f {
+    /* JADX WARN: Removed duplicated region for block: B:19:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:22:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static sw4 a(Context context) {
+        ProviderInfo providerInfo;
+        qw4 qw4Var;
+        ApplicationInfo applicationInfo;
+        xr5 mg3Var = Build.VERSION.SDK_INT >= 28 ? new mg3() : new xr5();
+        PackageManager packageManager = context.getPackageManager();
+        wjf.a(packageManager, "Package manager required to locate emoji font provider");
+        Iterator<ResolveInfo> it = packageManager.queryIntentContentProviders(new Intent("androidx.content.action.LOAD_EMOJI_FONT"), 0).iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                providerInfo = null;
+                break;
+            }
+            providerInfo = it.next().providerInfo;
+            if (providerInfo != null && (applicationInfo = providerInfo.applicationInfo) != null && (applicationInfo.flags & 1) == 1) {
+                break;
+            }
+        }
+        if (providerInfo != null) {
+            try {
+                String str = providerInfo.authority;
+                String str2 = providerInfo.packageName;
+                Signature[] j = mg3Var.j(packageManager, str2);
+                ArrayList arrayList = new ArrayList();
+                for (Signature signature : j) {
+                    arrayList.add(signature.toByteArray());
+                }
+                qw4Var = new qw4(str, str2, "emojicompat-emoji-font", Collections.singletonList(arrayList));
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.wtf("emoji2.text.DefaultEmojiConfig", e);
+            }
+            if (qw4Var == null) {
+                return new sw4(new rw4(context, qw4Var));
+            }
+            return null;
+        }
+        qw4Var = null;
+        if (qw4Var == null) {
+        }
     }
 }

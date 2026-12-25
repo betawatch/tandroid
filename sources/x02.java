@@ -1,82 +1,116 @@
 // default package
 
+import android.text.Editable;
 import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class x02 implements View.OnKeyListener {
-    public final /* synthetic */ ChatActivityEnterView a;
+public final class x02 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ ViewGroup c;
 
     public x02(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+        this.a = (byte) 0;
+        this.c = chatActivityEnterView;
+        this.b = true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
-    
-        if (r7.getAction() != 0) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
-    
-        if (r4.R2 != null) goto L70;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
-    
-        r4.K1();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
-    
-        return true;
-     */
-    @Override // android.view.View.OnKeyListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        if (keyEvent != null) {
-            chatActivityEnterView.H0 = keyEvent.isShiftPressed();
-            chatActivityEnterView.G0 = keyEvent.isCtrlPressed();
-        }
-        if (i == 4 && !chatActivityEnterView.r3 && chatActivityEnterView.Z0() && keyEvent.getAction() == 1) {
-            if (p13.g0 != null && p13.e().E) {
-                p13.e().c();
-                return true;
-            }
-            if (chatActivityEnterView.X2 != 1 || chatActivityEnterView.e3 == null) {
-                if (keyEvent.getAction() == 1) {
-                    if (chatActivityEnterView.X2 == 1 && chatActivityEnterView.e3 != null) {
-                        pq7.v1(chatActivityEnterView.U).d4.edit().putInt("hidekeyboard_" + chatActivityEnterView.I3, chatActivityEnterView.e3.i1()).commit();
-                    }
-                    if (chatActivityEnterView.J2 != 0) {
-                        chatActivityEnterView.f2(0, true);
-                        q12 q12Var = chatActivityEnterView.Y0;
-                        if (q12Var != null) {
-                            q12Var.r(true);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        u02 u02Var;
+        wx1 wx1Var;
+        int j;
+        byte b = this.a;
+        ViewGroup viewGroup = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) viewGroup;
+                if (this.b && !chatActivityEnterView.J3 && chatActivityEnterView.K3 <= 0 && (u02Var = chatActivityEnterView.I0) != null && u02Var.hasFocus() && editable != null && !TextUtils.isEmpty(editable.toString().trim()) && (wx1Var = chatActivityEnterView.H3) != null && !wx1Var.B() && !chatActivityEnterView.n6 && chatActivityEnterView.n() != 0 && sd.b(chatActivityEnterView.U, chatActivityEnterView.n()) != null) {
+                    cn.h3(new xq1(this, (byte) 16), 250L);
+                    break;
+                }
+                break;
+            case 1:
+                ss6 ss6Var = (ss6) viewGroup;
+                ImageView imageView = ss6Var.f;
+                if (this.b) {
+                    if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        if (ss6Var.H) {
+                            imageView.callOnClick();
                         }
-                        chatActivityEnterView.I0.requestFocus();
-                        return true;
-                    }
-                    if (chatActivityEnterView.r4) {
-                        chatActivityEnterView.g2(false, true, false, true);
-                        return true;
-                    }
-                    if (chatActivityEnterView.t4 == null) {
-                        if (chatActivityEnterView.e3 != null && chatActivityEnterView.X2 != 1 && TextUtils.isEmpty(chatActivityEnterView.I0.getTextToUse())) {
-                            chatActivityEnterView.o2(1, 1, true, true);
-                            return true;
-                        }
-                        chatActivityEnterView.o2(0, 0, true, false);
+                        cn.X3(imageView, true, 0.1f, true, true);
+                        break;
+                    } else if (imageView.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        cn.X3(imageView, false, 0.1f, true, true);
+                        break;
                     }
                 }
-                return true;
-            }
-        } else if (i == 66 && !keyEvent.isShiftPressed()) {
-            if (chatActivityEnterView.t3) {
-            }
+                break;
+            default:
+                w4c w4cVar = (w4c) viewGroup;
+                u4c u4cVar = w4cVar.v0;
+                if (this.b && w4cVar.B0 > 0 && w4cVar.C0 > 0 && !w4cVar.E0 && u4cVar.getLayout() != null) {
+                    int height = u4cVar.getLayout().getHeight();
+                    float f = cn.q.y / 3.0f;
+                    float f2 = height;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * w4cVar.getBaseFontSize()), w4cVar.C0, w4cVar.B0)) != w4cVar.getBaseFontSize()) {
+                        w4cVar.setBaseFontSize(j);
+                        Runnable runnable = w4cVar.D0;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                    }
+                }
+                w4cVar.t();
+                break;
         }
-        return false;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.b = charSequence == null || TextUtils.isEmpty(charSequence.toString().trim());
+                break;
+            case 1:
+                break;
+            default:
+                this.b = i3 > 3;
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public x02(ss6 ss6Var, boolean z) {
+        this.a = (byte) 1;
+        this.c = ss6Var;
+        this.b = z;
+    }
+
+    public x02(w4c w4cVar) {
+        this.a = (byte) 2;
+        this.c = w4cVar;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

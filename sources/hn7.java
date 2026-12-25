@@ -1,152 +1,370 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.WearReplyReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tlgen.TLMethod_messages_migrateChat;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hn7 implements RequestDelegate {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hn7 implements Runnable {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+    public final /* synthetic */ Object n;
 
-    public /* synthetic */ hn7(pq7 pq7Var, Context context, ef efVar, ys7 ys7Var, long j, ke2 ke2Var, e eVar, TLMethod_messages_migrateChat tLMethod_messages_migrateChat) {
-        this.d = pq7Var;
-        this.c = context;
-        this.e = efVar;
-        this.f = ys7Var;
-        this.b = j;
-        this.g = ke2Var;
-        this.h = eVar;
-        this.i = tLMethod_messages_migrateChat;
+    public /* synthetic */ hn7(d76 d76Var, int i, long j, long j2, d76 d76Var2, wx1 wx1Var, z6c z6cVar) {
+        this.e = d76Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = d76Var2;
+        this.h = wx1Var;
+        this.n = z6cVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    /* JADX WARN: Removed duplicated region for block: B:118:0x0330  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00c3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00c6  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x039e  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x03b2  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x03b9  */
+    /* JADX WARN: Removed duplicated region for block: B:84:0x0427  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0430  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        long j;
+        long j2;
+        cq7 cq7Var;
+        boolean z;
+        int i;
+        int i2;
+        boolean z2;
+        qh7 qh7Var;
+        TLRPC.Message message;
+        ArrayList arrayList;
+        boolean z3;
+        boolean z4;
+        long[] jArr;
+        String sb;
         byte b = this.a;
-        Object obj = this.i;
-        Object obj2 = this.h;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.d;
+        int i3 = this.b;
+        long j3 = this.c;
+        long j4 = this.d;
+        Object obj = this.n;
+        Object obj2 = this.f;
+        Object obj3 = this.h;
+        Object obj4 = this.e;
         switch (b) {
             case 0:
-                pq7 pq7Var = (pq7) obj6;
-                ef efVar = (ef) obj5;
-                ys7 ys7Var = (ys7) obj4;
-                ke2 ke2Var = (ke2) obj3;
-                e eVar = (e) obj2;
-                TLMethod_messages_migrateChat tLMethod_messages_migrateChat = (TLMethod_messages_migrateChat) obj;
-                Context context = this.c;
-                if (tL_error != null) {
-                    if (ke2Var != null) {
-                        ke2Var.run();
-                    }
-                    cn.g3(new lo7((Object) pq7Var, (Object) ys7Var, (Object) context, (Object) efVar, (Object) tL_error, (Object) eVar, (Object) tLMethod_messages_migrateChat, (byte) 0));
-                    break;
-                } else {
-                    if (context != null) {
-                        cn.g3(new sf(efVar, context));
-                    }
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    pq7Var.d4(updates, false);
-                    cn.g3(new gp6((Object) ys7Var, (Object) updates, this.b, (byte) 6));
-                    break;
-                }
-            default:
-                final ygb ygbVar = (ygb) obj6;
-                final dyc dycVar = (dyc) obj5;
-                final String str = (String) obj4;
-                final h8c h8cVar = (h8c) obj3;
-                final TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) obj2;
-                final String str2 = (String) obj;
-                final long j = this.b;
-                final Context context2 = this.c;
-                cn.g3(new Runnable() { // from class: ofb
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        df6 df6Var;
-                        ygb ygbVar2 = ygb.this;
-                        TLObject tLObject2 = tLObject;
-                        dyc dycVar2 = dycVar;
-                        long j2 = j;
-                        String str3 = str;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        Context context3 = context2;
-                        h8c h8cVar2 = h8cVar;
-                        TLRPC.ChatInvite chatInvite2 = chatInvite;
-                        String str4 = str2;
-                        e R = LaunchActivity.R();
-                        d61 b0 = !cn.w1(R) ? d61.b0(R) : d61.Y();
-                        byte b2 = 1;
-                        if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
-                            if (tL_error2 == null || !"BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                                dycVar2.a(0L, Boolean.FALSE);
-                                b0.Q(R.raw.error, 36, xo6.a0(null, null, 2131743324, tL_error2 != null ? tL_error2.text : "FAILED_SEND_STARS")).j();
-                                return;
-                            } else if (!pq7.v1(ygbVar2.a).n5()) {
-                                dycVar2.a(0L, Boolean.FALSE);
-                                ygb.d0(context3, h8cVar2);
-                                return;
-                            } else {
-                                boolean[] zArr = {false};
-                                sib sibVar = new sib(context3, h8cVar2, j2, 1, chatInvite2.title, new vfb(ygbVar2, zArr, str4, chatInvite2, dycVar2, (byte) 0), 0L);
-                                sibVar.setOnDismissListener(new wfb((byte) 0, dycVar2, zArr));
-                                sibVar.show();
-                                return;
-                            }
+                byte b2 = 16;
+                cq7 cq7Var2 = (cq7) obj4;
+                TLRPC.updates_ChannelDifference updates_channeldifference = (TLRPC.updates_ChannelDifference) obj2;
+                TLRPC.Chat chat = (TLRPC.Chat) obj3;
+                jv6 jv6Var = (jv6) obj;
+                ConcurrentHashMap concurrentHashMap = cq7Var2.V;
+                ConcurrentHashMap concurrentHashMap2 = cq7Var2.U;
+                boolean z5 = updates_channeldifference instanceof TLRPC.TL_updates_channelDifference;
+                long j5 = this.c;
+                if (z5 || (updates_channeldifference instanceof TLRPC.TL_updates_channelDifferenceEmpty)) {
+                    j = 0;
+                    j2 = j5;
+                    if (!updates_channeldifference.new_messages.isEmpty()) {
+                        jv6 jv6Var2 = new jv6();
+                        sz5.T(updates_channeldifference.new_messages);
+                        ArrayList arrayList2 = new ArrayList();
+                        long j6 = -j2;
+                        Integer num = (Integer) concurrentHashMap2.get(Long.valueOf(j6));
+                        if (num == null) {
+                            i = 0;
+                            num = Integer.valueOf(cq7Var2.getMessagesStorage().U(j6, false));
+                            concurrentHashMap2.put(Long.valueOf(j6), num);
+                        } else {
+                            i = 0;
                         }
-                        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                        Utilities.d.b(new ufb(ygbVar2, tL_payments_paymentResult, b2));
-                        TLRPC.Updates updates2 = tL_payments_paymentResult.updates;
-                        TLRPC.Update update = updates2.update;
-                        long j3 = update instanceof TL_update.TL_updateChannel ? -((TL_update.TL_updateChannel) update).channel_id : 0L;
-                        if (updates2.updates != null) {
-                            for (int i = 0; i < tL_payments_paymentResult.updates.updates.size(); i++) {
-                                if (tL_payments_paymentResult.updates.updates.get(i) instanceof TL_update.TL_updateChannel) {
-                                    j3 = -((TL_update.TL_updateChannel) tL_payments_paymentResult.updates.updates.get(i)).channel_id;
+                        Integer num2 = (Integer) concurrentHashMap.get(Long.valueOf(j6));
+                        if (num2 == null) {
+                            num2 = Integer.valueOf(cq7Var2.getMessagesStorage().U(j6, true));
+                            concurrentHashMap.put(Long.valueOf(j6), num2);
+                        }
+                        int i4 = i;
+                        while (i4 < updates_channeldifference.new_messages.size()) {
+                            TLRPC.Message message2 = updates_channeldifference.new_messages.get(i4);
+                            if (message2 instanceof TLRPC.TL_messageEmpty) {
+                                i2 = i4;
+                            } else {
+                                if (chat == null || !chat.left) {
+                                    i2 = i4;
+                                    if ((message2.out ? num2 : num).intValue() < message2.id && !(message2.action instanceof TLRPC.TL_messageActionChannelCreate)) {
+                                        z2 = true;
+                                        message2.unread = z2;
+                                        boolean contains = cq7Var2.q0.contains(Long.valueOf(j6));
+                                        qh7Var = new qh7(cq7Var2.currentAccount, message2, jv6Var, (jv6) null, contains, contains);
+                                        message = qh7Var.k;
+                                        if ((message.out || message.from_scheduled) && qh7Var.R4()) {
+                                            arrayList2.add(qh7Var);
+                                        }
+                                        arrayList = (ArrayList) jv6Var2.f(j6);
+                                        if (arrayList == null) {
+                                            arrayList = jz6.r(jv6Var2, j6);
+                                        }
+                                        arrayList.add(qh7Var);
+                                    }
+                                } else {
+                                    i2 = i4;
+                                }
+                                z2 = false;
+                                message2.unread = z2;
+                                boolean contains2 = cq7Var2.q0.contains(Long.valueOf(j6));
+                                qh7Var = new qh7(cq7Var2.currentAccount, message2, jv6Var, (jv6) null, contains2, contains2);
+                                message = qh7Var.k;
+                                if (message.out) {
+                                }
+                                arrayList2.add(qh7Var);
+                                arrayList = (ArrayList) jv6Var2.f(j6);
+                                if (arrayList == null) {
+                                }
+                                arrayList.add(qh7Var);
+                            }
+                            i4 = i2 + 1;
+                        }
+                        cn.g3(new vl7(cq7Var2, jv6Var2, (byte) 2));
+                        cq7Var2.getMessagesStorage().a.b(new gn7(cq7Var2, arrayList2, updates_channeldifference, (byte) 1));
+                    }
+                    if (updates_channeldifference.other_updates.isEmpty()) {
+                        cq7Var = cq7Var2;
+                    } else {
+                        cq7Var = cq7Var2;
+                        cq7Var.d4(updates_channeldifference.other_updates, updates_channeldifference.users, updates_channeldifference.chats, true, 0);
+                    }
+                    z = true;
+                    cq7Var.V3(1, j2);
+                    qs7 messagesStorage = cq7Var.getMessagesStorage();
+                    messagesStorage.a.b(new tq7(messagesStorage, updates_channeldifference.pts, j2, (byte) 5));
+                } else {
+                    j = 0;
+                    if (updates_channeldifference instanceof TLRPC.TL_updates_channelDifferenceTooLong) {
+                        long j7 = -j5;
+                        Integer num3 = (Integer) concurrentHashMap2.get(Long.valueOf(j7));
+                        if (num3 == null) {
+                            num3 = Integer.valueOf(cq7Var2.getMessagesStorage().U(j7, false));
+                            concurrentHashMap2.put(Long.valueOf(j7), num3);
+                        }
+                        Integer num4 = (Integer) concurrentHashMap.get(Long.valueOf(j7));
+                        if (num4 == null) {
+                            num4 = Integer.valueOf(cq7Var2.getMessagesStorage().U(j7, true));
+                            concurrentHashMap.put(Long.valueOf(j7), num4);
+                        }
+                        for (int i5 = 0; i5 < updates_channeldifference.messages.size(); i5++) {
+                            TLRPC.Message message3 = updates_channeldifference.messages.get(i5);
+                            message3.dialog_id = j7;
+                            if (!(message3.action instanceof TLRPC.TL_messageActionChannelCreate) && (chat == null || !chat.left)) {
+                                if ((message3.out ? num4 : num3).intValue() < message3.id) {
+                                    z4 = true;
+                                    message3.unread = z4;
                                 }
                             }
+                            z4 = false;
+                            message3.unread = z4;
                         }
-                        dycVar2.a(Long.valueOf(j3), Boolean.TRUE);
-                        if (j3 == 0) {
-                            b0.I(R.raw.stars_send, xo6.M0(2131744444, null), cn.W2(xo6.G((int) j2, "StarsSubscriptionCompletedText", str3))).j();
+                        qs7 messagesStorage2 = cq7Var2.getMessagesStorage();
+                        j2 = j5;
+                        messagesStorage2.a.b(new m10((Object) messagesStorage2, j5, this.b, updates_channeldifference, (Object) new xk7(cq7Var2, j5, b2), (byte) 7));
+                        cq7Var = cq7Var2;
+                        z3 = false;
+                        cq7Var.V0.e(j2);
+                        cq7Var.U0.put(j2, updates_channeldifference.pts);
+                        if ((updates_channeldifference.flags & 2) != 0) {
+                            cq7Var.v0.put(j2, ((int) (System.currentTimeMillis() / 1000)) + updates_channeldifference.timeout);
                         }
-                        LaunchActivity launchActivity = LaunchActivity.O1;
-                        if (launchActivity != null && (df6Var = launchActivity.z0) != null) {
-                            df6Var.c(true);
+                        if (!updates_channeldifference.isFinal) {
+                            cq7Var.K0(j2);
                         }
-                        ygbVar2.Q(true);
-                        ygbVar2.P();
+                        if (e41.a) {
+                            rk4.b("received channel difference with pts = " + updates_channeldifference.pts + " channelId = " + j2);
+                            rk4.b("new_messages = " + updates_channeldifference.new_messages.size() + " messages = " + updates_channeldifference.messages.size() + " users = " + updates_channeldifference.users.size() + " chats = " + updates_channeldifference.chats.size() + " other updates = " + updates_channeldifference.other_updates.size());
+                        }
+                        if (j4 != j) {
+                            cq7Var.getMessagesStorage().u1(j4);
+                        }
+                        if (!z3) {
+                            cn.g3(new xk7(cq7Var, j2, (byte) 4));
+                            break;
+                        }
+                    } else {
+                        j2 = j5;
+                        cq7Var = cq7Var2;
+                        z = true;
                     }
-                });
+                }
+                z3 = z;
+                cq7Var.V0.e(j2);
+                cq7Var.U0.put(j2, updates_channeldifference.pts);
+                if ((updates_channeldifference.flags & 2) != 0) {
+                }
+                if (!updates_channeldifference.isFinal) {
+                }
+                if (e41.a) {
+                }
+                if (j4 != j) {
+                }
+                if (!z3) {
+                }
+                break;
+            case 1:
+                wx1 wx1Var = (wx1) obj3;
+                z6c z6cVar = (z6c) obj;
+                ((d76) obj4).v();
+                SharedPreferences sharedPreferences = cq7.w1(i3).c4;
+                boolean z6 = sharedPreferences.getBoolean("sound_enabled_" + t48.p(j3, j4, false), true);
+                boolean z7 = !z6;
+                sharedPreferences.edit().putBoolean("sound_enabled_" + t48.p(j3, j4, false), z7).apply();
+                ((d76) obj2).v();
+                if (b61.a(wx1Var)) {
+                    b61.S(z6 ? 1 : 0, z6cVar, wx1Var).j();
+                    break;
+                }
+                break;
+            case 2:
+                epa epaVar = (epa) obj4;
+                TLRPC.Message message4 = (TLRPC.Message) obj2;
+                qh7 qh7Var2 = (qh7) obj;
+                qs7 messagesStorage3 = epaVar.getMessagesStorage();
+                int i6 = this.b;
+                Integer valueOf = Integer.valueOf(i6);
+                int i7 = message4.id;
+                int i8 = message4.date;
+                long j8 = this.c;
+                long j9 = this.d;
+                messagesStorage3.f2(j8, j9, valueOf, i7, i8, 0, 0);
+                epaVar.getMessagesStorage().n1((ArrayList) obj3, true, false, false, 0, false, 0, 0L);
+                cn.g3(new m10(epaVar, qh7Var2, message4, j9, i6));
+                break;
+            case 3:
+                rqb rqbVar = (rqb) obj4;
+                kqb kqbVar = (kqb) obj2;
+                by2 by2Var = (by2) obj3;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) obj;
+                if (kqbVar != null) {
+                    by2Var.a(kqbVar, false);
+                    break;
+                } else {
+                    kqb kqbVar2 = new kqb();
+                    kqbVar2.b = Math.max(0L, j3 - 3500);
+                    kqbVar2.c = j4 + 3500;
+                    long[] jArr2 = {j3};
+                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                    try {
+                        jArr = jArr2;
+                        try {
+                            kqbVar2.a = rqbVar.d(rqbVar.c, kqbVar2.b, kqbVar2.c, jArr, atomicBoolean);
+                        } catch (Throwable th) {
+                            th = th;
+                            rk4.e("Dictation: captions: can't hear the video", th);
+                            kqbVar2.d = jArr[0];
+                            StringBuilder sb2 = new StringBuilder("Dictation: captions: chunk ");
+                            sb2.append(i3);
+                            if (atomicBoolean.get()) {
+                            }
+                            sb2.append(sb);
+                            rk4.b(sb2.toString());
+                            by2Var.a(kqbVar2, atomicBoolean.get());
+                            return;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        jArr = jArr2;
+                    }
+                    kqbVar2.d = jArr[0];
+                    StringBuilder sb22 = new StringBuilder("Dictation: captions: chunk ");
+                    sb22.append(i3);
+                    if (atomicBoolean.get()) {
+                        StringBuilder sb3 = new StringBuilder(", ");
+                        float[] fArr = kqbVar2.a;
+                        sb3.append(fArr != null ? fArr.length / 16 : 0);
+                        sb3.append(" ms of audio decoded in ");
+                        sb3.append(SystemClock.elapsedRealtime() - elapsedRealtime);
+                        sb3.append(" ms");
+                        sb = sb3.toString();
+                    } else {
+                        sb = " dropped while decoding";
+                    }
+                    sb22.append(sb);
+                    rk4.b(sb22.toString());
+                    by2Var.a(kqbVar2, atomicBoolean.get());
+                }
+            case 4:
+                k5 k5Var = (k5) obj4;
+                int i9 = WearReplyReceiver.a;
+                cq7.w1(k5Var.a).o4((TLRPC.User) obj2, true, false);
+                WearReplyReceiver.a(k5Var, (CharSequence) obj3, this.c, this.d, this.b, (int[]) obj);
+                break;
+            default:
+                k5 k5Var2 = (k5) obj4;
+                int i10 = WearReplyReceiver.a;
+                cq7.w1(k5Var2.a).g4((TLRPC.Chat) obj3, true);
+                WearReplyReceiver.a(k5Var2, (CharSequence) obj2, this.c, this.d, this.b, (int[]) obj);
                 break;
         }
     }
 
-    public /* synthetic */ hn7(ygb ygbVar, dyc dycVar, long j, String str, Context context, h8c h8cVar, TLRPC.ChatInvite chatInvite, String str2) {
-        this.d = ygbVar;
-        this.e = dycVar;
-        this.b = j;
-        this.f = str;
-        this.c = context;
-        this.g = h8cVar;
-        this.h = chatInvite;
-        this.i = str2;
+    public /* synthetic */ hn7(cq7 cq7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, jv6 jv6Var, int i, long j2) {
+        this.e = cq7Var;
+        this.f = updates_channeldifference;
+        this.c = j;
+        this.h = chat;
+        this.n = jv6Var;
+        this.b = i;
+        this.d = j2;
+    }
+
+    public /* synthetic */ hn7(epa epaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, qh7 qh7Var) {
+        this.e = epaVar;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.f = message;
+        this.h = arrayList;
+        this.n = qh7Var;
+    }
+
+    public /* synthetic */ hn7(rqb rqbVar, kqb kqbVar, by2 by2Var, long j, long j2, AtomicBoolean atomicBoolean, int i) {
+        this.e = rqbVar;
+        this.f = kqbVar;
+        this.h = by2Var;
+        this.c = j;
+        this.d = j2;
+        this.n = atomicBoolean;
+        this.b = i;
+    }
+
+    public /* synthetic */ hn7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.h = chat;
+        this.f = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
+    }
+
+    public /* synthetic */ hn7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.User user, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.f = user;
+        this.h = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
     }
 }

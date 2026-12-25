@@ -1,13 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class a9g {
-    public static final /* synthetic */ int a = 0;
+public final class a9g {
+    public final Integer a;
+    public final long b = System.currentTimeMillis();
+    public final Boolean c;
+    public long d;
+    public final byte e;
 
-    static {
-        try {
-        } catch (Exception unused) {
-        }
+    public a9g(ou8 ou8Var) {
+        this.e = ou8Var.a;
+        this.a = (Integer) ou8Var.b;
+        this.c = (Boolean) ou8Var.c;
     }
 }

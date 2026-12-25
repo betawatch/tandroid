@@ -1,42 +1,86 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.PremiumPreviewFragment;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class u29 extends to9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ v29 d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class u29 implements fqa {
+    public final String a;
+    public final t29 b;
 
-    public u29(v29 v29Var, Context context) {
-        this.d = v29Var;
-        this.c = context;
+    public u29(String str, t29 t29Var) {
+        t29Var.getClass();
+        this.a = str;
+        this.b = t29Var;
     }
 
-    @Override // to9
-    public final boolean D(vp9 vp9Var) {
-        return !((x29) this.d.n.d.get(vp9Var.b())).a.current;
+    @Override // fqa
+    public final String a() {
+        return this.a;
     }
 
-    @Override // zo9
-    public final int b() {
-        return this.d.n.d.size();
+    @Override // fqa
+    public final boolean c() {
+        return false;
     }
 
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        i39 i39Var = (i39) vp9Var.a;
-        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
-        i39Var.a((x29) premiumPreviewFragment.d.get(i), i != b() - 1);
-        i39Var.c(premiumPreviewFragment.e == i, false);
+    @Override // fqa
+    public final int d(String str) {
+        str.getClass();
+        throw new IllegalStateException("Primitive descriptor does not have elements");
     }
 
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        t29 t29Var = new t29(this, this.c);
-        t29Var.setCirclePaintProvider(new ol8((Object) this, (Object) t29Var, (byte) 12));
-        return new eo9(t29Var);
+    @Override // fqa
+    public final xlf e() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof u29)) {
+            return false;
+        }
+        u29 u29Var = (u29) obj;
+        return this.a.equals(u29Var.a) && n46.a(this.b, u29Var.b);
+    }
+
+    @Override // fqa
+    public final int f() {
+        return 0;
+    }
+
+    @Override // fqa
+    public final String g(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // fqa
+    public final List getAnnotations() {
+        return w94.a;
+    }
+
+    @Override // fqa
+    public final List h(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    @Override // fqa
+    public final fqa i(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // fqa
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

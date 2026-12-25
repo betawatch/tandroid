@@ -1,39 +1,194 @@
 // default package
 
-import android.text.TextUtils;
+import android.os.Bundle;
+import android.os.Parcel;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class gc7 {
-    public final String a;
+public final class gc7 implements r97 {
+    public final nw5 a;
     public final int b;
-    public final int c;
 
-    public gc7(String str, int i, int i2) {
-        this.a = str;
+    public gc7(nw5 nw5Var, int i) {
+        this.a = nw5Var;
         this.b = i;
-        this.c = i2;
+    }
+
+    @Override // r97
+    public final void a(int i, dra draVar) {
+        Bundle bundle = Bundle.EMPTY;
+        Bundle a = draVar.a();
+        mw5 mw5Var = (mw5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            hcf.a(obtain, a);
+            hcf.a(obtain, bundle);
+            mw5Var.a.transact(3005, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // r97
+    public final void b(int i) {
+        mw5 mw5Var = (mw5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            mw5Var.a.transact(3011, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // r97
+    public final void c(int i, int i2, int i3) {
+        mw5 mw5Var = (mw5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            obtain.writeInt(i2);
+            obtain.writeInt(i3);
+            mw5Var.a.transact(3018, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // r97
+    public final void d(int i, wf6 wf6Var) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(wf6.d, wf6Var.a);
+        bundle.putLong(wf6.e, wf6Var.b);
+        bundle.putBundle(wf6.g, wf6Var.c.a());
+        bundle.putInt(wf6.f, 4);
+        mw5 mw5Var = (mw5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            hcf.a(obtain, bundle);
+            mw5Var.a.transact(3003, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // r97
+    public final void e() {
+        zlf.a(this.a);
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof gc7)) {
+        if (obj == null || obj.getClass() != gc7.class) {
             return false;
         }
-        gc7 gc7Var = (gc7) obj;
-        int i = gc7Var.c;
-        String str = gc7Var.a;
-        int i2 = gc7Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+        return Objects.equals(this.a.asBinder(), ((gc7) obj).a.asBinder());
+    }
+
+    @Override // r97
+    public final void f(int i, aw8 aw8Var) {
+        Bundle b = aw8Var.b();
+        mw5 mw5Var = (mw5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            hcf.a(obtain, b);
+            mw5Var.a.transact(3009, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
+
+    @Override // r97
+    public final void h(int i, csa csaVar) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(csa.e, csaVar.a);
+        bundle.putBundle(csa.f, csaVar.b);
+        bundle.putLong(csa.g, csaVar.c);
+        pra praVar = csaVar.d;
+        if (praVar != null) {
+            bundle.putBundle(csa.h, praVar.a());
+        }
+        mw5 mw5Var = (mw5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            hcf.a(obtain, bundle);
+            mw5Var.a.transact(3002, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+        return Objects.hash(this.a.asBinder());
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v6 */
+    @Override // r97
+    public final void i(int i, lw8 lw8Var, aw8 aw8Var, boolean z, boolean z2) {
+        Parcel obtain;
+        int i2 = this.b;
+        tjf.q(i2 != 0);
+        ?? r3 = (z || !aw8Var.a(17)) ? 1 : 0;
+        boolean z3 = z2 || !aw8Var.a(30);
+        nw5 nw5Var = this.a;
+        if (i2 < 2) {
+            Bundle f = lw8Var.e(aw8Var, z, true).f(i2);
+            mw5 mw5Var = (mw5) nw5Var;
+            obtain = Parcel.obtain();
+            try {
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(i);
+                hcf.a(obtain, f);
+                obtain.writeInt(r3);
+                mw5Var.a.transact(3007, obtain, null, 1);
+                return;
+            } finally {
+            }
+        }
+        Bundle f2 = lw8Var.e(aw8Var, z, z2).f(i2);
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(kw8.a, r3);
+        bundle.putBoolean(kw8.b, z3);
+        mw5 mw5Var2 = (mw5) nw5Var;
+        obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            hcf.a(obtain, f2);
+            hcf.a(obtain, bundle);
+            mw5Var2.a.transact(3013, obtain, null, 1);
+        } finally {
+        }
+    }
+
+    @Override // r97
+    public final void j(int i, zra zraVar, boolean z, boolean z2, int i2) {
+        Bundle b = zraVar.a(z, z2).b(i2);
+        mw5 mw5Var = (mw5) this.a;
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+            obtain.writeInt(i);
+            hcf.a(obtain, b);
+            mw5Var.a.transact(3008, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
     }
 }

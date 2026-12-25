@@ -1,13 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class gd4 {
-    public final byte[] a;
-    public final String b;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-    public gd4(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface gd4 {
+    int B();
+
+    void C(byte[] bArr, jw8 jw8Var);
+
+    boolean J(String str, byte[] bArr);
+
+    Map a(byte[] bArr);
+
+    fd4 c();
+
+    void e(bw6 bw6Var);
+
+    t05 g(byte[] bArr);
+
+    byte[] l();
+
+    void n(byte[] bArr, byte[] bArr2);
+
+    void p(byte[] bArr);
+
+    byte[] r(byte[] bArr, byte[] bArr2);
+
+    void release();
+
+    void t(byte[] bArr);
+
+    ed4 x(byte[] bArr, List list, int i, HashMap hashMap);
 }

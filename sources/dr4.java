@@ -1,48 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class dr4 extends p60 {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public dr4(int i, String str) {
-        super(str, r0);
-        String str2;
-        switch (i) {
-            case 55501:
-                str2 = "The carrier associated with this SIM is not supported.";
-                break;
-            case 55502:
-                str2 = "Invalid digital credential response.";
-                break;
-            case 55503:
-                str2 = "Integrity check failed in an unexpected place.";
-                break;
-            case 55504:
-                str2 = "Preflight check failed - we could not mint a digital credentials request on the server.";
-                break;
-            case 55505:
-                str2 = "The API is not supported - this API with the specified parameters is not intended to be called at this time.";
-                break;
-            case 55506:
-                str2 = "The Android Credential Manager has failed unexpectedly.";
-                break;
-            case 55507:
-                str2 = "Invalid test number ID(s) - might be empty, expired or duplicated.";
-                break;
-            case 55508:
-                str2 = "Test session already enabled - `enableTestSession` should only be called once.";
-                break;
-            case 55509:
-                str2 = "An Activity context is required to call this API.";
-                break;
-            default:
-                str2 = "An unexpected error has occurred.";
-                break;
+public final class dr4 implements jg0 {
+    public static final AtomicReference a = new AtomicReference();
+
+    @Override // jg0
+    public final void a(boolean z) {
+        synchronized (fr4.k) {
+            ArrayList arrayList = new ArrayList(fr4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                fr4 fr4Var = (fr4) obj;
+                if (fr4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = fr4Var.i.iterator();
+                    while (it.hasNext()) {
+                        fr4 fr4Var2 = ((cr4) it.next()).a;
+                        if (!z) {
+                            ((ah3) fr4Var2.h.get()).c();
+                        }
+                    }
+                }
+            }
         }
-        Throwable th = new Throwable(str2);
-        zkf.g(str, "Detail message must not be empty");
     }
 }

@@ -1,20 +1,16 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import android.util.Base64;
+import java.security.SecureRandom;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class gvd extends BasePendingResult {
-    public final Status o;
+public abstract class gvd {
+    public static final SecureRandom a = new SecureRandom();
 
-    public gvd(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final vv9 d(Status status) {
-        return this.o;
+    public static String a() {
+        byte[] bArr = new byte[16];
+        a.nextBytes(bArr);
+        return Base64.encodeToString(bArr, 11);
     }
 }

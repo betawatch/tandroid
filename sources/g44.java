@@ -1,38 +1,36 @@
 // default package
 
 import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class g44 extends n8f {
-    public final /* synthetic */ ol a;
+public final class g44 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
 
-    public g44(ol olVar) {
-        this.a = olVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public g44(List list, int i, Throwable th) {
+        wjf.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
     }
 
-    @Override // n8f
-    public final void a(Throwable th) {
-        ((k44) this.a.b).d(th);
-    }
-
-    @Override // n8f
-    public final void b(qra qraVar) {
-        ol olVar = this.a;
-        olVar.c = qraVar;
-        olVar.a = new ab7((qra) olVar.c, new q6g((byte) 19), ((k44) olVar.b).h);
-        k44 k44Var = (k44) olVar.b;
-        ArrayList arrayList = new ArrayList();
-        k44Var.a.writeLock().lock();
-        try {
-            k44Var.c = (byte) 1;
-            arrayList.addAll(k44Var.b);
-            k44Var.b.clear();
-            k44Var.a.writeLock().unlock();
-            k44Var.d.post(new i44(arrayList, k44Var.c, null));
-        } catch (Throwable th) {
-            k44Var.a.writeLock().unlock();
-            throw th;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((f44) arrayList.get(i)).getClass();
+                i++;
+            }
+        } else {
+            while (i < size) {
+                ((f44) arrayList.get(i)).a();
+                i++;
+            }
         }
     }
 }

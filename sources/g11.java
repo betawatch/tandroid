@@ -1,42 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class g11 extends a {
-    public final /* synthetic */ i6b L1;
-    public final /* synthetic */ k11 M1;
+public final class g11 extends bo9 {
+    public final /* synthetic */ bo9 a;
+    public final /* synthetic */ h11 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g11(k11 k11Var, Context context, i6b i6bVar) {
-        super(context, null);
-        this.M1 = k11Var;
-        this.L1 = i6bVar;
+    public g11(h11 h11Var, bo9 bo9Var) {
+        this.b = h11Var;
+        this.a = bo9Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        k11 k11Var = this.M1;
-        if (k11Var.E1 && k11Var.F1) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // bo9
+    public final void a() {
+        this.a.a();
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.L1.invalidate();
-        }
+    @Override // bo9
+    public final void b(int i, int i2) {
+        this.a.b(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
     }
 
-    @Override // android.view.View
-    public final void setTag(Object obj) {
-        super.setTag(obj);
-        this.M1.R0();
+    @Override // bo9
+    public final void c(int i, int i2, Object obj) {
+        this.a.c(i + (!((j11) this.b.f).I1 ? 1 : 0), i2, obj);
+    }
+
+    @Override // bo9
+    public final void d(int i, int i2) {
+        this.a.d(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
+    }
+
+    @Override // bo9
+    public final void e(int i, int i2) {
+        int i3 = !((j11) this.b.f).I1 ? 1 : 0;
+        this.a.e(i + i3, i2 + i3);
+    }
+
+    @Override // bo9
+    public final void f(int i, int i2) {
+        this.a.f(i + (!((j11) this.b.f).I1 ? 1 : 0), i2);
     }
 }

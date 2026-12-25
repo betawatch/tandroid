@@ -1,95 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class jab extends ieb {
-    public final float[] L0;
-    Path M0;
-    public final float[] N0;
-    public final /* synthetic */ pab O0;
+public final /* synthetic */ class jab implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ndb b;
+    public final /* synthetic */ j75 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jab(pab pabVar, Context context, h8c h8cVar, fka fkaVar, q30 q30Var, q30 q30Var2, q30 q30Var3, q30 q30Var4, q30 q30Var5, q30 q30Var6) {
-        super(context, h8cVar, fkaVar, q30Var, null, q30Var2, q30Var3, q30Var4, q30Var5, q30Var6);
-        this.O0 = pabVar;
-        this.L0 = new float[3];
-        this.M0 = new Path();
-        this.N0 = new float[8];
+    public /* synthetic */ jab(ndb ndbVar, j75 j75Var, byte b) {
+        this.a = b;
+        this.b = ndbVar;
+        this.c = j75Var;
     }
 
-    @Override // ieb
-    public final void d(odb odbVar) {
-        super.d(odbVar);
-        this.O0.Y0(true);
-    }
-
-    @Override // ieb, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.M0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // ieb
-    public final int getFinalHeight() {
-        return cn.M(315.0f);
-    }
-
-    @Override // ieb
-    public final float getRealHeight() {
-        return cn.M(315.0f);
-    }
-
-    @Override // ieb
-    public final void k(int i) {
-        pab pabVar = this.O0;
-        ImageView imageView = pabVar.h2;
-        ImageView imageView2 = pabVar.g2;
-        if (imageView2 != null && l8c.G1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
+    @Override // cxc
+    public final void a(Object obj) {
+        byte b = this.a;
+        j75 j75Var = this.c;
+        ndb ndbVar = this.b;
+        Boolean bool = (Boolean) obj;
+        switch (b) {
+            case 0:
+                ndbVar.e2.setLoading(bool.booleanValue());
+                if (j75Var != null) {
+                    j75Var.A0(bool.booleanValue());
+                    break;
+                }
+                break;
+            default:
+                ndbVar.e2.setLoading(bool.booleanValue());
+                if (j75Var != null) {
+                    j75Var.A0(bool.booleanValue());
+                    break;
+                }
+                break;
         }
-        if (imageView != null && l8c.G1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
-        }
-        for (fb1 fb1Var : pabVar.T1) {
-            Drawable background = fb1Var.getBackground();
-            kp kpVar = (kp) fb1Var.d;
-            if (l8c.G1(background, i, false)) {
-                fb1Var.invalidate();
-            }
-            int f = or2.f(0.33f, i, -1);
-            float[] fArr = this.L0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (kpVar.getSizeableBackground() instanceof zdb) {
-                ((zdb) kpVar.getSizeableBackground()).b.setColor(HSVToColor);
-                kpVar.invalidate();
-            } else if (l8c.G1(kpVar.getSizeableBackground(), HSVToColor, false)) {
-                kpVar.invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = cn.M(12.0f);
-        float[] fArr = this.N0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.M0.rewind();
-        this.M0.addRoundRect(0.0f, 0.0f, i, i2, this.N0, Path.Direction.CW);
     }
 }

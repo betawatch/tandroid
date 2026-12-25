@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class yt extends mof {
+public final class yt extends enf {
     public static volatile yt b;
-    public final vi3 a = new vi3();
+    public final ti3 a = new ti3();
 
     public static yt a() {
         if (b != null) {
@@ -21,14 +21,14 @@ public final class yt extends mof {
     }
 
     public final void b(Runnable runnable) {
-        vi3 vi3Var = this.a;
-        if (vi3Var.c == null) {
-            synchronized (vi3Var.a) {
-                if (vi3Var.c == null) {
-                    vi3Var.c = vi3.a(Looper.getMainLooper());
+        ti3 ti3Var = this.a;
+        if (ti3Var.c == null) {
+            synchronized (ti3Var.a) {
+                if (ti3Var.c == null) {
+                    ti3Var.c = ti3.a(Looper.getMainLooper());
                 }
             }
         }
-        vi3Var.c.post(runnable);
+        ti3Var.c.post(runnable);
     }
 }

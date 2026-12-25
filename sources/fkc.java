@@ -1,67 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fkc extends th3 {
-    public Runnable F;
-    public int G;
-    public final /* synthetic */ qkc H;
+public final /* synthetic */ class fkc implements fg4, axc, bxc {
+    public final /* synthetic */ ykc a;
 
-    public fkc(qkc qkcVar) {
-        this.H = qkcVar;
+    public /* synthetic */ fkc(ykc ykcVar) {
+        this.a = ykcVar;
     }
 
-    @Override // th3
-    public final void F() {
-        if (this.G == -1) {
-            this.G = this.H.getNotificationCenter().p(null, this.G, false);
-            Runnable runnable = this.F;
+    @Override // bxc
+    public final Boolean e(yrc yrcVar, View view, Integer num, Float f, Float f2) {
+        ykc ykcVar = this.a;
+        boolean z = false;
+        if (!ykcVar.N.n3 && !ykcVar.y.n3) {
+            Object obj = yrcVar.H;
+            if (obj instanceof TLRPC.TL_forumTopic) {
+                z = ykcVar.l((TLRPC.TL_forumTopic) obj, view, false);
+            }
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // axc
+    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        yrc yrcVar = (yrc) obj;
+        ykc ykcVar = this.a;
+        if (ykcVar.n) {
+            vwc vwcVar = ykcVar.m0;
+            if (vwcVar != null) {
+                vwcVar.a(Long.valueOf(yrcVar.C), Boolean.FALSE);
+                return;
+            }
+            return;
+        }
+        if (yrcVar.C == -2) {
+            Runnable runnable = ykcVar.l0;
             if (runnable != null) {
-                cn.r(runnable);
-                this.F = null;
+                runnable.run();
+                return;
             }
+            return;
+        }
+        vwc vwcVar2 = ykcVar.k0;
+        if (vwcVar2 != null) {
+            vwcVar2.a(Integer.valueOf(yrcVar.d), Boolean.FALSE);
         }
     }
 
-    @Override // th3
-    public final void N() {
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            cn.r(runnable);
-            this.F = null;
-        }
-        ekc ekcVar = new ekc(this, (byte) 0);
-        this.F = ekcVar;
-        cn.g3(ekcVar);
+    @Override // fg4
+    public final void w(int i, float f, float f2, gg4 gg4Var) {
+        this.a.e();
     }
 
-    @Override // th3, ep9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.F;
-        if (runnable != null) {
-            cn.r(runnable);
-        }
-        ekc ekcVar = new ekc(this, (byte) 1);
-        this.F = ekcVar;
-        cn.g3(ekcVar);
-    }
-
-    @Override // th3
-    public final void z(vp9 vp9Var) {
-        qkc qkcVar = this.H;
-        nkc nkcVar = qkcVar.g1;
-        if (nkcVar == vp9Var.a) {
-            nkcVar.setTranslationX(0.0f);
-            wjc wjcVar = qkcVar.S;
-            if (wjcVar != null) {
-                wjcVar.J.clear();
-            }
-            nkc nkcVar2 = qkcVar.g1;
-            if (j19.B(nkcVar2)) {
-                nkcVar2.setTopicIcon(nkcVar2.f5);
-            }
-            qkcVar.g1 = null;
-        }
+    @Override // fg4
+    public final void u0(float f, int i) {
     }
 }

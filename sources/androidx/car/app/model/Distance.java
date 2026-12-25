@@ -3,7 +3,7 @@ package androidx.car.app.model;
 import j$.util.Objects;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class Distance {
     public static final int UNIT_FEET = 6;
@@ -25,7 +25,7 @@ public final class Distance {
         if (d >= 0.0d) {
             return new Distance(d, i);
         }
-        wo6.j("displayDistance must be a positive value");
+        to6.k("displayDistance must be a positive value");
         return null;
     }
 

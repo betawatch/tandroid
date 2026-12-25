@@ -1,11 +1,14 @@
 // default package
 
-import android.animation.AnimatorSet;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.appcompat.widget.SearchView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dz0 implements lz3 {
+public final class dz0 implements View.OnLayoutChangeListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -14,119 +17,65 @@ public final /* synthetic */ class dz0 implements lz3 {
         this.b = obj;
     }
 
-    @Override // lz3
-    public final void a(g9b g9bVar, boolean z, float f, float f2) {
-        AnimatorSet animatorSet;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         byte b = this.a;
+        Object[] objArr = 0;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((rp) obj).e();
+                view.removeOnLayoutChangeListener(this);
+                rz0 rz0Var = (rz0) obj;
+                ws0 ws0Var = rz0Var.r0;
+                iz0 iz0Var = rz0Var.x;
+                iz0Var.setSwipeOffsetY(iz0Var.getHeight());
+                rz0Var.f.setAlpha(1.0f);
+                if (rz0Var.L0 != Float.MAX_VALUE) {
+                    iz0Var.setSwipeOffsetAnimationDisallowed(true);
+                    iz0Var.setOffsetY(rz0Var.L0);
+                    iz0Var.setSwipeOffsetAnimationDisallowed(false);
+                }
+                rz0Var.H.l(true, true);
+                rp rpVar = new rp((int[]) null);
+                rpVar.d();
+                if (rz0Var.K0 || rz0Var.p()) {
+                    iz0Var.e(iz0Var.getTopActionBarOffsetY() + (-iz0Var.getOffsetY()), false, new pu0(rpVar, (byte) 7));
+                } else {
+                    h8b h8bVar = new h8b((Object) iz0Var, (pt4) r52.f0, 0.0f);
+                    i8b i8bVar = new i8b(0.0f);
+                    i8bVar.a(0.75f);
+                    i8bVar.b(500.0f);
+                    h8bVar.m = i8bVar;
+                    h8bVar.a(new cz0(rpVar, objArr == true ? 1 : 0));
+                    h8bVar.h();
+                }
+                iz0Var.O = true;
+                if (rz0Var.i0 && ws0Var != null) {
+                    ws0Var.setAlpha(0.0f);
+                    ws0Var.animate().alpha(1.0f).setDuration(220L).start();
+                    break;
+                }
                 break;
             case 1:
-                w51 w51Var = (w51) obj;
-                if (w51Var.d == g9bVar) {
-                    w51Var.d = null;
-                    break;
-                }
-                break;
-            case 2:
-                l41 l41Var = (l41) obj;
-                if (!z) {
-                    l41Var.run();
-                    break;
-                }
-                break;
-            case 3:
-                pd1 pd1Var = (pd1) obj;
-                g9b g9bVar2 = pd1Var.I;
-                if (g9bVar2 != null) {
-                    g9bVar2.d();
-                    pd1Var.I = null;
-                    break;
-                }
-                break;
-            case 4:
-                a52 a52Var = (a52) obj;
-                if (a52Var.U3 == g9bVar && (animatorSet = a52Var.y) != null && !animatorSet.isRunning()) {
-                    jr1 jr1Var = a52Var.W3;
-                    a52Var.W3 = null;
-                    if (jr1Var != null) {
-                        jr1Var.run();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                t72 t72Var = (t72) obj;
-                t72Var.A0 = null;
-                t72Var.B0 = 1.0f;
-                t72Var.B0();
-                break;
-            case 6:
-                z08 z08Var = (z08) obj;
-                if (z08Var.e) {
-                    f = z08Var.b;
-                }
-                z08Var.a = f;
-                z08Var.e = false;
-                z08Var.g.C1();
-                break;
-            case 7:
-                uj8 uj8Var = (uj8) obj;
-                if (g9bVar == uj8Var.c) {
-                    uj8Var.c = null;
-                    break;
-                }
-                break;
-            case 8:
-                ((rt8) obj).E();
-                break;
-            case 9:
-                oqa oqaVar = (oqa) obj;
-                oqaVar.r = false;
-                oqaVar.dismiss();
-                break;
-            case 10:
-                qqa qqaVar = (qqa) obj;
-                qqaVar.s = false;
-                qqaVar.r = false;
-                if (!z) {
-                    g9bVar.d();
-                }
-                if (g9bVar == qqaVar.f) {
-                    qqaVar.f = null;
-                    break;
-                }
-                break;
-            case 11:
-                jxa jxaVar = (jxa) obj;
-                jxaVar.y1.setVisibility(8);
-                jxaVar.t2.setVisibility(8);
-                hxa hxaVar = jxaVar.F1;
-                hxaVar.f = null;
-                hxaVar.f();
-                jxaVar.v2 = null;
-                jxaVar.G2 = false;
-                break;
-            case 12:
-                jxa jxaVar2 = ((rwa) obj).d;
-                jxaVar2.z1.setVisibility(8);
-                jxaVar2.A1.setVisibility(8);
-                jxaVar2.s2.setVisibility(8);
-                jxaVar2.v2 = null;
-                break;
-            case 13:
-                ((mxa) obj).c.setTag(R.id.spring_tag, null);
-                break;
-            case 14:
-                ((ofd) obj).f(z, f);
+                ((e71) obj).t0();
                 break;
             default:
-                thd thdVar = (thd) obj;
-                thdVar.e0 = null;
-                thdVar.f0 = 1.0f;
-                thdVar.O0();
+                SearchView searchView = (SearchView) obj;
+                SearchView.SearchAutoComplete searchAutoComplete = searchView.J;
+                View view2 = searchView.R;
+                if (view2.getWidth() > 1) {
+                    Resources resources = searchView.getContext().getResources();
+                    int paddingLeft = searchView.L.getPaddingLeft();
+                    Rect rect = new Rect();
+                    boolean a = y4d.a(searchView);
+                    int dimensionPixelSize = searchView.j0 ? resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_icon_width) + resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_text_padding_left) : 0;
+                    searchAutoComplete.getDropDownBackground().getPadding(rect);
+                    int i9 = rect.left;
+                    searchAutoComplete.setDropDownHorizontalOffset(a ? -i9 : paddingLeft - (i9 + dimensionPixelSize));
+                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + dimensionPixelSize) - paddingLeft);
+                    break;
+                }
                 break;
         }
     }

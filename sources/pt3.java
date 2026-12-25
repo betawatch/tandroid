@@ -1,36 +1,34 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pt3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ut3 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ cxc c;
 
-    public /* synthetic */ pt3(ut3 ut3Var, String str, byte b) {
-        this.a = b;
-        this.b = ut3Var;
-        this.c = str;
+    public /* synthetic */ pt3(cxc cxcVar, String str) {
+        this.c = cxcVar;
+        this.b = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.c;
-        ut3 ut3Var = this.b;
+        cxc cxcVar = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                ut3Var.D(str);
+                cxcVar.a(str);
                 break;
             default:
-                ut3Var.O = str;
-                ns3 ns3Var = new ns3(voc.B0(voc.G0(str, null, null)), 0L, null, false);
-                ns3Var.e = str;
-                ns3Var.f = R.drawable.outline_ai_translate2;
-                ut3Var.b(ns3Var);
+                cn.g3(new jg9(cxcVar, lf9.c(str, cn.M(240.0f), rb4.c, 0.75f, null), (byte) 4));
                 break;
         }
+    }
+
+    public /* synthetic */ pt3(String str, cxc cxcVar) {
+        this.b = str;
+        this.c = cxcVar;
     }
 }

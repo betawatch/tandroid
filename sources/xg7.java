@@ -1,168 +1,176 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.ViewGroup;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xg7 extends Drawable {
-    public Paint a;
-    public Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public long l;
-    public eg2 m;
+public final class xg7 extends xh5 {
+    public final /* synthetic */ byte S;
+    public final /* synthetic */ KeyEvent.Callback T;
 
-    public final void a() {
-        Rect bounds = getBounds();
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        int i = bounds.left;
-        float f = (i - centerX) * (i - centerX);
-        int i2 = bounds.top;
-        this.g = (float) Math.ceil(Math.sqrt(rl4.z(i2, centerY, i2 - centerY, f)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xg7(KeyEvent.Callback callback, byte b) {
+        super(true);
+        this.S = b;
+        this.T = callback;
     }
 
-    public final float b() {
-        float f = this.d;
-        return (f <= 0.0f || f >= 1.0f) ? f : this.e ? m93.h.getInterpolation(f) : 1.0f - m93.h.getInterpolation(1.0f - f);
+    @Override // xh5
+    public final boolean A1(View view) {
+        switch (this.S) {
+            case 0:
+                if (view instanceof dg2) {
+                    break;
+                }
+                break;
+            case 1:
+                break;
+            default:
+                if (view instanceof dg2) {
+                    break;
+                }
+                break;
+        }
+        return !((dg2) view).getMessageObject().a4();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
-    
-        if (r7 < 0.0f) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
-    
-        if (r7 < 0.0f) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float f;
-        eg2 eg2Var;
-        Paint paint = this.a;
-        float f2 = this.d;
-        if (f2 == 1.0f) {
-            Rect bounds = getBounds();
-            Paint paint2 = this.b;
-            if (paint2 != null) {
-                paint = paint2;
-            }
-            canvas.drawRect(bounds, paint);
-        } else if (f2 != 0.0f) {
-            float interpolation = this.e ? m93.h.getInterpolation(f2) : 1.0f - m93.h.getInterpolation(1.0f - f2);
-            Rect bounds2 = getBounds();
-            float centerX = bounds2.centerX();
-            float centerY = bounds2.centerY();
-            float f3 = this.j;
-            if (f3 >= 0.0f) {
-                f = this.k;
-            }
-            f3 = this.h;
-            if (f3 >= 0.0f) {
-                f = this.i;
-            }
-            f = centerY;
-            f3 = centerX;
-            float f4 = 1.0f - interpolation;
-            float z = rl4.z(f3, centerX, f4, centerX);
-            float z2 = rl4.z(f, centerY, f4, centerY);
-            float f5 = this.g * interpolation;
-            Paint paint3 = this.b;
-            if (paint3 != null) {
-                paint = paint3;
-            }
-            canvas.drawCircle(z, z2, f5, paint);
-        }
-        if (!this.f) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        if (j > 20) {
-            j = 17;
-        }
-        this.c = elapsedRealtime;
-        boolean z3 = this.e;
-        float f6 = this.d;
-        if (z3) {
-            float f7 = (j / 240.0f) + f6;
-            this.d = f7;
-            if (f7 >= 1.0f) {
-                this.d = 1.0f;
-                this.h = -1.0f;
-                this.i = -1.0f;
-                this.j = -1.0f;
-                this.k = -1.0f;
-                this.f = false;
-            }
-            eg2Var = this.m;
-            if (eg2Var == null) {
-                eg2Var.invalidate();
-                if (eg2Var.getParent() != null) {
-                    ((ViewGroup) eg2Var.getParent()).invalidate();
+    @Override // wh5, bi6, go9
+    public final void a0(cm2 cm2Var, so9 so9Var) {
+        switch (this.S) {
+            case 1:
+                boolean z = e41.a;
+                try {
+                    super.a0(cm2Var, so9Var);
+                    break;
+                } catch (Exception e) {
+                    rk4.g(e, true);
+                    cn.g3(new r17(this, (byte) 9));
                     return;
                 }
-                return;
-            }
-            return;
-        }
-        float f8 = f6 - (j / 240.0f);
-        this.d = f8;
-        if (f8 <= 0.0f) {
-            this.d = 0.0f;
-            this.h = -1.0f;
-            this.i = -1.0f;
-            this.j = -1.0f;
-            this.k = -1.0f;
-            this.f = false;
-        }
-        eg2Var = this.m;
-        if (eg2Var == null) {
+            default:
+                super.a0(cm2Var, so9Var);
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // bi6, go9
+    public final int j(so9 so9Var) {
+        switch (this.S) {
+            case 2:
+                return A0(so9Var);
+            default:
+                return super.j(so9Var);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    @Override // wh5, bi6, go9
+    public final int k(so9 so9Var) {
+        switch (this.S) {
+            case 2:
+                return B0(so9Var);
+            default:
+                return super.k(so9Var);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        a();
+    @Override // wh5, bi6, go9
+    public final int l(so9 so9Var) {
+        switch (this.S) {
+            case 2:
+                return C0(so9Var);
+            default:
+                return super.l(so9Var);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    @Override // wh5, bi6, go9
+    public final boolean x0() {
+        switch (this.S) {
+            case 0:
+                return false;
+            case 1:
+            default:
+                return super.x0();
+            case 2:
+                return true;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        a();
+    @Override // xh5
+    public final boolean z1(int i) {
+        ih7 e;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = this.S;
+        KeyEvent.Callback callback = this.T;
+        switch (b4) {
+            case 0:
+                pc8 pc8Var = (pc8) callback;
+                ArrayList arrayList = pc8Var.x0;
+                int size = (arrayList.size() - 1) - i;
+                lh7 lh7Var = pc8Var.y0;
+                if (lh7Var != null && size >= 0 && size < arrayList.size() && (e = lh7Var.e((qh7) arrayList.get(size))) != null && e.a != e.b && (b = e.c) == e.d && b != 0) {
+                    int size2 = lh7Var.e.size();
+                    for (int i2 = 0; i2 < size2; i2++) {
+                        ih7 ih7Var = (ih7) lh7Var.e.get(i2);
+                        if (ih7Var != e) {
+                            byte b5 = ih7Var.c;
+                            byte b6 = e.c;
+                            if (b5 <= b6 && ih7Var.d >= b6) {
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 1:
+                mi7 mi7Var = (mi7) callback;
+                qh7 qh7Var = (qh7) mi7Var.r.f.get(i);
+                lh7 c = mi7Var.c(qh7Var);
+                if (c != null) {
+                    ArrayList arrayList2 = c.e;
+                    ih7 e2 = c.e(qh7Var);
+                    if (e2.a != e2.b && (b2 = e2.c) == e2.d && b2 != 0) {
+                        int size3 = arrayList2.size();
+                        for (int i3 = 0; i3 < size3; i3++) {
+                            ih7 ih7Var2 = (ih7) arrayList2.get(i3);
+                            if (ih7Var2 != e2) {
+                                byte b7 = ih7Var2.c;
+                                byte b8 = e2.c;
+                                if (b7 <= b8 && ih7Var2.d >= b8) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            default:
+                qj7 qj7Var = (qj7) callback;
+                qh7 qh7Var2 = (qh7) qj7Var.Q.get((A() - 1) - i);
+                lh7 j = qj7Var.j(qh7Var2);
+                if (j != null) {
+                    ArrayList arrayList3 = j.e;
+                    ih7 e3 = j.e(qh7Var2);
+                    if (e3.a != e3.b && (b3 = e3.c) == e3.d && b3 != 0) {
+                        int size4 = arrayList3.size();
+                        for (int i4 = 0; i4 < size4; i4++) {
+                            ih7 ih7Var3 = (ih7) arrayList3.get(i4);
+                            if (ih7Var3 != e3) {
+                                byte b9 = ih7Var3.c;
+                                byte b10 = e3.c;
+                                if (b9 <= b10 && ih7Var3.d >= b10) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+        return false;
     }
 }

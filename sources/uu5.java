@@ -2,21 +2,15 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class uu5 {
-    public final String a;
-    public final int b;
-    public final Map c;
-    public int d = -1;
+public final class uu5 extends su5 {
+    public final int c;
+    public final Map d;
 
-    public uu5(int i, String str, Map map) {
-        this.a = str;
-        this.b = i;
-        this.c = map;
-    }
-
-    public Map a() {
-        return this.c;
+    public uu5(int i, nc3 nc3Var, Map map) {
+        super(bxb.i(i, "Response code: "), nc3Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

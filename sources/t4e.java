@@ -1,7 +1,144 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.SystemClock;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.SocketTimeoutException;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class t4e {
-    public static final int[][] a = {new int[]{27, 917}, new int[]{522, 568, 723, 809}, new int[]{j38.M3, j38.e5, 436, j38.G4, 646, 653, 428, 379}, new int[]{j38.w4, 562, j38.I3, 755, 599, 524, 801, j38.P1, j38.R4, j38.A1, 442, 428, j38.R4, 42, j38.F2, 65}, new int[]{361, 575, 922, 525, j38.F2, 586, 640, j38.r5, 536, 742, 677, 742, 687, j38.G4, j38.W2, 517, j38.v4, 494, j38.l4, j38.c2, 593, 800, 571, j38.q5, 803, j38.Q1, j38.H3, 390, 685, j38.A5, 63, 410}, new int[]{539, 422, 6, 93, 862, 771, 453, j38.q1, 610, j38.J4, j38.r1, 505, 733, 877, 381, 612, 723, 476, 462, j38.B2, 430, 609, 858, 822, 543, 376, 511, 400, 672, 762, j38.F4, j38.N2, 440, 35, 519, 31, 460, 594, j38.B3, 535, 517, j38.W5, 605, j38.n2, 651, j38.e3, 488, 502, 648, 733, 717, 83, 404, 97, j38.C4, 771, 840, 629, 4, 381, 843, 623, j38.m4, 543}, new int[]{521, j38.g5, 864, 547, 858, 580, j38.S4, 379, 53, 779, 897, 444, 400, 925, 749, 415, 822, 93, j38.t3, j38.l3, 928, j38.S3, 583, 620, j38.U3, j38.d2, 447, 631, j38.O4, 908, 490, 704, 516, j38.g4, 457, 907, 594, 723, 674, j38.O4, j38.u4, 96, 684, 432, 686, 606, 860, 569, j38.W2, j38.v3, j38.M1, j38.P2, j38.L3, j38.J4, j38.V2, 775, j38.A4, j38.C2, 40, 379, 712, 463, 646, 776, j38.A2, 491, j38.T4, 763, j38.l2, 732, 95, j38.s4, 447, 90, 507, 48, j38.E3, 821, 808, 898, 784, 663, 627, 378, 382, j38.k4, 380, 602, 754, j38.G5, 89, 614, 87, 432, 670, 616, j38.m2, 374, j38.Q3, 726, 600, j38.r4, 375, 898, 845, 454, j38.Y5, j38.N1, 814, 587, 804, 34, j38.o3, j38.A5, 539, j38.T4, 827, 865, 37, 517, 834, j38.l5, 550, 86, 801, 4, j38.s1, 539}, new int[]{524, 894, 75, 766, 882, 857, 74, j38.h3, 82, 586, 708, j38.Y3, 905, 786, j38.T1, 720, 858, j38.X2, j38.h5, 913, j38.x4, j38.T2, 375, 850, 438, 733, j38.X2, j38.C4, j38.e3, j38.C4, 828, 757, 710, 814, 919, 89, 68, 569, 11, j38.h3, 796, 605, 540, 913, 801, 700, 799, 137, 439, 418, 592, 668, j38.X5, 859, 370, 694, j38.v5, 240, j38.s3, j38.f4, j38.G4, 549, j38.m3, 884, j38.l5, 70, j38.z5, 793, 490, j38.w4, 877, j38.r2, 749, 812, 684, 461, j38.E5, 376, 849, 521, j38.d5, j38.N4, 803, 712, 19, j38.c6, 399, 908, j38.n1, 511, 51, 8, 517, j38.B3, j38.L4, 470, 637, 731, 66, j38.d4, 917, j38.r4, 463, 830, 730, 433, 848, 585, 136, 538, 906, 90, 2, j38.M4, 743, j38.c3, 655, 903, j38.z5, 49, 802, 580, j38.Z5, 588, j38.R2, 462, 10, j38.R1, 628, j38.q5, 479, j38.N1, 739, 71, j38.l4, j38.o5, 374, 601, j38.V2, 605, j38.X1, 673, 687, 234, 722, 384, j38.G2, 752, 607, 640, 455, j38.W2, 689, 707, 805, 641, 48, 60, 732, 621, 895, 544, j38.j4, 852, 655, j38.f5, 697, 755, 756, 60, j38.H3, 773, 434, 421, 726, 528, 503, j38.C1, 49, 795, 32, j38.Z1, 500, j38.N3, 836, 394, j38.C4, 566, j38.p5, 9, 647, 550, 73, 914, j38.M5, j38.J1, 32, 681, j38.B5, 792, 620, 60, 609, 441, j38.J2, 791, 893, 754, 605, 383, j38.E3, 749, 760, j38.q3, 54, j38.T4, j38.R1, 54, 834, j38.V4, 922, j38.U2, 910, 532, 609, 829, j38.S2, 20, j38.w2, 29, 872, 449, 83, 402, 41, 656, 505, 579, 481, j38.C2, 404, j38.Z3, 688, 95, 497, 555, 642, 543, j38.d5, j38.o2, 924, 558, 648, 55, 497, 10}, new int[]{j38.W5, 77, 373, 504, 35, 599, 428, j38.k3, 409, 574, j38.C1, 498, j38.H4, 380, j38.U5, 492, j38.a3, j38.n4, 920, j38.k2, 914, j38.V4, j38.F3, 643, j38.Q4, 871, j38.c5, 88, 87, j38.W2, j38.W5, 781, 846, 75, j38.x5, 520, 435, 543, 203, 666, j38.X3, j38.Q5, 781, 621, 640, j38.q4, 794, 534, 539, 781, 408, 390, 644, j38.m1, 476, 499, j38.M4, 632, 545, 37, 858, 916, 552, 41, 542, j38.L4, j38.G1, j38.u4, 383, 800, 485, 98, 752, 472, 761, j38.r1, 784, 860, 658, 741, j38.M4, j38.h3, 681, 407, 855, 85, 99, 62, 482, j38.J2, 20, j38.T4, 451, 593, 913, j38.X1, 808, 684, j38.J4, 536, 561, 76, 653, 899, 729, 567, 744, 390, 513, j38.V2, 516, j38.g4, 240, 518, 794, 395, 768, 848, 51, 610, 384, j38.x2, j38.T2, 826, j38.y5, 596, 786, j38.Z4, 570, 381, 415, 641, j38.l2, j38.M3, j38.g2, 429, 531, j38.k3, 676, 710, 89, j38.x2, j38.a5, 402, 40, 708, 575, j38.r2, 864, j38.F3, 65, 861, 841, 512, j38.t2, 477, j38.x3, 92, j38.c6, 785, j38.K4, j38.b6, 850, 836, 827, 736, 707, 94, 8, 494, j38.y1, 521, 2, 499, 851, 543, j38.h2, 729, 771, 95, j38.W3, 361, 578, j38.t5, 856, 797, j38.L4, 51, 684, 466, 533, 820, 669, 45, 902, 452, j38.w2, j38.M5, j38.S3, j38.C2, 35, 463, 651, 51, 699, 591, 452, 578, 37, j38.H1, j38.U4, j38.C5, 552, 43, 427, j38.D1, 662, 777, 475, 850, 764, 364, 578, 911, j38.F4, 711, 472, 420, j38.T3, j38.K4, 594, 394, 511, j38.x5, 589, 777, 699, 688, 43, 408, 842, 383, 721, 521, 560, 644, 714, 559, 62, j38.a2, 873, 663, 713, j38.o2, 672, 729, 624, 59, j38.W2, 417, j38.n2, j38.m3, 563, 564, j38.N5, 693, j38.t1, 608, 563, 365, j38.K2, 772, 677, j38.g5, j38.W3, j38.X5, 708, 410, 579, 870, 617, 841, 632, 860, j38.L4, 536, 35, 777, 618, 586, 424, 833, 77, 597, j38.Q5, j38.r4, 757, 632, 695, 751, j38.B5, j38.V3, j38.N2, 45, 787, 680, 18, 66, 407, 369, 54, 492, j38.E3, 613, 830, 922, 437, 519, 644, 905, 789, 420, j38.b5, 441, j38.k3, j38.W4, 892, 827, j38.W1, 537, 381, 662, 513, 56, j38.a4, j38.L5, j38.Q3, 797, 838, 837, 720, j38.A3, j38.d5, 631, 61, 87, 560, j38.g5, 756, 665, 397, 808, 851, j38.f5, 473, 795, 378, 31, 647, 915, 459, 806, 590, 731, 425, j38.s3, 548, j38.X3, j38.r5, 881, 699, 535, 673, 782, j38.n3, 815, 905, j38.Z4, 843, 922, j38.D4, 73, 469, 791, 660, j38.r2, 498, j38.e5, j38.k2, 422, 907, 817, j38.Q2, 62, 16, 425, 535, j38.G5, j38.I4, 437, 375, j38.v4, 610, j38.S4, j38.M2, 923, j38.A1, 667, 751, j38.X5, 62, 366, 691, 379, 687, 842, 37, j38.b6, 720, 742, j38.A5, 5, 39, 923, j38.h5, 424, j38.Q3, 749, j38.r5, 54, 669, j38.m5, j38.M5, j38.V4, 534, j38.p1, 667, 488, 640, 672, 576, 540, j38.m5, 486, 721, 610, 46, 656, 447, j38.A2, 616, 464, j38.T2, 531, j38.T4, j38.r5, 762, 752, 533, j38.E2, j38.R1, 14, 381, 433, 717, 45, j38.v1, 20, 596, j38.G4, 736, j38.T1, 646, 411, 877, 669, j38.W1, 919, 45, 780, 407, j38.t2, j38.C5, 899, j38.u2, 726, 600, j38.v5, 498, 655, j38.b6, 752, 768, j38.z3, 849, 647, 63, j38.g5, 863, j38.Z3, 366, j38.a5, j38.E4, 738, 675, 410, 389, j38.S3, 31, j38.F1, j38.Z4, j38.l4}};
+    public static final Object a = new Object();
+    public static final Object b = new Object();
+    public static boolean c;
+    public static long d;
+
+    public static void a() {
+        synchronized (b) {
+        }
+    }
+
+    public static long b() {
+        byte b2;
+        SocketTimeoutException socketTimeoutException;
+        byte[] bArr;
+        DatagramSocket datagramSocket = new DatagramSocket();
+        try {
+            synchronized (b) {
+            }
+            datagramSocket.setSoTimeout(1000);
+            a();
+            InetAddress[] allByName = InetAddress.getAllByName("time.android.com");
+            int length = allByName.length;
+            byte b3 = 0;
+            SocketTimeoutException socketTimeoutException2 = null;
+            int i = 0;
+            int i2 = 0;
+            while (i < length) {
+                byte[] bArr2 = new byte[48];
+                DatagramPacket datagramPacket = new DatagramPacket(bArr2, 48, allByName[i], 123);
+                bArr2[b3] = 27;
+                long currentTimeMillis = System.currentTimeMillis();
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (currentTimeMillis == 0) {
+                    Arrays.fill(bArr2, 40, 48, b3);
+                    b2 = b3;
+                    socketTimeoutException = socketTimeoutException2;
+                    bArr = bArr2;
+                } else {
+                    long j = currentTimeMillis / 1000;
+                    Long.signum(j);
+                    long j2 = currentTimeMillis - (j * 1000);
+                    b2 = b3;
+                    socketTimeoutException = socketTimeoutException2;
+                    long j3 = j + 2208988800L;
+                    bArr = bArr2;
+                    bArr[40] = (byte) (j3 >> 24);
+                    bArr[41] = (byte) (j3 >> 16);
+                    bArr[42] = (byte) (j3 >> 8);
+                    bArr[43] = (byte) j3;
+                    long j4 = (j2 * 4294967296L) / 1000;
+                    bArr[44] = (byte) (j4 >> 24);
+                    bArr[45] = (byte) (j4 >> 16);
+                    bArr[46] = (byte) (j4 >> 8);
+                    bArr[47] = (byte) (Math.random() * 255.0d);
+                }
+                datagramSocket.send(datagramPacket);
+                byte[] bArr3 = bArr;
+                try {
+                    datagramSocket.receive(new DatagramPacket(bArr3, 48));
+                    long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                    long j5 = (elapsedRealtime2 - elapsedRealtime) + currentTimeMillis;
+                    byte b4 = bArr3[b2];
+                    byte b5 = (byte) ((b4 >> 6) & 3);
+                    byte b6 = (byte) (b4 & 7);
+                    int i3 = bArr3[1] & 255;
+                    long d2 = d(24, bArr3);
+                    long d3 = d(32, bArr3);
+                    long d4 = d(40, bArr3);
+                    if (b5 == 3) {
+                        fv3.e("SNTP: Unsynchronized server");
+                    } else if (b6 != 4 && b6 != 5) {
+                        fv3.e(bxb.i(b6, "SNTP: Untrusted mode: "));
+                    } else if (i3 == 0 || i3 > 15) {
+                        fv3.e(bxb.i(i3, "SNTP: Untrusted stratum: "));
+                    } else if (d4 == 0) {
+                        fv3.e("SNTP: Zero transmitTime");
+                    }
+                    long j6 = (j5 + (((d4 - j5) + (d3 - d2)) / 2)) - elapsedRealtime2;
+                    datagramSocket.close();
+                    return j6;
+                } catch (SocketTimeoutException e) {
+                    if (socketTimeoutException == null) {
+                        socketTimeoutException2 = e;
+                    } else {
+                        SocketTimeoutException socketTimeoutException3 = socketTimeoutException;
+                        socketTimeoutException3.addSuppressed(e);
+                        socketTimeoutException2 = socketTimeoutException3;
+                    }
+                    int i4 = i2 + 1;
+                    if (i2 >= 10) {
+                        break;
+                    }
+                    i++;
+                    i2 = i4;
+                    b3 = b2;
+                }
+            }
+            socketTimeoutException2.getClass();
+            throw socketTimeoutException2;
+        } finally {
+        }
+    }
+
+    public static long c(int i, byte[] bArr) {
+        int i2 = bArr[i];
+        int i3 = bArr[i + 1];
+        int i4 = bArr[i + 2];
+        int i5 = bArr[i + 3];
+        if ((i2 & 128) == 128) {
+            i2 = (i2 & v28.K1) + 128;
+        }
+        if ((i3 & 128) == 128) {
+            i3 = (i3 & v28.K1) + 128;
+        }
+        if ((i4 & 128) == 128) {
+            i4 = (i4 & v28.K1) + 128;
+        }
+        if ((i5 & 128) == 128) {
+            i5 = (i5 & v28.K1) + 128;
+        }
+        return (i2 << 24) + (i3 << 16) + (i4 << 8) + i5;
+    }
+
+    public static long d(int i, byte[] bArr) {
+        long c2 = c(i, bArr);
+        long c3 = c(i + 4, bArr);
+        if (c2 == 0 && c3 == 0) {
+            return 0L;
+        }
+        return ((c3 * 1000) / 4294967296L) + ((c2 - 2208988800L) * 1000);
+    }
 }

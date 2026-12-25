@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class kl0 extends xec {
+public final class kl0 extends ndc {
     public final int c;
     public final int d;
 
-    public kl0(xec xecVar, int i, int i2) {
-        super(xecVar);
+    public kl0(ndc ndcVar, int i, int i2) {
+        super(ndcVar);
         this.c = i;
         this.d = i2;
     }
 
-    @Override // xec
+    @Override // ndc
     public final void a(lm0 lm0Var, byte[] bArr) {
         int i = 0;
         while (true) {

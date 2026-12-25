@@ -1,102 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class deb extends FrameLayout {
-    public final zab a;
-    public final ceb b;
-    public final ceb c;
-    public final ceb d;
-    public boolean e;
-    public final b73 f;
-    public final RectF h;
+public final /* synthetic */ class deb implements vwc {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ vwc c;
+    public final /* synthetic */ cxc d;
 
-    public deb(Context context, h8c h8cVar, zab zabVar) {
-        super(context);
-        this.f = new b73((byte) 13);
-        this.h = new RectF();
-        this.a = zabVar;
-        ceb cebVar = new ceb(context, h8cVar);
-        this.b = cebVar;
-        ceb cebVar2 = new ceb(context, h8cVar);
-        this.c = cebVar2;
-        ceb cebVar3 = new ceb(context, h8cVar);
-        this.d = cebVar3;
-        addView(cebVar, mgf.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(cebVar2, mgf.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(cebVar3, mgf.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+    public /* synthetic */ deb(cxc cxcVar, boolean[] zArr, vwc vwcVar) {
+        this.d = cxcVar;
+        this.b = zArr;
+        this.c = vwcVar;
     }
 
-    public final void a(tdb tdbVar, float f, boolean z, tdb tdbVar2, float f2, boolean z2, tdb tdbVar3, float f3, boolean z3) {
-        zab zabVar = this.a;
-        ceb cebVar = this.b;
-        if (tdbVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
-            }
-            cebVar.setVisibility(0);
-            cebVar.e(tdbVar.a, tdbVar.b, zabVar);
-            cebVar.setTranslationY(cn.M(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            cebVar.setVisibility(4);
+    @Override // vwc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        cxc cxcVar = this.d;
+        vwc vwcVar = this.c;
+        boolean[] zArr = this.b;
+        Long l = (Long) obj;
+        Boolean bool = (Boolean) obj2;
+        switch (b) {
+            case 0:
+                if (cxcVar != null) {
+                    cxcVar.a(Boolean.TRUE);
+                }
+                zArr[0] = true;
+                vwcVar.a(bool.booleanValue() ? "paid" : "failed", l);
+                break;
+            default:
+                zArr[0] = true;
+                vwcVar.a(bool.booleanValue() ? "paid" : "failed", l);
+                if (cxcVar != null) {
+                    cxcVar.a(Boolean.TRUE);
+                    break;
+                }
+                break;
         }
-        ceb cebVar2 = this.c;
-        if (tdbVar2 != null) {
-            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
-            cebVar2.setVisibility(0);
-            cebVar2.e(tdbVar2.a, tdbVar2.b, zabVar);
-            cebVar2.setTranslationY(cn.M(36.0f) * max);
-            if (z2 && max <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new jm(cebVar2, (byte) 2));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
-            }
-        } else {
-            cebVar2.setVisibility(4);
-        }
-        ceb cebVar3 = this.d;
-        if (tdbVar3 == null) {
-            cebVar3.setVisibility(4);
-            return;
-        }
-        float f4 = f3;
-        if (z3) {
-            f4 = Math.max(0.5f, f4);
-        }
-        cebVar3.setVisibility(0);
-        cebVar3.e(tdbVar3.a, tdbVar3.b, zabVar);
-        cebVar3.setTranslationY(cn.M(36.0f) * ((f4 - 0.5f) / 1.5f));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), j38.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float width = getWidth();
-        float M = cn.M(8.0f);
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, width, M);
-        b73 b73Var = this.f;
-        b73Var.l(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - cn.M(8.0f), getWidth(), getHeight());
-        b73Var.l(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(37.66f), TLObject.FLAG_30));
+    public /* synthetic */ deb(boolean[] zArr, vwc vwcVar, cxc cxcVar) {
+        this.b = zArr;
+        this.c = vwcVar;
+        this.d = cxcVar;
     }
 }

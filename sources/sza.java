@@ -1,62 +1,82 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sza extends pt4 {
-    public final /* synthetic */ hza b0;
-    public final /* synthetic */ a2b c0;
+public final /* synthetic */ class sza implements vca, vw6 {
+    public final /* synthetic */ uza a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sza(a2b a2bVar, Context context, h8c h8cVar, hza hzaVar) {
-        super(context, h8cVar);
-        this.c0 = a2bVar;
-        this.b0 = hzaVar;
+    public /* synthetic */ sza(uza uzaVar) {
+        this.a = uzaVar;
     }
 
-    @Override // pt4
-    public final int getColumnsCount() {
-        return this.c0.f1[a2b.m0(this.b0.y) ? 1 : 0];
+    @Override // vca
+    public final jv6 G0() {
+        return null;
     }
 
-    @Override // pt4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.b0.y;
-        if (i == 0 || i == 5) {
-            return 2;
+    @Override // vw6
+    public final boolean c(ww6 ww6Var, boolean z) {
+        int intValue = ((Integer) ww6Var.getTag()).intValue();
+        uza uzaVar = this.a;
+        TLObject E = uzaVar.E(intValue);
+        if (!(E instanceof TLRPC.ChannelParticipant)) {
+            return false;
         }
-        if (i == 1) {
-            return 3;
+        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+        tL_chatChannelParticipant.user_id = qh7.F1(channelParticipant.peer);
+        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+        tL_chatChannelParticipant.date = channelParticipant.date;
+        return uzaVar.s.s1.h(tL_chatChannelParticipant, true, !z, ww6Var);
+    }
+
+    @Override // vca
+    public final boolean h1(int i) {
+        return true;
+    }
+
+    @Override // vca
+    public final void l(int i) {
+        uza uzaVar = this.a;
+        uzaVar.f();
+        if (i != 1) {
+            return;
         }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
+        int i2 = uzaVar.r - 1;
+        uzaVar.r = i2;
+        if (i2 != 0) {
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            a1b a1bVar = uzaVar.s;
+            wza[] wzaVarArr = a1bVar.b0;
+            if (i3 >= wzaVarArr.length) {
+                return;
             }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.c0.z0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (a2b.m0(i)) {
-                    return 27;
+            wza wzaVar = wzaVarArr[i3];
+            if (wzaVar.y == 7) {
+                if (uzaVar.h == 0) {
+                    wzaVar.r.e(false, true);
+                } else {
+                    a1bVar.j(wzaVar.h, 0, null);
                 }
-                return 1;
             }
+            i3++;
         }
-        return 6;
     }
 
-    @Override // pt4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        a2b a2bVar = this.c0;
-        Paint paint = a2bVar.K0;
-        paint.setColor(a2bVar.d0(l8c.X5));
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        super.onDraw(canvas);
+    @Override // vca
+    public final jv6 t0() {
+        return null;
+    }
+
+    @Override // vca
+    public final void k1(ArrayList arrayList) {
     }
 }

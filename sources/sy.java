@@ -14,9 +14,9 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class sy implements vi0, a11 {
+public final class sy implements vi0, z01 {
     public ValueAnimator H;
     public ValueAnimator I;
     public boolean J;
@@ -29,13 +29,13 @@ public final class sy implements vi0, a11 {
     public e b;
     public final ry c;
     public View d;
-    public o01 e;
+    public n01 e;
     public boolean f;
     public boolean h;
     public boolean n;
     public boolean r;
     public boolean s;
-    public tm8 w;
+    public tl8 w;
     public float x;
     public float y;
 
@@ -45,7 +45,7 @@ public final class sy implements vi0, a11 {
         eVar.getResourceProvider();
         ry ryVar = new ry(this, eVar.getContext());
         this.c = ryVar;
-        new sa6(ryVar, true, new hj2(this, (byte) 3));
+        new pa6(ryVar, true, new fj2(this, (byte) 3));
     }
 
     public final void A() {
@@ -65,7 +65,7 @@ public final class sy implements vi0, a11 {
         this.h = true;
         this.n = z;
         if (z) {
-            LaunchActivity.O1.A0.b(this);
+            LaunchActivity.N1.A0.b(this);
         } else {
             n(true, new b1(this, (byte) 27));
         }
@@ -81,37 +81,37 @@ public final class sy implements vi0, a11 {
         oVar.y0[1].setLastVisible(false);
     }
 
-    @Override // a11
-    public final u01 c() {
-        u01 u01Var = new u01();
+    @Override // z01
+    public final t01 c() {
+        t01 t01Var = new t01();
         o oVar = this.O;
-        u01Var.E = oVar.l0.getTitle();
-        u01Var.J = oVar;
+        t01Var.E = oVar.l0.getTitle();
+        t01Var.J = oVar;
         m mVar = oVar.y0[0];
         Bitmap bitmap = null;
-        u01Var.q = (mVar == null || !yxa.q0) ? l8c.v0(null, l8c.yl, false) : mVar.getActionBarColor();
+        t01Var.q = (mVar == null || !xwa.q0) ? d7c.v0(null, d7c.yl, false) : mVar.getActionBarColor();
         m mVar2 = oVar.y0[0];
-        u01Var.r = (mVar2 == null || !yxa.q0) ? l8c.v0(null, l8c.yl, false) : mVar2.getBackgroundColor();
-        u01Var.n = true;
-        u01Var.I = !this.J ? 0.0f : oVar.y0[0].getProgress();
+        t01Var.r = (mVar2 == null || !xwa.q0) ? d7c.v0(null, d7c.yl, false) : mVar2.getBackgroundColor();
+        t01Var.n = true;
+        t01Var.I = !this.J ? 0.0f : oVar.y0[0].getProgress();
         m mVar3 = oVar.y0[0];
-        u01Var.c = mVar3;
+        t01Var.c = mVar3;
         if (mVar3 != null && mVar3.getWebView() != null) {
             bitmap = oVar.y0[0].getWebView().getFavicon();
         }
-        u01Var.F = bitmap;
-        m mVar4 = u01Var.c;
+        t01Var.F = bitmap;
+        m mVar4 = t01Var.c;
         if (mVar4 != null) {
-            u01Var.g = mVar4.getWidth();
-            u01Var.h = u01Var.c.getHeight();
+            t01Var.g = mVar4.getWidth();
+            t01Var.h = t01Var.c.getHeight();
         }
-        u01Var.i = y();
-        u01Var.D = l8c.I.o();
-        return u01Var;
+        t01Var.i = y();
+        t01Var.D = d7c.I.o();
+        return t01Var;
     }
 
-    @Override // a11
-    public final b11 d() {
+    @Override // z01
+    public final a11 d() {
         return this.c;
     }
 
@@ -126,9 +126,9 @@ public final class sy implements vi0, a11 {
         int v = v();
         vv vvVar = this.O.l0;
         if (vvVar != null) {
-            v = or2.f(vvVar.e0, v, vvVar.y);
+            v = mr2.f(vvVar.e0, v, vvVar.y);
         }
-        return or2.f(min, i, v);
+        return mr2.f(min, i, v);
     }
 
     @Override // vi0
@@ -136,11 +136,11 @@ public final class sy implements vi0, a11 {
         int f;
         float min = this.n ? 0.0f : (1.0f - this.M) * Math.min(this.x, 1.0f - this.y);
         if (this.J && min > 0.25f) {
-            if (yxa.q0) {
+            if (xwa.q0) {
                 o oVar = this.O;
-                f = or2.f(1.0f - (oVar.y0[0].getVisibility() == 0 ? 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth()) : 0.0f), oVar.y0[0].getActionBarColor(), oVar.y0[1].getActionBarColor());
+                f = mr2.f(1.0f - (oVar.y0[0].getVisibility() == 0 ? 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth()) : 0.0f), oVar.y0[0].getActionBarColor(), oVar.y0[1].getActionBarColor());
             } else {
-                f = l8c.v0(null, l8c.yl, false);
+                f = d7c.v0(null, d7c.yl, false);
             }
             if (cn.B(f) >= 0.721f) {
                 return true;
@@ -154,7 +154,7 @@ public final class sy implements vi0, a11 {
         return this.K && this.y <= 0.0f && this.x >= 1.0f && this.M <= 0.0f && !this.n && !this.h;
     }
 
-    @Override // a11
+    @Override // z01
     public final boolean i() {
         return this.f;
     }
@@ -167,7 +167,7 @@ public final class sy implements vi0, a11 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final d61 j() {
+    public final b61 j() {
         FrameLayout frameLayout;
         o oVar = this.O;
         boolean e = oVar.y0[0].e();
@@ -175,7 +175,7 @@ public final class sy implements vi0, a11 {
         if (e) {
             if (mVarArr[0].getWebView() != null) {
                 frameLayout = oVar.y0[0].f;
-                return new d61(frameLayout, null);
+                return new b61(frameLayout, null);
             }
             return null;
         }
@@ -184,10 +184,10 @@ public final class sy implements vi0, a11 {
         frameLayout = mVar;
     }
 
-    @Override // a11
-    public final boolean k(o01 o01Var) {
-        this.e = o01Var;
-        if (o01Var != null) {
+    @Override // z01
+    public final boolean k(n01 n01Var) {
+        this.e = n01Var;
+        if (n01Var != null) {
             this.f = true;
         }
         return true;
@@ -201,7 +201,7 @@ public final class sy implements vi0, a11 {
 
     @Override // vi0
     public final void m(Runnable runnable) {
-        this.w = (tm8) runnable;
+        this.w = (tl8) runnable;
     }
 
     public final void n(boolean z, b1 b1Var) {
@@ -213,7 +213,7 @@ public final class sy implements vi0, a11 {
         this.I = ofFloat;
         ofFloat.addUpdateListener(new py(this, (byte) 2));
         this.I.addListener(new qy((Object) this, z, (Object) b1Var, (byte) 0));
-        this.I.setInterpolator(m93.h);
+        this.I.setInterpolator(k93.h);
         this.I.setDuration(250L);
         this.I.start();
     }
@@ -227,7 +227,7 @@ public final class sy implements vi0, a11 {
         this.H = ofFloat;
         ofFloat.addUpdateListener(new py(this, (byte) 1));
         this.H.addListener(new g0(this, (byte) 15));
-        this.H.setInterpolator(m93.h);
+        this.H.setInterpolator(k93.h);
         this.H.setDuration(320L);
         this.H.start();
     }
@@ -266,28 +266,28 @@ public final class sy implements vi0, a11 {
     }
 
     public final void q(e eVar) {
-        yx1 yx1Var;
-        lu1 lu1Var;
+        wx1 wx1Var;
+        ju1 ju1Var;
         this.r = false;
         this.b = eVar;
         eVar.getResourceProvider();
-        if ((eVar instanceof yx1) && (lu1Var = (yx1Var = (yx1) eVar).e0) != null) {
-            lu1Var.W();
-            yx1Var.e0.R0(true, false, true);
+        if ((eVar instanceof wx1) && (ju1Var = (wx1Var = (wx1) eVar).e0) != null) {
+            ju1Var.W();
+            wx1Var.e0.R0(true, false, true);
         }
-        o01 o01Var = this.e;
-        if (o01Var == null) {
+        n01 n01Var = this.e;
+        if (n01Var == null) {
             ry ryVar = this.c;
             cn.F2(ryVar);
             if (eVar.getLayoutContainer() != null) {
                 eVar.getLayoutContainer().addView(ryVar);
             }
-        } else if (!o01Var.e) {
-            o01Var.e = true;
+        } else if (!n01Var.e) {
+            n01Var.e = true;
             try {
-                o01Var.show();
+                n01Var.show();
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
         o oVar = this.O;
@@ -331,7 +331,7 @@ public final class sy implements vi0, a11 {
         }
     }
 
-    @Override // a11
+    @Override // z01
     public final void release() {
         this.r = true;
         o oVar = this.O;
@@ -357,17 +357,17 @@ public final class sy implements vi0, a11 {
             }
             mVar3.J = true;
         }
-        o01 o01Var = this.e;
-        if (o01Var != null) {
-            o01Var.b();
+        n01 n01Var = this.e;
+        if (n01Var != null) {
+            n01Var.b();
         }
         this.b.removeSheet(this);
         if (this.e == null) {
             cn.F2(this.c);
         }
-        tm8 tm8Var = this.w;
-        if (tm8Var != null) {
-            tm8Var.run();
+        tl8 tl8Var = this.w;
+        if (tl8Var != null) {
+            tl8Var.run();
             this.w = null;
         }
         o.g1.remove(oVar);
@@ -390,35 +390,35 @@ public final class sy implements vi0, a11 {
     }
 
     public final void u() {
-        o01 o01Var = this.e;
+        n01 n01Var = this.e;
         ry ryVar = this.c;
-        cn.q3(o01Var != null ? o01Var.b : ryVar, f());
-        o01 o01Var2 = this.e;
-        if (o01Var2 == null) {
-            LaunchActivity.O1.H(true, true, true);
-            cn.n3(ryVar, cn.B(e(l8c.v0(null, l8c.U6, false))) >= 0.721f);
+        cn.q3(n01Var != null ? n01Var.b : ryVar, f());
+        n01 n01Var2 = this.e;
+        if (n01Var2 == null) {
+            LaunchActivity.N1.H(true, true, true);
+            cn.n3(ryVar, cn.B(e(d7c.v0(null, d7c.U6, false))) >= 0.721f);
             return;
         }
-        int e = o01Var2.a.e(l8c.v0(null, l8c.U6, false));
-        o01Var2.d.setColor(e);
-        o01Var2.c.invalidate();
-        cn.s3(o01Var2, e, true, null);
-        cn.m3(o01Var2, cn.B(e) >= 0.721f);
-        LaunchActivity.O1.H(true, true, true);
+        int e = n01Var2.a.e(d7c.v0(null, d7c.U6, false));
+        n01Var2.d.setColor(e);
+        n01Var2.c.invalidate();
+        cn.s3(n01Var2, e, true, null);
+        cn.m3(n01Var2, cn.B(e) >= 0.721f);
+        LaunchActivity.N1.H(true, true, true);
     }
 
     public final int v() {
-        if (!yxa.q0) {
-            return l8c.v0(null, l8c.Bl, false);
+        if (!xwa.q0) {
+            return d7c.v0(null, d7c.Bl, false);
         }
         o oVar = this.O;
-        return or2.f(1.0f - (oVar.y0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth())), oVar.y0[0].getBackgroundColor(), oVar.y0[1].getBackgroundColor());
+        return mr2.f(1.0f - (oVar.y0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.y0[0].getTranslationX() / oVar.y0[0].getWidth())), oVar.y0[0].getBackgroundColor(), oVar.y0[1].getBackgroundColor());
     }
 
     public final int w() {
         int M = cn.M(16.0f);
         View view = this.d;
-        return dg9.f(20.0f, y(), M + (view == null ? cn.q.y : view.getHeight()));
+        return hd9.f(20.0f, y(), M + (view == null ? cn.q.y : view.getHeight()));
     }
 
     @Override // vi0

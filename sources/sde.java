@@ -1,32 +1,42 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.io.Serializable;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class sde implements Executor {
-    public static final sde a;
-    public static final /* synthetic */ sde[] b;
+public final class sde extends tce implements Serializable {
+    public final tce a;
 
-    static {
-        sde sdeVar = new sde("INSTANCE", 0);
-        a = sdeVar;
-        b = new sde[]{sdeVar};
+    public sde(tce tceVar) {
+        this.a = tceVar;
     }
 
-    public static sde[] values() {
-        return (sde[]) b.clone();
+    @Override // tce
+    public final tce a() {
+        return this.a;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
     }
 
-    @Override // java.lang.Enum
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof sde) {
+            return this.a.equals(((sde) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
     public final String toString() {
-        return "MoreExecutors.directExecutor()";
+        return this.a.toString().concat(".reverse()");
     }
 }

@@ -1,24 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class dtd extends c4 {
-    public static final Parcelable.Creator<dtd> CREATOR = new wa7((byte) 25);
-    public final String a;
+public abstract class dtd {
+    public static final ExecutorService a;
 
-    public dtd(String str) {
-        str.getClass();
-        this.a = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 1, this.a);
-        umf.s(parcel, r);
+    static {
+        w58 w58Var = new w58();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), w58Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

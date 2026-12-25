@@ -1,23 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ky6 extends c4 {
-    public static final Parcelable.Creator<ky6> CREATOR = new gre(22);
-    public final String a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ky6 extends g26 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
 
-    public ky6(String str) {
-        zkf.i(str, "json must not be null");
-        this.a = str;
+    @Override // g26
+    public final iw6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        w76 w76Var = new w76();
+        w76Var.g = yw2.n(1, 1, a);
+        return w76Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.s(parcel, r);
+    @Override // g26
+    public final char c() {
+        return '$';
     }
 }

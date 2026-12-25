@@ -6,9 +6,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class be0 extends xja {
+public final class be0 extends xia {
     public boolean i2;
     public final /* synthetic */ ie0 j2;
 
@@ -19,7 +19,7 @@ public final class be0 extends xja {
         this.i2 = true;
     }
 
-    @Override // xja
+    @Override // xia
     public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         int i;
         TLRPC.TL_emojiList tL_emojiList;
@@ -29,10 +29,10 @@ public final class be0 extends xja {
         ie0 ie0Var = this.j2;
         if (z2) {
             i2 = ((e) ie0Var).currentAccount;
-            tL_emojiList = x57.e0(i2).P1;
+            tL_emojiList = i57.e0(i2).P1;
         } else {
             i = ((e) ie0Var).currentAccount;
-            tL_emojiList = x57.e0(i).Q1;
+            tL_emojiList = i57.e0(i).Q1;
         }
         if (tL_emojiList != null) {
             z = tL_emojiList.document_id.contains(Long.valueOf(document != null ? document.id : l != null ? l.longValue() : 0L));
@@ -42,7 +42,7 @@ public final class be0 extends xja {
         ie0Var.w0(z, l != null ? l.longValue() : 0L, document);
     }
 
-    @Override // xja, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // xia, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (this.i2) {

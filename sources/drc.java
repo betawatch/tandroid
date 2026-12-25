@@ -1,28 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class drc implements fob {
-    public final /* synthetic */ jrc a;
+public final /* synthetic */ class drc implements we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lrc b;
 
-    public drc(jrc jrcVar) {
-        this.a = jrcVar;
+    public /* synthetic */ drc(lrc lrcVar, byte b) {
+        this.a = b;
+        this.b = lrcVar;
     }
 
-    @Override // fob
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override // fob
-    public final boolean d() {
-        return this.a.b.c();
-    }
-
-    @Override // fob
-    public final void e(TLRPC.Document document, String str, Object obj, bi7 bi7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        lrc lrcVar = this.b;
+        switch (b) {
+            case 0:
+                lrcVar.finishFragment();
+                break;
+            case 1:
+                lrcVar.J0();
+                lrcVar.finishFragment();
+                break;
+            case 2:
+                lrcVar.U = "";
+                lrcVar.M0(false);
+                break;
+            case 3:
+                lrcVar.p0();
+                break;
+            default:
+                lrcVar.w0();
+                break;
+        }
     }
 }

@@ -1,38 +1,29 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class bwc extends iy5 {
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class bwc extends vuc {
+    public final z6c f0;
+    public qr2 g0;
+    public boolean h0;
 
-    public bwc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    public bwc(Context context, z6c z6cVar) {
+        super(6, 0, z6cVar, context, false, false);
+        this.f0 = z6cVar;
+        this.c.setTextSize(14);
+        this.b.setTranslationY(-cn.O(0.33f));
+        this.c.setTranslationY(-cn.O(0.67f));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // vuc
+    public final void i(int i) {
+        qr2 qr2Var;
+        super.i(i);
+        if (!this.h0 || (qr2Var = this.g0) == null) {
+            return;
         }
-        if (obj == null || bwc.class != obj.getClass()) {
-            return false;
-        }
-        bwc bwcVar = (bwc) obj;
-        return this.a.equals(bwcVar.a) && Objects.equals(this.b, bwcVar.b) && this.c.equals(bwcVar.c);
-    }
-
-    public final int hashCode() {
-        int k = ax2.k(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((k + (str != null ? str.hashCode() : 0)) * 31);
-    }
-
-    @Override // iy5
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+        this.a.setImageDrawable(qr2Var);
     }
 }

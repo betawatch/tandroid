@@ -14,9 +14,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tlgen.TLMethod_messages_setDefaultHistoryTTL;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class q90 extends e implements f38 {
+public final class q90 extends e implements r28 {
     public p90 a;
     public p90 b;
     public p90 c;
@@ -25,7 +25,7 @@ public final class q90 extends e implements f38 {
     public LinearLayout f;
     public final ArrayList h;
     public int n;
-    public sga r;
+    public tfa r;
 
     public q90() {
         super(null);
@@ -37,59 +37,59 @@ public final class q90 extends e implements f38 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(xo6.M0(2131753804, null));
+        this.simpleActionBar.setTitle(uo6.M0(2131753804, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 5));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         t1 t1Var = new t1(getParentActivity(), (byte) 9);
-        sga sgaVar = new sga(getParentActivity(), t1Var, this.resourceProvider, true);
-        this.r = sgaVar;
-        sgaVar.setDrawBackground(true);
+        tfa tfaVar = new tfa(getParentActivity(), t1Var, this.resourceProvider, true);
+        this.r = tfaVar;
+        tfaVar.setDrawBackground(true);
         this.r.setOverScrollMode(0);
         t1Var.setOrientation(1);
         this.r.addView(t1Var);
         frameLayout.addView(this.r);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        pmb pmbVar = new pmb(context, this.currentAccount);
-        pmbVar.setStickerNum(10);
-        frameLayout2.addView(pmbVar, mgf.e(j38.N1, j38.N1, 17));
+        qlb qlbVar = new qlb(context, this.currentAccount);
+        qlbVar.setStickerNum(10);
+        frameLayout2.addView(qlbVar, eff.e(v28.N1, v28.N1, 17));
         frameLayout2.setTag(-33024);
-        t1Var.addView(frameLayout2, mgf.o(-1, j38.z2));
+        t1Var.addView(frameLayout2, eff.o(-1, v28.z2));
         LinearLayout linearLayout = new LinearLayout(getParentActivity());
         this.f = linearLayout;
         linearLayout.setOrientation(1);
-        n9c.h(l8c.X5, null, this.f);
-        t1Var.addView(this.f, mgf.o(-1, -2));
-        xr5 xr5Var = new xr5(getParentActivity());
-        xr5Var.setText(xo6.M0(2131748223, null));
-        this.f.addView(xr5Var);
+        f8c.h(d7c.X5, null, this.f);
+        t1Var.addView(this.f, eff.o(-1, -2));
+        tr5 tr5Var = new tr5(getParentActivity());
+        tr5Var.setText(uo6.M0(2131748226, null));
+        this.f.addView(tr5Var);
         p90 p90Var = new p90(getParentActivity(), null);
         this.a = p90Var;
-        p90Var.c(xo6.M0(2131744914, null), false, true);
+        p90Var.c(uo6.M0(2131744917, null), false, true);
         p90 p90Var2 = this.a;
         p90Var2.e = 0;
         this.f.addView(p90Var2);
         p90 p90Var3 = new p90(getParentActivity(), null);
         this.b = p90Var3;
-        p90Var3.c(xo6.M0(2131753829, null), false, true);
+        p90Var3.c(uo6.M0(2131753829, null), false, true);
         p90 p90Var4 = this.b;
         p90Var4.e = 1440;
         this.f.addView(p90Var4);
         p90 p90Var5 = new p90(getParentActivity(), null);
         this.c = p90Var5;
-        p90Var5.c(xo6.M0(2131753827, null), false, true);
+        p90Var5.c(uo6.M0(2131753827, null), false, true);
         p90 p90Var6 = this.c;
         p90Var6.e = 10080;
         this.f.addView(p90Var6);
         p90 p90Var7 = new p90(getParentActivity(), null);
         this.d = p90Var7;
-        p90Var7.c(xo6.M0(2131753828, null), false, true);
+        p90Var7.c(uo6.M0(2131753828, null), false, true);
         p90 p90Var8 = this.d;
         p90Var8.e = 44640;
         this.f.addView(p90Var8);
         p90 p90Var9 = new p90(getParentActivity(), null);
         this.e = p90Var9;
-        p90Var9.c(xo6.M0(2131745087, null), false, false);
+        p90Var9.c(uo6.M0(2131745090, null), false, false);
         this.e.b.setVisibility(8);
         this.f.addView(this.e);
         p90 p90Var10 = this.a;
@@ -100,9 +100,9 @@ public final class q90 extends e implements f38 {
         arrayList.add(this.d);
         arrayList.add(this.e);
         j0();
-        s5c s5cVar = new s5c(12, this.resourceProvider, context);
-        s5cVar.setText(cn.R2(xo6.M0(2131749192, null), -1, 0, new o1(this, (byte) 6), null));
-        t1Var.addView(s5cVar, mgf.o(-1, -2));
+        m4c m4cVar = new m4c(12, this.resourceProvider, context);
+        m4cVar.setText(cn.R2(uo6.M0(2131749195, null), -1, 0, new o1(this, (byte) 6), null));
+        t1Var.addView(m4cVar, eff.o(-1, -2));
         h0(this.n, false);
         return this.fragmentView;
     }
@@ -122,7 +122,7 @@ public final class q90 extends e implements f38 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final sga getScrollViewForSimpleGlass() {
+    public final tfa getScrollViewForSimpleGlass() {
         return this.r;
     }
 
@@ -134,7 +134,7 @@ public final class q90 extends e implements f38 {
         fade.setDuration(150L);
         transitionSet.addTransition(new Fade(2).setDuration(150L)).addTransition(changeBounds).addTransition(fade);
         transitionSet.setOrdering(0);
-        transitionSet.setInterpolator((TimeInterpolator) m93.f);
+        transitionSet.setInterpolator((TimeInterpolator) k93.f);
         TransitionManager.beginDelayedTransition(this.f, transitionSet);
         int i2 = 0;
         while (true) {
@@ -164,7 +164,7 @@ public final class q90 extends e implements f38 {
                 p90 p90Var = new p90(getParentActivity(), null);
                 p90Var.d = true;
                 p90Var.e = i;
-                p90Var.c(xo6.a0("AutoDeleteAfterShort", null, 2131753826, xo6.c0(i * 60)), false, true);
+                p90Var.c(uo6.a0("AutoDeleteAfterShort", null, 2131753826, uo6.c0(i * 60)), false, true);
                 arrayList.add(size, p90Var);
                 this.f.addView(p90Var, size);
                 j0();
@@ -197,7 +197,7 @@ public final class q90 extends e implements f38 {
         if (!z || (i = ((p90) view).e) <= 0) {
             return;
         }
-        y50.w(xo6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753811, xo6.c0(i * 60)), d61.b0(this), R.raw.fire_on, 36);
+        y50.w(uo6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753811, uo6.c0(i * 60)), b61.b0(this), R.raw.fire_on, 36);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -213,10 +213,10 @@ public final class q90 extends e implements f38 {
                 return;
             }
             View view = (View) arrayList.get(i);
-            int i2 = l8c.X5;
-            int v0 = l8c.v0(null, i2, false);
-            int i3 = l8c.c6;
-            n9c.R(view, l8c.e0(v0, l8c.v0(null, i3, false)), n9c.M(i2), n9c.M(i3), null);
+            int i2 = d7c.X5;
+            int v0 = d7c.v0(null, i2, false);
+            int i3 = d7c.c6;
+            f8c.R(view, d7c.e0(v0, d7c.v0(null, i3, false)), f8c.M(i2), f8c.M(i3), null);
             ((p90) arrayList.get(i)).setOnClickListener(new j1(this, (byte) 15));
             i++;
         }
@@ -230,14 +230,14 @@ public final class q90 extends e implements f38 {
             this.n = 0;
         }
         getUserConfig().s();
-        getNotificationCenter().b(this, j38.B5);
+        getNotificationCenter().b(this, v28.B5);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, j38.B5);
+        getNotificationCenter().n(this, v28.B5);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -256,7 +256,7 @@ public final class q90 extends e implements f38 {
                     tLMethod_messages_setDefaultHistoryTTL.period = ((p90) arrayList.get(i)).e * 60;
                     getConnectionsManager().sendRequest(tLMethod_messages_setDefaultHistoryTTL, new o90());
                     getUserConfig().t0 = this.n;
-                    j38.f(this.currentAccount).k(j38.B5, new Object[0]);
+                    v28.f(this.currentAccount).k(v28.B5, new Object[0]);
                     return;
                 }
                 return;
@@ -270,7 +270,7 @@ public final class q90 extends e implements f38 {
         return true;
     }
 
-    @Override // f38
+    @Override // r28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
     }
 }

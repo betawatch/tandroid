@@ -1,25 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class oie {
-    public static bie a(Object obj, Object obj2) {
-        bie bieVar = (bie) obj;
-        bie bieVar2 = (bie) obj2;
-        if (!bieVar2.isEmpty()) {
-            if (!bieVar.a) {
-                if (bieVar.isEmpty()) {
-                    bieVar = new bie();
-                } else {
-                    bie bieVar3 = new bie(bieVar);
-                    bieVar3.a = true;
-                    bieVar = bieVar3;
-                }
-            }
-            bieVar.b();
-            if (!bieVar2.isEmpty()) {
-                bieVar.putAll(bieVar2);
-            }
+public final class oie implements k68 {
+    public static final oie a = new oie();
+
+    static {
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return bieVar;
+        throw null;
     }
 }

@@ -1,45 +1,18 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gcd implements mz3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mcd b;
+public final class gcd {
+    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
+    public final /* synthetic */ TL_wallet.nftItem b;
+    public final /* synthetic */ ycd c;
 
-    public /* synthetic */ gcd(mcd mcdVar, byte b) {
-        this.a = b;
-        this.b = mcdVar;
-    }
-
-    @Override // mz3
-    public final void a(g9b g9bVar, float f, float f2) {
-        byte b = this.a;
-        mcd mcdVar = this.b;
-        switch (b) {
-            case 0:
-                mcdVar.C = f;
-                mcdVar.a.invalidate();
-                break;
-            case 1:
-                mcdVar.c0 = f;
-                sk2 sk2Var = mcdVar.a;
-                sk2Var.invalidate();
-                if (sk2Var.getParent() instanceof View) {
-                    ((View) sk2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                mcdVar.a0 = f;
-                sk2 sk2Var2 = mcdVar.a;
-                sk2Var2.invalidate();
-                if (sk2Var2.getParent() instanceof View) {
-                    ((View) sk2Var2.getParent()).invalidate();
-                    break;
-                }
-                break;
-        }
+    public gcd(ycd ycdVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem) {
+        this.c = ycdVar;
+        this.a = tL_starGiftUnique;
+        this.b = nftitem;
     }
 }

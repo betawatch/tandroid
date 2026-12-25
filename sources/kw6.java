@@ -1,90 +1,77 @@
 // default package
 
-import java.io.DataInputStream;
-import java.io.EOFException;
+import android.os.Build;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class kw6 extends lw6 {
-    public final /* synthetic */ byte g;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kw6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pw6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kw6(l81 l81Var, lw6 lw6Var, String str, byte b) {
-        super(l81Var, lw6Var, str);
-        this.g = b;
+    public /* synthetic */ kw6(pw6 pw6Var, byte b) {
+        this.a = b;
+        this.b = pw6Var;
     }
 
-    public static void h(StringBuffer stringBuffer, lw6 lw6Var) {
-        lw6 lw6Var2 = (lw6) lw6Var.c;
-        if (lw6Var2 != null) {
-            h(stringBuffer, lw6Var2);
-            stringBuffer.append("/");
-        }
-        stringBuffer.append((String) lw6Var.d);
-    }
-
-    public final long i() {
-        return ((hk9) ((l81) this.b)).f();
-    }
-
-    public final boolean j() {
-        kw6 kw6Var = (kw6) this.f;
-        return (kw6Var != null ? kw6Var.i() : 0L) < i();
-    }
-
-    public final kw6 k(String str) {
-        while (i() > 0) {
-            kw6 c = c();
-            if (((String) c.d).matches(str)) {
-                return c;
-            }
-        }
-        wo6.o("atom type mismatch, not found: ".concat(str));
-        return null;
-    }
-
-    public final short l() {
-        return ((DataInputStream) this.e).readShort();
-    }
-
-    public final String m() {
-        byte[] bArr = new byte[(int) i()];
-        ((DataInputStream) this.e).readFully(bArr);
-        String str = new String(bArr, "UTF-8");
-        int indexOf = str.indexOf(0);
-        return indexOf < 0 ? str : str.substring(0, indexOf);
-    }
-
-    public final void n(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
-            if (skipBytes <= 0) {
-                throw new EOFException();
-            }
-            i2 += skipBytes;
-        }
-    }
-
-    @Override // lw6
-    public final String toString() {
-        switch (this.g) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        jb5 jb5Var;
+        mb5[] mb5VarArr;
+        byte b = this.a;
+        pw6 pw6Var = this.b;
+        switch (b) {
             case 0:
-                StringBuffer stringBuffer = new StringBuffer();
-                h(stringBuffer, this);
-                stringBuffer.append("[off=");
-                long j = ((l81) ((lw6) this.c).b).b;
-                l81 l81Var = (l81) this.b;
-                stringBuffer.append(j - l81Var.b);
-                stringBuffer.append(",pos=");
-                stringBuffer.append(l81Var.b);
-                stringBuffer.append(",len=");
-                hk9 hk9Var = (hk9) l81Var;
-                stringBuffer.append(hk9Var.f() + hk9Var.b);
-                stringBuffer.append("]");
-                return stringBuffer.toString();
+                if (Build.VERSION.SDK_INT >= 31 && (jb5Var = pw6Var.a0) != null) {
+                    jb5Var.c.d = 0L;
+                    pw6Var.b0.c.d = 0L;
+                    pw6Var.k0();
+                    break;
+                }
+                break;
+            case 1:
+                cn.F2(pw6Var.X);
+                break;
+            case 2:
+                pw6Var.x0();
+                break;
+            case 3:
+                kc1.r0(pw6Var);
+                break;
+            case 4:
+                pw6Var.y0();
+                break;
+            case 5:
+                new hz7(pw6Var, pw6Var.getParentActivity()).show();
+                break;
+            case 6:
+                pw6Var.presentFragment(new kc1(yw2.m("needFinishFragment", false)));
+                break;
+            case 7:
+                pw6Var.o0();
+                break;
+            case 8:
+                pw6Var.p0(false);
+                break;
             default:
-                return yz6.p(new StringBuilder("mp4[pos="), ((l81) this.b).b, "]");
+                if (pw6Var.getParentActivity() != null && (mb5VarArr = pw6Var.R) != null) {
+                    float width = ((r0.getWidth() / 2.0f) + (pw6Var.b.getWidth() - ((mb5VarArr[5].getX() + pw6Var.M.getX()) + r0.getWidth()))) / cn.p;
+                    ss5 ss5Var = new ss5(pw6Var.getParentActivity(), 3);
+                    pw6Var.X = ss5Var;
+                    ss5Var.setTranslationY(cn.M(4.0f) + (-pw6Var.S));
+                    pw6Var.X.setPadding(cn.M(7.33f), 0, cn.M(7.33f), 0);
+                    pw6Var.X.r(false);
+                    pw6Var.X.j(true);
+                    pw6Var.X.v(uo6.M0(2131743750, null));
+                    pw6Var.X.p(1.0f, (-width) + 7.33f);
+                    pw6Var.b.addView(pw6Var.X, eff.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    ss5 ss5Var2 = pw6Var.X;
+                    ss5Var2.u0 = new kw6(pw6Var, (byte) 1);
+                    ss5Var2.d = 8000L;
+                    ss5Var2.y();
+                    us5.r.b();
+                    break;
+                }
+                break;
         }
     }
 }

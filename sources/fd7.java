@@ -1,67 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.TreeSet;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class fd7 {
-    public final Object a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+    public final Context a;
+    public final String b;
 
-    public fd7(Object obj, int i, int i2, long j, int i3) {
-        this.a = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
+    public fd7(Context context) {
+        this.b = Build.VERSION.SDK_INT > 28 ? "date_modified" : "datetaken";
+        this.a = context;
     }
 
-    public final fd7 a(Object obj) {
-        if (this.a.equals(obj)) {
-            return this;
+    public final long[] a(Uri uri, boolean z) {
+        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
+        try {
+            if (query == null) {
+                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+            }
+            int count = query.getCount();
+            long[] jArr = new long[count];
+            int i = 0;
+            while (query.moveToNext() && i < count) {
+                int i2 = i + 1;
+                jArr[i] = (z ? 4294967296L : 0L) | (query.getInt(0) & 4294967295L);
+                i = i2;
+            }
+            if (i != count) {
+                jArr = Arrays.copyOf(jArr, i);
+            }
+            query.close();
+            return jArr;
+        } catch (Throwable th) {
+            if (query == null) {
+                throw th;
+            }
+            try {
+                query.close();
+                throw th;
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+                throw th;
+            }
         }
-        return new fd7(obj, this.b, this.c, this.d, this.e);
     }
 
-    public final boolean b(fd7 fd7Var) {
-        if (fd7Var == null) {
-            return false;
+    public final z63 b(String str, String[] strArr) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
+        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
+        return new z63(arrayList.toArray(new s25[0]), arrayList2.toArray(new s25[0]), (Object) hashMap, (byte) 10);
+    }
+
+    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
+        int i;
+        int i2;
+        int i3;
+        String str2 = this.b;
+        int i4 = 8;
+        int i5 = 7;
+        int i6 = 6;
+        int i7 = 4;
+        int i8 = 2;
+        int i9 = 5;
+        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
+        try {
+            if (query == null) {
+                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+            }
+            arrayList.ensureCapacity(arrayList.size() + query.getCount());
+            while (query.moveToNext()) {
+                String string = query.getString(3);
+                if (!TextUtils.isEmpty(string)) {
+                    int i10 = query.getInt(1);
+                    if (hashMap.containsKey(Integer.valueOf(i10))) {
+                        i = i8;
+                    } else {
+                        i = i8;
+                        hashMap.put(Integer.valueOf(i10), query.getString(i));
+                    }
+                    int i11 = query.getInt(0);
+                    int i12 = i7;
+                    long j = query.getLong(i12);
+                    if (z) {
+                        i3 = 0;
+                        i2 = i9;
+                    } else {
+                        i2 = i9;
+                        i3 = query.getInt(i2);
+                    }
+                    int i13 = i6;
+                    int i14 = i5;
+                    int i15 = i4;
+                    arrayList.add(new s25(i11, i10, i3, z ? (int) (query.getLong(i2) / 1000) : 0, query.getInt(i13), query.getInt(i14), j, query.getLong(i15), string, z));
+                    i7 = i12;
+                    i8 = i;
+                    i9 = i2;
+                    i6 = i13;
+                    i5 = i14;
+                    i4 = i15;
+                }
+            }
+            query.close();
+        } finally {
         }
-        if (this == fd7Var) {
-            return true;
+    }
+
+    public final bj4 d() {
+        if (Build.VERSION.SDK_INT < 30) {
+            return null;
         }
-        return this.a.equals(fd7Var.a) && this.b == fd7Var.b && this.c == fd7Var.c && this.d == fd7Var.d;
-    }
-
-    public final boolean c() {
-        return this.b != -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        Context context = this.a;
+        TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
+        if (treeSet.size() != 1) {
+            return null;
         }
-        if (!(obj instanceof fd7)) {
-            return false;
-        }
-        fd7 fd7Var = (fd7) obj;
-        return b(fd7Var) && this.e == fd7Var.e;
-    }
-
-    public final int hashCode() {
-        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
-    }
-
-    public fd7(long j, Object obj) {
-        this(obj, -1, -1, j, -1);
-    }
-
-    public fd7(Object obj, long j, int i) {
-        this(obj, -1, -1, j, i);
-    }
-
-    public fd7(Object obj) {
-        this(-1L, obj);
+        String str = (String) treeSet.iterator().next();
+        String str2 = str + ":" + MediaStore.getVersion(context, str);
+        long generation = MediaStore.getGeneration(context, str);
+        bj4 bj4Var = new bj4();
+        bj4Var.a = str2;
+        bj4Var.b = generation;
+        return bj4Var;
     }
 }

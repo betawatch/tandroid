@@ -1,144 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.util.Log;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class alf {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return wnf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return wnf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        wo6.j(dg9.m(i2, "negative size: "));
-        return null;
-    }
-
-    public static void b(int i, int i2, String str, boolean z) {
-        if (z) {
+    public static void a(int i, int i2, Intent intent, Executor executor, g73 g73Var, CancellationSignal cancellationSignal) {
+        x45 x45Var;
+        String string;
+        Bundle bundle;
+        boolean z = q73.c;
+        if (i != z) {
+            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
             return;
         }
-        wo6.j(wnf.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
-    }
-
-    public static void c(int i, String str, boolean z) {
-        if (z) {
+        l73 l73Var = q73.a;
+        if (i2 != -1) {
+            u45 t45Var = new t45(f4f.a(i2), (byte) 2);
+            if (i2 == 0) {
+                t45Var = new r45("activity is cancelled by the user.");
+            }
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (d83.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new z73(g73Var, t45Var, (byte) 2));
             return;
         }
-        wo6.j(wnf.a(str, Integer.valueOf(i)));
-    }
-
-    public static void d(long j, String str, boolean z) {
-        if (z) {
+        if (intent == null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (d83.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new i63(g73Var, (byte) 10));
             return;
         }
-        wo6.j(wnf.a(str, Long.valueOf(j)));
-    }
-
-    public static void e(Object obj, boolean z) {
-        if (!z) {
-            throw new IllegalArgumentException(String.valueOf(obj));
+        int i3 = Build.VERSION.SDK_INT;
+        u45 u45Var = null;
+        if (i3 >= 34) {
+            x45Var = u4.e(intent);
+        } else {
+            Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
+            x45Var = (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) ? null : new x45(z3f.a(string, bundle));
         }
-    }
-
-    public static void f(boolean z) {
-        if (z) {
+        if (x45Var != null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (d83.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new jg9(g73Var, x45Var, (byte) 25));
             return;
         }
-        qf8.d();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        wo6.j(wnf.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Object obj) {
-        if (z) {
-            return;
-        }
-        wo6.j(wnf.a(str, obj));
-    }
-
-    public static void i(boolean z, String str, Object obj, Object obj2) {
-        if (z) {
-            return;
-        }
-        wo6.j(wnf.a(str, obj, obj2));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = wnf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    wo6.j(dg9.m(i2, "negative size: "));
+        if (i3 >= 34) {
+            u45Var = u4.d(intent);
+        } else {
+            int i4 = u45.a;
+            Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
+            if (bundleExtra2 != null) {
+                String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
+                if (string2 == null) {
+                    to6.k("Bundle was missing exception type.");
                     return;
                 }
-                a = wnf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+                u45Var = k1f.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
             }
-            throw new IndexOutOfBoundsException(a);
         }
-    }
-
-    public static void k(Object obj) {
-        obj.getClass();
-    }
-
-    public static void l(Object obj, String str) {
-        if (obj != null) {
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (d83.a(cancellationSignal)) {
             return;
         }
-        uod.j(str);
-    }
-
-    public static void m(int i, int i2) {
-        if (i < 0 || i > i2) {
-            hv3.e(a(i, i2, "index"));
-        }
-    }
-
-    public static void n(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? a(i, i3, "start index") : (i2 < 0 || i2 > i3) ? a(i2, i3, "end index") : wnf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static void o(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        w5c.h(wnf.a(str, Integer.valueOf(i)));
-    }
-
-    public static void p(Object obj, boolean z) {
-        if (!z) {
-            throw new IllegalStateException(String.valueOf(obj));
-        }
-    }
-
-    public static void q(boolean z) {
-        if (z) {
-            return;
-        }
-        w5c.e();
-    }
-
-    public static void r(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        w5c.h(wnf.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void s(boolean z, String str, Object obj) {
-        if (z) {
-            return;
-        }
-        w5c.h(wnf.a(str, obj));
+        executor.execute(new z73(g73Var, u45Var, (byte) 1));
     }
 }

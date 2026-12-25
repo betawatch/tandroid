@@ -1,66 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class hq4 extends FrameLayout implements e8c {
-    public TextView a;
-    public TextView b;
-    public md9 c;
-    public boolean d;
-    public TLRPC.TL_dialogFilterSuggested e;
-
-    public TLRPC.TL_dialogFilterSuggested getSuggestedFilter() {
-        return this.e;
+public final class hq4 extends rh3 {
+    @Override // rh3
+    public final void D(vo9 vo9Var) {
+        View view = vo9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(vo9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new d42(this, vo9Var, animate, view, (byte) 3)).start();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, l8c.h0);
-        }
+    @Override // rh3
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setText(this.c.getText());
-        accessibilityNodeInfo.setClassName("android.widget.Button");
+    @Override // rh3
+    public final long L() {
+        return 0L;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cn.M(64.0f));
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        TextView textView = this.a;
-        md9 md9Var = this.c;
-        measureChildWithMargins(textView, i, md9Var.getMeasuredWidth(), i2, 0);
-        measureChildWithMargins(this.b, i, md9Var.getMeasuredWidth(), i2, 0);
+    @Override // eo9
+    public final long h() {
+        return 220L;
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.c.setOnClickListener(onClickListener);
+    @Override // eo9
+    public final long j() {
+        return 220L;
     }
 
-    @Override // e8c
-    public final void updateColors() {
-        try {
-            this.c.setProgressColor(l8c.v0(null, l8c.wi, false));
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // rh3, o4b
+    public final void p(vo9 vo9Var) {
+        super.p(vo9Var);
+        View view = vo9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

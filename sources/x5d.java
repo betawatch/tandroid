@@ -1,21 +1,22 @@
 // default package
 
-import java.util.ArrayList;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public interface x5d {
-    void I();
+public final class x5d implements RendererCommon.RendererEvents {
+    public final /* synthetic */ h6d a;
 
-    void a(float f);
+    public x5d(h6d h6dVar) {
+        this.a = h6dVar;
+    }
 
-    boolean b();
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        cn.g3(new ulc(this, (byte) 28));
+    }
 
-    void d(int i, boolean z);
-
-    void e();
-
-    boolean j(int i);
-
-    void x(ArrayList arrayList);
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    }
 }

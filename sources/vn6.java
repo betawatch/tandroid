@@ -1,192 +1,24 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.SystemClock;
-import android.os.Trace;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vn6 extends Handler implements Runnable {
-    public final int a;
-    public final wn6 b;
-    public final long c;
-    public tn6 d;
-    public IOException e;
-    public int f;
-    public Thread h;
-    public boolean n;
-    public volatile boolean r;
-    public final /* synthetic */ bb7 s;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vn6(bb7 bb7Var, Looper looper, wn6 wn6Var, tn6 tn6Var, int i, long j) {
-        super(looper);
-        this.s = bb7Var;
-        this.b = wn6Var;
-        this.d = tn6Var;
-        this.a = i;
-        this.c = j;
-    }
-
-    public final void a(boolean z) {
-        this.r = z;
-        this.e = null;
-        if (hasMessages(1)) {
-            this.n = true;
-            removeMessages(1);
-            if (!z) {
-                sendEmptyMessage(2);
-            }
+public final class vn6 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public vn6(Throwable th) {
+        super(r0.toString(), th);
+        String str;
+        StringBuilder sb = new StringBuilder("Unexpected ");
+        sb.append(th.getClass().getSimpleName());
+        if (th.getMessage() != null) {
+            str = ": " + th.getMessage();
         } else {
-            synchronized (this) {
-                this.n = true;
-                this.b.i();
-                Thread thread = this.h;
-                if (thread != null) {
-                    thread.interrupt();
-                }
-            }
+            str = "";
         }
-        if (z) {
-            this.s.c = null;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            tn6 tn6Var = this.d;
-            tn6Var.getClass();
-            tn6Var.l(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
-            this.d = null;
-        }
-    }
-
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        tn6 tn6Var = this.d;
-        tn6Var.getClass();
-        tn6Var.F(this.b, elapsedRealtime, j, this.f);
-        this.e = null;
-        bb7 bb7Var = this.s;
-        hr9 hr9Var = (hr9) bb7Var.b;
-        vn6 vn6Var = (vn6) bb7Var.c;
-        vn6Var.getClass();
-        hr9Var.execute(vn6Var);
-    }
-
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        if (this.r) {
-            return;
-        }
-        int i = message.what;
-        if (i == 1) {
-            b();
-            return;
-        }
-        if (i == 4) {
-            throw ((Error) message.obj);
-        }
-        this.s.c = null;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        tn6 tn6Var = this.d;
-        tn6Var.getClass();
-        if (this.n) {
-            tn6Var.l(this.b, elapsedRealtime, j, false);
-            return;
-        }
-        int i2 = message.what;
-        if (i2 == 2) {
-            try {
-                tn6Var.u(this.b, elapsedRealtime, j);
-                return;
-            } catch (RuntimeException e) {
-                j3e.e("LoadTask", "Unexpected exception handling load completed", e);
-                this.s.d = new yn6(e);
-                return;
-            }
-        }
-        if (i2 == 3) {
-            IOException iOException = (IOException) message.obj;
-            this.e = iOException;
-            int i3 = this.f + 1;
-            this.f = i3;
-            un6 V = tn6Var.V(this.b, elapsedRealtime, j, iOException, i3);
-            byte b = V.a;
-            if (b == 3) {
-                this.s.d = this.e;
-                return;
-            }
-            if (b != 2) {
-                if (b == 1) {
-                    this.f = 1;
-                }
-                long j2 = V.b;
-                if (j2 == -9223372036854775807L) {
-                    j2 = Math.min((this.f - 1) * 1000, 5000);
-                }
-                bb7 bb7Var = this.s;
-                alf.q(((vn6) bb7Var.c) == null);
-                bb7Var.c = this;
-                if (j2 > 0) {
-                    sendEmptyMessageDelayed(1, j2);
-                } else {
-                    b();
-                }
-            }
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        try {
-            synchronized (this) {
-                z = this.n;
-                this.h = Thread.currentThread();
-            }
-            if (!z) {
-                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
-                try {
-                    this.b.a();
-                    Trace.endSection();
-                } catch (Throwable th) {
-                    Trace.endSection();
-                    throw th;
-                }
-            }
-            synchronized (this) {
-                this.h = null;
-                Thread.interrupted();
-            }
-            if (this.r) {
-                return;
-            }
-            sendEmptyMessage(2);
-        } catch (IOException e) {
-            if (this.r) {
-                return;
-            }
-            obtainMessage(3, e).sendToTarget();
-        } catch (Error e2) {
-            if (!this.r) {
-                j3e.e("LoadTask", "Unexpected error loading stream", e2);
-                obtainMessage(4, e2).sendToTarget();
-            }
-            throw e2;
-        } catch (Exception e3) {
-            if (this.r) {
-                return;
-            }
-            j3e.e("LoadTask", "Unexpected exception loading stream", e3);
-            obtainMessage(3, new yn6(e3)).sendToTarget();
-        } catch (OutOfMemoryError e4) {
-            if (this.r) {
-                return;
-            }
-            j3e.e("LoadTask", "OutOfMemory error loading stream", e4);
-            obtainMessage(3, new yn6(e4)).sendToTarget();
-        }
+        sb.append(str);
     }
 }

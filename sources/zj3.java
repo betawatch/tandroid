@@ -1,20 +1,11 @@
 // default package
 
-import java.util.List;
+import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zj3 {
-    public final byte a;
-    public final ix4 b;
-    public final List c;
-    public final long d;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public zj3(int i, long j, ix4 ix4Var, List list) {
-        this.a = i;
-        this.b = ix4Var;
-        this.c = list;
-        this.d = j;
+public final /* synthetic */ class zj3 implements izc {
+    @Override // izc
+    public final void a(long j, long j2, gx4 gx4Var, MediaFormat mediaFormat) {
     }
 }

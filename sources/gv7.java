@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class gv7 implements ot7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class gv7 implements at7 {
+    public final int a;
 
-    public gv7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+    public gv7(int i) {
+        tjf.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
+        this.a = i;
     }
 
-    @Override // ot7
-    public final ix4 a() {
+    @Override // at7
+    public final gx4 a() {
         return null;
     }
 
-    @Override // ot7
+    @Override // at7
     public final byte[] c() {
         return null;
     }
@@ -31,24 +24,18 @@ public final class gv7 implements ot7 {
         if (this == obj) {
             return true;
         }
-        if (obj != null && gv7.class == obj.getClass()) {
-            gv7 gv7Var = (gv7) obj;
-            if (this.a == gv7Var.a && this.b == gv7Var.b && this.c == gv7Var.c && this.d == gv7Var.d && this.e == gv7Var.e) {
-                return true;
-            }
-        }
-        return false;
+        return (obj instanceof gv7) && this.a == ((gv7) obj).a;
     }
 
     public final int hashCode() {
-        return ghf.b(this.e) + ((ghf.b(this.d) + ((ghf.b(this.c) + ((ghf.b(this.b) + ((ghf.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+        return 527 + this.a;
     }
 
     public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+        return "Orientation= " + this.a;
     }
 
-    @Override // ot7
-    public final void b(y67 y67Var) {
+    @Override // at7
+    public final void b(j67 j67Var) {
     }
 }

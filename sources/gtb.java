@@ -1,28 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class gtb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+public final /* synthetic */ class gtb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uub b;
+    public final /* synthetic */ boolean c;
 
-    public gtb(h8c h8cVar, Context context, boolean z) {
-        super(context);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        rl4.w(textView, l8c.d5, h8cVar, 1, 20.0f);
-        addView(textView, mgf.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        n9c.X(textView2, l8c.k5, h8cVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, mgf.t(-1, -2, 55, 27, 0, 27, 13));
+    public /* synthetic */ gtb(uub uubVar, boolean z, byte b) {
+        this.a = b;
+        this.b = uubVar;
+        this.c = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        uub uubVar = this.b;
+        switch (b) {
+            case 0:
+                uubVar.V = null;
+                uubVar.e = false;
+                uubVar.p(z);
+                break;
+            case 1:
+                uubVar.d(z);
+                break;
+            default:
+                if (!z) {
+                    uubVar.N0.b(false, false);
+                    break;
+                }
+                break;
         }
     }
 }

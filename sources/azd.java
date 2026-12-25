@@ -1,49 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class azd implements b0e {
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public azd(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return b0e.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+public final class azd extends pqd {
+    public final rzd Z(og1 og1Var, hx5 hx5Var, gxd gxdVar) {
+        rzd gzdVar;
+        Parcel R = R();
+        r7e.c(R, og1Var);
+        r7e.d(R, hx5Var);
+        r7e.d(R, gxdVar);
+        Parcel T = T(R, 3);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = lzd.b;
+        if (readStrongBinder == null) {
+            gzdVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastSession");
+            gzdVar = queryLocalInterface instanceof rzd ? (rzd) queryLocalInterface : new gzd(readStrongBinder, "com.google.android.gms.cast.framework.ICastSession", (byte) 3);
         }
-        if (!(obj instanceof b0e)) {
-            return false;
+        T.recycle();
+        return gzdVar;
+    }
+
+    public final y0e a0(m68 m68Var, hx5 hx5Var, hx5 hx5Var2) {
+        y0e n0eVar;
+        Parcel R = R();
+        r7e.d(R, m68Var);
+        r7e.d(R, hx5Var);
+        r7e.d(R, hx5Var2);
+        Parcel T = T(R, 5);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = p0e.b;
+        if (readStrongBinder == null) {
+            n0eVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IReconnectionService");
+            n0eVar = queryLocalInterface instanceof y0e ? (y0e) queryLocalInterface : new n0e(readStrongBinder, "com.google.android.gms.cast.framework.IReconnectionService", (byte) 3);
         }
-        b0e b0eVar = (b0e) obj;
-        return this.a == b0eVar.zza() && tzd.a.equals(b0eVar.zzb());
+        T.recycle();
+        return n0eVar;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (tzd.a.hashCode() ^ 2041407134);
+    public final r1e b0(String str, String str2, gxd gxdVar) {
+        r1e e1eVar;
+        Parcel R = R();
+        R.writeString(str);
+        R.writeString(str2);
+        r7e.d(R, gxdVar);
+        Parcel T = T(R, 2);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i = n1e.b;
+        if (readStrongBinder == null) {
+            e1eVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ISession");
+            e1eVar = queryLocalInterface instanceof r1e ? (r1e) queryLocalInterface : new e1e(readStrongBinder, "com.google.android.gms.cast.framework.ISession", (byte) 3);
+        }
+        T.recycle();
+        return e1eVar;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + tzd.a + ')';
+    public final c9f c0(m68 m68Var, gxd gxdVar, int i, int i2) {
+        c9f ixeVar;
+        Parcel R = R();
+        r7e.d(R, m68Var);
+        r7e.d(R, gxdVar);
+        R.writeInt(i);
+        R.writeInt(i2);
+        R.writeInt(0);
+        R.writeLong(2097152L);
+        R.writeInt(5);
+        R.writeInt(v28.D5);
+        R.writeInt(10000);
+        Parcel T = T(R, 6);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i3 = o3f.b;
+        if (readStrongBinder == null) {
+            ixeVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
+            ixeVar = queryLocalInterface instanceof c9f ? (c9f) queryLocalInterface : new ixe(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
+        }
+        T.recycle();
+        return ixeVar;
     }
 
-    @Override // b0e
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // b0e
-    public final tzd zzb() {
-        return tzd.a;
+    public final c9f d0(m68 m68Var, m68 m68Var2, gxd gxdVar, int i, int i2) {
+        c9f ixeVar;
+        Parcel R = R();
+        r7e.d(R, m68Var);
+        r7e.d(R, m68Var2);
+        r7e.d(R, gxdVar);
+        R.writeInt(i);
+        R.writeInt(i2);
+        R.writeInt(0);
+        R.writeLong(2097152L);
+        R.writeInt(5);
+        R.writeInt(v28.D5);
+        R.writeInt(10000);
+        Parcel T = T(R, 7);
+        IBinder readStrongBinder = T.readStrongBinder();
+        int i3 = o3f.b;
+        if (readStrongBinder == null) {
+            ixeVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
+            ixeVar = queryLocalInterface instanceof c9f ? (c9f) queryLocalInterface : new ixe(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
+        }
+        T.recycle();
+        return ixeVar;
     }
 }

@@ -1,43 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class dw3 extends x1 {
+    public final /* synthetic */ byte a;
+    public final hn0 b;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class dw3 extends View {
-    public boolean a;
-    public final Paint b;
-    public final h8c c;
-
-    public dw3(Context context, h8c h8cVar) {
-        super(context);
-        this.b = new Paint();
-        this.c = h8cVar;
-        setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.a;
-        h8c h8cVar = this.c;
-        Paint paint = this.b;
-        if (z) {
-            paint.setColor(or2.f(0.2f, -16777216, l8c.u0(l8c.dh, h8cVar)));
-        } else {
-            paint.setColor(l8c.u0(l8c.X6, h8cVar));
+    public dw3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new n6c();
+                break;
+            default:
+                this.b = new cw3();
+                break;
         }
-        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
     }
 
-    public void setForceDarkTheme(boolean z) {
-        this.a = z;
+    @Override // x1
+    public final boolean b(hn0 hn0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(hn0Var);
+        }
+    }
+
+    @Override // x1
+    public final hn0 e() {
+        byte b = this.a;
+        hn0 hn0Var = this.b;
+        switch (b) {
+            case 0:
+                return (cw3) hn0Var;
+            default:
+                return (n6c) hn0Var;
+        }
+    }
+
+    @Override // x1
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override // x1
+    public final fp2 h(gw3 gw3Var) {
+        switch (this.a) {
+            case 0:
+                return fp2.a(gw3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

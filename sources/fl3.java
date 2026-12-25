@@ -1,64 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+@Retention(RetentionPolicy.RUNTIME)
 /* loaded from: classes.dex */
-public final class fl3 {
-    public final ei9 a;
-    public final byte b;
-    public final byte c;
+public @interface fl3 {
+    int objectTypeIndication() default -1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fl3(ei9 ei9Var, int i, int i2) {
-        clf.a(ei9Var, "Null dependency anInterface.");
-        this.a = ei9Var;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public static fl3 a(ei9 ei9Var) {
-        return new fl3(ei9Var, 1, 0);
-    }
-
-    public static fl3 b(Class cls) {
-        return new fl3(1, 0, cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof fl3)) {
-            return false;
-        }
-        fl3 fl3Var = (fl3) obj;
-        return this.a.equals(fl3Var.a) && this.b == fl3Var.b && this.c == fl3Var.c;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
-        sb.append(this.a);
-        sb.append(", type=");
-        byte b = this.b;
-        sb.append(b == 1 ? "required" : b == 0 ? "optional" : "set");
-        sb.append(", injection=");
-        byte b2 = this.c;
-        if (b2 == 0) {
-            str = "direct";
-        } else if (b2 == 1) {
-            str = "provider";
-        } else {
-            if (b2 != 2) {
-                ft7.h(dg9.m(b2, "Unsupported injection: "));
-                return null;
-            }
-            str = "deferred";
-        }
-        return y50.k(sb, str, "}");
-    }
-
-    public fl3(int i, int i2, Class cls) {
-        this(ei9.a(cls), i, i2);
-    }
+    int[] tags();
 }

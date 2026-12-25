@@ -7,22 +7,22 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class AlertDialog$Builder {
     public final ef a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, h8c h8cVar, Context context) {
+    public AlertDialog$Builder(int i, z6c z6cVar, Context context) {
         this.b = new boolean[3];
-        if (context == null && (context = cn.X(LaunchActivity.O1)) == null) {
+        if (context == null && (context = cn.X(LaunchActivity.N1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, h8cVar, context);
+        this.a = a(i, z6cVar, context);
     }
 
-    public ef a(int i, h8c h8cVar, Context context) {
-        return new ef(i, h8cVar, context);
+    public ef a(int i, z6c z6cVar, Context context) {
+        return new ef(i, z6cVar, context);
     }
 
     public final void b() {
@@ -91,11 +91,11 @@ public class AlertDialog$Builder {
         efVar.d0 = hashMap;
     }
 
-    public final void m(int i, h8c h8cVar) {
+    public final void m(int i, z6c z6cVar) {
         ef efVar = this.a;
         efVar.h0 = i;
-        efVar.i0 = h8cVar;
-        efVar.g0 = l8c.u0(i, h8cVar);
+        efVar.i0 = z6cVar;
+        efVar.g0 = d7c.u0(i, z6cVar);
     }
 
     public final void n(View view) {
@@ -115,7 +115,7 @@ public class AlertDialog$Builder {
                 return efVar;
             }
             if (zArr[i] && (textView = (TextView) efVar.d(-(i + 1))) != null) {
-                n9c.X(textView, l8c.k7, efVar.m1);
+                f8c.X(textView, d7c.k7, efVar.m1);
             }
             i++;
         }
@@ -129,8 +129,8 @@ public class AlertDialog$Builder {
         return this;
     }
 
-    public AlertDialog$Builder(Context context, h8c h8cVar) {
-        this(0, h8cVar, context);
+    public AlertDialog$Builder(Context context, z6c z6cVar) {
+        this(0, z6cVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

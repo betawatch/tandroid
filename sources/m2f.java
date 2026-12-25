@@ -1,23 +1,23 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class m2f {
-    public static vze a(int i) {
-        if (i == 0) {
-            return vze.b;
+    public static final void a(i23 i23Var, Throwable th) {
+        try {
+            zl zlVar = (zl) i23Var.get(zt7.a);
+            if (zlVar != null) {
+                zlVar.d(th);
+            } else {
+                h2f.a(i23Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                b8f.a(runtimeException, th);
+                th = runtimeException;
+            }
+            h2f.a(i23Var, th);
         }
-        if (i == 1) {
-            return vze.c;
-        }
-        if (i == 2) {
-            return vze.d;
-        }
-        if (i == 3) {
-            return vze.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return vze.f;
     }
 }

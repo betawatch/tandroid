@@ -1,720 +1,271 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.SpannedString;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import android.text.style.AbsoluteSizeSpan;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
-import android.text.style.StrikethroughSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import j$.util.DesugarCollections;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
+import org.json.JSONObject;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class tnd {
-    public static final Pattern a = Pattern.compile("^(\\S+)\\s+-->\\s+(\\S+)((?:.|\\f)*+)?$");
-    public static final Pattern b = Pattern.compile("(\\S+?):(\\S+)");
-    public static final Map c;
-    public static final Map d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tnd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z b;
 
-    static {
-        HashMap hashMap = new HashMap();
-        hashMap.put("white", -1);
-        hashMap.put("lime", -16711936);
-        hashMap.put("cyan", -16711681);
-        hashMap.put("red", -65536);
-        hashMap.put("yellow", -256);
-        hashMap.put("magenta", -65281);
-        hashMap.put("blue", -16776961);
-        hashMap.put("black", -16777216);
-        c = DesugarCollections.unmodifiableMap(hashMap);
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("bg_white", -1);
-        hashMap2.put("bg_lime", -16711936);
-        hashMap2.put("bg_cyan", -16711681);
-        hashMap2.put("bg_red", -65536);
-        hashMap2.put("bg_yellow", -256);
-        hashMap2.put("bg_magenta", -65281);
-        hashMap2.put("bg_blue", -16776961);
-        hashMap2.put("bg_black", -16777216);
-        d = DesugarCollections.unmodifiableMap(hashMap2);
+    public /* synthetic */ tnd(z zVar, byte b) {
+        this.a = b;
+        this.b = zVar;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static void a(String str, qnd qndVar, List list, SpannableStringBuilder spannableStringBuilder, List list2) {
-        char c2;
+    private final void a() {
+        vnd vndVar;
+        JSONObject jSONObject;
+        mnd mndVar;
+        mnd mndVar2;
+        rnd rndVar;
+        z zVar;
+        boolean z;
+        String str;
+        dnd g;
         int i;
+        double d;
         int i2;
         int i3;
-        int i4 = qndVar.b;
-        int length = spannableStringBuilder.length();
-        String str2 = qndVar.a;
-        str2.getClass();
-        int i5 = -1;
-        switch (str2.hashCode()) {
-            case 0:
-                if (str2.equals("")) {
-                    c2 = 0;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case j38.i1 /* 98 */:
-                if (str2.equals("b")) {
-                    c2 = 1;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case j38.j1 /* 99 */:
-                if (str2.equals("c")) {
-                    c2 = 2;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case j38.p1 /* 105 */:
-                if (str2.equals("i")) {
-                    c2 = 3;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case j38.B1 /* 117 */:
-                if (str2.equals("u")) {
-                    c2 = 4;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case j38.C1 /* 118 */:
-                if (str2.equals("v")) {
-                    c2 = 5;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3314158:
-                if (str2.equals("lang")) {
-                    c2 = 6;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3511770:
-                if (str2.equals("ruby")) {
-                    c2 = 7;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            default:
-                c2 = 65535;
-                break;
+        z zVar2 = this.b;
+        synchronized (zVar2.s) {
+            vndVar = zVar2.O;
+            zVar2.O = null;
+            jSONObject = zVar2.P;
+            zVar2.P = null;
+            zVar2.Q = false;
         }
-        switch (c2) {
-            case 0:
-            case 6:
-                break;
-            case 1:
-                spannableStringBuilder.setSpan(new StyleSpan(1), i4, length, 33);
-                break;
-            case 2:
-                for (String str3 : qndVar.d) {
-                    Map map = c;
-                    if (map.containsKey(str3)) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(((Integer) map.get(str3)).intValue()), i4, length, 33);
-                    } else {
-                        Map map2 = d;
-                        if (map2.containsKey(str3)) {
-                            spannableStringBuilder.setSpan(new BackgroundColorSpan(((Integer) map2.get(str3)).intValue()), i4, length, 33);
-                        }
-                    }
-                }
-                break;
-            case 3:
-                spannableStringBuilder.setSpan(new StyleSpan(2), i4, length, 33);
-                break;
-            case 4:
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i4, length, 33);
-                break;
-            case 5:
-                spannableStringBuilder.setSpan(new mbd(qndVar.c), i4, length, 33);
-                break;
-            case 7:
-                int c3 = c(list2, str, qndVar);
-                ArrayList arrayList = new ArrayList(list.size());
-                arrayList.addAll(list);
-                Collections.sort(arrayList, pnd.c);
-                int i6 = qndVar.b;
-                int i7 = 0;
-                int i8 = 0;
-                while (i7 < arrayList.size()) {
-                    if ("rt".equals(((pnd) arrayList.get(i7)).a.a)) {
-                        pnd pndVar = (pnd) arrayList.get(i7);
-                        int c4 = c(list2, str, pndVar.a);
-                        if (c4 == i5) {
-                            c4 = c3 != i5 ? c3 : 1;
-                        }
-                        int i9 = pndVar.a.b - i8;
-                        int i10 = pndVar.b - i8;
-                        CharSequence subSequence = spannableStringBuilder.subSequence(i9, i10);
-                        spannableStringBuilder.delete(i9, i10);
-                        spannableStringBuilder.setSpan(new w9a(subSequence.toString(), c4), i6, i9, 33);
-                        i8 = subSequence.length() + i8;
-                        i6 = i9;
-                    }
-                    i7++;
-                    i5 = -1;
-                }
-                break;
-            default:
+        if (zVar2.A) {
+            if (vndVar != null) {
+                vndVar.a.b();
                 return;
+            }
+            return;
         }
-        ArrayList b2 = b(list2, str, qndVar);
-        for (int i11 = 0; i11 < b2.size(); i11++) {
-            nnd nndVar = ((rnd) b2.get(i11)).b;
-            int i12 = nndVar.l;
-            if (i12 == -1 && nndVar.m == -1) {
-                i = -1;
+        if (vndVar != null && (i3 = zVar2.M) != 0 && Math.abs(vndVar.d - i3) > 1) {
+            vndVar.a.b();
+            zVar2.K = false;
+            vndVar = null;
+        }
+        if (vndVar != null) {
+            zVar2.N = vndVar;
+            zVar2.K = false;
+            mnd mndVar3 = zVar2.R;
+            if (mndVar3 != null) {
+                mndVar3.h(zVar2);
+            }
+        }
+        if (jSONObject == null || (mndVar = zVar2.R) == null) {
+            return;
+        }
+        String str2 = mndVar.a;
+        if (mndVar.d != null) {
+            dnd g2 = gnd.g(mndVar);
+            if (!e41.a || g2 == null) {
+                mndVar2 = mndVar;
+                z = true;
+                str = str2;
             } else {
-                i = (nndVar.m == 1 ? (char) 2 : (char) 0) | (i12 == 1 ? (char) 1 : (char) 0);
-            }
-            if (i != -1) {
-                int i13 = nndVar.l;
-                if (i13 == -1 && nndVar.m == -1) {
-                    i3 = -1;
-                    i2 = 1;
-                } else {
-                    i2 = 1;
-                    i3 = (i13 == 1 ? 1 : 0) | (nndVar.m == 1 ? 2 : 0);
-                }
-                snf.a(spannableStringBuilder, new StyleSpan(i3), i4, length);
-            } else {
-                i2 = 1;
-            }
-            if (nndVar.j == i2) {
-                spannableStringBuilder.setSpan(new StrikethroughSpan(), i4, length, 33);
-            }
-            if (nndVar.k == i2) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i4, length, 33);
-            }
-            if (nndVar.g) {
-                if (!nndVar.g) {
-                    w5c.h("Font color not defined");
-                    return;
-                }
-                snf.a(spannableStringBuilder, new ForegroundColorSpan(nndVar.f), i4, length);
-            }
-            if (nndVar.i) {
-                if (!nndVar.i) {
-                    w5c.h("Background color not defined.");
-                    return;
-                }
-                snf.a(spannableStringBuilder, new BackgroundColorSpan(nndVar.h), i4, length);
-            }
-            if (nndVar.e != null) {
-                snf.a(spannableStringBuilder, new TypefaceSpan(nndVar.e), i4, length);
-            }
-            int i14 = nndVar.n;
-            if (i14 == 1) {
-                snf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) nndVar.o, true), i4, length);
-            } else if (i14 == 2) {
-                snf.a(spannableStringBuilder, new RelativeSizeSpan(nndVar.o), i4, length);
-            } else if (i14 == 3) {
-                snf.a(spannableStringBuilder, new RelativeSizeSpan(nndVar.o / 100.0f), i4, length);
-            }
-            if (nndVar.q) {
-                spannableStringBuilder.setSpan(new lu5(), i4, length, 33);
-            }
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static ArrayList b(List list, String str, qnd qndVar) {
-        int size;
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list.size(); i++) {
-            nnd nndVar = (nnd) list.get(i);
-            String str2 = qndVar.a;
-            Set set = qndVar.d;
-            String str3 = qndVar.c;
-            if (nndVar.a.isEmpty() && nndVar.b.isEmpty() && nndVar.c.isEmpty() && nndVar.d.isEmpty()) {
-                size = TextUtils.isEmpty(str2);
-            } else {
-                int a2 = nnd.a(nnd.a(nnd.a(0, TLObject.FLAG_30, nndVar.a, str), 2, nndVar.b, str2), 4, nndVar.d, str3);
-                size = (a2 == -1 || !set.containsAll(nndVar.c)) ? 0 : a2 + (nndVar.c.size() << 2);
-            }
-            if (size > 0) {
-                arrayList.add(new rnd(size, nndVar));
-            }
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static int c(List list, String str, qnd qndVar) {
-        ArrayList b2 = b(list, str, qndVar);
-        for (int i = 0; i < b2.size(); i++) {
-            int i2 = ((rnd) b2.get(i)).b.p;
-            if (i2 != -1) {
-                return i2;
-            }
-        }
-        return -1;
-    }
-
-    public static ond d(String str, Matcher matcher, ye8 ye8Var, ArrayList arrayList) {
-        snd sndVar = new snd();
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            sndVar.a = vnd.c(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            sndVar.b = vnd.c(group2);
-            String group3 = matcher.group(3);
-            group3.getClass();
-            e(group3, sndVar);
-            StringBuilder sb = new StringBuilder();
-            String n = ye8Var.n(StandardCharsets.UTF_8);
-            while (!TextUtils.isEmpty(n)) {
-                if (sb.length() > 0) {
-                    sb.append("\n");
-                }
-                sb.append(n.trim());
-                n = ye8Var.n(StandardCharsets.UTF_8);
-            }
-            sndVar.c = f(str, sb.toString(), arrayList);
-            return new ond(sndVar.a().a(), sndVar.a, sndVar.b);
-        } catch (IllegalArgumentException unused) {
-            j3e.g("WebvttCueParser", "Skipping cue with bad header: " + matcher.group());
-            return null;
-        }
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x007b, code lost:
-    
-        if (r6.equals("center") == false) goto L32;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x00bc, code lost:
-    
-        if (r7.equals("start") == false) goto L66;
-     */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void e(String str, snd sndVar) {
-        byte b2;
-        int i;
-        int i2;
-        Matcher matcher = b.matcher(str);
-        while (matcher.find()) {
-            String group = matcher.group(1);
-            group.getClass();
-            String group2 = matcher.group(2);
-            group2.getClass();
-            try {
-                if ("line".equals(group)) {
-                    g(group2, sndVar);
-                } else {
-                    char c2 = 5;
-                    boolean z = false;
-                    if ("align".equals(group)) {
-                        switch (group2.hashCode()) {
-                            case -1364013995:
-                                break;
-                            case -1074341483:
-                                if (group2.equals("middle")) {
-                                    z = true;
-                                    break;
-                                }
-                                z = -1;
-                                break;
-                            case 100571:
-                                if (group2.equals("end")) {
-                                    z = 2;
-                                    break;
-                                }
-                                z = -1;
-                                break;
-                            case 3317767:
-                                if (group2.equals("left")) {
-                                    z = 3;
-                                    break;
-                                }
-                                z = -1;
-                                break;
-                            case 108511772:
-                                if (group2.equals("right")) {
-                                    z = 4;
-                                    break;
-                                }
-                                z = -1;
-                                break;
-                            case 109757538:
-                                if (group2.equals("start")) {
-                                    z = 5;
-                                    break;
-                                }
-                                z = -1;
-                                break;
-                            default:
-                                z = -1;
-                                break;
-                        }
-                        switch (z) {
-                            case false:
-                            case true:
-                                b2 = 2;
-                                break;
-                            case true:
-                                b2 = 3;
-                                break;
-                            case true:
-                                b2 = 4;
-                                break;
-                            case true:
-                                b2 = 5;
-                                break;
-                            case true:
-                                b2 = 1;
-                                break;
-                            default:
-                                j3e.g("WebvttCueParser", "Invalid alignment value: ".concat(group2));
-                                b2 = 2;
-                                break;
-                        }
-                        sndVar.d = b2;
-                    } else if ("position".equals(group)) {
-                        int indexOf = group2.indexOf(44);
-                        if (indexOf != -1) {
-                            String substring = group2.substring(indexOf + 1);
-                            switch (substring.hashCode()) {
-                                case -1842484672:
-                                    if (substring.equals("line-left")) {
-                                        c2 = 0;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case -1364013995:
-                                    if (substring.equals("center")) {
-                                        c2 = 1;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case -1276788989:
-                                    if (substring.equals("line-right")) {
-                                        c2 = 2;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case -1074341483:
-                                    if (substring.equals("middle")) {
-                                        c2 = 3;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case 100571:
-                                    if (substring.equals("end")) {
-                                        c2 = 4;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case 109757538:
-                                    break;
-                                default:
-                                    c2 = 65535;
-                                    break;
-                            }
-                            switch (c2) {
-                                case 0:
-                                case 5:
-                                    i = 0;
-                                    break;
-                                case 1:
-                                case 3:
-                                    i = 1;
-                                    break;
-                                case 2:
-                                case 4:
-                                    i = 2;
-                                    break;
-                                default:
-                                    j3e.g("WebvttCueParser", "Invalid anchor value: ".concat(substring));
-                                    i = Integer.MIN_VALUE;
-                                    break;
-                            }
-                            sndVar.i = i;
-                            group2 = group2.substring(0, indexOf);
-                        }
-                        sndVar.h = vnd.b(group2);
-                    } else if ("size".equals(group)) {
-                        sndVar.j = vnd.b(group2);
-                    } else if ("vertical".equals(group)) {
-                        if (group2.equals("lr")) {
-                            i2 = 2;
-                        } else if (group2.equals("rl")) {
-                            i2 = 1;
-                        } else {
-                            j3e.g("WebvttCueParser", "Invalid 'vertical' value: ".concat(group2));
-                            i2 = Integer.MIN_VALUE;
-                        }
-                        sndVar.k = i2;
-                    } else {
-                        j3e.g("WebvttCueParser", "Unknown cue setting " + group + ":" + group2);
-                    }
-                }
-            } catch (NumberFormatException unused) {
-                j3e.g("WebvttCueParser", "Skipping bad cue setting: " + matcher.group());
-            }
-        }
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static SpannedString f(String str, String str2, List list) {
-        char c2;
-        char c3;
-        String substring;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        ArrayDeque arrayDeque = new ArrayDeque();
-        ArrayList arrayList = new ArrayList();
-        int i = 0;
-        while (true) {
-            String str3 = "";
-            if (i >= str2.length()) {
-                while (!arrayDeque.isEmpty()) {
-                    a(str, (qnd) arrayDeque.pop(), arrayList, spannableStringBuilder, list);
-                }
-                a(str, new qnd("", 0, "", Collections.EMPTY_SET), Collections.EMPTY_LIST, spannableStringBuilder, list);
-                return SpannedString.valueOf(spannableStringBuilder);
-            }
-            char charAt = str2.charAt(i);
-            if (charAt == '&') {
-                i++;
-                int indexOf = str2.indexOf(59, i);
-                int indexOf2 = str2.indexOf(32, i);
-                if (indexOf == -1) {
-                    indexOf = indexOf2;
-                } else if (indexOf2 != -1) {
-                    indexOf = Math.min(indexOf, indexOf2);
-                }
-                if (indexOf != -1) {
-                    substring = str2.substring(i, indexOf);
-                    switch (substring) {
-                        case "gt":
-                            spannableStringBuilder.append('>');
-                            break;
-                        case "lt":
-                            spannableStringBuilder.append('<');
-                            break;
-                        case "amp":
-                            spannableStringBuilder.append('&');
-                            break;
-                        case "nbsp":
-                            spannableStringBuilder.append(' ');
-                            break;
-                        default:
-                            j3e.g("WebvttCueParser", "ignoring unsupported entity: '&" + substring + ";'");
-                            break;
-                    }
-                    if (indexOf == indexOf2) {
-                        spannableStringBuilder.append((CharSequence) " ");
-                    }
-                    i = indexOf + 1;
-                } else {
-                    spannableStringBuilder.append(charAt);
-                }
-            } else if (charAt != '<') {
-                spannableStringBuilder.append(charAt);
-                i++;
-            } else {
-                int i2 = i + 1;
-                if (i2 < str2.length()) {
-                    boolean z = str2.charAt(i2) == '/';
-                    int indexOf3 = str2.indexOf(62, i2);
-                    i2 = indexOf3 == -1 ? str2.length() : indexOf3 + 1;
-                    int i3 = i2 - 2;
-                    boolean z2 = str2.charAt(i3) == '/';
-                    int i4 = i + (z ? 2 : 1);
-                    if (!z2) {
-                        i3 = i2 - 1;
-                    }
-                    String substring2 = str2.substring(i4, i3);
-                    if (!substring2.trim().isEmpty()) {
-                        String trim = substring2.trim();
-                        alf.f(!trim.isEmpty());
-                        String str4 = ayc.a;
-                        String str5 = trim.split("[ \\.]", 2)[0];
-                        str5.getClass();
-                        switch (str5.hashCode()) {
-                            case j38.i1 /* 98 */:
-                                if (str5.equals("b")) {
-                                    c2 = 0;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            case j38.j1 /* 99 */:
-                                if (str5.equals("c")) {
-                                    c2 = 1;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            case j38.p1 /* 105 */:
-                                if (str5.equals("i")) {
-                                    c2 = 2;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            case j38.B1 /* 117 */:
-                                if (str5.equals("u")) {
-                                    c2 = 3;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            case j38.C1 /* 118 */:
-                                if (str5.equals("v")) {
-                                    c2 = 4;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            case 3650:
-                                if (str5.equals("rt")) {
-                                    c2 = 5;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            case 3314158:
-                                if (str5.equals("lang")) {
-                                    c2 = 6;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            case 3511770:
-                                if (str5.equals("ruby")) {
-                                    c2 = 7;
-                                    break;
-                                }
-                                c2 = 65535;
-                                break;
-                            default:
-                                c2 = 65535;
-                                break;
-                        }
-                        switch (c2) {
-                            case 0:
-                            case 1:
-                            case 2:
-                            case 3:
-                            case 4:
-                            case 5:
-                            case 6:
-                            case 7:
-                                if (z) {
-                                    while (!arrayDeque.isEmpty()) {
-                                        qnd qndVar = (qnd) arrayDeque.pop();
-                                        a(str, qndVar, arrayList, spannableStringBuilder, list);
-                                        if (arrayDeque.isEmpty()) {
-                                            arrayList.clear();
-                                        } else {
-                                            arrayList.add(new pnd(qndVar, spannableStringBuilder.length()));
-                                        }
-                                        if (qndVar.a.equals(str5)) {
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                } else if (!z2) {
-                                    int length = spannableStringBuilder.length();
-                                    String trim2 = substring2.trim();
-                                    alf.f(!trim2.isEmpty());
-                                    int indexOf4 = trim2.indexOf(" ");
-                                    if (indexOf4 == -1) {
-                                        c3 = 0;
-                                    } else {
-                                        str3 = trim2.substring(indexOf4).trim();
-                                        c3 = 0;
-                                        trim2 = trim2.substring(0, indexOf4);
-                                    }
-                                    String[] split = trim2.split("\\.", -1);
-                                    String str6 = split[c3];
-                                    HashSet hashSet = new HashSet();
-                                    for (int i5 = 1; i5 < split.length; i5++) {
-                                        hashSet.add(split[i5]);
-                                    }
-                                    arrayDeque.push(new qnd(str6, length, str3, hashSet));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }
-                i = i2;
-            }
-        }
-    }
-
-    public static void g(String str, snd sndVar) {
-        String substring;
-        int i;
-        int indexOf = str.indexOf(44);
-        if (indexOf != -1) {
-            substring = str.substring(indexOf + 1);
-            i = 2;
-            switch (substring) {
-                case "center":
-                case "middle":
-                    i = 1;
-                    break;
-                case "end":
-                    break;
-                case "start":
+                int optInt = jSONObject.optInt("throttled");
+                double optDouble = jSONObject.optDouble("jsMs", 0.0d);
+                double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
+                z = true;
+                str = str2;
+                double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                int i4 = g2.F;
+                int i5 = mndVar.p;
+                if (i4 != i5 || optInt < (i2 = g2.G)) {
+                    g2.F = i5;
                     i = 0;
-                    break;
-                default:
-                    j3e.g("WebvttCueParser", "Invalid anchor value: ".concat(substring));
-                    i = TLObject.FLAG_31;
-                    break;
+                    g2.G = 0;
+                    mndVar2 = mndVar;
+                    d = optDouble3;
+                    g2.J = 0.0d;
+                    g2.I = 0.0d;
+                    g2.H = 0.0d;
+                    g2.K = elapsedRealtime;
+                } else {
+                    d = optDouble3;
+                    i = i2;
+                    mndVar2 = mndVar;
+                }
+                if (optInt > i) {
+                    if (elapsedRealtime - g2.K >= 5000) {
+                        StringBuilder p = k09.p("widget ", str, " held by the CPU quota: ");
+                        p.append(optInt - g2.G);
+                        p.append(" tasks deferred in ");
+                        p.append(elapsedRealtime - g2.K);
+                        p.append(" ms (JavaScript ");
+                        p.append(Math.round(optDouble - g2.H));
+                        p.append(" ms, validator ");
+                        p.append(Math.round(optDouble2 - g2.I));
+                        p.append(" ms, layout queries ");
+                        p.append(Math.round(d - g2.J));
+                        p.append(" ms; ");
+                        p.append(optInt);
+                        p.append(" deferred in all); last: ");
+                        p.append(jSONObject.optString("throttle"));
+                        rk4.b(p.toString());
+                        g2.G = optInt;
+                    }
+                }
+                g2.H = optDouble;
+                g2.I = optDouble2;
+                g2.J = d;
+                g2.K = elapsedRealtime;
             }
-            sndVar.g = i;
-            str = str.substring(0, indexOf);
-        }
-        if (str.endsWith("%")) {
-            sndVar.e = vnd.b(str);
-            sndVar.f = false;
+            String optString = jSONObject.optString("dead");
+            if (!TextUtils.isEmpty(optString) && (g = gnd.g(mndVar2)) != null) {
+                int i6 = g.E;
+                int i7 = mndVar2.p;
+                if (i6 != i7) {
+                    g.E = i7;
+                    g.D++;
+                    g.L = z;
+                    StringBuilder p2 = k09.p("widget ", str, " stopped (");
+                    p2.append(g.D);
+                    p2.append("): ");
+                    p2.append(optString);
+                    rk4.b(p2.toString());
+                    gnd.s(g);
+                    gnd.b();
+                }
+            }
         } else {
-            sndVar.e = Integer.parseInt(str);
-            sndVar.f = true;
+            mndVar2 = mndVar;
+        }
+        if (jSONObject.optBoolean("loaded") && mndVar2.f != null && (zVar = mndVar2.e) != null) {
+            mndVar2.h(zVar);
+        } else {
+            if (!mndVar2.f() || (rndVar = mndVar2.g) == null) {
+                return;
+            }
+            qnd qndVar = rndVar.a;
+            qndVar.k();
+            qndVar.h();
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        HashMap hashMap;
+        dnd g;
+        String str;
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                this.b.e();
+                return;
+            case 2:
+                z zVar = this.b;
+                zVar.r.set(true);
+                zVar.e();
+                return;
+            case 3:
+                z zVar2 = this.b;
+                zVar2.a0 = false;
+                long j = zVar2.v;
+                if (zVar2.A || j == 0 || !zVar2.o.get()) {
+                    return;
+                }
+                if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
+                    zVar2.c.f(j);
+                    return;
+                } else {
+                    zVar2.a0 = true;
+                    zVar2.a.postDelayed(zVar2.b0, 5000L);
+                    return;
+                }
+            case 4:
+                z zVar3 = this.b;
+                long j2 = zVar3.v;
+                long nanoTime = System.nanoTime();
+                long max = (long) (1.0E9d / Math.max(30.0f, cn.r));
+                if (zVar3.A || j2 == 0 || !zVar3.L || !zVar3.p.get() || nanoTime - zVar3.c0 < (max * 9) / 10 || !zVar3.o.compareAndSet(false, true)) {
+                    zVar3.e();
+                    return;
+                }
+                zVar3.p.set(false);
+                zVar3.c0 = nanoTime;
+                zVar3.Z = SystemClock.uptimeMillis();
+                if (!zVar3.a0) {
+                    zVar3.a0 = true;
+                    zVar3.a.postDelayed(zVar3.b0, 5000L);
+                }
+                zVar3.c.j(j2, (nanoTime - zVar3.m) / 1000000.0f, true, false, false);
+                return;
+            case 5:
+                z zVar4 = this.b;
+                zVar4.y.set(false);
+                float f = zVar4.x;
+                if (zVar4.A) {
+                    return;
+                }
+                zVar4.a.removeCallbacks(zVar4.X);
+                if (f > 0.0f) {
+                    zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
+                    return;
+                } else {
+                    if (f == 0.0f) {
+                        zVar4.e();
+                        return;
+                    }
+                    return;
+                }
+            default:
+                z zVar5 = this.b;
+                synchronized (zVar5.w) {
+                    hashMap = new HashMap(zVar5.w);
+                    zVar5.w.clear();
+                }
+                if (zVar5.T != null) {
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        mnd mndVar = zVar5.T;
+                        String str2 = (String) entry.getKey();
+                        JSONObject jSONObject = (JSONObject) entry.getValue();
+                        if (mndVar.d != null && (g = gnd.g(mndVar)) != null) {
+                            String a = g.a();
+                            JSONObject jSONObject2 = (JSONObject) gnd.c.get(a);
+                            if (jSONObject2 == null) {
+                                jSONObject2 = new JSONObject();
+                            }
+                            try {
+                                jSONObject2.put(str2, jSONObject);
+                            } catch (Exception unused) {
+                            }
+                            gnd.c.put(a, jSONObject2);
+                            for (dnd dndVar : gnd.a.values()) {
+                                if (dndVar.v != null && a.equals(dndVar.a())) {
+                                    mnd mndVar2 = dndVar.v;
+                                    try {
+                                        str = uo6.D0().y.toLanguageTag();
+                                    } catch (Exception unused2) {
+                                        str = null;
+                                    }
+                                    String jSONObject3 = jSONObject2.toString();
+                                    mndVar2.s = str;
+                                    mndVar2.t = jSONObject3;
+                                }
+                            }
+                            if ("local".equals(str2)) {
+                                gnd.d.put(a, g);
+                                ebb ebbVar = gnd.e;
+                                cn.r(ebbVar);
+                                cn.h3(ebbVar, 1000L);
+                            }
+                        }
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

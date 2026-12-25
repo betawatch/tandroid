@@ -1,12 +1,13 @@
 // default package
 
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class dp9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
+public final class dp9 implements Serializable {
+    public int a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

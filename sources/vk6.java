@@ -1,16 +1,29 @@
 // default package
 
-import android.graphics.Rect;
-import android.widget.PopupWindow;
+import android.widget.AbsListView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class vk6 {
-    public static void a(PopupWindow popupWindow, Rect rect) {
-        popupWindow.setEpicenterBounds(rect);
+public final class vk6 implements AbsListView.OnScrollListener {
+    public final /* synthetic */ wk6 a;
+
+    public vk6(wk6 wk6Var) {
+        this.a = wk6Var;
     }
 
-    public static void b(PopupWindow popupWindow, boolean z) {
-        popupWindow.setIsClippedToScreen(z);
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScrollStateChanged(AbsListView absListView, int i) {
+        wk6 wk6Var = this.a;
+        uk6 uk6Var = wk6Var.K;
+        or orVar = wk6Var.S;
+        if (i != 1 || orVar.getInputMethodMode() == 2 || orVar.getContentView() == null) {
+            return;
+        }
+        wk6Var.O.removeCallbacks(uk6Var);
+        uk6Var.run();
+    }
+
+    @Override // android.widget.AbsListView.OnScrollListener
+    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

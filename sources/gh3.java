@@ -1,133 +1,110 @@
 // default package
 
-import android.net.Uri;
-import android.os.SystemClock;
-import java.util.HashMap;
-import java.util.Iterator;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class gh3 {
-    public final bu5 a;
-    public final HashMap b;
-    public final boolean c;
-    public final /* synthetic */ hh3 d;
+public final class gh3 extends maf implements Map {
+    public final Map b;
 
-    public gh3(hh3 hh3Var, bu5 bu5Var, boolean z) {
-        this.d = hh3Var;
-        this.a = bu5Var;
-        HashMap hashMap = new HashMap();
-        fvc it = bu5Var.a().iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            Uri uri = (Uri) bu5Var.b.get(str);
-            uri.getClass();
-            hashMap.put(uri, new fh3(this.d, uri, str));
-        }
-        this.b = hashMap;
-        this.c = z;
+    public gh3(Map map) {
+        this.b = map;
     }
 
-    public final boolean a(long j, Uri uri, String str) {
-        Uri uri2;
-        HashMap hashMap = this.b;
-        alf.q(hashMap.containsKey(uri));
-        fh3 fh3Var = (fh3) hashMap.get(uri);
-        fh3Var.getClass();
-        fh3Var.r = SystemClock.elapsedRealtime() + j;
-        hh3 hh3Var = this.d;
-        ft5 ft5Var = hh3Var.y;
-        if ((!(ft5Var != null && ft5Var.k && str == null) && f(str, false)) || !((uri2 = hh3Var.L) == null || uri.equals(uri2))) {
-            return true;
+    @Override // java.util.Map
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return obj != null && this.b.containsKey(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        by6 by6Var = new by6(entrySet().iterator());
+        if (obj == null) {
+            while (by6Var.hasNext()) {
+                if (by6Var.next() == null) {
+                    return true;
+                }
+            }
+            return false;
         }
-        b16 b16Var = hh3Var.H;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        for (int i = 0; i < b16Var.size(); i++) {
-            Uri b = ((bu5) b16Var.get(i)).b();
-            gh3 gh3Var = (gh3) hh3Var.d.get(b);
-            gh3Var.getClass();
-            if (!gh3Var.c(elapsedRealtime, b)) {
-                hh3Var.L = b;
-                gh3Var.d(b, hh3Var.d(b));
+        while (by6Var.hasNext()) {
+            if (obj.equals(by6Var.next())) {
                 return true;
             }
         }
         return false;
     }
 
-    public final qt5 b(Uri uri) {
-        HashMap hashMap = this.b;
-        alf.q(hashMap.containsKey(uri));
-        fh3 fh3Var = (fh3) hashMap.get(uri);
-        fh3Var.getClass();
-        return fh3Var.e;
+    @Override // maf
+    public final Object d() {
+        return this.b;
     }
 
-    public final boolean c(long j, Uri uri) {
-        HashMap hashMap = this.b;
-        alf.q(hashMap.containsKey(uri));
-        fh3 fh3Var = (fh3) hashMap.get(uri);
-        fh3Var.getClass();
-        return j <= fh3Var.r;
+    @Override // java.util.Map
+    public final Set entrySet() {
+        return amf.b(this.b.entrySet(), new t20((byte) 1));
     }
 
-    public final void d(Uri uri, Uri uri2) {
-        HashMap hashMap = this.b;
-        alf.q(hashMap.containsKey(uri));
-        fh3 fh3Var = (fh3) hashMap.get(uri);
-        fh3Var.getClass();
-        fh3Var.c(uri2);
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return obj != null && cgf.b(this, obj);
     }
 
-    public final void e(Uri uri, boolean z) {
-        HashMap hashMap = this.b;
-        alf.q(hashMap.containsKey(uri));
-        fh3 fh3Var = (fh3) hashMap.get(uri);
-        fh3Var.getClass();
-        fh3Var.c(z ? fh3Var.a() : fh3Var.a);
-    }
-
-    public final boolean f(String str, boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        bu5 bu5Var = this.a;
-        HashMap hashMap = this.b;
-        if (str == null) {
-            Iterator it = hashMap.values().iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    str = null;
-                    break;
-                }
-                fh3 fh3Var = (fh3) it.next();
-                if (!fh3Var.b.contains(bu5Var.d) && elapsedRealtime > fh3Var.r) {
-                    str = (String) fh3Var.b.iterator().next();
-                    break;
-                }
-            }
-        } else {
-            for (fh3 fh3Var2 : hashMap.values()) {
-                if (fh3Var2.b.contains(str)) {
-                    fh3Var2.r = 0L;
-                }
-            }
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
         }
-        if (str == null) {
-            return false;
-        }
-        Uri b = bu5Var.b();
-        alf.q(bu5Var.b.containsKey(str));
-        bu5Var.d = str;
-        Uri b2 = bu5Var.b();
-        hh3 hh3Var = this.d;
-        if (b.equals(hh3Var.L)) {
-            hh3Var.h(b2, z);
-        }
-        fh3 fh3Var3 = (fh3) hashMap.get(b);
-        fh3Var3.getClass();
-        fh3 fh3Var4 = (fh3) hashMap.get(b2);
-        fh3Var4.getClass();
-        fh3Var4.x = fh3Var3.x;
-        fh3Var3.x = false;
-        return true;
+        return (List) this.b.get(obj);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return amf.c(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        Map map = this.b;
+        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        return amf.b(this.b.keySet(), new t20((byte) 2));
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        return this.b.values();
     }
 }

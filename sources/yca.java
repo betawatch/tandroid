@@ -1,89 +1,79 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bda b;
+public final /* synthetic */ class yca implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ gda b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ ArrayList e;
 
-    public /* synthetic */ yca(bda bdaVar, byte b) {
-        this.a = b;
-        this.b = bdaVar;
+    public /* synthetic */ yca(gda gdaVar, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.b = gdaVar;
+        this.c = str;
+        this.d = arrayList;
+        this.e = arrayList2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0038, code lost:
-    
-        if (r8.u0 != false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0047, code lost:
-    
-        if (r8.u0 == false) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0023, code lost:
-    
-        if (r8.u0 != false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x0049, code lost:
-    
-        r2 = -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x004a, code lost:
-    
-        r8.scrollBy(r0 * r2, 0);
-        cn.g3(r8.w0);
-     */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        int tabSize;
-        int max;
         byte b = this.a;
-        bda bdaVar = this.b;
-        int i = 1;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        String str = this.c;
+        gda gdaVar = this.b;
         switch (b) {
             case 0:
-                z8c z8cVar = bdaVar.e;
-                bdaVar.f0 = false;
-                bdaVar.c0 = bdaVar.getScrollX() + bdaVar.d0;
-                tabSize = bdaVar.getTabSize();
-                int ceil = ((int) Math.ceil(r3 / tabSize)) - 1;
-                bdaVar.b0 = ceil;
-                bdaVar.a0 = ceil;
-                if (bdaVar.e(ceil) && ceil >= 0 && ceil < z8cVar.getChildCount()) {
-                    try {
-                        bdaVar.performHapticFeedback(0);
-                    } catch (Exception unused) {
+                int i = gdaVar.d;
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    String D = mk4.D(((qh7) arrayList2.get(i2)).I0());
+                    if (D != null && D.toLowerCase().contains(str)) {
+                        qh7 qh7Var = new qh7(i, ((qh7) arrayList2.get(i2)).k, false, false);
+                        qh7Var.z0 = ((qh7) arrayList2.get(i2)).z0;
+                        qh7Var.Y5(gdaVar.O, true);
+                        arrayList3.add(qh7Var);
                     }
-                    bdaVar.h0 = 0.0f;
-                    bdaVar.w = 0.0f;
-                    View childAt = z8cVar.getChildAt(ceil);
-                    bdaVar.s = childAt;
-                    bdaVar.g0 = childAt.getX() - bdaVar.getScrollX();
-                    bdaVar.s.invalidate();
-                    z8cVar.invalidate();
-                    bdaVar.j();
-                    bdaVar.invalidate();
-                    break;
                 }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String D2 = mk4.D(((qh7) arrayList.get(i3)).I0());
+                    if (D2 != null && D2.toLowerCase().contains(str)) {
+                        qh7 qh7Var2 = new qh7(i, ((qh7) arrayList.get(i3)).k, false, false);
+                        qh7Var2.z0 = ((qh7) arrayList.get(i3)).z0;
+                        qh7Var2.Y5(gdaVar.O, true);
+                        arrayList4.add(qh7Var2);
+                    }
+                }
+                cn.g3(new yca(gdaVar, str, arrayList3, arrayList4));
                 break;
             default:
-                long currentTimeMillis = System.currentTimeMillis() - bdaVar.v0;
-                if (currentTimeMillis >= 3000) {
-                    if (currentTimeMillis >= 5000) {
-                        max = Math.max(1, cn.M(4.0f));
-                        break;
-                    } else {
-                        max = Math.max(1, cn.M(2.0f));
+                plb plbVar = gdaVar.a;
+                if (str.equals(gdaVar.P)) {
+                    if (gdaVar.r == 0) {
+                        gdaVar.R.b(0);
+                    }
+                    gdaVar.e(arrayList2, arrayList, true);
+                    if (gdaVar.r == 0) {
+                        plbVar.e(false, true);
+                        tj6 tj6Var = plbVar.e;
+                        plbVar.d.setText(uo6.M0(2131745362, null));
+                        tj6Var.setVisibility(0);
+                        tj6Var.setText(uo6.M0(2131745369, null));
                         break;
                     }
-                } else {
-                    max = Math.max(1, cn.M(1.0f));
-                    break;
                 }
+                break;
         }
+    }
+
+    public /* synthetic */ yca(gda gdaVar, ArrayList arrayList, String str, ArrayList arrayList2) {
+        this.b = gdaVar;
+        this.d = arrayList;
+        this.c = str;
+        this.e = arrayList2;
     }
 }

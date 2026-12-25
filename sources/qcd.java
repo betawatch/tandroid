@@ -1,39 +1,60 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qcd implements we, iyc, jyc {
-    public final /* synthetic */ ied a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class qcd extends FrameLayout implements w6c {
+    public final z6c a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public /* synthetic */ qcd(ied iedVar) {
-        this.a = iedVar;
+    public qcd(Context context, z6c z6cVar) {
+        super(context);
+        this.a = z6cVar;
+        setPadding(cn.M(36.0f), cn.M(8.0f), cn.M(36.0f), cn.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, eff.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, eff.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        yw2.t(textView, 1, 14.0f);
+        TextView l = hd9.l(linearLayout, textView, eff.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = l;
+        l.setTextSize(1, 14.0f);
+        linearLayout.addView(l, eff.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    @Override // jyc
-    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(htcVar, view));
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
-    @Override // iyc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((htc) obj, (View) obj2);
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.A6));
+        hashSet.add(Integer.valueOf(d7c.t6));
     }
 
-    @Override // we
-    public final void y(ef efVar, int i) {
-        ied iedVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            iedVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
+    @Override // w6c
+    public final void updateColors() {
+        int i = d7c.A6;
+        z6c z6cVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(d7c.u0(i, z6cVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(d7c.u0(i, z6cVar));
+        this.d.setTextColor(d7c.u0(d7c.t6, z6cVar));
     }
 }

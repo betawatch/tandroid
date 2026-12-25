@@ -1,36 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class dje extends sue {
-    private static final dje zzb;
-    private int zzd;
-    private String zze = "";
-
-    static {
-        dje djeVar = new dje();
-        zzb = djeVar;
-        sue.k(dje.class, djeVar);
-    }
-
-    @Override // sue
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class dje {
+    public static y31 a(int i, w31 w31Var, int i2) {
+        int i3 = i2 & 2;
+        w31 w31Var2 = w31.a;
+        if (i3 != 0) {
+            w31Var = w31Var2;
         }
-        if (i2 == 2) {
-            return new j3f(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
+        if (i == -2) {
+            if (w31Var != w31Var2) {
+                return new mx2(1, w31Var);
+            }
+            ai1.p.getClass();
+            return new y31(zh1.b);
         }
-        if (i2 == 3) {
-            return new dje();
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? w31Var == w31Var2 ? new y31(i) : new mx2(i, w31Var) : new y31(ConnectionsManager.DEFAULT_DATACENTER_ID) : w31Var == w31Var2 ? new y31(0) : new mx2(1, w31Var);
         }
-        if (i2 == 4) {
-            return new uhe(zzb);
+        if (w31Var == w31Var2) {
+            return new mx2(1, w31.b);
         }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        to6.k("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 }

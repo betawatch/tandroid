@@ -1,37 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class qid extends gtc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class qid {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public int f;
+    public TLRPC.TL_wallPaper g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public TLRPC.WallPaper k;
+    public Bitmap l;
 
-    static {
-        gtc.h(new qid());
+    public qid(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i6 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i6;
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        rid ridVar = (rid) view;
-        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) htcVar.H;
-        ridVar.getClass();
-        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
-        if (tonconnectmanifest != null) {
-            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
-            if (webDocument != null) {
-                ridVar.b.q(xz5.p(kld.c(webDocument)), "28_28", null, tonconnectsession.manifest);
-            }
-            ridVar.c.setText(tonconnectsession.manifest.name);
-            ridVar.d.setText(cn.L0(tonconnectsession.manifest.url, false));
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
         }
+        sb.append(str);
+        return Utilities.a(sb.toString());
     }
 
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        return new rid(context, h8cVar);
+    public final String b() {
+        int i = this.c;
+        String lowerCase = i != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & v28.d4))).toLowerCase() : null;
+        int i2 = this.b;
+        String lowerCase2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & v28.d4))).toLowerCase();
+        int i3 = this.d;
+        String lowerCase3 = i3 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & v28.d4))).toLowerCase() : null;
+        int i4 = this.e;
+        String lowerCase4 = i4 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & v28.d4))).toLowerCase() : null;
+        if (lowerCase != null) {
+            if (lowerCase3 == null) {
+                String r = pl4.r(lowerCase2, "-", lowerCase);
+                if (this.g != null) {
+                    StringBuilder l = y50.l(r, "&rotation=");
+                    l.append(cn.u1(this.f, true));
+                    lowerCase2 = l.toString();
+                } else {
+                    StringBuilder l2 = y50.l(r, "?rotation=");
+                    l2.append(cn.u1(this.f, true));
+                    lowerCase2 = l2.toString();
+                }
+            } else if (lowerCase4 != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(lowerCase2);
+                sb.append("~");
+                sb.append(lowerCase);
+                sb.append("~");
+                sb.append(lowerCase3);
+                lowerCase2 = y50.k(sb, "~", lowerCase4);
+            } else {
+                lowerCase2 = lowerCase2 + "~" + lowerCase + "~" + lowerCase3;
+            }
+        }
+        TLRPC.TL_wallPaper tL_wallPaper = this.g;
+        int i5 = yuc.w0;
+        if (tL_wallPaper == null) {
+            return jz6.p(cq7.w1(i5).S2, "/bg/", lowerCase2, new StringBuilder("https://"));
+        }
+        String str = "https://" + cq7.w1(i5).S2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase2;
+        return this.i ? str.concat("&mode=motion") : str;
+    }
+
+    public qid(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
+    }
+
+    public qid(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

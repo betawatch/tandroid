@@ -1,35 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class db3 extends oi8 {
-    public final /* synthetic */ byte c;
-    public final float d;
+public final class db3 {
+    public final gx4 a;
+    public final x06 b;
+    public final xga c;
+    public final String d;
+    public final ArrayList e;
+    public final ArrayList f;
+    public final ArrayList g;
+    public final ArrayList h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public db3(float f, byte b) {
-        super(0, Float.valueOf(Math.max(f, 0.0f)));
-        this.c = b;
-        switch (b) {
-            case 1:
-                super(2, Float.valueOf(Math.max(f, 0.0f)));
-                this.d = Math.max(f, 0.0f);
-                break;
-            default:
-                this.d = Math.max(f, 0.0f);
-                break;
-        }
-    }
-
-    @Override // oi8
-    public final String toString() {
-        byte b = this.c;
-        float f = this.d;
-        switch (b) {
-            case 0:
-                return "[Dash: length=" + f + "]";
-            default:
-                return "[Gap: length=" + f + "]";
-        }
+    public db3(gx4 gx4Var, ArrayList arrayList, xga xgaVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = gx4Var;
+        this.b = x06.q(arrayList);
+        this.c = xgaVar;
+        this.d = str;
+        this.e = arrayList2;
+        this.f = arrayList3;
+        this.g = arrayList4;
+        this.h = arrayList5;
     }
 }

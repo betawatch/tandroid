@@ -1,238 +1,481 @@
 // default package
 
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.os.Handler;
-import android.util.Size;
-import android.view.Surface;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import java.io.File;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import org.telegram.messenger.video.MP4Builder;
+import org.telegram.messenger.video.Mp4Movie;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class y4a extends CameraCaptureSession.StateCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d5a b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class y4a {
+    public final File a;
+    public final short b;
+    public final boolean c;
+    public final boolean d;
+    public final f4a e;
+    public final nk8 f;
+    public volatile h4a g;
+    public MP4Builder k;
+    public MediaFormat l;
+    public MediaFormat m;
+    public long p;
+    public long q;
+    public long r;
+    public long t;
+    public byte u;
+    public ByteBuffer v;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList h = new ArrayList();
+    public final x4a i = new x4a(33333);
+    public final x4a j = new x4a(21333);
+    public int n = -1;
+    public int o = -1;
+    public long s = Long.MIN_VALUE;
+    public final MediaCodec.BufferInfo w = new MediaCodec.BufferInfo();
 
-    public /* synthetic */ y4a(d5a d5aVar, byte b) {
-        this.a = b;
-        this.b = d5aVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public y4a(File file, int i, boolean z, boolean z2, f4a f4aVar, nk8 nk8Var) {
+        this.a = file;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = f4aVar;
+        this.f = nk8Var;
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
-        byte b = this.a;
-        d5a d5aVar = this.b;
-        switch (b) {
-            case 0:
-                if (d5aVar.A == cameraCaptureSession) {
-                    d5aVar.A = null;
-                    d5aVar.C = null;
-                    d5aVar.p0 = false;
-                    break;
+    public static int a(ByteBuffer byteBuffer) {
+        if (byteBuffer.limit() >= 4 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 0 && byteBuffer.get(3) == 1) {
+            return 4;
+        }
+        return (byteBuffer.limit() >= 3 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 1) ? 3 : 0;
+    }
+
+    public static String d(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        return "offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", ptsUs=" + bufferInfo.presentationTimeUs + ", flags=" + bufferInfo.flags + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity();
+    }
+
+    public static String e(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int i;
+        int i2;
+        q(byteBuffer, bufferInfo);
+        int i3 = bufferInfo.offset;
+        int i4 = bufferInfo.size + i3;
+        int f = f(byteBuffer, i3, i4);
+        if (f == bufferInfo.offset) {
+            i = p(byteBuffer, f, i4);
+            i2 = 0;
+            while (f >= 0) {
+                i2++;
+                f = f(byteBuffer, p(byteBuffer, f, i4) + f, i4);
+            }
+        } else {
+            i = 0;
+            i2 = 0;
+        }
+        StringBuilder sb = new StringBuilder(d(byteBuffer, bufferInfo));
+        sb.append(", format=");
+        sb.append(i2 > 0 ? "annex-b" : "avcc");
+        sb.append(", nalCount=");
+        sb.append(i2);
+        sb.append(", firstPrefix=");
+        sb.append(i);
+        sb.append(", head=");
+        int i5 = bufferInfo.offset;
+        StringBuilder sb2 = new StringBuilder();
+        int min = Math.min(16, i4 - i5);
+        for (int i6 = 0; i6 < min; i6++) {
+            if (i6 > 0) {
+                sb2.append(' ');
+            }
+            int i7 = byteBuffer.get(i5 + i6) & 255;
+            if (i7 < 16) {
+                sb2.append('0');
+            }
+            sb2.append(Integer.toHexString(i7));
+        }
+        sb.append(sb2.toString());
+        return sb.toString();
+    }
+
+    public static int f(ByteBuffer byteBuffer, int i, int i2) {
+        int i3;
+        while (true) {
+            int i4 = i + 2;
+            if (i4 >= i2) {
+                return -1;
+            }
+            if (byteBuffer.get(i) != 0 || byteBuffer.get(i + 1) != 0 || (byteBuffer.get(i4) != 1 && ((i3 = i + 3) >= i2 || byteBuffer.get(i4) != 0 || byteBuffer.get(i3) != 1))) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    public static boolean n(MediaFormat mediaFormat, MediaFormat mediaFormat2, String... strArr) {
+        if (mediaFormat != null) {
+            for (String str : strArr) {
+                ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                ByteBuffer byteBuffer2 = mediaFormat2.getByteBuffer(str);
+                if (byteBuffer != null && byteBuffer2 != null) {
+                    int a = a(byteBuffer);
+                    int a2 = a(byteBuffer2);
+                    int limit = byteBuffer.limit() - a;
+                    if (limit == byteBuffer2.limit() - a2) {
+                        for (int i = 0; i < limit; i++) {
+                            if (byteBuffer.get(a + i) == byteBuffer2.get(a2 + i)) {
+                            }
+                        }
+                    }
+                } else if (byteBuffer == byteBuffer2) {
                 }
-                break;
-            default:
-                if (d5aVar.z == cameraCaptureSession) {
-                    d5aVar.z = null;
-                    d5aVar.B = null;
-                    d5aVar.Q = false;
-                    d5aVar.j.b("capture session closed");
-                    break;
-                }
-                break;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static int p(ByteBuffer byteBuffer, int i, int i2) {
+        return (i + 3 >= i2 || byteBuffer.get(i + 2) != 0) ? 3 : 4;
+    }
+
+    public static void q(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int i = bufferInfo.offset;
+        int i2 = bufferInfo.size;
+        long j = i + i2;
+        if (i < 0 || i2 < 0 || j > byteBuffer.limit()) {
+            throw new IOException("Invalid codec buffer range: offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity());
         }
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
-        switch (this.a) {
-            case 0:
-                cameraCaptureSession.close();
-                d5a d5aVar = this.b;
-                if (d5aVar.n0 && d5aVar.r0 != null && cameraCaptureSession.getDevice() == d5aVar.r0) {
-                    d5aVar.z("standby session configuration failed", null, true);
-                    break;
-                }
-                break;
-            default:
-                cameraCaptureSession.close();
-                d5a d5aVar2 = this.b;
-                if (d5aVar2.y != null) {
-                    CameraDevice device = cameraCaptureSession.getDevice();
-                    d5a d5aVar3 = this.b;
-                    if (device == d5aVar3.y) {
-                        if (d5aVar3.z == cameraCaptureSession) {
-                            d5aVar3.z = null;
-                            d5aVar3.B = null;
-                        }
-                        if (d5aVar3.V) {
-                            d5a d5aVar4 = this.b;
-                            if (d5aVar4.y != null && !d5aVar4.Z) {
-                                d5a d5aVar5 = this.b;
-                                if (!d5aVar5.n0) {
-                                    if (d5aVar5.I != a7a.c) {
-                                        d5aVar5.P(new IllegalStateException("Camera capture session configuration failed"));
-                                        break;
-                                    } else {
-                                        d5aVar5.A("60 fps session configuration failed", null);
-                                        break;
-                                    }
-                                } else {
-                                    d5aVar5.z("active session configuration failed", null, false);
-                                    break;
-                                }
-                            }
-                        }
-                        this.b.j.b("stale capture session configuration failure ignored");
-                        break;
-                    } else {
-                        d5aVar2 = d5aVar3;
-                    }
-                }
-                d5aVar2.j.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
-                break;
+    public final MediaCodec.BufferInfo b(boolean z, MediaCodec.BufferInfo bufferInfo, long j) {
+        long max;
+        x4a x4aVar = this.j;
+        x4a x4aVar2 = this.i;
+        x4a x4aVar3 = z ? x4aVar2 : x4aVar;
+        if (j < 0) {
+            max = Math.max(0L, j + bufferInfo.presentationTimeUs);
+        } else {
+            if (this.s != j) {
+                this.s = j;
+                this.t = Math.max(j, Math.max(x4aVar2.a(), x4aVar.a()));
+                x4aVar2.a = Long.MIN_VALUE;
+                x4aVar2.b = Long.MIN_VALUE;
+                x4aVar.a = Long.MIN_VALUE;
+                x4aVar.b = Long.MIN_VALUE;
+            }
+            long j2 = x4aVar3.a;
+            if (j2 == Long.MIN_VALUE) {
+                j2 = bufferInfo.presentationTimeUs;
+                x4aVar3.a = j2;
+            }
+            max = Math.max(0L, bufferInfo.presentationTimeUs - j2) + this.t;
+        }
+        long j3 = bufferInfo.presentationTimeUs;
+        long j4 = x4aVar3.b;
+        if (j4 != Long.MIN_VALUE) {
+            long j5 = j3 - j4;
+            if (j5 > 0 && j5 < 1000000) {
+                x4aVar3.d = j5;
+            }
+        }
+        x4aVar3.b = j3;
+        x4aVar3.c = Math.max(x4aVar3.c, max);
+        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+        bufferInfo2.set(bufferInfo.offset, bufferInfo.size, max, bufferInfo.flags);
+        return bufferInfo2;
+    }
+
+    public final synchronized void c(File file) {
+        if (this.k == null) {
+            throw new IOException("MP4 tracks are not initialized");
+        }
+        long nanoTime = System.nanoTime();
+        try {
+            this.k.finishMovie(file);
+            this.e.b("MP4 preview written: file=" + file.getName() + ", size=" + file.length() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
+        } catch (Exception e) {
+            throw new IOException("Unable to create preview MP4", e);
         }
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
-        Surface surface;
-        b5a b5aVar;
-        String str;
-        switch (this.a) {
-            case 0:
-                if (this.b.V) {
-                    d5a d5aVar = this.b;
-                    if (d5aVar.n0 && d5aVar.r0 != null) {
-                        CameraDevice device = cameraCaptureSession.getDevice();
-                        d5a d5aVar2 = this.b;
-                        CameraDevice cameraDevice = d5aVar2.r0;
-                        if (device == cameraDevice && (surface = d5aVar2.u) != null && (b5aVar = d5aVar2.s0) != null) {
-                            try {
-                                d5aVar2.A = cameraCaptureSession;
-                                d5aVar2.C = d5aVar2.v(cameraDevice, surface, b5aVar, false, true);
-                                CaptureRequest build = this.b.C.build();
-                                d5a d5aVar3 = this.b;
-                                cameraCaptureSession.setRepeatingRequest(build, d5aVar3.A1, d5aVar3.n);
-                                d5a d5aVar4 = this.b;
-                                d5aVar4.p0 = true;
-                                d5aVar4.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + d5a.y(this.b.H0));
-                                this.b.o();
-                                return;
-                            } catch (Exception e) {
-                                this.b.z("standby request submission failed", e, true);
-                                return;
-                            }
-                        }
-                    }
-                }
-                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
+    public final synchronized void g() {
+        if (this.z) {
+            return;
+        }
+        if (this.k == null) {
+            throw new IOException("MP4 tracks are not initialized");
+        }
+        long nanoTime = System.nanoTime();
+        try {
+            this.k.finishMovie();
+            this.z = true;
+            m(this.a.length());
+            this.e.b("MP4 finalized: file=" + this.a.getName() + ", size=" + this.a.length() + ", videoSamples=" + this.q + ", audioSamples=" + this.r + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
+        } catch (Exception e) {
+            throw new IOException("Unable to finish MP4", e);
+        }
+    }
+
+    public final synchronized long h() {
+        long a;
+        a = this.i.a();
+        if (this.c) {
+            a = Math.max(a, this.j.a());
+        }
+        return a / 1000;
+    }
+
+    public final synchronized int i() {
+        MediaFormat mediaFormat = this.l;
+        if (mediaFormat == null || !mediaFormat.containsKey("height")) {
+            return this.b;
+        }
+        return this.l.getInteger("height");
+    }
+
+    public final synchronized int j() {
+        MediaFormat mediaFormat = this.l;
+        if (mediaFormat == null || !mediaFormat.containsKey("width")) {
+            return this.b;
+        }
+        return this.l.getInteger("width");
+    }
+
+    public final void k() {
+        boolean z = this.d;
+        ArrayList arrayList = this.h;
+        if (this.l != null) {
+            boolean z2 = this.c;
+            if (z2 && this.m == null) {
                 return;
-            default:
-                if (this.b.V && this.b.y != null) {
-                    CameraDevice device2 = cameraCaptureSession.getDevice();
-                    d5a d5aVar5 = this.b;
-                    CameraDevice cameraDevice2 = d5aVar5.y;
-                    if (device2 == cameraDevice2) {
-                        d5aVar5.z = cameraCaptureSession;
-                        try {
-                            d5aVar5.F = d5aVar5.G;
-                            if (cameraDevice2 == null || d5aVar5.t == null) {
-                                throw new IllegalStateException("Camera request surfaces are unavailable");
-                            }
-                            d5aVar5.B = d5aVar5.v(cameraDevice2, d5aVar5.t, d5aVar5.g(), true, true);
-                            v5a v5aVar = this.b.v;
-                            if (v5aVar != null) {
-                                Handler handler = v5aVar.E;
-                                if (v5aVar.W0 && handler != null) {
-                                    handler.post(new r5a(v5aVar, (byte) 5));
-                                }
-                            }
-                            d5a d5aVar6 = this.b;
-                            boolean z = d5aVar6.n0 && d5aVar6.t0 != null;
-                            boolean z2 = d5aVar6.X && !z;
-                            CameraCaptureSession cameraCaptureSession2 = d5aVar6.z;
-                            CaptureRequest.Builder builder = d5aVar6.B;
-                            if (cameraCaptureSession2 != null && builder != null) {
-                                cameraCaptureSession2.setRepeatingRequest(builder.build(), d5aVar6.A1, d5aVar6.n);
-                            }
-                            boolean z3 = this.b.e0;
-                            d5a d5aVar7 = this.b;
-                            if (z3) {
-                                d5aVar7.X();
-                            } else {
-                                d5aVar7.n.removeCallbacks(d5aVar7.o1);
-                                d5a d5aVar8 = this.b;
-                                d5aVar8.n.postDelayed(d5aVar8.o1, 2000L);
-                            }
-                            d5a d5aVar9 = this.b;
-                            if (d5aVar9.n0) {
-                                d5aVar9.o0 = true;
-                            }
-                            if (!z) {
-                                d5aVar9.X = false;
-                            }
-                            if (z2) {
-                                d5aVar9.W = false;
-                            }
-                            d5aVar9.Y = z2;
-                            g5a g5aVar = this.b.j;
-                            StringBuilder sb = new StringBuilder("capture session configured: facing=");
-                            sb.append(this.b.F);
-                            sb.append(", fpsRange=");
-                            sb.append(this.b.J);
-                            sb.append(", elapsedMs=");
-                            sb.append(d5a.y(this.b.H0));
-                            sb.append(", segmentElapsedMs=");
-                            sb.append(d5a.y(this.b.F0));
-                            if (z2) {
-                                str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + d5a.y(this.b.I0);
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            g5aVar.b(sb.toString());
-                            d5a d5aVar10 = this.b;
-                            d5aVar10.c.post(new r4a(d5aVar10, (byte) 4));
-                            d5a d5aVar11 = this.b;
-                            zp8 zp8Var = d5aVar11.k;
-                            y6a y6aVar = d5aVar11.F;
-                            z6a z6aVar = d5aVar11.H;
-                            a7a a7aVar = d5aVar11.I;
-                            Size size = d5aVar11.q;
-                            d5a d5aVar12 = this.b;
-                            ((f7a) zp8Var.b).i.post(new f57((Object) zp8Var, (Object) new a5a(y6aVar, z6aVar, a7aVar, size, d5aVar12.N, d5aVar12.G()), z2, (byte) 22));
-                            d5a d5aVar13 = this.b;
-                            if (z) {
-                                d5aVar13.o();
-                                return;
-                            }
-                            y6a y6aVar2 = d5aVar13.E;
-                            d5a d5aVar14 = this.b;
-                            if (y6aVar2 != d5aVar14.F) {
-                                d5aVar14.b0(d5aVar14.E);
-                                return;
-                            }
-                            return;
-                        } catch (Exception e2) {
-                            d5a d5aVar15 = this.b;
-                            if (d5aVar15.n0) {
-                                d5aVar15.z("active request submission failed", e2, false);
-                                return;
-                            } else if (d5aVar15.I == a7a.c) {
-                                d5aVar15.A("60 fps request submission rejected", e2);
-                                return;
-                            } else {
-                                d5aVar15.P(e2);
-                                return;
-                            }
-                        }
-                    }
+            }
+            Mp4Movie mp4Movie = new Mp4Movie();
+            File file = this.a;
+            mp4Movie.setCacheFile(file);
+            int j = j();
+            int i = i();
+            mp4Movie.setSize(j, i);
+            try {
+                MP4Builder createMovie = new MP4Builder().createMovie(mp4Movie, z, false);
+                this.k = createMovie;
+                this.n = createMovie.addTrack(this.l, false);
+                if (z2) {
+                    this.o = this.k.addTrack(this.m, true);
                 }
-                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
+                this.e.b("MP4 initialized: file=" + file.getName() + ", output=" + j + "x" + i + ", includeAudio=" + z2 + ", splitMdat=" + z + ", pendingSamples=" + arrayList.size());
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    w4a w4aVar = (w4a) arrayList.get(i2);
+                    s(w4aVar.a, w4aVar.b, w4aVar.c);
+                }
+                arrayList.clear();
+            } catch (Exception e) {
+                throw new IOException("Unable to initialize MP4", e);
+            }
+        }
+    }
+
+    public final void l(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        int position;
+        int limit;
+        q(byteBuffer, bufferInfo);
+        int i = bufferInfo.offset;
+        int i2 = bufferInfo.size + i;
+        int f = f(byteBuffer, i, i2);
+        int i3 = bufferInfo.offset;
+        MediaCodec.BufferInfo bufferInfo2 = this.w;
+        if (f != i3) {
+            int i4 = bufferInfo.size;
+            ByteBuffer byteBuffer2 = this.v;
+            if (byteBuffer2 == null || byteBuffer2.capacity() < i4) {
+                this.v = ByteBuffer.allocateDirect(i4);
+            }
+            this.v.clear();
+            position = byteBuffer.position();
+            limit = byteBuffer.limit();
+            try {
+                byteBuffer.position(bufferInfo.offset);
+                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                this.v.put(byteBuffer);
+                byteBuffer.limit(limit);
+                byteBuffer.position(position);
+                this.v.flip();
+                bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
                 return;
+            } finally {
+            }
+        }
+        int i5 = 0;
+        int i6 = f;
+        int i7 = 0;
+        while (i6 >= 0) {
+            int p = p(byteBuffer, i6, i2) + i6;
+            i6 = f(byteBuffer, p, i2);
+            int i8 = i6 < 0 ? i2 : i6;
+            if (i8 > p) {
+                i5++;
+                i7 = ((i8 + 4) - p) + i7;
+            }
+        }
+        if (i5 == 0) {
+            fv3.e("Annex-B video sample contains no NAL units");
+            return;
+        }
+        ByteBuffer byteBuffer3 = this.v;
+        if (byteBuffer3 == null || byteBuffer3.capacity() < i7) {
+            this.v = ByteBuffer.allocateDirect(i7);
+        }
+        this.v.clear();
+        position = byteBuffer.position();
+        limit = byteBuffer.limit();
+        while (f >= 0) {
+            try {
+                int p2 = f + p(byteBuffer, f, i2);
+                int f2 = f(byteBuffer, p2, i2);
+                int i9 = f2 < 0 ? i2 : f2;
+                if (i9 > p2) {
+                    this.v.putInt(i9 - p2);
+                    byteBuffer.position(p2);
+                    byteBuffer.limit(i9);
+                    this.v.put(byteBuffer);
+                    byteBuffer.limit(limit);
+                }
+                f = f2;
+            } finally {
+            }
+        }
+        byteBuffer.limit(limit);
+        byteBuffer.position(position);
+        this.v.flip();
+        bufferInfo2.set(0, this.v.remaining(), bufferInfo.presentationTimeUs, bufferInfo.flags);
+    }
+
+    public final void m(long j) {
+        if (j > this.p) {
+            this.p = j;
+            if (this.y) {
+                return;
+            }
+            nk8 nk8Var = this.f;
+            f6a f6aVar = (f6a) nk8Var.b;
+            b6a b6aVar = (b6a) nk8Var.c;
+            synchronized (f6aVar.g) {
+                long j2 = b6aVar.c;
+                long j3 = j - j2;
+                if (j3 <= 0 || b6aVar.d) {
+                    return;
+                }
+                b6aVar.c = j;
+                f6aVar.k.execute(new g60((Object) f6aVar, (Object) b6aVar, j2, j3, (byte) 13));
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0033, code lost:
+    
+        if (n(r1, r5, "csd-0") == false) goto L21;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void o(MediaFormat mediaFormat, boolean z) {
+        if (this.z) {
+            return;
+        }
+        if (this.k == null) {
+            if (z) {
+                this.l = mediaFormat;
+            } else if (this.c) {
+                this.m = mediaFormat;
+            }
+            k();
+            return;
+        }
+        MediaFormat mediaFormat2 = z ? this.l : this.m;
+        if (!z) {
+            if (this.c) {
+            }
+        } else {
+            if (n(mediaFormat2, mediaFormat, "csd-0", "csd-1")) {
+            }
+            throw new v4a((z ? "Video" : "Audio").concat(" codec configuration changed between segments"));
+        }
+    }
+
+    public final synchronized void r(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo, long j) {
+        if (this.z || (!(z || this.c) || bufferInfo.size <= 0)) {
+            return;
+        }
+        MediaCodec.BufferInfo b = b(z, bufferInfo, j);
+        h4a h4aVar = this.g;
+        if (z && h4aVar != null) {
+            h4aVar.c(bufferInfo.presentationTimeUs, b.presentationTimeUs);
+        }
+        if (this.k != null) {
+            s(z, byteBuffer, b);
+            return;
+        }
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
+        byteBuffer.position(bufferInfo.offset);
+        byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
+        allocateDirect.put(byteBuffer).flip();
+        b.offset = 0;
+        this.h.add(new w4a(z, allocateDirect, b));
+    }
+
+    public final void s(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        ByteBuffer byteBuffer2;
+        MediaCodec.BufferInfo bufferInfo2;
+        String d;
+        f4a f4aVar = this.e;
+        if (z) {
+            try {
+                r2 = this.x ? null : e(byteBuffer, bufferInfo);
+                l(byteBuffer, bufferInfo);
+                byteBuffer2 = this.v;
+                bufferInfo2 = this.w;
+                if (!this.x) {
+                    this.x = true;
+                    f4aVar.b("first video sample prepared: " + r2 + ", outputSize=" + bufferInfo2.size);
+                }
+            } catch (Exception e) {
+                if (!z) {
+                    r2 = d(byteBuffer, bufferInfo);
+                } else if (r2 == null) {
+                    try {
+                        d = e(byteBuffer, bufferInfo);
+                    } catch (Exception unused) {
+                        d = d(byteBuffer, bufferInfo);
+                    }
+                    r2 = d;
+                }
+                StringBuilder sb = new StringBuilder("MP4 sample write failed: track=");
+                String str = MediaStreamTrack.AUDIO_TRACK_KIND;
+                f4aVar.a(jz6.p(z ? MediaStreamTrack.VIDEO_TRACK_KIND : MediaStreamTrack.AUDIO_TRACK_KIND, ", ", r2, sb), e);
+                StringBuilder sb2 = new StringBuilder("Unable to write ");
+                if (z) {
+                    str = MediaStreamTrack.VIDEO_TRACK_KIND;
+                }
+                throw new IOException(jz6.p(str, " MP4 sample: ", r2, sb2), e);
+            }
+        } else {
+            byteBuffer2 = byteBuffer;
+            bufferInfo2 = bufferInfo;
+        }
+        long writeSampleData = this.k.writeSampleData(z ? this.n : this.o, byteBuffer2, bufferInfo2, false);
+        if (z) {
+            this.q++;
+        } else {
+            this.r++;
+        }
+        if (writeSampleData > 0) {
+            m(writeSampleData);
         }
     }
 }

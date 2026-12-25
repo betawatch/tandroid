@@ -5,9 +5,9 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class mt extends fp9 {
+public final class mt extends fo9 {
     public final /* synthetic */ byte a;
     public final Object b;
 
@@ -16,8 +16,8 @@ public final class mt extends fp9 {
         this.b = obj;
     }
 
-    @Override // fp9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, sp9 sp9Var) {
+    @Override // fo9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, so9 so9Var) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -41,16 +41,16 @@ public final class mt extends fp9 {
                     break;
                 }
             case 1:
-                du0 du0Var = (du0) obj;
-                if (!(view instanceof d2b)) {
+                cu0 cu0Var = (cu0) obj;
+                if (!(view instanceof d1b)) {
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
                     rect.right = 0;
                     break;
                 } else {
-                    du0Var.a((d2b) view);
-                    int i = du0Var.f.b;
+                    cu0Var.a((d1b) view);
+                    int i = cu0Var.f.b;
                     rect.set(0, 0, i, i);
                     break;
                 }
@@ -61,19 +61,19 @@ public final class mt extends fp9 {
                 }
                 break;
             case 3:
-                ut3 ut3Var = (ut3) obj;
-                if (ut3Var.J0 > 0.0f && RecyclerView.U(view) == 0) {
-                    rect.bottom += (int) ut3Var.J0;
+                st3 st3Var = (st3) obj;
+                if (st3Var.J0 > 0.0f && RecyclerView.U(view) == 0) {
+                    rect.bottom += (int) st3Var.J0;
                     break;
                 }
                 break;
             case 4:
-                rect.right = ((m34) obj).e.C1(RecyclerView.U(view)) ? 0 : cn.M(4.0f);
+                rect.right = ((k34) obj).e.C1(RecyclerView.U(view)) ? 0 : cn.M(4.0f);
                 rect.bottom = cn.M(4.0f);
                 break;
             case 5:
-                boolean z = view instanceof n54;
-                hy hyVar = ((o54) obj).p1;
+                boolean z = view instanceof l54;
+                hy hyVar = ((m54) obj).p1;
                 if (!z) {
                     hyVar.getClass();
                     if (RecyclerView.U(view) == 1) {
@@ -87,18 +87,18 @@ public final class mt extends fp9 {
                 }
                 break;
             case 6:
-                p94 p94Var = (p94) obj;
-                c84 c84Var = p94Var.T;
-                if (!(view instanceof knb)) {
-                    if (!(view instanceof uo9) && !(view instanceof h84)) {
+                n94 n94Var = (n94) obj;
+                a84 a84Var = n94Var.T;
+                if (!(view instanceof lmb)) {
+                    if (!(view instanceof un9) && !(view instanceof f84)) {
                         if (view instanceof yg0) {
                             rect.bottom = cn.M(12.0f);
                             break;
                         }
                     } else {
-                        rect.left = -c84Var.getPaddingLeft();
-                        rect.right = -c84Var.getPaddingRight();
-                        if (view instanceof h84) {
+                        rect.left = -a84Var.getPaddingLeft();
+                        rect.right = -a84Var.getPaddingRight();
+                        if (view instanceof f84) {
                             rect.top = cn.M(8.0f);
                             break;
                         }
@@ -106,36 +106,36 @@ public final class mt extends fp9 {
                 } else {
                     rect.left = cn.M(5.0f);
                     rect.right = cn.M(5.0f);
-                    if (RecyclerView.U(view) + 1 > p94Var.V.I && !hwc.h(p94Var.g1).p() && !p94Var.Y0) {
+                    if (RecyclerView.U(view) + 1 > n94Var.V.I && !yuc.h(n94Var.g1).p() && !n94Var.Y0) {
                         rect.top = cn.M(10.0f);
                         break;
                     }
                 }
                 break;
             case 7:
-                w42 w42Var = (w42) obj;
-                rect.set(0, 0, w42Var.b, (!(view.getLayoutParams() instanceof zh5) || ((zh5) view.getLayoutParams()).f == 1) ? w42Var.b : 0);
+                u42 u42Var = (u42) obj;
+                rect.set(0, 0, u42Var.b, (!(view.getLayoutParams() instanceof vh5) || ((vh5) view.getLayoutParams()).f == 1) ? u42Var.b : 0);
                 break;
             case 8:
-                if (RecyclerView.U(view) == ((oj7) obj).c.size() - 1) {
+                if (RecyclerView.U(view) == ((aj7) obj).c.size() - 1) {
                     rect.bottom = cn.M(4.0f);
                     break;
                 }
                 break;
             case 9:
-                super.d(rect, view, recyclerView, sp9Var);
-                kw7 kw7Var = (kw7) obj;
-                if (RecyclerView.U(view) == kw7Var.W1.size()) {
-                    rect.bottom = kw7Var.f2;
+                super.d(rect, view, recyclerView, so9Var);
+                wv7 wv7Var = (wv7) obj;
+                if (RecyclerView.U(view) == wv7Var.W1.size()) {
+                    rect.bottom = wv7Var.f2;
                     break;
                 }
                 break;
             case 10:
                 int U = RecyclerView.U(view);
-                wk8 wk8Var = (wk8) obj;
-                int i2 = wk8Var.f0;
+                vj8 vj8Var = (vj8) obj;
+                int i2 = vj8Var.f0;
                 if (U >= i2) {
-                    int i3 = wk8Var.j0;
+                    int i3 = vj8Var.j0;
                     if (U < i2 + i3) {
                         int i4 = U - i2;
                         int i5 = i4 / 3;
@@ -153,18 +153,18 @@ public final class mt extends fp9 {
                 }
                 break;
             case 11:
-                super.d(rect, view, recyclerView, sp9Var);
-                gla glaVar = (gla) obj;
-                if (RecyclerView.U(view) == glaVar.X1.size()) {
-                    rect.bottom = glaVar.j2;
+                super.d(rect, view, recyclerView, so9Var);
+                fka fkaVar = (fka) obj;
+                if (RecyclerView.U(view) == fkaVar.X1.size()) {
+                    rect.bottom = fkaVar.j2;
                     break;
                 }
                 break;
             default:
-                super.d(rect, view, recyclerView, sp9Var);
-                bxc bxcVar = (bxc) obj;
-                if (RecyclerView.U(view) == bxcVar.Z1.size()) {
-                    rect.bottom = bxcVar.j2;
+                super.d(rect, view, recyclerView, so9Var);
+                svc svcVar = (svc) obj;
+                if (RecyclerView.U(view) == svcVar.Z1.size()) {
+                    rect.bottom = svcVar.j2;
                     break;
                 }
                 break;

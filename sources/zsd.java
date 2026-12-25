@@ -1,25 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zsd extends c4 {
-    public static final Parcelable.Creator<zsd> CREATOR = new wa7((byte) 24);
-    public final ArrayList a;
-
-    public zsd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
+public final class zsd extends vb5 {
+    @Override // dj0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        return queryLocalInterface instanceof jud ? (jud) queryLocalInterface : new jud(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = umf.r(parcel, 20293);
-        umf.p(parcel, 1, this.a);
-        umf.s(parcel, r);
+    @Override // dj0
+    public final ng4[] f() {
+        return m5e.c;
+    }
+
+    @Override // dj0
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override // dj0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override // dj0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override // dj0
+    public final boolean p() {
+        return true;
     }
 }

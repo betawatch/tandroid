@@ -1,51 +1,72 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fy2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+public class fy2 implements iga {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final boolean h;
 
-    public /* synthetic */ fy2(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public fy2(long j, long j2, int i, int i2, boolean z, boolean z2) {
+        this.a = j;
+        this.b = j2;
+        this.c = i2 == -1 ? 1 : i2;
+        this.e = i;
+        this.g = z;
+        this.h = z2;
+        if (j == -1) {
+            this.d = -1L;
+            this.f = -9223372036854775807L;
+        } else {
+            long j3 = j - j2;
+            this.d = j3;
+            this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$cancelRequest$9(runnable);
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
-                break;
-            case 4:
-                cn.r(runnable);
-                cn.g3(runnable);
-                break;
-            case 5:
-                cn.r(runnable);
-                cn.g3(runnable);
-                break;
-            default:
-                cn.r(runnable);
-                cn.g3(runnable);
-                break;
+    @Override // iga
+    public final boolean c() {
+        return this.d != -1 || this.g;
+    }
+
+    @Override // iga
+    public final boolean e() {
+        return this.h;
+    }
+
+    @Override // iga
+    public hga f(long j) {
+        long j2 = this.d;
+        long j3 = this.b;
+        if (j2 == -1 && !this.g) {
+            kga kgaVar = new kga(0L, j3);
+            return new hga(kgaVar, kgaVar);
         }
+        int i = this.e;
+        long j4 = this.c;
+        long j5 = (((i * j) / 8000000) / j4) * j4;
+        if (j2 != -1) {
+            j5 = Math.min(j5, j2 - j4);
+        }
+        long max = Math.max(j5, 0L) + j3;
+        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i;
+        kga kgaVar2 = new kga(max2, max);
+        if (j2 != -1 && max2 < j) {
+            long j6 = max + j4;
+            if (j6 < this.a) {
+                return new hga(kgaVar2, new kga(((Math.max(0L, j6 - j3) << 3) * 1000000) / i, j6));
+            }
+        }
+        return new hga(kgaVar2, kgaVar2);
+    }
+
+    @Override // iga
+    public long h() {
+        return this.f;
     }
 }

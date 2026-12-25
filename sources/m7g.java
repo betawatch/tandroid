@@ -1,28 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class m7g {
-    public static krf a;
+import java.util.AbstractMap;
 
-    public static synchronized e7g a(s6g s6gVar) {
-        e7g e7gVar;
-        synchronized (m7g.class) {
-            krf krfVar = a;
-            if (krfVar == null) {
-                krfVar = new krf((byte) 4);
-                a = krfVar;
-            }
-            e7gVar = (e7g) krfVar.c(s6gVar);
-        }
-        return e7gVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class m7g extends jyf {
+    public final /* synthetic */ y7g h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m7g(y7g y7gVar) {
+        super((byte) 2);
+        this.h = y7gVar;
     }
 
-    public static synchronized e7g b() {
-        e7g a2;
-        synchronized (m7g.class) {
-            a2 = a(new s6g());
-        }
-        return a2;
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        y7g y7gVar = this.h;
+        qtf.a(i, y7gVar.r ? 1 : 0);
+        Object[] objArr = y7gVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

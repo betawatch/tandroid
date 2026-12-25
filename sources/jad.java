@@ -1,36 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jad implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oad b;
-    public final /* synthetic */ int c;
+import android.media.VolumeProvider;
 
-    public /* synthetic */ jad(oad oadVar, int i, byte b) {
-        this.a = b;
-        this.b = oadVar;
-        this.c = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class jad extends VolumeProvider {
+    public final /* synthetic */ p54 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jad(p54 p54Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = p54Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        oad oadVar = this.b;
-        switch (b) {
-            case 0:
-                cn.g3(new jad(oadVar, i, (byte) 2));
-                break;
-            case 1:
-                cn.g3(new jad(oadVar, i, (byte) 3));
-                break;
-            case 2:
-                oadVar.c(i);
-                break;
-            default:
-                oadVar.a(i);
-                break;
-        }
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        p54 p54Var = this.a;
+        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 1));
+    }
+
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        p54 p54Var = this.a;
+        ((sb5) ((z63) p54Var.f).d).a.post(new qb5(p54Var, i, (byte) 0));
     }
 }

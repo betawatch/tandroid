@@ -1,47 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class o81 extends q81 {
-    public final int e;
-    public final int f;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
 
-    public o81(byte[] bArr, int i, int i2) {
-        super(bArr);
-        q81.g(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public class o81 implements Iterable, Serializable {
+    public static final o81 c = new o81(i46.b);
+    public static final n81 d;
+    public int a = 0;
+    public final byte[] b;
+
+    static {
+        d = sl.a() ? new zt7() : new xr5();
     }
 
-    @Override // q81
-    public final byte c(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
+    public o81(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int g(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
         if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(dg9.m(i, "Index < 0: "));
+            fv3.g(pl4.p(i, "Beginning index: ", " < 0"));
+            return 0;
         }
-        throw new ArrayIndexOutOfBoundsException(y50.h(i, i2, "Index > length: ", ", "));
+        if (i2 < i) {
+            fv3.g(y50.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
+        }
+        fv3.g(y50.h(i2, i3, "End index: ", " >= "));
+        return 0;
     }
 
-    @Override // q81
-    public final void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.e, bArr, 0, i);
+    public static o81 h(int i, int i2, byte[] bArr) {
+        g(i, i + i2, bArr.length);
+        return new o81(d.e(i, i2, bArr));
     }
 
-    @Override // q81
-    public final int l() {
-        return this.e;
+    public byte c(int i) {
+        return this.b[i];
     }
 
-    @Override // q81
-    public final byte m(int i) {
-        return this.b[this.e + i];
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof o81) && size() == ((o81) obj).size()) {
+            if (size() == 0) {
+                return true;
+            }
+            if (!(obj instanceof o81)) {
+                return obj.equals(this);
+            }
+            o81 o81Var = (o81) obj;
+            int i = this.a;
+            int i2 = o81Var.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int size = size();
+                if (size > o81Var.size()) {
+                    pod.c(size, size());
+                    return false;
+                }
+                if (size > o81Var.size()) {
+                    pod.h(o81Var.size(), bxb.l(size, "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = o81Var.b;
+                int l = l() + size;
+                int l2 = l();
+                int l3 = o81Var.l();
+                while (l2 < l) {
+                    if (this.b[l2] == bArr[l3]) {
+                        l2++;
+                        l3++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // q81
-    public final int size() {
-        return this.f;
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int size = size();
+        int l = l();
+        int i2 = size;
+        for (int i3 = l; i3 < l + size; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new l81(this);
+    }
+
+    public void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public int l() {
+        return 0;
+    }
+
+    public byte m(int i) {
+        return this.b[i];
+    }
+
+    public int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int size = size();
+        if (size() <= 50) {
+            concat = cof.a(this);
+        } else {
+            int g = g(0, 47, size());
+            concat = cof.a(g == 0 ? c : new m81(this.b, l(), g)).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(size);
+        sb.append(" contents=\"");
+        return y50.k(sb, concat, "\">");
     }
 }

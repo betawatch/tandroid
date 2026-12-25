@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lbe {
+public final class lbe implements k68 {
+    public static final lbe a = new lbe();
+
     static {
-        int i = s7e.a;
-        Class cls = l7e.a;
-        if (cls != null) {
-            try {
-                return;
-            } catch (Exception unused) {
-            }
+        bxb.w(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, bxb.r(bxb.p(uzd.class, new nyd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i2 = s7e.a;
+        throw null;
     }
 }

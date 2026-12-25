@@ -4,9 +4,9 @@ import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class r2 extends xde {
+public final class r2 extends rce {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -30,14 +30,14 @@ public final class r2 extends xde {
                 f = unsafe.objectFieldOffset(s2.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                w5c.m(e2);
+                qac.k(e2);
             }
         } catch (PrivilegedActionException e3) {
-            w5c.i("Could not initialize intrinsics", e3.getCause());
+            qac.h("Could not initialize intrinsics", e3.getCause());
         }
     }
 
-    @Override // xde
+    @Override // rce
     public final boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -57,7 +57,7 @@ public final class r2 extends xde {
         }
     }
 
-    @Override // xde
+    @Override // rce
     public final boolean b(t2 t2Var, Object obj, Object obj2) {
         while (true) {
             Unsafe unsafe = a;
@@ -77,7 +77,7 @@ public final class r2 extends xde {
         }
     }
 
-    @Override // xde
+    @Override // rce
     public final boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -97,7 +97,7 @@ public final class r2 extends xde {
         }
     }
 
-    @Override // xde
+    @Override // rce
     public final k2 d(t2 t2Var) {
         k2 k2Var;
         k2 k2Var2 = k2.d;
@@ -110,7 +110,7 @@ public final class r2 extends xde {
         return k2Var;
     }
 
-    @Override // xde
+    @Override // rce
     public final s2 e(t2 t2Var) {
         s2 s2Var;
         s2 s2Var2 = s2.c;
@@ -123,12 +123,12 @@ public final class r2 extends xde {
         return s2Var;
     }
 
-    @Override // xde
+    @Override // rce
     public final void f(s2 s2Var, s2 s2Var2) {
         a.putObject(s2Var, f, s2Var2);
     }
 
-    @Override // xde
+    @Override // rce
     public final void g(s2 s2Var, Thread thread) {
         a.putObject(s2Var, e, thread);
     }

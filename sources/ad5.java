@@ -1,21 +1,55 @@
 // default package
 
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ad5 implements vv9 {
-    public final Status a;
-    public final GoogleSignInAccount b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ad5 extends d81 {
+    public final RectF p0;
+    public boolean q0;
+    public float r0;
+    public final hh1 s0;
 
-    public ad5(GoogleSignInAccount googleSignInAccount, Status status) {
-        this.b = googleSignInAccount;
-        this.a = status;
+    public ad5(Context context, z6c z6cVar) {
+        super(z6cVar, context, true);
+        this.p0 = new RectF();
+        hh1 hh1Var = new hh1();
+        this.s0 = hh1Var;
+        hh1Var.n = 1.2f;
+        hh1Var.k = false;
+        hh1Var.m = 4.0f;
     }
 
-    @Override // vv9
-    public final Status a() {
-        return this.a;
+    @Override // d81, android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.q0;
+        float f = this.r0;
+        if (z) {
+            float f2 = f + 0.016f;
+            this.r0 = f2;
+            if (f2 > 3.0f) {
+                this.q0 = false;
+            }
+        } else {
+            float f3 = f - 0.016f;
+            this.r0 = f3;
+            if (f3 < 1.0f) {
+                this.q0 = true;
+            }
+        }
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.p0;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        e19.d().f((-getMeasuredWidth()) * 0.1f * this.r0, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), e19.d().e());
+        int measuredWidth2 = getMeasuredWidth();
+        hh1 hh1Var = this.s0;
+        hh1Var.f = measuredWidth2;
+        hh1Var.a(cn.M(8.0f), canvas, rectF, null);
+        super.onDraw(canvas);
+        invalidate();
     }
 }

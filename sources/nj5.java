@@ -1,30 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class nj5 extends TextView {
-    public final RectF a;
-    public final /* synthetic */ yl5 b;
+public final class nj5 extends lo9 {
+    public final /* synthetic */ ul5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nj5(yl5 yl5Var, Context context) {
-        super(context);
-        this.b = yl5Var;
-        this.a = new RectF();
+    public nj5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, cn.M(12.0f), cn.M(12.0f), this.b.Y2);
-        super.onDraw(canvas);
+    @Override // lo9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ul5 ul5Var = this.a;
+        ul5Var.b.invalidate();
+        ul5Var.S3.invalidate();
     }
 }

@@ -1,47 +1,111 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.RectF;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class x1a extends p1a {
-    public final Paint c0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class x1a implements p5c {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public x1a(t2a t2aVar, Rect rect, int i) {
-        super(t2aVar, rect, i);
-        this.c0 = new Paint(1);
+    public /* synthetic */ x1a(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // p1a
-    public final int J() {
-        Rect rect = this.b;
-        return cn.M(12.0f) + rect.top + rect.bottom;
+    @Override // p5c, zv7
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((p5c) obj).a();
+        }
     }
 
-    @Override // p1a
-    public final int L() {
-        return cn.M(32.0f);
+    @Override // p5c
+    public final Rect c() {
+        byte b = this.a;
+        return null;
     }
 
-    @Override // p1a
-    public final void X(Canvas canvas) {
-        t2a t2aVar = this.a;
-        int i = t2aVar.C;
-        int i2 = t2aVar.S;
-        int i3 = i + i2 + t2aVar.T;
-        Rect rect = this.b;
-        int i4 = rect.left;
-        int i5 = ((i3 - i4) - rect.right) / 2;
-        float f = (((r1 - i5) / 2.0f) - i2) + i4;
-        float M = (cn.M(12.0f) - cn.M(1.0f)) / 2.0f;
-        int u0 = l8c.u0(t2aVar.D() ? l8c.fl : l8c.el, t2aVar.D);
-        Paint paint = this.c0;
-        paint.setColor(u0);
-        RectF rectF = cn.P;
-        rectF.set(f, M, i5 + f, cn.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, cn.M(0.5f), cn.M(0.5f), paint);
+    @Override // p5c
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((p5c) this.b).getPrefix();
+        }
+    }
+
+    @Override // p5c
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((p5c) this.b).getRow();
+        }
+    }
+
+    @Override // p5c
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((p5c) obj).getText();
+        }
+    }
+
+    @Override // p5c
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((p5c) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // p5c
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((p5c) this.b).getY() + this.d;
+        }
     }
 }

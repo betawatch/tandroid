@@ -1,32 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class jt7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final ht7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
-    public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jt7(long j, String str, String str2, ht7 ht7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = ht7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class jt7 extends c4 {
+    public static final Parcelable.Creator<jt7> CREATOR = new msd(13);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
+    public final String f;
+    public final String h;
+    public final int n;
+    public final int r;
+
+    public jt7(int i, int i2, int i3, long j, long j2, String str, String str2, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = j;
+        this.e = j2;
+        this.f = str;
+        this.h = str2;
+        this.n = i4;
+        this.r = i5;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        nlf.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        nlf.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        nlf.q(parcel, 5, 8);
+        parcel.writeLong(this.e);
+        nlf.l(parcel, 6, this.f);
+        nlf.l(parcel, 7, this.h);
+        nlf.q(parcel, 8, 4);
+        parcel.writeInt(this.n);
+        nlf.q(parcel, 9, 4);
+        parcel.writeInt(this.r);
+        nlf.s(parcel, r);
     }
 }

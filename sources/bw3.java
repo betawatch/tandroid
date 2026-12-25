@@ -1,21 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class bw3 extends l86 {
-    public final aw3 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-    public bw3(aw3 aw3Var) {
-        this.e = aw3Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class bw3 extends View {
+    public boolean a;
+    public final Paint b;
+    public final z6c c;
+
+    public bw3(Context context, z6c z6cVar) {
+        super(context);
+        this.b = new Paint();
+        this.c = z6cVar;
+        setPadding(0, cn.M(8.0f), 0, cn.M(8.0f));
     }
 
-    @Override // l86
-    public final boolean k() {
-        return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.a;
+        z6c z6cVar = this.c;
+        Paint paint = this.b;
+        if (z) {
+            paint.setColor(mr2.f(0.2f, -16777216, d7c.u0(d7c.dh, z6cVar)));
+        } else {
+            paint.setColor(d7c.u0(d7c.X6, z6cVar));
+        }
+        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
     }
 
-    @Override // l86
-    public final void l(Throwable th) {
-        this.e.dispose();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    }
+
+    public void setForceDarkTheme(boolean z) {
+        this.a = z;
     }
 }

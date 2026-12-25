@@ -1,24 +1,44 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class bj2 {
-    public final h64 a;
-    public Drawable b;
-    public int c;
-    public boolean d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bj2 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public bj2(h64 h64Var) {
-        this.a = h64Var;
+    public /* synthetic */ bj2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final String a() {
-        h64 h64Var = this.a;
-        if (h64Var == null || h64Var.a) {
-            return null;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((nv3) obj).b(runnable);
+                break;
+            case 1:
+                ((pb5) obj).post(runnable);
+                break;
+            case 2:
+                swc.c0(((ta7) obj).l, runnable);
+                break;
+            case 3:
+                ((lb7) obj).m0(runnable);
+                break;
+            case 4:
+                ((nc7) obj).R(runnable);
+                break;
+            case 5:
+                ((s8a) obj).b.post(runnable);
+                break;
+            default:
+                ((ov3) obj).postRunnable(runnable);
+                break;
         }
-        return h64Var.e;
     }
 }

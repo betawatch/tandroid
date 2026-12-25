@@ -1,167 +1,219 @@
 // default package
 
-import java.util.Locale;
-import java.util.Map;
-import java.util.regex.Pattern;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class go2 extends k26 {
-    public static final Pattern e = fz6.n;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class go2 extends Drawable {
+    public final Paint a;
+    public long b;
+    public final RectF c;
+    public float d;
+    public boolean e;
+    public int f;
+    public int g;
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
-    @Override // k26
+    public go2(float f) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.c = new RectF();
+        this.g = v28.d4;
+        paint.setColor(-1);
+        paint.setStrokeWidth(cn.M(f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        this.f = cn.M(8.0f);
+    }
+
+    public int a() {
+        return d7c.v0(null, d7c.Zf, false);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x015b  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x017f  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x01b5  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0156  */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final lw6 b() {
-        boolean z;
-        String str;
-        String str2;
-        int i = this.d + 1;
-        this.d = i;
-        fz6 fz6Var = this.a;
-        z11 z11Var = fz6Var.i;
-        if (z11Var == null) {
-            return e("]");
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        float y;
+        Paint paint;
+        float f5;
+        long currentTimeMillis = System.currentTimeMillis();
+        int a = a();
+        Paint paint2 = this.a;
+        if (a != 0) {
+            this.g = Color.alpha(a);
+            paint2.setColor(mr2.p(a, v28.d4));
         }
-        a5c a5cVar = (a5c) z11Var.e;
-        boolean z2 = z11Var.a;
-        if (!z11Var.c) {
-            fz6Var.i = (z11) z11Var.f;
-            return e("]");
+        long j = this.b;
+        if (j != 0) {
+            long j2 = currentTimeMillis - j;
+            boolean z = this.e;
+            if (z || this.d != 0.0f) {
+                float f6 = ((j2 * 360) / 500.0f) + this.d;
+                this.d = f6;
+                if (z || f6 < 720.0f) {
+                    this.d = f6 - (((int) (f6 / 720.0f)) * 720);
+                } else {
+                    this.d = 0.0f;
+                }
+                invalidateSelf();
+            }
         }
-        fz6Var.g = i;
-        if (fz6Var.d() == '(') {
-            this.d++;
-            d();
-            fz6 fz6Var2 = this.a;
-            int i2 = this.d;
-            fz6Var2.g = i2;
-            int a = bhf.a(i2, fz6Var2.f);
-            if (a == -1) {
-                str = null;
-            } else {
-                char d = fz6Var2.d();
-                String str3 = fz6Var2.f;
-                int i3 = fz6Var2.g;
-                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
-                fz6Var2.g = a;
-                str = wb4.a(substring);
-            }
-            this.d = this.a.g;
-            if (str != null) {
-                d();
-                String str4 = this.c;
-                int i4 = this.d;
-                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
-                    fz6 fz6Var3 = this.a;
-                    int i5 = this.d;
-                    fz6Var3.g = i5;
-                    int c = bhf.c(i5, fz6Var3.f);
-                    if (c == -1) {
-                        str2 = null;
-                    } else {
-                        String substring2 = fz6Var3.f.substring(fz6Var3.g + 1, c - 1);
-                        fz6Var3.g = c;
-                        str2 = wb4.a(substring2);
-                    }
-                    this.d = this.a.g;
-                    d();
-                } else {
-                    str2 = null;
-                }
-                fz6 fz6Var4 = this.a;
-                fz6Var4.g = this.d;
-                if (fz6Var4.d() == ')') {
-                    this.d++;
-                    z = true;
-                } else {
-                    this.d = i;
-                    z = false;
-                }
-                if (!z) {
-                    int i6 = this.d;
-                    fz6 fz6Var5 = this.a;
-                    fz6Var5.g = i6;
-                    if (i6 < fz6Var5.f.length() && fz6Var5.f.charAt(fz6Var5.g) == '[') {
-                        int i7 = fz6Var5.g + 1;
-                        int b = bhf.b(i7, fz6Var5.f);
-                        int i8 = b - i7;
-                        if (b != -1 && i8 <= 999 && b < fz6Var5.f.length() && fz6Var5.f.charAt(b) == ']') {
-                            fz6Var5.g = b + 1;
-                        }
-                    }
-                    int i9 = this.a.g;
-                    this.d = i9;
-                    int i10 = i9 - i6;
-                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !z11Var.d ? this.c.substring(z11Var.b, i) : null;
-                    if (substring3 != null) {
-                        Pattern pattern = wb4.a;
-                        String replaceAll = wb4.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
-                        fz6 fz6Var6 = this.a;
-                        fz6Var6.getClass();
-                        oj6 oj6Var = (oj6) ((Map) fz6Var6.a.c).get(replaceAll);
-                        if (oj6Var != null) {
-                            str = oj6Var.h;
-                            str2 = oj6Var.i;
-                            z = true;
-                        }
-                    }
-                }
-                if (z) {
-                    this.d = i;
-                    fz6 fz6Var7 = this.a;
-                    fz6Var7.i = (z11) fz6Var7.i.f;
-                    return e("]");
-                }
-                py5 py5Var = z2 ? new py5(str, str2, (byte) 0) : new py5(str, str2, (byte) 1);
-                lw6 lw6Var = (lw6) a5cVar.f;
-                while (lw6Var != null) {
-                    lw6 lw6Var2 = (lw6) lw6Var.f;
-                    py5Var.b(lw6Var);
-                    lw6Var = lw6Var2;
-                }
-                dl3 dl3Var = (dl3) z11Var.g;
-                fz6 fz6Var8 = this.a;
-                fz6Var8.g = this.d;
-                fz6Var8.e(dl3Var);
-                this.d = this.a.g;
-                lw6 lw6Var3 = (lw6) py5Var.c;
-                lw6 lw6Var4 = (lw6) py5Var.d;
-                if (lw6Var3 != lw6Var4) {
-                    def.b(lw6Var3, lw6Var4);
-                }
-                a5cVar.g();
-                fz6 fz6Var9 = this.a;
-                z11 z11Var2 = (z11) fz6Var9.i.f;
-                fz6Var9.i = z11Var2;
-                if (!z2) {
-                    while (z11Var2 != null) {
-                        if (!z11Var2.a) {
-                            z11Var2.c = false;
-                        }
-                        z11Var2 = (z11) z11Var2.f;
-                    }
-                }
-                return py5Var;
-            }
-            z = false;
+        if (this.g == 255 || getBounds() == null || getBounds().isEmpty()) {
+            canvas2 = canvas;
+            canvas2.save();
         } else {
-            z = false;
-            str = null;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, this.g, 31);
         }
-        str2 = null;
-        if (!z) {
+        canvas2.translate(cn.M(24.0f) / 2, cn.M(24.0f) / 2);
+        canvas2.rotate(-45.0f);
+        float f7 = this.d;
+        if (f7 < 0.0f || f7 >= 90.0f) {
+            if (f7 >= 90.0f && f7 < 180.0f) {
+                f4 = pl4.y(f7, 90.0f, 90.0f, 1.0f);
+                f2 = 0.0f;
+                f = 0.0f;
+                f3 = 1.0f;
+            } else if (f7 < 180.0f || f7 >= 270.0f) {
+                if (f7 >= 270.0f && f7 < 360.0f) {
+                    y = (f7 - 270.0f) / 90.0f;
+                } else if (f7 >= 360.0f && f7 < 450.0f) {
+                    y = pl4.y(f7, 360.0f, 90.0f, 1.0f);
+                } else if (f7 >= 450.0f && f7 < 540.0f) {
+                    f2 = (f7 - 450.0f) / 90.0f;
+                    f4 = 0.0f;
+                    f3 = 0.0f;
+                    f = 0.0f;
+                } else if (f7 >= 540.0f && f7 < 630.0f) {
+                    f4 = (f7 - 540.0f) / 90.0f;
+                    f3 = 0.0f;
+                    f = 0.0f;
+                    f2 = 1.0f;
+                } else if (f7 < 630.0f || f7 >= 720.0f) {
+                    f = 0.0f;
+                    f2 = 1.0f;
+                    f4 = f2;
+                } else {
+                    f3 = (f7 - 630.0f) / 90.0f;
+                    f = 0.0f;
+                    f2 = 1.0f;
+                    f4 = 1.0f;
+                }
+                f = y;
+                f2 = 0.0f;
+                f4 = f2;
+            } else {
+                f3 = pl4.y(f7, 180.0f, 90.0f, 1.0f);
+                f2 = 0.0f;
+                f4 = 0.0f;
+                f = 0.0f;
+            }
+            if (f2 == 0.0f) {
+                paint = paint2;
+                canvas2.drawLine(0.0f, 0.0f, 0.0f, this.f * f2, paint);
+            } else {
+                paint = paint2;
+            }
+            if (f4 != 0.0f) {
+                canvas.drawLine((-this.f) * f4, 0.0f, 0.0f, 0.0f, paint);
+            }
+            if (f3 != 0.0f) {
+                canvas.drawLine(0.0f, (-this.f) * f3, 0.0f, 0.0f, paint);
+            }
+            if (f != 1.0f) {
+                float f8 = this.f;
+                canvas.drawLine(f8 * f, 0.0f, f8, 0.0f, paint);
+            }
+            canvas.restore();
+            int centerX = getBounds().centerX();
+            int centerY = getBounds().centerY();
+            int i = this.f;
+            float f9 = centerX - i;
+            float f10 = centerY - i;
+            float f11 = centerX + i;
+            float f12 = centerY + i;
+            RectF rectF = this.c;
+            rectF.set(f9, f10, f11, f12);
+            f5 = this.d;
+            float f13 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
+            if (f5 >= 360.0f) {
+                f5 = 720.0f - f5;
+            }
+            canvas.drawArc(rectF, f13, f5, false, paint);
+            this.b = currentTimeMillis;
         }
-        if (z) {
+        f2 = 1.0f - (f7 / 90.0f);
+        f = 0.0f;
+        f4 = 1.0f;
+        f3 = f4;
+        if (f2 == 0.0f) {
         }
+        if (f4 != 0.0f) {
+        }
+        if (f3 != 0.0f) {
+        }
+        if (f != 1.0f) {
+        }
+        canvas.restore();
+        int centerX2 = getBounds().centerX();
+        int centerY2 = getBounds().centerY();
+        int i2 = this.f;
+        float f92 = centerX2 - i2;
+        float f102 = centerY2 - i2;
+        float f112 = centerX2 + i2;
+        float f122 = centerY2 + i2;
+        RectF rectF2 = this.c;
+        rectF2.set(f92, f102, f112, f122);
+        f5 = this.d;
+        float f132 = (f5 >= 360.0f ? f5 - 360.0f : 0.0f) - 45.0f;
+        if (f5 >= 360.0f) {
+        }
+        canvas.drawArc(rectF2, f132, f5, false, paint);
+        this.b = currentTimeMillis;
     }
 
-    @Override // k26
-    public final char c() {
-        return ']';
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    public go2() {
+        this(2.0f);
     }
 }

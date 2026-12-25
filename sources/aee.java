@@ -1,12 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class aee {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return dn1.b[c];
-        }
-        return (byte) 0;
+    public static cq a(Status status) {
+        return status.c != null ? new du9(status) : new cq(status);
     }
 }

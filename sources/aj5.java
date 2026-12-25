@@ -1,31 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class aj5 extends zq {
-    public final /* synthetic */ yl5 c;
+public final class aj5 extends rh3 {
+    public final /* synthetic */ ul5 F;
 
-    public aj5(yl5 yl5Var) {
-        this.c = yl5Var;
+    public aj5(ul5 ul5Var) {
+        this.F = ul5Var;
     }
 
-    @Override // zq
-    public final int i(int i) {
-        tl5 tl5Var;
-        int i2;
-        int i3;
-        int i4 = yl5.t5 ? 6 : 2;
-        if (yl5.u5 || i < (i2 = (tl5Var = this.c.H1).K) || i >= (i3 = tl5Var.L)) {
-            return i4;
-        }
-        int i5 = i3 - i2;
-        int i6 = (i != i3 - 1 || (!yl5.t5 && i5 % 2 == 0)) ? 1 : 2;
-        if (!yl5.t5) {
-            return i6;
-        }
-        if (i5 == 1) {
-            return 6;
-        }
-        return i5 == 2 ? 3 : 2;
+    @Override // rh3
+    public final void P(vo9 vo9Var) {
+        ul5 ul5Var = this.F;
+        ul5Var.I1.invalidate();
+        ul5Var.S3.invalidate();
+        ul5Var.b.invalidate();
+        ul5Var.B1();
     }
 }

@@ -1,19 +1,10 @@
 // default package
 
-import java.io.IOException;
+import android.content.BroadcastReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public interface jd7 {
-    void O(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, int i2);
-
-    void i(int i, fd7 fd7Var, w67 w67Var);
-
-    void k(int i, fd7 fd7Var, w67 w67Var);
-
-    void t(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var);
-
-    void v(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var);
-
-    void x(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, IOException iOException, boolean z);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class jd7 extends BroadcastReceiver {
+    public static final /* synthetic */ int a = 0;
+    public static final /* synthetic */ int b = 0;
 }

@@ -1,35 +1,29 @@
 // default package
 
-import android.animation.AnimatorSet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ju0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nu0 b;
-    public final /* synthetic */ AnimatorSet c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class ju0 {
+    public final /* synthetic */ mu0 a;
 
-    public /* synthetic */ ju0(nu0 nu0Var, AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = nu0Var;
-        this.c = animatorSet;
+    public ju0(mu0 mu0Var) {
+        this.a = mu0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AnimatorSet animatorSet = this.c;
-        nu0 nu0Var = this.b;
-        switch (b) {
-            case 0:
-                nu0Var.c.postOnAnimation(new ju0(nu0Var, animatorSet, (byte) 1));
-                break;
-            default:
-                if (nu0Var.y == animatorSet) {
-                    animatorSet.start();
-                    break;
-                }
-                break;
+    public final void a() {
+        ia5 ia5Var;
+        mu0 mu0Var = this.a;
+        hu0 hu0Var = mu0Var.n;
+        ia5Var = ((e) mu0Var).glassEngine;
+        ia5Var.g();
+        xfa xfaVar = mu0Var.c;
+        if (xfaVar != null) {
+            xfaVar.invalidate();
+        }
+        if (mu0Var.s == null) {
+            cn.r(hu0Var);
+            cn.h3(hu0Var, 300L);
         }
     }
 }

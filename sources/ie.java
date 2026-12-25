@@ -6,9 +6,9 @@ import android.graphics.Point;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ie implements kyc {
+public final /* synthetic */ class ie implements cxc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ef b;
 
@@ -17,7 +17,7 @@ public final /* synthetic */ class ie implements kyc {
         this.b = efVar;
     }
 
-    @Override // kyc
+    @Override // cxc
     public final void a(Object obj) {
         byte b = this.a;
         ef efVar = this.b;
@@ -25,31 +25,40 @@ public final /* synthetic */ class ie implements kyc {
             case 0:
                 Bitmap bitmap = (Bitmap) obj;
                 if (bitmap != null) {
-                    gb5 gb5Var = new gb5();
-                    efVar.F0 = gb5Var;
-                    gb5Var.b(bitmap);
+                    eb5 eb5Var = new eb5();
+                    efVar.F0 = eb5Var;
+                    eb5Var.b(bitmap);
                     Matrix matrix = new Matrix();
                     Point point = cn.q;
                     matrix.setScale(point.x / bitmap.getWidth(), ((point.y + cn.m) + cn.n) / bitmap.getHeight());
                     efVar.F0.c(matrix);
                     efVar.G0.set(matrix);
-                    gb5 gb5Var2 = efVar.F0;
-                    ko0 ko0Var = new ko0(gb5Var2, gb5Var2, gb5Var2);
+                    eb5 eb5Var2 = efVar.F0;
+                    jo0 jo0Var = new jo0(eb5Var2, eb5Var2, eb5Var2);
                     qe qeVar = efVar.b1;
-                    no0 no0Var = new no0(efVar.S0);
-                    no0Var.e = new je(efVar);
-                    no0Var.d(0, 0);
-                    no0Var.f(0, 0);
-                    no0Var.e(0, 0);
-                    efVar.H0 = ko0Var.c(qeVar, no0Var, false);
+                    mo0 mo0Var = new mo0(efVar.S0);
+                    mo0Var.e = new je(efVar);
+                    mo0Var.d(0, 0);
+                    mo0Var.f(0, 0);
+                    mo0Var.e(0, 0);
+                    efVar.H0 = jo0Var.c(qeVar, mo0Var, false);
                     efVar.b1.invalidate();
                     break;
                 }
                 break;
-            default:
+            case 1:
                 ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                cn.g3(new kt6((Object) efVar, obj, (byte) 16));
+                cn.g3(new ht6((Object) efVar, obj, (byte) 15));
                 break;
+            default:
+                String str = (String) obj;
+                if (str == null) {
+                    efVar.r(300L);
+                    break;
+                } else {
+                    fwc.j(fwc.k(), str);
+                    break;
+                }
         }
     }
 }

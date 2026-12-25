@@ -1,179 +1,169 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.animation.Animator;
+import android.os.Bundle;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.s;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class kw1 extends kb {
-    public final /* synthetic */ lw1 x;
+public final class kw1 extends g5c {
+    public wx1 w0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kw1(lw1 lw1Var, lw1 lw1Var2) {
-        super(lw1Var2);
-        this.x = lw1Var;
-    }
-
-    @Override // kb
-    public final boolean b() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        yx1 yx1Var = this.x.s0;
-        hx5 parentLayout = yx1Var.getParentLayout();
-        if (yx1Var.xb) {
-            return false;
-        }
-        z = ((e) yx1Var).inPreviewMode;
-        if (z) {
-            return false;
-        }
-        z2 = ((e) yx1Var).inBubbleMode;
-        if (z2 || cn.E || parentLayout == null || yx1Var.Xa > 0 || System.currentTimeMillis() - yx1Var.ma < 250) {
-            return false;
-        }
-        if ((yx1Var == parentLayout.getLastFragment() && ((ActionBarLayout) parentLayout).z()) || ((ActionBarLayout) parentLayout).n) {
-            return false;
-        }
-        z3 = ((e) yx1Var).isPaused;
-        if (z3 || !yx1Var.j6) {
-            return false;
-        }
-        f71 f71Var = yx1Var.c2;
-        if (f71Var != null && f71Var.isShowing()) {
-            return false;
-        }
-        lu1 lu1Var = yx1Var.e0;
-        return lu1Var == null || lu1Var.getTrendingStickersAlert() == null || !yx1Var.e0.getTrendingStickersAlert().isShowing();
-    }
-
-    @Override // kb
-    public final void e(float f, float f2, boolean z) {
+    @Override // r5c
+    public final void H(int i, int i2, qh7 qh7Var) {
         a aVar;
-        ws5 ws5Var;
-        lw1 lw1Var = this.x;
-        yx1 yx1Var = lw1Var.s0;
-        if (yx1Var.getParentLayout() == null || !((ActionBarLayout) yx1Var.getParentLayout()).n) {
-            yx1Var.ba = f;
-            f71 f71Var = yx1Var.c2;
-            if (f71Var == null || !f71Var.isShowing()) {
-                aVar = ((e) yx1Var).actionBar;
-                aVar.setTranslationY(f);
-                dv1 dv1Var = yx1Var.ec;
-                if (dv1Var != null) {
-                    dv1Var.setTranslationY(yx1Var.ba + (yx1Var.H1 != null ? r1.getCurrentHeight() : 0));
-                }
-                ws5 ws5Var2 = yx1Var.P1;
-                if (ws5Var2 != null) {
-                    ws5Var2.setTranslationY(f);
-                }
-                ws5 ws5Var3 = yx1Var.O1;
-                if (ws5Var3 != null) {
-                    ws5Var3.setTranslationY(f);
-                }
-                FrameLayout frameLayout = yx1Var.j1;
-                if (frameLayout != null) {
-                    frameLayout.setTranslationY(f / 2.0f);
-                }
-                yx1Var.V.setTranslationY(f / 2.0f);
-                int i = (int) f;
-                yx1Var.q1.setBackgroundTranslation(i);
-                s sVar = yx1Var.u3;
-                if (sVar != null) {
-                    sVar.A0 = 0.5f * f;
-                    sVar.c0();
-                }
-                eb1 eb1Var = yx1Var.R2;
-                if (eb1Var != null) {
-                    xn0 xn0Var = (xn0) eb1Var.b;
-                    xn0Var.u = f;
-                    xn0Var.d.invalidate();
-                }
-                yx1Var.setFragmentPanTranslationOffset(i);
-                yx1Var.T7();
-                yx1Var.V7();
-            } else {
-                lw1Var.setNonNoveTranslation(f);
+        a aVar2;
+        lh7 a7;
+        wx1 wx1Var = this.w0;
+        if (wx1Var != null) {
+            int min = Math.min(i2, wx1Var.getMessagesController().r4.c2.f() + i);
+            if (qh7Var.g1() != 0 && (a7 = this.w0.a7(qh7Var.g1())) != null && !a7.i) {
+                qh7Var = a7.h;
             }
-            yx1Var.E0.invalidate();
-            w51 w51Var = w51.x;
-            if (w51Var != null && yx1Var.md != null) {
-                w51Var.l();
-            }
-            if (cn.S1() && (yx1Var.getParentActivity() instanceof LaunchActivity)) {
-                e lastFragment = ((LaunchActivity) yx1Var.getParentActivity()).O().getLastFragment();
-                if (lastFragment instanceof gq3) {
-                    gq3 gq3Var = (gq3) lastFragment;
-                    gq3Var.A1 = f;
-                    gq3Var.C5();
+            if (qh7Var != null) {
+                lx1 b = lx1.b(i, min, qh7Var);
+                if (b.i != null) {
+                    ju1 ju1Var = this.w0.e0;
+                    if (ju1Var != null && ju1Var.getVisibility() == 0) {
+                        aVar = ((e) this.w0).actionBar;
+                        if (aVar != null) {
+                            aVar2 = ((e) this.w0).actionBar;
+                            if (aVar2.E()) {
+                                this.w0.R5(false);
+                            }
+                        }
+                        this.w0.qc(qh7Var, b);
+                        ju1 ju1Var2 = this.w0.e0;
+                        if (ju1Var2 != null) {
+                            ju1Var2.u1();
+                            return;
+                        }
+                        return;
+                    }
+                    wx1 wx1Var2 = this.w0;
+                    wx1Var2.H5 = b;
+                    wx1Var2.J5 = qh7Var;
+                    wx1Var2.B5 = new uh7(wx1Var2.h != null, wx1Var2.f8(), fh2.p0(this.w0.e));
+                    wx1 wx1Var3 = this.w0;
+                    wx1Var3.B5.f(wx1Var3.J5, wx1Var3.a7(qh7Var.g1()), this.w0.a(), this.w0.H5);
+                    Bundle k = pl4.k(3, "onlySelect", "dialogsType", true);
+                    k.putBoolean("quote", true);
+                    k.putInt("messagesCount", 1);
+                    k.putBoolean("canSelectTopics", true);
+                    eq3 eq3Var = new eq3(k);
+                    wx1 wx1Var4 = this.w0;
+                    eq3Var.H2 = wx1Var4;
+                    wx1Var4.presentFragment(eq3Var);
                 }
             }
-            ws5 ws5Var4 = yx1Var.L2;
-            if (ws5Var4 != null && ws5Var4.c0) {
-                ws5Var4.A(yx1Var.e0.getAudioVideoButtonContainer(), false);
-            }
-            fu1 fu1Var = yx1Var.q2;
-            if (fu1Var == null || (ws5Var = fu1Var.E0) == null) {
+        }
+    }
+
+    @Override // r5c
+    public final boolean a() {
+        wx1 wx1Var;
+        wx1 wx1Var2 = this.w0;
+        if ((wx1Var2 != null && wx1Var2.a() == 489000) || (wx1Var = this.w0) == null) {
+            return true;
+        }
+        if (!im3.B(wx1Var.a()) && this.w0.f8()) {
+            return false;
+        }
+        m5c m5cVar = this.W;
+        return m5cVar == null || ((dg2) m5cVar).getMessageObject() == null || ((dg2) this.W).getMessageObject().k == null || !((dg2) this.W).getMessageObject().k.noforwards;
+    }
+
+    public final void c0(wx1 wx1Var) {
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.p0;
+            if (i >= sparseArray.size()) {
+                sparseArray.clear();
+                e(false);
+                this.C = null;
+                this.w0 = wx1Var;
                 return;
             }
-            ws5Var.B();
+            ((Animator) sparseArray.get(sparseArray.keyAt(i))).cancel();
+            i++;
         }
     }
 
-    @Override // kb
-    public final void f() {
-        my1 my1Var;
-        yx1 yx1Var = this.x.s0;
-        lu1 lu1Var = yx1Var.e0;
-        if (lu1Var != null && (my1Var = lu1Var.y0) != null) {
-            my1Var.run();
-            lu1Var.y0 = null;
-        }
-        ws5 ws5Var = yx1Var.L2;
-        if (ws5Var == null || !ws5Var.c0) {
-            return;
-        }
-        ws5Var.A(yx1Var.e0.getAudioVideoButtonContainer(), false);
-    }
-
-    @Override // kb
-    public final void g(boolean z) {
-        iz1 iz1Var;
-        yx1 yx1Var = this.x.s0;
-        yx1Var.V4 = true;
-        lu1 lu1Var = yx1Var.e0;
-        if (lu1Var != null) {
-            if (z && (iz1Var = lu1Var.c0) != null) {
-                cn.r(iz1Var);
-                lu1Var.c0.run();
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x009c, code lost:
+    
+        if (android.text.TextUtils.equals(r3.message, r3.voiceTranscription) != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x00cc, code lost:
+    
+        if (r3.C9.q0 == false) goto L50;
+     */
+    @Override // r5c
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d() {
+        m5c m5cVar;
+        wx1 wx1Var;
+        TLRPC.Chat chat;
+        wx1 wx1Var2 = this.w0;
+        if (wx1Var2 == null || wx1Var2.a() != 489000) {
+            wx1 wx1Var3 = this.w0;
+            boolean z = (wx1Var3 != null && wx1Var3.f8()) || !((m5cVar = this.W) == null || ((dg2) m5cVar).getMessageObject() == null || ((dg2) this.W).getMessageObject().k == null || !((dg2) this.W).getMessageObject().k.noforwards);
+            if (!this.s0 && (wx1Var = this.w0) != null && wx1Var.h == null) {
+                m5c m5cVar2 = this.W;
+                if (m5cVar2 != null) {
+                    if (((dg2) m5cVar2).getMessageObject() != null && ((dg2) this.W).getMessageObject().D != 23) {
+                        if (((dg2) this.W).getMessageObject().f5()) {
+                            qh7 messageObject = ((dg2) this.W).getMessageObject();
+                            if (qh7.I2(messageObject.k) && !messageObject.M2 && messageObject.f5()) {
+                                TLRPC.Message message = messageObject.k;
+                            }
+                        }
+                        if (!((dg2) this.W).getMessageObject().L3() && (((dg2) this.W).getMessageObject().z2 == null || w1a.c(((dg2) this.W).getMessageObject()))) {
+                            wx1Var = this.w0;
+                        }
+                    }
+                }
+                if (!wx1Var.getMessagesController().o4.B(this.w0.p6) && !lvc.C(this.w0.p6) && (!z || (chat = this.w0.e) == null || fh2.B(chat))) {
+                    return true;
+                }
             }
-            dl1 dl1Var = lu1Var.d0;
-            if (dl1Var != null) {
-                cn.r(dl1Var);
-                lu1Var.d0.run();
-            }
         }
-        ws5 ws5Var = yx1Var.y2;
-        if (ws5Var != null) {
-            ws5Var.f(false);
-        }
-        ws5 ws5Var2 = yx1Var.T1;
-        if (ws5Var2 != null) {
-            ws5Var2.f(true);
-        }
+        return false;
     }
 
-    @Override // kb
-    public final int i() {
-        lw1 lw1Var = this.x;
-        yx1 yx1Var = lw1Var.s0;
-        if (lw1Var.getKeyboardHeight() > cn.M(20.0f) || !yx1Var.e0.Z0()) {
+    @Override // r5c
+    public final int n() {
+        wx1 wx1Var = this.w0;
+        if (wx1Var == null) {
             return 0;
         }
-        return yx1Var.e0.getEmojiPadding();
+        return wx1Var.jb;
+    }
+
+    @Override // r5c
+    public final int o() {
+        wx1 wx1Var = this.w0;
+        if (wx1Var == null) {
+            return 0;
+        }
+        return (int) wx1Var.X9;
+    }
+
+    @Override // r5c
+    public final z6c p() {
+        wx1 wx1Var = this.w0;
+        if (wx1Var != null) {
+            return wx1Var.Ma;
+        }
+        return null;
+    }
+
+    @Override // r5c
+    public final int s(int i) {
+        return d7c.u0(i, this.w0.Ma);
     }
 }

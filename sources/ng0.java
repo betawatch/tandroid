@@ -5,22 +5,22 @@ import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ng0 implements Runnable {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ sg0 b;
     public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ h46 d;
+    public final /* synthetic */ e46 d;
     public final /* synthetic */ int e;
-    public final /* synthetic */ dhe[] f;
+    public final /* synthetic */ vfe[] f;
 
-    public /* synthetic */ ng0(sg0 sg0Var, h46 h46Var, Runnable[] runnableArr, int i, dhe[] dheVarArr) {
+    public /* synthetic */ ng0(sg0 sg0Var, e46 e46Var, Runnable[] runnableArr, int i, vfe[] vfeVarArr) {
         this.b = sg0Var;
-        this.d = h46Var;
+        this.d = e46Var;
         this.c = runnableArr;
         this.e = i;
-        this.f = dheVarArr;
+        this.f = vfeVarArr;
     }
 
     @Override // java.lang.Runnable
@@ -28,22 +28,22 @@ public final /* synthetic */ class ng0 implements Runnable {
         switch (this.a) {
             case 0:
                 sg0 sg0Var = this.b;
-                h46 h46Var = this.d;
+                e46 e46Var = this.d;
                 Runnable[] runnableArr = this.c;
                 int i = this.e;
-                dhe[] dheVarArr = this.f;
+                vfe[] vfeVarArr = this.f;
                 try {
                     GradientDrawable.Orientation orientation = sg0Var.getOrientation();
                     int[] iArr = sg0Var.a;
-                    int i2 = h46Var.a;
-                    int i3 = h46Var.b;
+                    int i2 = e46Var.a;
+                    int i3 = e46Var.b;
                     Rect d = sg0.d(orientation, i2, i3);
                     Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
                     Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
-                    cn.g3(new pg((Object) sg0Var, (Object) runnableArr, (Object) createBitmap, (Object) h46Var, i, (Object) dheVarArr, (byte) 2));
+                    cn.g3(new pg((Object) sg0Var, (Object) runnableArr, (Object) createBitmap, (Object) e46Var, i, (Object) vfeVarArr, (byte) 2));
                     return;
                 } catch (Throwable th) {
-                    cn.g3(new ng0(sg0Var, runnableArr, h46Var, i, dheVarArr));
+                    cn.g3(new ng0(sg0Var, runnableArr, e46Var, i, vfeVarArr));
                     throw th;
                 }
             default:
@@ -52,11 +52,11 @@ public final /* synthetic */ class ng0 implements Runnable {
         }
     }
 
-    public /* synthetic */ ng0(sg0 sg0Var, Runnable[] runnableArr, h46 h46Var, int i, dhe[] dheVarArr) {
+    public /* synthetic */ ng0(sg0 sg0Var, Runnable[] runnableArr, e46 e46Var, int i, vfe[] vfeVarArr) {
         this.b = sg0Var;
         this.c = runnableArr;
-        this.d = h46Var;
+        this.d = e46Var;
         this.e = i;
-        this.f = dheVarArr;
+        this.f = vfeVarArr;
     }
 }

@@ -1,18 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class xdc extends ContextWrapper {
-    public static final Object a = null;
+public enum xdc extends hgc {
+    public xdc() {
+        super("RawtextEndTagOpen", 14);
+    }
 
-    public static void a(Context context) {
-        if (context.getResources() instanceof ydc) {
-            return;
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        if (mn1Var.o()) {
+            rdcVar.d(false);
+            rdcVar.c = hgc.I;
+        } else {
+            rdcVar.h("</");
+            rdcVar.c = hgc.e;
         }
-        context.getResources();
-        int i = nzc.a;
     }
 }

@@ -1,155 +1,200 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Parcelable;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import androidx.core.graphics.drawable.IconCompat;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class e2b extends FrameLayout implements e8c {
-    public b2b[] a;
-    public fi7[] b;
-    public int[] c;
-    public c2b d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class e2b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ eu9 c;
+    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
 
-    public static int a(int i) {
-        if (cn.S1()) {
-            return (cn.M(490.0f) - (cn.M(2.0f) * (i - 1))) / i;
+    public /* synthetic */ e2b(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, eu9 eu9Var, byte b) {
+        this.a = b;
+        this.d = shortcutInfoCompatSaverImpl;
+        this.b = arrayList;
+        this.c = eu9Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
+    
+        if (r9 != 5) goto L21;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        String str;
+        String str2;
+        b2b b2bVar;
+        wm8[] wm8VarArr;
+        PersistableBundle persistableBundle;
+        byte b = this.a;
+        eu9 eu9Var = this.c;
+        ArrayList arrayList = this.b;
+        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str3 = (String) obj;
+                    shortcutInfoCompatSaverImpl.b.remove(str3);
+                    bl6 bl6Var = (bl6) shortcutInfoCompatSaverImpl.c.remove(str3);
+                    if (bl6Var != null) {
+                        bl6Var.cancel(false);
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(eu9Var);
+                break;
+            default:
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    b2b b2bVar2 = (b2b) obj2;
+                    Set set = b2bVar2.j;
+                    if (set != null && !set.isEmpty()) {
+                        IconCompat iconCompat = b2bVar2.h;
+                        if (iconCompat != null) {
+                            int i3 = iconCompat.i();
+                            if (i3 != 1) {
+                                if (i3 == 2) {
+                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
+                                    str2 = null;
+                                    b2bVar = new b2b();
+                                    b2bVar.a = b2bVar2.a;
+                                    b2bVar.b = b2bVar2.b;
+                                    Intent[] intentArr = b2bVar2.c;
+                                    b2bVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                                    b2bVar.d = b2bVar2.d;
+                                    b2bVar.e = b2bVar2.e;
+                                    b2bVar.f = b2bVar2.f;
+                                    b2bVar.g = b2bVar2.g;
+                                    b2bVar.h = b2bVar2.h;
+                                    b2bVar.k = b2bVar2.k;
+                                    b2bVar.l = b2bVar2.l;
+                                    b2bVar.m = b2bVar2.m;
+                                    wm8VarArr = b2bVar2.i;
+                                    if (wm8VarArr != null) {
+                                        b2bVar.i = (wm8[]) Arrays.copyOf(wm8VarArr, wm8VarArr.length);
+                                    }
+                                    if (b2bVar2.j != null) {
+                                        b2bVar.j = new HashSet(b2bVar2.j);
+                                    }
+                                    persistableBundle = b2bVar2.n;
+                                    if (persistableBundle != null) {
+                                        b2bVar.n = persistableBundle;
+                                    }
+                                    b2bVar.h = null;
+                                    if (TextUtils.isEmpty(b2bVar.e)) {
+                                        to6.k("Shortcut must have a non-empty label");
+                                        break;
+                                    } else {
+                                        Intent[] intentArr2 = b2bVar.c;
+                                        if (intentArr2 == null || intentArr2.length == 0) {
+                                            to6.k("Shortcut must have an intent");
+                                            break;
+                                        } else {
+                                            h2b h2bVar = new h2b(b2bVar, str, str2);
+                                            Bitmap f = str2 != null ? b2bVar2.h.f() : null;
+                                            String str4 = b2bVar2.b;
+                                            shortcutInfoCompatSaverImpl.b.put(str4, h2bVar);
+                                            if (f != null) {
+                                                d25 d25Var = new d25((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 14);
+                                                eu9 eu9Var2 = new eu9();
+                                                shortcutInfoCompatSaverImpl.e.submit(new dde((Object) eu9Var2, (Object) d25Var, (byte) 12));
+                                                bl6 bl6Var2 = (bl6) shortcutInfoCompatSaverImpl.c.put(str4, eu9Var2);
+                                                if (bl6Var2 != null) {
+                                                    bl6Var2.cancel(false);
+                                                }
+                                                eu9Var2.b(new v12(this, str4, eu9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    break;
+                                }
+                            }
+                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
+                            str = null;
+                            b2bVar = new b2b();
+                            b2bVar.a = b2bVar2.a;
+                            b2bVar.b = b2bVar2.b;
+                            Intent[] intentArr3 = b2bVar2.c;
+                            b2bVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
+                            b2bVar.d = b2bVar2.d;
+                            b2bVar.e = b2bVar2.e;
+                            b2bVar.f = b2bVar2.f;
+                            b2bVar.g = b2bVar2.g;
+                            b2bVar.h = b2bVar2.h;
+                            b2bVar.k = b2bVar2.k;
+                            b2bVar.l = b2bVar2.l;
+                            b2bVar.m = b2bVar2.m;
+                            wm8VarArr = b2bVar2.i;
+                            if (wm8VarArr != null) {
+                            }
+                            if (b2bVar2.j != null) {
+                            }
+                            persistableBundle = b2bVar2.n;
+                            if (persistableBundle != null) {
+                            }
+                            b2bVar.h = null;
+                            if (TextUtils.isEmpty(b2bVar.e)) {
+                            }
+                        }
+                        str = null;
+                        str2 = null;
+                        b2bVar = new b2b();
+                        b2bVar.a = b2bVar2.a;
+                        b2bVar.b = b2bVar2.b;
+                        Intent[] intentArr32 = b2bVar2.c;
+                        b2bVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
+                        b2bVar.d = b2bVar2.d;
+                        b2bVar.e = b2bVar2.e;
+                        b2bVar.f = b2bVar2.f;
+                        b2bVar.g = b2bVar2.g;
+                        b2bVar.h = b2bVar2.h;
+                        b2bVar.k = b2bVar2.k;
+                        b2bVar.l = b2bVar2.l;
+                        b2bVar.m = b2bVar2.m;
+                        wm8VarArr = b2bVar2.i;
+                        if (wm8VarArr != null) {
+                        }
+                        if (b2bVar2.j != null) {
+                        }
+                        persistableBundle = b2bVar2.n;
+                        if (persistableBundle != null) {
+                        }
+                        b2bVar.h = null;
+                        if (TextUtils.isEmpty(b2bVar.e)) {
+                        }
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(eu9Var);
+                break;
         }
-        return (cn.q.x - (cn.M(2.0f) * (i - 1))) / i;
-    }
-
-    public final void b(int i, boolean z, boolean z2) {
-        b2b b2bVar = this.a[i];
-        FrameLayout frameLayout = b2bVar.f;
-        fl2 fl2Var = b2bVar.e;
-        if (fl2Var.getVisibility() != 0) {
-            fl2Var.setVisibility(0);
-        }
-        fl2Var.a(z, true);
-        AnimatorSet animatorSet = b2bVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            b2bVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        b2bVar.h = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_X, z ? 0.81f : 1.0f), ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_Y, z ? 0.81f : 1.0f));
-        b2bVar.h.setDuration(200L);
-        b2bVar.h.addListener(new j59(b2bVar, (byte) 25));
-        b2bVar.h.start();
-    }
-
-    public final void c(int i, int i2, fi7 fi7Var) {
-        fi7[] fi7VarArr = this.b;
-        fi7VarArr[i] = fi7Var;
-        this.c[i] = i2;
-        b2b[] b2bVarArr = this.a;
-        if (fi7Var != null) {
-            b2bVarArr[i].setVisibility(0);
-            b2bVarArr[i].setMessageObject(fi7Var);
-        } else {
-            b2bVarArr[i].clearAnimation();
-            b2bVarArr[i].setVisibility(4);
-            fi7VarArr[i] = null;
-        }
-    }
-
-    public c2b getDelegate() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int size = this.r ? (View.MeasureSpec.getSize(i) - (cn.M(2.0f) * (this.e - 1))) / this.e : a(this.e);
-        this.h = true;
-        for (int i3 = 0; i3 < this.e; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = this.f ? 0 : cn.M(2.0f);
-            layoutParams.leftMargin = (cn.M(2.0f) + size) * i3;
-            if (i3 != this.e - 1) {
-                layoutParams.width = size;
-            } else if (cn.S1()) {
-                layoutParams.width = cn.M(490.0f) - ((cn.M(2.0f) + size) * (this.e - 1));
-            } else {
-                layoutParams.width = cn.q.x - ((cn.M(2.0f) + size) * (this.e - 1));
-            }
-            layoutParams.height = size;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((this.f ? 0 : cn.M(2.0f)) + size, TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(c2b c2bVar) {
-        this.d = c2bVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        b2b[] b2bVarArr = this.a;
-        int i2 = 0;
-        while (i2 < b2bVarArr.length) {
-            b2bVarArr[i2].clearAnimation();
-            b2bVarArr[i2].setVisibility(i2 < i ? 0 : 4);
-            i2++;
-        }
-        this.e = i;
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        try {
-            this.n.setColor(l8c.v0(null, l8c.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

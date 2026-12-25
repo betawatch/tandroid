@@ -1,503 +1,154 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
+import android.view.Surface;
+import android.view.TextureView;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.VideoSink;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class jn6 implements iv8 {
-    public static jn6 H;
-    public lv8 a;
-    public fn6 b;
-    public lwb c;
-    public in6 d;
-    public jv8 e;
-    public ln6 f;
-    public gn6 h;
-    public VideoSink n;
-    public r9a r;
-    public boolean s;
-    public final hn6 w = new hn6(this, 1);
-    public LaunchActivity x;
-    public boolean y;
+public final class jn6 extends TextureView implements r8a, TextureView.SurfaceTextureListener {
+    public final sp4 a;
+    public volatile Surface b;
+    public volatile boolean c;
+    public int d;
+    public int e;
 
-    public static boolean b(fn6 fn6Var) {
-        lv8 lv8Var;
-        jn6 jn6Var = H;
-        return (fn6Var == null || jn6Var == null || jn6Var.b != fn6Var || (lv8Var = jn6Var.a) == null || !lv8Var.f() || jn6Var.a.c == 0) ? false : true;
+    public jn6(Context context, sp4 sp4Var) {
+        super(context);
+        this.a = sp4Var;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
     }
 
-    @Override // iv8
-    public final boolean A0() {
-        return false;
+    @Override // r8a
+    public final void a(int i, int i2) {
+        cn.g3(new cv((Object) this, i, i2, (byte) 9));
     }
 
-    @Override // iv8
-    public final boolean B() {
-        return false;
+    @Override // r8a
+    public final boolean b() {
+        return this.c;
     }
 
-    @Override // iv8
-    public final boolean C0() {
-        return true;
+    public final void c() {
+        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
     }
 
-    @Override // iv8
-    public final void E(Rect rect) {
-        rect.setEmpty();
+    @Override // r8a
+    public Surface getSurface() {
+        return this.b;
     }
 
-    @Override // iv8
-    public final boolean E0() {
-        return false;
+    public int getVideoHeight() {
+        return this.e;
     }
 
-    @Override // iv8
-    public final View H(LaunchActivity launchActivity) {
-        fn6 fn6Var = this.b;
-        return new gn6(launchActivity, fn6Var != null ? fn6Var.e : hwc.w0);
+    public int getVideoWidth() {
+        return this.d;
     }
 
-    @Override // iv8
-    public final void I(View view) {
-        if (view == this.h) {
-            in6 in6Var = this.d;
-            if (in6Var != null) {
-                in6Var.a = null;
-            }
-            this.h = null;
-        }
-        gn6 gn6Var = (gn6) view;
-        n7c n7cVar = gn6Var.c;
-        if (n7cVar != null) {
-            n7cVar.e();
-        }
-        gn6Var.y = false;
-        gn6Var.f(false, false);
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        c();
     }
 
-    @Override // iv8
-    public final boolean N() {
-        return false;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        c();
     }
 
-    @Override // iv8
-    public final void O(View view) {
-        gn6 gn6Var;
-        fn6 fn6Var = this.b;
-        if (fn6Var == null || view != (gn6Var = this.h)) {
-            return;
-        }
-        if (fn6Var instanceof l8a) {
-            this.r = ((l8a) fn6Var).X;
-            this.s = true;
-            gn6Var.a(fn6Var);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
+        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
+        int i4 = this.d;
+        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
+            setMeasuredDimension(defaultSize, defaultSize2);
         } else {
-            e8a e8aVar = (e8a) fn6Var;
-            this.n = e8aVar.e0;
-            f().a = this.h.getSink();
-            e8aVar.L(f());
+            float f = i4 / i3;
+            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
         }
-        this.b.F(1.0f);
-        e(true);
     }
 
-    @Override // iv8
-    public final View Q() {
-        return null;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.b = new Surface(surfaceTexture);
+        l7a.I(this, null);
     }
 
-    @Override // iv8
-    public final boolean R() {
-        fn6 fn6Var;
-        lwb lwbVar = this.c;
-        return (lwbVar == null || lwbVar.K0 || (fn6Var = this.b) == null || lwbVar.E0 != fn6Var) ? false : true;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        Surface surface = this.b;
+        this.b = null;
+        l7a.I(this, new hn6(surface, surfaceTexture, (byte) 2));
+        return false;
     }
 
-    @Override // iv8
-    public final void S(mv8 mv8Var) {
-        fn6 fn6Var = this.b;
-        if (fn6Var == null) {
-            return;
-        }
-        if (fn6Var instanceof l8a) {
-            l8a l8aVar = (l8a) fn6Var;
-            this.r = l8aVar.X;
-            this.s = true;
-            ln6 ln6Var = new ln6(mv8Var);
-            this.f = ln6Var;
-            l8aVar.L(ln6Var);
-            return;
-        }
-        e8a e8aVar = (e8a) fn6Var;
-        this.e = new jv8(mv8Var);
-        f().a = this.e;
-        this.n = e8aVar.e0;
-        e8aVar.L(f());
-    }
-
-    @Override // iv8
-    public final int T() {
-        return 0;
-    }
-
-    @Override // iv8
-    public final int Y() {
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
         int i;
-        gn6 gn6Var;
-        fn6 fn6Var = this.b;
-        if (fn6Var instanceof l8a) {
-            int i2 = ((l8a) fn6Var).Z;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 9;
+        dn6 dn6Var = (dn6) this.a.b;
+        if (!dn6Var.y) {
+            dn6Var.onFirstFrameRendered();
         }
-        in6 in6Var = this.d;
-        if (in6Var != null && in6Var.b > 0) {
-            return this.d.b;
-        }
-        lwb lwbVar = this.c;
-        n7c n7cVar = (lwbVar == null || (gn6Var = lwbVar.H0) == null) ? null : gn6Var.c;
-        if (n7cVar == null || (i = n7cVar.e) <= 0) {
-            return 9;
-        }
-        return i;
-    }
-
-    @Override // iv8
-    public final void a() {
-        if (this.y) {
-            return;
-        }
-        this.y = true;
-        fn6 fn6Var = this.b;
-        if (fn6Var != null) {
-            fn6Var.F(0.0f);
-        }
-    }
-
-    @Override // iv8
-    public final boolean a0() {
-        fn6 fn6Var = this.b;
-        return (fn6Var == null || fn6Var.w) ? false : true;
-    }
-
-    @Override // iv8
-    public final boolean b0() {
-        return true;
-    }
-
-    @Override // iv8
-    public final ex8 c0() {
-        return null;
-    }
-
-    public final void d(fn6 fn6Var) {
-        fn6 fn6Var2 = this.b;
-        if (fn6Var2 != fn6Var) {
-            if (fn6Var2 instanceof l8a) {
-                ((l8a) fn6Var2).b0 = null;
-            }
-            this.b = fn6Var;
-            if (fn6Var instanceof l8a) {
-                ((l8a) fn6Var).b0 = new hn6(this, (byte) 0);
-            }
-        }
-    }
-
-    @Override // iv8
-    public final boolean d0() {
-        return false;
-    }
-
-    public final void e(boolean z) {
-        zvb zvbVar;
-        lwb lwbVar = this.c;
-        if (lwbVar == null || (zvbVar = lwbVar.s) == null) {
-            return;
-        }
-        zvbVar.setVisibility(z ? 8 : 0);
-    }
-
-    public final in6 f() {
-        in6 in6Var = this.d;
-        if (in6Var != null) {
-            return in6Var;
-        }
-        in6 in6Var2 = new in6(this);
-        this.d = in6Var2;
-        return in6Var2;
-    }
-
-    @Override // iv8
-    public final boolean g() {
-        return !this.y;
-    }
-
-    @Override // iv8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // iv8
-    public final void h0() {
-        VideoSink videoSink;
-        this.y = false;
-        fn6 fn6Var = this.b;
-        lwb lwbVar = this.c;
-        boolean z = (this.h == null && this.n == null && !this.s) ? false : true;
-        this.a = null;
-        d(null);
-        in6 in6Var = this.d;
-        if (in6Var != null) {
-            in6Var.a = null;
-        }
-        jv8 jv8Var = this.e;
-        if (jv8Var != null) {
-            jv8Var.a();
-            this.e = null;
-        }
-        if (!z || lwbVar == null) {
-            this.c = null;
-            if (fn6Var != null && !fn6Var.w && (lwbVar == null || lwbVar.E0 != fn6Var)) {
-                if (fn6Var.n || fn6Var == fn6.Q) {
-                    fn6Var.d();
-                } else {
-                    fn6Var.h();
-                }
-            }
-            ln6 ln6Var = this.f;
-            if (ln6Var != null) {
-                mv8 mv8Var = ln6Var.a;
-                SurfaceTexture surfaceTexture = mv8Var.a;
-                mv8Var.a = null;
-                this.f = null;
-                ln6Var.c(surfaceTexture);
+        jn6 jn6Var = dn6Var.e;
+        if (jn6Var != null && jn6Var.isAvailable() && ml6.e(512)) {
+            int videoWidth = dn6Var.e.getVideoWidth();
+            int videoHeight = dn6Var.e.getVideoHeight();
+            if (videoWidth <= 0 || videoHeight <= 0) {
                 return;
             }
-            return;
-        }
-        e(false);
-        if ((fn6Var instanceof e8a) && (videoSink = this.n) != null) {
-            ((e8a) fn6Var).L(videoSink);
-        }
-        if ((fn6Var instanceof l8a) && this.s) {
-            ((l8a) fn6Var).L(this.r);
-        }
-        this.n = null;
-        this.r = null;
-        this.s = false;
-        ln6 ln6Var2 = this.f;
-        if (ln6Var2 != null) {
-            mv8 mv8Var2 = ln6Var2.a;
-            SurfaceTexture surfaceTexture2 = mv8Var2.a;
-            mv8Var2.a = null;
-            this.f = null;
-            ln6Var2.c(surfaceTexture2);
-        }
-        this.c = null;
-        lwbVar.o(false);
-    }
-
-    @Override // iv8
-    public final void i() {
-        if (this.y) {
-            this.y = false;
-            fn6 fn6Var = this.b;
-            if (fn6Var != null) {
-                fn6Var.F(1.0f);
-            }
-        }
-    }
-
-    @Override // iv8
-    public final void j0(View view) {
-        this.h = (gn6) view;
-    }
-
-    @Override // iv8
-    public final long k() {
-        return 0L;
-    }
-
-    @Override // iv8
-    public final void l(View view) {
-        VideoSink videoSink;
-        e(false);
-        if (view == this.h) {
-            in6 in6Var = this.d;
-            if (in6Var != null) {
-                in6Var.a = null;
-            }
-            fn6 fn6Var = this.b;
-            if ((fn6Var instanceof e8a) && (videoSink = this.n) != null) {
-                ((e8a) fn6Var).L(videoSink);
-            }
-            fn6 fn6Var2 = this.b;
-            if ((fn6Var2 instanceof l8a) && this.s) {
-                ((l8a) fn6Var2).L(this.r);
-            }
-            this.n = null;
-            this.r = null;
-            this.s = false;
-            this.h = null;
-        }
-    }
-
-    @Override // iv8
-    public final void n0() {
-        LaunchActivity launchActivity;
-        fn6 fn6Var = this.b;
-        if (fn6Var != null) {
-            int i = fn6Var.e;
-            if (!fn6Var.w) {
-                if (i != hwc.w0 && (launchActivity = LaunchActivity.O1) != null) {
-                    launchActivity.P0(i);
+            if (dn6Var.e.getMeasuredWidth() < dn6Var.getMeasuredWidth() || dn6Var.e.getMeasuredHeight() < dn6Var.getMeasuredHeight()) {
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (elapsedRealtime - dn6Var.n >= 100) {
+                    dn6Var.n = elapsedRealtime;
+                    int i2 = 48;
+                    if (videoWidth >= videoHeight) {
+                        i = hd9.e(videoHeight * 48, videoWidth, 1);
+                    } else {
+                        i2 = hd9.e(videoWidth * 48, videoHeight, 1);
+                        i = 48;
+                    }
+                    Bitmap bitmap = dn6Var.h;
+                    if (bitmap == null || bitmap.getWidth() != i2 || dn6Var.h.getHeight() != i) {
+                        dn6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
+                    }
+                    try {
+                        dn6Var.e.getBitmap(dn6Var.h);
+                        Utilities.stackBlurBitmap(dn6Var.h, 3);
+                        cb1 cb1Var = dn6Var.f;
+                        cb1Var.c = dn6Var.h;
+                        cb1Var.invalidate();
+                    } catch (Exception e) {
+                        rk4.g(e, true);
+                    }
                 }
-                e T = LaunchActivity.T();
-                TL_stories.StoryItem t = pq7.v1(i).R1().t(fn6Var.c, fn6Var.b);
-                if (t == null) {
-                    t = fn6Var.a;
-                }
-                if (T != null && t != null && T.getContext() != null) {
-                    T.getOrCreateStoryViewer().E(i, T.getContext(), t, null);
-                    return;
-                }
-                lv8 lv8Var = this.a;
-                if (lv8Var != null) {
-                    lv8Var.b();
-                    return;
-                }
-                return;
             }
         }
-        lv8 lv8Var2 = this.a;
-        if (lv8Var2 != null) {
-            lv8Var2.b();
-        }
     }
 
-    @Override // iv8
-    public final int p() {
-        return 0;
+    @Override // android.view.TextureView, android.view.View
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        c();
     }
 
-    @Override // iv8
-    public final int p0() {
-        int i;
-        gn6 gn6Var;
-        fn6 fn6Var = this.b;
-        if (fn6Var instanceof l8a) {
-            int i2 = ((l8a) fn6Var).a0;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 16;
-        }
-        in6 in6Var = this.d;
-        if (in6Var != null && in6Var.c > 0) {
-            return this.d.c;
-        }
-        lwb lwbVar = this.c;
-        n7c n7cVar = (lwbVar == null || (gn6Var = lwbVar.H0) == null) ? null : gn6Var.c;
-        if (n7cVar == null || (i = n7cVar.f) <= 0) {
-            return 16;
-        }
-        return i;
+    @Override // android.view.View
+    public final void onWindowVisibilityChanged(int i) {
+        super.onWindowVisibilityChanged(i);
+        this.c = isAttachedToWindow() && i == 0 && isShown();
     }
 
-    @Override // iv8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        VideoSink videoSink;
-        if (this.f != null) {
-            fn6 fn6Var = this.b;
-            if ((fn6Var instanceof l8a) && this.s) {
-                ((l8a) fn6Var).L(this.r);
-            }
-            this.r = null;
-            this.s = false;
-            ln6 ln6Var = this.f;
-            this.f = null;
-            if (ln6Var != null) {
-                ln6Var.c(surfaceTexture);
-                return;
-            } else {
-                surfaceTexture.release();
-                return;
-            }
-        }
-        jv8 jv8Var = this.e;
-        this.e = null;
-        in6 in6Var = this.d;
-        if (in6Var != null) {
-            in6Var.a = null;
-        }
-        fn6 fn6Var2 = this.b;
-        if ((fn6Var2 instanceof e8a) && (videoSink = this.n) != null) {
-            ((e8a) fn6Var2).L(videoSink);
-        }
-        this.n = null;
-        if (jv8Var != null) {
-            jv8Var.a();
-        }
-        surfaceTexture.release();
-    }
-
-    @Override // iv8
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // iv8
-    public final p6a s0() {
-        return null;
-    }
-
-    @Override // iv8
-    public final float t0() {
-        return 0.0f;
-    }
-
-    @Override // iv8
-    public final boolean y() {
-        return true;
-    }
-
-    @Override // iv8
-    public final boolean z(boolean z, float f, lha lhaVar) {
-        return false;
-    }
-
-    @Override // iv8
-    public final void W() {
-    }
-
-    @Override // iv8
-    public final void F0(int i) {
-    }
-
-    @Override // iv8
-    public final void Z(float f) {
-    }
-
-    @Override // iv8
-    public final void c(long j) {
-    }
-
-    @Override // iv8
-    public final void u0(int i, ArrayList arrayList) {
-    }
-
-    @Override // iv8
-    public final void z0(Canvas canvas, int i, int i2) {
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

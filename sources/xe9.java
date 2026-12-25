@@ -1,98 +1,72 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xe9 implements RequestTimeDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xxa b;
+public final class xe9 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    public /* synthetic */ xe9(xxa xxaVar, byte b) {
-        this.a = b;
-        this.b = xxaVar;
+    public xe9() {
+        a();
     }
 
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(final long j) {
-        byte b = this.a;
-        final xxa xxaVar = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 0;
-                cn.g3(new Runnable() { // from class: ye9
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        long j2 = j;
-                        xxa xxaVar2 = xxaVar;
-                        switch (b3) {
-                            case 0:
-                                xxaVar2.e = SystemClock.elapsedRealtime();
-                                xxaVar2.c = false;
-                                if (j2 == -1) {
-                                    xxaVar2.d = false;
-                                    xxaVar2.b = 0L;
-                                } else {
-                                    xxaVar2.b = j2;
-                                    xxaVar2.d = true;
-                                }
-                                j38.e().k(j38.K4, xxaVar2);
-                                break;
-                            default:
-                                xxaVar2.e = SystemClock.elapsedRealtime();
-                                xxaVar2.c = false;
-                                if (j2 == -1) {
-                                    xxaVar2.d = false;
-                                    xxaVar2.b = 0L;
-                                } else {
-                                    xxaVar2.b = j2;
-                                    xxaVar2.d = true;
-                                }
-                                j38.e().k(j38.K4, xxaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                cn.g3(new Runnable() { // from class: ye9
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        long j2 = j;
-                        xxa xxaVar2 = xxaVar;
-                        switch (b32) {
-                            case 0:
-                                xxaVar2.e = SystemClock.elapsedRealtime();
-                                xxaVar2.c = false;
-                                if (j2 == -1) {
-                                    xxaVar2.d = false;
-                                    xxaVar2.b = 0L;
-                                } else {
-                                    xxaVar2.b = j2;
-                                    xxaVar2.d = true;
-                                }
-                                j38.e().k(j38.K4, xxaVar2);
-                                break;
-                            default:
-                                xxaVar2.e = SystemClock.elapsedRealtime();
-                                xxaVar2.c = false;
-                                if (j2 == -1) {
-                                    xxaVar2.d = false;
-                                    xxaVar2.b = 0L;
-                                } else {
-                                    xxaVar2.b = j2;
-                                    xxaVar2.d = true;
-                                }
-                                j38.e().k(j38.K4, xxaVar2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a() {
+        int M = cn.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, cn.O(4.98f));
+        this.a.lineTo(cn.O(4.95f), cn.O(9.0f));
+        this.a.lineTo(M - cn.O(4.95f), cn.O(9.0f));
+        this.a.lineTo(f, cn.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(cn.O(1.0f));
+        this.c = cn.p;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c != cn.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(cn.O(7.56f), cn.O(8.0f), cn.M(18.0f) - cn.O(7.56f), cn.O(11.1f), paint);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return cn.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return cn.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

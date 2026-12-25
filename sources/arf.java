@@ -1,19 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class arf implements y68 {
-    public static final arf a = new arf();
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class arf extends c4 {
+    public static final Parcelable.Creator<arf> CREATOR = new grf((byte) 6);
+    public final int a;
+    public final Bundle b;
+
+    public arf(int i, Bundle bundle) {
+        this.a = i;
+        this.b = bundle;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof arf)) {
+            return false;
+        }
+        arf arfVar = (arf) obj;
+        Bundle bundle = arfVar.b;
+        if (this.a != arfVar.a) {
+            return false;
+        }
+        Bundle bundle2 = this.b;
+        if (bundle2 == null) {
+            return bundle == null;
+        }
+        if (bundle == null || bundle2.size() != bundle.size()) {
+            return false;
+        }
+        for (String str : bundle2.keySet()) {
+            if (!bundle.containsKey(str) || !lif.a(bundle2.getString(str), bundle.getString(str))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
+                }
+            }
+        }
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.b(parcel, 2, this.b);
+        nlf.s(parcel, r);
     }
 }

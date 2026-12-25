@@ -1,44 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class tg9 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final /* synthetic */ kh9 c;
+public final /* synthetic */ class tg9 implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bh9 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tg9(kh9 kh9Var, Context context) {
-        super(context);
-        this.c = kh9Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(kh9Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(cn.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, mgf.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(cn.o());
-        textView2.setGravity(17);
-        textView2.setPadding(cn.M(10.0f), 0, cn.M(10.0f), 0);
-        textView2.setText(xo6.M0(2131743322, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(cn.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new h29(this, (byte) 11));
-        addView(textView2, mgf.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    public /* synthetic */ tg9(bh9 bh9Var, String str, byte b) {
+        this.a = b;
+        this.b = bh9Var;
+        this.c = str;
+    }
+
+    @Override // cxc
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        bh9 bh9Var = this.b;
+        kf9 kf9Var = (kf9) obj;
+        switch (b) {
+            case 0:
+                if (TextUtils.equals(bh9Var.d, str)) {
+                    boolean z = bh9Var.x0 == null;
+                    bh9Var.x0 = kf9Var;
+                    if (!bh9Var.z0) {
+                        if (!z) {
+                            bh9Var.i1(kf9Var);
+                            break;
+                        } else {
+                            bh9Var.w0.a(kf9Var);
+                            bh9Var.invalidate();
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (TextUtils.equals(bh9Var.e, str)) {
+                    bh9Var.y0 = kf9Var;
+                    if (bh9Var.z0 && bh9Var.A0 && bh9Var.E0) {
+                        bh9Var.E0 = false;
+                        bh9Var.D0 = System.currentTimeMillis() + 60000;
+                        bh9Var.F2 = -1;
+                    }
+                    if (bh9Var.z0) {
+                        bh9Var.i1(kf9Var);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

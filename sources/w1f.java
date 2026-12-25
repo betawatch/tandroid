@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class w1f implements y68 {
-    public static final w1f a = new w1f();
-
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+public abstract class w1f {
+    public static final i23 a(i23 i23Var, i23 i23Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) i23Var.fold(bool, new or2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) i23Var2.fold(bool, new or2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return i23Var.plus(i23Var2);
+        }
+        or2 or2Var = new or2((byte) 3);
+        t94 t94Var = t94.a;
+        i23 i23Var3 = (i23) i23Var.fold(t94Var, or2Var);
+        Object obj = i23Var2;
+        if (booleanValue2) {
+            obj = i23Var2.fold(t94Var, new or2((byte) 4));
+        }
+        return i23Var3.plus((i23) obj);
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final i23 b(q23 q23Var, i23 i23Var) {
+        i23 a = a(q23Var.c(), i23Var, true);
+        ki3 ki3Var = vv3.a;
+        return (a == ki3Var || a.get(xr5.a) != null) ? a : a.plus(ki3Var);
+    }
+
+    public static final vsc c(v13 v13Var, i23 i23Var, Object obj) {
+        vsc vscVar = null;
+        if ((v13Var instanceof s23) && i23Var.get(wsc.a) != null) {
+            s23 s23Var = (s23) v13Var;
+            while (true) {
+                if ((s23Var instanceof tv3) || (s23Var = s23Var.getCallerFrame()) == null) {
+                    break;
+                }
+                if (s23Var instanceof vsc) {
+                    vscVar = (vsc) s23Var;
+                    break;
+                }
+            }
+            if (vscVar != null) {
+                vscVar.T(i23Var, obj);
+            }
         }
-        throw null;
+        return vscVar;
     }
 }

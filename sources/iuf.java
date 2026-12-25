@@ -1,16 +1,49 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class iuf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, rce rceVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(rceVar, j, obj, obj2)) {
-            if (unsafe.getObject(rceVar, j) != obj && unsafe.getObject(rceVar, j) != obj) {
-                return false;
-            }
+public final class iuf extends y5g {
+    private static final iuf zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private g6g zzi;
+    private g6g zzj;
+    private String zzk;
+
+    static {
+        iuf iufVar = new iuf();
+        zzb = iufVar;
+        y5g.e(iuf.class, iufVar);
+    }
+
+    public iuf() {
+        u7g u7gVar = u7g.d;
+        this.zzi = u7gVar;
+        this.zzj = u7gVar;
+        this.zzk = "";
+    }
+
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return true;
+        if (i2 == 2) {
+            return new v7g(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", mqf.n, "zzf", "zzg", zt7.n, "zzh", "zzi", b0g.class, "zzj", b0g.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new iuf();
+        }
+        if (i2 == 4) {
+            return new a0f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

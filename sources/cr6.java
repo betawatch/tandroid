@@ -1,107 +1,202 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class cr6 extends ib4 {
-    public final Paint n;
-    private Path r;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class cr6 {
+    public static final /* synthetic */ long a;
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ long c;
+    private volatile /* synthetic */ Object _next$volatile = this;
+    private volatile /* synthetic */ Object _prev$volatile = this;
+    private volatile /* synthetic */ Object _removedRef$volatile;
 
-    public cr6(dr6 dr6Var, Context context) {
-        super(dr6Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    static {
+        Unsafe unsafe = ez.a;
+        a = unsafe.objectFieldOffset(cr6.class.getDeclaredField("_next$volatile"));
+        b = unsafe.objectFieldOffset(cr6.class.getDeclaredField("_prev$volatile"));
+        c = unsafe.objectFieldOffset(cr6.class.getDeclaredField("_removedRef$volatile"));
     }
 
-    @Override // ib4
-    public final int a(float f, float f2) {
-        float M = cn.M(1.0f);
-        float M2 = cn.M(19.5f);
-        float f3 = M + M2;
-        float f4 = f3 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f4;
-        float x = ds1.x(getMeasuredHeight(), f4, 2.0f, f3);
-        if (f > f3 - M2 && f2 > x - M2 && f < f3 + M2 && f2 < x + M2) {
-            return 1;
+    public final boolean c(cr6 cr6Var, int i) {
+        cr6 cr6Var2;
+        cr6 cr6Var3;
+        while (true) {
+            cr6 h = this.h();
+            if (h instanceof kk6) {
+                return (((kk6) h).d & i) == 0 && h.c(cr6Var, i);
+            }
+            Unsafe unsafe = ez.a;
+            unsafe.putObjectVolatile(cr6Var, b, h);
+            long j = a;
+            unsafe.putObjectVolatile(cr6Var, j, this);
+            while (true) {
+                Unsafe unsafe2 = ez.a;
+                cr6Var2 = this;
+                cr6Var3 = cr6Var;
+                if (unsafe2.compareAndSwapObject(h, a, cr6Var2, cr6Var3)) {
+                    cr6Var3.e(cr6Var2);
+                    return true;
+                }
+                if (unsafe2.getObjectVolatile(h, j) != cr6Var2) {
+                    break;
+                }
+                this = cr6Var2;
+                cr6Var = cr6Var3;
+            }
+            this = cr6Var2;
+            cr6Var = cr6Var3;
         }
-        float f5 = f3 + measuredWidth;
-        return (f <= f5 - M2 || f2 <= x - M2 || f >= f5 + M2 || f2 >= x + M2) ? 0 : 2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x0029, code lost:
+    
+        return r8;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final cr6 d() {
+        cr6 cr6Var;
+        Unsafe unsafe;
+        loop0: while (true) {
+            Unsafe unsafe2 = ez.a;
+            long j = b;
+            cr6 cr6Var2 = (cr6) unsafe2.getObjectVolatile(this, j);
+            cr6 cr6Var3 = null;
+            cr6 cr6Var4 = cr6Var2;
+            while (cr6Var4 != null) {
+                Unsafe unsafe3 = ez.a;
+                long j2 = a;
+                Object objectVolatile = unsafe3.getObjectVolatile(cr6Var4, j2);
+                if (objectVolatile != this) {
+                    cr6 cr6Var5 = cr6Var2;
+                    cr6Var = this;
+                    if (cr6Var.i()) {
+                        return null;
+                    }
+                    if (!(objectVolatile instanceof vq9)) {
+                        objectVolatile.getClass();
+                        cr6Var3 = cr6Var4;
+                        cr6Var4 = (cr6) objectVolatile;
+                    } else if (cr6Var3 != null) {
+                        cr6 cr6Var6 = ((vq9) objectVolatile).a;
+                        do {
+                            cr6 cr6Var7 = cr6Var4;
+                            unsafe = ez.a;
+                            boolean compareAndSwapObject = unsafe.compareAndSwapObject(cr6Var3, a, cr6Var7, cr6Var6);
+                            cr6Var4 = cr6Var7;
+                            if (compareAndSwapObject) {
+                                this = cr6Var;
+                                cr6Var4 = cr6Var3;
+                                cr6Var2 = cr6Var5;
+                                cr6Var3 = null;
+                            }
+                        } while (unsafe.getObjectVolatile(cr6Var3, j2) == cr6Var4);
+                    } else {
+                        if (cr6Var4 == null) {
+                            qac.n();
+                            return null;
+                        }
+                        cr6Var4 = (cr6) unsafe3.getObjectVolatile(cr6Var4, j);
+                    }
+                    this = cr6Var;
+                    cr6Var2 = cr6Var5;
+                } else {
+                    if (cr6Var2 == cr6Var4) {
+                        break;
+                    }
+                    while (true) {
+                        Unsafe unsafe4 = ez.a;
+                        cr6 cr6Var8 = this;
+                        boolean compareAndSwapObject2 = unsafe4.compareAndSwapObject(cr6Var8, b, cr6Var2, cr6Var4);
+                        cr6 cr6Var9 = cr6Var2;
+                        cr6Var = cr6Var8;
+                        if (compareAndSwapObject2) {
+                            break loop0;
+                        }
+                        if (unsafe4.getObjectVolatile(cr6Var, j) == cr6Var9) {
+                            this = cr6Var;
+                            cr6Var2 = cr6Var9;
+                        }
+                    }
+                }
+                this = cr6Var;
+            }
+            qac.n();
+            return null;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+    }
+
+    public final void e(cr6 cr6Var) {
+        cr6 cr6Var2;
+        while (true) {
+            Unsafe unsafe = ez.a;
+            long j = b;
+            cr6 cr6Var3 = (cr6) unsafe.getObjectVolatile(cr6Var, j);
+            if (this.f() != cr6Var) {
+                return;
+            }
+            while (true) {
+                Unsafe unsafe2 = ez.a;
+                cr6Var2 = this;
+                cr6 cr6Var4 = cr6Var;
+                if (unsafe2.compareAndSwapObject(cr6Var4, b, cr6Var3, cr6Var2)) {
+                    if (cr6Var2.i()) {
+                        cr6Var4.d();
+                        return;
+                    }
+                    return;
+                } else {
+                    cr6Var = cr6Var4;
+                    if (unsafe2.getObjectVolatile(cr6Var4, j) != cr6Var3) {
+                        break;
+                    } else {
+                        this = cr6Var2;
+                    }
+                }
+            }
+            this = cr6Var2;
         }
-        float M = cn.M(2.0f);
-        float O = cn.O(5.66f);
-        float M2 = M + O + cn.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = cn.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = cn.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - cn.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), j38.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (cn.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + cn.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+    }
+
+    public final Object f() {
+        return ez.a.getObjectVolatile(this, a);
+    }
+
+    public final cr6 g() {
+        Object f = f();
+        vq9 vq9Var = f instanceof vq9 ? (vq9) f : null;
+        if (vq9Var != null) {
+            return vq9Var.a;
+        }
+        f.getClass();
+        return (cr6) f;
+    }
+
+    public final cr6 h() {
+        cr6 d = d();
+        if (d != null) {
+            return d;
+        }
+        Unsafe unsafe = ez.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        while (true) {
+            cr6 cr6Var = (cr6) objectVolatile;
+            if (!cr6Var.i()) {
+                return cr6Var;
+            }
+            objectVolatile = ez.a.getObjectVolatile(cr6Var, j);
+        }
+    }
+
+    public boolean i() {
+        return f() instanceof vq9;
+    }
+
+    public String toString() {
+        return new br6(this, oe3.class, "classSimpleName", "getClassSimpleName(Ljava/lang/Object;)Ljava/lang/String;", 1) + '@' + oe3.a(this);
     }
 }

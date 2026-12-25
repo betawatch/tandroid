@@ -1,47 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class st9 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ st9 b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class st9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xt9 b;
 
-    static {
-        try {
-            b = new st9();
-        } catch (Throwable th) {
-            a = th;
-        }
+    public /* synthetic */ st9(xt9 xt9Var, byte b) {
+        this.a = b;
+        this.b = xt9Var;
     }
 
-    public static st9 a() {
-        String stringBuffer;
-        st9 st9Var = b;
-        if (st9Var != null) {
-            return st9Var;
-        }
-        Throwable th = a;
-        if (th == null) {
-            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
-        } else {
-            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-            stringBuffer2.append(th);
-            stringBuffer = stringBuffer2.toString();
-        }
-        k28 k28Var = new k28(stringBuffer);
-        k28Var.a = th;
-        throw k28Var;
-    }
-
-    public static void b(qra qraVar) {
-        Object obj = qraVar.c;
-        if (obj instanceof y1) {
-            if (((y1) obj).isParsed()) {
-                return;
-            }
-            ((y1) obj).parseDetails();
-        } else {
-            throw new RuntimeException("Only methods in subclasses of " + y1.class.getName() + " can  be annotated with ParseDetail");
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xt9 xt9Var = this.b;
+        switch (b) {
+            case 0:
+                ot9 ot9Var = xt9Var.d;
+                if (!ot9Var.l.isEmpty()) {
+                    ot9Var.l.clear();
+                    ot9Var.r();
+                    break;
+                }
+                break;
+            case 1:
+                ot9 ot9Var2 = xt9Var.d;
+                if (!ot9Var2.m.isEmpty()) {
+                    ot9Var2.m.clear();
+                    ot9Var2.r();
+                    break;
+                }
+                break;
+            case 2:
+                ot9 ot9Var3 = xt9Var.d;
+                if (!ot9Var3.n.isEmpty()) {
+                    ot9Var3.n.clear();
+                    ot9Var3.r();
+                    break;
+                }
+                break;
+            case 3:
+                xt9Var.d.w(nt9.b);
+                break;
+            case 4:
+                xt9Var.d.w(nt9.d);
+                break;
+            case 5:
+                xt9Var.d.w(nt9.e);
+                break;
+            default:
+                pe5 pe5Var = xt9Var.e;
+                if (pe5Var != null && !pe5Var.g && !pe5Var.i) {
+                    pe5Var.f();
+                }
+                tt9 tt9Var = xt9Var.h;
+                if (tt9Var != null) {
+                    tt9Var.run();
+                    break;
+                }
+                break;
         }
     }
 }

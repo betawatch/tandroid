@@ -1,46 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e75 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m75 b;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-    public /* synthetic */ e75(m75 m75Var, byte b) {
-        this.a = b;
-        this.b = m75Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class e75 extends j5b {
+    public final /* synthetic */ z6c a0;
+    public final /* synthetic */ j75 b0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e75(j75 j75Var, Context context, z6c z6cVar) {
+        super(context, null);
+        this.b0 = j75Var;
+        this.a0 = z6cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m75 m75Var = this.b;
-        switch (b) {
-            case 0:
-                zqd zqdVar = m75Var.p1;
-                ee2 ee2Var = m75Var.o1;
-                if (ee2Var != null) {
-                    ee2Var.d();
-                }
-                k75 k75Var = m75Var.A1;
-                if (k75Var != null) {
-                    k75Var.setTranslationY(-zqdVar.d());
-                }
-                kp kpVar = m75Var.u1;
-                if (kpVar != null) {
-                    kpVar.setTranslationY(-zqdVar.d());
-                }
-                m75Var.z0();
-                break;
-            case 1:
-                m75Var.A1.performClick();
-                break;
-            case 2:
-                m75Var.q1.v1();
-                break;
-            default:
-                m75Var.dismiss();
-                break;
+    @Override // j5b
+    public final boolean H() {
+        return false;
+    }
+
+    @Override // j5b
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // j5b
+    public final void M(Drawable drawable) {
+        j75 j75Var = this.b0;
+        ab5 c = j75Var.l1.c(drawable);
+        j75Var.m1.a = c;
+        mqa M0 = d7c.M0(this.a0);
+        mqa mqaVar = j75Var.o1;
+        mqaVar.i(1).c.a(M0.i(1).c.b);
+        mqaVar.i(2).c.a(M0.i(2).c.b);
+        Bitmap bitmap = c instanceof eb5 ? ((eb5) c).f : null;
+        if (bitmap == null) {
+            mqaVar.h(null, null);
+            mqaVar.f(1, null, v28.d4);
+            mqaVar.f(2, null, v28.d4);
+            return;
         }
+        mqaVar.h(bitmap, ((eb5) c).d);
+        if (drawable instanceof dc2) {
+            drawable = ((dc2) drawable).c(false);
+        }
+        boolean o = d7c.I.o();
+        ColorMatrix colorMatrix = new ColorMatrix();
+        colorMatrix.setSaturation(1.6f);
+        if (drawable instanceof pu7) {
+            cn.p2(colorMatrix, o ? 0.97f : 0.92f);
+            cn.h(colorMatrix, o ? 0.12f : -0.06f);
+        } else {
+            cn.p2(colorMatrix, o ? 0.9f : 0.84f);
+            cn.h(colorMatrix, o ? -0.04f : 0.06f);
+        }
+        mqaVar.f(1, colorMatrix, v28.d4);
+        ColorMatrix colorMatrix2 = new ColorMatrix(colorMatrix);
+        cn.i(colorMatrix2, 0.26f);
+        cn.p2(colorMatrix2, 0.92f);
+        mqaVar.f(2, colorMatrix2, v28.d4);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.P) {
+            return super.drawChild(canvas, view, j);
+        }
+        j75 j75Var = this.b0;
+        ab5 ab5Var = j75Var.m1.a;
+        if (ab5Var instanceof eb5) {
+            eb5 eb5Var = (eb5) ab5Var;
+            int width = getWidth();
+            int height = getHeight();
+            eb5Var.h = width;
+            eb5Var.n = height;
+        }
+        j75Var.m1.h(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+        return false;
+    }
+
+    @Override // j5b
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.b0.x1;
+        return drawable != null ? drawable : super.getNewDrawable();
+    }
+
+    @Override // j5b, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.b0.z0();
     }
 }

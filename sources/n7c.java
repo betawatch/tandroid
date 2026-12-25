@@ -1,498 +1,109 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Point;
-import android.graphics.SurfaceTexture;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglBase;
-import org.webrtc.Logging;
-import org.webrtc.RendererCommon;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.content.SharedPreferences;
+import android.widget.TextView;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public class n7c extends TextureView implements TextureView.SurfaceTextureListener, VideoSink, RendererCommon.RendererEvents {
-    public boolean H;
-    public int I;
-    public l7c J;
-    public int K;
-    public VideoSink L;
-    public Runnable M;
-    public int N;
-    public boolean O;
-    public final String a;
-    public final z9d b;
-    public final m7c c;
-    public RendererCommon.RendererEvents d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public boolean r;
-    public int s;
-    public int w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class n7c extends d6 {
+    public final /* synthetic */ ThemeActivity a;
 
-    public n7c(Context context) {
-        super(context);
-        z9d z9dVar = new z9d();
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_BALANCED;
-        z9dVar.a = z9d.a(scalingType);
-        z9dVar.b = z9d.a(scalingType);
-        this.b = z9dVar;
-        String resourceName = getResourceName();
-        this.a = resourceName;
-        this.c = new m7c(resourceName);
-        setSurfaceTextureListener(this);
+    public n7c(ThemeActivity themeActivity) {
+        this.a = themeActivity;
     }
 
-    private String getResourceName() {
-        try {
-            return getResources().getResourceEntryName(getId());
-        } catch (Resources.NotFoundException unused) {
-            return "";
-        }
-    }
-
-    public final void a() {
-        m7c m7cVar = this.c;
-        synchronized (m7cVar.c) {
-            c1 c1Var = m7cVar.d;
-            if (c1Var != null) {
-                c1Var.postAtFrontOfQueue(new s6d(m7cVar, (byte) 1));
-            }
-        }
-        m7cVar.a = false;
-        this.c.S = false;
-    }
-
-    public final void b(EglBase.Context context, RendererCommon.RendererEvents rendererEvents) {
-        c(context, rendererEvents, EglBase.CONFIG_PLAIN, new t7d());
-    }
-
-    public final void c(EglBase.Context context, RendererCommon.RendererEvents rendererEvents, int[] iArr, t7d t7dVar) {
-        ThreadUtils.checkIsOnMainThread();
-        this.d = rendererEvents;
-        this.e = 0;
-        this.f = 0;
-        m7c m7cVar = this.c;
-        m7cVar.getClass();
-        ThreadUtils.checkIsOnMainThread();
-        m7cVar.P = this;
-        synchronized (m7cVar.Q) {
-            m7cVar.S = false;
-            m7cVar.T = 0;
-            m7cVar.U = 0;
-            m7cVar.V = 0;
-        }
-        m7cVar.b(context, iArr, t7dVar);
-    }
-
-    public final void d() {
-        int i;
-        int i2 = this.O ? OrientationHelper.cameraOrientation : 0;
-        boolean z = this.y;
-        if (z) {
-            i2 = 360 - i2;
-        }
-        int i3 = -i2;
-        if (this.O) {
-            int i4 = this.I;
-            if (i4 == 1) {
-                i = z ? 90 : -90;
-            } else if (i4 == 3) {
-                i = z ? j38.s4 : -270;
-            }
-            i3 += i;
-        }
-        this.c.i(i3);
-        this.c.h(this.y);
-    }
-
-    public final void e() {
-        m7c m7cVar = this.c;
-        m7cVar.c("Releasing.");
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        synchronized (m7cVar.c) {
-            c1 c1Var = m7cVar.d;
-            if (c1Var == null) {
-                m7cVar.c("Already released");
-            } else {
-                c1Var.postAtFrontOfQueue(new fxc(m7cVar, countDownLatch, (byte) 25));
-                m7cVar.d.post(new fxc(m7cVar, m7cVar.d.getLooper(), (byte) 26));
-                m7cVar.d = null;
-                ThreadUtils.awaitUninterruptibly(countDownLatch);
-                synchronized (m7cVar.y) {
-                    VideoFrame videoFrame = m7cVar.H;
-                    if (videoFrame != null) {
-                        videoFrame.release();
-                        m7cVar.H = null;
-                    }
-                }
-                m7cVar.c("Releasing done.");
-            }
-        }
-        l7c l7cVar = this.J;
-        if (l7cVar != null) {
-            l7cVar.stop();
-        }
-    }
-
-    public final void f() {
-        View view;
-        float f;
-        float f2;
-        if (this.J == null || this.e == 0 || this.f == 0 || (view = (View) getParent()) == null) {
-            return;
-        }
-        int orientation = this.J.getOrientation();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        float measuredWidth2 = view.getMeasuredWidth();
-        float measuredHeight2 = view.getMeasuredHeight();
-        if (orientation == 90 || orientation == 270) {
-            f = measuredWidth;
-            f2 = measuredHeight;
-        } else {
-            f2 = measuredWidth;
-            f = measuredHeight;
-        }
-        float f3 = f2 / measuredWidth;
-        float f4 = f / measuredHeight;
-        float max = f2 < f ? Math.max(f3, f4) : Math.min(f3, f4);
-        float f5 = f2 * max;
-        float f6 = f * max;
-        if (Math.abs((f5 / f6) - (measuredWidth2 / measuredHeight2)) < 0.1f) {
-            max *= Math.max(measuredWidth2 / f5, measuredHeight2 / f6);
-        }
-        if (orientation == 270) {
-            orientation = -90;
-        }
-        animate().scaleX(max).scaleY(max).rotation(-orientation).setDuration(180L).start();
-    }
-
-    public final void g() {
-        ThreadUtils.checkIsOnMainThread();
-        if (!this.r || this.e == 0 || this.f == 0 || getWidth() == 0 || getHeight() == 0) {
-            this.w = 0;
-            this.s = 0;
-            return;
-        }
-        float width = getWidth() / getHeight();
-        int i = this.e;
-        int i2 = this.f;
-        if (i / i2 > width) {
-            i = (int) (i2 * width);
-        } else {
-            i2 = (int) (i2 / width);
-        }
-        int min = Math.min(getWidth(), i);
-        int min2 = Math.min(getHeight(), i2);
-        StringBuilder sb = new StringBuilder("updateSurfaceSize. Layout size: ");
-        sb.append(getWidth());
-        sb.append("x");
-        sb.append(getHeight());
-        sb.append(", frame size: ");
-        sb.append(this.e);
-        sb.append("x");
-        ax2.w(sb, this.f, ", requested surface size: ", min, "x");
-        sb.append(min2);
-        sb.append(", old surface size: ");
-        sb.append(this.s);
-        sb.append("x");
-        sb.append(this.w);
-        Logging.d("TextureViewRenderer", this.a + ": " + sb.toString());
-        if (min == this.s && min2 == this.w) {
-            return;
-        }
-        this.s = min;
-        this.w = min2;
-    }
-
-    public final void h() {
-        int i;
-        int i2 = this.n;
-        if (i2 == 0 || (i = this.h) == 0) {
-            return;
-        }
-        if (!this.H) {
-            int i3 = this.N - OrientationHelper.cameraOrientation;
-            i = (i3 == 0 || i3 == 180 || i3 == -180) ? this.h : this.n;
-            i2 = (i3 == 0 || i3 == 180 || i3 == -180) ? this.n : this.h;
-        } else if (!this.O) {
-            int i4 = this.N;
-            int i5 = (i4 == 0 || i4 == 180 || i4 == -180) ? i : i2;
-            if (i4 != 0 && i4 != 180 && i4 != -180) {
-                i2 = i;
-            }
-            i = i5;
-        } else if (this.I == 0) {
-            i = i2;
-            i2 = i;
-        }
-        if (this.e == i && this.f == i2) {
-            return;
-        }
-        synchronized (this.c.Q) {
-            Runnable runnable = this.M;
-            if (runnable != null) {
-                cn.r(runnable);
-            }
-            cv cvVar = new cv((Object) this, i, i2, (byte) 18);
-            this.M = cvVar;
-            if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-                cvVar.run();
-            } else {
-                cn.g3(cvVar);
-            }
-        }
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public void onFirstFrameRendered() {
-        RendererCommon.RendererEvents rendererEvents = this.d;
-        if (rendererEvents != null) {
-            rendererEvents.onFirstFrameRendered();
-        }
-    }
-
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        this.c.onFrame(videoFrame);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0034, code lost:
-    
-        if (r11 != (-180)) goto L36;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0053, code lost:
-    
-        r11 = r9;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0051, code lost:
-    
-        if (r11 != (-180)) goto L36;
-     */
-    @Override // org.webrtc.RendererCommon.RendererEvents
+    /* JADX WARN: Removed duplicated region for block: B:53:0x014a  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x014f  */
+    @Override // d6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        int i4;
-        int i5;
-        RendererCommon.RendererEvents rendererEvents = this.d;
-        if (rendererEvents != null) {
-            rendererEvents.onFrameResolutionChanged(i, i2, i3);
-        }
-        this.N = i3;
-        boolean z = this.H;
-        boolean z2 = this.x;
-        if (z) {
-            if (z2) {
-                d();
-            }
-            if (!this.O) {
-                int i6 = this.N;
-                i4 = (i6 == 0 || i6 == 180 || i6 == -180) ? i : i2;
-                if (i6 != 0) {
-                    if (i6 != 180) {
-                    }
-                }
-            } else if (this.I == 0) {
-                i5 = i;
-                i4 = i2;
-            } else {
-                i4 = i;
-            }
-            i5 = i2;
-        } else {
-            if (z2) {
-                this.c.i(-OrientationHelper.cameraRotation);
-            }
-            int i7 = i3 - OrientationHelper.cameraOrientation;
-            i4 = (i7 == 0 || i7 == 180 || i7 == -180) ? i : i2;
-            if (i7 != 0) {
-                if (i7 != 180) {
-                }
-            }
-            i5 = i2;
-        }
-        int i8 = i5;
-        int i9 = i4;
-        synchronized (this.c.Q) {
-            Runnable runnable = this.M;
-            if (runnable != null) {
-                cn.r(runnable);
-            }
-            es7 es7Var = new es7(this, i, i2, i9, i8, (byte) 1);
-            this.M = es7Var;
-            if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-                es7Var.run();
-            } else {
-                cn.g3(es7Var);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        if (!this.x && this.H) {
-            h();
-        }
-        int i3 = this.K;
-        z9d z9dVar = this.b;
-        boolean z = this.x;
-        Point b = i3 > 0 ? z9dVar.b(z, View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i)), View.MeasureSpec.makeMeasureSpec(Math.min(this.K, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)), this.e, this.f) : z9dVar.b(z, i, i2, this.e, this.f);
-        setMeasuredDimension(b.x, b.y);
-        if (this.e != 0 && this.f != 0) {
-            m7c m7cVar = this.c;
-            float measuredWidth = getMeasuredWidth() / getMeasuredHeight();
-            if (m7cVar.J != measuredWidth) {
-                synchronized (m7cVar.I) {
-                    m7cVar.J = measuredWidth;
-                }
-            }
-        }
-        g();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        this.w = 0;
-        this.s = 0;
-        g();
-        this.c.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        VideoSink videoSink = this.L;
-        if (videoSink instanceof VoIPService.ProxyVideoSink) {
-            VoIPService.ProxyVideoSink proxyVideoSink = (VoIPService.ProxyVideoSink) videoSink;
-            proxyVideoSink.removeTarget(this);
-            proxyVideoSink.removeBackground(this);
-        }
-        this.c.onSurfaceTextureDestroyed(surfaceTexture);
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.s = i;
-        this.w = i2;
-        this.c.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        this.c.getClass();
-    }
-
-    public void setBackgroundRenderer(TextureView textureView) {
-        if (ol6.e(512)) {
-            if (textureView != null) {
-                textureView.setSurfaceTextureListener(new t46(this, (byte) 4));
-            } else {
-                ThreadUtils.checkIsOnMainThread();
-                this.c.f(null, true);
-            }
-        }
-    }
-
-    public void setEnableHardwareScaler(boolean z) {
-        ThreadUtils.checkIsOnMainThread();
-        this.r = z;
-        g();
-    }
-
-    public void setFpsReduction(float f) {
-        this.c.g(f);
-    }
-
-    public void setIsCamera(boolean z) {
-        this.x = z;
-        if (z) {
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.finishFragment();
             return;
         }
-        l7c l7cVar = new l7c(this);
-        this.J = l7cVar;
-        l7cVar.start();
-    }
-
-    public void setMaxTextureSize(int i) {
-        this.K = i;
-    }
-
-    public void setMirror(boolean z) {
-        if (this.y != z) {
-            this.y = z;
-            if (this.H) {
-                d();
-            } else {
-                this.c.h(z);
+        if (i == 1) {
+            this.a.D0();
+            return;
+        }
+        if (i == 2) {
+            b7c i2 = d7c.B0().i(false);
+            TLRPC.TL_theme tL_theme = i2.r;
+            ThemeActivity themeActivity = this.a;
+            if (tL_theme == null) {
+                themeActivity.getMessagesController().P4(i2.b, i2);
+                v28.e().k(v28.B4, i2.b, i2);
+                return;
             }
-            g();
-            requestLayout();
+            String str = "https://" + themeActivity.getMessagesController().S2 + "/addtheme/" + i2.r.slug;
+            this.a.showDialog(new jwa(this.a.getParentActivity(), null, str, false, str, false, null));
+            return;
         }
-    }
-
-    public void setParentSink(VideoSink videoSink) {
-        this.L = videoSink;
-    }
-
-    public void setRotateTextureWithScreen(boolean z) {
-        if (this.H != z) {
-            this.H = z;
-            requestLayout();
+        if (i == 3) {
+            this.a.E0();
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public void setRotation(float f) {
-        super.setRotation(f);
-    }
-
-    @Override // android.view.View
-    public void setRotationX(float f) {
-        super.setRotationX(f);
-    }
-
-    @Override // android.view.View
-    public void setRotationY(float f) {
-        super.setRotationY(f);
-    }
-
-    public void setScalingType(RendererCommon.ScalingType scalingType) {
-        ThreadUtils.checkIsOnMainThread();
-        z9d z9dVar = this.b;
-        z9dVar.getClass();
-        z9dVar.a = z9d.a(scalingType);
-        z9dVar.b = z9d.a(scalingType);
-        requestLayout();
-    }
-
-    public void setScreenRotation(int i) {
-        this.I = i;
-        d();
-        h();
-    }
-
-    public void setUseCameraRotation(boolean z) {
-        if (this.O != z) {
-            this.O = z;
-            d();
-            h();
+        if (i == 4) {
+            if (this.a.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
+                alertDialog$Builder.a.V = uo6.M0(2131743595, "ThemeResetToDefaultsTitle");
+                alertDialog$Builder.a.X = uo6.M0(2131743596, "ThemeResetToDefaultsText");
+                alertDialog$Builder.j(uo6.M0(2131745679, "Reset"), new p0c(this, (byte) 3));
+                alertDialog$Builder.g(uo6.M0(2131752532, "Cancel"), null);
+                ef efVar = alertDialog$Builder.a;
+                this.a.showDialog(efVar);
+                TextView textView = (TextView) efVar.d(-1);
+                if (textView != null) {
+                    f8c.X(textView, d7c.k7, null);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == 5) {
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+            String str2 = "Blue";
+            String string = sharedPreferences.getString("lastDayTheme", "Blue");
+            if (d7c.Q0(string) == null || d7c.Q0(string).o()) {
+                string = "Blue";
+            }
+            String str3 = "Dark Blue";
+            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+            if (d7c.Q0(string2) == null || !d7c.Q0(string2).o()) {
+                string2 = "Dark Blue";
+            }
+            c7c c7cVar = d7c.I;
+            if (!string.equals(string2)) {
+                str3 = string2;
+            } else if (c7cVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                str3 = string2;
+                boolean equals = str2.equals(c7cVar.k());
+                c7c Q0 = !equals ? d7c.Q0(str3) : d7c.Q0(str2);
+                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
+                this.a.s.getIconView().getLocationInWindow(iArr);
+                int i3 = iArr[0];
+                int i4 = iArr[1];
+                v28.e().k(v28.C4, Q0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
+                this.a.O0(true);
+                d7c.M1(this.a);
+            }
+            str2 = string;
+            boolean equals2 = str2.equals(c7cVar.k());
+            if (!equals2) {
+            }
+            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
+            this.a.s.getIconView().getLocationInWindow(iArr2);
+            int i32 = iArr2[0];
+            int i42 = iArr2[1];
+            v28.e().k(v28.C4, Q0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
+            this.a.O0(true);
+            d7c.M1(this.a);
         }
     }
 }

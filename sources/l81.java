@@ -1,157 +1,149 @@
 // default package
 
-import java.io.FilterInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class l81 extends FilterInputStream {
-    public final /* synthetic */ byte a = 1;
-    public long b;
-    public long c;
+public final class l81 implements Iterator {
+    public final /* synthetic */ byte a = 5;
+    public int b = 0;
+    public final int c;
+    public final /* synthetic */ Object d;
 
-    public l81(InputStream inputStream) {
-        super(inputStream);
-        this.c = -1L;
-        this.b = 1048577L;
+    public l81(m4e m4eVar) {
+        this.d = m4eVar;
+        this.c = m4eVar.size();
     }
 
-    private final synchronized void a(int i) {
-        ((FilterInputStream) this).in.mark(i);
-        this.c = this.b;
-    }
-
-    private final synchronized void b(int i) {
-        this.c = this.b;
-        super.mark(i);
-    }
-
-    private final synchronized void d() {
-        if (!((FilterInputStream) this).in.markSupported()) {
-            throw new IOException("Mark not supported");
-        }
-        if (this.c == -1) {
-            throw new IOException("Mark not set");
-        }
-        ((FilterInputStream) this).in.reset();
-        this.b = this.c;
-    }
-
-    private final synchronized void e() {
-        super.reset();
-        this.b = this.c;
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int available() {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
         switch (this.a) {
             case 0:
-                return (int) Math.min(((FilterInputStream) this).in.available(), this.b);
-            default:
-                return super.available();
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final synchronized void mark(int i) {
-        switch (this.a) {
-            case 0:
-                a(i);
+                if (this.b < this.c) {
+                }
                 break;
-            default:
-                b(i);
-                break;
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                long j = this.b;
-                if (j == 0) {
-                    return -1;
-                }
-                int read = ((FilterInputStream) this).in.read(bArr, i, (int) Math.min(i2, j));
-                if (read != -1) {
-                    this.b -= read;
-                }
-                return read;
-            default:
-                long j2 = this.b;
-                int read2 = super.read(bArr, i, i2);
-                if (read2 > 0) {
-                    this.b = j2 + read2;
-                }
-                return read2;
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final synchronized void reset() {
-        switch (this.a) {
-            case 0:
-                d();
-                break;
-            default:
-                e();
-                break;
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public long skip(long j) {
-        switch (this.a) {
-            case 0:
-                long skip = ((FilterInputStream) this).in.skip(Math.min(j, this.b));
-                this.b -= skip;
-                return skip;
-            default:
-                long j2 = this.b;
-                long skip2 = super.skip(j);
-                this.b = j2 + skip2;
-                return skip2;
-        }
-    }
-
-    public l81(InputStream inputStream, long j) {
-        super(inputStream);
-        this.b = j;
-    }
-
-    public l81(FilterInputStream filterInputStream) {
-        this(filterInputStream, 0L);
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public int read() {
-        switch (this.a) {
-            case 0:
-                if (this.b == 0) {
-                    return -1;
-                }
-                int read = ((FilterInputStream) this).in.read();
-                if (read != -1) {
-                    this.b--;
-                }
-                return read;
-            default:
-                int read2 = super.read();
-                if (read2 >= 0) {
-                    this.b++;
-                }
-                return read2;
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr) {
-        switch (this.a) {
             case 1:
-                return read(bArr, 0, bArr.length);
+                if (this.b < this.c) {
+                }
+                break;
+            case 2:
+                if (this.b < this.c) {
+                }
+                break;
+            case 3:
+                if (this.b < this.c) {
+                }
+                break;
+            case 4:
+                if (this.b < this.c) {
+                }
+                break;
             default:
-                return super.read(bArr);
+                if (this.b < this.c) {
+                }
+                break;
         }
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        int i = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                int i2 = this.b;
+                if (i2 < i) {
+                    this.b = i2 + 1;
+                    return Byte.valueOf(((o81) obj).m(i2));
+                }
+                bf5.n();
+                return null;
+            case 1:
+                try {
+                    int i3 = this.b;
+                    this.b = i3 + 1;
+                    return Byte.valueOf(((m4e) obj).h(i3));
+                } catch (IndexOutOfBoundsException e) {
+                    throw new NoSuchElementException(e.getMessage());
+                }
+            case 2:
+                int i4 = this.b;
+                if (i4 < i) {
+                    this.b = i4 + 1;
+                    return Byte.valueOf(((gme) obj).g(i4));
+                }
+                bf5.n();
+                return null;
+            case 3:
+                int i5 = this.b;
+                if (i5 < i) {
+                    this.b = i5 + 1;
+                    return Byte.valueOf(((v1f) obj).g(i5));
+                }
+                bf5.n();
+                return null;
+            case 4:
+                int i6 = this.b;
+                if (i6 < i) {
+                    this.b = i6 + 1;
+                    return Byte.valueOf(((x9f) obj).k(i6));
+                }
+                bf5.n();
+                return null;
+            default:
+                int i7 = this.b;
+                if (i7 < i) {
+                    this.b = i7 + 1;
+                    return Byte.valueOf(((a5g) obj).g(i7));
+                }
+                bf5.n();
+                return null;
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public l81(gme gmeVar) {
+        this.d = gmeVar;
+        this.c = gmeVar.h();
+    }
+
+    public l81(v1f v1fVar) {
+        this.d = v1fVar;
+        this.c = v1fVar.k();
+    }
+
+    public l81(a5g a5gVar) {
+        this.d = a5gVar;
+        this.c = a5gVar.h();
+    }
+
+    public l81(x9f x9fVar) {
+        this.d = x9fVar;
+        this.c = x9fVar.g();
+    }
+
+    public l81(o81 o81Var) {
+        this.d = o81Var;
+        this.c = o81Var.size();
     }
 }

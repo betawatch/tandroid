@@ -1,62 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x8d implements kyc {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x8d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ c9d b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ x8d(Object obj, byte b) {
+    public /* synthetic */ x8d(c9d c9dVar, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = c9dVar;
+        this.c = i;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        suc sucVar;
-        byte b;
-        byte b2 = this.a;
-        Object obj2 = this.b;
-        switch (b2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        c9d c9dVar = this.b;
+        switch (b) {
             case 0:
-                ((VoIPService) obj2).lambda$onStartCommand$1((Boolean) obj);
+                cn.g3(new x8d(c9dVar, i, (byte) 2));
                 break;
             case 1:
-                ((ebd) ((qra) obj2).e).m(obj);
+                cn.g3(new x8d(c9dVar, i, (byte) 3));
                 break;
             case 2:
-                cn.g3(new a9d((mgd) obj2, (TLRPC.UserFull) obj, (byte) 20));
-                break;
-            case 3:
-                pgd pgdVar = (pgd) obj2;
-                byte b3 = ((Integer) obj).intValue() == 0 ? (byte) 12 : (byte) 24;
-                if (pgdVar.a != b3) {
-                    pgdVar.a = b3;
-                    pgdVar.g0(pgdVar.getParentActivity());
-                    pgdVar.k0();
-                    pgdVar.h.setText(pgdVar.s != null ? xo6.V(null, null, 2131742532, Integer.valueOf(b3)) : xo6.V(null, null, 2131742530, Integer.valueOf(b3)));
-                    break;
-                }
-                break;
-            case 4:
-                jld jldVar = (jld) obj2;
-                jldVar.r = ((ArrayList) obj).size();
-                za zaVar = jldVar.a;
-                if (zaVar != null && (sucVar = zaVar.j3) != null && zaVar.K) {
-                    sucVar.O(true);
-                    break;
-                }
+                c9dVar.c(i);
                 break;
             default:
-                zqd zqdVar = (zqd) obj2;
-                if (((ta6) obj) == ta6.d && ((b = zqdVar.s) == 2 || b == 3)) {
-                    zqdVar.s = (byte) 1;
-                }
-                zqdVar.h.run();
+                c9dVar.a(i);
                 break;
         }
     }

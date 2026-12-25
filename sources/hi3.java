@@ -1,202 +1,237 @@
 // default package
 
-import java.io.EOFException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Random;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class hi3 implements v78 {
-    public final u78 a;
-    public final long b;
-    public final long c;
-    public final uwb d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
+public final class hi3 {
+    public static final f70 h = new f70(2);
+    public static final Random i = new Random();
+    public s67 d;
+    public String f;
+    public final kbc a = new kbc();
+    public final ibc b = new ibc();
+    public final HashMap c = new HashMap();
+    public lbc e = lbc.a;
+    public long g = -1;
 
-    public hi3(uwb uwbVar, long j, long j2, long j3, long j4, boolean z) {
-        alf.f(j >= 0 && j2 > j);
-        this.d = uwbVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 == j2 - j || z) {
-            this.f = j4;
-            this.e = (byte) 4;
-        } else {
-            this.e = (byte) 0;
+    public final void a(gi3 gi3Var) {
+        long j = gi3Var.c;
+        if (j != -1 && gi3Var.e) {
+            this.g = j;
         }
-        this.a = new u78();
+        this.f = null;
     }
 
-    @Override // v78
-    public final void a1(long j) {
-        this.n = ayc.k(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
-    }
-
-    @Override // v78
-    public final iha f0() {
-        if (this.f != 0) {
-            return new gi3(this);
+    public final synchronized void b(pl plVar) {
+        s67 s67Var;
+        String str = this.f;
+        if (str != null) {
+            gi3 gi3Var = (gi3) this.c.get(str);
+            gi3Var.getClass();
+            a(gi3Var);
         }
-        return null;
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            gi3 gi3Var2 = (gi3) it.next();
+            it.remove();
+            if (gi3Var2.e && (s67Var = this.d) != null) {
+                s67Var.q(plVar, gi3Var2.a);
+            }
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
-    /* JADX WARN: Type inference failed for: r14v0 */
-    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    @Override // v78
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0048, code lost:
+    
+        if (r12 == (-1)) goto L14;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x009d A[ADDED_TO_REGION, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long u(xg3 xg3Var) {
+    public final gi3 c(int i2, qc7 qc7Var) {
         long j;
-        u78 u78Var;
-        ?? r14;
         long j2;
         long j3;
-        u78 u78Var2;
-        long j4;
-        long k;
-        byte b = this.e;
-        long j5 = this.c;
-        u78 u78Var3 = this.a;
-        if (b == 0) {
-            j = 0;
-            u78Var = u78Var3;
-            long j6 = xg3Var.d;
-            this.h = j6;
-            this.e = (byte) 1;
-            long j7 = j5 - 65307;
-            if (j7 > j6) {
-                return j7;
-            }
-            r14 = 0;
-        } else if (b != 1) {
-            if (b == 2) {
-                long j8 = this.r;
-                long j9 = this.s;
-                if (j8 == j9) {
-                    u78Var2 = u78Var3;
-                    k = -1;
-                    j4 = -1;
-                } else {
-                    long j10 = xg3Var.d;
-                    if (u78Var3.b(xg3Var, j9)) {
-                        u78Var3.a(xg3Var, false);
-                        xg3Var.f = 0;
-                        long j11 = this.n;
-                        long j12 = u78Var3.b;
-                        long j13 = j11 - j12;
-                        j3 = 2;
-                        int i = u78Var3.d + u78Var3.e;
-                        if (0 > j13 || j13 >= 72000) {
-                            if (j13 < 0) {
-                                this.s = j10;
-                                this.x = j12;
-                            } else {
-                                this.r = xg3Var.d + i;
-                                this.w = j12;
-                            }
-                            long j14 = this.s;
-                            long j15 = this.r;
-                            if (j14 - j15 < 100000) {
-                                this.s = j15;
-                                u78Var2 = u78Var3;
-                                j4 = -1;
-                                k = j15;
-                            } else {
-                                u78Var2 = u78Var3;
-                                j4 = -1;
-                                k = ayc.k((((j14 - j15) * j13) / (this.x - this.w)) + (xg3Var.d - (i * (j13 <= 0 ? 2L : 1L))), j15, j14 - 1);
-                            }
-                        } else {
-                            u78Var2 = u78Var3;
-                            k = -1;
-                            j4 = -1;
-                        }
-                        if (k == j4) {
-                            return k;
-                        }
-                        this.e = (byte) 3;
-                    } else {
-                        k = this.r;
-                        if (k == j10) {
-                            wo6.o("No ogg page can be found.");
-                            return 0L;
-                        }
-                        u78Var2 = u78Var3;
-                        j4 = -1;
-                    }
+        HashMap hashMap = this.c;
+        gi3 gi3Var = null;
+        long j4 = Long.MAX_VALUE;
+        for (gi3 gi3Var2 : hashMap.values()) {
+            long j5 = gi3Var2.c;
+            qc7 qc7Var2 = gi3Var2.d;
+            if (j5 == -1 && i2 == gi3Var2.b && qc7Var != null) {
+                long j6 = qc7Var.d;
+                hi3 hi3Var = gi3Var2.g;
+                j = -1;
+                gi3 gi3Var3 = (gi3) hi3Var.c.get(hi3Var.f);
+                if (gi3Var3 != null) {
+                    j3 = gi3Var3.c;
                 }
-                j3 = 2;
-                if (k == j4) {
+                j3 = hi3Var.g + 1;
+                if (j6 >= j3) {
+                    gi3Var2.c = j6;
                 }
             } else {
-                if (b != 3) {
-                    if (b == 4) {
-                        return -1L;
+                j = -1;
+            }
+            if (qc7Var != null) {
+                long j7 = qc7Var.d;
+                if (j7 != j) {
+                    if (qc7Var2 == null) {
+                        if (!qc7Var.c() && j7 == gi3Var2.c) {
+                            j2 = gi3Var2.c;
+                            if (j2 == j || j2 < j4) {
+                                gi3Var = gi3Var2;
+                                j4 = j2;
+                            } else if (j2 == j4) {
+                                String str = swc.a;
+                                if (gi3Var.d != null && qc7Var2 != null) {
+                                    gi3Var = gi3Var2;
+                                }
+                            }
+                        }
+                    } else if (j7 == qc7Var2.d && qc7Var.b == qc7Var2.b && qc7Var.c == qc7Var2.c) {
+                        j2 = gi3Var2.c;
+                        if (j2 == j) {
+                        }
+                        gi3Var = gi3Var2;
+                        j4 = j2;
                     }
-                    w5c.e();
-                    return 0L;
                 }
-                u78Var2 = u78Var3;
-                j4 = -1;
-                j3 = 2;
             }
-            u78 u78Var4 = u78Var2;
-            long j16 = j4;
-            while (true) {
-                u78Var4.b(xg3Var, j16);
-                u78Var4.a(xg3Var, false);
-                if (u78Var4.b > this.n) {
-                    xg3Var.f = 0;
-                    this.e = (byte) 4;
-                    return -(this.w + j3);
+            if (i2 == gi3Var2.b) {
+                j2 = gi3Var2.c;
+                if (j2 == j) {
                 }
-                xg3Var.i(u78Var4.d + u78Var4.e, false);
-                this.r = xg3Var.d;
-                this.w = u78Var4.b;
-                j16 = -1;
-            }
-        } else {
-            j = 0;
-            u78Var = u78Var3;
-            r14 = 0;
-        }
-        u78Var.a = r14;
-        u78Var.b = j;
-        u78Var.c = r14;
-        u78Var.d = r14;
-        u78Var.e = r14;
-        if (!u78Var.b(xg3Var, -1L)) {
-            throw new EOFException();
-        }
-        u78Var.a(xg3Var, r14);
-        xg3Var.i(u78Var.d + u78Var.e, r14);
-        while (true) {
-            j2 = u78Var.b;
-            if ((u78Var.a & 4) == 4 || !u78Var.b(xg3Var, -1L) || xg3Var.d >= j5 || !u78Var.a(xg3Var, true)) {
-                break;
-            }
-            try {
-                xg3Var.i(u78Var.d + u78Var.e, false);
-            } catch (EOFException unused) {
+                gi3Var = gi3Var2;
+                j4 = j2;
             }
         }
-        this.f = j2;
-        this.e = (byte) 4;
-        return this.h;
+        if (gi3Var != null) {
+            return gi3Var;
+        }
+        String str2 = (String) h.get();
+        gi3 gi3Var4 = new gi3(this, str2, i2, qc7Var);
+        hashMap.put(str2, gi3Var4);
+        return gi3Var4;
+    }
+
+    public final synchronized String d(lbc lbcVar, qc7 qc7Var) {
+        return c(lbcVar.g(qc7Var.a, this.b).c, qc7Var).a;
+    }
+
+    public final void e(pl plVar) {
+        qc7 qc7Var;
+        lbc lbcVar = plVar.b;
+        int i2 = plVar.c;
+        qc7 qc7Var2 = plVar.d;
+        boolean p = lbcVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                gi3 gi3Var = (gi3) hashMap.get(str);
+                gi3Var.getClass();
+                a(gi3Var);
+                return;
+            }
+            return;
+        }
+        gi3 gi3Var2 = (gi3) hashMap.get(str);
+        this.f = c(i2, qc7Var2).a;
+        f(plVar);
+        if (qc7Var2 != null) {
+            long j = qc7Var2.d;
+            if (qc7Var2.c()) {
+                if (gi3Var2 != null && gi3Var2.c == j && (qc7Var = gi3Var2.d) != null && qc7Var.b == qc7Var2.b && qc7Var.c == qc7Var2.c) {
+                    return;
+                }
+                c(i2, new qc7(j, qc7Var2.a));
+                this.d.getClass();
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x002c, code lost:
+    
+        if (r4 == (-1)) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void f(pl plVar) {
+        long j;
+        this.d.getClass();
+        if (plVar.b.p()) {
+            return;
+        }
+        qc7 qc7Var = plVar.d;
+        if (qc7Var != null) {
+            long j2 = qc7Var.d;
+            if (j2 != -1) {
+                gi3 gi3Var = (gi3) this.c.get(this.f);
+                if (gi3Var != null) {
+                    j = gi3Var.c;
+                }
+                j = this.g + 1;
+                if (j2 < j) {
+                    return;
+                }
+            }
+            gi3 gi3Var2 = (gi3) this.c.get(this.f);
+            if (gi3Var2 != null && gi3Var2.c == -1 && gi3Var2.b != plVar.c) {
+                return;
+            }
+        }
+        gi3 c = c(plVar.c, plVar.d);
+        if (this.f == null) {
+            this.f = c.a;
+        }
+        qc7 qc7Var2 = plVar.d;
+        if (qc7Var2 != null && qc7Var2.c()) {
+            qc7 qc7Var3 = plVar.d;
+            gi3 c2 = c(plVar.c, new qc7(qc7Var3.a, qc7Var3.d, qc7Var3.b));
+            if (!c2.e) {
+                c2.e = true;
+                plVar.b.g(plVar.d.a, this.b);
+                this.b.d(plVar.d.b);
+                String str = swc.a;
+                this.d.getClass();
+            }
+        }
+        if (!c.e) {
+            c.e = true;
+            this.d.getClass();
+        }
+        if (c.a.equals(this.f) && !c.f) {
+            c.f = true;
+            this.d.p(plVar, c.a);
+        }
+    }
+
+    public final synchronized void g(pl plVar, int i2) {
+        this.d.getClass();
+        boolean z = i2 == 0;
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            gi3 gi3Var = (gi3) it.next();
+            if (gi3Var.a(plVar)) {
+                it.remove();
+                boolean equals = gi3Var.a.equals(this.f);
+                if (equals) {
+                    a(gi3Var);
+                }
+                if (gi3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = gi3Var.f;
+                    }
+                    this.d.q(plVar, gi3Var.a);
+                }
+            }
+        }
+        e(plVar);
     }
 }

@@ -1,24 +1,43 @@
 // default package
 
-import java.io.Serializable;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum g86 {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(q81.class, q81.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public class g86 extends s86 {
+    public final boolean d;
 
-    public final Class a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g86() {
+        super(true);
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = ez.a;
+        long j = s86.a;
+        ll2 ll2Var = (ll2) unsafe.getObjectVolatile(this, j);
+        ml2 ml2Var = ll2Var instanceof ml2 ? (ml2) ll2Var : null;
+        if (ml2Var != null) {
+            s86 j2 = ml2Var.j();
+            while (!j2.s()) {
+                ll2 ll2Var2 = (ll2) ez.a.getObjectVolatile(j2, j);
+                ml2 ml2Var2 = ll2Var2 instanceof ml2 ? (ml2) ll2Var2 : null;
+                if (ml2Var2 != null) {
+                    j2 = ml2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
+    }
 
-    g86(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // s86
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override // s86
+    public final boolean t() {
+        return true;
     }
 }

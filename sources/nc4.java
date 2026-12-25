@@ -1,36 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nc4 {
-    public final double a;
-    public final mc4 b = new mc4(9.0d);
-    public final mc4 c = new mc4(3.0d);
-    public final mc4 d = new mc4(9.0d);
+public final class nc4 extends c4 {
+    public static final Parcelable.Creator<nc4> CREATOR = new q7e((byte) 19);
+    public String a;
 
-    public nc4(double d) {
-        this.a = d;
-    }
-
-    public final double a() {
-        mc4 mc4Var = this.c;
-        return mc4Var.c >= 0.001d ? Math.min(mc4Var.a(), this.b.a()) : this.a;
-    }
-
-    public final double b() {
-        mc4 mc4Var = this.d;
-        if (mc4Var.c >= 0.001d) {
-            return mc4Var.a();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return 100.0d;
+        if (obj instanceof nc4) {
+            return lif.a(this.a, ((nc4) obj).a);
+        }
+        return false;
     }
 
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 1, this.a);
+        nlf.s(parcel, r);
     }
 }

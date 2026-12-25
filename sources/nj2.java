@@ -1,59 +1,59 @@
 // default package
 
-import android.os.SystemClock;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class nj2 implements i07 {
-    public long a;
-    public long b;
-    public boolean c;
-    public Object d;
-    public Object e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class nj2 extends hc2 {
+    public pdb H0;
 
-    public final void a(long j) {
-        this.a = j;
-        if (this.c) {
-            ((f1c) this.d).getClass();
-            this.b = SystemClock.elapsedRealtime();
+    @Override // hc2, do1
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override // hc2, do1, ww5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override // hc2, do1
+    public ih7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // do1
+    public ee2 getItemType() {
+        return ee2.K;
+    }
+
+    @Override // hc2, do1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // hc2, do1, ww5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // hc2
+    public final q8 i0(qh7 qh7Var, boolean z) {
+        pdb pdbVar = this.H0;
+        if (pdbVar == null) {
+            pdbVar = new pdb(getCurrentAccount(), getResourcesProvider(), this);
+            this.H0 = pdbVar;
         }
+        pdbVar.a(qh7Var, !z);
+        return this.H0;
     }
 
-    @Override // i07
-    public final void b(ow8 ow8Var) {
-        if (this.c) {
-            a(p());
+    @Override // hc2, do1
+    public final void t(qh7 qh7Var, boolean z, boolean z2) {
+        pdb pdbVar;
+        if (!z && (pdbVar = this.H0) != null) {
+            pdbVar.a(null, false);
         }
-        this.e = ow8Var;
-    }
-
-    public final void c() {
-        if (this.c) {
-            return;
-        }
-        ((f1c) this.d).getClass();
-        this.b = SystemClock.elapsedRealtime();
-        this.c = true;
-    }
-
-    @Override // i07
-    public final ow8 j() {
-        return (ow8) this.e;
-    }
-
-    @Override // i07
-    public final long p() {
-        long j = this.a;
-        if (!this.c) {
-            return j;
-        }
-        ((f1c) this.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
-        return (((ow8) this.e).a == 1.0f ? ayc.X(elapsedRealtime) : elapsedRealtime * r6.c) + j;
-    }
-
-    @Override // i07
-    public final boolean s() {
-        return false;
+        super.t(qh7Var, z, z2);
     }
 }

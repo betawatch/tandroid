@@ -1,28 +1,19 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class uye extends lxd {
-    public final /* synthetic */ dj0 g;
+public final class uye implements k68 {
+    public static final uye a = new uye();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uye(dj0 dj0Var, int i, Bundle bundle) {
-        super(dj0Var, i, bundle);
-        this.g = dj0Var;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
-    @Override // lxd
-    public final boolean a() {
-        this.g.o.a(vx2.f);
-        return true;
-    }
-
-    @Override // lxd
-    public final void b(vx2 vx2Var) {
-        dj0 dj0Var = this.g;
-        dj0Var.o.a(vx2Var);
-        dj0Var.s(vx2Var);
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

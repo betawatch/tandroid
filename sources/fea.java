@@ -1,30 +1,57 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fea implements View.OnClickListener {
-    public final /* synthetic */ j01 a;
+public final class fea extends plb {
+    public final /* synthetic */ byte O;
+    public final /* synthetic */ lp3 P;
 
-    public fea(j01 j01Var) {
-        this.a = j01Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fea(lp3 lp3Var, Activity activity, nt4 nt4Var, byte b) {
+        super(activity, nt4Var, 1, null);
+        this.O = b;
+        this.P = lp3Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        gea geaVar = (gea) this.a.d;
-        for (int i = 0; i < geaVar.e.size(); i++) {
-            fi7 fi7Var = (fi7) geaVar.e.get(i);
-            boolean z = geaVar.L;
-            int i2 = hwc.w0;
-            if (z) {
-                ok4.I(k5.a(i2).a).g(fi7Var.I0());
-            } else {
-                ok4.I(k5.a(i2).a).a0(fi7Var.I0(), fi7Var, 0, 0);
-                ix3.q(geaVar.d).y();
-            }
+    @Override // plb, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.O;
+        lp3 lp3Var = this.P;
+        switch (b) {
+            case 0:
+                if (lp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 1:
+                if (lp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            case 2:
+                if (lp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
+            default:
+                if (lp3Var.S0.getTag() == null) {
+                    super.setVisibility(i);
+                    break;
+                } else {
+                    super.setVisibility(8);
+                    break;
+                }
         }
-        geaVar.d(true);
     }
 }

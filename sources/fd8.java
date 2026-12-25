@@ -1,28 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fd8 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class fd8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xd8 b;
+    public final /* synthetic */ hd8 b;
+    public final /* synthetic */ tz c;
 
-    public /* synthetic */ fd8(xd8 xd8Var, byte b) {
+    public /* synthetic */ fd8(hd8 hd8Var, tz tzVar, byte b) {
         this.a = b;
-        this.b = xd8Var;
+        this.b = hd8Var;
+        this.c = tzVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        xd8 xd8Var = this.b;
+        tz tzVar = this.c;
+        hd8 hd8Var = this.b;
         switch (b) {
             case 0:
-                xd8Var.s0(false);
+                hd8Var.p(tzVar, true);
                 break;
             default:
-                xd8Var.s0(false);
+                hd8Var.f.f(new fd8(hd8Var, tzVar, (byte) 0));
                 break;
         }
     }

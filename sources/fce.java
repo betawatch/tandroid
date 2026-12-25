@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class fce implements y68 {
-    public static final fce a = new fce();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        xyb.w(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, xyb.r(xyb.o(d1e.class, new wzd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class fce extends fef {
+    public final /* synthetic */ TaskCompletionSource b;
+    public final /* synthetic */ nde c;
+
+    public fce(TaskCompletionSource taskCompletionSource, nde ndeVar) {
+        this.b = taskCompletionSource;
+        this.c = ndeVar;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // ljf
+    public final void t(dxe dxeVar) {
+        fnf.a(dxeVar.a, null, this.b);
+    }
+
+    @Override // ljf
+    public final void zze() {
+        this.c.T();
     }
 }

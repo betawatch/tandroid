@@ -1,237 +1,263 @@
 // default package
 
-import android.net.Uri;
 import android.os.AsyncTask;
-import java.io.ByteArrayOutputStream;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
+import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
 import java.net.SocketException;
 import java.net.SocketTimeoutException;
 import java.net.URL;
+import java.net.URLConnection;
 import java.net.UnknownHostException;
-import org.json.JSONArray;
-import org.json.JSONObject;
+import java.util.List;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class jz5 extends AsyncTask {
-    public final kz5 a;
-    public boolean b = true;
-    public HttpURLConnection c;
-    public final boolean d;
-    public final /* synthetic */ wz5 e;
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final /* synthetic */ sz5 i;
 
-    public jz5(wz5 wz5Var, kz5 kz5Var) {
-        this.e = wz5Var;
-        this.a = kz5Var;
-        this.d = Uri.parse(kz5Var.i.g).getQueryParameter("s") != null;
+    public jz5(sz5 sz5Var, String str, File file, String str2, int i) {
+        this.i = sz5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x00ba, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x00c4, code lost:
-    
-        if (r2 == null) goto L53;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x00ef A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x00e6 A[Catch: all -> 0x012f, TryCatch #5 {all -> 0x012f, blocks: (B:79:0x00e2, B:81:0x00e6, B:83:0x00ec, B:84:0x0115, B:101:0x00ef, B:103:0x00f3, B:104:0x00f6, B:106:0x00fa, B:108:0x0100, B:110:0x010c, B:111:0x010f, B:113:0x0113), top: B:78:0x00e2 }] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x011c A[Catch: all -> 0x011f, TRY_LEAVE, TryCatch #15 {all -> 0x011f, blocks: (B:87:0x0118, B:89:0x011c), top: B:86:0x0118 }] */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x012b A[Catch: Exception -> 0x012e, TRY_ENTER, TRY_LEAVE, TryCatch #1 {Exception -> 0x012e, blocks: (B:39:0x00ce, B:93:0x012b), top: B:2:0x0005 }] */
-    /* JADX WARN: Removed duplicated region for block: B:94:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x0121 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
+        }
+        this.g = elapsedRealtime;
+        Utilities.d.b(new iz5(this, j, j2, (byte) 0));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0189 A[Catch: all -> 0x018f, TRY_LEAVE, TryCatch #10 {all -> 0x018f, blocks: (B:71:0x0185, B:73:0x0189), top: B:70:0x0185 }] */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x0195 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     @Override // android.os.AsyncTask
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object doInBackground(Object[] objArr) {
         InputStream inputStream;
-        ByteArrayOutputStream byteArrayOutputStream;
         HttpURLConnection httpURLConnection;
-        int read;
+        List<String> list;
+        String str;
+        RandomAccessFile randomAccessFile;
+        URL url;
+        String str2;
+        int i;
+        URLConnection openConnection;
         int responseCode;
-        String str = null;
+        boolean z = false;
         try {
+            url = new URL(this.a);
+            str2 = null;
+            httpURLConnection = null;
+            i = 0;
+        } catch (Throwable th) {
+            th = th;
+            inputStream = null;
+            httpURLConnection = null;
+        }
+        while (sz5.G(url)) {
             try {
-                HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(this.a.i.g.replace("athumb://", "https://")).openConnection();
-                this.c = httpURLConnection2;
-                httpURLConnection2.setConnectTimeout(5000);
-                this.c.setReadTimeout(5000);
-                this.c.connect();
-                try {
-                    HttpURLConnection httpURLConnection3 = this.c;
-                    if (httpURLConnection3 != null && (responseCode = httpURLConnection3.getResponseCode()) != 200 && responseCode != 202 && responseCode != 304) {
-                        this.b = false;
-                    }
-                } catch (Exception e) {
-                    tk4.g(e, false);
+                openConnection = url.openConnection();
+            } catch (Throwable th2) {
+                th = th2;
+                inputStream = null;
+            }
+            if (!(openConnection instanceof HttpURLConnection)) {
+                this.f = false;
+                return Boolean.FALSE;
+            }
+            HttpURLConnection httpURLConnection2 = (HttpURLConnection) openConnection;
+            try {
+                httpURLConnection2.setInstanceFollowRedirects(false);
+                httpURLConnection2.addRequestProperty("User-Agent", "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A5297c Safari/602.1");
+                if (str2 != null) {
+                    httpURLConnection2.setRequestProperty("Cookie", str2);
                 }
-                InputStream inputStream2 = this.c.getInputStream();
+                httpURLConnection2.setConnectTimeout(5000);
+                httpURLConnection2.setReadTimeout(5000);
+                responseCode = httpURLConnection2.getResponseCode();
+            } catch (Throwable th3) {
+                th = th3;
+                inputStream = null;
+            }
+            if (responseCode != 302 && responseCode != 301 && responseCode != 303 && responseCode != 307 && responseCode != 308) {
+                InputStream inputStream2 = httpURLConnection2.getInputStream();
                 try {
-                    ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+                    this.e = new RandomAccessFile(this.b, "rws");
+                } catch (Throwable th4) {
+                    inputStream = inputStream2;
+                    th = th4;
+                    httpURLConnection = httpURLConnection2;
+                    if (th instanceof SocketTimeoutException) {
+                        if (a.r()) {
+                            this.f = false;
+                        }
+                    } else if (th instanceof UnknownHostException) {
+                        this.f = false;
+                    } else if (th instanceof SocketException) {
+                        if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
+                            this.f = false;
+                        }
+                    } else if (th instanceof FileNotFoundException) {
+                        this.f = false;
+                    }
+                    rk4.g(th, true);
+                    inputStream2 = inputStream;
+                    httpURLConnection2 = httpURLConnection;
+                    if (this.f) {
+                    }
+                    return Boolean.valueOf(z);
+                }
+                if (this.f) {
+                    if (httpURLConnection2 != null) {
+                        try {
+                            int responseCode2 = httpURLConnection2.getResponseCode();
+                            if (responseCode2 != 200 && responseCode2 != 202 && responseCode2 != 304) {
+                                this.f = false;
+                            }
+                        } catch (Exception e) {
+                            rk4.g(e, true);
+                        }
+                    }
+                    if (httpURLConnection2 != null) {
+                        try {
+                            Map<String, List<String>> headerFields = httpURLConnection2.getHeaderFields();
+                            if (headerFields != null && (list = headerFields.get("content-Length")) != null && !list.isEmpty() && (str = list.get(0)) != null) {
+                                this.d = Utilities.z(str).intValue();
+                            }
+                        } catch (Exception e2) {
+                            rk4.g(e2, true);
+                        }
+                    }
+                    if (inputStream2 != null) {
+                        try {
+                            byte[] bArr = new byte[32768];
+                            int i2 = 0;
+                            while (!isCancelled()) {
+                                try {
+                                    int read = inputStream2.read(bArr);
+                                    if (read > 0) {
+                                        this.e.write(bArr, 0, read);
+                                        i2 += read;
+                                        int i3 = this.d;
+                                        if (i3 > 0) {
+                                            a(i2, i3);
+                                        }
+                                    } else if (read == -1) {
+                                        try {
+                                            int i4 = this.d;
+                                            if (i4 != 0) {
+                                                long j = i4;
+                                                a(j, j);
+                                            }
+                                            z = true;
+                                        } catch (Exception e3) {
+                                            e = e3;
+                                            z = true;
+                                            rk4.g(e, true);
+                                            randomAccessFile = this.e;
+                                            if (randomAccessFile != null) {
+                                            }
+                                            if (inputStream2 != null) {
+                                            }
+                                            return Boolean.valueOf(z);
+                                        } catch (Throwable th5) {
+                                            th = th5;
+                                            z = true;
+                                            rk4.g(th, true);
+                                            randomAccessFile = this.e;
+                                            if (randomAccessFile != null) {
+                                            }
+                                            if (inputStream2 != null) {
+                                            }
+                                            return Boolean.valueOf(z);
+                                        }
+                                    }
+                                } catch (Exception e4) {
+                                    e = e4;
+                                }
+                            }
+                        } catch (Throwable th6) {
+                            th = th6;
+                        }
+                    }
                     try {
-                        byte[] bArr = new byte[32768];
-                        while (!isCancelled() && (read = inputStream2.read(bArr)) > 0) {
-                            byteArrayOutputStream2.write(bArr, 0, read);
+                        randomAccessFile = this.e;
+                        if (randomAccessFile != null) {
+                            randomAccessFile.close();
+                            this.e = null;
                         }
-                        this.b = false;
-                        JSONArray jSONArray = new JSONObject(new String(byteArrayOutputStream2.toByteArray())).getJSONArray("results");
-                        if (jSONArray.length() > 0) {
-                            String string = jSONArray.getJSONObject(0).getString("artworkUrl100");
-                            if (this.d) {
-                                try {
-                                    HttpURLConnection httpURLConnection4 = this.c;
-                                    if (httpURLConnection4 != null) {
-                                        httpURLConnection4.disconnect();
-                                    }
-                                } catch (Throwable unused) {
-                                }
-                                if (inputStream2 != null) {
-                                    try {
-                                        inputStream2.close();
-                                    } catch (Throwable th) {
-                                        tk4.g(th, true);
-                                    }
-                                }
-                                try {
-                                    byteArrayOutputStream2.close();
-                                } catch (Exception unused2) {
-                                }
-                                return string;
-                            }
-                            str = string.replace("100x100", "600x600");
-                            try {
-                                HttpURLConnection httpURLConnection5 = this.c;
-                                if (httpURLConnection5 != null) {
-                                    httpURLConnection5.disconnect();
-                                }
-                            } catch (Throwable unused3) {
-                            }
-                        } else {
-                            try {
-                                HttpURLConnection httpURLConnection6 = this.c;
-                                if (httpURLConnection6 != null) {
-                                    httpURLConnection6.disconnect();
-                                }
-                            } catch (Throwable unused4) {
-                            }
-                        }
+                    } catch (Throwable th7) {
+                        rk4.g(th7, true);
+                    }
+                    if (inputStream2 != null) {
                         try {
                             inputStream2.close();
-                        } catch (Throwable th2) {
-                            tk4.g(th2, true);
-                        }
-                        byteArrayOutputStream2.close();
-                    } catch (Throwable th3) {
-                        inputStream = inputStream2;
-                        th = th3;
-                        byteArrayOutputStream = byteArrayOutputStream2;
-                        try {
-                            if (th instanceof SocketTimeoutException) {
-                                if (th instanceof UnknownHostException) {
-                                    this.b = false;
-                                } else if (th instanceof SocketException) {
-                                    if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
-                                        this.b = false;
-                                    }
-                                } else if (th instanceof FileNotFoundException) {
-                                    this.b = false;
-                                }
-                            } else if (a.r()) {
-                                this.b = false;
-                            }
-                            tk4.g(th, false);
-                            try {
-                                httpURLConnection = this.c;
-                                if (httpURLConnection != null) {
-                                    httpURLConnection.disconnect();
-                                }
-                            } catch (Throwable unused5) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th4) {
-                                    tk4.g(th4, true);
-                                }
-                            }
-                            if (byteArrayOutputStream != null) {
-                                return null;
-                            }
-                            byteArrayOutputStream.close();
-                            return str;
-                        } catch (Throwable th5) {
-                            try {
-                                HttpURLConnection httpURLConnection7 = this.c;
-                                if (httpURLConnection7 != null) {
-                                    httpURLConnection7.disconnect();
-                                }
-                            } catch (Throwable unused6) {
-                            }
-                            if (inputStream != null) {
-                                try {
-                                    inputStream.close();
-                                } catch (Throwable th6) {
-                                    tk4.g(th6, true);
-                                }
-                            }
-                            if (byteArrayOutputStream == null) {
-                                throw th5;
-                            }
-                            try {
-                                byteArrayOutputStream.close();
-                                throw th5;
-                            } catch (Exception unused7) {
-                                throw th5;
-                            }
+                        } catch (Throwable th8) {
+                            rk4.g(th8, true);
                         }
                     }
-                } catch (Throwable th7) {
-                    inputStream = inputStream2;
-                    th = th7;
-                    byteArrayOutputStream = null;
                 }
-            } catch (Exception unused8) {
-                return str;
+                return Boolean.valueOf(z);
             }
-        } catch (Throwable th8) {
-            th = th8;
-            inputStream = null;
-            byteArrayOutputStream = null;
-            if (th instanceof SocketTimeoutException) {
+            i++;
+            if (i > 5) {
+                this.f = false;
+                httpURLConnection2.disconnect();
+                return Boolean.FALSE;
             }
-            tk4.g(th, false);
-            httpURLConnection = this.c;
-            if (httpURLConnection != null) {
+            String headerField = httpURLConnection2.getHeaderField("Location");
+            String headerField2 = httpURLConnection2.getHeaderField("Set-Cookie");
+            httpURLConnection2.disconnect();
+            if (TextUtils.isEmpty(headerField)) {
+                this.f = false;
+                return Boolean.FALSE;
             }
-            if (inputStream != null) {
+            URL url2 = new URL(url, headerField);
+            if (!url.getHost().equalsIgnoreCase(url2.getHost())) {
+                str2 = null;
+            } else if (headerField2 != null) {
+                str2 = headerField2;
             }
-            if (byteArrayOutputStream != null) {
-            }
+            httpURLConnection = httpURLConnection2;
+            url = url2;
         }
-        return str;
+        this.f = false;
+        return Boolean.FALSE;
     }
 
     @Override // android.os.AsyncTask
     public final void onCancelled() {
-        this.e.s.b(new iz5(this, (byte) 0));
+        cn.g3(new hk4((Object) this.i, (Object) this, 2, (byte) 4));
     }
 
     @Override // android.os.AsyncTask
     public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        wz5 wz5Var = this.e;
-        pv3 pv3Var = wz5Var.s;
-        byte b = 1;
-        if (str != null) {
-            pv3Var.b(new ef5(this, str, (byte) 19));
-        } else if (this.b) {
-            pv3Var.b(new az5(wz5Var, this.a.e, b));
-        }
-        pv3Var.b(new iz5(this, b));
+        cn.g3(new hk4((Object) this.i, (Object) this, ((Boolean) obj).booleanValue() ? 2 : 1, (byte) 4));
     }
 }

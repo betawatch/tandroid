@@ -1,20 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class yc1 extends b4 {
-    public final /* synthetic */ zc1 n;
+public final class yc1 {
+    public ArrayList a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public ArrayList e;
 
-    public yc1(zc1 zc1Var) {
-        this.n = zc1Var;
-    }
-
-    @Override // b4
-    public final String i() {
-        xc1 xc1Var = (xc1) this.n.a.get();
-        if (xc1Var == null) {
-            return "Completer object has been garbage collected, future will fail soon";
+    public final String a(String str) {
+        String str2;
+        String str3;
+        String str4;
+        String str5 = null;
+        if (str.startsWith(this.b)) {
+            str4 = this.b;
+            str3 = str.substring(str4.length());
+        } else {
+            ArrayList arrayList = this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i >= size) {
+                    str2 = null;
+                    break;
+                }
+                Object obj = arrayList.get(i);
+                i++;
+                str2 = (String) obj;
+                if (str.startsWith(str2)) {
+                    break;
+                }
+            }
+            if (str2 != null) {
+                str3 = str.substring(str2.length());
+                str4 = null;
+                str5 = str2;
+            } else {
+                str3 = str;
+                str4 = null;
+            }
         }
-        return "tag=[" + xc1Var.a + "]";
+        ArrayList arrayList2 = this.e;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            String a = ((x8a) obj2).a(str3, str4, str5, true);
+            if (a != null) {
+                return a;
+            }
+        }
+        ArrayList arrayList3 = this.e;
+        int size3 = arrayList3.size();
+        int i3 = 0;
+        while (i3 < size3) {
+            Object obj3 = arrayList3.get(i3);
+            i3++;
+            String a2 = ((x8a) obj3).a(str3, str4, str5, false);
+            if (a2 != null) {
+                return a2;
+            }
+        }
+        return (str4 == null || str3.length() == 0) ? str : jz6.n(str4, " ", str3);
     }
 }

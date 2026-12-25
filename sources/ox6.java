@@ -1,33 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class ox6 implements oi6 {
-    public final /* synthetic */ pi6 a;
-    public final /* synthetic */ px6 b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ox6 implements ch7 {
+    public ch7[] a;
 
-    public ox6(px6 px6Var, pi6 pi6Var) {
-        this.b = px6Var;
-        this.a = pi6Var;
+    @Override // ch7
+    public final qj9 a(Class cls) {
+        for (ch7 ch7Var : this.a) {
+            if (ch7Var.b(cls)) {
+                return ch7Var.a(cls);
+            }
+        }
+        bid.c("No factory is available for message type: ".concat(cls.getName()));
+        return null;
     }
 
-    @Override // oi6
-    public final void d() {
-        this.b.d.r0();
-    }
-
-    @Override // oi6
-    public final void e() {
-        qx6 qx6Var = this.b.d;
-        qx6Var.p0 = new a66(this.a.getContext(), qx6Var.e, qx6Var.d, qx6Var.o0, qx6Var, qx6Var.n, true, qx6Var.h);
-        qx6Var.p0.show();
-    }
-
-    @Override // oi6
-    public final void a() {
-    }
-
-    @Override // oi6
-    public final void f() {
+    @Override // ch7
+    public final boolean b(Class cls) {
+        for (ch7 ch7Var : this.a) {
+            if (ch7Var.b(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

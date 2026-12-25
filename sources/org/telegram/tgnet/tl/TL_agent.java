@@ -7,11 +7,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class TL_agent {
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class Providers extends TLObject {
         public static Providers TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (Providers) TLObject.TLdeserialize(Providers.class, fromConstructor(i), inputSerializedData, i, z);
@@ -28,7 +28,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_models extends TLObject {
         public static final int constructor = 852822840;
         public int flags;
@@ -42,7 +42,7 @@ public class TL_agent {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.models = Vector.deserialize(inputSerializedData, new w1c((byte) 15), z);
+            this.models = Vector.deserialize(inputSerializedData, new q0c((byte) 15), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -61,7 +61,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_providers extends Providers {
         public static final int constructor = -2027776014;
         public long hash;
@@ -70,7 +70,7 @@ public class TL_agent {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.providers = Vector.deserialize(inputSerializedData, new w1c((byte) 16), z);
+            this.providers = Vector.deserialize(inputSerializedData, new q0c((byte) 16), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -81,7 +81,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class agentModel extends TLObject {
         public static final int constructor = -707511254;
         public String description;
@@ -129,7 +129,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes3.dex */
     public static class agentProvider extends TLObject {
         public static final int constructor = 1194491015;
@@ -178,7 +178,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class providerKey extends TLObject {
         public static final int constructor = 2018344464;
         public int date_connected;
@@ -205,7 +205,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class settings extends TLObject {
         public static final int constructor = 1107246551;
         public String active_provider;
@@ -225,7 +225,7 @@ public class TL_agent {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.effort_supported = TLObject.hasFlag(readInt32, 16);
-            this.keys = Vector.deserialize(inputSerializedData, new w1c((byte) 17), z);
+            this.keys = Vector.deserialize(inputSerializedData, new q0c((byte) 17), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.active_provider = inputSerializedData.readString(z);
             }
@@ -274,7 +274,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class updateAgentSettings extends TLRPC.Update {
         public static final int constructor = -1164453001;
         public settings settings;
@@ -291,7 +291,7 @@ public class TL_agent {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_providersNotModified extends Providers {
         public static final int constructor = 1140283053;
 

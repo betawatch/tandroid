@@ -1,23 +1,36 @@
 // default package
 
-import androidx.car.app.model.DateTimeWithZone;
-import j$.time.LocalDateTime;
-import j$.time.ZoneId;
-import j$.time.ZoneOffset;
-import j$.time.ZonedDateTime;
-import j$.time.format.TextStyle;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_help_dismissSuggestion;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class ke3 {
-    public static DateTimeWithZone a(ZonedDateTime zonedDateTime) {
-        Objects.requireNonNull(zonedDateTime);
-        LocalDateTime p = zonedDateTime.p();
-        ZoneId zone = zonedDateTime.getZone();
-        ZoneOffset offset = zone.getRules().getOffset(p);
-        return DateTimeWithZone.create(TimeUnit.SECONDS.toMillis(p.toEpochSecond(offset)), offset.getTotalSeconds(), zone.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
+public final /* synthetic */ class ke3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ne3 b;
+
+    public /* synthetic */ ke3(ne3 ne3Var, byte b) {
+        this.a = b;
+        this.b = ne3Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        ne3 ne3Var = this.b;
+        switch (b) {
+            case 0:
+                TLMethod_help_dismissSuggestion tLMethod_help_dismissSuggestion = new TLMethod_help_dismissSuggestion();
+                tLMethod_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tLMethod_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                ne3Var.getConnectionsManager().sendRequest(tLMethod_help_dismissSuggestion, new ke3(ne3Var, b2));
+                break;
+            default:
+                ne3Var.getMessagesController().e3(true);
+                break;
+        }
     }
 }

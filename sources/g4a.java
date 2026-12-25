@@ -1,106 +1,18 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.RandomAccess;
+import org.telegram.tgnet.tl.TL_videomessage;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class g4a extends y2 implements RandomAccess {
-    public final Object[] a;
-    public final int b;
-    public int c;
-    public int d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class g4a {
+    public final long a;
+    public long b = 0;
+    public final boolean c;
+    public final TL_videomessage.VideoMessageTrackEventData d;
 
-    public g4a(int i, Object[] objArr) {
-        this.a = objArr;
-        if (i < 0) {
-            vga.n(dg9.m(i, "ring buffer filled size should not be negative but it is "));
-            throw null;
-        }
-        if (i <= objArr.length) {
-            this.b = objArr.length;
-            this.d = i;
-        } else {
-            StringBuilder k = xyb.k(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
-            k.append(objArr.length);
-            throw new IllegalArgumentException(k.toString().toString());
-        }
-    }
-
-    @Override // y2
-    public final int c() {
-        return this.d;
-    }
-
-    public final void g() {
-        if (20 > this.d) {
-            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
-        }
-        int i = this.c;
-        int i2 = this.b;
-        int i3 = (i + 20) % i2;
-        Object[] objArr = this.a;
-        if (i > i3) {
-            Arrays.fill(objArr, i, i2, (Object) null);
-            Arrays.fill(objArr, 0, i3, (Object) null);
-        } else {
-            Arrays.fill(objArr, i, i3, (Object) null);
-        }
-        this.c = i3;
-        this.d -= 20;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        int i2 = this.d;
-        if (i < 0 || i >= i2) {
-            hv3.e(y50.h(i, i2, "index: ", ", size: "));
-            return null;
-        }
-        return this.a[(this.c + i) % this.b];
-    }
-
-    @Override // y2, java.util.List, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return new f4a(this);
-    }
-
-    @Override // y2, java.util.List, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        Object[] objArr2;
-        objArr.getClass();
-        int length = objArr.length;
-        int i = this.d;
-        if (length < i) {
-            objArr = Arrays.copyOf(objArr, i);
-        }
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            objArr2 = this.a;
-            if (i5 >= i2 || i3 >= this.b) {
-                break;
-            }
-            objArr[i5] = objArr2[i3];
-            i5++;
-            i3++;
-        }
-        while (i5 < i2) {
-            objArr[i5] = objArr2[i4];
-            i5++;
-            i4++;
-        }
-        if (i2 < objArr.length) {
-            objArr[i2] = null;
-        }
-        return objArr;
-    }
-
-    @Override // y2, java.util.List, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(new Object[c()]);
+    public g4a(long j, boolean z, TL_videomessage.VideoMessageTrackEventData videoMessageTrackEventData) {
+        this.a = j;
+        this.c = z;
+        this.d = videoMessageTrackEventData;
     }
 }

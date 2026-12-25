@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class vhf {
-    public Long a;
-    public Long b;
-    public Long c;
-    public Long d;
-    public Long e;
-    public Long f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class vhf {
+    public static void a() {
+        for (int i = 0; i < 4; i++) {
+            cq7.w1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
+            cn.g3(new az0(i, (byte) 6));
+        }
+    }
 }

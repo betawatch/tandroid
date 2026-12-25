@@ -1,58 +1,212 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class iue extends bgf {
-    private static final iue zzj;
-    private static volatile qof zzk;
-    private int zzc;
-    private long zze;
-    private ote zzf;
-    private bue zzh;
-    private qte zzi;
-    private String zzd = "";
-    private String zzg = "";
+public final class iue {
+    public static final iue b = new iue(0);
+    public static final iue c = new iue(1);
+    public static final iue d = new iue(2);
+    public static final iue e = new iue(3);
+    public static final iue f = new iue(4);
+    public static final iue g = new iue(5);
+    public static final iue h = new iue(6);
+    public static final iue i = new iue(7);
+    public final /* synthetic */ byte a;
 
-    static {
-        iue iueVar = new iue();
-        zzj = iueVar;
-        bgf.g(iue.class, iueVar);
+    public /* synthetic */ iue(byte b2) {
+        this.a = b2;
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, qof] */
-    @Override // bgf
-    public final Object d(int i) {
-        qof qofVar;
-        switch (bve.a[i - 1]) {
+    public final boolean a(int i2) {
+        Enum r4 = null;
+        switch (this.a) {
+            case 0:
+                if (i2 == 0) {
+                    r4 = kse.b;
+                } else if (i2 == 1) {
+                    r4 = kse.c;
+                } else if (i2 == 2) {
+                    r4 = kse.d;
+                } else if (i2 == 3) {
+                    r4 = kse.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 1:
-                return new iue();
+                if (i2 == 0) {
+                    r4 = mse.b;
+                } else if (i2 == 1) {
+                    r4 = mse.c;
+                } else if (i2 == 2) {
+                    r4 = mse.d;
+                } else if (i2 == 3) {
+                    r4 = mse.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 2:
-                return new pte(zzj);
+                if (i2 == 0) {
+                    r4 = pse.b;
+                } else if (i2 == 1) {
+                    r4 = pse.c;
+                } else if (i2 == 2) {
+                    r4 = pse.d;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 3:
-                return new fpf(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+                if (i2 == 0) {
+                    r4 = qse.b;
+                } else if (i2 == 1) {
+                    r4 = qse.c;
+                } else if (i2 == 2) {
+                    r4 = qse.d;
+                } else if (i2 == 3) {
+                    r4 = qse.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 4:
-                return zzj;
+                if (i2 == 0) {
+                    r4 = rse.b;
+                } else if (i2 == 1) {
+                    r4 = rse.c;
+                } else if (i2 == 2) {
+                    r4 = rse.d;
+                } else if (i2 == 3) {
+                    r4 = rse.e;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             case 5:
-                qof qofVar2 = zzk;
-                if (qofVar2 != null) {
-                    return qofVar2;
+                if (i2 == 0) {
+                    r4 = wse.b;
+                } else if (i2 == 1) {
+                    r4 = wse.c;
+                } else if (i2 == 2) {
+                    r4 = wse.d;
+                } else if (i2 == 3) {
+                    r4 = wse.e;
                 }
-                synchronized (iue.class) {
-                    qof qofVar3 = zzk;
-                    qofVar = qofVar3;
-                    if (qofVar3 == null) {
-                        ?? wffVar = new wff();
-                        zzk = wffVar;
-                        qofVar = wffVar;
-                    }
+                if (r4 != null) {
+                    break;
                 }
-                return qofVar;
+                break;
             case 6:
-                return (byte) 1;
+                switch (i2) {
+                    case 0:
+                        r4 = f3f.b;
+                        break;
+                    case 1:
+                        r4 = f3f.c;
+                        break;
+                    case 2:
+                        r4 = f3f.d;
+                        break;
+                    case 3:
+                        r4 = f3f.e;
+                        break;
+                    case 4:
+                        r4 = f3f.f;
+                        break;
+                    case 5:
+                        r4 = f3f.h;
+                        break;
+                    case 6:
+                        r4 = f3f.n;
+                        break;
+                    case 7:
+                        r4 = f3f.r;
+                        break;
+                    case 8:
+                        r4 = f3f.s;
+                        break;
+                    case 9:
+                        r4 = f3f.w;
+                        break;
+                    case 10:
+                        r4 = f3f.x;
+                        break;
+                    case 11:
+                        r4 = f3f.y;
+                        break;
+                    case 12:
+                        r4 = f3f.H;
+                        break;
+                    case 13:
+                        r4 = f3f.I;
+                        break;
+                    case 14:
+                        r4 = f3f.J;
+                        break;
+                    case 16:
+                        r4 = f3f.K;
+                        break;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
             default:
-                uod.b();
-            case 7:
-                return null;
+                switch (i2) {
+                    case 0:
+                        r4 = w3f.b;
+                        break;
+                    case 1:
+                        r4 = w3f.c;
+                        break;
+                    case 2:
+                        r4 = w3f.d;
+                        break;
+                    case 3:
+                        r4 = w3f.e;
+                        break;
+                    case 4:
+                        r4 = w3f.f;
+                        break;
+                    case 5:
+                        r4 = w3f.h;
+                        break;
+                    case 6:
+                        r4 = w3f.n;
+                        break;
+                    case 7:
+                        r4 = w3f.r;
+                        break;
+                    case 8:
+                        r4 = w3f.s;
+                        break;
+                    case 9:
+                        r4 = w3f.w;
+                        break;
+                    case 10:
+                        r4 = w3f.x;
+                        break;
+                    case 11:
+                        r4 = w3f.y;
+                        break;
+                    case 12:
+                        r4 = w3f.H;
+                        break;
+                    case 13:
+                        r4 = w3f.I;
+                        break;
+                }
+                if (r4 != null) {
+                    break;
+                }
+                break;
         }
+        return true;
     }
 }

@@ -1,27 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum sfc extends rhc {
+public enum sfc extends hgc {
     public sfc() {
-        super("ScriptDataEscapedLessthanSign", 24);
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.o()) {
-            bfcVar.e();
-            bfcVar.h.append(on1Var.i());
-            bfcVar.h("<" + on1Var.i());
-            bfcVar.a(rhc.U);
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        idc idcVar = rdcVar.m;
+        char d = mn1Var.d();
+        if (d == 0) {
+            rdcVar.m(this);
+            idcVar.f.append((char) 65533);
             return;
         }
-        if (on1Var.m('/')) {
-            bfcVar.e();
-            bfcVar.a(rhc.S);
+        if (d == '\'') {
+            rdcVar.c = hgc.z0;
+            return;
+        }
+        cec cecVar = hgc.a;
+        if (d == '>') {
+            rdcVar.m(this);
+            rdcVar.j();
+            rdcVar.c = cecVar;
         } else {
-            bfcVar.f('<');
-            bfcVar.c = rhc.O;
+            if (d != 65535) {
+                idcVar.f.append(d);
+                return;
+            }
+            rdcVar.l(this);
+            rdcVar.j();
+            rdcVar.c = cecVar;
         }
     }
 }

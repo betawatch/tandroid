@@ -1,97 +1,168 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yjc implements xg2 {
-    public final /* synthetic */ TLRPC.TL_forumTopic a;
-    public final /* synthetic */ qkc b;
+public final class yjc extends FrameLayout implements c76 {
+    public final yg0 a;
+    public final Paint b;
+    public boolean c;
+    public StaticLayout d;
+    public StaticLayout e;
+    public StaticLayout f;
+    public String h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public Drawable w;
+    public Drawable x;
+    public final /* synthetic */ zjc y;
 
-    public yjc(qkc qkcVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = qkcVar;
-        this.a = tL_forumTopic;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yjc(zjc zjcVar, Context context) {
+        super(context);
+        this.y = zjcVar;
+        this.b = new Paint(1);
+        setWillNotDraw(false);
+        yg0 yg0Var = new yg0(context);
+        this.a = yg0Var;
+        addView(yg0Var, eff.d(20, 20.0f, 51, 12.0f, 10.0f, 0.0f, 0.0f));
     }
 
-    @Override // xg2
-    public final void dismiss() {
-        this.b.finishPreviewFragment();
+    @Override // c76
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
     }
 
-    @Override // xg2
-    public final void q() {
-        int i;
-        int i2;
-        qkc qkcVar = this.b;
-        qkcVar.finishPreviewFragment();
-        pq7 messagesController = qkcVar.getMessagesController();
-        long j = qkcVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        boolean s2 = messagesController.s2(-j, tL_forumTopic.id, null);
-        qkcVar.getNotificationsController().G(-j, tL_forumTopic.id, !s2);
-        if (d61.a(qkcVar)) {
-            if (s2) {
-                i = 4;
-                i2 = 0;
-            } else {
-                i = 3;
-                i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            }
-            d61.z(qkcVar, i, i2, qkcVar.getResourceProvider()).j();
+    @Override // c76
+    public final void e(Canvas canvas, float f) {
+        int u0 = d7c.u0(d7c.X5, this.y.e);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = cn.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), paint);
+        draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Drawable drawable;
+        Drawable drawable2;
+        zjc zjcVar = this.y;
+        TextPaint textPaint = zjcVar.t0;
+        z6c z6cVar = zjcVar.e;
+        float translationY = getTranslationY();
+        Paint paint = this.b;
+        if (translationY != 0.0f) {
+            paint.setColor(d7c.u0(d7c.X5, z6cVar));
+            canvas2 = canvas;
+            canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+            paint = paint;
+        } else {
+            canvas2 = canvas;
         }
-    }
-
-    @Override // xg2
-    public final void r() {
-        this.b.finishPreviewFragment();
-        cn.h3(new y9c(this, this.a, (byte) 8), 500L);
-    }
-
-    @Override // xg2
-    public final void w() {
-        int i;
-        qkc qkcVar = this.b;
-        i = ((e) qkcVar).currentAccount;
-        SharedPreferences sharedPreferences = pq7.v1(i).c4;
-        StringBuilder sb = new StringBuilder("sound_enabled_");
-        long j = qkcVar.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        sb.append(h58.p(-j, tL_forumTopic.id, false));
-        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
-        boolean z2 = !z;
-        sharedPreferences.edit().putBoolean("sound_enabled_" + h58.p(-j, tL_forumTopic.id, false), z2).apply();
-        qkcVar.finishPreviewFragment();
-        if (d61.a(qkcVar)) {
-            d61.S(z ? 1 : 0, qkcVar.getResourceProvider(), qkcVar).j();
+        if (this.s) {
+            paint.setColor(d7c.q1(0.06f, d7c.u0(d7c.A6, z6cVar)));
+            RectF rectF = cn.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2.drawRoundRect(rectF, cn.M(16.0f), cn.M(16.0f), paint);
         }
-    }
-
-    @Override // xg2
-    public final void x(int i) {
-        qkc qkcVar = this.b;
-        long j = qkcVar.a;
-        qkcVar.finishPreviewFragment();
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        if (i != 0) {
-            qkcVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
-            if (d61.a(qkcVar)) {
-                d61.z(qkcVar, 5, i, qkcVar.getResourceProvider()).j();
-                return;
-            }
+        int M = cn.M(12.0f);
+        int width = getWidth() - cn.M(12.0f);
+        if (this.d != null) {
+            canvas2.save();
+            canvas2.translate(cn.M(26.0f) + M, ((cn.M(20.0f) - this.d.getHeight()) / 2.0f) + cn.M(10.0f));
+            this.d.draw(canvas2);
+            canvas2.restore();
+        }
+        float f4 = width;
+        if (this.f != null) {
+            float width2 = f4 - r6.getWidth();
+            canvas2.save();
+            canvas2.translate(width2, ((cn.M(20.0f) - this.f.getHeight()) / 2.0f) + cn.M(10.0f));
+            this.f.draw(canvas2);
+            canvas2.restore();
+            f = width2 - cn.M(6.0f);
+        } else {
+            f = f4;
+        }
+        int u0 = d7c.u0(d7c.s6, z6cVar);
+        if (!this.r || (drawable2 = this.x) == null) {
+            f2 = 12.0f;
+            f3 = 2.0f;
+        } else {
+            drawable2.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M2 = cn.M(13.0f);
+            int i = (int) f;
+            f2 = 12.0f;
+            f3 = 2.0f;
+            this.x.setBounds(i - M2, cn.M(14.0f), i, cn.M(14.0f) + M2);
+            this.x.draw(canvas2);
+            f -= cn.M(6.0f) + M2;
+        }
+        if (this.n && (drawable = this.w) != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            int M3 = cn.M(f2);
+            int i2 = (int) f;
+            this.w.setBounds(i2 - M3, cn.M(14.0f), i2, cn.M(14.0f) + M3);
+            this.w.draw(canvas2);
+        }
+        if (this.e != null) {
+            canvas2.save();
+            canvas2.translate(M, cn.M(34.0f));
+            this.e.draw(canvas2);
+            canvas2.restore();
+        }
+        if (this.h != null) {
+            float max = Math.max(cn.M(23.0f), textPaint.measureText(this.h) + cn.M(14.0f));
+            paint.setColor(d7c.u0(this.n ? d7c.P8 : d7c.O8, z6cVar));
+            RectF rectF2 = cn.P;
+            rectF2.set(f4 - max, cn.M(34.0f), f4, cn.M(57.0f));
+            canvas2.drawRoundRect(rectF2, cn.M(11.5f), cn.M(11.5f), paint);
+            textPaint.setColor(d7c.u0(d7c.Q8, z6cVar));
+            canvas2.drawText(this.h, rectF2.centerX() - (textPaint.measureText(this.h) / f3), rectF2.centerY() - ((textPaint.ascent() + textPaint.descent()) / f3), textPaint);
+        }
+        if (!this.c || this.s) {
             return;
         }
-        if (qkcVar.getMessagesController().s2(-j, tL_forumTopic.id, null)) {
-            qkcVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
-        }
-        if (d61.a(qkcVar)) {
-            d61.z(qkcVar, 4, i, qkcVar.getResourceProvider()).j();
-        }
+        paint.setColor(d7c.u0(d7c.X6, z6cVar));
+        canvas2.drawRect(M, getHeight() - 1, f4, getHeight(), paint);
     }
 
-    @Override // xg2
-    public final void a() {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.e;
+        int height = (staticLayout == null || staticLayout.getText().length() <= 0) ? 0 : this.e.getHeight();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(cn.M(48.0f), cn.M(height > cn.M(24.0f) ? 6.0f : 10.0f) + cn.M(34.0f) + height), TLObject.FLAG_30));
+    }
+
+    @Override // c76
+    public final /* synthetic */ void setScrimHidden(boolean z) {
+        pl4.b(this, z);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if ((getTranslationY() != 0.0f) != (f != 0.0f)) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

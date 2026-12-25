@@ -1,48 +1,19 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class eme implements ServiceConnection {
-    public final int a;
-    public final /* synthetic */ dj0 b;
+public final class eme implements k68 {
+    public static final eme a = new eme();
 
-    public eme(dj0 dj0Var, int i) {
-        this.b = dj0Var;
-        this.a = i;
+    static {
+        bxb.w(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, u9e.k(u9e.i(tbe.class, new lae(1)), 2)), 3)));
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        dj0 dj0Var = this.b;
-        if (iBinder == null) {
-            dj0Var.z();
-            return;
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        synchronized (dj0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            dj0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof dyd)) ? new dyd(iBinder) : (dyd) queryLocalInterface;
-        }
-        dj0 dj0Var2 = this.b;
-        int i = this.a;
-        uye uyeVar = new uye(dj0Var2, 0, null);
-        i4e i4eVar = dj0Var2.k;
-        i4eVar.sendMessage(i4eVar.obtainMessage(7, i, -1, uyeVar));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        dj0 dj0Var = this.b;
-        synchronized (dj0Var.m) {
-            dj0Var.n = null;
-        }
-        dj0 dj0Var2 = this.b;
-        int i = this.a;
-        i4e i4eVar = dj0Var2.k;
-        i4eVar.sendMessage(i4eVar.obtainMessage(6, i, 1));
+        throw null;
     }
 }

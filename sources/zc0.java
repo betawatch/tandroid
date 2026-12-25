@@ -1,27 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zc0 extends lz7 {
-    public final kz7 a;
-    public final jz7 b;
+public final class zc0 extends xy7 {
+    public final wy7 a;
+    public final vy7 b;
 
-    public zc0(kz7 kz7Var, jz7 jz7Var) {
-        this.a = kz7Var;
-        this.b = jz7Var;
+    public zc0(wy7 wy7Var, vy7 vy7Var) {
+        this.a = wy7Var;
+        this.b = vy7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof lz7) {
-            lz7 lz7Var = (lz7) obj;
-            kz7 kz7Var = this.a;
-            if (kz7Var != null ? kz7Var.equals(((zc0) lz7Var).a) : ((zc0) lz7Var).a == null) {
-                jz7 jz7Var = this.b;
-                zc0 zc0Var = (zc0) lz7Var;
-                if (jz7Var != null ? jz7Var.equals(zc0Var.b) : zc0Var.b == null) {
+        if (obj instanceof xy7) {
+            xy7 xy7Var = (xy7) obj;
+            wy7 wy7Var = this.a;
+            if (wy7Var != null ? wy7Var.equals(((zc0) xy7Var).a) : ((zc0) xy7Var).a == null) {
+                vy7 vy7Var = this.b;
+                zc0 zc0Var = (zc0) xy7Var;
+                if (vy7Var != null ? vy7Var.equals(zc0Var.b) : zc0Var.b == null) {
                     return true;
                 }
             }
@@ -30,10 +30,10 @@ public final class zc0 extends lz7 {
     }
 
     public final int hashCode() {
-        kz7 kz7Var = this.a;
-        int hashCode = ((kz7Var == null ? 0 : kz7Var.hashCode()) ^ 1000003) * 1000003;
-        jz7 jz7Var = this.b;
-        return hashCode ^ (jz7Var != null ? jz7Var.hashCode() : 0);
+        wy7 wy7Var = this.a;
+        int hashCode = ((wy7Var == null ? 0 : wy7Var.hashCode()) ^ 1000003) * 1000003;
+        vy7 vy7Var = this.b;
+        return hashCode ^ (vy7Var != null ? vy7Var.hashCode() : 0);
     }
 
     public final String toString() {

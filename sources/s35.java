@@ -1,31 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class s35 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final pl2 e;
+import java.lang.ref.WeakReference;
 
-    public s35(String str, String str2, String str3, String str4, pl2 pl2Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = pl2Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class s35 implements u35 {
+    public final /* synthetic */ WeakReference a;
+    public final /* synthetic */ t35 b;
+
+    public s35(WeakReference weakReference, t35 t35Var) {
+        this.a = weakReference;
+        this.b = t35Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof s35)) {
-            return false;
+    @Override // u35
+    public final void a(r35 r35Var, int[] iArr) {
+        Object obj = this.a.get();
+        if (obj == null) {
+            v35.a().c(this);
+        } else {
+            this.b.a(obj, r35Var, iArr);
         }
-        s35 s35Var = (s35) obj;
-        return this.a.equals(s35Var.a) && this.b.equals(s35Var.b) && this.c.equals(s35Var.c) && this.d.equals(s35Var.d) && this.e == s35Var.e;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

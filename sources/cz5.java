@@ -1,104 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.ArrayList;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cz5 extends js {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ wz5 f;
+public final class cz5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ sz5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cz5(wz5 wz5Var) {
-        super(10485760);
-        this.e = (byte) 2;
-        this.f = wz5Var;
+    public cz5(sz5 sz5Var, int i) {
+        this.b = sz5Var;
+        this.a = i;
     }
 
-    @Override // js
-    public final void i(Object obj, Object obj2, String str) {
-        byte b = this.e;
-        wz5 wz5Var = this.f;
-        switch (b) {
-            case 0:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                String str2 = wz5Var.F;
-                if (str2 == null || !str2.equals(str)) {
-                    Integer num = (Integer) wz5Var.a.get(str);
-                    if (num == null || num.intValue() == 0) {
-                        Bitmap bitmap = bitmapDrawable.getBitmap();
-                        if (!bitmap.isRecycled()) {
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(bitmap);
-                            cn.B2(arrayList);
-                            break;
-                        }
-                    }
+    public final void a(fm4 fm4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = fm4Var.S;
+        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
+            fm4Var.S = elapsedRealtime;
+            final int i = this.a;
+            cn.g3(new Runnable() { // from class: az5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    v28.f(i).k(v28.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
                 }
-                break;
-            case 1:
-                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj;
-                String str3 = wz5Var.F;
-                if (str3 == null || !str3.equals(str)) {
-                    Integer num2 = (Integer) wz5Var.a.get(str);
-                    if (num2 == null || num2.intValue() == 0) {
-                        Bitmap bitmap2 = bitmapDrawable2.getBitmap();
-                        if (!bitmap2.isRecycled()) {
-                            ArrayList arrayList2 = new ArrayList();
-                            arrayList2.add(bitmap2);
-                            cn.B2(arrayList2);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
-                Integer num3 = (Integer) wz5Var.a.get(str);
-                boolean z = bitmapDrawable3 instanceof ho;
-                if (z) {
-                    wz5Var.f.remove((ho) bitmapDrawable3);
-                }
-                if (num3 == null || num3.intValue() == 0) {
-                    if (z) {
-                        ((ho) bitmapDrawable3).u();
-                    }
-                    if (bitmapDrawable3 instanceof vj9) {
-                        ((vj9) bitmapDrawable3).y(false);
-                        break;
-                    }
-                }
-                break;
+            });
         }
-    }
-
-    @Override // js
-    public final Object p(String str, Object obj) {
-        switch (this.e) {
-            case 2:
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
-                if (bitmapDrawable instanceof ho) {
-                    this.f.f.add((ho) bitmapDrawable);
-                }
-                return (BitmapDrawable) super.p(str, bitmapDrawable);
-            default:
-                return super.p(str, obj);
-        }
-    }
-
-    @Override // js
-    public final int v(Object obj) {
-        switch (this.e) {
-        }
-        return wz5.a0((BitmapDrawable) obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cz5(wz5 wz5Var, int i, byte b) {
-        super(i);
-        this.e = b;
-        this.f = wz5Var;
     }
 }

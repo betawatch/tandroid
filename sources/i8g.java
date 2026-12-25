@@ -1,31 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class i8g extends k8g {
-    @Override // k8g
-    public final void a(long j, Object obj) {
-        x5g x5gVar = (x5g) ((p7g) s9g.g(obj, j));
-        if (x5gVar.a) {
-            x5gVar.a = false;
+public final class i8g extends duc {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i8g(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // duc
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    }
+
+    @Override // duc
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    }
+
+    @Override // duc
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!j8g.g) {
+                    j8g.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    j8g.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!j8g.g) {
+                    j8g.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    j8g.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
         }
     }
 
-    @Override // k8g
-    public final void b(long j, Object obj, Object obj2) {
-        p7g p7gVar = (p7g) s9g.g(obj, j);
-        p7g p7gVar2 = (p7g) s9g.g(obj2, j);
-        int size = p7gVar.size();
-        int size2 = p7gVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((x5g) p7gVar).a) {
-                p7gVar = p7gVar.zzg(size2 + size);
-            }
-            p7gVar.addAll(p7gVar2);
+    @Override // duc
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!j8g.g) {
+                    j8g.d(obj, j, b);
+                    break;
+                } else {
+                    j8g.c(obj, j, b);
+                    break;
+                }
+            default:
+                if (!j8g.g) {
+                    j8g.d(obj, j, b);
+                    break;
+                } else {
+                    j8g.c(obj, j, b);
+                    break;
+                }
         }
-        if (size > 0) {
-            p7gVar2 = p7gVar;
+    }
+
+    @Override // duc
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
         }
-        s9g.i(obj, j, p7gVar2);
+    }
+
+    @Override // duc
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
+    }
+
+    @Override // duc
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (!j8g.g) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!j8g.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return j8g.k(obj, j);
     }
 }

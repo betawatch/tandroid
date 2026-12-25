@@ -1,43 +1,32 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uo3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vo3 b;
-    public final /* synthetic */ View c;
-
-    public /* synthetic */ uo3(vo3 vo3Var, View view, byte b) {
-        this.a = b;
-        this.b = vo3Var;
-        this.c = view;
+public final class uo3 extends ro0 {
+    @Override // ro0
+    public final int I1() {
+        return cn.M(48.0f);
     }
 
-    public final void a(boolean z) {
-        byte b = this.a;
-        View view = this.c;
-        vo3 vo3Var = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof dn3) {
-                    vo3Var.S0.I0.i((dn3) view, false);
-                    if (z) {
-                        cn.h3(new wd((byte) 28), 500L);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (view instanceof dn3) {
-                    vo3Var.S0.I0.i((dn3) view, false);
-                    if (z) {
-                        cn.h3(new wd((byte) 28), 500L);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // un9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // ro0, un9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
     }
 }

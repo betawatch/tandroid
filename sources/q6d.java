@@ -1,24 +1,33 @@
 // default package
 
-import android.opengl.EGLContext;
-import org.webrtc.EglBase14;
+import android.app.Activity;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class q6d implements EglBase14.Context {
-    public final EGLContext a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q6d implements we {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ Intent c;
 
-    public q6d(EGLContext eGLContext) {
-        this.a = eGLContext;
+    public /* synthetic */ q6d(Activity activity, Intent intent, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = intent;
     }
 
-    @Override // org.webrtc.EglBase.Context
-    public final long getNativeEglContext() {
-        return this.a.getNativeHandle();
-    }
-
-    @Override // org.webrtc.EglBase14.Context
-    public final EGLContext getRawContext() {
-        return this.a;
+    @Override // we
+    public final void y(ef efVar, int i) {
+        byte b = this.a;
+        Intent intent = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                activity.startActivity(intent);
+                break;
+            default:
+                activity.startActivity(intent);
+                break;
+        }
     }
 }

@@ -1,51 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ezd extends mzd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ mzd w;
+public final /* synthetic */ class ezd implements k68 {
+    public static final /* synthetic */ ezd b = new ezd(0);
+    public static final /* synthetic */ ezd c = new ezd(1);
+    public static final /* synthetic */ ezd d = new ezd(2);
+    public static final /* synthetic */ ezd e = new ezd(3);
+    public static final /* synthetic */ ezd f = new ezd(4);
+    public static final /* synthetic */ ezd g = new ezd(5);
+    public static final /* synthetic */ ezd h = new ezd(6);
+    public static final /* synthetic */ ezd i = new ezd(7);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ezd(mzd mzdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = mzdVar;
-        this.r = i;
-        this.s = i2;
+    public /* synthetic */ ezd(byte b2) {
+        this.a = b2;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        dzf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // esd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // esd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // esd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // mzd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final mzd subList(int i, int i2) {
-        dzf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // la4
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Map.Entry entry = (Map.Entry) obj;
+                l68 l68Var = (l68) obj2;
+                l68Var.a(kzd.f, entry.getKey());
+                l68Var.a(kzd.g, entry.getValue());
+                return;
+            case 1:
+                throw new qa4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 2:
+                Map.Entry entry2 = (Map.Entry) obj;
+                l68 l68Var2 = (l68) obj2;
+                l68Var2.a(a0e.f, entry2.getKey());
+                l68Var2.a(a0e.g, entry2.getValue());
+                return;
+            case 3:
+                throw new qa4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 4:
+                Map.Entry entry3 = (Map.Entry) obj;
+                l68 l68Var3 = (l68) obj2;
+                l68Var3.a(y9e.f, entry3.getKey());
+                l68Var3.a(y9e.g, entry3.getValue());
+                return;
+            case 5:
+                throw new qa4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+            case 6:
+                Map.Entry entry4 = (Map.Entry) obj;
+                l68 l68Var4 = (l68) obj2;
+                l68Var4.a(cce.f, entry4.getKey());
+                l68Var4.a(cce.g, entry4.getValue());
+                return;
+            default:
+                throw new qa4("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+        }
     }
 }

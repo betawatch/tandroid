@@ -1,119 +1,57 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class zp9 implements kp9 {
-    public RecyclerView a;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public final yp9 k;
-    public int b = -1;
-    public final int j = cn.M(80.0f);
-    public final kk7 l = new kk7(this, (byte) 15);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class zp9 extends x06 {
+    public static final zp9 e = new zp9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public zp9(yp9 yp9Var) {
-        this.k = yp9Var;
+    public zp9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // kp9
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        View H = recyclerView.H(motionEvent.getX(), motionEvent.getY());
-        int U = H != null ? RecyclerView.U(H) : -1;
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        yp9 yp9Var = this.k;
-        kk7 kk7Var = this.l;
-        if (action == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            cn.r(kk7Var);
-            yp9Var.g(false);
-            return;
-        }
-        if (action == 2) {
-            if (this.j > -1) {
-                if (y >= 0.0f && y <= this.d) {
-                    this.h = false;
-                    if (!this.g) {
-                        this.g = true;
-                        cn.r(kk7Var);
-                        cn.g3(kk7Var);
-                    }
-                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
-                } else if (y >= this.e && y <= this.f) {
-                    this.g = false;
-                    if (!this.h) {
-                        this.h = true;
-                        cn.r(kk7Var);
-                        cn.g3(kk7Var);
-                    }
-                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
-                } else if (this.g || this.h) {
-                    cn.r(kk7Var);
-                    this.g = false;
-                    this.h = false;
-                }
-            }
-            if (U == -1 || this.b == U) {
-                return;
-            }
-            this.b = U;
-            yp9Var.O(H, !yp9Var.T(U));
-        }
+    @Override // x06, s06
+    public final int g(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
     }
 
-    @Override // kp9
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
-        if (z) {
-            this.a = recyclerView;
-            int i = this.j;
-            if (i > -1) {
-                this.d = i;
-                this.e = recyclerView.getMeasuredHeight() - i;
-                this.f = recyclerView.getMeasuredHeight();
-            }
-        }
-        if (z && motionEvent.getAction() == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            cn.r(this.l);
-            this.k.g(false);
-        }
-        return z;
+    @Override // java.util.List
+    public final Object get(int i) {
+        tjf.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public final void d(int i, View view, boolean z) {
-        if (this.c) {
-            return;
-        }
-        this.b = -1;
-        cn.r(this.l);
-        this.g = false;
-        this.h = false;
-        yp9 yp9Var = this.k;
-        if (!yp9Var.p(i)) {
-            this.c = false;
-            return;
-        }
-        yp9Var.g(true);
-        yp9Var.O(view, z);
-        this.c = true;
-        this.b = i;
+    @Override // s06
+    public final Object[] h() {
+        return this.c;
     }
 
-    @Override // kp9
-    public final void c(boolean z) {
+    @Override // s06
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // s06
+    public final int l() {
+        return 0;
+    }
+
+    @Override // s06
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

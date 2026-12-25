@@ -1,43 +1,352 @@
 // default package
 
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
-import org.telegram.ui.p;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class oj8 implements wj8 {
-    public final /* synthetic */ p a;
+public final class oj8 extends tn9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ vj8 e;
 
-    public oj8(p pVar) {
-        this.a = pVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public oj8(vj8 vj8Var, Context context, int i) {
+        this.e = vj8Var;
+        this.c = context;
+        this.d = i;
     }
 
-    @Override // wj8
-    public final void a(TL_account.Password password) {
-        this.a.e0 = password;
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        int i = vo9Var.f;
+        return i == 3 || i == 6 || i == 8 || i == 12;
     }
 
-    @Override // wj8
-    public final void b() {
-        this.a.j0 = null;
+    @Override // zn9
+    public final int b() {
+        return this.e.o0;
     }
 
-    @Override // wj8
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        p pVar = this.a;
-        wj8 wj8Var = pVar.X;
-        if (wj8Var != null) {
-            wj8Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
+    @Override // zn9
+    public final int d(int i) {
+        vj8 vj8Var = this.e;
+        if (i == vj8Var.V || i == vj8Var.k0 || i == vj8Var.a0 || i == vj8Var.d0) {
+            return 2;
         }
-        if (pVar.W0) {
-            pVar.removeSelfFromStack();
+        if (i == vj8Var.U) {
+            return 1;
         }
-        return pVar.X != null;
+        if (i == vj8Var.W) {
+            return 3;
+        }
+        if (i == vj8Var.b0) {
+            return 5;
+        }
+        if (i == vj8Var.c0) {
+            return 6;
+        }
+        if (i == vj8Var.l0) {
+            return 10;
+        }
+        if (i == vj8Var.m0) {
+            return 11;
+        }
+        if (i == vj8Var.e0) {
+            return 7;
+        }
+        if (i >= vj8Var.f0 && i < vj8Var.g0) {
+            return vj8Var.O == null ? 8 : 12;
+        }
+        if (i < vj8Var.h0 || i >= vj8Var.i0) {
+            return (i == vj8Var.o0 - 1 || i == vj8Var.n0) ? 4 : 2;
+        }
+        return 9;
     }
 
-    @Override // wj8
-    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        String M0;
+        TLRPC.TL_peerColorCollectible tL_peerColorCollectible;
+        int i2;
+        TLRPC.TL_peerColorCollectible tL_peerColorCollectible2;
+        View view = vo9Var.a;
+        vj8 vj8Var = this.e;
+        HashMap hashMap = vj8Var.Q;
+        ArrayList arrayList = vj8Var.p0;
+        ck8 ck8Var = vj8Var.t0;
+        ArrayList arrayList2 = vj8Var.P;
+        int d = d(i);
+        boolean z = this.d;
+        int i3 = 1;
+        r11 = true;
+        boolean z2 = true;
+        byte b = 0;
+        switch (d) {
+            case 1:
+                f8c.h(d7c.X5, ck8Var.getResourceProvider(), view);
+                ((yj8) view).updateColors();
+                break;
+            case 2:
+                m4c m4cVar = (m4c) view;
+                m4cVar.setFixedSize(0);
+                if (i != vj8Var.V) {
+                    if (i != vj8Var.d0) {
+                        if (i == vj8Var.k0) {
+                            m4cVar.setText(uo6.M0(2131743189, null));
+                            break;
+                        }
+                    } else {
+                        m4cVar.setText("");
+                        m4cVar.setFixedSize(12);
+                        break;
+                    }
+                } else {
+                    if (z) {
+                        M0 = uo6.M0(ck8Var.a ? 2131752367 : 2131743201, null);
+                    } else {
+                        M0 = uo6.M0(ck8Var.a ? 2131752251 : 2131743183, null);
+                    }
+                    m4cVar.setText(cn.H2(cn.R2(M0, -1, 0, new mj8(this, z ? 1 : 0), null), true));
+                    break;
+                }
+                break;
+            case 3:
+                ((uj8) view).updateColors();
+                break;
+            case 6:
+                w3c w3cVar = (w3c) view;
+                w3cVar.updateColors();
+                f8c.h(d7c.X5, ck8Var.getResourceProvider(), w3cVar);
+                w3cVar.updateColors();
+                if (i == vj8Var.c0) {
+                    w3cVar.k(uo6.M0(ck8Var.a ? 2131752253 : 2131743186, null), false);
+                    break;
+                }
+                break;
+            case 7:
+                tr5 tr5Var = (tr5) view;
+                if (i == vj8Var.e0) {
+                    tr5Var.c(uo6.M0(2131743190, null), false);
+                }
+                f8c.h(d7c.X5, ck8Var.getResourceProvider(), tr5Var);
+                break;
+            case 8:
+                ij8 ij8Var = (ij8) view;
+                int i4 = i - vj8Var.f0;
+                if (i4 >= 0 && i4 < arrayList.size()) {
+                    TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) arrayList.get(i4);
+                    ij8Var.a(i4, tL_starGiftUnique);
+                    TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = vj8Var.r;
+                    ij8Var.b((tL_emojiStatusCollectible != null && tL_emojiStatusCollectible.collectible_id == tL_starGiftUnique.id) || ((tL_peerColorCollectible = vj8Var.s) != null && tL_peerColorCollectible.collectible_id == tL_starGiftUnique.id), false);
+                    ij8Var.d.invalidate();
+                    break;
+                }
+                break;
+            case 10:
+                vj8Var.J = view;
+                bk8 bk8Var = vj8Var.I;
+                arrayList2.clear();
+                hashMap.clear();
+                i2 = ((e) ck8Var).currentAccount;
+                ArrayList arrayList3 = zfb.v(i2, false).I;
+                arrayList2.add(uo6.M0(2131749812, null));
+                int i5 = 0;
+                int i6 = 0;
+                while (i5 < arrayList3.size()) {
+                    TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList3.get(i5);
+                    if ((!z || (z == i3 && starGift.peer_color_available)) && starGift.availability_resale > 0) {
+                        if (vj8Var.O == starGift) {
+                            i6 = arrayList2.size();
+                        }
+                        hashMap.put(Integer.valueOf(arrayList2.size()), starGift);
+                        TextPaint textPaint = new TextPaint(i3);
+                        textPaint.setTextSize(cn.M(14.0f));
+                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x ");
+                        co coVar = new co(starGift.getDocument(), textPaint.getFontMetricsInt());
+                        coVar.size = cn.M(14.0f);
+                        spannableStringBuilder.setSpan(coVar, 0, 1, 33);
+                        spannableStringBuilder.append(starGift.title);
+                        arrayList2.add(spannableStringBuilder);
+                    }
+                    i5++;
+                    i3 = 1;
+                }
+                nj8 nj8Var = new nj8(this, b);
+                ArrayList arrayList4 = bk8Var.f;
+                boolean z3 = bk8Var.O == 0;
+                bk8Var.O = 0;
+                bk8Var.h = nj8Var;
+                arrayList4.clear();
+                arrayList4.addAll(arrayList2);
+                bk8Var.c.f();
+                bk8Var.a(i6, z3);
+                vj8Var.l(bk8Var);
+                view.post(new kj8(vj8Var, (byte) 2));
+                break;
+            case 11:
+                ((tj8) view).updateColors();
+                break;
+            case 12:
+                u85 u85Var = (u85) view;
+                int i7 = i - vj8Var.f0;
+                if (vj8Var.N != null && i7 >= 0 && i7 < arrayList.size()) {
+                    TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList.get(i7);
+                    u85Var.h(tL_starGiftUnique2, false, false, false, true, false);
+                    TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible2 = vj8Var.r;
+                    if ((tL_emojiStatusCollectible2 == null || tL_emojiStatusCollectible2.collectible_id != tL_starGiftUnique2.id) && ((tL_peerColorCollectible2 = vj8Var.s) == null || tL_peerColorCollectible2.collectible_id != tL_starGiftUnique2.id)) {
+                        z2 = false;
+                    }
+                    u85Var.f(z2, false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        int i2;
+        z6c z6cVar;
+        View view;
+        z6c z6cVar2;
+        z6c z6cVar3;
+        z6c z6cVar4;
+        int i3;
+        z6c z6cVar5;
+        vj8 vj8Var = this.e;
+        ck8 ck8Var = vj8Var.t0;
+        byte b = 1;
+        switch (i) {
+            case 1:
+                Context context = vj8Var.getContext();
+                i2 = ((e) ck8Var).currentAccount;
+                z6cVar = ((e) ck8Var).resourceProvider;
+                yj8 yj8Var = new yj8(this.d ? 1 : 0, i2, z6cVar, context);
+                vj8Var.f = yj8Var;
+                f8c.h(d7c.X5, ck8Var.getResourceProvider(), yj8Var);
+                yj8Var.a(vj8Var.h, false);
+                yj8Var.setOnColorClick(new nj8(this, b));
+                view = yj8Var;
+                break;
+            case 2:
+            default:
+                view = new m4c(vj8Var.getContext(), ck8Var.getResourceProvider());
+                break;
+            case 3:
+                uj8 uj8Var = new uj8(vj8Var, vj8Var.getContext());
+                vj8Var.H = uj8Var;
+                uj8Var.b(false);
+                view = uj8Var;
+                break;
+            case 4:
+                View la2Var = new la2(vj8Var.getContext(), (byte) 18);
+                la2Var.setTag(-33024);
+                view = la2Var;
+                break;
+            case 5:
+                View view2 = new View(vj8Var.getContext());
+                view2.setTag(-33024);
+                view = view2;
+                break;
+            case 6:
+                View w3cVar = new w3c(vj8Var.getContext(), ck8Var.getResourceProvider());
+                f8c.h(d7c.X5, ck8Var.getResourceProvider(), w3cVar);
+                view = w3cVar;
+                break;
+            case 7:
+                Context context2 = vj8Var.getContext();
+                z6cVar2 = ((e) ck8Var).resourceProvider;
+                View tr5Var = new tr5(context2, z6cVar2);
+                f8c.h(d7c.X5, ck8Var.getResourceProvider(), tr5Var);
+                view = tr5Var;
+                break;
+            case 8:
+                Context context3 = vj8Var.getContext();
+                z6cVar3 = ((e) ck8Var).resourceProvider;
+                View ij8Var = new ij8(z6cVar3, context3, false);
+                ij8Var.setTag(-33024);
+                view = ij8Var;
+                break;
+            case 9:
+                Context context4 = this.c;
+                z6cVar4 = ((e) ck8Var).resourceProvider;
+                nt4 nt4Var = new nt4(context4, z6cVar4);
+                nt4Var.setIsSingleCell(true);
+                nt4Var.setViewType(35);
+                nt4Var.setTag(-33024);
+                view = nt4Var;
+                break;
+            case 10:
+                View la2Var2 = new la2(vj8Var.getContext(), (byte) 19);
+                la2Var2.setTag(-33024);
+                view = la2Var2;
+                break;
+            case 11:
+                view = new tj8(vj8Var, vj8Var.getContext());
+                break;
+            case 12:
+                Context context5 = vj8Var.getContext();
+                i3 = ((e) ck8Var).currentAccount;
+                z6cVar5 = ((e) ck8Var).resourceProvider;
+                View u85Var = new u85(i3, z6cVar5, context5);
+                u85Var.setTag(-33024);
+                view = u85Var;
+                break;
+        }
+        return new en9(view);
+    }
+
+    @Override // zn9
+    public final void y(vo9 vo9Var) {
+        TLRPC.TL_peerColorCollectible tL_peerColorCollectible;
+        TLRPC.TL_peerColorCollectible tL_peerColorCollectible2;
+        vj8 vj8Var = this.e;
+        ArrayList arrayList = vj8Var.p0;
+        int i = vo9Var.f;
+        View view = vo9Var.a;
+        if (i == 10) {
+            vj8Var.J = view;
+            view.post(new kj8(vj8Var, (byte) 2));
+            return;
+        }
+        boolean z = true;
+        if (i == 8) {
+            ij8 ij8Var = (ij8) view;
+            int b = vo9Var.b() - vj8Var.f0;
+            if (b < 0 || b >= arrayList.size()) {
+                return;
+            }
+            TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) arrayList.get(b);
+            ij8Var.a(b, tL_starGiftUnique);
+            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = vj8Var.r;
+            if ((tL_emojiStatusCollectible == null || tL_emojiStatusCollectible.collectible_id != tL_starGiftUnique.id) && ((tL_peerColorCollectible2 = vj8Var.s) == null || tL_peerColorCollectible2.collectible_id != tL_starGiftUnique.id)) {
+                z = false;
+            }
+            ij8Var.b(z, false);
+            return;
+        }
+        if (i == 12) {
+            u85 u85Var = (u85) view;
+            int b2 = vo9Var.b() - vj8Var.f0;
+            if (vj8Var.N == null || b2 < 0 || b2 >= arrayList.size()) {
+                return;
+            }
+            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList.get(b2);
+            u85Var.h(tL_starGiftUnique2, false, false, false, true, false);
+            TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible2 = vj8Var.r;
+            if ((tL_emojiStatusCollectible2 == null || tL_emojiStatusCollectible2.collectible_id != tL_starGiftUnique2.id) && ((tL_peerColorCollectible = vj8Var.s) == null || tL_peerColorCollectible.collectible_id != tL_starGiftUnique2.id)) {
+                z = false;
+            }
+            u85Var.f(z, false);
+        }
     }
 }

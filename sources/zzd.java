@@ -1,41 +1,36 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zzd {
-    public final Context a;
-    public final String b;
-    public final pyd c;
-    public final qg1 d;
-    public final h5e e;
+public final class zzd extends dzd {
+    public final transient g0e r;
+    public final transient d0e s;
 
-    public zzd(Context context, qg1 qg1Var, h5e h5eVar) {
-        String h;
-        boolean isEmpty = DesugarCollections.unmodifiableList(qg1Var.b).isEmpty();
-        String str = qg1Var.a;
-        if (isEmpty) {
-            h = uje.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(qg1Var.b);
-            if (str == null) {
-                wo6.j("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                wo6.j("namespaces cannot be null");
-                throw null;
-            }
-            h = e6b.h(new e6b(str, unmodifiableList));
-        }
-        this.c = new pyd(this);
-        this.a = context.getApplicationContext();
-        zkf.f(h);
-        this.b = h;
-        this.d = qg1Var;
-        this.e = h5eVar;
+    public zzd(g0e g0eVar, d0e d0eVar) {
+        super((byte) 2);
+        this.r = g0eVar;
+        this.s = d0eVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override // vqd
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

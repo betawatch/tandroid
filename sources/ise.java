@@ -1,116 +1,55 @@
 // default package
 
-import sun.misc.Unsafe;
-
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ise extends mvc {
-    public final /* synthetic */ byte b;
+public final class ise extends sef {
+    private static final ise zzg;
+    private static volatile hnf zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ise(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        ise iseVar = new ise();
+        zzg = iseVar;
+        sef.g(ise.class, iseVar);
     }
 
-    @Override // mvc
-    public final double A(Object obj, long j) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // mvc
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (!kse.h) {
-                    break;
-                } else {
-                    break;
+    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
+    @Override // sef
+    public final Object d(int i) {
+        hnf hnfVar;
+        switch (ste.a[i - 1]) {
+            case 1:
+                return new ise();
+            case 2:
+                return new gse(zzg);
+            case 3:
+                return new wnf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", iue.h, "zze", iue.i, "zzf"});
+            case 4:
+                return zzg;
+            case 5:
+                hnf hnfVar2 = zzh;
+                if (hnfVar2 != null) {
+                    return hnfVar2;
                 }
-            default:
-                if (!kse.h) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return kse.n(j, obj);
-    }
-
-    @Override // mvc
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // mvc
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-        }
-    }
-
-    @Override // mvc
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!kse.h) {
-                    kse.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    kse.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!kse.h) {
-                    kse.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    kse.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // mvc
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (kse.h) {
-                    if (kse.m(j, obj) == 0) {
+                synchronized (ise.class) {
+                    hnf hnfVar3 = zzh;
+                    hnfVar = hnfVar3;
+                    if (hnfVar3 == null) {
+                        ?? nefVar = new nef();
+                        zzh = nefVar;
+                        hnfVar = nefVar;
                     }
-                } else if (kse.n(j, obj) == 0) {
                 }
-                break;
+                return hnfVar;
+            case 6:
+                return (byte) 1;
             default:
-                if (kse.h) {
-                    if (kse.m(j, obj) == 0) {
-                    }
-                } else if (kse.n(j, obj) == 0) {
-                }
-                break;
+                pod.b();
+            case 7:
+                return null;
         }
-        return true;
-    }
-
-    @Override // mvc
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
     }
 }

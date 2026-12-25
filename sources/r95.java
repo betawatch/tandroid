@@ -1,11 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public interface r95 {
-    void J();
+    void b();
 
-    void U0();
+    void c(l95 l95Var, s95 s95Var, long j);
 
-    void Z(u95 u95Var);
+    void d(s95 s95Var);
+
+    void e(Executor executor, qj3 qj3Var);
+
+    void f(ma7 ma7Var);
+
+    void flush();
+
+    void g(p95 p95Var);
+
+    void release();
 }

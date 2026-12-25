@@ -1,89 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class o52 extends View implements e8c {
-    public final m5b a;
-    public final Paint b;
-    public float c;
-    public g9b d;
-    public final h8c e;
+public final /* synthetic */ class o52 implements jz3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    public o52(Context context, h8c h8cVar) {
-        super(context);
-        m5b m5bVar = new m5b(new b02((byte) 3), new b02((byte) 4));
-        m5bVar.c = 100.0f;
-        this.a = m5bVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = h8cVar;
-        paint.setColor(l8c.u0(l8c.xi, h8cVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public /* synthetic */ o52(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            float height = getHeight();
-            Paint paint = this.b;
-            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
+    @Override // jz3
+    public final void a(h8b h8bVar, boolean z, float f, float f2) {
+        byte b = this.a;
+        float f3 = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                r52 r52Var = (r52) obj;
+                r52Var.w = null;
+                if (!z) {
+                    r52Var.f = f3;
+                    r52Var.c();
+                    break;
+                } else {
+                    r52Var.h = f3;
+                    break;
+                }
+            case 1:
+                e8a e8aVar = (e8a) obj;
+                f8a f8aVar = e8aVar.S;
+                if (f8aVar.o0 == h8bVar) {
+                    f8aVar.o0 = null;
+                    if (!z) {
+                        e8aVar.k(f3);
+                        break;
+                    }
+                }
+                break;
+            default:
+                uub uubVar = (uub) obj;
+                if (!z) {
+                    uubVar.Q0.setTranslationY(f3);
+                    uubVar.Q0.O = false;
+                    uubVar.s2 = null;
+                    uubVar.t2 = null;
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        g9b g9bVar = new g9b(this, this.a);
-        h9b h9bVar = new h9b();
-        h9bVar.b(400.0f);
-        h9bVar.a(1.0f);
-        g9bVar.m = h9bVar;
-        this.d = g9bVar;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        g9b g9bVar = this.d;
-        if (g9bVar == null) {
-            setLoadProgress(f);
-            return;
-        }
-        g9bVar.m.i = f * 100.0f;
-        g9bVar.h();
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        try {
-            this.b.setColor(l8c.u0(l8c.xi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

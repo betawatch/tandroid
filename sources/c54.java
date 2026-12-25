@@ -1,22 +1,21 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c54 extends o54 {
-    public final /* synthetic */ o54 P1;
+public final class c54 extends jwa {
+    public final /* synthetic */ m54 T2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c54(o54 o54Var, e eVar, Context context, h8c h8cVar, ArrayList arrayList) {
-        super(eVar, context, h8cVar, arrayList);
-        this.P1 = o54Var;
+    public c54(m54 m54Var, Context context, String str, String str2, z6c z6cVar) {
+        super(context, null, str, false, str2, false, z6cVar);
+        this.T2 = m54Var;
     }
 
-    @Override // o54
-    public final void C0() {
-        this.P1.dismiss();
+    @Override // jwa
+    public final void H0(jv6 jv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        cn.h3(new gs7((Object) this, (Object) jv6Var, i, (byte) 23), 100L);
     }
 }

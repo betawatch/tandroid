@@ -1,62 +1,49 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
+import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i98 implements Runnable {
-    public final /* synthetic */ cbb H;
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ h8c e;
-    public final /* synthetic */ kyc f;
-    public final /* synthetic */ d61 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ TLRPC.TL_textWithEntities r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ Runnable w;
-    public final /* synthetic */ Runnable x;
-    public final /* synthetic */ h99 y;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class i98 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public final View a;
+    public ViewTreeObserver b;
+    public final Runnable c;
 
-    public /* synthetic */ i98(Context context, int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, h8c h8cVar, kyc kycVar, d61 d61Var, long j2, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, Runnable runnable, Runnable runnable2, h99 h99Var, cbb cbbVar) {
-        this.a = context;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.e = h8cVar;
-        this.f = kycVar;
-        this.h = d61Var;
-        this.n = j2;
-        this.r = tL_textWithEntities;
-        this.s = z;
-        this.w = runnable;
-        this.x = runnable2;
-        this.y = h99Var;
-        this.H = cbbVar;
+    public i98(View view, Runnable runnable) {
+        this.a = view;
+        this.b = view.getViewTreeObserver();
+        this.c = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Context context = this.a;
-        int i = this.b;
-        long j = this.n;
-        TLRPC.TL_textWithEntities tL_textWithEntities = this.r;
-        boolean z = this.s;
-        h8c h8cVar = this.e;
-        kyc kycVar = this.f;
-        d61 d61Var = this.h;
-        q98 q98Var = new q98(context, i, j, tL_textWithEntities, z, h8cVar, kycVar, d61Var, this.w, this.x, this.y, this.H);
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        Boolean valueOf = Boolean.valueOf(tL_starGiftUnique.fixed_sale);
-        kycVar.a(Boolean.TRUE);
-        TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
-        tLMethod_payments_getUniqueStarGift.slug = tL_starGiftUnique.slug;
-        ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getUniqueStarGift, new md5(kycVar, i, context, h8cVar, d61Var, valueOf, this.d, q98Var));
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        boolean isAlive = this.b.isAlive();
+        View view = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+        view.removeOnAttachStateChangeListener(this);
+        this.c.run();
+        return true;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = view.getViewTreeObserver();
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        boolean isAlive = this.b.isAlive();
+        View view2 = this.a;
+        if (isAlive) {
+            this.b.removeOnPreDrawListener(this);
+        } else {
+            view2.getViewTreeObserver().removeOnPreDrawListener(this);
+        }
+        view2.removeOnAttachStateChangeListener(this);
     }
 }

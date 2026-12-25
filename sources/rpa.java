@@ -1,18 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLMethod;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class rpa {
-    public TLMethod a;
-    public fi7 b;
-    public ArrayList c;
-    public String d;
-    public ArrayList e;
-    public ArrayList f;
-    public qpa g;
-    public Object h;
-    public boolean i;
+public final class rpa implements hv4 {
+    public final y49 a;
+
+    public rpa(y49 y49Var) {
+        this.a = y49Var;
+    }
+
+    @Override // hv4
+    public final Object c(Object obj, v13 v13Var) {
+        Object a = this.a.e.a(v13Var, obj);
+        return a == r23.a ? a : etc.a;
+    }
 }

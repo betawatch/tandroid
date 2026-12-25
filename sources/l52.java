@@ -1,70 +1,108 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_prolongWebView;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l52 implements Runnable {
+public final /* synthetic */ class l52 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u52 b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ l52(u52 u52Var, byte b) {
-        this.a = b;
-        this.b = u52Var;
+    public /* synthetic */ l52(int i, qt2 qt2Var) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = qt2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.ChatFull O0;
-        TLRPC.Peer peer;
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00b3  */
+    @Override // org.telegram.tgnet.RequestDelegate
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        qh7 qh7Var;
         byte b = this.a;
-        u52 u52Var = this.b;
+        byte b2 = 14;
+        byte b3 = 11;
+        int i = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                u52Var.M.O();
+                cn.g3(new gs7((s52) obj, tLObject, i, b2));
                 break;
             case 1:
-                u52Var.d0();
+                cn.g3(new g27(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
                 break;
             case 2:
-                if (!u52Var.j0) {
-                    TLMethod_messages_prolongWebView tLMethod_messages_prolongWebView = new TLMethod_messages_prolongWebView();
-                    tLMethod_messages_prolongWebView.bot = pq7.v1(u52Var.T).r1(u52Var.O);
-                    tLMethod_messages_prolongWebView.peer = pq7.v1(u52Var.T).m1(u52Var.P);
-                    tLMethod_messages_prolongWebView.query_id = u52Var.Q;
-                    tLMethod_messages_prolongWebView.silent = false;
-                    if (u52Var.R != 0) {
-                        eqa.B(u52Var.T);
-                        int i = u52Var.R;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (u52Var.S != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = pq7.v1(u52Var.T).m1(u52Var.S);
-                            tLMethod_messages_prolongWebView.reply_to.flags |= 32;
-                        }
-                    } else if (u52Var.S != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tLMethod_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = pq7.v1(u52Var.T).m1(u52Var.S);
-                    }
-                    if (u52Var.P < 0 && (O0 = pq7.v1(u52Var.T).O0(-u52Var.P)) != null && (peer = O0.default_send_as) != null) {
-                        tLMethod_messages_prolongWebView.send_as = pq7.v1(u52Var.T).p1(peer);
-                    }
-                    ConnectionsManager.getInstance(u52Var.T).sendRequest(tLMethod_messages_prolongWebView, new ug(u52Var, (byte) 11));
-                    break;
-                }
+                cn.g3(new g27(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
                 break;
             case 3:
-                u52Var.d.q1(u52Var, 0);
-                u52Var.M.l(false, false);
-                System.currentTimeMillis();
+                cn.g3(new tf5((qs1) obj, tLObject, i, b3));
+                break;
+            case 4:
+                cn.g3(new v79(obj, (Object) tLObject, i, (byte) 13));
+                break;
+            case 5:
+                ndb ndbVar = (ndb) obj;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
+                        TLRPC.Message message = messages_messages.messages.get(i2);
+                        if (message != null && message.id == i) {
+                            TLRPC.MessageAction messageAction = message.action;
+                            if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                                qh7Var = new qh7(ndbVar.a, message, false, false);
+                                qh7Var.Z5();
+                                if (qh7Var == null) {
+                                    cn.g3(new pxa(ndbVar, tLObject, qh7Var, b2));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                qh7Var = null;
+                if (qh7Var == null) {
+                }
+                break;
+            case 6:
+                cn.g3(new v79(obj, i, (Object) tLObject, (byte) 17));
+                break;
+            case 7:
+                cn.g3(new v79((Object) tLObject, i, obj, (byte) 22));
+                break;
+            case 8:
+                nob nobVar = (nob) obj;
+                if (tLObject instanceof TL_stories.TL_stories_stories) {
+                    ArrayList arrayList = new ArrayList();
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
+                        arrayList.add(nobVar.y(tL_stories_stories.stories.get(i3)));
+                    }
+                    cn.g3(new qwa((Object) nobVar, (Object) arrayList, (Object) tL_stories_stories, this.b, (byte) 8));
+                    break;
+                } else {
+                    cn.g3(new kob(nobVar, (byte) 0));
+                    break;
+                }
+            case 9:
+                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
                 break;
             default:
-                u52Var.M.l(true, false);
+                cn.g3(new vcc((tid) obj, i, tLObject, b3));
                 break;
         }
+    }
+
+    public /* synthetic */ l52(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

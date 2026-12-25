@@ -1,37 +1,273 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.media.MediaDescription;
+import android.media.browse.MediaBrowser;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.service.media.MediaBrowserService;
+import android.support.v4.media.session.PlaybackStateCompat;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicBrowserService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class f3c extends ViewGroup.MarginLayoutParams {
-    public h3c a;
-    public h3c b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class f3c {
+    public static volatile f3c p;
+    public final Context a;
+    public final ma7 b;
+    public int c;
+    public long d;
+    public boolean e;
+    public boolean f;
+    public Paint m;
+    public RectF n;
+    public final ArrayList g = new ArrayList();
+    public final jv6 h = new jv6();
+    public final jv6 i = new jv6();
+    public final jv6 j = new jv6();
+    public final jv6 k = new jv6();
+    public final jv6 l = new jv6();
+    public final ArrayList o = new ArrayList();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f3c() {
-        super(-2, -2);
-        h3c h3cVar = h3c.e;
-        this.a = h3cVar;
-        this.b = h3cVar;
-        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
-        this.a = h3cVar;
-        this.b = h3cVar;
+    public f3c(Context context) {
+        this.a = context;
+        int i = yuc.w0;
+        this.c = i;
+        this.d = cn.e1(cq7.w1(i).c4, "auto_lastSelectedDialog", 0L);
+        ma7 ma7Var = new ma7(context, "TelegramMediaSession", (ComponentName) null, (PendingIntent) null);
+        this.b = ma7Var;
+        z97 z97Var = (z97) ma7Var.b;
+        z97Var.a.setFlags(3);
+        ma7Var.s0(new e3c(this), null);
+        z97Var.a.setSessionActivity(PendingIntent.getActivity(context, 99, new Intent(context, (Class<?>) LaunchActivity.class), 167772160));
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_QUEUE", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_PREVIOUS", true);
+        bundle.putBoolean("com.google.android.gms.car.media.ALWAYS_RESERVE_SPACE_FOR.ACTION_SKIP_TO_NEXT", true);
+        z97Var.a.setExtras(bundle);
+        ma7Var.q0(true);
+        ArrayList arrayList = new ArrayList();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        qh7 qh7Var = MediaController.x().y0;
+        if (qh7Var != null) {
+            r3 = MediaController.x().G() ? 2477828L : 2477830L;
+            if (qh7Var.U3()) {
+                r3 |= 48;
+            }
+        }
+        ma7Var.v0(new PlaybackStateCompat(0, 0L, 0L, 1.0f, r3, 0, null, elapsedRealtime, arrayList, -1L, null));
+        f();
+        ma7Var.B0(xwa.J0 ? 1 : 0);
+        v28.e().a(new j03(this, (byte) 4), v28.l4);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static f3c a(MusicBrowserService musicBrowserService) {
+        if (p == null) {
+            synchronized (f3c.class) {
+                if (p == null) {
+                    p = new f3c(musicBrowserService.getApplicationContext());
+                }
+            }
         }
-        if (obj == null || f3c.class != obj.getClass()) {
+        return p;
+    }
+
+    public static boolean b() {
+        int i;
+        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
+        if (xwa.q.length() <= 0) {
             return false;
         }
-        f3c f3cVar = (f3c) obj;
-        return this.b.equals(f3cVar.b) && this.a.equals(f3cVar.a);
+        if (xwa.v) {
+            return true;
+        }
+        return !(xwa.w == 0 || (i = xwa.z) == 0 || i + xwa.w > elapsedRealtime) || elapsedRealtime + 5 < xwa.z;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    public final void c(String str, gs6 gs6Var) {
+        long j;
+        if (!this.e) {
+            this.o.add(new d3c(str, gs6Var));
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            int i = this.c;
+            qs7 a0 = qs7.a0(i);
+            a0.a.b(new v79(this, a0, i, (byte) 26));
+            return;
+        }
+        if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.substring(7));
+            } catch (Exception e) {
+                rk4.g(e, true);
+            }
+            if (j == 0 && this.j.f(j) == null) {
+                e(new gob(this, gs6Var, str, (byte) 8), j);
+                return;
+            } else {
+                ((MediaBrowserService.Result) gs6Var.b).sendResult(d(str));
+            }
+        }
+        j = 0;
+        if (j == 0) {
+        }
+        ((MediaBrowserService.Result) gs6Var.b).sendResult(d(str));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x0062, code lost:
+    
+        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0084, code lost:
+    
+        if ((r0 instanceof org.telegram.tgnet.TLRPC.TL_fileLocationUnavailable) == false) goto L24;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0090  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ArrayList d(String str) {
+        long j;
+        TLRPC.FileLocation fileLocation;
+        TLRPC.FileLocation fileLocation2;
+        ArrayList arrayList = new ArrayList();
+        int i = 0;
+        if ("__ROOT__".equals(str)) {
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList2 = this.g;
+                if (i2 >= arrayList2.size()) {
+                    break;
+                }
+                long longValue = ((Long) arrayList2.get(i2)).longValue();
+                MediaDescription.Builder mediaId = new MediaDescription.Builder().setMediaId("__CHAT_" + longValue);
+                Bitmap bitmap = null;
+                if (im3.D(longValue)) {
+                    TLRPC.User user = (TLRPC.User) this.h.f(longValue);
+                    if (user != null) {
+                        mediaId.setTitle(h03.m(i, user.first_name, user.last_name));
+                        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+                        if (userProfilePhoto != null) {
+                            fileLocation2 = userProfilePhoto.photo_small;
+                        }
+                    } else {
+                        mediaId.setTitle("DELETED USER");
+                    }
+                    fileLocation2 = null;
+                } else {
+                    TLRPC.Chat chat = (TLRPC.Chat) this.i.f(-longValue);
+                    if (chat != null) {
+                        mediaId.setTitle(chat.title);
+                        TLRPC.ChatPhoto chatPhoto = chat.photo;
+                        if (chatPhoto != null) {
+                            fileLocation2 = chatPhoto.photo_small;
+                        }
+                    } else {
+                        mediaId.setTitle("DELETED CHAT");
+                    }
+                    fileLocation = null;
+                    if (fileLocation != null) {
+                        mk4.I(this.c);
+                        File M = mk4.M(fileLocation, null, true, true);
+                        try {
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inSampleSize = 2;
+                            Bitmap decodeFile = BitmapFactory.decodeFile(M.toString(), options);
+                            if (decodeFile != null) {
+                                Bitmap createBitmap = Bitmap.createBitmap(decodeFile.getWidth(), decodeFile.getHeight(), Bitmap.Config.ARGB_8888);
+                                createBitmap.eraseColor(i);
+                                Canvas canvas = new Canvas(createBitmap);
+                                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                                BitmapShader bitmapShader = new BitmapShader(decodeFile, tileMode, tileMode);
+                                if (this.m == null) {
+                                    this.m = new Paint(1);
+                                    this.n = new RectF();
+                                }
+                                this.m.setShader(bitmapShader);
+                                this.n.set(0.0f, 0.0f, decodeFile.getWidth(), decodeFile.getHeight());
+                                canvas.drawRoundRect(this.n, decodeFile.getWidth(), decodeFile.getHeight(), this.m);
+                                bitmap = createBitmap;
+                            }
+                        } catch (Throwable th) {
+                            rk4.g(th, true);
+                        }
+                        if (bitmap != null) {
+                            mediaId.setIconBitmap(bitmap);
+                        }
+                    }
+                    if (fileLocation != null || bitmap == null) {
+                        mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
+                    }
+                    arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
+                    i2++;
+                    i = 0;
+                }
+                fileLocation = fileLocation2;
+                if (fileLocation != null) {
+                }
+                if (fileLocation != null) {
+                }
+                mediaId.setIconUri(Uri.parse("android.resource://" + this.a.getPackageName() + "/drawable/contact_blue"));
+                arrayList.add(new MediaBrowser.MediaItem(mediaId.build(), 1));
+                i2++;
+                i = 0;
+            }
+        } else if (str != null && str.startsWith("__CHAT_")) {
+            try {
+                j = Long.parseLong(str.replace("__CHAT_", ""));
+            } catch (Exception e) {
+                rk4.g(e, true);
+                j = 0;
+            }
+            ArrayList arrayList3 = (ArrayList) this.j.f(j);
+            if (arrayList3 != null) {
+                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
+                    qh7 qh7Var = (qh7) arrayList3.get(i3);
+                    MediaDescription.Builder mediaId2 = new MediaDescription.Builder().setMediaId(j + "_" + i3);
+                    mediaId2.setTitle(qh7Var.C1(true));
+                    mediaId2.setSubtitle(qh7Var.A1(true));
+                    arrayList.add(new MediaBrowser.MediaItem(mediaId2.build(), 2));
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public final void e(Runnable runnable, long j) {
+        jv6 jv6Var = this.l;
+        ArrayList arrayList = (ArrayList) jv6Var.f(j);
+        if (arrayList != null) {
+            arrayList.add(runnable);
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(runnable);
+        jv6Var.k(j, arrayList2);
+        int i = this.c;
+        qs7 a0 = qs7.a0(i);
+        a0.a.b(new vk7((Object) this, (Object) a0, j, i, (byte) 19));
+    }
+
+    public final void f() {
+        int i = xwa.O0;
+        this.b.z0(i != 1 ? i != 2 ? 0 : 1 : 2);
     }
 }

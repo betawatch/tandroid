@@ -1,61 +1,68 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.nio.ByteBuffer;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class qef {
-    public static int a(byte b) {
-        return b < 0 ? b + ConnectionsManager.USE_IPV4_ONLY : b;
-    }
-
-    public static String b(ByteBuffer byteBuffer) {
-        byte[] bArr = new byte[4];
-        byteBuffer.get(bArr);
-        try {
-            return new String(bArr, "ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            w5c.m(e);
-            return null;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+     */
+    public static final Class a(ym2 ym2Var) {
+        Class a = ym2Var.a();
+        if (a.isPrimitive()) {
+            String name = a.getName();
+            switch (name.hashCode()) {
+                case -1325958191:
+                    if (name.equals("double")) {
+                        return Double.class;
+                    }
+                    break;
+                case 104431:
+                    if (name.equals("int")) {
+                        return Integer.class;
+                    }
+                    break;
+                case 3039496:
+                    if (name.equals("byte")) {
+                        return Byte.class;
+                    }
+                    break;
+                case 3052374:
+                    if (name.equals("char")) {
+                        return Character.class;
+                    }
+                    break;
+                case 3327612:
+                    if (name.equals("long")) {
+                        return Long.class;
+                    }
+                    break;
+                case 3625364:
+                    if (name.equals("void")) {
+                        return Void.class;
+                    }
+                    break;
+                case 64711720:
+                    if (name.equals("boolean")) {
+                        return Boolean.class;
+                    }
+                    break;
+                case 97526364:
+                    if (name.equals("float")) {
+                        return Float.class;
+                    }
+                    break;
+                case 109413500:
+                    if (name.equals("short")) {
+                        return Short.class;
+                    }
+                    break;
+            }
         }
-    }
-
-    public static double c(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 1.073741824E9d;
-    }
-
-    public static double d(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 65536.0d;
-    }
-
-    public static float e(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[2]);
-        return ((short) (((short) ((r0[0] << 8) & 65280)) | (r0[1] & 255))) / 256.0f;
-    }
-
-    public static int f(ByteBuffer byteBuffer) {
-        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
-    }
-
-    public static long g(ByteBuffer byteBuffer) {
-        long j = byteBuffer.getInt();
-        return j < 0 ? j + 4294967296L : j;
-    }
-
-    public static long h(ByteBuffer byteBuffer) {
-        long g = g(byteBuffer) << 32;
-        if (g >= 0) {
-            return g(byteBuffer) + g;
-        }
-        jr4.h("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
-        return 0L;
-    }
-
-    public static int i(ByteBuffer byteBuffer) {
-        return a(byteBuffer.get());
+        return a;
     }
 }

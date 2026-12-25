@@ -1,50 +1,60 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class bkc extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bkc implements Callable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ qkc c;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
 
-    public /* synthetic */ bkc(qkc qkcVar, boolean z, byte b) {
+    public /* synthetic */ bkc(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
         this.a = b;
-        this.c = qkcVar;
-        this.b = z;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+        this.f = obj5;
+        this.g = obj6;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        qkc qkcVar = this.c;
-        boolean z = this.b;
-        switch (b) {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        akc akcVar;
+        Void lambda$emulateSendNFT$23;
+        switch (this.a) {
             case 0:
-                super.onAnimationEnd(animator);
-                qkcVar.e1(z ? 1.0f : 0.0f);
-                if (!z) {
-                    Activity parentActivity = qkcVar.getParentActivity();
-                    i = ((e) qkcVar).classGuid;
-                    cn.k3(parentActivity, i);
-                    qkcVar.v0.setVisibility(8);
-                    qkcVar.c1(true);
-                    break;
-                } else {
-                    qkcVar.u0.setVisibility(8);
-                    break;
+                Context context = (Context) this.b;
+                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
+                bt7 bt7Var = (bt7) this.d;
+                fr4 fr4Var = (fr4) this.e;
+                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
+                or4 or4Var = (or4) this.g;
+                synchronized (akc.class) {
+                    WeakReference weakReference = akc.d;
+                    akcVar = weakReference != null ? (akc) weakReference.get() : null;
+                    if (akcVar == null) {
+                        akc akcVar2 = new akc(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
+                        akcVar2.b();
+                        akc.d = new WeakReference(akcVar2);
+                        akcVar = akcVar2;
+                    }
                 }
+                return new ckc(bt7Var, akcVar, new xg8(fr4Var, firebaseMessaging, or4Var), context, scheduledThreadPoolExecutor);
             default:
-                if (!z) {
-                    qkcVar.s0.setVisibility(8);
-                    break;
-                }
-                break;
+                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (vwc) this.g);
+                return lambda$emulateSendNFT$23;
         }
     }
 }

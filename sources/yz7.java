@@ -1,34 +1,36 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import org.telegram.tlgen.TLMethod_feed_readFeed;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class yz7 extends k26 {
-    public static final Pattern e = Pattern.compile(" *$");
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yz7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o08 b;
+    public final /* synthetic */ k08 c;
 
-    @Override // k26
-    public final lw6 b() {
-        this.d++;
-        lw6 lw6Var = (lw6) this.b.d;
-        if (lw6Var instanceof a5c) {
-            a5c a5cVar = (a5c) lw6Var;
-            if (a5cVar.g.endsWith(" ")) {
-                String str = a5cVar.g;
-                Matcher matcher = e.matcher(str);
-                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
-                if (end > 0) {
-                    a5cVar.g = ax2.n(end, 0, str);
-                }
-                return end >= 2 ? new q94((byte) 1) : new q94((byte) 2);
-            }
-        }
-        return new q94((byte) 2);
+    public /* synthetic */ yz7(o08 o08Var, k08 k08Var, byte b) {
+        this.a = b;
+        this.b = o08Var;
+        this.c = k08Var;
     }
 
-    @Override // k26
-    public final char c() {
-        return '\n';
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k08 k08Var = this.c;
+        o08 o08Var = this.b;
+        switch (b) {
+            case 0:
+                o08Var.z1(k08Var);
+                break;
+            default:
+                o08Var.getClass();
+                k08Var.K = null;
+                TLMethod_feed_readFeed tLMethod_feed_readFeed = new TLMethod_feed_readFeed();
+                tLMethod_feed_readFeed.max_position = k08Var.J;
+                o08Var.getConnectionsManager().sendRequest(tLMethod_feed_readFeed, new sz7(o08Var, (byte) 1));
+                break;
+        }
     }
 }

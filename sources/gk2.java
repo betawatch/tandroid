@@ -1,66 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class gk2 implements jk2 {
-    public final /* synthetic */ qk2 a;
+public final class gk2 extends e95 {
+    public final /* synthetic */ ok2 l1;
 
-    public gk2(qk2 qk2Var) {
-        this.a = qk2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gk2(ok2 ok2Var, Activity activity, ok2 ok2Var2) {
+        super(activity, ok2Var2);
+        this.l1 = ok2Var;
     }
 
-    @Override // jk2
-    public final void a(TLRPC.User user) {
-        this.a.E0(user);
-    }
-
-    @Override // jk2
-    public final void b(long j) {
-        qk2 qk2Var = this.a;
-        pq7 messagesController = qk2Var.getMessagesController();
-        ArrayList arrayList = qk2Var.I;
-        mv6 mv6Var = qk2Var.N;
-        TLRPC.User a2 = messagesController.a2(Long.valueOf(j));
-        if (a2 != null) {
-            cn.h3(new ke2(this, a2, (byte) 16), 200L);
-        }
-        if (mv6Var.f(j) == null) {
-            kk2 I0 = qk2Var.I0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_channelParticipantAdmin.peer = tL_peerUser;
-            tL_peerUser.user_id = a2.id;
-            tL_channelParticipantAdmin.date = qk2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = hwc.h(qk2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            mv6Var.k(a2.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new wa((byte) 26));
-            qk2Var.L0(I0);
-        }
-    }
-
-    @Override // jk2
-    public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            qk2 qk2Var = this.a;
-            mv6 mv6Var = qk2Var.N;
-            ArrayList arrayList = qk2Var.I;
-            if (mv6Var.f(j) == null) {
-                kk2 I0 = qk2Var.I0();
-                arrayList.add(tLObject);
-                qk2Var.N.k(j, tLObject);
-                Collections.sort(arrayList, new wa((byte) 26));
-                qk2Var.L0(I0);
-            }
-        }
-    }
-
-    @Override // jk2
-    public final void d(long j) {
+    @Override // e95
+    public final void A0() {
+        ok2 ok2Var = this.l1;
+        ok2Var.getMessagesController().Q(ok2Var.getParentActivity(), ok2Var.n, ok2Var, new ye1(this, (byte) 28));
     }
 }

@@ -1,41 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.File;
+import java.io.FilenameFilter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class o33 extends gtc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class o33 implements FilenameFilter {
+    public final /* synthetic */ byte a;
 
-    static {
-        gtc.h(new o33());
+    public /* synthetic */ o33(byte b) {
+        this.a = b;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        ila ilaVar = (ila) view;
-        ilaVar.w = (TLRPC.TL_help_country) htcVar.H;
-        ilaVar.f();
-        ilaVar.setDivider(z);
-        ilaVar.c(htcVar.e, false);
-    }
-
-    @Override // gtc
-    public final boolean c(htc htcVar, htc htcVar2) {
-        return htcVar.K(htcVar2);
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        ila ilaVar = new ila(context, h8cVar);
-        ilaVar.setBackground(null);
-        return ilaVar;
-    }
-
-    @Override // gtc
-    public final boolean e(htc htcVar, htc htcVar2) {
-        return htcVar.L(htcVar2);
+    @Override // java.io.FilenameFilter
+    public final boolean accept(File file, String str) {
+        switch (this.a) {
+            case 0:
+                return str.startsWith("aqs.");
+            case 1:
+                return str.startsWith(".ae");
+            case 2:
+                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
+                ArrayList arrayList = new ArrayList(2);
+                for (int i = 0; i < 2; i++) {
+                    Object obj = objArr[i];
+                    Objects.requireNonNull(obj);
+                    arrayList.add(obj);
+                }
+                return DesugarCollections.unmodifiableList(arrayList).contains(str);
+            case 3:
+                return str.startsWith("event");
+            default:
+                return str.startsWith("event") && !str.endsWith("_");
+        }
     }
 }

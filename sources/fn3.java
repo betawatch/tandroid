@@ -1,30 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fn3 implements xs7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gq3 b;
+import org.telegram.tgnet.tl.TL_account;
 
-    public /* synthetic */ fn3(gq3 gq3Var, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fn3 implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eq3 b;
+
+    public /* synthetic */ fn3(eq3 eq3Var, byte b) {
         this.a = b;
-        this.b = gq3Var;
+        this.b = eq3Var;
     }
 
-    @Override // xs7
-    public final void a(int i) {
+    @Override // cxc
+    public final void a(Object obj) {
         byte b = this.a;
-        gq3 gq3Var = this.b;
+        eq3 eq3Var = this.b;
         switch (b) {
             case 0:
-                gq3Var.Z1 = i != 0;
-                pq7.g1().edit().putBoolean("askAboutContacts", gq3Var.Z1).apply();
-                gq3Var.J2(false);
+                eq3Var.T1 = (Long) obj;
+                eq3Var.y5();
                 break;
             default:
-                gq3Var.Z1 = i != 0;
-                pq7.g1().edit().putBoolean("askAboutContacts", gq3Var.Z1).commit();
-                gq3Var.J2(false);
+                eq3Var.y4((TL_account.TL_birthday) obj);
                 break;
         }
     }

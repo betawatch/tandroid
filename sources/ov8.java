@@ -1,54 +1,55 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.Map;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ov8 {
-    public byte a;
-    public Object b;
-    public Object c;
+    public static final ov8 d = new ov8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
-    public ov8() {
-        this.b = DesugarCollections.synchronizedMap(new ru(0));
-        this.a = (byte) 0;
+    static {
+        String str = swc.a;
+        e = "0";
+        f = "1";
     }
 
-    public final void a(String str, hg6 hg6Var) {
-        Map map = (Map) this.b;
-        if (map.containsKey(str)) {
-            wo6.j(yz6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
-            return;
-        }
-        map.put(str, hg6Var);
-        if (this.a > 0) {
-            new rq9(Looper.getMainLooper(), (byte) 4).post(new x12(this, hg6Var, str, (byte) 4));
-        }
+    public ov8(float f2, float f3) {
+        tjf.f(f2 > 0.0f);
+        tjf.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
     }
 
-    public final void b(Bundle bundle) {
-        this.a = (byte) 1;
-        this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
-            ((hg6) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    public final void c(Bundle bundle) {
-        if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
-                Bundle bundle2 = new Bundle();
-                ((hg6) entry.getValue()).onSaveInstanceState(bundle2);
-                bundle.putBundle((String) entry.getKey(), bundle2);
+        if (obj != null && ov8.class == obj.getClass()) {
+            ov8 ov8Var = (ov8) obj;
+            if (this.a == ov8Var.a && this.b == ov8Var.b) {
+                return true;
             }
         }
+        return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ov8(int i) {
-        this.a = i;
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = swc.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public ov8(float f2) {
+        this(f2, 1.0f);
     }
 }

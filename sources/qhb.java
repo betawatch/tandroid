@@ -1,113 +1,97 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qhb implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ h8c d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ KeyEvent.Callback f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Context r;
-    public final /* synthetic */ Object s;
+public final class qhb extends FrameLayout {
+    public final z6c a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final kp e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final io r;
 
-    public /* synthetic */ qhb(f81 f81Var, int i, TL_stars.StarsSubscription starsSubscription, i01[] i01VarArr, long j, Activity activity, h8c h8cVar, boolean z, String str) {
-        this.f = f81Var;
-        this.b = i;
-        this.h = starsSubscription;
-        this.n = i01VarArr;
-        this.e = j;
-        this.r = activity;
-        this.d = h8cVar;
-        this.c = z;
-        this.s = str;
+    public qhb(Context context, z6c z6cVar) {
+        super(context);
+        this.r = new io(this, 0L, 500L, k93.h);
+        this.a = z6cVar;
+        Drawable e = y50.e(context, R.drawable.star_small_outline);
+        this.b = e;
+        f8c.x(this, e, d7c.b5, z6cVar, PorterDuff.Mode.SRC_IN);
+        this.c = y50.e(context, R.drawable.star_small_inner);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        k09.w(textView, 1, 15.0f);
+        f8c.X(textView, d7c.A6, z6cVar);
+        addView(textView, eff.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        kp kpVar = new kp(context, false, false, false);
+        this.e = kpVar;
+        kpVar.setTextSize(cn.M(15.0f));
+        f8c.U(kpVar, d7c.t6, z6cVar);
+        kpVar.setGravity(uo6.a0 ? 3 : 5);
+        addView(kpVar, eff.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.s;
-        boolean z = this.c;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        KeyEvent.Callback callback = this.f;
-        switch (b) {
-            case 0:
-                f81 f81Var = (f81) callback;
-                TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj3;
-                i01[] i01VarArr = (i01[]) obj2;
-                Activity activity = (Activity) this.r;
-                String str = (String) obj;
-                if (!f81Var.U) {
-                    int i = this.b;
-                    ygb v = ygb.v(i, false);
-                    long j = this.e;
-                    m10 m10Var = new m10((Object) f81Var, (Object) starsSubscription, i, (Object) i01VarArr, j, (byte) 11);
-                    if (v.f.amount >= starsSubscription.pricing.amount) {
-                        m10Var.run();
-                        break;
-                    } else {
-                        new sib(activity, this.d, starsSubscription.pricing.amount, z ? 8 : j < 0 ? 2 : 7, str, m10Var, j).show();
-                        break;
-                    }
-                }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float f = this.r.f(false, this.n);
+        float f2 = uo6.a0 ? -1.0f : 1.0f;
+        float M = cn.M(24.0f);
+        float M2 = cn.M(24.0f);
+        float M3 = cn.M(2.5f);
+        float width = uo6.a0 ? (getWidth() - cn.M(19.0f)) - M : cn.M(19.0f);
+        int ceil = (int) Math.ceil(f);
+        while (true) {
+            ceil--;
+            if (ceil < 0) {
                 break;
-            default:
-                ujb ujbVar = (ujb) callback;
-                fi7 fi7Var = (fi7) obj3;
-                yx1 yx1Var = (yx1) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (!ujbVar.M1) {
-                    long value = ujbVar.r1.getValue();
-                    if ((ujbVar.K1 != null || (fi7Var != null && yx1Var != null)) && ujbVar.Q1 == null) {
-                        int i2 = this.b;
-                        if (!pq7.v1(i2).A2()) {
-                            ygb v2 = ygb.v(i2, false);
-                            sn7 sn7Var = new sn7((Object) ujbVar, value, (Object) v2, (Object) fi7Var, (Object) yx1Var, (byte) 21);
-                            if (v2.e && v2.m().amount < value) {
-                                Context context = this.r;
-                                h8c h8cVar = this.d;
-                                long j2 = this.e;
-                                if (!z) {
-                                    new sib(context, h8cVar, value, 5, chat == null ? "" : chat.title, sn7Var, j2).show();
-                                    break;
-                                } else {
-                                    new sib(context, h8cVar, value, 17, km3.r(i2, j2), sn7Var, j2).show();
-                                    break;
-                                }
-                            } else {
-                                sn7Var.run();
-                                break;
-                            }
-                        } else {
-                            i5.b(i2);
-                            break;
-                        }
-                    }
-                }
-                break;
+            }
+            float i = Utilities.i(f - ceil, 1.0f, 0.0f);
+            float f3 = (((ceil - 1) - (1.0f - i)) * M3 * f2) + width;
+            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
+            int i2 = (int) f3;
+            int i3 = (int) measuredHeight;
+            int i4 = (int) (f3 + M);
+            int i5 = (int) (measuredHeight + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
+        }
+        if (this.h) {
+            z6c z6cVar = this.a;
+            Paint c = z6cVar != null ? z6cVar.c("paintDivider") : null;
+            if (c == null) {
+                c = d7c.h0;
+            }
+            canvas.drawRect(uo6.a0 ? 0.0f : cn.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (uo6.a0 ? cn.M(22.0f) : 0), getMeasuredHeight(), c);
         }
     }
 
-    public /* synthetic */ qhb(ujb ujbVar, fi7 fi7Var, yx1 yx1Var, int i, boolean z, Context context, h8c h8cVar, long j, TLRPC.Chat chat) {
-        this.f = ujbVar;
-        this.h = fi7Var;
-        this.n = yx1Var;
-        this.b = i;
-        this.c = z;
-        this.r = context;
-        this.d = h8cVar;
-        this.e = j;
-        this.s = chat;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(48.0f), TLObject.FLAG_30));
     }
 }

@@ -1,241 +1,36 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
+import android.content.Context;
 import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class wa8 extends uw2 {
-    public final /* synthetic */ byte d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class wa8 extends zn9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ ya8 d;
 
-    public wa8(di6 di6Var, byte b) {
-        this.d = b;
-        this.a = TLObject.FLAG_31;
-        this.c = new Rect();
-        this.b = di6Var;
+    public wa8(ya8 ya8Var, Context context) {
+        this.d = ya8Var;
+        this.c = context;
     }
 
-    @Override // uw2
-    public final int a(View view) {
-        int x;
-        int i;
-        switch (this.d) {
-            case 0:
-                hp9 hp9Var = (hp9) view.getLayoutParams();
-                x = gp9.x(view);
-                i = ((ViewGroup.MarginLayoutParams) hp9Var).rightMargin;
-                break;
-            default:
-                hp9 hp9Var2 = (hp9) view.getLayoutParams();
-                x = gp9.v(view);
-                i = ((ViewGroup.MarginLayoutParams) hp9Var2).bottomMargin;
-                break;
-        }
-        return x + i;
-    }
-
-    @Override // uw2
-    public final int b(View view) {
-        int measuredWidth;
-        int i;
-        switch (this.d) {
-            case 0:
-                hp9 hp9Var = (hp9) view.getLayoutParams();
-                Rect rect = ((hp9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredWidth() + rect.left + rect.right + ((ViewGroup.MarginLayoutParams) hp9Var).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) hp9Var).rightMargin;
-                break;
-            default:
-                hp9 hp9Var2 = (hp9) view.getLayoutParams();
-                Rect rect2 = ((hp9) view.getLayoutParams()).b;
-                measuredWidth = view.getMeasuredHeight() + rect2.top + rect2.bottom + ((ViewGroup.MarginLayoutParams) hp9Var2).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) hp9Var2).bottomMargin;
-                break;
-        }
-        return measuredWidth + i;
-    }
-
-    @Override // uw2
-    public final int c(View view) {
-        int measuredHeight;
-        int i;
-        switch (this.d) {
-            case 0:
-                hp9 hp9Var = (hp9) view.getLayoutParams();
-                Rect rect = ((hp9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredHeight() + rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) hp9Var).topMargin;
-                i = ((ViewGroup.MarginLayoutParams) hp9Var).bottomMargin;
-                break;
-            default:
-                hp9 hp9Var2 = (hp9) view.getLayoutParams();
-                Rect rect2 = ((hp9) view.getLayoutParams()).b;
-                measuredHeight = view.getMeasuredWidth() + rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) hp9Var2).leftMargin;
-                i = ((ViewGroup.MarginLayoutParams) hp9Var2).rightMargin;
-                break;
-        }
-        return measuredHeight + i;
-    }
-
-    @Override // uw2
-    public final int d(View view) {
-        int w;
-        int i;
-        switch (this.d) {
-            case 0:
-                hp9 hp9Var = (hp9) view.getLayoutParams();
-                w = gp9.w(view);
-                i = ((ViewGroup.MarginLayoutParams) hp9Var).leftMargin;
-                break;
-            default:
-                hp9 hp9Var2 = (hp9) view.getLayoutParams();
-                w = gp9.y(view);
-                i = ((ViewGroup.MarginLayoutParams) hp9Var2).topMargin;
-                break;
-        }
-        return w - i;
-    }
-
-    @Override // uw2
-    public final int e() {
-        switch (this.d) {
-            case 0:
-                return ((di6) this.b).m;
-            default:
-                return ((di6) this.b).n;
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        xa8 xa8Var = (xa8) vo9Var.a;
+        ViewGroup.LayoutParams layoutParams = xa8Var.getLayoutParams();
+        ya8 ya8Var = this.d;
+        layoutParams.height = ((ya8Var.getHeight() - ya8Var.getPaddingTop()) - ya8Var.getPaddingBottom()) / 2;
+        vm8 vm8Var = ya8Var.l3;
+        if (vm8Var != null) {
+            xa8Var.a = vm8Var.b(i);
+            xa8Var.invalidate();
+            xa8Var.b = ya8Var.k3 == i ? 1.0f : 0.0f;
+            xa8Var.invalidate();
         }
     }
 
-    @Override // uw2
-    public final int f() {
-        int i;
-        int D;
-        switch (this.d) {
-            case 0:
-                di6 di6Var = (di6) this.b;
-                i = di6Var.m;
-                D = di6Var.D();
-                break;
-            default:
-                di6 di6Var2 = (di6) this.b;
-                i = di6Var2.n;
-                D = di6Var2.B();
-                break;
-        }
-        return i - D;
-    }
-
-    @Override // uw2
-    public final int g() {
-        switch (this.d) {
-            case 0:
-                return ((di6) this.b).D();
-            default:
-                return ((di6) this.b).B();
-        }
-    }
-
-    @Override // uw2
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return ((di6) this.b).k;
-            default:
-                return ((di6) this.b).l;
-        }
-    }
-
-    @Override // uw2
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return ((di6) this.b).l;
-            default:
-                return ((di6) this.b).k;
-        }
-    }
-
-    @Override // uw2
-    public final int j() {
-        switch (this.d) {
-            case 0:
-                return ((di6) this.b).C();
-            default:
-                return ((di6) this.b).I();
-        }
-    }
-
-    @Override // uw2
-    public final int k() {
-        switch (this.d) {
-            case 0:
-                di6 di6Var = (di6) this.b;
-                return (di6Var.m - di6Var.C()) - di6Var.D();
-            default:
-                return ((di6) this.b).J();
-        }
-    }
-
-    @Override // uw2
-    public final int l(View view) {
-        switch (this.d) {
-            case 0:
-                di6 di6Var = (di6) this.b;
-                Rect rect = (Rect) this.c;
-                di6Var.K(view, rect);
-                return rect.right;
-            default:
-                di6 di6Var2 = (di6) this.b;
-                Rect rect2 = (Rect) this.c;
-                di6Var2.K(view, rect2);
-                return rect2.bottom;
-        }
-    }
-
-    @Override // uw2
-    public final int m(View view) {
-        switch (this.d) {
-            case 0:
-                di6 di6Var = (di6) this.b;
-                Rect rect = (Rect) this.c;
-                di6Var.K(view, rect);
-                return rect.left;
-            default:
-                di6 di6Var2 = (di6) this.b;
-                Rect rect2 = (Rect) this.c;
-                di6Var2.K(view, rect2);
-                return rect2.top;
-        }
-    }
-
-    @Override // uw2
-    public final void p(int i) {
-        int i2 = 0;
-        switch (this.d) {
-            case 0:
-                RecyclerView recyclerView = ((di6) this.b).b;
-                if (recyclerView != null) {
-                    int O = recyclerView.e.O();
-                    while (i2 < O) {
-                        recyclerView.e.N(i2).offsetLeftAndRight(i);
-                        i2++;
-                    }
-                    break;
-                }
-                break;
-            default:
-                RecyclerView recyclerView2 = ((di6) this.b).b;
-                if (recyclerView2 != null) {
-                    int O2 = recyclerView2.e.O();
-                    while (i2 < O2) {
-                        recyclerView2.e.N(i2).offsetTopAndBottom(i);
-                        i2++;
-                    }
-                    break;
-                }
-                break;
-        }
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        return new en9(new xa8(this.d, this.c));
     }
 }

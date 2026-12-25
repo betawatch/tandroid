@@ -1,175 +1,68 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class p17 implements k2d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ fi7 c;
-    public final /* synthetic */ MediaController d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class p17 extends e17 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
-    public /* synthetic */ p17(MediaController mediaController, int i, fi7 fi7Var, byte b) {
-        this.a = b;
-        this.d = mediaController;
-        this.b = i;
-        this.c = fi7Var;
-    }
-
-    @Override // k2d
-    public final void onError(m2d m2dVar, Exception exc) {
-        switch (this.a) {
-            case 0:
-                tk4.g(exc, true);
-                break;
+    @Override // e17
+    public final String a() {
+        if (this.L != null) {
+            mk4.I(yuc.w0);
+            return mk4.M(this.L, null, true, true).getAbsolutePath();
         }
-    }
-
-    @Override // k2d
-    public final void onRenderedFirstFrame() {
-        switch (this.a) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                MediaController mediaController = this.d;
-                mediaController.E();
-                iz izVar = mediaController.P0;
-                if (izVar != null && !izVar.d) {
-                    mediaController.Q0 = true;
-                    izVar.setDrawingReady(true);
-                    mediaController.R0.setTag(1);
-                    break;
-                }
-                break;
+        if (this.J == null) {
+            return sz5.w(this.C).getAbsolutePath();
         }
+        mk4.I(yuc.w0);
+        return mk4.M(this.J, null, true, true).getAbsolutePath();
     }
 
-    @Override // k2d
-    public final void onSeekFinished(pl plVar) {
-        byte b = this.a;
+    /* renamed from: f, reason: merged with bridge method [inline-methods] */
+    public final p17 clone() {
+        p17 p17Var = new p17();
+        p17Var.B = this.B;
+        p17Var.C = this.C;
+        p17Var.D = this.D;
+        p17Var.E = this.E;
+        p17Var.F = this.F;
+        p17Var.G = this.G;
+        p17Var.H = this.H;
+        p17Var.I = this.I;
+        p17Var.J = this.J;
+        p17Var.K = this.K;
+        p17Var.L = this.L;
+        p17Var.M = this.M;
+        p17Var.N = this.N;
+        p17Var.O = this.O;
+        return p17Var;
     }
 
-    @Override // k2d
-    public final void onSeekStarted(pl plVar) {
-        byte b = this.a;
-    }
-
-    @Override // k2d
-    public final void onStateChanged(boolean z, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                MediaController mediaController = this.d;
-                if (i2 == mediaController.q0) {
-                    mediaController.F0(this.c, null, true, z, i);
-                    break;
-                }
-                break;
-            default:
-                MediaController mediaController2 = this.d;
-                ArrayList arrayList = mediaController2.V0;
-                if (i2 == mediaController2.q0) {
-                    fi7 fi7Var = this.c;
-                    if (i == 4 || ((i == 1 || i == 2) && z && fi7Var.b0 >= 0.999f)) {
-                        fi7Var.b0 = 1.0f;
-                        j38.f(fi7Var.K1).k(j38.g2, Integer.valueOf(fi7Var.i1()), 0);
-                        if (!mediaController2.Y()) {
-                            if (arrayList.isEmpty() || (arrayList.size() <= 1 && fi7.d5(fi7Var.k))) {
-                                mediaController2.l(true, mediaController2.C(), fi7.d5(fi7Var.k), false);
-                            } else {
-                                mediaController2.S(true);
-                            }
-                        }
-                    } else {
-                        if (mediaController2.m0 != null && mediaController2.x0 != 0.0f && (i == 3 || i == 1)) {
-                            mediaController2.m0.p0((int) (r11.U() * mediaController2.x0), false);
-                            mediaController2.x0 = 0.0f;
-                        }
-                    }
-                    if (mediaController2.m0 != null && hq.w()) {
-                        mediaController2.m0.s0(true);
-                        break;
-                    }
-                }
-                break;
+    public final String g() {
+        if (this.L != null) {
+            mk4.I(yuc.w0);
+            return mk4.M(this.L, null, true, true).getAbsolutePath();
         }
-    }
-
-    @Override // k2d
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        switch (this.a) {
-            case 0:
-                if (this.d.I0 == null || !PhotoViewer.D0() || PhotoViewer.r0().V2 == null) {
-                    return false;
-                }
-                PhotoViewer.r0().W2 = surfaceTexture;
-                return true;
-            default:
-                return false;
+        if (this.J == null) {
+            return this.C;
         }
-    }
-
-    @Override // k2d
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-    }
-
-    @Override // k2d
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
-                MediaController mediaController = this.d;
-                mediaController.S0 = f2;
-                iz izVar = mediaController.P0;
-                if (izVar != null) {
-                    izVar.a(f2, 0);
-                    break;
-                }
-                break;
-        }
-    }
-
-    private final void c() {
-    }
-
-    private final void b(pl plVar) {
-    }
-
-    private final void d(pl plVar) {
-    }
-
-    private final void e(pl plVar) {
-    }
-
-    private final void f(pl plVar) {
-    }
-
-    private final void g(pl plVar) {
-    }
-
-    private final void h(pl plVar) {
-    }
-
-    private final void i(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void j(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void a(m2d m2dVar, Exception exc) {
-    }
-
-    @Override // k2d
-    public final void onRenderedFirstFrame(pl plVar) {
-        byte b = this.a;
-    }
-
-    private final void k(int i, int i2, float f, int i3) {
+        mk4.I(yuc.w0);
+        return mk4.M(this.J, null, true, true).getAbsolutePath();
     }
 }

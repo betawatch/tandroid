@@ -1,18 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class qec extends j76 {
-    public String e;
-
-    @Override // j76
-    public final j76 s() {
-        this.e = null;
-        return this;
+public enum qec extends hgc {
+    public qec() {
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
-    @Override // j76
-    public String toString() {
-        return this.e;
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        if (!mn1Var.m('/')) {
+            rdcVar.c = hgc.V;
+            return;
+        }
+        rdcVar.f('/');
+        rdcVar.e();
+        rdcVar.a(hgc.Z);
     }
 }

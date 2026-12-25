@@ -1,23 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fyf {
-    public final n5g a;
-    public final dyf b;
-    public final jxf c;
-    public final k3g d;
-    public final y3g e;
-    public final v3g f;
-    public final jle g;
+public final class fyf extends y5g {
+    private static final fyf zzb;
+    private int zzd;
+    private int zze;
 
-    public /* synthetic */ fyf(oic oicVar) {
-        this.a = (n5g) oicVar.b;
-        this.b = (dyf) oicVar.c;
-        this.c = (jxf) oicVar.d;
-        this.d = (k3g) oicVar.e;
-        this.e = (y3g) oicVar.f;
-        this.f = (v3g) oicVar.g;
-        this.g = (jle) oicVar.h;
+    static {
+        fyf fyfVar = new fyf();
+        zzb = fyfVar;
+        y5g.e(fyf.class, fyfVar);
+    }
+
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new v7g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", h5g.s});
+        }
+        if (i2 == 3) {
+            return new fyf();
+        }
+        if (i2 == 4) {
+            return new a0f(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

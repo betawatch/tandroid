@@ -1,13 +1,23 @@
 // default package
 
-import java.util.logging.Logger;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class s4f {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        Logger.getLogger(s4f.class.getName());
+    public static qc3 a(ns9 ns9Var, String str, ij9 ij9Var, int i) {
+        Map map = Collections.EMPTY_MAP;
+        Uri d = tpf.d(str, ij9Var.c);
+        long j = ij9Var.a;
+        long j2 = ij9Var.b;
+        String a = ns9Var.a();
+        if (a == null) {
+            a = tpf.d(((sj0) ns9Var.b.get(0)).a, ij9Var.c).toString();
+        }
+        String str2 = a;
+        tjf.l(d, "The uri must be set.");
+        return new qc3(d, 1, null, eq9.h, j, j2, str2, i);
     }
 }

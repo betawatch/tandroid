@@ -1,30 +1,39 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ogd implements Runnable {
+public final /* synthetic */ class ogd implements cxc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pgd b;
+    public final /* synthetic */ tgd b;
 
-    public /* synthetic */ ogd(pgd pgdVar, byte b) {
+    public /* synthetic */ ogd(tgd tgdVar, byte b) {
         this.a = b;
-        this.b = pgdVar;
+        this.b = tgdVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cxc
+    public final void a(Object obj) {
+        n7 n7Var;
         byte b = this.a;
-        pgd pgdVar = this.b;
+        tgd tgdVar = this.b;
         switch (b) {
             case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pgdVar.getResourceProvider(), pgdVar.getParentActivity());
-                alertDialog$Builder.a.X = xo6.M0(2131742564, null);
-                y50.v(null, 2131747393, alertDialog$Builder, null);
+                tgdVar.m0((String) obj);
                 break;
             default:
-                pgdVar.k0();
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!tgdVar.isFinished && (n7Var = tgdVar.R) != null) {
+                    if (user != null) {
+                        cn.x1(n7Var);
+                        tgdVar.t0(null, user);
+                        break;
+                    } else {
+                        cn.g3(new pgd(tgdVar, (byte) 1));
+                        break;
+                    }
+                }
                 break;
         }
     }

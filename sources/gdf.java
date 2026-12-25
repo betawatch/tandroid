@@ -1,15 +1,19 @@
 // default package
 
-import android.content.SharedPreferences;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class gdf implements k68 {
+    public static final gdf a = new gdf();
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class gdf {
-    public static void a() {
-        SharedPreferences.Editor edit = pq7.f1().edit();
-        for (ys5 ys5Var : ys5.values()) {
-            edit.remove(ys5Var.a);
+    static {
+        bxb.w(u9e.h(o9e.class, new j7e(1)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        edit.apply();
+        throw null;
     }
 }

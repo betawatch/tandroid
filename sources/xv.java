@@ -2,9 +2,9 @@
 
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class xv extends npf {
+public final class xv extends hof {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
 
@@ -13,7 +13,7 @@ public final class xv extends npf {
         this.b = oVar;
     }
 
-    @Override // npf
+    @Override // hof
     public final void a(boolean z) {
         byte b = this.a;
         o oVar = this.b;
@@ -25,21 +25,21 @@ public final class xv extends npf {
                 }
                 break;
             default:
-                i01 i01Var = oVar.M;
-                if (i01Var != null) {
-                    i01Var.F0 = z;
+                h01 h01Var = oVar.M;
+                if (h01Var != null) {
+                    h01Var.F0 = z;
                     break;
                 }
                 break;
         }
     }
 
-    @Override // npf
+    @Override // hof
     public final void b() {
         switch (this.a) {
             case 0:
                 if (cn.G3()) {
-                    new d61(this.b.k0, null).i(xo6.M0(2131743640, null)).j();
+                    new b61(this.b.k0, null).i(uo6.M0(2131743643, null)).j();
                     break;
                 }
                 break;

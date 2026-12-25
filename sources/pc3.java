@@ -1,28 +1,22 @@
 // default package
 
-import java.io.IOException;
+import android.net.Uri;
+import java.util.Map;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class pc3 extends IOException {
-    public final int a;
+public final class pc3 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    public pc3(int i) {
-        this.a = i;
-    }
-
-    public pc3(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
-
-    public pc3(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public pc3(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    public final qc3 a() {
+        tjf.l(this.a, "The uri must be set.");
+        return new qc3(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

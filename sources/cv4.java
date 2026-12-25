@@ -1,14 +1,27 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.content.Context;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class cv4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
+public final class cv4 {
+    public final LinearLayout a;
+    public final int b;
+    public final int c;
+    public final Context d;
+    public final /* synthetic */ dv4 e;
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+    public cv4(dv4 dv4Var, Context context, int i) {
+        this.e = dv4Var;
+        this.d = context;
+        this.b = i;
+        int M = cn.M(18.0f);
+        this.c = M;
+        fv4 fv4Var = dv4Var.Q;
+        ru4 ru4Var = fv4.p;
+        LinearLayout b = fv4Var.b(context, null, true, false, false);
+        b.setPadding(M, 0, M, 0);
+        this.a = b;
     }
 }

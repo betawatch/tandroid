@@ -1,60 +1,53 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class bed extends FrameLayout implements e8c {
-    public final h8c a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class bed extends o25 {
+    public final /* synthetic */ ded m0;
 
-    public bed(Context context, h8c h8cVar) {
-        super(context);
-        this.a = h8cVar;
-        setPadding(cn.M(36.0f), cn.M(8.0f), cn.M(36.0f), cn.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, mgf.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, mgf.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        ax2.t(textView, 1, 14.0f);
-        TextView l = dg9.l(linearLayout, textView, mgf.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = l;
-        l.setTextSize(1, 14.0f);
-        linearLayout.addView(l, mgf.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bed(ded dedVar, Context context) {
+        super(context, 1, 4);
+        this.m0 = dedVar;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
+    @Override // o25
+    public final void h() {
+        ded dedVar = this.m0;
+        if (dedVar.e == this) {
+            dedVar.h();
+        }
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(l8c.A6));
-        hashSet.add(Integer.valueOf(l8c.t6));
+    @Override // o25, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
     }
 
-    @Override // e8c
-    public final void updateColors() {
-        int i = l8c.A6;
-        h8c h8cVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(l8c.u0(i, h8cVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(l8c.u0(i, h8cVar));
-        this.d.setTextColor(l8c.u0(l8c.t6, h8cVar));
+    @Override // o25, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.H = round;
+        this.y = round;
+    }
+
+    @Override // o25, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
+        }
+    }
+
+    @Override // o25, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.m0.y && super.onTouchEvent(motionEvent);
     }
 }

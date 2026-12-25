@@ -1,29 +1,59 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.tl.TL_fragment;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b05 implements Runnable {
+public final /* synthetic */ class b05 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ TL_fragment.TL_collectibleInfo c;
+    public final /* synthetic */ e05 b;
 
-    public /* synthetic */ b05(Activity activity, TL_fragment.TL_collectibleInfo tL_collectibleInfo, byte b) {
+    public /* synthetic */ b05(e05 e05Var, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = tL_collectibleInfo;
+        this.b = e05Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        e05 e05Var = this.b;
+        switch (b) {
             case 0:
-                m31.u(this.b, this.c.url);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e05Var.R = floatValue;
+                e05Var.d(mr2.f(floatValue, e05Var.P[2], e05Var.Q[2]));
+                e05Var.n.setTextColor(mr2.f(e05Var.R, e05Var.P[3], e05Var.Q[3]));
+                int[] iArr = e05Var.P;
+                int f = mr2.f(0.25f, iArr[1], iArr[2]);
+                int[] iArr2 = e05Var.Q;
+                int f2 = mr2.f(e05Var.R, f, mr2.f(0.25f, iArr2[1], iArr2[2]));
+                GradientDrawable gradientDrawable = e05Var.r;
+                if (gradientDrawable != null) {
+                    gradientDrawable.setColor(f2);
+                }
+                cf9[] cf9VarArr = e05Var.I;
+                if (cf9VarArr != null) {
+                    for (cf9 cf9Var : cf9VarArr) {
+                        d7c.G1(cf9Var.getBackground(), f2, false);
+                    }
+                }
+                e05Var.invalidate();
+                break;
+            case 1:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e05Var.y = floatValue2;
+                e05Var.h.setTranslationY(e05Var.x + floatValue2);
+                e05Var.n.setTranslationY(floatValue2);
+                e05Var.invalidate();
+                break;
+            case 2:
+                e05Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e05Var.invalidate();
                 break;
             default:
-                m31.u(this.b, this.c.url);
+                e05Var.c0 = y50.y((float) Math.pow((r6 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
+                e05Var.invalidate();
                 break;
         }
     }

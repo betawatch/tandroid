@@ -1,10 +1,40 @@
 // default package
 
-import android.os.Binder;
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class a8g extends Binder implements b8g, IInterface {
-    public static final /* synthetic */ int a = 0;
+public abstract class a8g {
+    public static final pr6 a = new pr6("MediaSessionUtils", null);
+
+    public static ArrayList a(mke mkeVar) {
+        try {
+            Parcel T = mkeVar.T(mkeVar.R(), 3);
+            ArrayList createTypedArrayList = T.createTypedArrayList(h28.CREATOR);
+            T.recycle();
+            return createTypedArrayList;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getNotificationActions", mke.class.getSimpleName()};
+            pr6 pr6Var = a;
+            Log.e(pr6Var.a, pr6Var.d("Unable to call %s on %s.", objArr), e);
+            return null;
+        }
+    }
+
+    public static int[] b(mke mkeVar) {
+        try {
+            Parcel T = mkeVar.T(mkeVar.R(), 4);
+            int[] createIntArray = T.createIntArray();
+            T.recycle();
+            return createIntArray;
+        } catch (RemoteException e) {
+            Object[] objArr = {"getCompactViewActionIndices", mke.class.getSimpleName()};
+            pr6 pr6Var = a;
+            Log.e(pr6Var.a, pr6Var.d("Unable to call %s on %s.", objArr), e);
+            return null;
+        }
+    }
 }

@@ -1,150 +1,17 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class z31 implements zbd {
-    public Object a = c41.p;
-    public zd1 b;
-    public final /* synthetic */ a41 c;
+public final /* synthetic */ class z31 extends a25 implements o15 {
+    public static final z31 a = new z31(2, a41.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
-    public z31(a41 a41Var) {
-        this.c = a41Var;
-    }
-
-    @Override // zbd
-    public final void a(rha rhaVar, int i) {
-        zd1 zd1Var = this.b;
-        if (zd1Var != null) {
-            zd1Var.a(rhaVar, i);
-        }
-    }
-
-    public final Object b(y13 y13Var) {
-        wm1 wm1Var;
-        wm1 wm1Var2;
-        Object obj = this.a;
-        boolean z = true;
-        if (obj == c41.p || obj == c41.l) {
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = a41.f;
-            a41 a41Var = this.c;
-            wm1 wm1Var3 = (wm1) atomicReferenceFieldUpdater.get(a41Var);
-            while (true) {
-                if (a41Var.s()) {
-                    this.a = c41.l;
-                    Throwable k = a41Var.k();
-                    if (k != null) {
-                        int i = w9b.a;
-                        throw k;
-                    }
-                    z = false;
-                } else {
-                    long andIncrement = a41.c.getAndIncrement(a41Var);
-                    long j = c41.b;
-                    long j2 = andIncrement / j;
-                    int i2 = (int) (andIncrement % j);
-                    if (wm1Var3.d != j2) {
-                        wm1 h = a41Var.h(j2, wm1Var3);
-                        if (h != null) {
-                            wm1Var = h;
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        wm1Var = wm1Var3;
-                    }
-                    Object C = a41Var.C(wm1Var, i2, andIncrement, null);
-                    e36 e36Var = c41.m;
-                    if (C == e36Var) {
-                        w5c.h("unreachable");
-                        return null;
-                    }
-                    e36 e36Var2 = c41.o;
-                    if (C == e36Var2) {
-                        if (andIncrement < a41Var.o()) {
-                            wm1Var.b();
-                        }
-                        wm1Var3 = wm1Var;
-                    } else {
-                        if (C == c41.n) {
-                            zd1 a = tje.a(jef.a(y13Var));
-                            try {
-                                this.b = a;
-                                Object C2 = a41Var.C(wm1Var, i2, andIncrement, this);
-                                if (C2 == e36Var) {
-                                    a(wm1Var, i2);
-                                } else {
-                                    if (C2 == e36Var2) {
-                                        if (andIncrement < a41Var.o()) {
-                                            wm1Var.b();
-                                        }
-                                        wm1 wm1Var4 = (wm1) a41.f.get(a41Var);
-                                        while (true) {
-                                            if (a41Var.s()) {
-                                                zd1 zd1Var = this.b;
-                                                zd1Var.getClass();
-                                                this.b = null;
-                                                this.a = c41.l;
-                                                Throwable k2 = a41Var.k();
-                                                if (k2 == null) {
-                                                    zd1Var.resumeWith(Boolean.FALSE);
-                                                } else {
-                                                    zd1Var.resumeWith(new tv9(k2));
-                                                }
-                                            } else {
-                                                long andIncrement2 = a41.c.getAndIncrement(a41Var);
-                                                long j3 = c41.b;
-                                                long j4 = andIncrement2 / j3;
-                                                int i3 = (int) (andIncrement2 % j3);
-                                                if (wm1Var4.d != j4) {
-                                                    wm1 h2 = a41Var.h(j4, wm1Var4);
-                                                    if (h2 != null) {
-                                                        wm1Var2 = h2;
-                                                    } else {
-                                                        continue;
-                                                    }
-                                                } else {
-                                                    wm1Var2 = wm1Var4;
-                                                }
-                                                C2 = a41Var.C(wm1Var2, i3, andIncrement2, this);
-                                                wm1 wm1Var5 = wm1Var2;
-                                                if (C2 == c41.m) {
-                                                    a(wm1Var5, i3);
-                                                    break;
-                                                }
-                                                if (C2 == c41.o) {
-                                                    if (andIncrement2 < a41Var.o()) {
-                                                        wm1Var5.b();
-                                                    }
-                                                    wm1Var4 = wm1Var5;
-                                                } else {
-                                                    if (C2 == c41.n) {
-                                                        throw new IllegalStateException("unexpected");
-                                                    }
-                                                    wm1Var5.b();
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        wm1Var.b();
-                                    }
-                                    this.a = C2;
-                                    this.b = null;
-                                    a.A(Boolean.TRUE, null);
-                                }
-                                return a.q();
-                            } catch (Throwable th) {
-                                a.z();
-                                throw th;
-                            }
-                        }
-                        wm1Var.b();
-                        this.a = C;
-                    }
-                }
-            }
-        }
-        return Boolean.valueOf(z);
+    @Override // o15
+    public final Object invoke(Object obj, Object obj2) {
+        long longValue = ((Number) obj).longValue();
+        um1 um1Var = (um1) obj2;
+        um1 um1Var2 = a41.a;
+        y31 y31Var = um1Var.g;
+        y31Var.getClass();
+        return new um1(longValue, um1Var, y31Var, 0);
     }
 }

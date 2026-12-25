@@ -1,48 +1,52 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xcd implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f81 b;
-    public final /* synthetic */ i01 c;
-    public final /* synthetic */ h8c d;
+public final class xcd extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {cn.M(24.0f), cn.M(24.0f), cn.M(24.0f), cn.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
 
-    public /* synthetic */ xcd(f81 f81Var, i01 i01Var, h8c h8cVar, byte b) {
-        this.a = b;
-        this.b = f81Var;
-        this.c = i01Var;
-        this.d = h8cVar;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        byte b = this.a;
-        h8c h8cVar = this.d;
-        i01 i01Var = this.c;
-        f81 f81Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                f81Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new d61(i01Var.H, h8cVar).f0(str, false);
-                    break;
-                } else {
-                    i01Var.dismiss();
-                    break;
-                }
-            default:
-                f81Var.setLoading(false);
-                if (str == null) {
-                    i01Var.dismiss();
-                    break;
-                } else {
-                    new d61(i01Var.H, h8cVar).f0(str, false);
-                    break;
-                }
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

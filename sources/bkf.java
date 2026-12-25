@@ -1,163 +1,64 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public abstract class bkf {
-    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        String b;
-        do {
-            b = b(bufferedInputStream, arrayList);
-            if (b == null) {
-                wo6.o("Unexpected EOF in header");
-                return null;
-            }
-        } while (b.startsWith("#"));
-        return b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0082, code lost:
-    
-        return r0.toString();
-     */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static String b(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        StringBuilder sb = new StringBuilder();
-        while (true) {
-            bufferedInputStream.mark(1);
-            int read = bufferedInputStream.read();
-            if (read == -1) {
-                if (sb.length() == 0) {
-                    return null;
-                }
-                return sb.toString();
-            }
-            if (Character.isWhitespace(read)) {
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else if (read == 35) {
-                StringBuilder sb2 = new StringBuilder();
-                while (true) {
-                    int read2 = bufferedInputStream.read();
-                    if (read2 == -1 || read2 == 10) {
-                        break;
-                    }
-                    if (read2 != 13) {
-                        sb2.append((char) read2);
-                    }
-                }
-                arrayList.add(sb2.toString());
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else {
-                sb.append((char) read);
-                while (true) {
-                    bufferedInputStream.mark(1);
-                    int read3 = bufferedInputStream.read();
-                    if (read3 == -1 || Character.isWhitespace(read3)) {
-                        break;
-                    }
-                    if (read3 == 35) {
-                        bufferedInputStream.reset();
-                        return sb.toString();
-                    }
-                    sb.append((char) read3);
-                }
-            }
-        }
-    }
-
-    public static int c(String str, String str2) {
+    public static final Object a(y49 y49Var, sl4 sl4Var, w13 w13Var) {
+        x49 x49Var;
+        int i;
         try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt > 0) {
-                return parseInt;
-            }
-            throw new IOException("Invalid " + str2 + ": " + parseInt);
-        } catch (NumberFormatException e) {
-            throw new IOException(yz6.n("Invalid ", str2, ": ", str), e);
-        }
-    }
-
-    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
-        String b = b(bufferedInputStream, arrayList);
-        if (!"P5".equals(b)) {
-            wo6.o(y50.i("Not a binary PGM (P5), got: ", b));
-            return null;
-        }
-        int c = c(a(bufferedInputStream, arrayList), "width");
-        int c2 = c(a(bufferedInputStream, arrayList), "height");
-        int c3 = c(a(bufferedInputStream, arrayList), "maxval");
-        if (c3 != 255) {
-            wo6.o(dg9.m(c3, "Only 8-bit PGM supported (maxval=255), got: "));
-            return null;
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
-        int rowBytes = createBitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * c2];
-        ByteBuffer wrap = ByteBuffer.wrap(bArr);
-        byte[] bArr2 = new byte[c];
-        int i = 0;
-        for (int i2 = 0; i2 < c2; i2++) {
-            int i3 = 0;
-            while (i3 < c) {
-                int read = bufferedInputStream.read(bArr2, i3, c - i3);
-                if (read < 0) {
-                    wo6.o("Unexpected EOF");
-                    return null;
+            if (w13Var instanceof x49) {
+                x49Var = (x49) w13Var;
+                int i2 = x49Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    x49Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = x49Var.b;
+                    i = x49Var.c;
+                    if (i != 0) {
+                        blf.b(obj);
+                        if (x49Var.getContext().get(zt7.b) != y49Var) {
+                            qac.g("awaitClose() can only be invoked from the producer context");
+                            return null;
+                        }
+                        x49Var.a = sl4Var;
+                        x49Var.c = 1;
+                        xd1 xd1Var = new xd1(1, fdf.a(x49Var));
+                        xd1Var.s();
+                        y49Var.S(new f73(xd1Var, (byte) 1));
+                        Object q = xd1Var.q();
+                        r23 r23Var = r23.a;
+                        if (q == r23Var) {
+                            return r23Var;
+                        }
+                    } else {
+                        if (i != 1) {
+                            qac.g("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        sl4Var = x49Var.a;
+                        blf.b(obj);
+                    }
+                    sl4Var.invoke();
+                    return etc.a;
                 }
-                i3 += read;
             }
-            System.arraycopy(bArr2, 0, bArr, i, c);
-            i += rowBytes;
-        }
-        createBitmap.copyPixelsFromBuffer(wrap);
-        return createBitmap;
-    }
-
-    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
-        if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
-            wo6.j("Only Bitmap.Config.ALPHA_8 is supported");
-            return;
-        }
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
-        if (list != null && !list.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                gZIPOutputStream.write(yz6.m("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
+            if (i != 0) {
             }
+            sl4Var.invoke();
+            return etc.a;
+        } catch (Throwable th) {
+            sl4Var.invoke();
+            throw th;
         }
-        Charset charset = StandardCharsets.US_ASCII;
-        gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
-        gZIPOutputStream.write("255\n".getBytes(charset));
-        int rowBytes = bitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * height];
-        bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
-        int i = 0;
-        int i2 = 0;
-        while (i < height) {
-            gZIPOutputStream.write(bArr, i2, width);
-            i++;
-            i2 += rowBytes;
-        }
+        x49Var = new x49(w13Var);
+        Object obj2 = x49Var.b;
+        i = x49Var.c;
     }
 }

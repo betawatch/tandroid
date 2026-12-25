@@ -1,37 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class l0g extends h7g {
-    private static final l0g zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        l0g l0gVar = new l0g();
-        zzb = l0gVar;
-        h7g.e(l0g.class, l0gVar);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class l0g extends a3c implements gj0 {
+    public TaskCompletionSource d;
+    public final /* synthetic */ n8e[] e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l0g(n8e[] n8eVarArr) {
+        super(null, false, 9004);
+        this.e = n8eVarArr;
     }
 
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // gj0
+    public final void a(vu9 vu9Var) {
+        Exception gr4Var;
+        Status status = (Status) vu9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
         }
-        if (i2 == 2) {
-            return new e9g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", bs5.n, "zzf"});
+        String str = status.b;
+        if (str == null || str.isEmpty()) {
+            str = "User Action indexing error, please try again.";
         }
-        if (i2 == 3) {
-            return new l0g();
+        switch (status.a) {
+            case 17510:
+                gr4Var = new gr4(str);
+                break;
+            case 17511:
+                gr4Var = new gr4(str);
+                break;
+            case 17512:
+            default:
+                gr4Var = new br4(str);
+                break;
+            case 17513:
+                gr4Var = new gr4(str);
+                break;
+            case 17514:
+                gr4Var = new owd(str);
+                break;
         }
-        if (i2 == 4) {
-            return new j1f(zzb);
+        taskCompletionSource.setException(gr4Var);
+    }
+
+    @Override // a3c
+    public final void c(vb5 vb5Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        wwd wwdVar = (wwd) ((uxd) vb5Var).k();
+        pa3 pa3Var = new pa3(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = x7e.a;
+        obtain.writeStrongBinder(pa3Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            wwdVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

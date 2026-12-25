@@ -1,46 +1,30 @@
 // default package
 
-import j$.util.Objects;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class iba {
+    public static final iba a;
+    public static final iba b;
+    public static final iba c;
+    public static final /* synthetic */ iba[] d;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class iba extends na {
-    public final kba c;
-    public final String d;
-
-    public iba(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    static {
+        iba ibaVar = new iba("NETWORK_UNMETERED", 0);
+        a = ibaVar;
+        iba ibaVar2 = new iba("DEVICE_IDLE", 1);
+        b = ibaVar2;
+        iba ibaVar3 = new iba("DEVICE_CHARGING", 2);
+        c = ibaVar3;
+        d = new iba[]{ibaVar, ibaVar2, ibaVar3};
     }
 
-    public final boolean equals(Object obj) {
-        kba kbaVar;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || iba.class != obj.getClass()) {
-            return false;
-        }
-        iba ibaVar = (iba) obj;
-        if (this.a != ibaVar.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, ibaVar.d);
-        }
-        kba kbaVar2 = this.c;
-        return kbaVar2 == null || (kbaVar = ibaVar.c) == null || kbaVar2.d == kbaVar.d;
+    public static iba valueOf(String str) {
+        return (iba) Enum.valueOf(iba.class, str);
     }
 
-    public iba(kba kbaVar) {
-        super(2, false);
-        this.c = kbaVar;
-    }
-
-    public iba(int i) {
-        super(i, false);
-        this.c = null;
+    public static iba[] values() {
+        return (iba[]) d.clone();
     }
 }

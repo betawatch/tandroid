@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ypf implements y68 {
-    public static final ypf a = new ypf();
+import java.io.UnsupportedEncodingException;
 
-    static {
-        xyb.w(xyb.p(xae.class, new s8e(1)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class ypf {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            throw new Error(e);
+        }
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(String str) {
+        if (str == null) {
+            return 0;
         }
-        throw null;
+        try {
+            return str.getBytes("UTF-8").length;
+        } catch (UnsupportedEncodingException unused) {
+            throw new RuntimeException();
+        }
     }
 }

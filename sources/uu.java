@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class uu extends lge {
+public abstract class uu extends dfe {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class uu extends lge {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            exb.a(sb, obj, null);
+            gwb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -76,16 +76,16 @@ public abstract class uu extends lge {
         jArr.getClass();
         int length = jArr.length;
         if (length == 0) {
-            return y94.a;
+            return w94.a;
         }
         int i = 0;
         if (length == 1) {
-            return kq2.a(Long.valueOf(jArr[0]));
+            return iq2.a(Long.valueOf(jArr[0]));
         }
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = ide.f(i, 1, jArr[i], arrayList);
+            i = u9e.f(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class uu extends lge {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new ku(objArr)) : kq2.a(objArr[0]) : y94.a;
+        return length != 0 ? length != 1 ? new ArrayList(new ku(objArr)) : iq2.a(objArr[0]) : w94.a;
     }
 }

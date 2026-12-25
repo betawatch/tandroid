@@ -1,6 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface lqc {
+public final class lqc {
+    public final float a;
+    public final int b;
+    public final int c;
+
+    public lqc(float f, int i, int i2) {
+        this.a = f;
+        this.b = i;
+        this.c = i2;
+    }
 }

@@ -1,48 +1,95 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lye extends c4 {
-    public static final Parcelable.Creator<lye> CREATOR = new gre(19);
-    public final tkf[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+public final class lye extends xve {
+    public static final Object[] I;
+    public static final lye J;
+    public final transient int H;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
-    public lye(tkf[] tkfVarArr, String str, boolean z, Account account) {
-        this.a = tkfVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    static {
+        Object[] objArr = new Object[0];
+        I = objArr;
+        J = new lye(0, 0, 0, objArr, objArr);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof lye) {
-            lye lyeVar = (lye) obj;
-            if (tjf.a(this.b, lyeVar.b) && tjf.a(Boolean.valueOf(this.c), Boolean.valueOf(lyeVar.c)) && tjf.a(this.d, lyeVar.d) && Arrays.equals(this.a, lyeVar.a)) {
-                return true;
+    public lye(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 5);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.H = i3;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.x;
+            if (objArr.length != 0) {
+                int a = euf.a(obj.hashCode());
+                while (true) {
+                    int i = a & this.y;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    a = i + 1;
+                }
             }
         }
         return false;
     }
 
+    @Override // xve, java.util.Collection, java.util.Set
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+        return this.w;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.o(parcel, 1, this.a, i);
-        umf.l(parcel, 2, this.b);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        umf.k(parcel, 4, this.d, i);
-        umf.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        bve bveVar = this.n;
+        if (bveVar == null) {
+            bveVar = bve.z(this.H, this.s);
+            this.n = bveVar;
+        }
+        return bveVar.listIterator(0);
+    }
+
+    @Override // vqd
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.H;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // vqd
+    public final int q() {
+        return this.H;
+    }
+
+    @Override // vqd
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.H;
+    }
+
+    @Override // vqd
+    public final Object[] x() {
+        return this.s;
     }
 }

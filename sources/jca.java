@@ -1,23 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface jca {
-    h45 a();
+public final class jca {
+    public static final jca b;
+    public final j16 a;
 
-    void b(Object obj, Object obj2);
+    static {
+        r29 r29Var = new r29((byte) 11);
+        r29Var.b = j16.p(2, 1, 5);
+        b = new jca(r29Var);
+    }
 
-    void c(Object obj);
+    public jca(r29 r29Var) {
+        this.a = (j16) r29Var.b;
+    }
 
-    boolean d(Object obj);
+    public final boolean equals(Object obj) {
+        return (obj instanceof jca) && this.a.equals(((jca) obj).a);
+    }
 
-    boolean e(h45 h45Var, h45 h45Var2);
-
-    int f(h45 h45Var);
-
-    void g(Object obj, fxd fxdVar);
-
-    int h(h45 h45Var);
-
-    void i(Object obj, xh0 xh0Var, if4 if4Var);
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
+    }
 }

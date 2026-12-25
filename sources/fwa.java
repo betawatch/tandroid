@@ -1,40 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fwa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jxa b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ fwa(jxa jxaVar, byte b) {
-        this.a = b;
-        this.b = jxaVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class fwa extends xr3 {
+    public final /* synthetic */ gwa n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fwa(gwa gwaVar, Context context, int i, z6c z6cVar) {
+        super(i, z6cVar, context, true, true);
+        this.n = gwaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jxa jxaVar = this.b;
-        switch (b) {
-            case 0:
-                jxaVar.u2 = true;
-                oz4 oz4Var = jxaVar.s2;
-                oz4Var.r.setText("");
-                cn.I3(oz4Var.r);
-                break;
-            default:
-                hz6 hz6Var = new hz6((byte) 23);
-                if (!jxaVar.d) {
-                    hz6Var.run();
-                    break;
+    @Override // xr3, zn9
+    public final void t(vo9 vo9Var, int i) {
+        TLRPC.Chat chat;
+        ms5 ms5Var = (ms5) vo9Var.a;
+        jwa jwaVar = this.n.O;
+        TLRPC.User user = null;
+        if (jwaVar.b2 || jwaVar.c2) {
+            int i2 = d7c.Wg;
+            int i3 = d7c.Og;
+            f8c.X(ms5Var.b, i2, null);
+            ms5Var.L = i3;
+            ms5Var.w.b(d7c.v5, i3, d7c.w5);
+        }
+        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) i57.e0(jwaVar.a).m1.get(i);
+        TLRPC.Peer peer = tL_topPeer.peer;
+        long j = peer.user_id;
+        if (j != 0) {
+            user = cq7.w1(jwaVar.a).b2(Long.valueOf(tL_topPeer.peer.user_id));
+            chat = null;
+        } else {
+            long j2 = peer.channel_id;
+            if (j2 != 0) {
+                j = -j2;
+                chat = cq7.w1(jwaVar.a).O0(Long.valueOf(tL_topPeer.peer.channel_id));
+            } else {
+                long j3 = peer.chat_id;
+                if (j3 != 0) {
+                    j = -j3;
+                    chat = cq7.w1(jwaVar.a).O0(Long.valueOf(tL_topPeer.peer.chat_id));
                 } else {
-                    oz4 oz4Var2 = jxaVar.s2;
-                    if (oz4Var2 != null) {
-                        cn.x1(oz4Var2.r);
-                    }
-                    cn.h3(hz6Var, 300L);
-                    break;
+                    chat = null;
+                    j = 0;
                 }
+            }
+        }
+        boolean z = j == ms5Var.getDialogId();
+        ms5Var.setTag(Long.valueOf(j));
+        ms5Var.a(j, true, user != null ? lvc.k(user, true) : chat != null ? chat.title : "");
+        boolean z2 = jwaVar.O1.h(j) >= 0;
+        if (ms5Var.x) {
+            ms5Var.w.a(z2, z);
         }
     }
 }

@@ -1,15 +1,85 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class x8a extends ko0 {
-    @Override // ko0
-    public final io0 c(View view, ao0 ao0Var, boolean z) {
-        io0 c = super.c(view, ao0Var, z);
-        c.S = new xa5(cn.O(1.1f), (Math.round(68.85f) << 24) | 16777215, cn.O(1.05f), (Math.round(58.65f) << 24) | 16777215, cn.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class x8a {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
+
+    public final String a(String str, String str2, String str3, boolean z) {
+        int length = str.length();
+        int i = this.a;
+        if (length < i) {
+            return null;
+        }
+        int i2 = 0;
+        Matcher matcher = c.matcher(str.substring(0, i));
+        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            bn8 bn8Var = (bn8) obj;
+            if (parseInt >= bn8Var.a && parseInt <= bn8Var.b && str.length() <= bn8Var.c) {
+                if (z) {
+                    int i4 = bn8Var.d;
+                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
+                        return bn8Var.a(str, str2, str3);
+                    }
+                } else if (str3 == null) {
+                    if (str2 == null) {
+                        return bn8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null && (bn8Var.d & 2) != 0) {
+                        return bn8Var.a(str, str2, str3);
+                    }
+                } else {
+                    if ((bn8Var.d & 1) != 0) {
+                        return bn8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null) {
+                        return bn8Var.a(str, str2, str3);
+                    }
+                    continue;
+                }
+            }
+        }
+        if (z) {
+            return null;
+        }
+        if (str2 != null) {
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                bn8 bn8Var2 = (bn8) obj2;
+                if (parseInt >= bn8Var2.a && parseInt <= bn8Var2.b && str.length() <= bn8Var2.c && (str3 == null || (bn8Var2.d & 1) != 0)) {
+                    return bn8Var2.a(str, str2, str3);
+                }
+            }
+            return null;
+        }
+        if (str3 == null) {
+            return null;
+        }
+        ArrayList arrayList3 = this.b;
+        int size3 = arrayList3.size();
+        while (i2 < size3) {
+            Object obj3 = arrayList3.get(i2);
+            i2++;
+            bn8 bn8Var3 = (bn8) obj3;
+            if (parseInt >= bn8Var3.a && parseInt <= bn8Var3.b && str.length() <= bn8Var3.c && (str2 == null || (bn8Var3.d & 2) != 0)) {
+                return bn8Var3.a(str, str2, str3);
+            }
+        }
+        return null;
     }
 }

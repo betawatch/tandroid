@@ -1,21 +1,25 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class pu1 extends fy1 {
-    public final /* synthetic */ yx1 Q;
+public final class pu1 extends c97 {
+    public final /* synthetic */ wx1 l;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pu1(yx1 yx1Var, Context context, h8c h8cVar, kt1 kt1Var, ko0 ko0Var) {
-        super(context, h8cVar, kt1Var, ko0Var);
-        this.Q = yx1Var;
+    public pu1(wx1 wx1Var, tt1 tt1Var, wt1 wt1Var) {
+        super(tt1Var, wt1Var);
+        this.l = wx1Var;
     }
 
-    @Override // fy1, android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        this.Q.Rd.s(3, i == 0, getMeasuredWidth() > 0);
+    @Override // c97
+    public final void e(int i) {
+        if (this.l.yb) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
+            }
+        }
+        this.b = i;
     }
 }

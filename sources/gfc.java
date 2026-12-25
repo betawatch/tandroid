@@ -1,20 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum gfc extends rhc {
+public enum gfc extends hgc {
     public gfc() {
-        super("RawtextLessthanSign", 13);
+        super("Comment", 46);
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (on1Var.m('/')) {
-            bfcVar.e();
-            bfcVar.a(rhc.H);
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        hdc hdcVar = rdcVar.n;
+        char i = mn1Var.i();
+        if (i == 0) {
+            rdcVar.m(this);
+            mn1Var.a();
+            hdcVar.e.append((char) 65533);
+        } else if (i == '-') {
+            rdcVar.a(hgc.o0);
         } else {
-            bfcVar.f('<');
-            bfcVar.c = rhc.e;
+            if (i != 65535) {
+                hdcVar.e.append(mn1Var.g('-', 0));
+                return;
+            }
+            rdcVar.l(this);
+            rdcVar.i();
+            rdcVar.c = hgc.a;
         }
     }
 }

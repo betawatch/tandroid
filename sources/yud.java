@@ -1,49 +1,72 @@
 // default package
 
-import android.os.BadParcelableException;
+import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class yud {
-    static {
-        yud.class.getClassLoader();
+public final class yud extends c4 {
+    public static final Parcelable.Creator<yud> CREATOR = new msd((byte) 15);
+    public final int a;
+    public final IBinder b;
+    public final tx2 c;
+    public final boolean d;
+    public final boolean e;
+
+    public yud(int i, IBinder iBinder, tx2 tx2Var, boolean z, boolean z2) {
+        this.a = i;
+        this.b = iBinder;
+        this.c = tx2Var;
+        this.d = z;
+        this.e = z2;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        Object n5gVar;
+        if (obj == null) {
+            return false;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yud)) {
+            return false;
+        }
+        yud yudVar = (yud) obj;
+        if (!this.c.equals(yudVar.c)) {
+            return false;
+        }
+        Object obj2 = null;
+        IBinder iBinder = this.b;
+        if (iBinder == null) {
+            n5gVar = null;
         } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+            int i = f5.b;
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+            n5gVar = queryLocalInterface instanceof dv5 ? (dv5) queryLocalInterface : new n5g(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
         }
+        IBinder iBinder2 = yudVar.b;
+        if (iBinder2 != null) {
+            int i2 = f5.b;
+            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+            obj2 = queryLocalInterface2 instanceof dv5 ? (dv5) queryLocalInterface2 : new n5g(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+        }
+        return lif.a(n5gVar, obj2);
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
-    }
-
-    public static void d(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        nlf.f(parcel, 2, this.b);
+        nlf.k(parcel, 3, this.c, i);
+        nlf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        nlf.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        nlf.s(parcel, r);
     }
 }

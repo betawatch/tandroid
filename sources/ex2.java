@@ -1,30 +1,27 @@
 // default package
 
-import java.util.function.LongSupplier;
+import java.util.Set;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ex2 extends uw2 {
-    public long d;
-    public long e;
-    public long f;
+public final class ex2 extends sw2 {
+    public Object d;
 
-    public final fx2 u(ix2 ix2Var) {
-        long j = this.d;
-        r(j >= this.e && j <= this.f, Long.valueOf(j));
-        final long j2 = this.d;
-        fx2 fx2Var = new fx2(s(), new LongSupplier() { // from class: dx2
-            @Override // java.util.function.LongSupplier
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(ix2Var, fx2Var);
+    public final fx2 u(gx2 gx2Var) {
+        fx2 fx2Var = new fx2(s(), (Set) this.d, this.a);
+        q(gx2Var, fx2Var);
         return fx2Var;
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    public final hx2 v(gx2 gx2Var) {
+        hx2 hx2Var = new hx2(this.a, s(), (String) this.d);
+        q(gx2Var, hx2Var);
+        return hx2Var;
+    }
+
+    public final ix2 w(gx2 gx2Var) {
+        ix2 ix2Var = new ix2(s(), (Set) this.d, this.a);
+        q(gx2Var, ix2Var);
+        return ix2Var;
     }
 }

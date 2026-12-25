@@ -1,41 +1,28 @@
 // default package
 
-import java.util.Map;
+import android.os.Build;
+import android.webkit.WebView;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class oqf {
-    public static xrc a(xrc xrcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (xrcVar == null) {
-            if (strArr == null) {
+    public static InvocationHandler a() {
+        ClassLoader classLoader;
+        if (Build.VERSION.SDK_INT >= 28) {
+            classLoader = hq.v();
+        } else {
+            try {
+                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
+                declaredMethod.setAccessible(true);
+                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
+            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
+                qac.k(e);
                 return null;
             }
-            if (strArr.length == 1) {
-                return (xrc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                xrc xrcVar2 = new xrc();
-                int length = strArr.length;
-                while (i < length) {
-                    xrcVar2.a((xrc) map.get(strArr[i]));
-                    i++;
-                }
-                return xrcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                xrcVar.a((xrc) map.get(strArr[0]));
-                return xrcVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    xrcVar.a((xrc) map.get(strArr[i]));
-                    i++;
-                }
-            }
         }
-        return xrcVar;
+        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
     }
 }

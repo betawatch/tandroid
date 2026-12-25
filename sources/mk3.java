@@ -1,37 +1,34 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.Callable;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mk3 implements qk3 {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mk3 implements Callable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pk3 b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TimeUnit f;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ mk3(pk3 pk3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+    public /* synthetic */ mk3(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = pk3Var;
-        this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // qk3
-    public final ScheduledFuture b(ew6 ew6Var) {
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        pk3 pk3Var = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                return pk3Var.b.scheduleAtFixedRate(new nk3(pk3Var, runnable, ew6Var, (byte) 0), this.d, this.e, this.f);
+                return ((nk3) obj3).a.submit(new bk3((Callable) obj2, (bw6) obj, (byte) 1));
             default:
-                return pk3Var.b.scheduleWithFixedDelay(new nk3(pk3Var, runnable, ew6Var, (byte) 2), this.d, this.e, this.f);
+                return DictationLid.e((byte[]) obj3, (int[]) obj2, (String) obj);
         }
     }
 }

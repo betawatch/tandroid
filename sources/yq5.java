@@ -1,39 +1,52 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class yq5 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class yq5 extends a1b {
+    public final /* synthetic */ br5 n2;
 
-    public yq5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new rq9(looper, (byte) 4);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yq5(br5 br5Var, Context context, s0b s0bVar, br5 br5Var2, xq5 xq5Var, z6c z6cVar) {
+        super(context, 0L, s0bVar, 0, null, null, null, 8, 0, br5Var2, xq5Var, 0, z6cVar, null);
+        this.n2 = br5Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((rq9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new paa(runnable, (byte) 0));
-                break;
-            default:
-                ((rq9) obj).post(runnable);
-                break;
-        }
+    @Override // a1b
+    public final int getInitialTab() {
+        return 8;
     }
 
-    public /* synthetic */ yq5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // a1b
+    public final String getStoriesHashtag() {
+        return this.n2.b;
+    }
+
+    @Override // a1b
+    public final String getStoriesHashtagUsername() {
+        return this.n2.c;
+    }
+
+    @Override // a1b
+    public final boolean w0() {
+        return true;
+    }
+
+    @Override // a1b
+    public final void P0(SparseArray sparseArray) {
+    }
+
+    @Override // a1b
+    public final void X0(boolean z) {
+    }
+
+    @Override // a1b
+    public final void Z0(float f) {
+    }
+
+    @Override // a1b
+    public final void r1(boolean z) {
     }
 }

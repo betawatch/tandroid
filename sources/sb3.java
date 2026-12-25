@@ -1,53 +1,98 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.app.Activity;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.DataAutoDownloadActivity;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class sb3 extends xz6 {
-    public final /* synthetic */ int e;
-    public final /* synthetic */ s5c f;
-    public final /* synthetic */ g5c[] h;
-    public final /* synthetic */ AnimatorSet[] n;
-    public final /* synthetic */ DataAutoDownloadActivity r;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class sb3 {
+    public final SharedPreferences a;
+    public final fr4 b;
+    public final Object c;
+    public TaskCompletionSource d;
+    public boolean e;
+    public boolean f;
+    public Boolean g;
+    public final TaskCompletionSource h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sb3(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, s5c s5cVar, g5c[] g5cVarArr, AnimatorSet[] animatorSetArr) {
-        super(activity);
-        this.r = dataAutoDownloadActivity;
-        this.e = i;
-        this.f = s5cVar;
-        this.h = g5cVarArr;
-        this.n = animatorSetArr;
-        setWillNotDraw(false);
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        n9c.X(textView, l8c.d5, null);
-        j19.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((xo6.a0 ? 5 : 3) | 48);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setImportantForAccessibility(2);
-        addView(textView, mgf.d(-1, -1.0f, (xo6.a0 ? 5 : 3) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        n9c.X(textView2, l8c.h5, null);
-        j19.x(textView2, 1, 16.0f, 1, 1);
-        textView2.setSingleLine(true);
-        textView2.setGravity((xo6.a0 ? 3 : 5) | 48);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, mgf.d(-2, -1.0f, (xo6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
-        a21 a21Var = new a21(activity);
-        this.c = a21Var;
-        a21Var.setReportChanges(true);
-        a21Var.setDelegate(new up4(this, (byte) 18));
-        a21Var.setImportantForAccessibility(2);
-        addView(a21Var, mgf.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
-        setImportantForAccessibility(1);
-        setAccessibilityDelegate(a21Var.getSeekBarAccessibilityDelegate());
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x007c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public sb3(fr4 fr4Var) {
+        Boolean bool;
+        Boolean bool2;
+        PackageManager packageManager;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        Object obj = new Object();
+        this.c = obj;
+        this.d = new TaskCompletionSource();
+        this.e = false;
+        this.f = false;
+        this.h = new TaskCompletionSource();
+        fr4Var.a();
+        Context context = fr4Var.a;
+        this.b = fr4Var;
+        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
+        this.a = sharedPreferences;
+        if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {
+            this.f = false;
+            bool = Boolean.valueOf(sharedPreferences.getBoolean("firebase_crashlytics_collection_enabled", true));
+        } else {
+            bool = null;
+        }
+        if (bool == null) {
+            try {
+                packageManager = context.getPackageManager();
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.e("FirebaseCrashlytics", "Could not read data collection permission from manifest", e);
+            }
+            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_crashlytics_collection_enabled")) {
+                bool2 = Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_crashlytics_collection_enabled"));
+                if (bool2 != null) {
+                    this.f = false;
+                    bool = null;
+                } else {
+                    this.f = true;
+                    bool = Boolean.valueOf(Boolean.TRUE.equals(bool2));
+                }
+            }
+            bool2 = null;
+            if (bool2 != null) {
+            }
+        }
+        this.g = bool;
+        synchronized (obj) {
+            if (a()) {
+                this.d.trySetResult(null);
+                this.e = true;
+            }
+        }
+    }
+
+    public final synchronized boolean a() {
+        boolean z;
+        Boolean bool = this.g;
+        if (bool != null) {
+            z = bool.booleanValue();
+        } else {
+            try {
+                z = this.b.h();
+            } catch (IllegalStateException unused) {
+                z = false;
+            }
+        }
+        String j = y50.j("Crashlytics automatic data collection ", z ? "ENABLED" : "DISABLED", " by ", this.g == null ? "global Firebase setting" : this.f ? "firebase_crashlytics_collection_enabled manifest flag" : "API", ".");
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", j, null);
+        }
+        return z;
     }
 }

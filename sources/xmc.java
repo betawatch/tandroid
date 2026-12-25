@@ -1,48 +1,25 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xmc implements ec6, dc6 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ vwc c;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class xmc {
-    public static final String c;
-    public static final String d;
-    public final rmc a;
-    public final b16 b;
-
-    static {
-        String str = ayc.a;
-        c = "0";
-        d = "1";
+    public /* synthetic */ xmc(vwc vwcVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = vwcVar;
     }
 
-    public xmc(rmc rmcVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= rmcVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = rmcVar;
-        this.b = b16.q(list);
+    @Override // ec6
+    public final void a(String str) {
+        onc.z0(this.a, str, this.b, this.c);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && xmc.class == obj.getClass()) {
-            xmc xmcVar = (xmc) obj;
-            if (this.a.equals(xmcVar.a) && this.b.equals(xmcVar.b)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public xmc(rmc rmcVar, int i) {
-        this(rmcVar, b16.u(Integer.valueOf(i)));
+    @Override // dc6
+    public final void j(Exception exc) {
+        onc.z0(this.a, "en", this.b, this.c);
     }
 }

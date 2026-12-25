@@ -1,35 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vfa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bga b;
-    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
+public final class vfa {
+    public final byte[] a;
+    public final byte[] b;
 
-    public /* synthetic */ vfa(bga bgaVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
-        this.a = b;
-        this.b = bgaVar;
-        this.c = tL_encryptedChatDiscarded;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        bga bgaVar = this.b;
-        switch (b) {
-            case 0:
-                bgaVar.getMessagesController().k4(tL_encryptedChatDiscarded, false);
-                bgaVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                break;
-            default:
-                bgaVar.getMessagesController().k4(tL_encryptedChatDiscarded, false);
-                bgaVar.getMessagesStorage().a2(tL_encryptedChatDiscarded);
-                bgaVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
-                break;
-        }
+    public vfa(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 }

@@ -1,18 +1,11 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class vt5 implements cp4 {
-    public final String a;
-    public final List b;
-    public final boolean c;
+public interface vt5 {
+    void a();
 
-    public vt5(String str, List list, boolean z) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
-    }
+    boolean c(Uri uri, re reVar, boolean z);
 }

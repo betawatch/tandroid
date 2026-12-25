@@ -1,18 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class u91 extends r91 {
-    public final /* synthetic */ da1 d;
+public final class u91 {
+    public long a;
+    public int b;
+    public long c;
+    public final SparseArray d = new SparseArray();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u91(da1 da1Var, Context context) {
-        super(context);
-        this.d = da1Var;
-        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = cn.M(5.0f);
-        this.a.setOnClickListener(new j1(this, (byte) 29));
+    public u91(long j) {
+        this.a = j;
+    }
+
+    public final void a(ea1 ea1Var, int i) {
+        SparseArray sparseArray = this.d;
+        v91 v91Var = (v91) sparseArray.get(i, null);
+        if (v91Var == null) {
+            v91Var = new v91();
+            sparseArray.put(i, v91Var);
+        }
+        long j = ea1Var.c;
+        v91Var.a += j;
+        this.c += j;
+        this.b++;
+        v91Var.b.add(ea1Var);
+    }
+
+    public final void b(ea1 ea1Var) {
+        v91 v91Var = (v91) this.d.get(ea1Var.d, null);
+        if (v91Var == null || !v91Var.b.remove(ea1Var)) {
+            return;
+        }
+        long j = v91Var.a;
+        long j2 = ea1Var.c;
+        v91Var.a = j - j2;
+        this.c -= j2;
+        this.b--;
     }
 }

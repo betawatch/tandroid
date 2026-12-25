@@ -1,6 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import org.telegram.messenger.voip.VideoCapturerDevice;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface tyc extends na4 {
+public final /* synthetic */ class tyc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ VideoCapturerDevice b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+
+    public /* synthetic */ tyc(VideoCapturerDevice videoCapturerDevice, int i, long j) {
+        this.b = videoCapturerDevice;
+        this.d = i;
+        this.c = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onStateChanged$6(i, j);
+                break;
+            default:
+                videoCapturerDevice.lambda$onStateChanged$7(j, i);
+                break;
+        }
+    }
+
+    public /* synthetic */ tyc(VideoCapturerDevice videoCapturerDevice, long j, int i) {
+        this.b = videoCapturerDevice;
+        this.c = j;
+        this.d = i;
+    }
 }

@@ -1,62 +1,67 @@
 // default package
 
-import java.util.Arrays;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class im2 implements iha {
-    public final int a;
-    public final int[] b;
-    public final long[] c;
-    public final long[] d;
-    public final long[] e;
-    public final long f;
+public final class im2 {
+    public final of0 a;
+    public final llc b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public long m;
+    public long[] n;
+    public int[] o;
 
-    public im2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
-        this.b = iArr;
-        this.c = jArr;
-        this.d = jArr2;
-        this.e = jArr3;
-        int length = iArr.length;
-        this.a = length;
-        if (length <= 0) {
-            this.f = 0L;
-        } else {
-            int i = length - 1;
-            this.f = jArr2[i] + jArr3[i];
+    public im2(int i, of0 of0Var, llc llcVar, boolean z) {
+        int i2 = of0Var.d;
+        this.a = of0Var;
+        this.f = z;
+        int a = of0Var.a();
+        boolean z2 = true;
+        if (a != 1 && a != 2) {
+            z2 = false;
         }
+        tjf.f(z2);
+        int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
+        this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
+        long j = of0Var.b * 1000000;
+        long j2 = of0Var.c;
+        String str = swc.a;
+        this.e = swc.g0(i2, j, j2, RoundingMode.DOWN);
+        this.b = llcVar;
+        this.d = a == 2 ? i3 | 1650720768 : -1;
+        this.m = -1L;
+        this.n = new long[512];
+        this.o = new int[512];
+        this.g = i2;
     }
 
-    @Override // iha
-    public final boolean c() {
-        return true;
+    public final kga a(int i) {
+        return new kga((this.e / this.g) * this.o[i], this.n[i]);
     }
 
-    @Override // iha
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // iha
-    public final hha f(long j) {
-        long[] jArr = this.e;
-        int f = ayc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long[] jArr2 = this.c;
-        kha khaVar = new kha(j2, jArr2[f]);
-        if (j2 >= j || f == this.a - 1) {
-            return new hha(khaVar, khaVar);
+    public final hga b(long j) {
+        if (this.l == 0) {
+            kga kgaVar = new kga(0L, this.m);
+            return new hga(kgaVar, kgaVar);
         }
-        int i = f + 1;
-        return new hha(khaVar, new kha(jArr[i], jArr2[i]));
-    }
-
-    @Override // iha
-    public final long h() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
+        int i = (int) (j / (this.e / this.g));
+        int e = swc.e(this.o, i, true, true);
+        if (this.o[e] == i) {
+            kga a = a(e);
+            return new hga(a, a);
+        }
+        kga a2 = a(e);
+        int i2 = e + 1;
+        return i2 < this.n.length ? new hga(a2, a(i2)) : new hga(a2, a2);
     }
 }

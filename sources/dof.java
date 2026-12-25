@@ -1,18 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class dof {
-    public static final hof a;
-    public static final hof b;
+import android.content.Context;
+import java.util.ArrayList;
 
-    static {
-        hof hofVar = null;
-        try {
-            hofVar = (hof) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class dof implements tof {
+    public final ArrayList a;
+
+    public dof(Context context, lnf lnfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        lnfVar.getClass();
+        arrayList.add(new xpf(context, lnfVar));
+    }
+
+    @Override // tof
+    public final void a(tz tzVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((tof) obj).a(tzVar);
         }
-        a = hofVar;
-        b = new hof();
     }
 }

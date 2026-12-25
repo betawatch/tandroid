@@ -1,27 +1,42 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class pcb extends ClickableSpan {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ meb b;
+public final class pcb {
+    public final byte a;
+    public final byte b;
+    public float c;
 
-    public pcb(meb mebVar, long j) {
-        this.b = mebVar;
-        this.a = j;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pcb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.b.Y1(this.a);
+    public final float a(int i) {
+        byte b = this.b;
+        byte b2 = this.a;
+        if (b == i) {
+            if (b2 == i) {
+                return 1.0f;
+            }
+            return this.c;
+        }
+        if (b2 == i) {
+            return 1.0f - this.c;
+        }
+        return 0.0f;
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
+    public final boolean b(int i) {
+        return this.a == i || this.b == i;
+    }
+
+    public final boolean c(int i) {
+        return this.b == i;
+    }
+
+    public final boolean d(int i) {
+        return this.b == i;
     }
 }

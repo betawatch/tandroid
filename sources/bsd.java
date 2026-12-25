@@ -1,136 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Process;
 import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class bsd {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final ktd b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final std i;
-    public nra m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final otd k = new IBinder.DeathRecipient() { // from class: otd
-        @Override // android.os.IBinder.DeathRecipient
-        public final void binderDied() {
-            bsd bsdVar = bsd.this;
-            int i = 0;
-            bsdVar.b.b("reportBinderDeath", new Object[0]);
-            if (bsdVar.j.get() != null) {
-                w5c.o();
-                return;
-            }
-            bsdVar.b.b("%s : Binder has died.", bsdVar.c);
-            ArrayList arrayList = bsdVar.d;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((mtd) obj).a(new RemoteException(String.valueOf(bsdVar.c).concat(" : Binder has died.")));
-            }
-            bsdVar.d.clear();
-            synchronized (bsdVar.f) {
-                bsdVar.e();
-            }
-        }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
+    public final String a;
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [otd] */
-    public bsd(Context context, ktd ktdVar, String str, Intent intent, std stdVar) {
-        this.a = context;
-        this.b = ktdVar;
-        this.c = str;
-        this.h = intent;
-        this.i = stdVar;
+    public bsd(String str) {
+        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
     }
 
-    public static void b(bsd bsdVar, mtd mtdVar) {
-        IInterface iInterface = bsdVar.n;
-        ktd ktdVar = bsdVar.b;
-        ArrayList arrayList = bsdVar.d;
-        int i = 0;
-        if (iInterface != null || bsdVar.g) {
-            if (!bsdVar.g) {
-                mtdVar.run();
-                return;
-            } else {
-                ktdVar.b("Waiting to bind to the service.", new Object[0]);
-                arrayList.add(mtdVar);
-                return;
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = jz6.o(str2, " [", TextUtils.join(", ", objArr), "]");
             }
         }
-        ktdVar.b("Initiate binding to the service.", new Object[0]);
-        arrayList.add(mtdVar);
-        nra nraVar = new nra(bsdVar, (byte) 1);
-        bsdVar.m = nraVar;
-        bsdVar.g = true;
-        if (bsdVar.a.bindService(bsdVar.h, nraVar, 1)) {
-            return;
-        }
-        ktdVar.b("Failed to bind to the service.", new Object[0]);
-        bsdVar.g = false;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((mtd) obj).a(new csd("Failed to bind to the service."));
-        }
-        arrayList.clear();
+        return jz6.n(str, " : ", str2);
     }
 
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
-            }
-            handler = (Handler) hashMap.get(this.c);
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
         }
-        return handler;
     }
 
-    public final void c(mtd mtdVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new qtd(this, mtdVar.c(), taskCompletionSource, mtdVar));
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
     }
 
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
         }
-        a().post(new asd(this, (byte) 1));
-    }
-
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
     }
 }

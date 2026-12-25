@@ -1,32 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class tu1 extends cv8 {
-    @Override // cv8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f > 0.0f) {
-            ViewGroup viewGroup = this.e;
-            if (viewGroup instanceof eg2) {
-                eg2 eg2Var = (eg2) viewGroup;
-                int max = (int) Math.max(f4, f3);
-                int min = (int) Math.min(f5, eg2Var.getMeasuredHeight() + f3);
-                RectF rectF = cn.P;
-                rectF.set(f2, max, eg2Var.getMeasuredWidth() + f2, min);
-                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-                canvas.translate(f2, f3 + eg2Var.getPaddingTop());
-                eg2Var.lc = true;
-                eg2Var.k1(canvas);
-                if (eg2Var.Y3() && eg2Var.getCurrentMessagesGroup() == null) {
-                    eg2Var.B1(1.0f, canvas, false);
-                }
-                eg2Var.lc = false;
-                canvas.restore();
-            }
-        }
+public final class tu1 extends w24 {
+    public final /* synthetic */ wx1 R;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tu1(wx1 wx1Var, wx1 wx1Var2, FrameLayout frameLayout, tt1 tt1Var, int i, long j, long j2) {
+        super(wx1Var2, frameLayout, tt1Var, i, j, j2);
+        this.R = wx1Var;
+    }
+
+    @Override // w24
+    public final void h() {
+        this.R.rd();
     }
 }

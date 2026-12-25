@@ -3,64 +3,91 @@
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class cl9 extends zo9 {
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ h8c e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ jl9 h;
+public final class cl9 extends tn9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ gl9 d;
 
-    public cl9(jl9 jl9Var, int i, Context context, h8c h8cVar, boolean z) {
-        this.h = jl9Var;
-        this.c = i;
-        this.d = context;
-        this.e = h8cVar;
-        this.f = z;
+    public cl9(gl9 gl9Var, Context context) {
+        this.d = gl9Var;
+        this.c = context;
     }
 
-    @Override // zo9
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        int i = vo9Var.f;
+        return i == 3 || i == 2;
+    }
+
+    @Override // zn9
     public final int b() {
-        jl9 jl9Var = this.h;
-        return jl9Var.n.size() + ((jl9Var.L.isEmpty() || pq7.v1(this.c).R3()) ? 0 : 1);
+        gl9 gl9Var = this.d;
+        return gl9Var.f + (gl9Var.e < 0 ? gl9Var.getMediaDataController().h.size() : 0) + 1;
     }
 
-    @Override // zo9
+    @Override // zn9
     public final int d(int i) {
-        return i < this.h.n.size() ? 0 : 1;
-    }
-
-    @Override // zo9
-    public final void t(vp9 vp9Var, int i) {
-        if (vp9Var.f == 0) {
-            ((zk9) vp9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
+        if (i == 0) {
+            return 0;
         }
+        gl9 gl9Var = this.d;
+        if (i == gl9Var.c) {
+            return 2;
+        }
+        if (i == gl9Var.e) {
+            return 3;
+        }
+        return i == b() - 1 ? 4 : 1;
     }
 
-    @Override // zo9
-    public final vp9 x(ViewGroup viewGroup, int i) {
-        FrameLayout zk9Var;
-        if (i != 0) {
-            jl9 jl9Var = this.h;
-            bh7 bh7Var = jl9Var.N;
-            if (bh7Var == null) {
-                jl9Var.e();
-            } else if (bh7Var.getParent() != null) {
-                ((ViewGroup) jl9Var.N.getParent()).removeView(jl9Var.N);
-            }
-            Context context = this.d;
-            zk9Var = new FrameLayout(context);
-            View view = new View(context);
-            n9c.i(view, n9c.K(0.06f, l8c.y8), this.e);
-            zk9Var.addView(view, mgf.c(8.0f, -1));
-            zk9Var.addView(jl9Var.N, mgf.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        int i2;
+        int i3;
+        if (d(i) != 1) {
+            return;
+        }
+        rd0 rd0Var = (rd0) vo9Var.a;
+        gl9 gl9Var = this.d;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) gl9Var.getMediaDataController().h.get(i - gl9Var.d);
+        String str = tL_availableReaction.reaction;
+        i2 = ((e) gl9Var).currentAccount;
+        boolean contains = str.contains(i57.e0(i2).T());
+        i3 = ((e) gl9Var).currentAccount;
+        rd0Var.a(tL_availableReaction, contains, i3);
+    }
+
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        dx5 dx5Var;
+        View view;
+        gl9 gl9Var = this.d;
+        Context context = this.c;
+        if (i == 0) {
+            dx5Var = ((e) gl9Var).parentLayout;
+            dac dacVar = new dac(context, dx5Var, 2);
+            dacVar.setImportantForAccessibility(4);
+            dacVar.y = gl9Var;
+            view = dacVar;
+        } else if (i == 2) {
+            m4c m4cVar = new m4c(context);
+            m4cVar.setText(uo6.M0(2131751275, null));
+            view = m4cVar;
+        } else if (i == 3) {
+            fl9 fl9Var = new fl9(gl9Var, context);
+            fl9Var.a(false);
+            view = fl9Var;
+        } else if (i != 4) {
+            view = new rd0(context, true, true);
         } else {
-            zk9Var = new zk9(0, this.c, this.e, this.d, true, this.f);
+            View la2Var = new la2(context, (byte) 22);
+            la2Var.setTag(-33024);
+            view = la2Var;
         }
-        return new eo9(zk9Var);
+        return new en9(view);
     }
 }

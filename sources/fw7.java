@@ -1,46 +1,27 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fw7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kw7 b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class fw7 extends w13 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ hw7 e;
+    public int f;
 
-    public /* synthetic */ fw7(kw7 kw7Var, byte b) {
-        this.a = b;
-        this.b = kw7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fw7(hw7 hw7Var, v13 v13Var) {
+        super(v13Var);
+        this.e = hw7Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        kw7 kw7Var = this.b;
-        switch (b) {
-            case 0:
-                jw7 jw7Var = kw7Var.k2;
-                HashSet hashSet = kw7Var.X1;
-                if (hashSet.size() != 0 && jw7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : kw7Var.c2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    jw7Var.a(arrayList);
-                    kw7Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                kw7Var.X1.clear();
-                kw7Var.S1.d.b(true);
-                kw7Var.X0(true, false);
-                break;
-        }
+    @Override // ki0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.c(null, this);
     }
 }

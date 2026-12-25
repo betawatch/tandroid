@@ -1,77 +1,59 @@
 // default package
 
-import android.os.Build;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nw6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sw6 b;
+public final class nw6 extends ReplacementSpan {
+    public final String a;
+    public final boolean b;
+    public final TextPaint c;
+    public final Paint d;
+    public final float e;
+    public final /* synthetic */ pw6 f;
 
-    public /* synthetic */ nw6(sw6 sw6Var, byte b) {
-        this.a = b;
-        this.b = sw6Var;
+    public nw6(pw6 pw6Var, int i, boolean z) {
+        this.f = pw6Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.d = new Paint(1);
+        String valueOf = String.valueOf(i);
+        this.a = valueOf;
+        this.b = z;
+        textPaint.setTextSize(cn.O(11.0f));
+        textPaint.setTypeface(cn.o());
+        this.e = Math.max(cn.M(7.333f), textPaint.measureText(valueOf)) + cn.M(10.0f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        lb5 lb5Var;
-        ob5[] ob5VarArr;
-        byte b = this.a;
-        sw6 sw6Var = this.b;
-        switch (b) {
-            case 0:
-                if (Build.VERSION.SDK_INT >= 31 && (lb5Var = sw6Var.a0) != null) {
-                    lb5Var.c.d = 0L;
-                    sw6Var.b0.c.d = 0L;
-                    sw6Var.k0();
-                    break;
-                }
-                break;
-            case 1:
-                cn.F2(sw6Var.X);
-                break;
-            case 2:
-                sw6Var.x0();
-                break;
-            case 3:
-                mc1.r0(sw6Var);
-                break;
-            case 4:
-                sw6Var.y0();
-                break;
-            case 5:
-                new vz7(sw6Var, sw6Var.getParentActivity()).show();
-                break;
-            case 6:
-                sw6Var.presentFragment(new mc1(ax2.m("needFinishFragment", false)));
-                break;
-            case 7:
-                sw6Var.o0();
-                break;
-            case 8:
-                sw6Var.p0(false);
-                break;
-            default:
-                if (sw6Var.getParentActivity() != null && (ob5VarArr = sw6Var.R) != null) {
-                    float width = ((r0.getWidth() / 2.0f) + (sw6Var.b.getWidth() - ((ob5VarArr[5].getX() + sw6Var.M.getX()) + r0.getWidth()))) / cn.p;
-                    ws5 ws5Var = new ws5(sw6Var.getParentActivity(), 3);
-                    sw6Var.X = ws5Var;
-                    ws5Var.setTranslationY(cn.M(4.0f) + (-sw6Var.S));
-                    sw6Var.X.setPadding(cn.M(7.33f), 0, cn.M(7.33f), 0);
-                    sw6Var.X.r(false);
-                    sw6Var.X.j(true);
-                    sw6Var.X.v(xo6.M0(2131743747, null));
-                    sw6Var.X.p(1.0f, (-width) + 7.33f);
-                    sw6Var.b.addView(sw6Var.X, mgf.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
-                    ws5 ws5Var2 = sw6Var.X;
-                    ws5Var2.u0 = new nw6(sw6Var, (byte) 1);
-                    ws5Var2.d = 8000L;
-                    ws5Var2.y();
-                    ys5.r.b();
-                    break;
-                }
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + cn.M(5.0f);
+        float M2 = ((i3 + i5) / 2.0f) + cn.M(1.0f);
+        float M3 = cn.M(17.333f) / 2.0f;
+        int i6 = this.b ? d7c.xi : d7c.O9;
+        pw6 pw6Var = this.f;
+        int themedColor = pw6Var.getThemedColor(i6);
+        Paint paint2 = this.d;
+        paint2.setColor(themedColor);
+        int themedColor2 = pw6Var.getThemedColor(d7c.m8);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(themedColor2);
+        RectF rectF = cn.P;
+        float f2 = this.e;
+        rectF.set(M, M2 - M3, M + f2, M2 + M3);
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        float B = yw2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
+        String str = this.a;
+        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, B, textPaint);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) Math.ceil(cn.M(5.0f) + this.e);
     }
 }

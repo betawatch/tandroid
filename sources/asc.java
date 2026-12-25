@@ -1,54 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class asc extends sv2 {
-    public final ova d;
-    public final Matrix e;
-    public final Matrix f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class asc extends URLSpan {
+    public final v5c a;
 
-    public asc() {
-        super((byte) 3);
-        this.d = new ova(Shader.TileMode.CLAMP);
-        this.e = new Matrix();
-        this.f = new Matrix();
+    public asc(String str, v5c v5cVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = v5cVar;
     }
 
-    @Override // rjd
-    public final void u0(Canvas canvas, fjd fjdVar) {
-        Bitmap bitmap = fjdVar.h;
-        Paint paint = (Paint) this.a;
-        paint.setAlpha(fjdVar.a);
-        canvas.save();
-        Matrix matrix = fjdVar.c;
-        canvas.concat(matrix);
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-        canvas.restore();
-        Bitmap d = fjdVar.d();
-        ova ovaVar = this.d;
-        ovaVar.c(d);
-        Matrix matrix2 = fjdVar.d;
-        Matrix matrix3 = this.f;
-        matrix2.invert(matrix3);
-        Matrix matrix4 = this.e;
-        matrix4.set(matrix);
-        matrix4.postConcat(matrix3);
-        BitmapShader bitmapShader = ovaVar.d;
-        bitmapShader.setLocalMatrix(matrix4);
-        Paint paint2 = (Paint) this.c;
-        paint2.setShader(bitmapShader);
-        Bitmap bitmap2 = fjdVar.k;
-        paint2.setAlpha(fjdVar.a);
-        canvas.save();
-        canvas.concat(matrix2);
-        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
-        canvas.restore();
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        k31.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        v5c v5cVar = this.a;
+        if (v5cVar != null) {
+            v5cVar.a(textPaint);
+        }
+        textPaint.setUnderlineText(true);
     }
 }

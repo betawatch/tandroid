@@ -1,15 +1,20 @@
 // default package
 
-import android.media.metrics.LogSessionId;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface fp2 {
-    zf3 a(ix4 ix4Var, LogSessionId logSessionId);
+public final class fp2 {
+    public static final fp2 d = new fp2(0, 0 == true ? 1 : 0, 0 == true ? 1 : 0);
+    public final int a;
+    public final int b;
+    public final boolean c;
 
-    boolean b();
+    public /* synthetic */ fp2(int i, int i2, boolean z) {
+        this.c = z;
+        this.a = i;
+        this.b = i2;
+    }
 
-    boolean c();
-
-    zf3 d(ix4 ix4Var, LogSessionId logSessionId);
+    public static fp2 a(int i) {
+        return new fp2(i, -1, false);
+    }
 }

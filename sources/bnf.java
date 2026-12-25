@@ -1,32 +1,161 @@
 // default package
 
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.util.Base64;
-import android.util.Log;
+import android.text.Layout;
+import android.text.TextPaint;
+import java.text.BreakIterator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
 public abstract class bnf {
-    public static boolean a(mda mdaVar, String str) {
-        try {
-            Signature[] signatureArr = mdaVar.getPackageManager().getPackageInfo(str, 64).signatures;
-            if (signatureArr == null || signatureArr.length != 1) {
-                Log.d("SAVerificationClientU", "Wrong number of signatures returned");
-                return false;
+    public static int[] a(int i, int i2, int i3, ArrayList arrayList) {
+        int[] iArr = null;
+        for (int i4 = 1; i4 <= 4; i4++) {
+            iArr = c(i, i4, i3, arrayList);
+            int i5 = 0;
+            for (int i6 : iArr) {
+                i5 += i6;
             }
-            String encodeToString = Base64.encodeToString(signatureArr[0].toByteArray(), 2);
-            boolean equals = encodeToString.equals("MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBBAUAMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDAeFw0wODA4MjEyMzEzMzRaFw0zNjAxMDcyMzEzMzRaMHQxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtHb29nbGUgSW5jLjEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBAKtWLgDYO6IIrgqWbxJOKdoR8qtW0I9Y4sypEwPpt1TTcvZApxsdyxMJZ2JORland2qSGT2y5b+3JKkedxiLDmpHpDsz2WCbdxgxRczfey5YZnTJ4VZbH0xqWVW/8lGmPav5xVwnIiJS6HXk+BVKZF+JcWjAsb/GEuq/eFdpuzSqeYTcfi6idkyugwfYwXFU1+5fZKUaRKYCwkkFQVfcAs1fXA5V+++FGfvjJ/CxURaSxaBvGdGDhfXE28LWuT9ozCl5xw4Yq5OGazvV24mZVSoOO0yZ31j7kYvtwYK6NeADwbSxDdJEqO4k//0zOHKrUiGYXtqw/A0LFFtqoZKFjnkCAQOjgdkwgdYwHQYDVR0OBBYEFMd9jMIhF1Ylmn/Tgt9r45jk14alMIGmBgNVHSMEgZ4wgZuAFMd9jMIhF1Ylmn/Tgt9r45jk14aloXikdjB0MQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLR29vZ2xlIEluYy4xEDAOBgNVBAsTB0FuZHJvaWQxEDAOBgNVBAMTB0FuZHJvaWSCCQDC4IdGZEowjTAMBgNVHRMEBTADAQH/MA0GCSqGSIb3DQEBBAUAA4IBAQBt0lLO74UwLDYKqs6Tm8/yzKkEu116FmH4rkaymUIE0P9KaMftGlMexFlaYjzmB2OxZyl6euNXEsQH8gjwyxCUKRJNexBiGcCEyj6z+a1fuHHvkiaai+KL8W1EyNmgjmyy8AW7P+LLlkR+ho5zEHatRbM/YAnqGcFh5iZBqpknHf1SKMXFh4dd239FJ1jWYfbMDMy3NS5CTMQ2XFI1MvcyUTdZPErjQfTbQe3aDQsQcafEQPD+nqActifKZ0Np0IS9L9kR/wbNvyz6ENwPiTrjV2KRkEjH78ZMcUQXg0L3BYHJ3lc69Vs5Ddf9uUGGMYldX3WfMBEmh/9iFBDAaTCK");
-            boolean equals2 = encodeToString.equals("MIIDxjCCAq6gAwIBAgIUQpOEpEV+tc0MoKDoDiFB5heFCJMwDQYJKoZIhvcNAQELBQAwdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMB4XDTE3MDgyOTIxNTIyMloXDTQ3MDgyOTIxNTIyMlowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC0dvb2dsZSBJbmMuMRAwDgYDVQQLEwdBbmRyb2lkMRAwDgYDVQQDEwdBbmRyb2lkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApYSqhKG2MotkT5U/TGom1gRQzLP8iL740FsyfndkTpLsOVneOsnuwZ5A/Ib7mmQNxpORhNZtVNIrOBLb0kHvlWJmqz8+oV6eBpB+JdMbYd/nYnbiMefxxk+T4essQbhkk++L8bFmX/5V+5ToZsVM6qlwlMocTjigCSbJRj4TJiiP8PFhkgoKWlYlu4RHLjsFcUxW9/TUkE3EaUiYvAOcWlyL12dOKP18ZoUkq1rRGhg9YNhD04ZXsHQ6pGG4kU1ePnthrQu1sB0Xfw79F25sk2V6+BNOP9z2tGUqSL4r6aiOIWLTjQkVR24cEsTuMNrfvFLpfuJ1YugKbwwGqCCQswIDAQABo1AwTjAMBgNVHRMEBTADAQH/MB0GA1UdDgQWBBSKakZvplUINpCyDvLfXl+3qlnPejAfBgNVHSMEGDAWgBSKakZvplUINpCyDvLfXl+3qlnPejANBgkqhkiG9w0BAQsFAAOCAQEAHPKJf87Mlk7oQ+VPeP5laUfu5ImezSCMdgQKql0AohzaMjB6T9UJSQNkOt+C75kUilNqZJrfg5l/2g5/rV17/LZb43Z5gp/nIuuxWiSJ0pjtBLIAKLigJvv0593T/gJdh785W+Wzlu1Q1w4H+HoXOCtsr/dzind3/ahlYceWmmkV/kIb/vyVJh/OZfE7U7oKqN7E4paORUwoTn4dzG9LUdM0EkG/SEkDJZpYTHEodAeZupigXAV0iGfkS7lgZF2Jgt2Hy55Bs34XYFw+cP/AQVByqCItGfKtFwPJNzfUFQsQ8WHmYIOVRje8ChqLLd1ZyTIp+6zPmAZQgnAZyFrwwA==");
-            Log.d("SAVerificationClientU", "Package " + str + " GSA signed status " + equals + " AssistantGo signed status " + equals2);
-            return equals || equals2;
-        } catch (PackageManager.NameNotFoundException e) {
-            String valueOf = String.valueOf(e);
-            StringBuilder sb = new StringBuilder(valueOf.length() + 34);
-            sb.append("Unexpected NameNotFoundException: ");
-            sb.append(valueOf);
-            Log.d("SAVerificationClientU", sb.toString());
-            return false;
+            if (i5 <= i2) {
+                break;
+            }
         }
+        if (iArr == null) {
+            return new int[Math.max(0, i)];
+        }
+        int i7 = 0;
+        for (int i8 : iArr) {
+            i7 += i8;
+        }
+        int i9 = i2 - i7;
+        if (i9 > 0) {
+            int[] c = c(i, 1, i3, arrayList);
+            int i10 = 0;
+            for (int i11 = 0; i11 < i; i11++) {
+                i10 += Math.max(0, c[i11] - iArr[i11]);
+            }
+            if (i10 > 0) {
+                float min = Math.min(1.0f, i9 / i10);
+                for (int i12 = 0; i12 < i; i12++) {
+                    iArr[i12] = iArr[i12] + ((int) Math.floor(Math.max(0, c[i12] - r1) * min));
+                }
+            }
+        }
+        return iArr;
+    }
+
+    public static o1c b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
+        float f;
+        float measureText;
+        float measureText2;
+        o1c o1cVar = new o1c();
+        o1cVar.a = i;
+        int i6 = 1;
+        o1cVar.b = Math.max(1, i2);
+        o1cVar.c = i3;
+        int i7 = 0;
+        o1cVar.e = Math.max(0, Math.min(i4, i5));
+        if (charSequence == null || charSequence.length() == 0 || textPaint == null) {
+            o1cVar.d = o1cVar.e;
+            o1cVar.g = true;
+            return o1cVar;
+        }
+        int length = charSequence.length();
+        for (int i8 = 0; i8 < length; i8++) {
+            if (charSequence.charAt(i8) == '\n') {
+                i6++;
+            }
+        }
+        o1cVar.f = new float[i6];
+        int length2 = charSequence.length();
+        int i9 = 0;
+        int i10 = 0;
+        while (true) {
+            f = 0.0f;
+            if (i7 > length2) {
+                break;
+            }
+            if (i7 == length2 || charSequence.charAt(i7) == '\n') {
+                float[] fArr = o1cVar.f;
+                int i11 = i10 + 1;
+                if (i7 > i9) {
+                    try {
+                        measureText2 = Layout.getDesiredWidth(charSequence, i9, i7, textPaint);
+                    } catch (Exception unused) {
+                        measureText2 = textPaint.measureText(charSequence, i9, i7);
+                    }
+                    f = measureText2;
+                }
+                fArr[i10] = f;
+                i9 = i7 + 1;
+                i10 = i11;
+            }
+            i7++;
+        }
+        String charSequence2 = charSequence.toString();
+        BreakIterator lineInstance = BreakIterator.getLineInstance();
+        lineInstance.setText(charSequence2);
+        int first = lineInstance.first();
+        while (true) {
+            int i12 = first;
+            first = lineInstance.next();
+            if (first == -1) {
+                o1cVar.d = Math.min(o1cVar.e, (int) Math.ceil(f));
+                return o1cVar;
+            }
+            int i13 = first;
+            while (true) {
+                if (i13 <= i12) {
+                    break;
+                }
+                if (!Character.isWhitespace(charSequence2.charAt(i13 - 1))) {
+                    try {
+                        measureText = Layout.getDesiredWidth(charSequence, i12, i13, textPaint);
+                    } catch (Exception unused2) {
+                        measureText = textPaint.measureText(charSequence, i12, i13);
+                    }
+                    f = Math.max(f, measureText);
+                    break;
+                }
+                i13--;
+            }
+        }
+    }
+
+    public static int[] c(int i, int i2, int i3, ArrayList arrayList) {
+        int i4;
+        int i5;
+        int max = Math.max(0, i);
+        int[] iArr = new int[max];
+        for (int i6 = 0; i6 < max; i6++) {
+            iArr[i6] = i3;
+        }
+        int size = arrayList.size();
+        for (int i7 = 0; i7 < size; i7++) {
+            o1c o1cVar = (o1c) arrayList.get(i7);
+            if (o1cVar.b == 1 && (i5 = o1cVar.a) >= 0 && i5 < i) {
+                iArr[i5] = Math.max(iArr[i5], o1cVar.b(i2));
+            }
+        }
+        int size2 = arrayList.size();
+        for (int i8 = 0; i8 < size2; i8++) {
+            o1c o1cVar2 = (o1c) arrayList.get(i8);
+            int i9 = o1cVar2.b;
+            if (i9 > 1 && (i4 = o1cVar2.a) >= 0 && i4 < i) {
+                int min = Math.min(i, i4 + i9);
+                int i10 = 0;
+                for (int i11 = o1cVar2.a; i11 < min; i11++) {
+                    i10 += iArr[i11];
+                }
+                int b = o1cVar2.b(i2) - i10;
+                for (int i12 = o1cVar2.a; i12 < min && b > 0; i12++) {
+                    int i13 = min - i12;
+                    int i14 = ((b + i13) - 1) / i13;
+                    iArr[i12] = iArr[i12] + i14;
+                    b -= i14;
+                }
+            }
+        }
+        return iArr;
     }
 }

@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ko implements fk6, kl3 {
+public final class ko implements dk6, il3 {
     public final View a;
     public boolean b;
     public boolean c;
@@ -15,7 +15,7 @@ public final class ko implements fk6, kl3 {
         this.a = view;
     }
 
-    @Override // kl3
+    @Override // il3
     public final void a() {
         if (!this.b) {
             this.a.setVisibility(8);
@@ -23,7 +23,7 @@ public final class ko implements fk6, kl3 {
         this.c = false;
     }
 
-    @Override // fk6
+    @Override // dk6
     public final int b(boolean z) {
         return 0;
     }
@@ -35,12 +35,12 @@ public final class ko implements fk6, kl3 {
         return this.a.equals(((ko) obj).a);
     }
 
-    @Override // fk6
+    @Override // dk6
     public final int getHeight() {
         return this.a.getMeasuredHeight();
     }
 
-    @Override // fk6
+    @Override // dk6
     public final int getWidth() {
         return this.a.getMeasuredWidth();
     }

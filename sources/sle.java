@@ -1,17 +1,27 @@
 // default package
 
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface sle extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+public final class sle extends c4 {
+    public static final Parcelable.Creator<sle> CREATOR = new yge((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
 
-    int getIntFlagValue(String str, int i, int i2);
+    public sle(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
+    }
 
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(lx5 lx5Var);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.k(parcel, 3, this.b, i);
+        nlf.s(parcel, r);
+    }
 }

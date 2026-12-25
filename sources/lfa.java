@@ -1,35 +1,32 @@
 // default package
 
-import android.app.Activity;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class lfa extends es3 {
-    public final /* synthetic */ gq3 M0;
-    public final /* synthetic */ Activity N0;
-    public final /* synthetic */ np3 O0;
+public final /* synthetic */ class lfa implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qfa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lfa(np3 np3Var, Activity activity, gq3 gq3Var, int i, int i2, th3 th3Var, boolean z, gq3 gq3Var2, Activity activity2) {
-        super(activity, gq3Var, i, i2, th3Var, z);
-        this.O0 = np3Var;
-        this.M0 = gq3Var2;
-        this.N0 = activity2;
+    public /* synthetic */ lfa(qfa qfaVar, byte b) {
+        this.a = b;
+        this.b = qfaVar;
     }
 
-    @Override // zo9
-    public final void f() {
-        bea beaVar;
-        int i = this.F0;
-        super.f();
-        np3 np3Var = this.O0;
-        if (!np3Var.O0 && (beaVar = np3Var.e0) != null) {
-            beaVar.B0(0);
-            np3Var.O0 = true;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        qfa qfaVar = this.b;
+        switch (b) {
+            case 0:
+                if (qfaVar.d0 == null) {
+                    qfaVar.dismiss();
+                    break;
+                }
+                break;
+            default:
+                qfaVar.dismiss();
+                break;
         }
-        if (b() != 0 || i == 0 || this.H0 > 0) {
-            return;
-        }
-        np3Var.f0.e(false, false);
     }
 }

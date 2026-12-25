@@ -1,26 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uq3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yq3 b;
+    public final /* synthetic */ vq3 b;
 
-    public /* synthetic */ uq3(yq3 yq3Var, byte b) {
+    public /* synthetic */ uq3(vq3 vq3Var, byte b) {
         this.a = b;
-        this.b = yq3Var;
+        this.b = vq3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        yq3 yq3Var = this.b;
+        vq3 vq3Var = this.b;
         switch (b) {
             case 0:
-                yq3Var.X(false);
+                vq3Var.c = false;
+                vq3Var.b.run();
+                ArrayList arrayList = vq3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - vq3Var.f > 3600000) {
+                    arrayList.clear();
+                    vq3Var.e = false;
+                    vq3Var.g = null;
+                    vq3Var.a();
+                    break;
+                }
                 break;
             default:
-                yq3Var.O(true);
+                vq3Var.i = false;
                 break;
         }
     }

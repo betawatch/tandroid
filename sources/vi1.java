@@ -1,183 +1,308 @@
 // default package
 
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.view.ViewParent;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_messages_getExportedChatInvite;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vi1 implements co1 {
-    public final /* synthetic */ xi1 a;
+public final class vi1 extends zn9 {
+    public final Context c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public final /* synthetic */ yi1 n;
 
-    public vi1(xi1 xi1Var) {
-        this.a = xi1Var;
+    public vi1(yi1 yi1Var, Context context) {
+        this.n = yi1Var;
+        this.c = context;
+        C(true);
     }
 
-    @Override // co1
-    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        int i;
-        aj1 aj1Var = this.a.n;
-        if (aj1Var.F0) {
+    public final void D(boolean z) {
+        this.d = 0;
+        yi1 yi1Var = this.n;
+        ArrayList arrayList = yi1Var.t0;
+        if (arrayList.isEmpty()) {
+            this.e = -1;
+            this.f = -1;
+            this.h = -1;
             return;
         }
-        Object obj = aj1Var.D0.containsKey(tL_chatInviteExported.link) ? aj1Var.D0.get(tL_chatInviteExported.link) : null;
-        if (obj != null) {
-            if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
-                aj1Var.m1((TLRPC.TL_messages_exportedChatInvite) obj, aj1Var.E0);
-                return;
-            } else {
-                ax2.v(null, 2131748549, d61.b0(aj1Var), R.raw.linkbroken, 36);
-                return;
-            }
-        }
-        TLMethod_messages_getExportedChatInvite tLMethod_messages_getExportedChatInvite = new TLMethod_messages_getExportedChatInvite();
-        tLMethod_messages_getExportedChatInvite.peer = aj1Var.getMessagesController().m1(-aj1Var.f.id);
-        tLMethod_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
-        aj1Var.F0 = true;
-        final boolean[] zArr = new boolean[1];
-        ef efVar = new ef(3, null, aj1Var.getParentActivity());
-        efVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ui1
-            @Override // android.content.DialogInterface.OnCancelListener
-            public final void onCancel(DialogInterface dialogInterface) {
-                vi1.this.a.n.F0 = false;
-                zArr[0] = true;
-            }
-        });
-        efVar.r(300L);
-        int sendRequest = aj1Var.getConnectionsManager().sendRequest(tLMethod_messages_getExportedChatInvite, new ww0((Object) this, (Object) tL_chatInviteExported, (Object) zArr, (Object) efVar, (byte) 2));
-        ConnectionsManager connectionsManager = aj1Var.getConnectionsManager();
-        i = ((e) aj1Var).classGuid;
-        connectionsManager.bindRequestToGuid(sendRequest, i);
-    }
-
-    @Override // co1
-    public final boolean Y0(fo1 fo1Var, float f, float f2) {
-        aj1 aj1Var = this.a.n;
-        int i = aj1.U0;
-        return aj1Var.U0(fo1Var, 0.0f, 0.0f);
-    }
-
-    @Override // co1
-    public final long a() {
-        return -this.a.n.f.id;
-    }
-
-    @Override // co1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // co1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // co1
-    public final void q0(long j) {
-        int i;
-        int i2;
-        aj1 aj1Var = this.a.n;
-        if (j < 0) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -j);
-            i2 = ((e) aj1Var).currentAccount;
-            if (pq7.v1(i2).C(bundle, aj1Var, null, null)) {
-                aj1Var.presentFragment(new yx1(bundle), true);
-                return;
-            }
-            return;
-        }
-        i = ((e) aj1Var).currentAccount;
-        if (j != hwc.h(i).e()) {
-            Bundle i3 = yz6.i(j, "user_id");
-            aj1Var.R0(i3, j);
-            ProfileActivity profileActivity = new ProfileActivity(i3, null);
-            profileActivity.V3(0);
-            aj1Var.presentFragment(profileActivity);
-        }
-    }
-
-    @Override // co1
-    public final void r(fo1 fo1Var) {
-        aj1 aj1Var = this.a.n;
-        fi7 messageObject = fo1Var.getMessageObject();
-        if (messageObject.D == 22) {
-            al1 al1Var = new al1(a());
-            al1Var.p0 = aj1Var;
-            aj1Var.presentFragment(al1Var);
-            return;
-        }
-        PhotoViewer.r0().U1(null, aj1Var, null);
-        TLRPC.PhotoSize y = ok4.y(messageObject.p0, 640, false, null, false);
-        if (y == null) {
-            PhotoViewer.r0().m1(messageObject, null, 0L, 0L, 0L, aj1Var.G0);
+        if (yi1Var.v0) {
+            this.e = -1;
         } else {
-            PhotoViewer.r0().l1(y.location, xz5.i(y, messageObject.k.action.photo), aj1Var.G0);
+            int i = this.d;
+            this.d = i + 1;
+            this.e = i;
+        }
+        int i2 = this.d;
+        this.f = i2;
+        int size = arrayList.size() + i2;
+        this.d = size;
+        this.h = size;
+    }
+
+    @Override // zn9
+    public final int b() {
+        return this.d;
+    }
+
+    @Override // zn9
+    public final long c(int i) {
+        if (i < this.f || i >= this.h) {
+            return i == this.e ? 2L : 5L;
+        }
+        ArrayList arrayList = this.n.t0;
+        return ((qh7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
+    }
+
+    @Override // zn9
+    public final int d(int i) {
+        if (i < this.f || i >= this.h) {
+            ee2 ee2Var = ee2.a;
+            return 4;
+        }
+        return ee2.c((qh7) this.n.t0.get((r0.size() - (i - this.f)) - 1)).ordinal();
+    }
+
+    @Override // zn9
+    public final void f() {
+        D(true);
+        try {
+            super.f();
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 
-    @Override // co1
-    public final e x() {
-        return this.a.n;
+    @Override // zn9
+    public final void g(int i) {
+        D(false);
+        try {
+            super.g(i);
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
     }
 
-    @Override // co1
-    public final void z0(fo1 fo1Var) {
-        aj1 aj1Var = this.a.n;
-        if (aj1Var.w != null) {
-            ViewParent parent = fo1Var.getParent();
-            ew ewVar = aj1Var.w;
-            if (parent == ewVar) {
-                ewVar.getClass();
-                int U = RecyclerView.U(fo1Var);
-                if (U != -1) {
-                    aj1Var.I.g(U);
-                }
+    @Override // zn9
+    public final void j(int i, int i2) {
+        D(false);
+        try {
+            super.j(i, i2);
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // zn9
+    public final void m(int i, int i2) {
+        D(false);
+        try {
+            super.m(i, i2);
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // zn9
+    public final void p(int i, int i2) {
+        D(false);
+        try {
+            super.p(i, i2);
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    @Override // zn9
+    public final void q(int i, int i2) {
+        D(false);
+        try {
+            super.q(i, i2);
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x00bc, code lost:
+    
+        if (r12 != r7) goto L38;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00c9  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0139  */
+    @Override // zn9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(vo9 vo9Var, int i) {
+        dg2 dg2Var;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        long j;
+        long j2;
+        int i2;
+        int i3;
+        long j3;
+        long j4;
+        int i4;
+        int i5;
+        View view = vo9Var.a;
+        yi1 yi1Var = this.n;
+        ArrayList arrayList = yi1Var.t0;
+        if (i == this.e) {
+            ((gf2) view).setProgressVisible(true);
+            return;
+        }
+        if (i < this.f || i >= this.h) {
+            return;
+        }
+        qh7 qh7Var = (qh7) arrayList.get((arrayList.size() - (i - this.f)) - 1);
+        if (!(view instanceof dg2)) {
+            if (view instanceof do1) {
+                do1 do1Var = (do1) view;
+                do1Var.setMessageObject(qh7Var);
+                do1Var.setAlpha(1.0f);
+                return;
             }
+            return;
         }
+        dg2 dg2Var2 = (dg2) view;
+        dg2Var2.l6 = true;
+        int i6 = i + 1;
+        int d = d(i6);
+        int d2 = d(i - 1);
+        if (!(qh7Var.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d == vo9Var.f) {
+            qh7 qh7Var2 = (qh7) arrayList.get((arrayList.size() - (i6 - this.f)) - 1);
+            z = qh7Var2.a4() == qh7Var.a4() && qh7Var2.d1() == qh7Var.d1() && Math.abs(qh7Var2.k.date - qh7Var.k.date) <= 300;
+            if (z) {
+                TLRPC.TL_forumTopic tL_forumTopic = qh7Var.j1;
+                if (tL_forumTopic == null) {
+                    i5 = ((e) yi1Var).currentAccount;
+                    j3 = qh7.i2(i5, qh7Var.k, true, false);
+                } else {
+                    j3 = tL_forumTopic.id;
+                }
+                TLRPC.TL_forumTopic tL_forumTopic2 = qh7Var2.j1;
+                if (tL_forumTopic2 == null) {
+                    i4 = ((e) yi1Var).currentAccount;
+                    dg2Var = dg2Var2;
+                    j4 = qh7.i2(i4, qh7Var2.k, true, false);
+                } else {
+                    dg2Var = dg2Var2;
+                    j4 = tL_forumTopic2.id;
+                }
+            } else {
+                dg2Var = dg2Var2;
+            }
+            if (d2 != vo9Var.f) {
+                qh7 qh7Var3 = (qh7) arrayList.get(arrayList.size() - (i - this.f));
+                boolean z4 = !(qh7Var3.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && qh7Var3.a4() == qh7Var.a4() && qh7Var3.d1() == qh7Var.d1() && Math.abs(qh7Var3.k.date - qh7Var.k.date) <= 300;
+                if (z4) {
+                    TLRPC.TL_forumTopic tL_forumTopic3 = qh7Var.j1;
+                    if (tL_forumTopic3 == null) {
+                        i3 = ((e) yi1Var).currentAccount;
+                        z3 = true;
+                        j = qh7.i2(i3, qh7Var.k, true, false);
+                    } else {
+                        z3 = true;
+                        j = tL_forumTopic3.id;
+                    }
+                    TLRPC.TL_forumTopic tL_forumTopic4 = qh7Var3.j1;
+                    if (tL_forumTopic4 == null) {
+                        i2 = ((e) yi1Var).currentAccount;
+                        j2 = qh7.i2(i2, qh7Var3.k, z3, false);
+                    } else {
+                        j2 = tL_forumTopic4.id;
+                    }
+                    if (j != j2) {
+                        z4 = false;
+                    }
+                }
+                z2 = z4;
+            } else {
+                z2 = false;
+            }
+            dg2 dg2Var3 = dg2Var;
+            dg2Var3.L3(qh7Var, null, z, z2, false);
+            dg2Var3.setHighlighted(false);
+            dg2Var3.H3(yi1Var.A0);
+        }
+        dg2Var = dg2Var2;
+        z = false;
+        if (d2 != vo9Var.f) {
+        }
+        dg2 dg2Var32 = dg2Var;
+        dg2Var32.L3(qh7Var, null, z, z2, false);
+        dg2Var32.setHighlighted(false);
+        dg2Var32.H3(yi1Var.A0);
     }
 
-    @Override // co1
-    public final void B0(fo1 fo1Var) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v13, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r6v7, types: [do1] */
+    /* JADX WARN: Type inference failed for: r7v2, types: [lg2] */
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        z6c z6cVar;
+        ViewGroup viewGroup2;
+        int i2;
+        ViewGroup dg2Var;
+        yi1 yi1Var = this.n;
+        ArrayList arrayList = yi1Var.h;
+        ee2 ee2Var = ee2.P[i];
+        ee2 ee2Var2 = ee2.a;
+        Context context = this.c;
+        if (ee2Var == ee2Var2) {
+            if (arrayList.isEmpty()) {
+                i2 = ((e) yi1Var).currentAccount;
+                dg2Var = new dg2(context, i2);
+            } else {
+                ?? r6 = (View) arrayList.get(0);
+                arrayList.remove(0);
+                dg2Var = r6;
+            }
+            dg2 dg2Var2 = (dg2) dg2Var;
+            dg2Var2.setDelegate(new ri1(this));
+            dg2Var2.setAllowAssistant(true);
+            viewGroup2 = dg2Var;
+        } else if (ee2Var.b()) {
+            ?? z = do1.z(context, ee2Var, false, null);
+            z.setAlwaysVisibleToUser(true);
+            z.setDelegate(new ti1(this));
+            viewGroup2 = z;
+        } else if (ee2Var == ee2.c) {
+            viewGroup2 = new oj2(context, null);
+        } else if (ee2Var == ee2.s) {
+            z6cVar = ((e) yi1Var).resourceProvider;
+            ?? lg2Var = new lg2(context, z6cVar);
+            lg2Var.setDelegate(new wvd((Object) this, (byte) 16));
+            viewGroup2 = lg2Var;
+        } else {
+            viewGroup2 = new gf2(context, null);
+        }
+        return jz6.h(viewGroup2, viewGroup2, -1, -2);
     }
 
-    @Override // co1
-    public final void l(fo1 fo1Var) {
-    }
-
-    @Override // co1
-    public final void u0(fo1 fo1Var) {
-    }
-
-    @Override // co1
-    public final void L(fo1 fo1Var, int i) {
-    }
-
-    @Override // co1
-    public final void n(fo1 fo1Var, String str) {
-    }
-
-    @Override // co1
-    public final void D0(zd2 zd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // co1
-    public final void N0(fo1 fo1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // co1
-    public final void p(fo1 fo1Var, int i, int i2) {
-    }
-
-    @Override // co1
-    public final void K(fo1 fo1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // zn9
+    public final void y(vo9 vo9Var) {
+        View view = vo9Var.a;
+        byte b = 0;
+        if ((view instanceof dg2) || (view instanceof do1)) {
+            view.getViewTreeObserver().addOnPreDrawListener(new ui1(this, view, vo9Var, b));
+        }
+        if (view instanceof dg2) {
+            dg2 dg2Var = (dg2) view;
+            dg2Var.getMessageObject();
+            dg2Var.setBackgroundDrawable(null);
+            dg2Var.z3(true, false);
+            dg2Var.setHighlighted(false);
+        }
     }
 }

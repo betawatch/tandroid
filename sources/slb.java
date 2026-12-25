@@ -1,22 +1,45 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class slb extends Drawable {
-    public final void a() {
-        zl2 e = zl2.e();
-        zl2.d();
-        e.d.add(this);
+public final /* synthetic */ class slb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cmb b;
+
+    public /* synthetic */ slb(cmb cmbVar, byte b) {
+        this.a = b;
+        this.b = cmbVar;
     }
 
-    public abstract void c(boolean z);
-
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cmb cmbVar = this.b;
+        switch (b) {
+            case 0:
+                m6c m6cVar = cmbVar.W;
+                if (m6cVar != null) {
+                    cmbVar.W = null;
+                    cmbVar.removeView(m6cVar);
+                    break;
+                }
+                break;
+            default:
+                amb ambVar = cmbVar.d0;
+                if (ambVar != null) {
+                    if (ambVar.r != null) {
+                        MediaController.x().c(cmbVar.d0.r);
+                        mk4.I(cmbVar.a).b(cmbVar.d0.b, false);
+                        cmbVar.d0.getClass();
+                    }
+                    cmbVar.d0.a();
+                    cmbVar.d0 = null;
+                }
+                cmbVar.h0.a();
+                cmbVar.h0 = null;
+                break;
+        }
     }
 }

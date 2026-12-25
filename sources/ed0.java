@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ed0 extends m4a {
+public final class ed0 extends l3a {
     public final String b;
     public final String c;
     public final String d;
@@ -11,18 +11,18 @@ public final class ed0 extends m4a {
 
     public ed0(String str, String str2, String str3, String str4, long j) {
         if (str == null) {
-            uod.j("Null rolloutId");
+            pod.j("Null rolloutId");
             throw null;
         }
         this.b = str;
         if (str2 == null) {
-            uod.j("Null parameterKey");
+            pod.j("Null parameterKey");
             throw null;
         }
         this.c = str2;
         this.d = str3;
         if (str4 == null) {
-            uod.j("Null variantId");
+            pod.j("Null variantId");
             throw null;
         }
         this.e = str4;
@@ -33,10 +33,10 @@ public final class ed0 extends m4a {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof m4a)) {
+        if (!(obj instanceof l3a)) {
             return false;
         }
-        ed0 ed0Var = (ed0) ((m4a) obj);
+        ed0 ed0Var = (ed0) ((l3a) obj);
         return this.b.equals(ed0Var.b) && this.c.equals(ed0Var.c) && this.d.equals(ed0Var.d) && this.e.equals(ed0Var.e) && this.f == ed0Var.f;
     }
 
@@ -56,6 +56,6 @@ public final class ed0 extends m4a {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return yz6.p(sb, this.f, "}");
+        return jz6.q(sb, this.f, "}");
     }
 }

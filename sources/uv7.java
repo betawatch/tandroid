@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class uv7 implements ot7 {
-    public final int a;
+import android.content.Context;
 
-    public uv7(int i) {
-        alf.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
-        this.a = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class uv7 extends d81 {
+    public final /* synthetic */ byte p0;
+    public final /* synthetic */ j11 q0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uv7(j11 j11Var, Context context, z6c z6cVar, byte b) {
+        super(z6cVar, context, true);
+        this.p0 = b;
+        this.q0 = j11Var;
     }
 
-    @Override // ot7
-    public final ix4 a() {
-        return null;
-    }
-
-    @Override // ot7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // d81
+    public final float b(float f, float f2) {
+        boolean z;
+        byte b = this.p0;
+        j11 j11Var = this.q0;
+        switch (b) {
+            case 0:
+                wv7 wv7Var = (wv7) j11Var;
+                z = wv7Var.h2 == 0.0f;
+                wv7Var.h2 = f;
+                if (z) {
+                    wv7Var.i2 = new il2(wv7Var, (byte) 2);
+                    wv7Var.V0(false);
+                    break;
+                }
+                break;
+            default:
+                svc svcVar = (svc) j11Var;
+                z = svcVar.m2 == 0.0f;
+                svcVar.m2 = f;
+                if (z) {
+                    svcVar.n2 = new il2(svcVar, (byte) 4);
+                    svcVar.a1(false);
+                    break;
+                }
+                break;
         }
-        return (obj instanceof uv7) && this.a == ((uv7) obj).a;
-    }
-
-    public final int hashCode() {
-        return 527 + this.a;
-    }
-
-    public final String toString() {
-        return "Orientation= " + this.a;
-    }
-
-    @Override // ot7
-    public final void b(y67 y67Var) {
+        return f;
     }
 }

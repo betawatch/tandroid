@@ -1,85 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class x9a {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+public abstract class x9a {
+    public final nx7 a;
+    public final int b;
+    public final ct7 c;
+    public boolean d;
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int length = str.length();
-        int i = this.a;
-        if (length < i) {
-            return null;
+    public x9a(gx4 gx4Var, nx7 nx7Var) {
+        this.a = nx7Var;
+        this.c = gx4Var.m;
+        this.b = cpf.b(gx4Var.t);
+    }
+
+    public static String i(gx4 gx4Var, x06 x06Var) {
+        String str = gx4Var.t;
+        rq2 rq2Var = gx4Var.L;
+        str.getClass();
+        boolean m = lt7.m(str);
+        i16 i16Var = new i16(4);
+        i16Var.f(str);
+        if (m) {
+            i16Var.c("video/hevc");
+            i16Var.c("video/avc");
         }
-        int i2 = 0;
-        Matcher matcher = c.matcher(str.substring(0, i));
-        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            bo8 bo8Var = (bo8) obj;
-            if (parseInt >= bo8Var.a && parseInt <= bo8Var.b && str.length() <= bo8Var.c) {
-                if (z) {
-                    int i4 = bo8Var.d;
-                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
-                        return bo8Var.a(str, str2, str3);
+        i16Var.g(x06Var);
+        x06 c = i16Var.h().c();
+        for (int i = 0; i < c.size(); i++) {
+            String str2 = (String) c.get(i);
+            if (x06Var.contains(str2)) {
+                if (m && rq2.h(rq2Var)) {
+                    if (!oa4.f(str2, rq2Var).isEmpty()) {
+                        return str2;
                     }
-                } else if (str3 == null) {
-                    if (str2 == null) {
-                        return bo8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null && (bo8Var.d & 2) != 0) {
-                        return bo8Var.a(str, str2, str3);
-                    }
-                } else {
-                    if ((bo8Var.d & 1) != 0) {
-                        return bo8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null) {
-                        return bo8Var.a(str, str2, str3);
-                    }
-                    continue;
+                } else if (!oa4.e(str2).isEmpty()) {
+                    return str2;
                 }
-            }
-        }
-        if (z) {
-            return null;
-        }
-        if (str2 != null) {
-            ArrayList arrayList2 = this.b;
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                bo8 bo8Var2 = (bo8) obj2;
-                if (parseInt >= bo8Var2.a && parseInt <= bo8Var2.b && str.length() <= bo8Var2.c && (str3 == null || (bo8Var2.d & 1) != 0)) {
-                    return bo8Var2.a(str, str2, str3);
-                }
-            }
-            return null;
-        }
-        if (str3 == null) {
-            return null;
-        }
-        ArrayList arrayList3 = this.b;
-        int size3 = arrayList3.size();
-        while (i2 < size3) {
-            Object obj3 = arrayList3.get(i2);
-            i2++;
-            bo8 bo8Var3 = (bo8) obj3;
-            if (parseInt >= bo8Var3.a && parseInt <= bo8Var3.b && str.length() <= bo8Var3.c && (str2 == null || (bo8Var3.d & 2) != 0)) {
-                return bo8Var3.a(str, str2, str3);
             }
         }
         return null;
+    }
+
+    public abstract qh5 j(o14 o14Var, gx4 gx4Var, int i);
+
+    public abstract ze3 k();
+
+    public abstract gx4 l();
+
+    public abstract boolean m();
+
+    public boolean n() {
+        return false;
+    }
+
+    public abstract void p();
+
+    public void o() {
     }
 }

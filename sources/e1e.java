@@ -1,33 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class e1e extends cu2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ eu2 h;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ e1e(eu2 eu2Var, byte b) {
-        super(eu2Var, (char) 0);
-        this.f = b;
-        this.h = eu2Var;
-    }
-
-    @Override // cu2
-    public final Object b(int i) {
-        byte b = this.f;
-        eu2 eu2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = eu2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new c2e(eu2Var, i);
-            default:
-                Object[] objArr2 = eu2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
-    }
+public final class e1e extends pqd implements r1e {
 }

@@ -1,74 +1,55 @@
 // default package
 
-import android.os.Looper;
-import android.os.Message;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
 import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class eud extends rq9 {
+public final class eud implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ eud(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
+    public /* synthetic */ eud(Intent intent, Object obj, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = intent;
+        this.c = obj;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        switch (this.a) {
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
             case 0:
-                gud gudVar = (gud) this.b;
-                int i = message.what;
-                if (i == 1) {
-                    ReentrantLock reentrantLock = gudVar.b;
-                    reentrantLock.lock();
-                    try {
-                        if (gudVar.e()) {
-                            gudVar.k();
-                        }
-                        return;
-                    } finally {
-                        reentrantLock.unlock();
-                    }
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
                 }
-                if (i == 2) {
-                    gudVar.h();
-                    return;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Unknown message id: ");
-                sb.append(i);
-                Log.w("GoogleApiClientImpl", sb.toString());
-                return;
+                break;
             default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        throw ((RuntimeException) message.obj);
-                    }
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                    sb2.append("Unknown message id: ");
-                    sb2.append(i2);
-                    Log.w("GACStateManager", sb2.toString());
-                    return;
+                if (intent != null) {
+                    ((ig6) obj).startActivityForResult(intent, 2);
+                    break;
                 }
-                kud kudVar = (kud) message.obj;
-                lud ludVar = (lud) this.b;
-                kudVar.getClass();
-                ludVar.a.lock();
-                try {
-                    if (ludVar.m == kudVar.a) {
-                        kudVar.a();
-                    }
-                    return;
-                } finally {
-                    ludVar.a.unlock();
-                }
+                break;
+        }
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+            }
+        } finally {
+            dialogInterface.dismiss();
         }
     }
 }

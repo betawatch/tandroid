@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ag implements we {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kyc b;
+    public final /* synthetic */ cxc b;
     public final /* synthetic */ boolean[] c;
 
-    public /* synthetic */ ag(byte b, kyc kycVar, boolean[] zArr) {
+    public /* synthetic */ ag(byte b, cxc cxcVar, boolean[] zArr) {
         this.a = b;
-        this.b = kycVar;
+        this.b = cxcVar;
         this.c = zArr;
     }
 
@@ -17,13 +17,13 @@ public final /* synthetic */ class ag implements we {
     public final void y(ef efVar, int i) {
         byte b = this.a;
         boolean[] zArr = this.c;
-        kyc kycVar = this.b;
+        cxc cxcVar = this.b;
         switch (b) {
             case 0:
-                kycVar.a(Boolean.valueOf(zArr[0]));
+                cxcVar.a(Boolean.valueOf(zArr[0]));
                 break;
             default:
-                kycVar.a(Boolean.TRUE);
+                cxcVar.a(Boolean.TRUE);
                 zArr[0] = true;
                 efVar.dismiss();
                 break;

@@ -1,240 +1,64 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class ve4 extends r4 {
-    public static final Rect n = new Rect(ConnectionsManager.DEFAULT_DATACENTER_ID, ConnectionsManager.DEFAULT_DATACENTER_ID, TLObject.FLAG_31, TLObject.FLAG_31);
-    public final AccessibilityManager h;
-    public final View i;
-    public ue4 j;
-    public final Rect d = new Rect();
-    public final Rect e = new Rect();
-    public final Rect f = new Rect();
-    public final int[] g = new int[2];
-    public int k = TLObject.FLAG_31;
-    public int l = TLObject.FLAG_31;
-    public int m = TLObject.FLAG_31;
+public final class ve4 extends Exception {
+    public static final yp9 b;
+    public final int a;
 
-    public ve4(View view) {
-        this.i = view;
-        this.h = (AccessibilityManager) view.getContext().getSystemService("accessibility");
-        view.setFocusable(true);
-        WeakHashMap weakHashMap = m4d.a;
-        if (view.getImportantForAccessibility() == 0) {
-            view.setImportantForAccessibility(1);
-        }
+    static {
+        n06 n06Var = new n06(4);
+        n06Var.E("ERROR_CODE_FAILED_RUNTIME_CHECK", 1001);
+        n06Var.E("ERROR_CODE_IO_UNSPECIFIED", 2000);
+        n06Var.E("ERROR_CODE_IO_NETWORK_CONNECTION_FAILED", 2001);
+        n06Var.E("ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT", 2002);
+        n06Var.E("ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE", 2003);
+        n06Var.E("ERROR_CODE_IO_BAD_HTTP_STATUS", 2004);
+        n06Var.E("ERROR_CODE_IO_FILE_NOT_FOUND", 2005);
+        n06Var.E("ERROR_CODE_IO_NO_PERMISSION", 2006);
+        n06Var.E("ERROR_CODE_IO_CLEARTEXT_NOT_PERMITTED", 2007);
+        n06Var.E("ERROR_CODE_IO_READ_POSITION_OUT_OF_RANGE", 2008);
+        n06Var.E("ERROR_CODE_DECODER_INIT_FAILED", 3001);
+        n06Var.E("ERROR_CODE_DECODING_FAILED", 3002);
+        n06Var.E("ERROR_CODE_DECODING_FORMAT_UNSUPPORTED", 3003);
+        n06Var.E("ERROR_CODE_ENCODER_INIT_FAILED", 4001);
+        n06Var.E("ERROR_CODE_ENCODING_FAILED", 4002);
+        n06Var.E("ERROR_CODE_ENCODING_FORMAT_UNSUPPORTED", 4003);
+        n06Var.E("ERROR_CODE_VIDEO_FRAME_PROCESSING_FAILED", 5001);
+        n06Var.E("ERROR_CODE_AUDIO_PROCESSING_FAILED", 6001);
+        n06Var.E("ERROR_CODE_MUXING_FAILED", 7001);
+        n06Var.E("ERROR_CODE_MUXING_TIMEOUT", 7002);
+        n06Var.E("ERROR_CODE_MUXING_APPEND", 7003);
+        b = n06Var.D();
     }
 
-    @Override // r4
-    public final ew6 a(View view) {
-        ue4 ue4Var = this.j;
-        if (ue4Var != null) {
-            return ue4Var;
-        }
-        ue4 ue4Var2 = new ue4(this);
-        this.j = ue4Var2;
-        return ue4Var2;
+    public ve4(String str, Throwable th, int i, int i2) {
+        super(str, th);
+        this.a = i;
+        SystemClock.elapsedRealtime();
     }
 
-    @Override // r4
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+    public static ve4 a(int i, Throwable th) {
+        return new ve4("Asset loader error", th, i, 0);
     }
 
-    public final AccessibilityEvent e(int i, int i2) {
-        View view = this.i;
-        if (i == -1) {
-            AccessibilityEvent obtain = AccessibilityEvent.obtain(i2);
-            view.onInitializeAccessibilityEvent(obtain);
-            return obtain;
-        }
-        AccessibilityEvent obtain2 = AccessibilityEvent.obtain(i2);
-        v4 j = j(i);
-        obtain2.getText().add(j.g());
-        AccessibilityNodeInfo accessibilityNodeInfo = j.a;
-        obtain2.setContentDescription(accessibilityNodeInfo.getContentDescription());
-        obtain2.setScrollable(accessibilityNodeInfo.isScrollable());
-        obtain2.setPassword(accessibilityNodeInfo.isPassword());
-        obtain2.setEnabled(accessibilityNodeInfo.isEnabled());
-        obtain2.setChecked(accessibilityNodeInfo.isChecked());
-        if (obtain2.getText().isEmpty() && obtain2.getContentDescription() == null) {
-            jr4.h("Callbacks must add text or a content description in populateEventForVirtualViewId()");
-            return null;
-        }
-        obtain2.setClassName(accessibilityNodeInfo.getClassName());
-        obtain2.setSource(view, i);
-        obtain2.setPackageName(view.getContext().getPackageName());
-        return obtain2;
+    public static ve4 b(g50 g50Var, String str) {
+        StringBuilder p = k09.p("Audio error: ", str, ", audioFormat=");
+        p.append(g50Var.a);
+        return new ve4(p.toString(), g50Var, 6001, 0);
     }
 
-    public final boolean f(MotionEvent motionEvent) {
-        int i;
-        AccessibilityManager accessibilityManager = this.h;
-        if (!accessibilityManager.isEnabled() || !accessibilityManager.isTouchExplorationEnabled()) {
-            return false;
-        }
-        int action = motionEvent.getAction();
-        if (action == 7 || action == 9) {
-            int g = g(motionEvent.getX(), motionEvent.getY());
-            int i2 = this.m;
-            if (i2 != g) {
-                this.m = g;
-                m(g, 128);
-                m(i2, 256);
-            }
-            if (g == Integer.MIN_VALUE) {
-                return false;
-            }
-        } else {
-            if (action != 10 || (i = this.m) == Integer.MIN_VALUE) {
-                return false;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.m = TLObject.FLAG_31;
-                m(TLObject.FLAG_31, 128);
-                m(i, 256);
-                return true;
-            }
-        }
-        return true;
+    public static ve4 c(Exception exc, int i, ba4 ba4Var) {
+        return new ve4("Codec exception: " + ba4Var, exc, i, 0);
     }
 
-    public abstract int g(float f, float f2);
-
-    public abstract void h(ArrayList arrayList);
-
-    public final void i() {
-        View view;
-        ViewParent parent;
-        if (!this.h.isEnabled() || (parent = (view = this.i).getParent()) == null) {
-            return;
-        }
-        AccessibilityEvent e = e(-1, 2048);
-        e.setContentChangeTypes(1);
-        parent.requestSendAccessibilityEvent(view, e);
+    public static ve4 d(Exception exc) {
+        return exc instanceof RuntimeException ? new ve4("Unexpected runtime error", exc, 1001, 0) : new ve4("Unexpected error", exc, 1000, 0);
     }
 
-    public final v4 j(int i) {
-        View view = this.i;
-        if (i == -1) {
-            AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(view);
-            v4 v4Var = new v4(obtain);
-            WeakHashMap weakHashMap = m4d.a;
-            view.onInitializeAccessibilityNodeInfo(obtain);
-            ArrayList arrayList = new ArrayList();
-            h(arrayList);
-            if (obtain.getChildCount() > 0 && arrayList.size() > 0) {
-                jr4.h("Views cannot have both real and virtual children");
-                return null;
-            }
-            int size = arrayList.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                v4Var.a.addChild(view, ((Integer) arrayList.get(i2)).intValue());
-            }
-            return v4Var;
-        }
-        AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain();
-        v4 v4Var2 = new v4(obtain2);
-        obtain2.setEnabled(true);
-        obtain2.setFocusable(true);
-        v4Var2.i("android.view.View");
-        Rect rect = n;
-        v4Var2.h(rect);
-        obtain2.setBoundsInScreen(rect);
-        obtain2.setParent(view);
-        l(i, v4Var2);
-        if (v4Var2.g() == null && obtain2.getContentDescription() == null) {
-            jr4.h("Callbacks must add text or a content description in populateNodeForVirtualViewId()");
-            return null;
-        }
-        Rect rect2 = this.e;
-        obtain2.getBoundsInParent(rect2);
-        if (rect2.equals(rect)) {
-            jr4.h("Callbacks must set parent bounds in populateNodeForVirtualViewId()");
-            return null;
-        }
-        int actions = obtain2.getActions();
-        if ((actions & 64) != 0) {
-            jr4.h("Callbacks must not add ACTION_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
-            return null;
-        }
-        if ((actions & 128) != 0) {
-            jr4.h("Callbacks must not add ACTION_CLEAR_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
-            return null;
-        }
-        obtain2.setPackageName(view.getContext().getPackageName());
-        v4Var2.b = i;
-        obtain2.setSource(view, i);
-        if (this.k == i) {
-            obtain2.setAccessibilityFocused(true);
-            v4Var2.a(128);
-        } else {
-            obtain2.setAccessibilityFocused(false);
-            v4Var2.a(64);
-        }
-        boolean z = this.l == i;
-        if (z) {
-            v4Var2.a(2);
-        } else if (obtain2.isFocusable()) {
-            v4Var2.a(1);
-        }
-        obtain2.setFocused(z);
-        int[] iArr = this.g;
-        view.getLocationOnScreen(iArr);
-        Rect rect3 = this.d;
-        obtain2.getBoundsInScreen(rect3);
-        if (rect3.equals(rect)) {
-            obtain2.getBoundsInParent(rect3);
-            rect3.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
-        }
-        Rect rect4 = this.f;
-        if (view.getLocalVisibleRect(rect4)) {
-            rect4.offset(iArr[0] - view.getScrollX(), iArr[1] - view.getScrollY());
-            if (rect3.intersect(rect4)) {
-                obtain2.setBoundsInScreen(rect3);
-                if (!rect3.isEmpty() && view.getWindowVisibility() == 0) {
-                    Object parent = view.getParent();
-                    while (true) {
-                        if (parent instanceof View) {
-                            View view2 = (View) parent;
-                            if (view2.getAlpha() <= 0.0f || view2.getVisibility() != 0) {
-                                break;
-                            }
-                            parent = view2.getParent();
-                        } else if (parent != null) {
-                            v4Var2.p(true);
-                        }
-                    }
-                }
-            }
-        }
-        return v4Var2;
-    }
-
-    public boolean k(int i, int i2) {
-        return false;
-    }
-
-    public abstract void l(int i, v4 v4Var);
-
-    public final void m(int i, int i2) {
-        View view;
-        ViewParent parent;
-        if (i == Integer.MIN_VALUE || !this.h.isEnabled() || (parent = (view = this.i).getParent()) == null) {
-            return;
-        }
-        parent.requestSendAccessibilityEvent(view, e(i, i2));
+    public static ve4 e(jzc jzcVar) {
+        return new ve4("Video frame processing error", jzcVar, 5001, 0);
     }
 }

@@ -10,9 +10,9 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements e8c {
+public class RadialProgressView extends View implements w6c {
     public float H;
     public float I;
     public int J;
@@ -20,7 +20,7 @@ public class RadialProgressView extends View implements e8c {
     public boolean L;
     public float M;
     public boolean N;
-    public final h8c O;
+    public final z6c O;
     public int P;
     public int Q;
     public long a;
@@ -37,15 +37,15 @@ public class RadialProgressView extends View implements e8c {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, h8c h8cVar) {
+    public RadialProgressView(Context context, z6c z6cVar) {
         super(context);
         this.f = new RectF();
         this.N = true;
-        int i = l8c.b6;
+        int i = d7c.b6;
         this.P = i;
-        this.O = h8cVar;
+        this.O = z6cVar;
         this.y = cn.M(40.0f);
-        this.r = l8c.u0(i, h8cVar);
+        this.r = d7c.u0(i, z6cVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -74,7 +74,7 @@ public class RadialProgressView extends View implements e8c {
         b(j);
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.P));
     }
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements e8c {
 
     public void setProgressColorKey(int i) {
         this.P = i;
-        setProgressColor(l8c.u0(i, this.O));
+        setProgressColor(d7c.u0(i, this.O));
         this.Q = this.r;
     }
 
@@ -238,13 +238,13 @@ public class RadialProgressView extends View implements e8c {
         this.h = z;
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
                 if (this.r == this.Q) {
-                    int u0 = l8c.u0(this.P, this.O);
+                    int u0 = d7c.u0(this.P, this.O);
                     this.Q = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements e8c {
                     }
                 }
             } catch (Exception e) {
-                tk4.g(e, true);
+                rk4.g(e, true);
             }
         }
     }

@@ -1,33 +1,42 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class z87 extends vp9 {
-    public t97 A;
-    public final /* synthetic */ e97 B;
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final float z;
+public abstract class z87 {
+    public abstract void e(e97 e97Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z87(e97 e97Var, View view) {
-        super(view);
-        this.B = e97Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
-        g97 g97Var = e97Var.x;
-        this.z = aif.c(g97Var.H);
-        aif.i(g97Var.H, progressBar);
+    public void h(g97 g97Var, e97 e97Var, int i) {
+        g(e97Var);
+    }
+
+    public void j(g97 g97Var, e97 e97Var, int i) {
+        i();
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(e97 e97Var) {
+    }
+
+    public void f(e97 e97Var) {
+    }
+
+    public void g(e97 e97Var) {
+    }
+
+    public void k(e97 e97Var) {
+    }
+
+    public void l(i97 i97Var) {
     }
 }

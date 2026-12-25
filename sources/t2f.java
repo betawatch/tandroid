@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class t2f {
-    public static i23 a(i23 i23Var, j23 j23Var) {
-        j23Var.getClass();
-        if (q46.a(i23Var.getKey(), j23Var)) {
-            return i23Var;
+public final class t2f implements k68 {
+    public static final t2f a = new t2f();
+
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return null;
-    }
-
-    public static k23 b(i23 i23Var, j23 j23Var) {
-        j23Var.getClass();
-        return q46.a(i23Var.getKey(), j23Var) ? v94.a : i23Var;
-    }
-
-    public static k23 c(i23 i23Var, k23 k23Var) {
-        k23Var.getClass();
-        return k23Var == v94.a ? i23Var : (k23) k23Var.fold(i23Var, new qr2((byte) 1));
+        throw null;
     }
 }

@@ -1,13 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class tod {
-    public final fod a;
-    public final int b;
+import android.os.Build;
+import android.view.animation.Interpolator;
 
-    public tod(fod fodVar, int i) {
-        this.a = fodVar;
-        this.b = i;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class tod {
+    public sod a;
+
+    public tod(int i, Interpolator interpolator, long j) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new rod(qi3.b(i, interpolator, j));
+        } else {
+            this.a = new ood(i, interpolator, j);
+        }
     }
 }

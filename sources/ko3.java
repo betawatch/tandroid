@@ -1,34 +1,40 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ko3 extends xf9 {
-    public final /* synthetic */ byte f0 = 0;
-    public final /* synthetic */ Object g0;
+public final class ko3 extends FragmentContextView {
+    public final /* synthetic */ byte a1;
+    public final /* synthetic */ eq3 b1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ko3(qkc qkcVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
-        super(spannableStringBuilder, spannableStringBuilder2);
-        this.g0 = qkcVar;
-    }
-
-    @Override // xf9
-    public final float d() {
-        byte b = this.f0;
-        Object obj = this.g0;
+    public ko3(eq3 eq3Var, Context context, eq3 eq3Var2, byte b) {
+        super(context, eq3Var2, true);
+        this.a1 = b;
         switch (b) {
-            case 0:
-                return ((fq3) obj).a.getViewOffset();
+            case 1:
+                this.b1 = eq3Var;
+                super(context, eq3Var2, false);
+                break;
             default:
-                return ((qkc) obj).R.p3;
+                this.b1 = eq3Var;
+                break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ko3(String str, String str2, fq3 fq3Var) {
-        super(str, str2);
-        this.g0 = fq3Var;
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.a1;
+        eq3 eq3Var = this.b1;
+        switch (b) {
+            case 0:
+                eq3Var.O1.j(eq3Var.L1, i == 0, true);
+                break;
+            default:
+                eq3Var.O1.j(eq3Var.N1, i == 0, true);
+                break;
+        }
     }
 }

@@ -1,48 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class afc extends c4 {
-    public static final Parcelable.Creator<afc> CREATOR = new d2e(9);
-    public final yec a;
-    public final String b;
-
-    static {
-        new afc("supported", null);
-        new afc("not-supported", null);
+public enum afc extends hgc {
+    public afc() {
+        super("AfterAttributeValue_quoted", 40);
     }
 
-    public afc(String str, String str2) {
-        zkf.h(str);
-        try {
-            this.a = yec.a(str);
-            this.b = str2;
-        } catch (zec e) {
-            throw new IllegalArgumentException(e);
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        sec secVar = hgc.a0;
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            rdcVar.c = secVar;
+            return;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof afc)) {
-            return false;
+        if (d == '/') {
+            rdcVar.c = hgc.i0;
+            return;
         }
-        afc afcVar = (afc) obj;
-        return stf.a(this.a, afcVar.a) && stf.a(this.b, afcVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a.a);
-        umf.l(parcel, 3, this.b);
-        umf.s(parcel, r);
+        cec cecVar = hgc.a;
+        if (d == '>') {
+            rdcVar.k();
+            rdcVar.c = cecVar;
+        } else if (d == 65535) {
+            rdcVar.l(this);
+            rdcVar.c = cecVar;
+        } else {
+            rdcVar.m(this);
+            mn1Var.q();
+            rdcVar.c = secVar;
+        }
     }
 }

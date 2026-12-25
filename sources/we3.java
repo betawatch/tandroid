@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface we3 {
-    void a(long j);
+public final class we3 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public long k;
+    public int l;
 
-    Object c();
-
-    Object d();
-
-    void e(Object obj);
-
-    void flush();
-
-    String getName();
-
-    void release();
+    public final String toString() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        int i4 = this.d;
+        int i5 = this.e;
+        int i6 = this.f;
+        int i7 = this.g;
+        int i8 = this.h;
+        int i9 = this.i;
+        int i10 = this.j;
+        long j = this.k;
+        int i11 = this.l;
+        String str = swc.a;
+        Locale locale = Locale.US;
+        StringBuilder p = yw2.p("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
+        yw2.w(p, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");
+        yw2.w(p, i5, "\n skippedOutputBuffers=", i6, "\n droppedBuffers=");
+        yw2.w(p, i7, "\n droppedInputBuffers=", i8, "\n maxConsecutiveDroppedBuffers=");
+        yw2.w(p, i9, "\n droppedToKeyframeEvents=", i10, "\n totalVideoFrameProcessingOffsetUs=");
+        p.append(j);
+        p.append("\n videoFrameProcessingOffsetCount=");
+        p.append(i11);
+        p.append("\n}");
+        return p.toString();
+    }
 }

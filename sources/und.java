@@ -1,173 +1,30 @@
 // default package
 
-import android.text.TextUtils;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class und implements tf4 {
-    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
-    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
-    public final String a;
-    public final udc b;
-    public final wuf d;
-    public final boolean e;
-    public vf4 f;
-    public int h;
-    public final ye8 c = new ye8();
-    public byte[] g = new byte[1024];
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class und implements ex4 {
+    public final /* synthetic */ Context a;
 
-    public und(String str, udc udcVar, wuf wufVar, boolean z) {
-        this.a = str;
-        this.b = udcVar;
-        this.d = wufVar;
-        this.e = z;
+    public und(Context context) {
+        this.a = context;
     }
 
-    @Override // tf4
-    public final int b(uf4 uf4Var, w41 w41Var) {
-        String n;
-        this.f.getClass();
-        int i2 = (int) ((xg3) uf4Var).c;
-        int i3 = this.h;
-        byte[] bArr = this.g;
-        if (i3 == bArr.length) {
-            bArr = Arrays.copyOf(bArr, ((i2 != -1 ? i2 : bArr.length) * 3) / 2);
-            this.g = bArr;
+    @Override // ex4
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
         }
-        int i4 = this.h;
-        int read = ((xg3) uf4Var).read(bArr, i4, bArr.length - i4);
-        if (read != -1) {
-            int i5 = this.h + read;
-            this.h = i5;
-            if (i2 == -1 || i5 != i2) {
-                return 0;
-            }
-        }
-        ye8 ye8Var = new ye8(this.g);
-        vnd.d(ye8Var);
-        String n2 = ye8Var.n(StandardCharsets.UTF_8);
-        long j2 = 0;
-        long j3 = 0;
-        while (true) {
-            Matcher matcher = null;
-            if (TextUtils.isEmpty(n2)) {
-                while (true) {
-                    String n3 = ye8Var.n(StandardCharsets.UTF_8);
-                    if (n3 == null) {
-                        break;
-                    }
-                    if (vnd.a.matcher(n3).matches()) {
-                        do {
-                            n = ye8Var.n(StandardCharsets.UTF_8);
-                            if (n != null) {
-                            }
-                        } while (!n.isEmpty());
-                    } else {
-                        Matcher matcher2 = tnd.a.matcher(n3);
-                        if (matcher2.matches()) {
-                            matcher = matcher2;
-                            break;
-                        }
-                    }
-                }
-                if (matcher == null) {
-                    g(0L);
-                    return -1;
-                }
-                String group = matcher.group(1);
-                group.getClass();
-                long c = vnd.c(group);
-                String str = ayc.a;
-                long b = this.b.b(ayc.g0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
-                vmc g = g(b - c);
-                byte[] bArr2 = this.g;
-                int i6 = this.h;
-                ye8 ye8Var2 = this.c;
-                ye8Var2.L(i6, bArr2);
-                g.e(this.h, ye8Var2);
-                g.a(b, 1, this.h, 0, null);
-                return -1;
-            }
-            if (n2.startsWith("X-TIMESTAMP-MAP")) {
-                Matcher matcher3 = i.matcher(n2);
-                if (!matcher3.find()) {
-                    throw bf8.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
-                }
-                Matcher matcher4 = j.matcher(n2);
-                if (!matcher4.find()) {
-                    throw bf8.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
-                }
-                String group2 = matcher3.group(1);
-                group2.getClass();
-                j3 = vnd.c(group2);
-                String group3 = matcher4.group(1);
-                group3.getClass();
-                long parseLong = Long.parseLong(group3);
-                String str2 = ayc.a;
-                j2 = ayc.g0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
-            }
-            n2 = ye8Var.n(StandardCharsets.UTF_8);
-        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
     }
 
-    @Override // tf4
-    public final boolean c(uf4 uf4Var) {
-        xg3 xg3Var = (xg3) uf4Var;
-        xg3Var.h(this.g, 0, 6, false);
-        byte[] bArr = this.g;
-        ye8 ye8Var = this.c;
-        ye8Var.L(6, bArr);
-        if (vnd.a(ye8Var)) {
-            return true;
-        }
-        xg3Var.h(this.g, 6, 3, false);
-        ye8Var.L(9, this.g);
-        return vnd.a(ye8Var);
-    }
-
-    @Override // tf4
-    public final void d(long j2, long j3) {
-        throw new IllegalStateException();
-    }
-
-    @Override // tf4
-    public final List e() {
-        bw4 bw4Var = b16.b;
-        return zq9.e;
-    }
-
-    @Override // tf4
-    public final void f(vf4 vf4Var) {
-        if (this.e) {
-            vf4Var = new vq4(vf4Var, this.d);
-        }
-        this.f = vf4Var;
-        vf4Var.A1(new kf0(-9223372036854775807L));
-    }
-
-    public final vmc g(long j2) {
-        vmc n1 = this.f.n1(0, 3);
-        hx4 hx4Var = new hx4();
-        hx4Var.s = zt7.n("text/vtt");
-        hx4Var.d = this.a;
-        hx4Var.x = j2;
-        xyb.t(hx4Var, n1);
-        this.f.a0();
-        return n1;
-    }
-
-    @Override // tf4
-    public final tf4 a() {
-        return this;
-    }
-
-    @Override // tf4
-    public final void release() {
+    @Override // ex4
+    public final void b() {
+        Utilities.e.b(new zi1(this.a, (byte) 29));
     }
 }

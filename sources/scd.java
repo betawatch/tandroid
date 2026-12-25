@@ -1,112 +1,107 @@
 // default package
 
-import android.graphics.Bitmap;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class scd implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class scd extends FrameLayout implements w6c {
+    public final z6c a;
+    public final w0 b;
+    public final TextView[] c;
+    public int d;
+    public boolean e;
+    public final io f;
+    public final Paint h;
 
-    public /* synthetic */ scd(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public scd(Context context, CharSequence[] charSequenceArr, p9d p9dVar, z6c z6cVar) {
+        super(context);
+        this.d = 0;
+        this.e = false;
+        this.h = new Paint(1);
+        this.a = z6cVar;
+        w0 w0Var = new w0(this, context, z6cVar);
+        this.b = w0Var;
+        this.f = new io(new rcd(this, (byte) 0), 420L, k93.h);
+        w0Var.setOrientation(0);
+        w0Var.setPadding(cn.M(3.0f), cn.M(3.0f), cn.M(3.0f), cn.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        int i = 0;
+        while (i < charSequenceArr.length) {
+            TextView textView = new TextView(context);
+            textView.setPadding(cn.M(12.0f), cn.M(6.0f), cn.M(12.0f), cn.M(6.0f));
+            textView.setTypeface(cn.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i]);
+            textView.setOnClickListener(new wf((Object) this, (Object) p9dVar, i, (byte) 21));
+            slf.a(textView);
+            this.b.addView(textView, eff.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
+            this.c[i] = textView;
+            i++;
+        }
+        addView(this.b, eff.e(-2, -2, 17));
+        updateColors();
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                ied iedVar = (ied) obj3;
-                c cVar = (c) obj2;
-                String str = (String) obj;
-                iedVar.N0.setLoading(false);
-                if ("NO_LOCAL_BACKUP".equalsIgnoreCase(str)) {
-                    pgd pgdVar = new pgd();
-                    pgdVar.s = cVar.G();
-                    iedVar.presentFragment(pgdVar);
-                    break;
-                } else if (str != null) {
-                    d61.b0(iedVar).f0(str, false);
-                    break;
-                } else {
-                    iedVar.presentFragment(new cid());
-                    break;
-                }
-            case 1:
-                pgd pgdVar2 = (pgd) obj3;
-                c cVar2 = (c) obj2;
-                String str2 = (String) obj;
-                pgdVar2.d.setLoading(false);
-                if (str2 != null) {
-                    d61.b0(pgdVar2).f0(str2, false);
-                    break;
-                } else {
-                    pgdVar2.finishFragment();
-                    cVar2.Z();
-                    break;
-                }
-            case 2:
-                wgd wgdVar = (wgd) obj3;
-                e eVar = (e) obj2;
-                String str3 = (String) obj;
-                if (str3 != null) {
-                    d61.b0(wgdVar).f0(str3, false);
-                    break;
-                } else {
-                    wgdVar.finishFragment();
-                    if (eVar instanceof ied) {
-                        cn.h3(new o99(eVar, (byte) 10), 300L);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                cid cidVar = (cid) obj3;
-                String str4 = (String) obj;
-                cidVar.getClass();
-                ((kyc) obj2).a(str4);
-                if (str4 == null && !cidVar.r) {
-                    if (cidVar.getParentLayout() != null) {
-                        for (e eVar2 : cidVar.getParentLayout().getFragmentStack()) {
-                            if (eVar2 instanceof ied) {
-                                ((ied) eVar2).e1();
-                            }
-                        }
-                    }
-                    cidVar.finishFragment();
-                    break;
-                }
-                break;
-            case 4:
-                ((sid) obj3).k0((TL_wallet.tonConnectSession) obj2, (kyc) obj);
-                break;
-            case 5:
-                jld jldVar = (jld) obj3;
-                n31 n31Var = (n31) obj;
-                ((zs5[]) obj2)[0].finishFragment();
-                wu wuVar = jldVar.f;
-                if (wuVar != null) {
-                    jldVar.finishFragment();
-                    wuVar.a(n31Var);
-                    break;
-                } else {
-                    m31.u(jldVar.getParentActivity(), n31Var.c);
-                    break;
-                }
-            default:
-                sld sldVar = (sld) obj3;
-                sldVar.getClass();
-                cn.g3(new d0d(sldVar, (rld) obj2, (Bitmap) obj, (byte) 25));
-                break;
+    public final void a() {
+        int i = 0;
+        float f = this.f.f(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i >= textViewArr.length) {
+                this.b.invalidate();
+                return;
+            }
+            float l = Utilities.l(1.0f - Math.abs(f - i));
+            TextView textView = textViewArr[i];
+            int i2 = d7c.t6;
+            z6c z6cVar = this.a;
+            textView.setTextColor(mr2.f(l, d7c.u0(i2, z6cVar), d7c.u0(d7c.xi, z6cVar)));
+            i++;
         }
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.t6));
+        hashSet.add(Integer.valueOf(d7c.xi));
+        hashSet.add(Integer.valueOf(d7c.X5));
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        w0 w0Var;
+        if (this.e && view == (w0Var = this.b)) {
+            float O = cn.O(1.67f);
+            float O2 = cn.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(d7c.u0(d7c.X5, this.a));
+            RectF rectF = cn.P;
+            rectF.set(w0Var.getX(), w0Var.getY(), w0Var.getX() + w0Var.getWidth(), w0Var.getY() + w0Var.getHeight());
+            canvas.drawRoundRect(rectF, cn.M(18.0f), cn.M(18.0f), paint);
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void setSelected(int i) {
+        if (this.d == i) {
+            return;
+        }
+        this.d = i;
+        a();
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        a();
+        this.b.setBackground(this.e ? null : d7c.Z(cn.M(18.0f), d7c.u0(d7c.X5, this.a)));
     }
 }

@@ -1,33 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class tp3 extends oz4 {
-    public final /* synthetic */ byte O;
+public final /* synthetic */ class tp3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ vp3 b;
+    public final /* synthetic */ ip7 c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tp3(Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.O = b;
+    public /* synthetic */ tp3(vp3 vp3Var, ip7 ip7Var, boolean z) {
+        this.b = vp3Var;
+        this.c = ip7Var;
+        this.d = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.O) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        ip7 ip7Var = this.c;
+        vp3 vp3Var = this.b;
+        switch (b) {
             case 0:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
+                vp3Var.b.presentFragment(z ? new FiltersSetupActivity() : new eo4(ip7Var, null));
                 break;
             default:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
+                vp3Var.b.getMessagesController().c5(ip7Var, !z);
                 break;
         }
-        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ tp3(vp3 vp3Var, boolean z, ip7 ip7Var) {
+        this.b = vp3Var;
+        this.d = z;
+        this.c = ip7Var;
     }
 }

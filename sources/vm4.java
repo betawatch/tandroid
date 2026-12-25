@@ -1,61 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.ScrollView;
+import android.view.KeyEvent;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class vm4 extends FrameLayout {
-    public float[] H;
-    public FrameLayout a;
-    public p5b b;
-    public p5b c;
-    public ImageView d;
-    public um4 e;
-    public ac f;
-    public ac h;
-    public TextView n;
-    public e r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
-    public o8 y;
+public final /* synthetic */ class vm4 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AlertDialog$Builder b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
-    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
-    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
-        float f = 0.0f;
-        float f2 = 0.0f;
-        while (frameLayout != frameLayout2) {
-            float y = frameLayout.getY() + f;
-            f2 += frameLayout.getX();
-            if (frameLayout instanceof ScrollView) {
-                y -= frameLayout.getScrollY();
-            }
-            f = y;
-            if (!(frameLayout.getParent() instanceof View)) {
-                break;
-            }
-            frameLayout = (View) frameLayout.getParent();
-            if (!(frameLayout instanceof ViewGroup)) {
-                return;
-            }
-        }
-        fArr[0] = f2 - frameLayout2.getPaddingLeft();
-        fArr[1] = f - frameLayout2.getPaddingTop();
+    public /* synthetic */ vm4(AlertDialog$Builder alertDialog$Builder, byte b) {
+        this.a = b;
+        this.b = alertDialog$Builder;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(127.0f), TLObject.FLAG_30));
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        AlertDialog$Builder alertDialog$Builder = this.b;
+        switch (b) {
+            case 0:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            case 1:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            case 2:
+                cn.x1(textView);
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return false;
+            default:
+                if (i != 5) {
+                    return false;
+                }
+                alertDialog$Builder.a.d(-1).callOnClick();
+                return true;
+        }
     }
 }

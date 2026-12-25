@@ -1,136 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Rect;
+import android.view.MenuItem;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class lf7 extends uo9 {
-    public boolean i3;
-    public boolean j3;
-    public int k3;
-    public int l3;
-    public final /* synthetic */ mf7 m3;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class lf7 implements i2b, vf7, AdapterView.OnItemClickListener {
+    public Rect a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lf7(mf7 mf7Var, Context context, h8c h8cVar) {
-        super(context, h8cVar);
-        this.m3 = mf7Var;
-        setOnScrollListener(new bt2(this, (byte) 27));
-        i(new kf7(this));
-    }
-
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        mf7 mf7Var = this.m3;
-        cf7 cf7Var = mf7Var.f;
-        lb8 lb8Var = mf7Var.e;
-        boolean z = mf7Var.c.t;
-        boolean z2 = this.j3;
-        if (!z ? z2 || lb8Var == null || lb8Var.e == null || !lb8Var.f || motionEvent.getY() >= lb8Var.e.getBottom() : z2 || lb8Var == null || lb8Var.e == null || !lb8Var.f || motionEvent.getY() <= lb8Var.e.getTop()) {
-            boolean z3 = !this.i3 && p13.e().h(motionEvent, mf7Var.b, null, this.r2);
-            if (((cf7Var.N() && motionEvent.getAction() == 0) || motionEvent.getAction() == 2) && cf7Var.N()) {
-                if (cf7Var.r0 == null) {
-                    j74 j74Var = new j74(cf7Var, cf7Var.f, cf7Var.n, cf7Var.r, (byte) 1);
-                    cf7Var.r0 = j74Var;
-                    j74Var.a();
-                }
-                cf7Var.r0.b();
+    public static int m(ListAdapter listAdapter, Context context, int i) {
+        int count = listAdapter.getCount();
+        FrameLayout frameLayout = null;
+        View view = null;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < count; i4++) {
+            int itemViewType = listAdapter.getItemViewType(i4);
+            if (itemViewType != i3) {
+                view = null;
+                i3 = itemViewType;
             }
-            if (super.onInterceptTouchEvent(motionEvent) || z3) {
-                return true;
+            if (frameLayout == null) {
+                frameLayout = new FrameLayout(context);
+            }
+            view = listAdapter.getView(i4, view, frameLayout);
+            view.measure(0, 0);
+            int measuredWidth = view.getMeasuredWidth();
+            if (measuredWidth >= i) {
+                return i;
+            }
+            if (measuredWidth > i2) {
+                i2 = measuredWidth;
             }
         }
+        return i2;
+    }
+
+    @Override // vf7
+    public final boolean e(ff7 ff7Var) {
         return false;
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6 = i3 - i;
-        int i7 = i4 - i2;
-        mf7 mf7Var = this.m3;
-        boolean g = mf7Var.g();
-        di6 currentLayoutManager = mf7Var.getCurrentLayoutManager();
-        int K0 = g ? currentLayoutManager.K0() : currentLayoutManager.M0();
-        View m = currentLayoutManager.m(K0);
-        if (m != null) {
-            i5 = m.getTop() - (g ? 0 : this.l3 - i7);
-        } else {
-            i5 = 0;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        if (mf7Var.M) {
-            mf7Var.L = true;
-            currentLayoutManager.g1(0, 100000);
-            super.onLayout(false, i, i2, i3, i4);
-            mf7Var.L = false;
-            mf7Var.M = false;
-        } else if (K0 != -1 && i6 == this.k3 && i7 - this.l3 != 0) {
-            mf7Var.L = true;
-            currentLayoutManager.h1(K0, i5, false);
-            super.onLayout(false, i, i2, i3, i4);
-            mf7Var.L = false;
-        }
-        this.l3 = i7;
-        this.k3 = i6;
+    @Override // vf7
+    public final boolean i(ff7 ff7Var) {
+        return false;
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        mf7 mf7Var = this.m3;
-        lb8 lb8Var = mf7Var.e;
-        if (lb8Var != null) {
-            lb8Var.d = Integer.valueOf(size);
-            wb wbVar = lb8Var.e;
-            if (wbVar != null) {
-                wbVar.requestLayout();
-            }
-        }
-        float min = (int) Math.min(cn.M(126.0f), cn.q.y * 0.22f);
-        mf7Var.w = min;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size + ((int) min), TLObject.FLAG_30));
+    public abstract void n(View view);
+
+    public abstract void o(boolean z);
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        (listAdapter instanceof HeaderViewListAdapter ? (ye7) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (ye7) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof ig1) ? 0 : 4);
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        mf7 mf7Var = this.m3;
-        lb8 lb8Var = mf7Var.e;
-        boolean z = mf7Var.c.t;
-        boolean z2 = this.j3;
-        if (z) {
-            if (!z2 && lb8Var != null && lb8Var.e != null && lb8Var.f && motionEvent.getY() > lb8Var.e.getTop()) {
-                return false;
-            }
-        } else if (!z2 && lb8Var != null && lb8Var.e != null && lb8Var.f && motionEvent.getY() < lb8Var.e.getBottom()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    public abstract void p(int i);
+
+    public abstract void q(int i);
+
+    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void s(boolean z);
+
+    public abstract void t(int i);
+
+    public void l(bf7 bf7Var) {
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        mf7 mf7Var = this.m3;
-        mf7Var.invalidate();
-        mf7Var.b();
-    }
-
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.m3.L) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // uo9, android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        mf7 mf7Var = this.m3;
-        mf7Var.invalidate();
-        mf7Var.b();
+    @Override // vf7
+    public final void k(Context context, bf7 bf7Var) {
     }
 }

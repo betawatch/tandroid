@@ -2,60 +2,62 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final class gz0 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ sz0 d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public gz0(sz0 sz0Var, boolean z, float f, float f2) {
-        this.d = sz0Var;
-        this.a = z;
-        this.b = f;
-        this.c = f2;
+    public /* synthetic */ gz0(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        float f;
-        sz0 sz0Var = this.d;
-        kz0 kz0Var = sz0Var.H;
-        pz0 pz0Var = sz0Var.b0;
-        jz0 jz0Var = sz0Var.x;
-        sz0Var.m0 = false;
-        boolean z = this.a;
-        if (z) {
-            jz0Var.setForceOffsetY(-cn.M(24.0f));
-            jz0Var.setTopActionBarOffsetY(-cn.M(24.0f));
-            jz0Var.setSwipeOffsetY(0.0f);
-            f = sz0Var.l0;
-        } else {
-            sz0Var.I();
-            sz0Var.L();
-            float M = cn.M(24.0f);
-            float f2 = this.b;
-            jz0Var.setForceOffsetY(f2 - M);
-            jz0Var.setTopActionBarOffsetY(f2 - cn.M(24.0f));
-            jz0Var.setSwipeOffsetY(0.0f);
-            f = 1.0f - sz0Var.l0;
+        byte b = this.a;
+        Object obj = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                rz0 rz0Var = (rz0) obj;
+                rz0Var.W = mr2.f(1.0f, i2, i);
+                rz0Var.h();
+                break;
+            case 1:
+                zl5 zl5Var = (zl5) obj;
+                zl5Var.P = i2;
+                zl5Var.Q = i;
+                zl5Var.J.setColorFilter(new PorterDuffColorFilter(zl5Var.P, PorterDuff.Mode.MULTIPLY));
+                zl5Var.I.setColor(zl5Var.P);
+                zl5Var.r.setColor(zl5Var.Q);
+                zl5Var.N.d(mr2.p(zl5Var.Q, 38));
+                break;
+            case 2:
+                um5 um5Var = (um5) obj;
+                um5Var.E0 = i2;
+                um5Var.F0 = i2;
+                um5Var.G0 = i;
+                um5Var.W.setColor(i);
+                if (um5Var.V > 0.0f) {
+                    um5Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                if (i2 != i) {
+                    ((uub) obj).Q(i2, i);
+                    break;
+                }
+                break;
         }
-        sz0Var.k0 = f;
-        pz0Var.setAlpha(1.0f - f);
-        pz0Var.setTranslationY((-a.getCurrentActionBarHeight()) * sz0Var.k0);
-        sz0Var.r0.setAlpha(sz0Var.k0);
-        if (z) {
-            pz0Var.setVisibility(8);
-        }
-        jz0Var.setSwipeOffsetAnimationDisallowed(false);
-        jz0Var.setTranslationX(cn.V1(this.c, 0.0f, sz0Var.l0));
-        sz0Var.q0.setTranslationX(0.0f);
-        sz0Var.f.invalidate();
-        kz0Var.setViewPortHeightOffset(0.0f);
-        kz0Var.l(true, true);
-        sz0Var.H();
     }
 }

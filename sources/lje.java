@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class lje implements y68 {
-    public static final lje a = new lje();
+import android.view.View;
 
-    static {
-        xyb.w(xyb.n(b0e.class, xyb.q(xyb.n(b0e.class, new azd(1)), 2)));
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class lje {
+    public static qh7 a(View view) {
+        if (view instanceof dg2) {
+            return ((dg2) view).getMessageObject();
+        }
+        if (view instanceof do1) {
+            return ((do1) view).getMessageObject();
+        }
+        return null;
     }
 
-    @Override // na4
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static qh7 b(View view) {
+        if (view instanceof dg2) {
+            return ((dg2) view).getPrimaryMessageObject();
         }
-        throw null;
+        if (view instanceof do1) {
+            return ((do1) view).getMessageObject();
+        }
+        return null;
+    }
+
+    public static boolean c(View view) {
+        return (view instanceof dg2) || (view instanceof do1);
+    }
+
+    public static boolean d(View view) {
+        return view instanceof dg2 ? ((dg2) view).getCurrentMessagesGroup() == null : view instanceof do1;
+    }
+
+    public static void e(View view, boolean z) {
+        if (view instanceof dg2) {
+            ((dg2) view).setShowTopic(z);
+        } else if (view instanceof do1) {
+            ((do1) view).setShowTopic(z);
+        }
     }
 }

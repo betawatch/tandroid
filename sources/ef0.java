@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ef0 implements fk6, kl3 {
+public final class ef0 implements dk6, il3 {
     public final ImageReceiver a;
     public final le0 b;
     public long c;
@@ -17,12 +17,12 @@ public final class ef0 implements fk6, kl3 {
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.a = imageReceiver;
         imageReceiver.p0(ff0Var.e / 2);
-        le0 le0Var = new le0((h8c) null);
+        le0 le0Var = new le0((z6c) null);
         this.b = le0Var;
         le0Var.s(cn.M(22.0f));
     }
 
-    @Override // kl3
+    @Override // il3
     public final void a() {
         if (this.d) {
             this.d = false;
@@ -31,7 +31,7 @@ public final class ef0 implements fk6, kl3 {
         this.c = 0L;
     }
 
-    @Override // fk6
+    @Override // dk6
     public final int b(boolean z) {
         if (z) {
             return 0;
@@ -43,12 +43,12 @@ public final class ef0 implements fk6, kl3 {
         return (obj instanceof ef0) && this.c == ((ef0) obj).c;
     }
 
-    @Override // fk6
+    @Override // dk6
     public final int getHeight() {
         return this.e.e;
     }
 
-    @Override // fk6
+    @Override // dk6
     public final int getWidth() {
         return this.e.e;
     }

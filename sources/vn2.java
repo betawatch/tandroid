@@ -1,52 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vn2 extends c4 {
-    public static final Parcelable.Creator<vn2> CREATOR = new wa7((byte) 28);
-    public final int a;
-    public final String b;
-
-    public vn2(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof vn2)) {
-            return false;
-        }
-        vn2 vn2Var = (vn2) obj;
-        return vn2Var.a == this.a && tjf.a(vn2Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.l(parcel, 2, this.b);
-        umf.s(parcel, r);
-    }
+public abstract class vn2 {
 }

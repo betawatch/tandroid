@@ -1,42 +1,54 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class bte {
-    public static final mte a;
+public final class bte extends sef {
+    private static final bte zzf;
+    private static volatile hnf zzg;
+    private int zzc;
+    private int zzd;
+    private int zze;
 
     static {
-        a = (kse.f && kse.e) ? new mte((byte) 1) : new mte((byte) 0);
+        bte bteVar = new bte();
+        zzf = bteVar;
+        sef.g(bte.class, bteVar);
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
-            }
-            return i4;
+    /* JADX WARN: Type inference failed for: r2v12, types: [hnf, java.lang.Object] */
+    @Override // sef
+    public final Object d(int i) {
+        hnf hnfVar;
+        switch (ste.a[i - 1]) {
+            case 1:
+                return new bte();
+            case 2:
+                return new gse(zzf);
+            case 3:
+                return new wnf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                hnf hnfVar2 = zzg;
+                if (hnfVar2 != null) {
+                    return hnfVar2;
+                }
+                synchronized (bte.class) {
+                    hnf hnfVar3 = zzg;
+                    hnfVar = hnfVar3;
+                    if (hnfVar3 == null) {
+                        ?? nefVar = new nef();
+                        zzg = nefVar;
+                        hnfVar = nefVar;
+                    }
+                }
+                return hnfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                pod.b();
+            case 7:
+                return null;
         }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                ff5.i();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
     }
 }

@@ -1,69 +1,39 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class hj5 extends yj9 {
-    public final /* synthetic */ yl5 r;
+public final class hj5 implements Runnable {
+    public final /* synthetic */ ul5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hj5(yl5 yl5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.r = yl5Var;
+    public hj5(ul5 ul5Var) {
+        this.a = ul5Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        yl5 yl5Var = this.r;
-        byte b = yl5Var.y3;
-        accessibilityNodeInfo.setEnabled(b == 0 || b == 1);
-        if (yl5Var.y3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, xo6.M0(2131742735, null)));
+    @Override // java.lang.Runnable
+    public final void run() {
+        ul5 ul5Var = this.a;
+        q4b q4bVar = ul5Var.M1;
+        cl5 cl5Var = ul5Var.N1;
+        if (cl5Var == null || ul5Var.L) {
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yl5 yl5Var = this.r;
-        ni5 ni5Var = yl5Var.p4;
-        ArrayList arrayList = yl5Var.R3;
-        if (motionEvent.getAction() == 0 && yl5Var.y3 == 0 && yl5Var.S2 != null) {
-            cn.h3(ni5Var, 300L);
-            yl5Var.J3 = true;
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (yl5Var.J3) {
-                cn.r(ni5Var);
-                yl5Var.J3 = false;
-            } else if (yl5Var.K3) {
-                cn.r(yl5Var.o4);
-                yl5Var.D1(0, true);
-                if (VoIPService.getSharedInstance() != null) {
-                    VoIPService.getSharedInstance().setMicMute(true, true, false);
-                    try {
-                        yl5Var.u1.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
+        dh2 dh2Var = ul5Var.S2;
+        int i = dh2Var != null ? dh2Var.b.schedule_date : ul5Var.b4;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(ul5Var.m1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                cl5Var.l(uo6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                cl5Var.l(cn.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && q4bVar.getTag() == null) {
+                    q4bVar.setTag(1);
+                    q4bVar.l(uo6.M0(2131742886, null), false);
                 }
-                arrayList.clear();
-                arrayList.addAll(yl5Var.Q3);
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((ym5) arrayList.get(i)).j(true);
-                }
-                yl5Var.K3 = false;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                super.onTouchEvent(obtain);
-                obtain.recycle();
-                return true;
             }
+            ul5Var.O1.l(uo6.W(3, i, true), false);
+            cn.h3(ul5Var.n4, 1000L);
         }
-        return super.onTouchEvent(motionEvent);
     }
 }

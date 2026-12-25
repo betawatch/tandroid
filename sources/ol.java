@@ -3,20 +3,20 @@
 import android.content.Context;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ol {
     public volatile Object a;
     public final Object b;
     public volatile Object c;
 
-    public ol(qa8 qa8Var) {
-        nu7 nu7Var = new nu7();
-        ho2 ho2Var = new ho2((byte) 29);
-        this.c = nu7Var;
+    public ol(t98 t98Var) {
+        zt7 zt7Var = new zt7();
+        fo2 fo2Var = new fo2((byte) 29);
+        this.c = zt7Var;
         this.b = new ArrayList();
-        this.a = ho2Var;
-        qa8Var.a(new wh(this));
+        this.a = fo2Var;
+        t98Var.a(new wh(this));
     }
 
     public final boolean a() {
@@ -24,7 +24,7 @@ public final class ol {
             Context context = (Context) this.b;
             return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
         } catch (Exception e) {
-            o9e.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            f8e.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
             return false;
         }
     }

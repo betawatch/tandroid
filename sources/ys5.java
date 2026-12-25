@@ -1,90 +1,39 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
+import android.os.SystemClock;
+import java.util.List;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class ys5 {
-    public static final ys5 d;
-    public static final ys5 e;
-    public static final ys5 f;
-    public static final ys5 h;
-    public static final ys5 n;
-    public static final ys5 r;
-    public static final ys5 s;
-    public static final ys5 w;
-    public static final ys5 x;
-    public static final /* synthetic */ ys5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ys5 extends rj0 {
+    public int h;
 
-    static {
-        ys5 ys5Var = new ys5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = ys5Var;
-        ys5 ys5Var2 = new ys5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = ys5Var2;
-        ys5 ys5Var3 = new ys5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = ys5Var3;
-        ys5 ys5Var4 = new ys5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = ys5Var4;
-        ys5 ys5Var5 = new ys5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = ys5Var5;
-        ys5 ys5Var6 = new ys5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = ys5Var6;
-        ys5 ys5Var7 = new ys5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = ys5Var7;
-        ys5 ys5Var8 = new ys5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = ys5Var8;
-        ys5 ys5Var9 = new ys5();
-        x = ys5Var9;
-        y = new ys5[]{ys5Var, ys5Var2, ys5Var3, ys5Var4, ys5Var5, ys5Var6, ys5Var7, ys5Var8, ys5Var9};
-    }
-
-    public ys5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
-    }
-
-    public static ys5 valueOf(String str) {
-        return (ys5) Enum.valueOf(ys5.class, str);
-    }
-
-    public static ys5[] values() {
-        return (ys5[]) y.clone();
-    }
-
-    public final void a() {
-        pq7.f1().edit().putInt(this.a, this.b).apply();
-    }
-
-    public final void b() {
-        SharedPreferences f1 = pq7.f1();
-        String str = this.a;
-        pq7.f1().edit().putInt(str, f1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (pq7.f1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 >= 1.0f) {
-                return true;
+    @Override // le4
+    public final void b(long j, long j2, long j3, List list, sz6[] sz6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (a(this.h, elapsedRealtime)) {
+            for (int i = this.b - 1; i >= 0; i--) {
+                if (!a(i, elapsedRealtime)) {
+                    this.h = i;
+                    return;
+                }
             }
-            if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                return true;
-            }
+            qac.e();
         }
-        return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ys5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    @Override // le4
+    public final int d() {
+        return this.h;
+    }
+
+    @Override // le4
+    public final int o() {
+        return 0;
+    }
+
+    @Override // le4
+    public final Object r() {
+        return null;
     }
 }

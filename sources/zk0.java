@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class zk0 {
-    public final b69 a;
+    public final c59 a;
     public final String b;
 
-    public /* synthetic */ zk0(bm2 bm2Var) {
-        this.a = (b69) bm2Var.b;
-        this.b = (String) bm2Var.c;
+    public /* synthetic */ zk0(zl2 zl2Var) {
+        this.a = (c59) zl2Var.b;
+        this.b = (String) zl2Var.c;
     }
 }

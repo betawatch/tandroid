@@ -1,21 +1,207 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
+import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
 import j$.util.Objects;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class t9e extends ClassLoader {
-    @Override // java.lang.ClassLoader
-    public final Class loadClass(String str, boolean z) {
-        if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            return super.loadClass(str, z);
+public final class t9e extends qk0 {
+    public final Context C;
+    public volatile byte D;
+    public volatile k1e E;
+    public volatile nqa F;
+    public volatile ScheduledExecutorService G;
+
+    public t9e(zt7 zt7Var, Context context, ol olVar) {
+        super(zt7Var, context, olVar);
+        this.D = (byte) 0;
+        this.C = context;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final hee D(int i) {
+        if (!I()) {
+            f8e.h("BillingClientTesting", "Billing Override Service is not ready.");
+            E(94, 28, zae.a(-1, "Billing Override Service connection is disconnected."));
+            return new wde(0);
         }
-        if (!Log.isLoggable("CloudMessengerCompat", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("CloudMessengerCompat", 3))) {
-            return zfe.class;
+        v6e v6eVar = new v6e();
+        v6eVar.b = this;
+        v6eVar.a = i;
+        lyf lyfVar = new lyf();
+        lyfVar.c = new i7g();
+        l5g l5gVar = new l5g(lyfVar);
+        lyfVar.b = l5gVar;
+        lyfVar.a = v6e.class;
+        try {
+            v6eVar.a(lyfVar);
+            lyfVar.a = "billingOverrideService.getBillingOverride";
+            return l5gVar;
+        } catch (Exception e) {
+            gxe gxeVar = new gxe(e);
+            dtf dtfVar = dwf.f;
+            x3g x3gVar = l5gVar.b;
+            if (dtfVar.d(x3gVar, null, gxeVar)) {
+                dwf.d(x3gVar);
+            }
+            return l5gVar;
         }
-        Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-        return zfe.class;
+    }
+
+    public final void E(int i, int i2, bl0 bl0Var) {
+        int i3 = hae.a;
+        k8f b = hae.b(i, i2, bl0Var, null, ibf.b);
+        Objects.requireNonNull(b, "ApiFailure should not be null");
+        this.h.J(b);
+    }
+
+    public final void F(int i, my2 my2Var, Runnable runnable) {
+        ScheduledExecutorService scheduledExecutorService;
+        hee D = D(i);
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        synchronized (this) {
+            if (this.G == null) {
+                this.G = Executors.newSingleThreadScheduledExecutor();
+            }
+            scheduledExecutorService = this.G;
+        }
+        if (!D.isDone()) {
+            age ageVar = new age();
+            ageVar.n = D;
+            w3e w3eVar = new w3e();
+            w3eVar.b = ageVar;
+            ageVar.r = scheduledExecutorService.schedule(w3eVar, 28500L, timeUnit);
+            D.c(w3eVar, jce.a);
+            D = ageVar;
+        }
+        od8 od8Var = new od8(this, i, my2Var, runnable);
+        D.c(new dde((Object) D, (Object) od8Var, (byte) 0), e());
+    }
+
+    public final synchronized boolean I() {
+        if (this.D == 2 && this.E != null) {
+            if (this.F != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // qk0
+    public final void a(jy2 jy2Var, ky2 ky2Var) {
+        F(4, new uw4(jy2Var, ky2Var), new v12(this, jy2Var, ky2Var, false, (byte) 7));
+    }
+
+    @Override // qk0
+    public final bl0 b(Activity activity, al0 al0Var) {
+        int i = 0;
+        try {
+            i = ((Integer) D(2).get(28500L, TimeUnit.MILLISECONDS)).intValue();
+        } catch (TimeoutException e) {
+            E(v28.m1, 28, zae.p);
+            f8e.i("BillingClientTesting", "Asynchronous call to Billing Override Service timed out.", e);
+        } catch (Exception e2) {
+            if (e2 instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            E(95, 28, zae.p);
+            f8e.i("BillingClientTesting", "An error occurred while retrieving billing override.", e2);
+        }
+        if (i > 0) {
+            bl0 a = zae.a(i, "Billing override value was set by a license tester.");
+            E(93, 2, a);
+            C(a);
+            return a;
+        }
+        try {
+            return super.b(activity, al0Var);
+        } catch (Exception e3) {
+            bl0 bl0Var = zae.f;
+            E(v28.n1, 2, bl0Var);
+            f8e.i("BillingClientTesting", "An internal error occurred.", e3);
+            return bl0Var;
+        }
+    }
+
+    @Override // qk0
+    public final void c(r29 r29Var, wg0 wg0Var) {
+        F(7, new uw4((Object) wg0Var, (byte) 2), new v12(this, r29Var, wg0Var, false, (byte) 6));
+    }
+
+    @Override // qk0
+    public final void d(yk0 yk0Var) {
+        synchronized (this) {
+            if (I()) {
+                f8e.g("BillingClientTesting", "Billing Override Service connection is valid. No need to re-initialize.");
+                int i = hae.a;
+                k9f c = hae.c(26, ibf.b);
+                Objects.requireNonNull(c, "ApiSuccess should not be null");
+                t7b t7bVar = this.h;
+                t7bVar.getClass();
+                try {
+                    t7bVar.R(c, (qcf) t7bVar.b);
+                } catch (Throwable th) {
+                    f8e.i("BillingLogger", "Unable to log.", th);
+                }
+            } else {
+                int i2 = 1;
+                if (this.D == 1) {
+                    f8e.h("BillingClientTesting", "Client is already in the process of connecting to Billing Override Service.");
+                } else if (this.D == 3) {
+                    f8e.h("BillingClientTesting", "Billing Override Service Client was already closed and can't be reused. Please create another instance.");
+                    E(38, 26, zae.a(-1, "Billing Override Service connection is disconnected."));
+                } else {
+                    this.D = (byte) 1;
+                    f8e.g("BillingClientTesting", "Starting Billing Override Service setup.");
+                    this.F = new nqa(this, (byte) 2);
+                    Intent intent = new Intent("com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND");
+                    intent.setPackage("com.google.android.apps.play.billingtestcompanion");
+                    Context context = this.C;
+                    List<ResolveInfo> queryIntentServices = context.getPackageManager().queryIntentServices(intent, 0);
+                    if (queryIntentServices == null || queryIntentServices.isEmpty()) {
+                        i2 = 41;
+                    } else {
+                        ServiceInfo serviceInfo = queryIntentServices.get(0).serviceInfo;
+                        if (serviceInfo != null) {
+                            String str = serviceInfo.packageName;
+                            String str2 = serviceInfo.name;
+                            if (!Objects.equals(str, "com.google.android.apps.play.billingtestcompanion") || str2 == null) {
+                                f8e.h("BillingClientTesting", "The device doesn't have valid Play Billing Lab.");
+                            } else {
+                                ComponentName componentName = new ComponentName(str, str2);
+                                Intent intent2 = new Intent(intent);
+                                intent2.setComponent(componentName);
+                                if (context.bindService(intent2, this.F, 1)) {
+                                    f8e.g("BillingClientTesting", "Billing Override Service was bonded successfully.");
+                                } else {
+                                    f8e.h("BillingClientTesting", "Connection to Billing Override Service is blocked.");
+                                }
+                            }
+                            i2 = 39;
+                        }
+                    }
+                    this.D = (byte) 0;
+                    f8e.g("BillingClientTesting", "Billing Override Service unavailable on device.");
+                    E(i2, 26, zae.a(2, "Billing Override Service unavailable on device."));
+                }
+            }
+        }
+        l(yk0Var);
+    }
+
+    public t9e(zt7 zt7Var, Context context, yk0 yk0Var, ol olVar) {
+        super(zt7Var, context, yk0Var, olVar);
+        this.D = (byte) 0;
+        this.C = context;
     }
 }

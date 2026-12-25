@@ -1,26 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+import android.animation.AnimatorSet;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final /* synthetic */ class iu0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nu0 b;
+    public final /* synthetic */ mu0 b;
+    public final /* synthetic */ AnimatorSet c;
 
-    public /* synthetic */ iu0(nu0 nu0Var, byte b) {
+    public /* synthetic */ iu0(mu0 mu0Var, AnimatorSet animatorSet, byte b) {
         this.a = b;
-        this.b = nu0Var;
+        this.b = mu0Var;
+        this.c = animatorSet;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        nu0 nu0Var = this.b;
+        AnimatorSet animatorSet = this.c;
+        mu0 mu0Var = this.b;
         switch (b) {
             case 0:
-                nu0Var.s0();
+                mu0Var.c.postOnAnimation(new iu0(mu0Var, animatorSet, (byte) 1));
                 break;
             default:
-                nu0Var.getSendMessagesHelper().q0(cqa.b("/start", nu0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                if (mu0Var.y == animatorSet) {
+                    animatorSet.start();
+                    break;
+                }
                 break;
         }
     }

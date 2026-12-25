@@ -1,30 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class kab extends suc {
-    public final /* synthetic */ pab T;
+public final /* synthetic */ class kab implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ndb b;
+    public final /* synthetic */ j75 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kab(pab pabVar, uo9 uo9Var, Context context, int i, mz8 mz8Var, h8c h8cVar) {
-        super(uo9Var, context, i, 0, true, mz8Var, h8cVar);
-        this.T = pabVar;
+    public /* synthetic */ kab(ndb ndbVar, j75 j75Var, byte b) {
+        this.a = b;
+        this.b = ndbVar;
+        this.c = j75Var;
     }
 
-    @Override // suc, zo9
-    public final void t(vp9 vp9Var, int i) {
-        super.t(vp9Var, i);
-        View view = vp9Var.a;
-        if (view instanceof nab) {
-            nab nabVar = (nab) view;
-            lab labVar = nabVar.w;
-            boolean W0 = this.T.W0(labVar);
-            nabVar.c.f(W0, false);
-            nabVar.r.a(W0, false);
-            nabVar.setOnClickListener(new s69(this, labVar, (byte) 19));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j75 j75Var = this.c;
+        ndb ndbVar = this.b;
+        switch (b) {
+            case 0:
+                if (j75Var != null) {
+                    j75Var.dismiss();
+                    ndbVar.P0 = true;
+                }
+                ndbVar.dismiss();
+                break;
+            default:
+                if (j75Var != null) {
+                    j75Var.dismiss();
+                    ndbVar.P0 = true;
+                }
+                ndbVar.dismiss();
+                break;
         }
     }
 }

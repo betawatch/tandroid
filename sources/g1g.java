@@ -1,34 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class g1g extends h7g {
+public final class g1g extends y5g {
     private static final g1g zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
+    private String zze = "";
+    private g6g zzf;
+    private g6g zzg;
+    private boolean zzh;
 
     static {
         g1g g1gVar = new g1g();
         zzb = g1gVar;
-        h7g.e(g1g.class, g1gVar);
+        y5g.e(g1g.class, g1gVar);
     }
 
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
+    public g1g() {
+        u7g u7gVar = u7g.d;
+        this.zzf = u7gVar;
+        this.zzg = u7gVar;
+    }
+
+    @Override // y5g
+    public final Object h(int i, y5g y5gVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new e9g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new v7g(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", iyf.class, "zzg", lxf.class, "zzh"});
         }
         if (i2 == 3) {
             return new g1g();
         }
         if (i2 == 4) {
-            return new j1f(zzb);
+            return new zzf(zzb);
         }
         if (i2 != 5) {
             return null;

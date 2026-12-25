@@ -16,15 +16,15 @@ import androidx.appcompat.view.menu.ActionMenuItemView;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class ActionMenuView extends yh6 implements pf7, ng7 {
-    public qf7 J;
+public class ActionMenuView extends wh6 implements af7, yf7 {
+    public bf7 J;
     public Context K;
     public int L;
     public boolean M;
     public e9 N;
-    public dw8 O;
+    public dv8 O;
     public boolean P;
     public int Q;
     public final int R;
@@ -66,17 +66,17 @@ public class ActionMenuView extends yh6 implements pf7, ng7 {
         return g9Var;
     }
 
-    @Override // pf7
-    public final boolean a(uf7 uf7Var) {
-        return this.J.q(uf7Var, null, 0);
+    @Override // af7
+    public final boolean a(ff7 ff7Var) {
+        return this.J.q(ff7Var, null, 0);
     }
 
-    @Override // ng7
-    public final void b(qf7 qf7Var) {
-        this.J = qf7Var;
+    @Override // yf7
+    public final void b(bf7 bf7Var) {
+        this.J = bf7Var;
     }
 
-    @Override // yh6, android.view.ViewGroup
+    @Override // wh6, android.view.ViewGroup
     public final boolean checkLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return layoutParams instanceof g9;
     }
@@ -86,54 +86,54 @@ public class ActionMenuView extends yh6 implements pf7, ng7 {
         return false;
     }
 
-    @Override // yh6
+    @Override // wh6
     /* renamed from: e */
-    public final /* bridge */ /* synthetic */ xh6 generateDefaultLayoutParams() {
+    public final /* bridge */ /* synthetic */ vh6 generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // yh6
+    @Override // wh6
     /* renamed from: f */
-    public final xh6 generateLayoutParams(AttributeSet attributeSet) {
+    public final vh6 generateLayoutParams(AttributeSet attributeSet) {
         return new g9(getContext(), attributeSet);
     }
 
-    @Override // yh6
+    @Override // wh6
     /* renamed from: g */
-    public final /* bridge */ /* synthetic */ xh6 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
+    public final /* bridge */ /* synthetic */ vh6 generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }
 
-    @Override // yh6, android.view.ViewGroup
+    @Override // wh6, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateDefaultLayoutParams() {
         return i();
     }
 
-    @Override // yh6, android.view.ViewGroup
+    @Override // wh6, android.view.ViewGroup
     public final ViewGroup.LayoutParams generateLayoutParams(AttributeSet attributeSet) {
         return new g9(getContext(), attributeSet);
     }
 
     public Menu getMenu() {
-        qf7 qf7Var = this.J;
-        if (qf7Var != null) {
-            return qf7Var;
+        bf7 bf7Var = this.J;
+        if (bf7Var != null) {
+            return bf7Var;
         }
         Context context = getContext();
-        qf7 qf7Var2 = new qf7(context);
-        this.J = qf7Var2;
-        qf7Var2.e = new qb5(this);
+        bf7 bf7Var2 = new bf7(context);
+        this.J = bf7Var2;
+        bf7Var2.e = new ob5(this);
         e9 e9Var = new e9(context);
         this.N = e9Var;
         e9Var.x = true;
         e9Var.y = true;
-        e9Var.e = new q6g((byte) 13);
+        e9Var.e = new h5g((byte) 13);
         this.J.b(e9Var, this.K);
         e9 e9Var2 = this.N;
         e9Var2.n = this;
-        qf7 qf7Var3 = e9Var2.c;
-        this.J = qf7Var3;
-        return qf7Var3;
+        bf7 bf7Var3 = e9Var2.c;
+        this.J = bf7Var3;
+        return bf7Var3;
     }
 
     public Drawable getOverflowIcon() {
@@ -197,7 +197,7 @@ public class ActionMenuView extends yh6 implements pf7, ng7 {
         }
     }
 
-    @Override // yh6, android.view.ViewGroup, android.view.View
+    @Override // wh6, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int width;
         int i5;
@@ -210,7 +210,7 @@ public class ActionMenuView extends yh6 implements pf7, ng7 {
         int dividerWidth = getDividerWidth();
         int i7 = i3 - i;
         int paddingRight = (i7 - getPaddingRight()) - getPaddingLeft();
-        boolean a = j6d.a(this);
+        boolean a = y4d.a(this);
         int i8 = 0;
         int i9 = 0;
         for (int i10 = 0; i10 < childCount; i10++) {
@@ -287,14 +287,14 @@ public class ActionMenuView extends yh6 implements pf7, ng7 {
     /* JADX WARN: Type inference failed for: r11v12, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r11v14 */
     /* JADX WARN: Type inference failed for: r11v37 */
-    @Override // yh6, android.view.View
+    @Override // wh6, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
         ?? r11;
         int i5;
         int i6;
-        qf7 qf7Var;
+        bf7 bf7Var;
         boolean z = this.P;
         boolean z2 = View.MeasureSpec.getMode(i) == 1073741824;
         this.P = z2;
@@ -302,9 +302,9 @@ public class ActionMenuView extends yh6 implements pf7, ng7 {
             this.Q = 0;
         }
         int size = View.MeasureSpec.getSize(i);
-        if (this.P && (qf7Var = this.J) != null && size != this.Q) {
+        if (this.P && (bf7Var = this.J) != null && size != this.Q) {
             this.Q = size;
-            qf7Var.p(true);
+            bf7Var.p(true);
         }
         int childCount = getChildCount();
         if (!this.P || childCount <= 0) {
@@ -567,7 +567,7 @@ public class ActionMenuView extends yh6 implements pf7, ng7 {
         this.J = e9Var.c;
     }
 
-    @Override // yh6, android.view.ViewGroup
+    @Override // wh6, android.view.ViewGroup
     public final /* bridge */ /* synthetic */ ViewGroup.LayoutParams generateLayoutParams(ViewGroup.LayoutParams layoutParams) {
         return j(layoutParams);
     }

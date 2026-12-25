@@ -1,84 +1,68 @@
 // default package
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final /* synthetic */ class psc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ usc b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ qsc b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ j91 d;
+    public final /* synthetic */ TLRPC.TL_error e;
 
-    public /* synthetic */ psc(usc uscVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = uscVar;
-        this.c = tL_error;
+    public /* synthetic */ psc(qsc qscVar, TLObject tLObject, j91 j91Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = qscVar;
+        this.c = tLObject;
+        this.d = j91Var;
+        this.e = tL_error;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        usc uscVar = this.b;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        j91 j91Var = this.d;
+        qsc qscVar = this.b;
         switch (b) {
             case 0:
-                uscVar.E0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("CODE_INVALID")) {
-                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                            uscVar.O0(xo6.M0(R.string.AppName, null), tL_error.text);
-                            break;
-                        } else {
-                            int intValue = Utilities.z(tL_error.text).intValue();
-                            uscVar.O0(xo6.M0(R.string.AppName, null), xo6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? xo6.G(intValue, "Seconds", new Object[0]) : xo6.G(intValue / 60, "Minutes", new Object[0])));
-                            break;
-                        }
-                    } else {
-                        uscVar.G0();
-                        break;
-                    }
-                } else if (uscVar.getParentActivity() != null) {
-                    uscVar.k0(new lsc(uscVar, (byte) 4));
-                    break;
+                rsc rscVar = qscVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    rscVar.getClass();
+                    r1 = false;
                 }
+                j91Var.a(Boolean.valueOf(r1));
+                rscVar.getClass();
                 break;
             case 1:
-                uscVar.E0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        uscVar.O0(xo6.M0(2131743377, null), tL_error.text);
-                        break;
-                    } else {
-                        int intValue2 = Utilities.z(tL_error.text).intValue();
-                        uscVar.O0(xo6.M0(2131743377, null), xo6.a0("FloodWaitTime", null, 2131750604, intValue2 < 60 ? xo6.G(intValue2, "Seconds", new Object[0]) : xo6.G(intValue2 / 60, "Minutes", new Object[0])));
-                        break;
-                    }
-                } else {
-                    uscVar.getMessagesController().A4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uscVar.getParentActivity());
-                    alertDialog$Builder.j(xo6.M0(2131747393, null), new msc(uscVar, (byte) 3));
-                    String M0 = xo6.M0(2131746998, null);
-                    ef efVar = alertDialog$Builder.a;
-                    efVar.X = M0;
-                    efVar.V = xo6.M0(2131743377, null);
-                    Dialog showDialog = uscVar.showDialog(efVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        break;
-                    }
+                rsc rscVar2 = qscVar.i;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                if (z) {
+                    cq7.w1(rscVar2.a).e4((TLRPC.Updates) tLObject, false);
                 }
-                break;
-            case 2:
-                uscVar.s0(tL_error);
+                w61.a(rscVar2.a).b();
+                j91Var.a(Boolean.valueOf(z && tL_error == null));
                 break;
             default:
-                uscVar.y0(tL_error);
+                rsc rscVar3 = qscVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    rscVar3.getClass();
+                    r1 = false;
+                }
+                j91Var.a(Boolean.valueOf(r1));
+                rscVar3.getClass();
                 break;
         }
+    }
+
+    public /* synthetic */ psc(qsc qscVar, j91 j91Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = qscVar;
+        this.d = j91Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

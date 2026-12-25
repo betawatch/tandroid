@@ -5,21 +5,21 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qt extends uo9 implements f38 {
+public final class qt extends un9 implements r28 {
     public ArrayList i3;
-    public di6 j3;
+    public bi6 j3;
     public int k3;
 
-    public final void H1() {
+    public final void I1() {
         ArrayList arrayList = this.i3;
         arrayList.clear();
-        arrayList.addAll(Arrays.asList(lf6.values()));
-        if (pq7.v1(this.k3).R3()) {
+        arrayList.addAll(Arrays.asList(if6.values()));
+        if (cq7.w1(this.k3).S3()) {
             int i = 0;
             while (i < arrayList.size()) {
-                if (((lf6) arrayList.get(i)).e) {
+                if (((if6) arrayList.get(i)).e) {
                     arrayList.remove(i);
                     i--;
                 }
@@ -29,38 +29,38 @@ public final class qt extends uo9 implements f38 {
         getAdapter().f();
         e0();
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (lgf.a((lf6) arrayList.get(i2))) {
+            if (dff.a((if6) arrayList.get(i2))) {
                 this.j3.g1(i2, cn.M(16.0f));
                 return;
             }
         }
     }
 
-    @Override // f38
+    @Override // r28
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == j38.q5) {
-            H1();
+        if (i == v28.q5) {
+            I1();
         }
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        j38.e().b(this, j38.q5);
+        v28.e().b(this, v28.q5);
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        j38.e().n(this, j38.q5);
+        v28.e().n(this, v28.q5);
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         e0();

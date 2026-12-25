@@ -1,14 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lt5 extends ot5 {
-    public final boolean x;
-    public final boolean y;
+public final class lt5 {
+    public final long a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final boolean e;
 
-    public lt5(String str, nt5 nt5Var, long j, int i, long j2, dy3 dy3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
-        super(str, nt5Var, j, i, j2, dy3Var, str2, str3, j3, j4, z);
-        this.x = z2;
-        this.y = z3;
+    public lt5(long j, boolean z, long j2, long j3, boolean z2) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = j3;
+        this.e = z2;
     }
 }

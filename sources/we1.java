@@ -1,34 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class we1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xe1 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ kub b;
 
-    public /* synthetic */ we1(xe1 xe1Var, boolean z, byte b) {
+    public /* synthetic */ we1(kub kubVar, byte b) {
         this.a = b;
-        this.b = xe1Var;
-        this.c = z;
+        this.b = kubVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        xe1 xe1Var = this.b;
+        kub kubVar = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    xe1Var.Y0.setVisibility(8);
-                    break;
-                }
+                kubVar.n();
+                break;
+            case 1:
+                kubVar.N0 = false;
+                kubVar.O0 = TLObject.FLAG_31;
+                kubVar.invalidate();
+                kubVar.V0.setVisibility(0);
+                kubVar.W0.setVisibility(0);
                 break;
             default:
-                if (!z) {
-                    xe1Var.c1.setVisibility(8);
-                    break;
+                uub uubVar = kubVar.V1;
+                jub jubVar = uubVar.b1;
+                if (jubVar != null) {
+                    jubVar.S = false;
+                    jubVar.b();
+                    jub jubVar2 = uubVar.b1;
+                    jubVar2.m(0L);
+                    acc accVar = jubVar2.J;
+                    if (accVar != null) {
+                        accVar.setProgress(0L);
+                        break;
+                    }
                 }
                 break;
         }

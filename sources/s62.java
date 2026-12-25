@@ -1,201 +1,75 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_account_changeAuthorizationSettings;
-import org.telegram.tlgen.TLMethod_account_confirmBotConnection;
-import org.telegram.tlgen.TLMethod_account_resetAuthorization;
-import org.telegram.tlgen.TLMethod_account_updateConnectedBot;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s62 implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final class s62 extends un9 {
+    public final /* synthetic */ byte i3;
+    public final Paint j3;
+    public final /* synthetic */ e72 k3;
 
-    public /* synthetic */ s62(hpb hpbVar, boolean z, int i, List list) {
-        this.a = (byte) 2;
-        this.d = hpbVar;
-        this.b = z;
-        this.c = i;
-        this.e = list;
-    }
-
-    @Override // kyc
-    public final void a(Object obj) {
-        k5 accountInstance;
-        byte b = this.a;
-        boolean z = this.b;
-        int i = this.c;
-        final byte b2 = 0;
-        char c = 1;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s62(e72 e72Var, Context context, z6c z6cVar, byte b) {
+        super(context, z6cVar);
+        this.i3 = b;
         switch (b) {
-            case 0:
-                ((g72) obj3).i0.o((ArrayList) obj2, this.b, this.c, ((Long) obj).longValue());
-                break;
             case 1:
-                TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj2;
-                Long l = (Long) obj;
-                jn8 jn8Var = ((gm8) obj3).a;
-                TLRPC.User user = jn8Var.H2.getAdapter().A0;
-                long j = user != null ? user.id : 0L;
-                HashMap hashMap = new HashMap();
-                hashMap.put("id", botInlineResult.id);
-                hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
-                hashMap.put("bot", String.valueOf(j));
-                TLRPC.User user2 = jn8Var.H2.getAdapter().A0;
-                hashMap.put("bot_name", user2 != null ? user2.username : "");
-                e eVar = jn8Var.n0.f;
-                accountInstance = jn8Var.getAccountInstance();
-                long j2 = j;
-                eqa.R(this.c, jn8Var.f1, 0L, l.longValue(), accountInstance, null, null, null, null, hashMap, botInlineResult, jn8Var.s1.a, eVar, this.b);
-                jn8Var.F1.setFieldText("");
-                jn8Var.U(l.longValue() <= 0);
-                x57.e0(jn8Var.g2).x0(j2, false);
+                this.k3 = e72Var;
+                super(context, z6cVar);
+                this.j3 = new Paint();
                 break;
-            case 2:
-                hpb hpbVar = (hpb) obj3;
-                List list = (List) obj2;
-                jpb jpbVar = hpbVar.q;
-                TLObject f2 = pq7.v1(hpbVar.c).f2(hpbVar.D);
-                hpbVar.G = false;
-                if (f2 == null) {
-                    hpbVar.J = 0;
-                    hpbVar.H = "";
-                    cn.r(jpbVar);
-                    cn.g3(jpbVar);
-                    break;
-                } else {
-                    hpbVar.q(i, list, z);
-                    break;
-                }
             default:
-                final ztc ztcVar = (ztc) obj2;
-                final l91 l91Var = new l91(obj3, i, obj, (byte) 8);
-                if (!z) {
-                    auc aucVar = ztcVar.i;
-                    if (!ztcVar.a) {
-                        TLMethod_account_resetAuthorization tLMethod_account_resetAuthorization = new TLMethod_account_resetAuthorization();
-                        tLMethod_account_resetAuthorization.hash = ztcVar.b;
-                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(aucVar.a);
-                        final char c2 = c == true ? 1 : 0;
-                        connectionsManager.sendRequest(tLMethod_account_resetAuthorization, new RequestDelegate() { // from class: xtc
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (c2) {
-                                    case 0:
-                                        ztc ztcVar2 = ztcVar;
-                                        ztcVar2.getClass();
-                                        cn.g3(new ytc(ztcVar2, tLObject, l91Var, tL_error));
-                                        break;
-                                    case 1:
-                                        ztc ztcVar3 = ztcVar;
-                                        ztcVar3.getClass();
-                                        cn.g3(new ytc(ztcVar3, l91Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        ztc ztcVar4 = ztcVar;
-                                        ztcVar4.getClass();
-                                        cn.g3(new ytc(ztcVar4, l91Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        TLMethod_account_updateConnectedBot tLMethod_account_updateConnectedBot = new TLMethod_account_updateConnectedBot();
-                        tLMethod_account_updateConnectedBot.deleted = true;
-                        tLMethod_account_updateConnectedBot.bot = pq7.v1(aucVar.a).r1(ztcVar.c);
-                        tLMethod_account_updateConnectedBot.recipients = new TL_account.TL_inputBusinessBotRecipients();
-                        ConnectionsManager.getInstance(aucVar.a).sendRequest(tLMethod_account_updateConnectedBot, new RequestDelegate() { // from class: xtc
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (b2) {
-                                    case 0:
-                                        ztc ztcVar2 = ztcVar;
-                                        ztcVar2.getClass();
-                                        cn.g3(new ytc(ztcVar2, tLObject, l91Var, tL_error));
-                                        break;
-                                    case 1:
-                                        ztc ztcVar3 = ztcVar;
-                                        ztcVar3.getClass();
-                                        cn.g3(new ytc(ztcVar3, l91Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        ztc ztcVar4 = ztcVar;
-                                        ztcVar4.getClass();
-                                        cn.g3(new ytc(ztcVar4, l91Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    }
-                } else {
-                    auc aucVar2 = ztcVar.i;
-                    if (!ztcVar.a) {
-                        TLMethod_account_changeAuthorizationSettings tLMethod_account_changeAuthorizationSettings = new TLMethod_account_changeAuthorizationSettings();
-                        tLMethod_account_changeAuthorizationSettings.hash = ztcVar.b;
-                        tLMethod_account_changeAuthorizationSettings.confirmed = true;
-                        final byte b3 = 2;
-                        ConnectionsManager.getInstance(aucVar2.a).sendRequest(tLMethod_account_changeAuthorizationSettings, new RequestDelegate() { // from class: xtc
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                switch (b3) {
-                                    case 0:
-                                        ztc ztcVar2 = ztcVar;
-                                        ztcVar2.getClass();
-                                        cn.g3(new ytc(ztcVar2, tLObject, l91Var, tL_error));
-                                        break;
-                                    case 1:
-                                        ztc ztcVar3 = ztcVar;
-                                        ztcVar3.getClass();
-                                        cn.g3(new ytc(ztcVar3, l91Var, tLObject, tL_error, (byte) 2));
-                                        break;
-                                    default:
-                                        ztc ztcVar4 = ztcVar;
-                                        ztcVar4.getClass();
-                                        cn.g3(new ytc(ztcVar4, l91Var, tLObject, tL_error, (byte) 0));
-                                        break;
-                                }
-                            }
-                        });
-                        break;
-                    } else {
-                        TLMethod_account_confirmBotConnection tLMethod_account_confirmBotConnection = new TLMethod_account_confirmBotConnection();
-                        tLMethod_account_confirmBotConnection.bot_id = pq7.v1(aucVar2.a).r1(ztcVar.c);
-                        ConnectionsManager.getInstance(aucVar2.a).sendRequestTyped(tLMethod_account_confirmBotConnection, new nn7(ztcVar, l91Var, (byte) 19));
-                        break;
-                    }
-                }
+                this.k3 = e72Var;
+                this.j3 = new Paint();
+                break;
         }
     }
 
-    public /* synthetic */ s62(Object obj, Object obj2, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = i;
+    @Override // un9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.i3;
+        Paint paint = this.j3;
+        float f = 2.1474836E9f;
+        e72 e72Var = this.k3;
+        switch (b) {
+            case 0:
+                if (e72Var.M == 2 && getChildCount() > 0) {
+                    for (int i = 0; i < getChildCount(); i++) {
+                        if (getChildAt(i).getY() < f) {
+                            f = getChildAt(i).getY();
+                        }
+                    }
+                    paint.setColor(d7c.v0(null, d7c.b5, false));
+                }
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                if (e72Var.M == 1 && getChildCount() > 0) {
+                    for (int i2 = 0; i2 < getChildCount(); i2++) {
+                        if (getChildAt(i2).getY() < f) {
+                            f = getChildAt(i2).getY();
+                        }
+                    }
+                    paint.setColor(d7c.v0(null, d7c.b5, false));
+                }
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
-    public /* synthetic */ s62(boolean[] zArr, int i, boolean z, ztc ztcVar) {
-        this.a = (byte) 3;
-        this.d = zArr;
-        this.c = i;
-        this.b = z;
-        this.e = ztcVar;
+    @Override // un9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 0:
+                if (this.k3.M == 0) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

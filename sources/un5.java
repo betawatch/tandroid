@@ -1,49 +1,50 @@
 // default package
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class un5 extends i01 {
-    public j5d k1;
-    public sn5 l1;
-    public LinearLayout m1;
-    public TextView[] n1;
-    public float o1;
-    public int p1;
+public final class un5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vn5 b;
 
-    public final void z0() {
-        TextView[] textViewArr = this.n1;
-        int i = this.p1;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.o1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.p1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.o1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
+    public /* synthetic */ un5(vn5 vn5Var, byte b) {
+        this.a = b;
+        this.b = vn5Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vn5 vn5Var = this.b;
+        switch (b) {
+            case 0:
+                vn5Var.R0 = null;
+                vn5Var.H.I = false;
+                um5 um5Var = vn5Var.I;
+                if (um5Var != null) {
+                    if (um5Var.getParent() != null) {
+                        vn5Var.removeView(vn5Var.I);
+                        vn5Var.I.e();
+                    }
+                    vn5Var.I = null;
+                    break;
                 }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                vn5Var.N0 = null;
+                vn5Var.M0 = 0.0f;
+                vn5Var.invalidate();
+                break;
+            default:
+                vn5Var.F0 = null;
+                vn5Var.C0 = 1.0f;
+                vn5Var.v0 = 0.0f;
+                vn5Var.w0 = 0.0f;
+                vn5Var.invalidate();
+                break;
         }
-        this.m1.setTranslationX(measuredWidth2);
-        this.l1.invalidate();
     }
 }

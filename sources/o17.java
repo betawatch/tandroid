@@ -1,29 +1,17 @@
 // default package
 
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class o17 {
+    public final qh7 a;
+    public final float b;
+    public final int c;
+    public final int d;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o17 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ float c;
-
-    public /* synthetic */ o17(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-        }
+    public o17(qh7 qh7Var) {
+        this.a = qh7Var;
+        this.b = qh7Var.b0;
+        this.c = qh7Var.d0;
+        this.d = qh7Var.i0;
     }
 }

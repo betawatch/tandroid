@@ -2,36 +2,53 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class an1 extends iy5 {
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final iy5[] f;
+public final class an1 {
+    public final /* synthetic */ byte a;
+    public char[] b;
+    public int c;
 
-    public an1(String str, boolean z, boolean z2, String[] strArr, iy5[] iy5VarArr) {
-        super("CTOC");
-        this.b = str;
-        this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = iy5VarArr;
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
+            }
+            this.b = Arrays.copyOf(cArr, i3);
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void b() {
+        zm1 zm1Var = zm1.c;
+        char[] cArr = this.b;
+        zm1Var.getClass();
+        cArr.getClass();
+        synchronized (zm1Var) {
+            int i = zm1Var.b;
+            if (cArr.length + i < su.a) {
+                zm1Var.b = i + cArr.length;
+                zm1Var.a.addLast(cArr);
+            }
         }
-        if (obj == null || an1.class != obj.getClass()) {
-            return false;
-        }
-        an1 an1Var = (an1) obj;
-        return this.c == an1Var.c && this.d == an1Var.d && this.b.equals(an1Var.b) && Arrays.equals(this.e, an1Var.e) && Arrays.equals(this.f, an1Var.f);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+        }
+        return new String(this.b, 0, this.c);
     }
 }

@@ -1,33 +1,51 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class np9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
+public final class np9 extends c4 {
+    public static final Parcelable.Creator<np9> CREATOR = new a7g((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            ((mp9) sparseArray.valueAt(i)).a.clear();
-            i++;
-        }
+    public np9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
     }
 
-    public final mp9 b(int i) {
-        SparseArray sparseArray = this.a;
-        mp9 mp9Var = (mp9) sparseArray.get(i);
-        if (mp9Var != null) {
-            return mp9Var;
-        }
-        mp9 mp9Var2 = new mp9();
-        sparseArray.put(i, mp9Var2);
-        return mp9Var2;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 1, this.a);
+        nlf.l(parcel, 2, this.b);
+        nlf.l(parcel, 3, this.c);
+        nlf.l(parcel, 4, this.d);
+        nlf.l(parcel, 5, this.e);
+        int i2 = this.f;
+        nlf.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        nlf.l(parcel, 7, this.h);
+        nlf.s(parcel, r);
+    }
+
+    public np9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
     }
 }

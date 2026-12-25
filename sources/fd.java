@@ -7,7 +7,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_agent;
 import org.telegram.tlgen.TLMethod_agent_getModels;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class fd extends hc {
     public final bd H;
@@ -27,8 +27,8 @@ public final class fd extends hc {
     public final ArrayList V;
     public final qc y;
 
-    public fd(int i, View view, rq2 rq2Var, h8c h8cVar) {
-        super(i, view, rq2Var, h8cVar);
+    public fd(int i, View view, pq2 pq2Var, z6c z6cVar) {
+        super(i, view, pq2Var, z6cVar);
         this.J = new ArrayList();
         this.K = "";
         this.O = -1;
@@ -39,7 +39,7 @@ public final class fd extends hc {
         this.y = qc.c(i);
         bd bdVar = new bd(this, view.getContext());
         this.H = bdVar;
-        this.f.a(bdVar, mgf.o(j38.m4, -2));
+        this.f.a(bdVar, eff.o(v28.m4, -2));
     }
 
     public static TL_agent.agentModel e(String str, ArrayList arrayList) {
@@ -51,18 +51,18 @@ public final class fd extends hc {
         return null;
     }
 
-    @Override // zf7
+    @Override // kf7
     public final int getMenuAnchorTint() {
         int i = yc.h;
-        return l8c.q1(0.06f, l8c.u0(l8c.Fe, this.d));
+        return d7c.q1(0.06f, d7c.u0(d7c.Fe, this.d));
     }
 
-    @Override // zf7
+    @Override // kf7
     public final int getMenuDimAlpha() {
         return 51;
     }
 
-    public final void n(boolean z) {
+    public final void o(boolean z) {
         String str;
         bd bdVar = this.H;
         byte b = 0;
@@ -94,7 +94,7 @@ public final class fd extends hc {
         this.N = true;
         String str2 = this.K;
         String str3 = this.L;
-        ej2 ej2Var = new ej2((Object) this, (Object) str2, (byte) 2);
+        cj2 cj2Var = new cj2((Object) this, (Object) str2, (byte) 2);
         qc qcVar = this.y;
         qcVar.getClass();
         TLMethod_agent_getModels tLMethod_agent_getModels = new TLMethod_agent_getModels();
@@ -105,7 +105,7 @@ public final class fd extends hc {
         tLMethod_agent_getModels.query = str2;
         tLMethod_agent_getModels.offset = TextUtils.isEmpty(str3) ? null : str3;
         tLMethod_agent_getModels.limit = 20;
-        this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_getModels, new oc(b), ej2Var);
+        this.O = ConnectionsManager.getInstance(qcVar.a).sendRequestTyped(tLMethod_agent_getModels, new oc(b), cj2Var);
         bdVar.c();
     }
 }

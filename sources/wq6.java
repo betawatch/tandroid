@@ -1,7 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class wq6 {
-    public static final bq a = hj4.r;
+public final class wq6 extends c4 implements vu9 {
+    public static final Parcelable.Creator<wq6> CREATOR = new jwd((byte) 3);
+    public final Status a;
+    public final xq6 b;
+
+    public wq6(Status status, xq6 xq6Var) {
+        this.a = status;
+        this.b = xq6Var;
+    }
+
+    @Override // vu9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.k(parcel, 1, this.a, i);
+        nlf.k(parcel, 2, this.b, i);
+        nlf.s(parcel, r);
+    }
 }

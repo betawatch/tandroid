@@ -1,61 +1,267 @@
 // default package
 
-import java.util.Arrays;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedWriter;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.io.Writer;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.zip.GZIPOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cy7 {
-    public final short a;
-    public boolean b;
-    public boolean c;
-    public byte[] d;
-    public int e;
+public final class cy7 implements Closeable {
+    public final int a;
+    public final String b;
+    public final InputStream c;
+    public final long d;
+    public final j22 e = new j22(this, (byte) 1);
+    public final HashMap f = new HashMap();
+    public int h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cy7(int i) {
+    public cy7(int i, String str, InputStream inputStream, long j) {
         this.a = i;
-        byte[] bArr = new byte[j38.O1];
-        this.d = bArr;
-        bArr[2] = 1;
+        this.b = str;
+        this.c = inputStream;
+        this.d = j;
+        this.n = j < 0;
+        this.s = true;
     }
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.b) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.d;
-            int length = bArr2.length;
-            int i4 = this.e + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.d = bArr2;
+    public static void d(PrintWriter printWriter, String str, String str2) {
+        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
+    }
+
+    public final String a(String str) {
+        return (String) this.f.get(str.toLowerCase());
+    }
+
+    public final boolean b() {
+        return "close".equals(a("connection"));
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        InputStream inputStream = this.c;
+        if (inputStream != null) {
+            inputStream.close();
+        }
+    }
+
+    public final void e(OutputStream outputStream) {
+        int i;
+        String str = this.b;
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
+        int i2 = this.a;
+        try {
+            if (i2 == 0) {
+                throw new Error("sendResponse(): Status can't be null.");
             }
-            System.arraycopy(bArr, i, bArr2, this.e, i3);
-            this.e += i3;
+            String str2 = new yx7(str).b;
+            if (str2 == null) {
+                str2 = "US-ASCII";
+            }
+            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
+            PrintWriter append = printWriter.append("HTTP/1.1 ");
+            StringBuilder sb = new StringBuilder("");
+            switch (i2) {
+                case 1:
+                    i = 101;
+                    break;
+                case 2:
+                    i = v28.d3;
+                    break;
+                case 3:
+                    i = v28.e3;
+                    break;
+                case 4:
+                    i = v28.f3;
+                    break;
+                case 5:
+                    i = v28.h3;
+                    break;
+                case 6:
+                    i = v28.j3;
+                    break;
+                case 7:
+                    i = v28.k3;
+                    break;
+                case 8:
+                    i = v28.X4;
+                    break;
+                case 9:
+                    i = v28.Y4;
+                    break;
+                case 10:
+                    i = v28.Z4;
+                    break;
+                case 11:
+                    i = v28.a5;
+                    break;
+                case 12:
+                    i = v28.d5;
+                    break;
+                case 13:
+                    i = 400;
+                    break;
+                case 14:
+                    i = 401;
+                    break;
+                case 15:
+                    i = 403;
+                    break;
+                case 16:
+                    i = 404;
+                    break;
+                case 17:
+                    i = 405;
+                    break;
+                case 18:
+                    i = 406;
+                    break;
+                case 19:
+                    i = 408;
+                    break;
+                case 20:
+                    i = 409;
+                    break;
+                case 21:
+                    i = 410;
+                    break;
+                case 22:
+                    i = 411;
+                    break;
+                case 23:
+                    i = 412;
+                    break;
+                case 24:
+                    i = 413;
+                    break;
+                case 25:
+                    i = 415;
+                    break;
+                case 26:
+                    i = 416;
+                    break;
+                case 27:
+                    i = 417;
+                    break;
+                case 28:
+                    i = 429;
+                    break;
+                case 29:
+                    i = 500;
+                    break;
+                case v28.S /* 30 */:
+                    i = 501;
+                    break;
+                case 31:
+                    i = 503;
+                    break;
+                case 32:
+                    i = 505;
+                    break;
+                default:
+                    throw null;
+            }
+            sb.append(i);
+            sb.append(" ");
+            sb.append(jz6.b(i2));
+            append.append(sb.toString()).append(" \r\n");
+            if (str != null) {
+                d(printWriter, "Content-Type", str);
+            }
+            if (a("date") == null) {
+                d(printWriter, "Date", simpleDateFormat.format(new Date()));
+            }
+            for (Map.Entry entry : this.e.entrySet()) {
+                d(printWriter, (String) entry.getKey(), (String) entry.getValue());
+            }
+            if (a("connection") == null) {
+                d(printWriter, "Connection", this.s ? "keep-alive" : "close");
+            }
+            if (a("content-length") != null) {
+                this.r = false;
+            }
+            if (this.r) {
+                d(printWriter, "Content-Encoding", "gzip");
+                this.n = true;
+            }
+            InputStream inputStream = this.c;
+            long j = inputStream != null ? this.d : 0L;
+            if (this.h != 5 && this.n) {
+                d(printWriter, "Transfer-Encoding", "chunked");
+            } else if (!this.r) {
+                j = i(printWriter, j);
+            }
+            printWriter.append("\r\n");
+            printWriter.flush();
+            if (this.h != 5 && this.n) {
+                by7 by7Var = new by7(outputStream);
+                if (this.r) {
+                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(by7Var);
+                    f(gZIPOutputStream, -1L);
+                    gZIPOutputStream.finish();
+                } else {
+                    f(by7Var, -1L);
+                }
+                by7Var.a();
+            } else if (this.r) {
+                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
+                f(gZIPOutputStream2, -1L);
+                gZIPOutputStream2.finish();
+            } else {
+                f(outputStream, j);
+            }
+            outputStream.flush();
+            ey7.c(inputStream);
+        } catch (IOException e) {
+            ey7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
         }
     }
 
-    public final boolean b(int i) {
-        if (!this.b) {
-            return false;
+    public final void f(OutputStream outputStream, long j) {
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        boolean z = j == -1;
+        while (true) {
+            if (j <= 0 && !z) {
+                return;
+            }
+            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
+            if (read <= 0) {
+                return;
+            }
+            outputStream.write(bArr, 0, read);
+            if (!z) {
+                j -= read;
+            }
         }
-        this.e -= i;
-        this.b = false;
-        this.c = true;
-        return true;
     }
 
-    public final void c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    public final void d(int i) {
-        alf.q(!this.b);
-        boolean z = i == this.a;
-        this.b = z;
-        if (z) {
-            this.e = 3;
-            this.c = false;
+    public final long i(PrintWriter printWriter, long j) {
+        String a = a("content-length");
+        if (a != null) {
+            try {
+                j = Long.parseLong(a);
+            } catch (NumberFormatException unused) {
+                ey7.d.severe("content-length was no number ".concat(a));
+            }
         }
+        printWriter.print("Content-Length: " + j + "\r\n");
+        return j;
     }
 }

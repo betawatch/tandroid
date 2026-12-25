@@ -1,167 +1,446 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zcc {
-    public final View a;
-    public final jzb b;
-    public final io c;
-    public boolean d;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public boolean j;
-    public long k;
-    public boolean m;
-    public long n;
-    public boolean o;
-    public boolean p;
-    public float e = 1.0f;
-    public float l = Float.NaN;
-    public float q = Float.NaN;
-    public final l3b r = new l3b((Object) this, (byte) 9);
+public final class zcc implements wf2 {
+    public final /* synthetic */ adc a;
 
-    public zcc(View view, jzb jzbVar) {
-        this.a = view;
-        this.b = jzbVar;
-        this.c = new io(view, 0L, 320L, m93.h);
+    public zcc(adc adcVar) {
+        this.a = adcVar;
     }
 
-    public static void c() {
-        if (pq7.f1().getBoolean("timelinePrecisionTipShown", false)) {
-            return;
-        }
-        pq7.f1().edit().putBoolean("timelinePrecisionTipShown", true).apply();
+    @Override // wf2
+    public final boolean A(dg2 dg2Var, TLRPC.TodoItem todoItem) {
+        return false;
     }
 
-    public final float a() {
-        return ((this.e - 1.0f) * this.c.c) + 1.0f;
+    @Override // wf2
+    public final boolean F0(dg2 dg2Var, TLRPC.TodoItem todoItem, boolean z) {
+        adc adcVar = this.a;
+        if (adcVar.O.getDelegate() != null) {
+            return adcVar.O.getDelegate().F0(adcVar.O, todoItem, z);
+        }
+        return false;
     }
 
-    public final void b(float f) {
-        if (!this.d || this.i <= 0.0f) {
-            return;
-        }
-        float min = Math.min(cn.M(14.0f) / this.i, 0.25f);
-        float f2 = 1.0f - min;
-        if (!Float.isNaN(this.q)) {
-            float f3 = (this.e * f) + this.q;
-            float min2 = Math.min(cn.M(40.0f), this.i / 4.0f);
-            float f4 = this.i;
-            float f5 = min2 / f4;
-            float f6 = 1.0f / f4;
-            float f7 = this.f;
-            float f8 = this.q;
-            if (f7 < f8) {
-                min = Math.max(min, Math.min(f3, 1.0f - f5) - f6);
-            } else if (f7 > f8) {
-                f2 = Math.min(f2, Math.max(f3, f5) + f6);
-            }
-        }
-        float f9 = this.e;
-        float f10 = f * f9;
-        float f11 = this.f;
-        float f12 = f10 + f11;
-        if (f12 < min) {
-            f11 = min - f10;
-        } else if (f12 > f2) {
-            f11 = f2 - f10;
-        }
-        float i = Utilities.i(f11, 0.0f, 1.0f - f9);
-        if (i != this.f) {
-            this.f = i;
-            this.a.invalidate();
-        }
+    @Override // wf2
+    public final boolean G() {
+        return false;
     }
 
-    public final void d(long j, boolean z) {
-        if (this.d) {
-            if (!this.o) {
-                this.o = true;
-                this.n = j;
-            } else if (j != this.n) {
-                this.p = false;
-                this.n = j;
-            } else {
-                if (!z || this.p) {
-                    return;
-                }
-                this.p = true;
-                cn.a4(this.a);
-            }
-        }
+    @Override // wf2
+    public final cu8 G1() {
+        return null;
     }
 
-    public final float e() {
-        if (this.i > 0.0f && this.m) {
-            float min = Math.min(cn.M(40.0f), this.i / 4.0f);
-            float f = this.g;
-            float f2 = this.h;
-            float f3 = f2 + min;
-            if (f < f3) {
-                return -Utilities.i((f3 - f) / min, 1.0f, 0.0f);
-            }
-            float f4 = (f2 + this.i) - min;
-            if (f > f4) {
-                return Utilities.i((f - f4) / min, 1.0f, 0.0f);
-            }
-        }
-        return 0.0f;
+    @Override // wf2
+    public final boolean I() {
+        return false;
     }
 
-    public final void f(float f, float f2, float f3) {
-        this.g = f;
-        this.h = f2;
-        this.i = f3;
-        if (this.d && !this.m) {
-            if (Float.isNaN(this.l)) {
-                this.l = f;
-            } else if (Math.abs(f - this.l) > cn.e) {
-                this.m = true;
-            }
-        }
-        boolean z = this.d;
-        l3b l3bVar = this.r;
-        View view = this.a;
-        if (!z || e() == 0.0f) {
-            if (this.j) {
-                this.j = false;
-                view.removeCallbacks(l3bVar);
-                return;
-            }
-            return;
-        }
-        if (this.j) {
-            return;
-        }
-        this.j = true;
-        this.k = SystemClock.uptimeMillis();
-        view.postOnAnimation(l3bVar);
+    @Override // wf2
+    public final boolean I1(long j) {
+        return false;
     }
 
-    public final void g(float f, float f2) {
-        View view = this.a;
-        if (f2 <= 1.0f) {
-            return;
-        }
-        this.e = f2;
-        float f3 = 1.0f - f2;
-        this.f = Utilities.i(f * f3, 0.0f, f3);
-        this.d = true;
-        this.l = Float.NaN;
-        this.m = false;
-        this.o = false;
-        this.p = false;
-        c();
-        try {
-            view.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
-        }
-        view.invalidate();
+    @Override // wf2
+    public final int N() {
+        return 0;
+    }
+
+    @Override // wf2
+    public final String N0(dg2 dg2Var) {
+        return null;
+    }
+
+    @Override // wf2
+    public final int P(dg2 dg2Var) {
+        return 0;
+    }
+
+    @Override // wf2
+    public final boolean P0(dg2 dg2Var, TL_iv.PageBlock pageBlock) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean Q1(qh7 qh7Var) {
+        return true;
+    }
+
+    @Override // wf2
+    public final gy1 R() {
+        return null;
+    }
+
+    @Override // wf2
+    public final boolean T1(dg2 dg2Var, TLRPC.User user) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean V1(dg2 dg2Var) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean W() {
+        return false;
+    }
+
+    @Override // wf2
+    public final CharacterStyle X(dg2 dg2Var) {
+        return null;
+    }
+
+    @Override // wf2
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean d1() {
+        return false;
+    }
+
+    @Override // wf2
+    public final /* synthetic */ boolean e1(qh7 qh7Var) {
+        return bs1.a(qh7Var);
+    }
+
+    @Override // wf2
+    public final boolean e2(int i) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // wf2
+    public final boolean f1(dg2 dg2Var, int i) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean f2(dg2 dg2Var, qh7 qh7Var) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean h0(dg2 dg2Var, boolean z) {
+        return false;
+    }
+
+    @Override // wf2
+    public final g5c h2() {
+        return null;
+    }
+
+    @Override // wf2
+    public final boolean l0(dg2 dg2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean o0(dg2 dg2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // wf2
+    public final void q1(dg2 dg2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        k31.u(dg2Var.getContext(), str);
+    }
+
+    @Override // wf2
+    public final boolean r0(dg2 dg2Var) {
+        return false;
+    }
+
+    @Override // wf2
+    public final String s(long j) {
+        return null;
+    }
+
+    @Override // wf2
+    public final int s0() {
+        return 0;
+    }
+
+    @Override // wf2
+    public final boolean s1() {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean w0(long j) {
+        return false;
+    }
+
+    @Override // wf2
+    public final boolean x1(co coVar) {
+        return false;
+    }
+
+    @Override // wf2
+    public final void Q0() {
+    }
+
+    @Override // wf2
+    public final void a2() {
+    }
+
+    @Override // wf2
+    public final void g2() {
+    }
+
+    @Override // wf2
+    public final void j() {
+    }
+
+    @Override // wf2
+    public final void n0() {
+    }
+
+    @Override // wf2
+    public final void q() {
+    }
+
+    @Override // wf2
+    public final void w1() {
+    }
+
+    @Override // wf2
+    public final void B0(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void D1(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void E(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void F1(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void K0(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void M1(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void O(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void O0(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void Q(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void R0(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void S(qh7 qh7Var) {
+    }
+
+    @Override // wf2
+    public final void U0(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void V(int i) {
+    }
+
+    @Override // wf2
+    public final void W0(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void b0(qh7 qh7Var) {
+    }
+
+    @Override // wf2
+    public final void b2(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void c0(String str) {
+    }
+
+    @Override // wf2
+    public final void c1(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void f0(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void i1(nh7 nh7Var) {
+    }
+
+    @Override // wf2
+    public final void i2(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void k(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void r1(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void z(dg2 dg2Var) {
+    }
+
+    @Override // wf2
+    public final void H0(dg2 dg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // wf2
+    public final void H1(String str, String str2) {
+    }
+
+    @Override // wf2
+    public final void K1(dg2 dg2Var, mj8 mj8Var) {
+    }
+
+    @Override // wf2
+    public final void S1(dg2 dg2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // wf2
+    public final void T(dg2 dg2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // wf2
+    public final void d0(dg2 dg2Var, int i) {
+    }
+
+    @Override // wf2
+    public final void g1(dg2 dg2Var, boolean z) {
+    }
+
+    @Override // wf2
+    public final void i0(dg2 dg2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // wf2
+    public final void n1(dg2 dg2Var, int i) {
+    }
+
+    @Override // wf2
+    public final void q0(dg2 dg2Var, long j) {
+    }
+
+    @Override // wf2
+    public final void t1(dg2 dg2Var, gt0 gt0Var) {
+    }
+
+    @Override // wf2
+    public final void z0(dg2 dg2Var, boolean z) {
+    }
+
+    @Override // wf2
+    public final void B1(dg2 dg2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // wf2
+    public final void D(dg2 dg2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // wf2
+    public final void H(dg2 dg2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // wf2
+    public final void L0(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override // wf2
+    public final void Z1(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override // wf2
+    public final void b1(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override // wf2
+    public final void d2(dg2 dg2Var, boolean z, boolean z2) {
+    }
+
+    @Override // wf2
+    public final void k0(dg2 dg2Var, int i, int i2) {
+    }
+
+    @Override // wf2
+    public final void o1(dg2 dg2Var, boolean z, boolean z2) {
+    }
+
+    @Override // wf2
+    public final void v(dg2 dg2Var, float f, float f2) {
+    }
+
+    @Override // wf2
+    public final void U(dg2 dg2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // wf2
+    public final void m0(dg2 dg2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // wf2
+    public final void o(dg2 dg2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // wf2
+    public final void y(dg2 dg2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // wf2
+    public final void F(dg2 dg2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // wf2
+    public final void S0(dg2 dg2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // wf2
+    public final void Y0(dg2 dg2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // wf2
+    public final void R1(dg2 dg2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // wf2
+    public final void p1(qh7 qh7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

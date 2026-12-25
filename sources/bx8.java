@@ -1,25 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class bx8 {
-    public final ht4 a;
+import android.view.View;
 
-    public bx8(ht4 ht4Var) {
-        this.a = ht4Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class bx8 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ cx8 a;
+
+    public bx8(cx8 cx8Var) {
+        this.a = cx8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof bx8) {
-            return this.a.equals(((bx8) obj).a);
-        }
-        return false;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.c.d();
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.a.c.e();
     }
 }

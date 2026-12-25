@@ -1,43 +1,28 @@
 // default package
 
-import java.io.IOException;
-import java.util.Locale;
+import android.text.InputFilter;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class np2 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public np2(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(j38.s1);
-        sb.append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ");
-        sb.append(i);
-        sb.append(" limit ");
-        sb.append(i2);
-        sb.append(").");
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class np2 implements InputFilter {
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public np2(int i) {
+        this.a = i;
     }
 
-    public /* synthetic */ np2(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public np2(long j, long j2, int i, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), indexOutOfBoundsException);
-        Locale locale = Locale.US;
-        StringBuilder o = j19.o(j, "Pos: ", ", limit: ");
-        o.append(j2);
-        o.append(", len: ");
-        o.append(i);
-    }
-
-    public np2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
+    @Override // android.text.InputFilter
+    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
+        if (codePointCount <= 0) {
+            return "";
+        }
+        if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
+            return null;
+        }
+        int i5 = codePointCount + i;
+        return (Character.isHighSurrogate(charSequence.charAt(i5 + (-1))) && (i5 = i5 + (-1)) == i) ? "" : charSequence.subSequence(i, i5);
     }
 }

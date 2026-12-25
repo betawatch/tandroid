@@ -6,10 +6,10 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class MediaError extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<MediaError> CREATOR = new d2e(28);
+    public static final Parcelable.Creator<MediaError> CREATOR = new u0e(28);
     public final String a;
     public final long b;
     public final Integer c;
@@ -26,20 +26,20 @@ public class MediaError extends c4 implements ReflectedParcelable {
     }
 
     public static MediaError b(JSONObject jSONObject) {
-        return new MediaError(jSONObject.optString(TeXSymbolParser.TYPE_ATTR, "ERROR"), jSONObject.optLong("requestId"), jSONObject.has("detailedErrorCode") ? Integer.valueOf(jSONObject.optInt("detailedErrorCode")) : null, vg1.a("reason", jSONObject), jSONObject.has("customData") ? jSONObject.optJSONObject("customData") : null);
+        return new MediaError(jSONObject.optString(TeXSymbolParser.TYPE_ATTR, "ERROR"), jSONObject.optLong("requestId"), jSONObject.has("detailedErrorCode") ? Integer.valueOf(jSONObject.optInt("detailedErrorCode")) : null, tg1.a("reason", jSONObject), jSONObject.has("customData") ? jSONObject.optJSONObject("customData") : null);
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.f;
         this.e = jSONObject == null ? null : jSONObject.toString();
-        int r = umf.r(parcel, 20293);
-        umf.l(parcel, 2, this.a);
-        umf.q(parcel, 3, 8);
+        int r = nlf.r(parcel, 20293);
+        nlf.l(parcel, 2, this.a);
+        nlf.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        umf.i(parcel, 4, this.c);
-        umf.l(parcel, 5, this.d);
-        umf.l(parcel, 6, this.e);
-        umf.s(parcel, r);
+        nlf.i(parcel, 4, this.c);
+        nlf.l(parcel, 5, this.d);
+        nlf.l(parcel, 6, this.e);
+        nlf.s(parcel, r);
     }
 }

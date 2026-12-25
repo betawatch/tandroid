@@ -1,398 +1,161 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class qwf {
+    public static bqf a;
+
     public static int a(int i, byte[] bArr) {
         return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
     }
 
-    public static int b(int i, byte[] bArr, int i2, int i3, yhf yhfVar, m3e m3eVar) {
-        kgf kgfVar = (kgf) yhfVar;
-        int h = h(bArr, i2, m3eVar);
-        kgfVar.g(m3eVar.a);
-        while (h < i3) {
-            int h2 = h(bArr, h, m3eVar);
-            if (i != m3eVar.a) {
-                break;
-            }
-            h = h(bArr, h2, m3eVar);
-            kgfVar.g(m3eVar.a);
-        }
-        return h;
+    public static long b(long j, long j2, long j3) {
+        long j4 = (j ^ j2) * j3;
+        long j5 = (j2 ^ (j4 ^ (j4 >>> 47))) * j3;
+        return (j5 ^ (j5 >>> 47)) * j3;
     }
 
-    public static int c(int i, byte[] bArr, int i2, int i3, dsf dsfVar, m3e m3eVar) {
-        if ((i >>> 3) == 0) {
-            throw new thf("Protocol message contained an invalid tag (zero).");
+    public static long c(byte[] bArr) {
+        byte[] bArr2 = bArr;
+        int length = bArr2.length;
+        if (length < 0 || length > bArr2.length) {
+            StringBuilder sb = new StringBuilder(67);
+            sb.append("Out of bound index with offput: 0 and length: ");
+            sb.append(length);
+            throw new IndexOutOfBoundsException(sb.toString());
         }
-        int i4 = i & 7;
-        if (i4 == 0) {
-            int i5 = i(bArr, i2, m3eVar);
-            dsfVar.a(i, Long.valueOf(m3eVar.b));
-            return i5;
-        }
-        if (i4 == 1) {
-            dsfVar.a(i, Long.valueOf(j(i2, bArr)));
-            return i2 + 8;
-        }
-        if (i4 == 2) {
-            int h = h(bArr, i2, m3eVar);
-            int i6 = m3eVar.a;
-            if (i6 < 0) {
-                throw thf.b();
+        char c = '/';
+        char c2 = 0;
+        if (length <= 32) {
+            if (length > 16) {
+                long j = (length << 1) - 7286425919675154353L;
+                long f = f(0, bArr2) * (-5435081209227447693L);
+                long f2 = f(8, bArr2);
+                long f3 = f(length - 8, bArr2) * j;
+                return b(Long.rotateRight(f3, 30) + Long.rotateRight(f + f2, 43) + (f(length - 16, bArr2) * (-7286425919675154353L)), Long.rotateRight(f2 - 7286425919675154353L, 18) + f + f3, j);
             }
-            if (i6 > bArr.length - h) {
-                throw thf.a();
+            if (length >= 8) {
+                long j2 = (length << 1) - 7286425919675154353L;
+                long f4 = f(0, bArr2) - 7286425919675154353L;
+                long f5 = f(length - 8, bArr2);
+                return b((Long.rotateRight(f5, 37) * j2) + f4, (Long.rotateRight(f4, 25) + f5) * j2, j2);
             }
-            if (i6 == 0) {
-                dsfVar.a(i, gbf.c);
-            } else {
-                dsfVar.a(i, gbf.h(h, i6, bArr));
+            if (length >= 4) {
+                return b(length + ((a(0, bArr2) & 4294967295L) << 3), a(length - 4, bArr2) & 4294967295L, (length << 1) - 7286425919675154353L);
             }
-            return h + i6;
+            if (length <= 0) {
+                return -7286425919675154353L;
+            }
+            long j3 = (((bArr2[0] & 255) + ((bArr2[length >> 1] & 255) << 8)) * (-7286425919675154353L)) ^ ((length + ((bArr2[length - 1] & 255) << 2)) * (-4348849565147123417L));
+            return (j3 ^ (j3 >>> 47)) * (-7286425919675154353L);
         }
-        if (i4 != 3) {
-            if (i4 != 5) {
-                throw new thf("Protocol message contained an invalid tag (zero).");
-            }
-            dsfVar.a(i, Integer.valueOf(a(i2, bArr)));
-            return i2 + 4;
+        char c3 = '@';
+        if (length <= 64) {
+            long j4 = (length << 1) - 7286425919675154353L;
+            long f6 = f(0, bArr2) * (-7286425919675154353L);
+            long f7 = f(8, bArr2);
+            long f8 = f(length - 8, bArr2) * j4;
+            long rotateRight = Long.rotateRight(f8, 30) + Long.rotateRight(f6 + f7, 43) + (f(length - 16, bArr2) * (-7286425919675154353L));
+            long b = b(rotateRight, Long.rotateRight(f7 - 7286425919675154353L, 18) + f6 + f8, j4);
+            long f9 = f(16, bArr2) * j4;
+            long f10 = f(24, bArr2);
+            long f11 = (f(length - 32, bArr2) + rotateRight) * j4;
+            return b(Long.rotateRight(f11, 30) + Long.rotateRight(f9 + f10, 43) + ((f(length - 24, bArr2) + b) * j4), Long.rotateRight(f10 + f6, 18) + f9 + f11, j4);
         }
-        dsf b = dsf.b();
-        int i7 = (i & (-8)) | 4;
-        int i8 = 0;
+        long[] jArr = new long[2];
+        long[] jArr2 = new long[2];
+        long f12 = f(0, bArr2) + 95310865018149119L;
+        int i = length - 1;
+        int i2 = (i / 64) << 6;
+        int i3 = i & 63;
+        int i4 = i2 + i3;
+        int i5 = i4 - 63;
+        long j5 = 2480279821605975764L;
+        long j6 = 1390051526045402406L;
+        int i6 = i3;
+        int i7 = 0;
         while (true) {
-            if (i2 >= i3) {
-                break;
+            char c4 = c2;
+            long rotateRight2 = Long.rotateRight(f(i7 + 8, bArr2) + f12 + j5 + jArr[c2], 37) * (-5435081209227447693L);
+            long rotateRight3 = Long.rotateRight(f(i7 + 48, bArr2) + j5 + jArr[1], 42) * (-5435081209227447693L);
+            long j7 = rotateRight2 ^ jArr2[1];
+            char c5 = c3;
+            long f13 = f(i7 + 40, bArr2) + jArr[c4] + rotateRight3;
+            long rotateRight4 = Long.rotateRight(j6 + jArr2[c4], 33) * (-5435081209227447693L);
+            char c6 = c;
+            int i8 = i6;
+            e(bArr2, i7, jArr[1] * (-5435081209227447693L), j7 + jArr2[c4], jArr);
+            int i9 = i7;
+            long[] jArr3 = jArr;
+            e(bArr2, i9 + 32, rotateRight4 + jArr2[1], f(i9 + 16, bArr2) + f13, jArr2);
+            i7 = i9 + 64;
+            if (i7 == i2) {
+                long j8 = ((j7 & 255) << 1) - 5435081209227447693L;
+                long j9 = jArr2[c4] + i8;
+                jArr2[c4] = j9;
+                long j10 = jArr3[c4] + j9;
+                jArr3[c4] = j10;
+                jArr2[c4] = jArr2[c4] + j10;
+                long rotateRight5 = Long.rotateRight(f(i4 - 55, bArr2) + rotateRight4 + f13 + jArr3[c4], 37) * j8;
+                long rotateRight6 = Long.rotateRight(f(i4 - 15, bArr2) + f13 + jArr3[1], 42) * j8;
+                long j11 = rotateRight5 ^ (jArr2[1] * 9);
+                long f14 = f(i4 - 23, bArr2) + (jArr3[c4] * 9) + rotateRight6;
+                long rotateRight7 = Long.rotateRight(j7 + jArr2[c4], 33) * j8;
+                e(bArr2, i5, jArr3[1] * j8, jArr2[c4] + j11, jArr3);
+                e(bArr2, i4 - 31, jArr2[1] + rotateRight7, f(i4 - 47, bArr2) + f14, jArr2);
+                return b(((f14 ^ (f14 >>> c6)) * (-4348849565147123417L)) + b(jArr3[c4], jArr2[c4], j8) + j11, b(jArr3[1], jArr2[1], j8) + rotateRight7, j8);
             }
-            int h2 = h(bArr, i2, m3eVar);
-            int i9 = m3eVar.a;
-            if (i9 == i7) {
-                i8 = i9;
-                i2 = h2;
-                break;
+            bArr2 = bArr;
+            f12 = rotateRight4;
+            jArr = jArr3;
+            c2 = c4;
+            j6 = j7;
+            c3 = c5;
+            j5 = f13;
+            i6 = i8;
+            c = c6;
+        }
+    }
+
+    public static synchronized evf d(luf lufVar) {
+        evf evfVar;
+        synchronized (qwf.class) {
+            bqf bqfVar = a;
+            if (bqfVar == null) {
+                bqfVar = new bqf((byte) 2);
+                a = bqfVar;
             }
-            i2 = c(i9, bArr, h2, i3, b, m3eVar);
-            i8 = i9;
+            evfVar = (evf) bqfVar.c(lufVar);
         }
-        if (i2 > i3 || i8 != i7) {
-            throw new thf("Failed to parse the message.");
-        }
-        dsfVar.a(i, b);
-        return i2;
+        return evfVar;
     }
 
-    public static int d(int i, byte[] bArr, int i2, m3e m3eVar) {
-        int i3 = i & j38.K1;
-        int i4 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            m3eVar.a = i3 | (b << 7);
-            return i4;
-        }
-        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i4];
-        if (b2 >= 0) {
-            m3eVar.a = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            m3eVar.a = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            m3eVar.a = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                m3eVar.a = i11;
-                return i12;
-            }
-            i10 = i12;
-        }
+    public static void e(byte[] bArr, int i, long j, long j2, long[] jArr) {
+        long f = f(i, bArr);
+        long f2 = f(i + 8, bArr);
+        long f3 = f(i + 16, bArr);
+        long f4 = f(i + 24, bArr);
+        long j3 = j + f;
+        long j4 = f2 + j3 + f3;
+        long rotateRight = Long.rotateRight(j4, 44) + Long.rotateRight(j2 + j3 + f4, 21);
+        jArr[0] = j4 + f4;
+        jArr[1] = rotateRight + j3;
     }
 
-    public static int e(kpf kpfVar, int i, byte[] bArr, int i2, int i3, yhf yhfVar, m3e m3eVar) {
-        int g = g(kpfVar, bArr, i2, i3, m3eVar);
-        yhfVar.add(m3eVar.c);
-        while (g < i3) {
-            int h = h(bArr, g, m3eVar);
-            if (i != m3eVar.a) {
-                break;
-            }
-            g = g(kpfVar, bArr, h, i3, m3eVar);
-            yhfVar.add(m3eVar.c);
-        }
-        return g;
+    public static long f(int i, byte[] bArr) {
+        ByteBuffer wrap = ByteBuffer.wrap(bArr, i, 8);
+        wrap.order(ByteOrder.LITTLE_ENDIAN);
+        return wrap.getLong();
     }
 
-    public static int f(kpf kpfVar, byte[] bArr, int i, int i2, int i3, m3e m3eVar) {
-        enf enfVar = (enf) kpfVar;
-        Object zza = enfVar.zza();
-        int j = enfVar.j(zza, bArr, i, i2, i3, m3eVar);
-        enfVar.b(zza);
-        m3eVar.c = zza;
-        return j;
-    }
-
-    public static int g(kpf kpfVar, byte[] bArr, int i, int i2, m3e m3eVar) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = d(i4, bArr, i3, m3eVar);
-            i4 = m3eVar.a;
+    public static synchronized evf g() {
+        evf d;
+        synchronized (qwf.class) {
+            d = d(new luf());
         }
-        int i5 = i3;
-        if (i4 < 0 || i4 > i2 - i5) {
-            throw thf.a();
-        }
-        Object zza = kpfVar.zza();
-        int i6 = i5 + i4;
-        kpfVar.c(zza, bArr, i5, i6, m3eVar);
-        kpfVar.b(zza);
-        m3eVar.c = zza;
-        return i6;
-    }
-
-    public static int h(byte[] bArr, int i, m3e m3eVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b < 0) {
-            return d(b, bArr, i2, m3eVar);
-        }
-        m3eVar.a = b;
-        return i2;
-    }
-
-    public static int i(byte[] bArr, int i, m3e m3eVar) {
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            m3eVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b = bArr[i2];
-        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (r10 & Byte.MAX_VALUE) << i4;
-            b = bArr[i3];
-            i3 = i5;
-        }
-        m3eVar.b = j2;
-        return i3;
-    }
-
-    public static long j(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int k(byte[] bArr, int i, m3e m3eVar) {
-        int h = h(bArr, i, m3eVar);
-        int i2 = m3eVar.a;
-        if (i2 < 0) {
-            throw thf.b();
-        }
-        if (i2 == 0) {
-            m3eVar.c = "";
-            return h;
-        }
-        m3eVar.c = new String(bArr, h, i2, ugf.a);
-        return h + i2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0115  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int l(byte[] bArr, int i, m3e m3eVar) {
-        String str;
-        int h = h(bArr, i, m3eVar);
-        int i2 = m3eVar.a;
-        if (i2 < 0) {
-            throw thf.b();
-        }
-        if (i2 == 0) {
-            m3eVar.c = "";
-            return h;
-        }
-        byte b = -16;
-        byte b2 = -32;
-        switch (etf.a.a) {
-            case 0:
-                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
-                }
-                int i3 = h + i2;
-                char[] cArr = new char[i2];
-                int i4 = h;
-                int i5 = 0;
-                while (i4 < i3) {
-                    byte b3 = bArr[i4];
-                    if (b3 < 0) {
-                        while (i4 < i3) {
-                            int i6 = i4 + 1;
-                            byte b4 = bArr[i4];
-                            if (b4 >= 0) {
-                                int i7 = i5 + 1;
-                                cArr[i5] = (char) b4;
-                                while (i6 < i3) {
-                                    byte b5 = bArr[i6];
-                                    if (b5 >= 0) {
-                                        i6++;
-                                        cArr[i7] = (char) b5;
-                                        i7++;
-                                    } else {
-                                        i5 = i7;
-                                        i4 = i6;
-                                    }
-                                }
-                                i5 = i7;
-                                i4 = i6;
-                            } else if (b4 < -32) {
-                                if (i6 >= i3) {
-                                    throw thf.c();
-                                }
-                                i4 += 2;
-                                myf.c(b4, bArr[i6], cArr, i5);
-                                i5++;
-                            } else if (b4 < -16) {
-                                if (i6 >= i3 - 1) {
-                                    throw thf.c();
-                                }
-                                int i8 = i4 + 2;
-                                i4 += 3;
-                                myf.b(b4, bArr[i6], bArr[i8], cArr, i5);
-                                i5++;
-                            } else {
-                                if (i6 >= i3 - 2) {
-                                    throw thf.c();
-                                }
-                                byte b6 = bArr[i6];
-                                int i9 = i4 + 3;
-                                byte b7 = bArr[i4 + 2];
-                                i4 += 4;
-                                int i10 = i5;
-                                myf.a(b4, b6, b7, bArr[i9], cArr, i10);
-                                i5 = i10 + 2;
-                            }
-                        }
-                        str = new String(cArr, 0, i5);
-                        break;
-                    } else {
-                        i4++;
-                        cArr[i5] = (char) b3;
-                        i5++;
-                    }
-                }
-                while (i4 < i3) {
-                }
-                str = new String(cArr, 0, i5);
-            default:
-                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
-                }
-                int i11 = h + i2;
-                char[] cArr2 = new char[i2];
-                int i12 = h;
-                int i13 = 0;
-                while (i12 < i11) {
-                    byte a = wsf.a(i12, bArr);
-                    if (a < 0) {
-                        while (i12 < i11) {
-                            int i14 = i12 + 1;
-                            byte a2 = wsf.a(i12, bArr);
-                            if (a2 >= 0) {
-                                int i15 = i13 + 1;
-                                cArr2[i13] = (char) a2;
-                                while (i14 < i11) {
-                                    byte a3 = wsf.a(i14, bArr);
-                                    if (a3 >= 0) {
-                                        i14++;
-                                        cArr2[i15] = (char) a3;
-                                        i15++;
-                                    } else {
-                                        i13 = i15;
-                                        i12 = i14;
-                                    }
-                                }
-                                i13 = i15;
-                                i12 = i14;
-                            } else if (a2 < b2) {
-                                if (i14 >= i11) {
-                                    throw thf.c();
-                                }
-                                i12 += 2;
-                                myf.c(a2, wsf.a(i14, bArr), cArr2, i13);
-                                i13++;
-                            } else if (a2 < b) {
-                                if (i14 >= i11 - 1) {
-                                    throw thf.c();
-                                }
-                                int i16 = i12 + 2;
-                                i12 += 3;
-                                myf.b(a2, wsf.a(i14, bArr), wsf.a(i16, bArr), cArr2, i13);
-                                i13++;
-                            } else {
-                                if (i14 >= i11 - 2) {
-                                    throw thf.c();
-                                }
-                                byte a4 = wsf.a(i14, bArr);
-                                int i17 = i12 + 3;
-                                byte a5 = wsf.a(i12 + 2, bArr);
-                                i12 += 4;
-                                int i18 = i13;
-                                myf.a(a2, a4, a5, wsf.a(i17, bArr), cArr2, i18);
-                                i13 = i18 + 2;
-                            }
-                            b = -16;
-                            b2 = -32;
-                        }
-                        str = new String(cArr2, 0, i13);
-                        break;
-                    } else {
-                        i12++;
-                        cArr2[i13] = (char) a;
-                        i13++;
-                    }
-                }
-                while (i12 < i11) {
-                }
-                str = new String(cArr2, 0, i13);
-        }
-        m3eVar.c = str;
-        return h + i2;
-    }
-
-    public static int m(byte[] bArr, int i, m3e m3eVar) {
-        int h = h(bArr, i, m3eVar);
-        int i2 = m3eVar.a;
-        if (i2 < 0) {
-            throw thf.b();
-        }
-        if (i2 > bArr.length - h) {
-            throw thf.a();
-        }
-        if (i2 == 0) {
-            m3eVar.c = gbf.c;
-            return h;
-        }
-        m3eVar.c = gbf.h(h, i2, bArr);
-        return h + i2;
+        return d;
     }
 }

@@ -1,195 +1,63 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class yy6 extends lee {
-    public int a;
-    public final TL_iv.PageBlock b;
-    public TL_iv.textConcat c = new TL_iv.textConcat();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class yy6 extends ReplacementSpan {
+    public static final /* synthetic */ int h = 0;
+    public final String a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Paint f;
 
-    public yy6(TL_iv.PageBlock pageBlock) {
-        this.b = pageBlock;
+    public yy6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        Paint paint = new Paint(3);
+        this.f = paint;
+        this.a = str;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i4;
+        paint.setColor(i3);
     }
 
-    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
-        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
+    public static yy6 a(String str, int i, float f) {
+        rc6 a;
+        if (str == null || str.isEmpty() || (a = rc6.a(str, f, true)) == null) {
+            return null;
+        }
+        return new yy6(str, a.a, a.b, a.c, i, a.d);
     }
 
-    @Override // lee
-    public final void a(kn0 kn0Var) {
-        int i = this.a;
-        if (i >= 64) {
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Bitmap bitmap = this.b;
+        if (bitmap == null) {
             return;
         }
-        this.a = i + 1;
-        try {
-            v(kn0Var);
-        } finally {
-            this.a--;
+        int color = paint.getColor();
+        Paint paint2 = this.f;
+        paint2.setColor(color);
+        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            int i3 = this.d;
+            int i4 = this.e;
+            int i5 = -(i3 - i4);
+            fontMetricsInt.ascent = i5;
+            fontMetricsInt.top = i5;
+            fontMetricsInt.descent = i4;
+            fontMetricsInt.bottom = i4;
         }
-    }
-
-    @Override // lee
-    public final void b(h41 h41Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(h41Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // lee
-    public final void c(oo2 oo2Var) {
-        TL_iv.textFixed textfixed = new TL_iv.textFixed();
-        textfixed.text = bz6.l(oo2Var.h);
-        w(textfixed);
-    }
-
-    @Override // lee
-    public final void d(ia3 ia3Var) {
-        if (ia3Var instanceof vwb) {
-            TL_iv.textStrike textstrike = new TL_iv.textStrike();
-            textstrike.text = y(ia3Var);
-            w(textstrike);
-        } else if (ia3Var instanceof z76) {
-            w(bz6.h(((z76) ia3Var).g));
-        } else {
-            v(ia3Var);
-        }
-    }
-
-    @Override // lee
-    public final void e(q94 q94Var) {
-        TL_iv.textItalic textitalic = new TL_iv.textItalic();
-        textitalic.text = y(q94Var);
-        w(textitalic);
-    }
-
-    @Override // lee
-    public final void i(py5 py5Var) {
-        w(y(py5Var));
-    }
-
-    @Override // lee
-    public final void k(ik6 ik6Var) {
-        if (!(ik6Var instanceof w76)) {
-            v(ik6Var);
-            return;
-        }
-        if (!this.c.texts.isEmpty()) {
-            w(bz6.l("\n"));
-        }
-        w(bz6.h(((w76) ik6Var).g));
-        w(bz6.l("\n"));
-    }
-
-    @Override // lee
-    public final void l(pk6 pk6Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(pk6Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // lee
-    public final void m(ta8 ta8Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(ta8Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // lee
-    public final void n(ue8 ue8Var) {
-        if (!this.c.texts.isEmpty()) {
-            w(bz6.l("\n\n"));
-        }
-        v(ue8Var);
-    }
-
-    @Override // lee
-    public final void o(a5c a5cVar) {
-        w(bz6.l(a5cVar.g));
-    }
-
-    @Override // lee
-    public final void q(oo2 oo2Var) {
-        w(bz6.l(oo2Var.h));
-    }
-
-    @Override // lee
-    public final void r(q94 q94Var) {
-        w(bz6.l("\n"));
-    }
-
-    @Override // lee
-    public final void s(py5 py5Var) {
-        String str = py5Var.h;
-        if (str == null) {
-            str = "";
-        }
-        String trim = str.trim();
-        if (trim.startsWith("mailto:")) {
-            TL_iv.RichText textemail = new TL_iv.textEmail();
-            textemail.text = y(py5Var);
-            textemail.email = trim.substring(7);
-            w(textemail);
-            return;
-        }
-        if (trim.startsWith("tel:")) {
-            TL_iv.textPhone textphone = new TL_iv.textPhone();
-            textphone.text = y(py5Var);
-            textphone.phone = trim.substring(4);
-            w(textphone);
-            return;
-        }
-        TL_iv.RichText texturl = new TL_iv.textUrl();
-        texturl.text = y(py5Var);
-        texturl.url = trim;
-        w(texturl);
-    }
-
-    @Override // lee
-    public final void t(q94 q94Var) {
-        w(bz6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
-    }
-
-    @Override // lee
-    public final void u(q94 q94Var) {
-        TL_iv.textBold textbold = new TL_iv.textBold();
-        textbold.text = y(q94Var);
-        w(textbold);
-    }
-
-    public final void w(TL_iv.RichText richText) {
-        this.c.texts.add(richText);
-    }
-
-    public final TL_iv.RichText y(lw6 lw6Var) {
-        TL_iv.textConcat textconcat = this.c;
-        this.c = new TL_iv.textConcat();
-        v(lw6Var);
-        TL_iv.RichText x = x(this.c);
-        this.c = textconcat;
-        return x;
+        return this.c;
     }
 }

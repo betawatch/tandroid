@@ -1,15 +1,10 @@
 // default package
 
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class okb extends xkb {
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(l8c.v0(null, l8c.X5, false));
-        }
-        super.onDraw(canvas);
+public final class okb extends q4b {
+    @Override // q4b
+    public final boolean k(CharSequence charSequence) {
+        return l(s24.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
     }
 }

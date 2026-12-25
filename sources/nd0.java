@@ -3,33 +3,33 @@
 import android.util.Base64;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class nd0 {
     public final String a;
     public final byte[] b;
-    public final v39 c;
+    public final v29 c;
 
-    public nd0(String str, byte[] bArr, v39 v39Var) {
+    public nd0(String str, byte[] bArr, v29 v29Var) {
         this.a = str;
         this.b = bArr;
-        this.c = v39Var;
+        this.c = v29Var;
     }
 
-    public static bb7 a() {
-        bb7 bb7Var = new bb7((byte) 8);
-        bb7Var.d = v39.a;
-        return bb7Var;
+    public static ma7 a() {
+        ma7 ma7Var = new ma7((byte) 8);
+        ma7Var.d = v29.a;
+        return ma7Var;
     }
 
-    public final nd0 b(v39 v39Var) {
-        bb7 a = a();
+    public final nd0 b(v29 v29Var) {
+        ma7 a = a();
         a.r0(this.a);
-        if (v39Var == null) {
-            uod.j("Null priority");
+        if (v29Var == null) {
+            pod.j("Null priority");
             return null;
         }
-        a.d = v39Var;
+        a.d = v29Var;
         a.c = this.b;
         return a.o();
     }

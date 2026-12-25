@@ -1,53 +1,6 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class zzf extends yrd {
-    public final lx5 Z(a78 a78Var, String str, int i) {
-        Parcel R = R();
-        d9e.b(R, a78Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        lx5 T = a78.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final lx5 a0(a78 a78Var, String str, int i) {
-        Parcel R = R();
-        d9e.b(R, a78Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        lx5 T = a78.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final lx5 b0(a78 a78Var, String str, boolean z, long j) {
-        Parcel R = R();
-        d9e.b(R, a78Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        lx5 T = a78.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final lx5 c0(a78 a78Var, String str, int i, a78 a78Var2) {
-        Parcel R = R();
-        d9e.b(R, a78Var);
-        R.writeString(str);
-        R.writeInt(i);
-        d9e.b(R, a78Var2);
-        Parcel P = P(R, 8);
-        lx5 T = a78.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
+public final class zzf extends x5g {
 }

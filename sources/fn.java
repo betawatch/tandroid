@@ -6,10 +6,10 @@ import android.graphics.Paint;
 import android.graphics.Picture;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class fn extends qj6 implements hg4 {
-    public final ig4 U0;
+public abstract class fn extends oj6 implements fg4 {
+    public final gg4 U0;
     public Picture V0;
     public float W0;
     public int X0;
@@ -17,7 +17,7 @@ public abstract class fn extends qj6 implements hg4 {
 
     public fn(Context context) {
         super(context);
-        this.U0 = new ig4(0, this, m93.h, 320L, 1.0f);
+        this.U0 = new gg4(0, this, k93.h, 320L, 1.0f);
         this.X0 = 0;
     }
 
@@ -44,9 +44,9 @@ public abstract class fn extends qj6 implements hg4 {
         if (TextUtils.equals(text, charSequence)) {
             return l(charSequence, false);
         }
-        ig4 ig4Var = this.U0;
+        gg4 gg4Var = this.U0;
         if (!z || !isAttachedToWindow() || !isLaidOut() || getVisibility() != 0 || getAlpha() <= 0.0f || getWidth() <= 0 || getHeight() <= 0 || TextUtils.isEmpty(text)) {
-            ig4Var.c(1.0f);
+            gg4Var.c(1.0f);
             if (this.V0 != null) {
                 this.V0 = null;
                 super.setLayerType(this.X0, this.Y0);
@@ -56,17 +56,17 @@ public abstract class fn extends qj6 implements hg4 {
             Picture picture = new Picture();
             n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
             picture.endRecording();
-            ig4Var.c(0.0f);
+            gg4Var.c(0.0f);
             this.V0 = picture;
             this.W0 = getTranslationX();
             super.setLayerType(0, null);
-            ig4Var.a(1.0f);
+            gg4Var.a(1.0f);
         }
         invalidate();
         return l(charSequence, false);
     }
 
-    @Override // qj6, p5b, android.view.View
+    @Override // oj6, q4b, android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.V0 == null) {
             super.onDraw(canvas);
@@ -93,8 +93,8 @@ public abstract class fn extends qj6 implements hg4 {
         }
     }
 
-    @Override // hg4
-    public final void v0(float f, int i) {
+    @Override // fg4
+    public final void u0(float f, int i) {
         if (f == 1.0f) {
             if (this.V0 != null) {
                 this.V0 = null;

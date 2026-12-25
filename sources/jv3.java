@@ -1,35 +1,50 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.io.EOFException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class jv3 implements Executor {
-    public static final jv3 b = new jv3(0);
-    public static final /* synthetic */ jv3 c = new jv3(1);
-    public static final /* synthetic */ jv3 d = new jv3(2);
-    public static final /* synthetic */ jv3 e = new jv3(3);
-    public final /* synthetic */ byte a;
+public final class jv3 implements llc {
+    public final byte[] a = new byte[TLObject.FLAG_12];
 
-    public /* synthetic */ jv3(byte b2) {
-        this.a = b2;
+    @Override // llc
+    public final void b(yd8 yd8Var, int i, int i2) {
+        yd8Var.O(i);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        switch (this.a) {
-            case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            default:
-                runnable.run();
-                break;
+    @Override // llc
+    public final int c(cc3 cc3Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = cc3Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read != -1) {
+            return read;
         }
+        if (z) {
+            return -1;
+        }
+        throw new EOFException();
+    }
+
+    @Override // llc
+    public final /* synthetic */ void e(int i, yd8 yd8Var) {
+        bxb.e(this, yd8Var, i);
+    }
+
+    @Override // llc
+    public final int f(cc3 cc3Var, int i, boolean z) {
+        return c(cc3Var, i, z);
+    }
+
+    @Override // llc
+    public final void d(long j) {
+    }
+
+    @Override // llc
+    public final void g(gx4 gx4Var) {
+    }
+
+    @Override // llc
+    public final void a(long j, int i, int i2, int i3, klc klcVar) {
     }
 }

@@ -1,90 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SharedMemory;
-import android.system.OsConstants;
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class j61 {
-    public final SharedMemory a;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final byte[] a;
+    public final g61 b = new g61(this);
+    public h61 c;
+    public i61 d;
 
-    public j61(SharedMemory sharedMemory) {
-        this.a = sharedMemory;
+    static {
+        String str = swc.a;
+        e = "0";
+        f = "1";
+        g = "2";
     }
 
-    public static j61 a(byte[] bArr) {
-        SharedMemory sharedMemory;
-        try {
-            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
-        } catch (Exception e) {
-            e = e;
-            sharedMemory = null;
-        }
-        try {
-            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
-            mapReadWrite.put(bArr);
-            SharedMemory.unmap(mapReadWrite);
-            sharedMemory.setProtect(OsConstants.PROT_READ);
-            return new j61(sharedMemory);
-        } catch (Exception e2) {
-            e = e2;
-            j3e.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
-            if (sharedMemory != null) {
-                sharedMemory.close();
-            }
-            return null;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] b(Bundle bundle) {
-        ByteBuffer byteBuffer;
-        Throwable th;
-        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(l61.f);
-        if (sharedMemory == null) {
-            return null;
-        }
-        try {
-            byteBuffer = sharedMemory.mapReadOnly();
-            try {
-                try {
-                    byte[] bArr = new byte[sharedMemory.getSize()];
-                    byteBuffer.get(bArr);
-                    SharedMemory.unmap(byteBuffer);
-                    sharedMemory.close();
-                    return bArr;
-                } catch (Exception e) {
-                    e = e;
-                    j3e.h("BundleableByteArray", "Failed to read byte array from shared memory", e);
-                    if (byteBuffer != null) {
-                        SharedMemory.unmap(byteBuffer);
-                    }
-                    sharedMemory.close();
-                    return null;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                if (byteBuffer != null) {
-                    SharedMemory.unmap(byteBuffer);
-                }
-                sharedMemory.close();
-                throw th;
-            }
-        } catch (Exception e2) {
-            e = e2;
-            byteBuffer = null;
-        } catch (Throwable th3) {
-            byteBuffer = null;
-            th = th3;
-            if (byteBuffer != null) {
-            }
-            sharedMemory.close();
-            throw th;
-        }
+    public j61(byte[] bArr) {
+        this.a = bArr;
     }
 }

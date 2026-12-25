@@ -2,8 +2,37 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class vc1 implements Serializable {
-    public static final vc1 a = new vc1();
+public final class vc1 {
+    public Serializable a;
+    public xc1 b;
+    public eu9 c;
+    public boolean d;
+
+    public final void a() {
+        this.d = true;
+        xc1 xc1Var = this.b;
+        if (xc1Var == null || !xc1Var.b.k(null)) {
+            return;
+        }
+        this.a = null;
+        this.b = null;
+        this.c = null;
+    }
+
+    public final void finalize() {
+        eu9 eu9Var;
+        xc1 xc1Var = this.b;
+        if (xc1Var != null) {
+            wc1 wc1Var = xc1Var.b;
+            if (!wc1Var.isDone()) {
+                wc1Var.l(new i2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
+        }
+        if (this.d || (eu9Var = this.c) == null) {
+            return;
+        }
+        eu9Var.k(null);
+    }
 }

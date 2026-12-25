@@ -1,79 +1,78 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class sh6 extends n23 implements kk3 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(sh6.class, "runningWorkers$volatile");
-    public static final /* synthetic */ long r = ez.a.objectFieldOffset(sh6.class.getDeclaredField("runningWorkers$volatile"));
-    public final /* synthetic */ kk3 c;
-    public final n23 d;
-    public final int e;
-    public final gr6 f;
-    public final Object h;
-    private volatile /* synthetic */ int runningWorkers$volatile;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public class sh6 {
+    public final rn1 a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Path e;
+    public final Path f;
+    public final Path g;
+    public ValueAnimator h;
+    public ValueAnimator i;
+    public int j;
+    public final float[] k;
+    public final float[] l;
+    public int m;
+    public boolean n;
+    public float o;
+    public final z6c p;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sh6(n23 n23Var, int i) {
-        kk3 kk3Var = n23Var instanceof kk3 ? (kk3) n23Var : null;
-        this.c = kk3Var == null ? vg3.a : kk3Var;
-        this.d = n23Var;
-        this.e = i;
-        this.f = new gr6();
-        this.h = new Object();
-    }
-
-    @Override // kk3
-    public final aw3 a(long j, ndc ndcVar, k23 k23Var) {
-        return this.c.a(j, ndcVar, k23Var);
-    }
-
-    @Override // kk3
-    public final void b(long j, zd1 zd1Var) {
-        this.c.b(j, zd1Var);
-    }
-
-    @Override // n23
-    public final void d(k23 k23Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = ez.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable i = i();
-                if (i != null) {
-                    this.d.d(this, new mee(this, i, false, (byte) 6));
-                }
-            }
+    public sh6(rn1 rn1Var, boolean z, z6c z6cVar) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = new Path();
+        this.f = new Path();
+        this.g = new Path();
+        this.n = true;
+        this.o = 1.0f;
+        this.p = z6cVar;
+        this.a = rn1Var;
+        paint2.setStrokeWidth(cn.O(2.0f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        if (!ji0.E1) {
+            paint2.setStrokeJoin(Paint.Join.ROUND);
         }
+        paint2.setColor(rn1Var.h);
+        paint.setStrokeWidth(cn.O(1.0f));
+        paint.setStyle(style);
+        paint.setColor(rn1Var.h);
+        paint3.setStrokeWidth(cn.O(10.0f));
+        paint3.setStyle(style);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setColor(rn1Var.h);
+        long[] jArr = rn1Var.a;
+        int length = jArr.length;
+        this.k = new float[z ? length << 3 : length << 2];
+        int length2 = jArr.length;
+        this.l = new float[z ? length2 << 3 : length2 << 2];
     }
 
-    public final Runnable i() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable != null) {
-                return runnable;
-            }
-            synchronized (this.h) {
-                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                atomicIntegerFieldUpdater.decrementAndGet(this);
-                if (this.f.c() == 0) {
-                    return null;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-            }
+    public void a() {
+        int i;
+        rn1 rn1Var = this.a;
+        int i2 = rn1Var.g;
+        z6c z6cVar = this.p;
+        if (i2 < 0 || !d7c.e1(i2)) {
+            i = mr2.h(d7c.u0(d7c.X5, z6cVar)) < 0.5d ? rn1Var.i : rn1Var.h;
+            this.m = i;
+        } else {
+            i = d7c.u0(rn1Var.g, z6cVar);
+            this.m = i;
         }
-    }
-
-    @Override // n23
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+        this.c.setColor(i);
+        this.b.setColor(this.m);
+        this.d.setColor(this.m);
     }
 }

@@ -1,20 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class qj5 extends th3 {
-    public final /* synthetic */ yl5 F;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-    public qj5(yl5 yl5Var) {
-        this.F = yl5Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class qj5 extends me0 {
+    public final /* synthetic */ ul5 b0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qj5(ul5 ul5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.b0 = ul5Var;
     }
 
-    @Override // th3
-    public final void P(vp9 vp9Var) {
-        yl5 yl5Var = this.F;
-        yl5Var.I1.invalidate();
-        yl5Var.S3.invalidate();
-        yl5Var.b.invalidate();
-        yl5Var.B1();
+    @Override // me0, m99
+    public final void c() {
+        ul5 ul5Var = this.b0;
+        k5 k5Var = ul5Var.m1;
+        rj5 rj5Var = ul5Var.k1;
+        long dialogId = rj5Var.getDialogId();
+        if (dialogId > 0) {
+            TLRPC.User b2 = cq7.w1(k5Var.a).b2(Long.valueOf(dialogId));
+            rj5Var.H(null, tz5.m(k5Var.a, 0, b2), tz5.m(k5Var.a, 1, b2), false);
+        }
     }
 }

@@ -1,14 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class m23 implements j23 {
-    public final c15 a;
-    public final j23 b;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
 
-    public m23(j23 j23Var, c15 c15Var) {
-        j23Var.getClass();
-        this.a = c15Var;
-        this.b = j23Var instanceof m23 ? ((m23) j23Var).b : j23Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class m23 {
+    public static final Collection a;
+
+    static {
+        try {
+            byte b = 1;
+            Iterator it = Arrays.asList(new zl()).iterator();
+            it.getClass();
+            a = bqa.a(new iy2(new cqa(it, b)));
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
+        }
     }
 }

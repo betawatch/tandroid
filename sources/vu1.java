@@ -1,20 +1,15 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vu1 extends y24 {
-    public final /* synthetic */ yx1 R;
+public final class vu1 extends coc {
+    public final /* synthetic */ wx1 H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vu1(yx1 yx1Var, yx1 yx1Var2, FrameLayout frameLayout, vt1 vt1Var, int i, long j, long j2) {
-        super(yx1Var2, frameLayout, vt1Var, i, j, j2);
-        this.R = yx1Var;
-    }
-
-    @Override // y24
-    public final void h() {
-        this.R.qd();
+    public vu1(wx1 wx1Var, Activity activity, wx1 wx1Var2, z6c z6cVar) {
+        super(wx1Var2, z6cVar, activity);
+        this.H = wx1Var;
     }
 }

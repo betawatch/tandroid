@@ -1,9 +1,25 @@
 // default package
 
-import android.os.IInterface;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface nx5 extends IInterface {
-    public static final String h = "android$support$v4$os$IResultReceiver".replace('$', '.');
+public abstract class nx5 extends oqd {
+    public nx5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
+    }
+
+    public abstract void T(Status status);
+
+    @Override // oqd
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i != 1) {
+            return false;
+        }
+        Status status = (Status) ptd.a(parcel, Status.CREATOR);
+        ptd.d(parcel);
+        T(status);
+        return true;
+    }
 }

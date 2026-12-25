@@ -1,40 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public abstract class zwb {
-    public static final String[] a;
-    public static final byte[] b;
+import android.os.SystemClock;
 
-    static {
-        String[] strArr = new String[93];
-        for (int i = 0; i < 32; i++) {
-            strArr[i] = "\\u" + a(i >> 12) + a(i >> 8) + a(i >> 4) + a(i);
-        }
-        strArr[34] = "\\\"";
-        strArr[92] = "\\\\";
-        strArr[9] = "\\t";
-        strArr[8] = "\\b";
-        strArr[10] = "\\n";
-        strArr[13] = "\\r";
-        strArr[12] = "\\f";
-        a = strArr;
-        byte[] bArr = new byte[93];
-        for (int i2 = 0; i2 < 32; i2++) {
-            bArr[i2] = 1;
-        }
-        bArr[34] = 34;
-        bArr[92] = 92;
-        bArr[9] = 116;
-        bArr[8] = 98;
-        bArr[10] = 110;
-        bArr[13] = 114;
-        bArr[12] = 102;
-        b = bArr;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class zwb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ kc0 e;
+
+    public zwb(kc0 kc0Var, int i) {
+        this.e = kc0Var;
+        this.a = i;
     }
 
-    public static final char a(int i) {
-        int i2 = i & 15;
-        return (char) (i2 < 10 ? i2 + 48 : i2 + 87);
+    public final void a() {
+        kc0 kc0Var = this.e;
+        a0c a0cVar = (a0c) kc0Var.f;
+        yd4 yd4Var = (yd4) kc0Var.a;
+        int v0 = yd4Var.v0();
+        if (!yd4Var.s() || yd4Var.h() == 1 || yd4Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                a0cVar.i(4);
+            }
+            this.c = false;
+            return;
+        }
+        ((yzb) kc0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.c;
+        int i = this.a;
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((sd4) kc0Var.c).a.w1(new hd4(2, new axb(4, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        a0cVar.i(4);
+        a0cVar.k(4, i);
     }
 }

@@ -1,27 +1,70 @@
 // default package
 
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class q72 implements TextWatcher {
-    public final /* synthetic */ t72 a;
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ TextView c;
 
-    public q72(t72 t72Var) {
-        this.a = t72Var;
+    public q72(p72 p72Var, TextView textView) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(p72Var.getText());
     }
 
     @Override // android.text.TextWatcher
     public final void afterTextChanged(Editable editable) {
-        this.a.x0();
+        byte b = this.a;
+        TextView textView = this.c;
+        switch (b) {
+            case 0:
+                boolean isEmpty = TextUtils.isEmpty(editable);
+                if (isEmpty != this.b) {
+                    this.b = isEmpty;
+                    textView.setText(uo6.M0(isEmpty ? 2131745885 : 2131754479, null));
+                    break;
+                }
+                break;
+            default:
+                boolean isEmpty2 = TextUtils.isEmpty(editable);
+                if (isEmpty2 != this.b) {
+                    this.b = isEmpty2;
+                    textView.setText(uo6.M0(isEmpty2 ? 2131745885 : 2131754479, null));
+                    break;
+                }
+                break;
+        }
     }
 
     @Override // android.text.TextWatcher
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override // android.text.TextWatcher
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public q72(p72 p72Var, TextView textView, byte b) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(p72Var.getText());
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

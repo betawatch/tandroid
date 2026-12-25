@@ -1,12 +1,25 @@
 // default package
 
-import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zm3 extends th3 {
-    @Override // th3
-    public final float A(View view) {
-        return 0.6f;
+public final class zm3 extends na {
+    public final long c;
+
+    public zm3(long j) {
+        super(0, false);
+        this.c = j;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof zm3) && this.c == ((zm3) obj).c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

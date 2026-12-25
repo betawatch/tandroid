@@ -1,28 +1,60 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import org.telegram.tgnet.TLObject;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public abstract class cpd {
-    public static final ExecutorService a = Executors.newFixedThreadPool(4, new q50((byte) 11));
-    public static File b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public class cpd extends bpd {
+    public x26 o;
+    public x26 p;
+    public x26 q;
 
-    public static String a(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        byte[] bArr = new byte[TLObject.FLAG_14];
-        while (true) {
-            int read = inputStream.read(bArr);
-            if (read == -1) {
-                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
-            }
-            byteArrayOutputStream.write(bArr, 0, read);
+    public cpd(ipd ipdVar, WindowInsets windowInsets) {
+        super(ipdVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
+    }
+
+    @Override // fpd
+    public x26 h() {
+        x26 x26Var = this.p;
+        if (x26Var != null) {
+            return x26Var;
         }
+        x26 c = x26.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
+    }
+
+    @Override // fpd
+    public x26 j() {
+        x26 x26Var = this.o;
+        if (x26Var != null) {
+            return x26Var;
+        }
+        x26 c = x26.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
+    }
+
+    @Override // fpd
+    public x26 l() {
+        x26 x26Var = this.q;
+        if (x26Var != null) {
+            return x26Var;
+        }
+        x26 c = x26.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
+    }
+
+    @Override // zod, fpd
+    public ipd m(int i, int i2, int i3, int i4) {
+        return ipd.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override // apd, fpd
+    public void s(x26 x26Var) {
     }
 }

@@ -1,31 +1,24 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class mob implements TextWatcher {
-    public final /* synthetic */ NumberTextView a;
-    public final /* synthetic */ lob b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mob implements dxc {
+    public final /* synthetic */ nob a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ List d;
 
-    public mob(NumberTextView numberTextView, lob lobVar) {
-        this.a = numberTextView;
-        this.b = lobVar;
+    public /* synthetic */ mob(nob nobVar, boolean z, int i, List list) {
+        this.a = nobVar;
+        this.b = z;
+        this.c = i;
+        this.d = list;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // dxc
+    public final Object a(Object obj) {
+        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
     }
 }

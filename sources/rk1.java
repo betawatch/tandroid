@@ -1,82 +1,111 @@
 // default package
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
+import android.content.Context;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class rk1 extends FrameLayout implements e8c {
-    public final h8c a;
-    public final b9c b;
-    public final di6 c;
-    public final int d;
-    public int e;
+public final class rk1 extends FrameLayout implements w6c {
+    public final gj8 a;
+    public final qk1 b;
+    public final q4b c;
+    public final TextView d;
+    public final TextView e;
+    public final LinearLayout f;
+    public final /* synthetic */ yk1 h;
 
-    public rk1(int i, h8c h8cVar, Activity activity) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rk1(yk1 yk1Var, Activity activity) {
         super(activity);
-        this.d = i;
-        this.a = h8cVar;
-        b9c b9cVar = new b9c(activity, h8cVar, (byte) 1);
-        this.b = b9cVar;
-        b9cVar.setPadding(cn.M(6.0f), cn.M(5.0f), cn.M(6.0f), 0);
-        b9cVar.setClipToPadding(false);
-        b9cVar.setAdapter(new pk1(this, activity, h8cVar, i));
-        di6 di6Var = new di6();
-        this.c = di6Var;
-        di6Var.i1(0);
-        b9cVar.setLayoutManager(di6Var);
-        addView(b9cVar, mgf.c(-1.0f, -1));
-    }
-
-    public final void a(int i, boolean z) {
-        gq7 gq7Var = pq7.v1(this.d).K3;
-        int i2 = 0;
-        if (gq7Var != null) {
-            ArrayList arrayList = gq7Var.c;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                if (((fq7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            }
+        z6c z6cVar;
+        int i;
+        z6c z6cVar2;
+        this.h = yk1Var;
+        Context context = getContext();
+        z6cVar = ((e) yk1Var).resourceProvider;
+        gj8 gj8Var = new gj8(context, z6cVar);
+        this.a = gj8Var;
+        gj8Var.setProgressToGradient(1.0f);
+        gj8Var.J = true;
+        addView(gj8Var, eff.e(-1, -1, v28.D1));
+        Context context2 = getContext();
+        i = ((e) yk1Var).currentAccount;
+        long j = yk1Var.a;
+        z6cVar2 = ((e) yk1Var).resourceProvider;
+        qk1 qk1Var = new qk1(this, context2, i, j, z6cVar2);
+        this.b = qk1Var;
+        boolean z = yk1Var.d;
+        addView(qk1Var, eff.d(-1, z ? 230.0f : 190.0f, 80, 0.0f, 0.0f, 0.0f, z ? 24.0f : 0.0f));
+        if (yk1Var instanceof mo5) {
+            q4b q4bVar = new q4b(getContext());
+            this.c = q4bVar;
+            q4bVar.setGravity(19);
+            int i2 = d7c.u8;
+            q4bVar.setTextColor(yk1Var.getThemedColor(i2));
+            q4bVar.setTypeface(cn.o());
+            q4bVar.l(uo6.M0(2131752494, null), false);
+            q4bVar.setAlpha(0.0f);
+            a();
+            addView(q4bVar, eff.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
+            LinearLayout linearLayout = new LinearLayout(activity);
+            this.f = linearLayout;
+            linearLayout.setOrientation(0);
+            linearLayout.setBackground(d7c.e0(d7c.q1(0.065f, -16777216), -16777216));
+            linearLayout.setGravity(17);
+            linearLayout.setPadding(cn.M(4.0f), cn.M(4.0f), cn.M(4.0f), cn.M(4.0f));
+            TextView textView = new TextView(activity);
+            this.d = textView;
+            textView.setTextSize(1, 12.0f);
+            textView.setTextColor(qk1Var.h.getTextColor());
+            TextView textView2 = new TextView(activity);
+            this.e = textView2;
+            textView2.setTextSize(1, 12.0f);
+            textView2.setTextColor((yk1Var.d && yk1Var.s == -1) ? yk1Var.getThemedColor(i2) : -1);
+            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = yk1Var.c;
+            textView.setText(cn.W2(uo6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
+            textView2.setText(uo6.M0(2131753308, null));
+            linearLayout.addView(textView);
+            linearLayout.addView(textView2, eff.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
+            addView(linearLayout, eff.e(-1, -2, 80));
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (cn.q.x - cn.M(56.0f)) / 2);
-            }
-            cn.e0(this.b, new va((byte) 1, this, z));
+    }
+
+    public final void a() {
+        float f;
+        boolean z = getResources().getConfiguration().orientation == 2;
+        int i = (cn.S1() || !z) ? 20 : 18;
+        q4b q4bVar = this.c;
+        q4bVar.setTextSize(i);
+        if (cn.S1()) {
+            f = -2.0f;
+        } else {
+            f = z ? 4 : 0;
         }
+        q4bVar.setTranslationY(cn.M(f));
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        cn.e0(this.b, new x0(this, pq7.v1(this.d).K3, (byte) 17));
-    }
-
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(d7c.u8));
+    }
+
+    @Override // w6c
+    public final void updateColors() {
+        q4b q4bVar = this.c;
+        if (q4bVar != null) {
+            yk1 yk1Var = this.h;
+            int i = -1;
+            q4bVar.setTextColor((!yk1Var.d || yk1Var.s == -1) ? yk1Var.getThemedColor(d7c.u8) : -1);
+            if (yk1Var.d && yk1Var.s == -1) {
+                i = yk1Var.getThemedColor(d7c.u8);
+            }
+            this.e.setTextColor(i);
+        }
     }
 }

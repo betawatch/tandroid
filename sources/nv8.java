@@ -1,184 +1,120 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.os.SystemClock;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public abstract class nv8 extends View {
-    public Bitmap a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    private Path h;
-    public final Rect n;
-    public final RectF r;
-    public int s;
-    public boolean w;
-    public oy2 x;
-    public float y;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class nv8 {
+    public static final qc7 u = new qc7(new Object());
+    public final lbc a;
+    public final qc7 b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final hd4 f;
+    public final boolean g;
+    public final ilc h;
+    public final rlc i;
+    public final List j;
+    public final qc7 k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final ov8 o;
+    public final boolean p;
+    public volatile long q;
+    public volatile long r;
+    public volatile long s;
+    public volatile long t;
 
-    public nv8(Context context, Bitmap bitmap) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = 0.5f;
-        this.f = 0.5f;
-        this.h = new Path();
-        this.n = new Rect();
-        this.r = new RectF();
-        this.a = bitmap;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(cn.M(4.0f));
-        paint.setColor(-1);
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(cn.M(1.0f));
-        paint2.setColor(-1711276033);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(cn.M(12.0f));
+    public nv8(lbc lbcVar, qc7 qc7Var, long j, long j2, int i, hd4 hd4Var, boolean z, ilc ilcVar, rlc rlcVar, List list, qc7 qc7Var2, boolean z2, int i2, int i3, ov8 ov8Var, long j3, long j4, long j5, long j6, boolean z3) {
+        this.a = lbcVar;
+        this.b = qc7Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
+        this.f = hd4Var;
+        this.g = z;
+        this.h = ilcVar;
+        this.i = rlcVar;
+        this.j = list;
+        this.k = qc7Var2;
+        this.l = z2;
+        this.m = i2;
+        this.n = i3;
+        this.o = ov8Var;
+        this.q = j3;
+        this.r = j4;
+        this.s = j5;
+        this.t = j6;
+        this.p = z3;
     }
 
-    public final void a(boolean z) {
-        if (this.w) {
-            return;
-        }
-        this.w = true;
-        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-        duration.setInterpolator(m93.f);
-        duration.addUpdateListener(new bm6(this, (byte) 22));
-        duration.addListener(new yp4((byte) 21, this, z));
-        duration.start();
+    public static nv8 k(rlc rlcVar) {
+        hbc hbcVar = lbc.a;
+        ilc ilcVar = ilc.d;
+        zv4 zv4Var = x06.b;
+        zp9 zp9Var = zp9.e;
+        ov8 ov8Var = ov8.d;
+        qc7 qc7Var = u;
+        return new nv8(hbcVar, qc7Var, -9223372036854775807L, 0L, 1, null, false, ilcVar, rlcVar, zp9Var, qc7Var, false, 1, 0, ov8Var, 0L, 0L, 0L, 0L, false);
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ((br2) this).H.q1.e();
-        this.a.recycle();
-        this.a = null;
+    public final nv8 a() {
+        return new nv8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, l(), SystemClock.elapsedRealtime(), this.p);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float min = Math.min(getWidth(), getHeight()) * 0.2f;
-        float width = this.e * getWidth();
-        float height = this.f * getHeight();
-        int round = Math.round(this.e * this.a.getWidth());
-        int round2 = Math.round(this.f * this.a.getHeight());
-        int pixel = this.a.getPixel(Utilities.j(round, r5.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
-        this.s = pixel;
-        Paint paint = this.d;
-        paint.setColor(pixel);
-        float f = this.y;
-        if (f == 0.0f || f == 1.0f) {
-            canvas.save();
-        } else {
-            RectF rectF = cn.P;
-            rectF.set(width - min, height - min, width + min, height + min);
-            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
-        }
-        float f2 = (this.y * 0.5f) + 0.5f;
-        canvas.scale(f2, f2, width, height);
-        this.h.rewind();
-        Path path = this.h;
-        Path.Direction direction = Path.Direction.CW;
-        path.addCircle(width, height, min, direction);
-        canvas.clipPath(this.h);
-        Rect rect = this.n;
-        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
-        RectF rectF2 = this.r;
-        rectF2.set(width - min, height - min, width + min, height + min);
-        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
-        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth, paint);
-        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
-        Paint paint2 = this.b;
-        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth3, paint2);
-        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
-        this.h.rewind();
-        this.h.addCircle(width, height, strokeWidth4, direction);
-        canvas.clipPath(this.h);
-        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
-        this.h.rewind();
-        float f4 = -3.5f;
-        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
-            float f6 = (f5 * f3) + width;
-            this.h.moveTo(f6, height - strokeWidth4);
-            this.h.lineTo(f6, height + strokeWidth4);
-        }
-        while (true) {
-            Path path2 = this.h;
-            if (f4 >= 4.5f) {
-                canvas.drawPath(path2, this.c);
-                float f7 = f3 / 2.0f;
-                rectF2.set(width - f7, height - f7, width + f7, height + f7);
-                canvas.drawRoundRect(rectF2, cn.M(1.0f), cn.M(1.0f), paint2);
-                canvas.restore();
-                return;
-            }
-            float f8 = (f4 * f3) + height;
-            path2.moveTo(width - strokeWidth4, f8);
-            this.h.lineTo(width + strokeWidth4, f8);
-            f4 += 1.0f;
-        }
+    public final nv8 b(boolean z) {
+        return new nv8(this.a, this.b, this.c, this.d, this.e, this.f, z, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i == 0 || i2 == 0 || i3 == 0 || i4 == 0 || !isLaidOut()) {
-            return;
-        }
-        this.e = (i3 * this.e) / i;
-        this.f = (i4 * this.f) / i2;
+    public final nv8 c(qc7 qc7Var) {
+        return new nv8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, qc7Var, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.e = motionEvent.getX() / getWidth();
-            this.f = motionEvent.getY() / getHeight();
-            invalidate();
-            getParent().requestDisallowInterceptTouchEvent(true);
-            return true;
-        }
-        if (actionMasked == 1) {
-            a(true);
-            return true;
-        }
-        if (actionMasked != 2) {
-            if (actionMasked != 3) {
-                return true;
-            }
-            a(false);
-            return true;
-        }
-        this.e = motionEvent.getX() / getWidth();
-        this.f = motionEvent.getY() / getHeight();
-        invalidate();
-        return true;
+    public final nv8 d(qc7 qc7Var, long j, long j2, long j3, long j4, ilc ilcVar, rlc rlcVar, List list) {
+        return new nv8(this.a, qc7Var, j2, j3, this.e, this.f, this.g, ilcVar, rlcVar, list, this.k, this.l, this.m, this.n, this.o, this.q, j4, j, SystemClock.elapsedRealtime(), this.p);
     }
 
-    public void setColorListener(oy2 oy2Var) {
-        this.x = oy2Var;
+    public final nv8 e(int i, int i2, boolean z) {
+        return new nv8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, z, i, i2, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final nv8 f(hd4 hd4Var) {
+        return new nv8(this.a, this.b, this.c, this.d, this.e, hd4Var, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final nv8 g(ov8 ov8Var) {
+        return new nv8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, ov8Var, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final nv8 h(int i) {
+        return new nv8(this.a, this.b, this.c, this.d, i, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final nv8 i(boolean z) {
+        return new nv8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, z);
+    }
+
+    public final nv8 j(lbc lbcVar) {
+        return new nv8(lbcVar, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final long l() {
+        long j;
+        long j2;
+        if (!m()) {
+            return this.s;
+        }
+        do {
+            j = this.t;
+            j2 = this.s;
+        } while (j != this.t);
+        return swc.X(swc.n0(j2) + ((long) ((SystemClock.elapsedRealtime() - j) * this.o.a)));
+    }
+
+    public final boolean m() {
+        return this.e == 3 && this.l && this.n == 0;
     }
 }

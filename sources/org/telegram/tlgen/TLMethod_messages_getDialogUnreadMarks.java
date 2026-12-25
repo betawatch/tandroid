@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public class TLMethod_messages_getDialogUnreadMarks extends TLMethod<Vector<TLRPC.DialogPeer>> {
     private int flags;
@@ -15,7 +15,7 @@ public class TLMethod_messages_getDialogUnreadMarks extends TLMethod<Vector<TLRP
 
     @Override // org.telegram.tgnet.TLMethod
     public Vector<TLRPC.DialogPeer> deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserialize(inputSerializedData, i, z, new y1c((byte) 20));
+        return Vector.TLDeserialize(inputSerializedData, i, z, new s0c((byte) 18));
     }
 
     @Override // org.telegram.tgnet.TLObject

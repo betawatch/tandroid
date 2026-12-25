@@ -19,15 +19,15 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class Switch extends View implements e8c {
+public class Switch extends View implements w6c {
     public int H;
     public int I;
     public Drawable J;
     public int K;
     public boolean L;
-    public l4a M;
+    public k3a M;
     public final int[] N;
     public byte O;
     public boolean P;
@@ -38,12 +38,12 @@ public class Switch extends View implements e8c {
     public float U;
     public float V;
     public float W;
-    public final fp0 a;
+    public final ep0 a;
     public Paint a0;
     public final RectF b;
     public Paint b0;
     public float c;
-    public final h8c c0;
+    public final z6c c0;
     public ObjectAnimator d;
     public int d0;
     public ObjectAnimator e;
@@ -56,17 +56,17 @@ public class Switch extends View implements e8c {
     public int x;
     public int y;
 
-    public Switch(Context context, h8c h8cVar) {
+    public Switch(Context context, z6c z6cVar) {
         super(context);
-        this.a = new fp0(0, new wg0(this, (byte) 5), m93.h, 380L, true);
+        this.a = new ep0(0, new wg0(this, (byte) 5), k93.h, 380L, true);
         this.w = 1.0f;
-        this.x = l8c.l7;
-        this.y = l8c.P6;
-        int i = l8c.X5;
+        this.x = d7c.l7;
+        this.y = d7c.P6;
+        int i = d7c.X5;
         this.H = i;
         this.I = i;
         this.N = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.c0 = h8cVar;
+        this.c0 = z6cVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -84,7 +84,7 @@ public class Switch extends View implements e8c {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new w0c(this, (byte) 0));
+                this.d.addListener(new pzb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements e8c {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new w0c(this, (byte) 1));
+                this.e.addListener(new pzb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements e8c {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        h8c h8cVar;
+        z6c z6cVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -193,7 +193,7 @@ public class Switch extends View implements e8c {
         int i2;
         int i3;
         Paint paint5;
-        l4a l4aVar;
+        k3a k3aVar;
         Drawable drawable;
         if (getVisibility() == 0) {
             int M = cn.M(31.0f);
@@ -208,7 +208,7 @@ public class Switch extends View implements e8c {
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                h8cVar = this.c0;
+                z6cVar = this.c0;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements e8c {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(l8c.u0(this.x, h8cVar));
-                        int a2 = a(l8c.u0(this.y, h8cVar));
+                        int a = a(d7c.u0(this.x, z6cVar));
+                        int a2 = a(d7c.u0(this.y, z6cVar));
                         if (i6 == 0 && (drawable = this.J) != null) {
                             if (this.K != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,7 +256,7 @@ public class Switch extends View implements e8c {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & j38.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & j38.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & j38.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & j38.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & v28.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & v28.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & v28.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & v28.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
                         float O = cn.O(f8) + measuredHeight;
@@ -264,8 +264,8 @@ public class Switch extends View implements e8c {
                         rectF.set(measuredWidth, measuredHeight, measuredWidth + i2, O);
                         canvas3.drawRoundRect(rectF, cn.O(f2), cn.O(f2), paint5);
                         canvas3.drawCircle(M2, measuredHeight2, cn.O(10.0f), paint5);
-                        if (i6 == 0 && (l4aVar = this.M) != null) {
-                            l4aVar.setBounds(M2 - cn.M(18.0f), measuredHeight2 - cn.M(18.0f), cn.M(18.0f) + M2, cn.M(18.0f) + measuredHeight2);
+                        if (i6 == 0 && (k3aVar = this.M) != null) {
+                            k3aVar.setBounds(M2 - cn.M(18.0f), measuredHeight2 - cn.M(18.0f), cn.M(18.0f) + M2, cn.M(18.0f) + measuredHeight2);
                             this.M.draw(canvas3);
                         } else if (i6 == 1) {
                             canvas3.drawBitmap(this.S, 0.0f, 0.0f, this.b0);
@@ -303,8 +303,8 @@ public class Switch extends View implements e8c {
                             f3 = this.c;
                         }
                     }
-                    int u0 = l8c.u0(this.H, h8cVar);
-                    int a3 = a(l8c.u0(this.I, h8cVar));
+                    int u0 = d7c.u0(this.H, z6cVar);
+                    int a3 = a(d7c.u0(this.I, z6cVar));
                     int red3 = Color.red(u0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(u0);
@@ -312,7 +312,7 @@ public class Switch extends View implements e8c {
                     int blue3 = Color.blue(u0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & j38.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & j38.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & j38.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & j38.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & v28.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & v28.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & v28.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & v28.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
                     canvas4.drawCircle(f10, f11, cn.M(8.0f), paint6);
@@ -326,7 +326,7 @@ public class Switch extends View implements e8c {
                                     canvas.scale(f12, f12, f10, f11);
                                 }
                                 Drawable drawable2 = this.J;
-                                drawable2.setBounds(ds1.z(2, M2, drawable2), ds1.y(2, measuredHeight2, this.J), ds1.w(2, M2, this.J), ds1.j(2, measuredHeight2, this.J));
+                                drawable2.setBounds(bs1.z(2, M2, drawable2), bs1.y(2, measuredHeight2, this.J), bs1.w(2, M2, this.J), bs1.j(2, measuredHeight2, this.J));
                                 this.J.draw(canvas4);
                                 if (z) {
                                     canvas.restore();
@@ -423,17 +423,17 @@ public class Switch extends View implements e8c {
         this.L = z;
         if (this.M == null) {
             new Paint(1).setColor(-1);
-            l4a l4aVar = new l4a(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
-            this.M = l4aVar;
-            l4aVar.setRadius(cn.M(18.0f));
+            k3a k3aVar = new k3a(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
+            this.M = k3aVar;
+            k3aVar.setRadius(cn.M(18.0f));
             this.M.setCallback(this);
         }
         boolean z2 = this.h;
         byte b = this.O;
         if (!z2) {
             if (b != 1) {
-                i = l8c.M6;
-                this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(l8c.u0(i, this.c0))}));
+                i = d7c.M6;
+                this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(d7c.u0(i, this.c0))}));
                 z2 = this.h;
                 this.O = z2 ? (byte) 2 : (byte) 1;
             }
@@ -444,8 +444,8 @@ public class Switch extends View implements e8c {
             invalidate();
         }
         if (b != 2) {
-            i = l8c.N6;
-            this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(l8c.u0(i, this.c0))}));
+            i = d7c.N6;
+            this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(d7c.u0(i, this.c0))}));
             z2 = this.h;
             this.O = z2 ? (byte) 2 : (byte) 1;
         }
@@ -461,7 +461,7 @@ public class Switch extends View implements e8c {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.J = mutate;
             if (mutate != null) {
-                int u0 = l8c.u0(this.h ? this.y : this.x, this.c0);
+                int u0 = d7c.u0(this.h ? this.y : this.x, this.c0);
                 this.K = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements e8c {
         invalidate();
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
         this.O = (byte) 0;
     }
@@ -530,18 +530,18 @@ public class Switch extends View implements e8c {
         if (super.verifyDrawable(drawable)) {
             return true;
         }
-        l4a l4aVar = this.M;
-        return l4aVar != null && drawable == l4aVar;
+        k3a k3aVar = this.M;
+        return k3aVar != null && drawable == k3aVar;
     }
 
     public int a(int i) {
         return i;
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(x0c x0cVar) {
+    public void setOnCheckedChangeListener(qzb qzbVar) {
     }
 }

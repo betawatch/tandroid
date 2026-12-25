@@ -3,7 +3,7 @@
 import android.content.DialogInterface;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class gm0 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -26,12 +26,12 @@ public final class gm0 implements DialogInterface.OnClickListener {
                 }
                 break;
             default:
-                ((yq4) obj).G0.e(true);
+                ((wq4) obj).G0.e(true);
                 break;
         }
     }
 
-    public gm0(yq4 yq4Var) {
-        this.b = yq4Var;
+    public gm0(wq4 wq4Var) {
+        this.b = wq4Var;
     }
 }

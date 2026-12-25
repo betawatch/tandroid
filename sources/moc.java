@@ -1,23 +1,145 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class moc extends voc {
-    public final /* synthetic */ hq1 S1;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class moc implements cxc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public moc(Activity activity, String str, String str2, TLRPC.InputPeer inputPeer, int i, TL_iv.RichMessage richMessage, hq1 hq1Var) {
-        super(activity, str, str2, null, inputPeer, i, false, richMessage);
-        this.S1 = hq1Var;
+    public /* synthetic */ moc(Object obj, long j, TLObject tLObject, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = tLObject;
     }
 
-    @Override // voc, i01, android.app.Dialog, android.content.DialogInterface, vi0
-    public final void dismiss() {
-        super.dismiss();
-        this.S1.run();
+    /* JADX WARN: Type inference failed for: r0v10, types: [boolean] */
+    @Override // cxc
+    public final void a(Object obj) {
+        ?? r0;
+        byte b = this.a;
+        boolean z = true;
+        long j = this.b;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                yoc yocVar = (yoc) obj3;
+                qh7 qh7Var = (qh7) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                TLRPC.Message message = qh7Var.k;
+                message.summaryText = tL_textWithEntities;
+                if (tL_textWithEntities == null) {
+                    message.summarizedOpen = false;
+                }
+                yocVar.getMessagesStorage().c2(j, qh7Var.k);
+                v28.f(yocVar.currentAccount).k(v28.O1, qh7Var, Boolean.TRUE);
+                break;
+            case 1:
+                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
+                Long l = (Long) obj;
+                cn.r((ec3) obj2);
+                if (!dataSettingsActivity.Z && System.currentTimeMillis() - j <= 120) {
+                    z = false;
+                }
+                dataSettingsActivity.Z = z;
+                dataSettingsActivity.b0 = l.longValue();
+                dataSettingsActivity.a0 = false;
+                if (dataSettingsActivity.a != null && (r0 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.A0(r0 == true ? 1 : 0);
+                    break;
+                }
+                break;
+            case 2:
+                Runnable runnable = (Runnable) obj;
+                ((ef) obj2).r(150L);
+                eq3 eq3Var = ((bp3) obj3).b;
+                Boolean bool = eq3Var.K.bot_participant;
+                if (bool != null && bool.booleanValue()) {
+                    eq3Var.getMessagesController().k(this.b, eq3Var.getMessagesController().b2(Long.valueOf(eq3Var.L)), null, eq3Var, false, runnable, new qf(runnable, (byte) 12));
+                    break;
+                } else {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 3:
+                k55 k55Var = (k55) obj3;
+                k55Var.d(j).c = (ArrayList) obj;
+                k55Var.f(j, (TL_payments.TL_StarGiftAuctionState) obj2);
+                break;
+            case 4:
+                ((cxc) obj2).a(j == ((lf5) obj3).l() ? (ue5) obj : null);
+                break;
+            case 5:
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                ((gn7) obj3).run();
+                if (!((Boolean) obj).booleanValue()) {
+                    j88.g(j);
+                    j88.s(2131749412, tL_messageActionStarGiftOnchainOffer.gift);
+                    break;
+                }
+                break;
+            case 6:
+                String str = (String) obj2;
+                b98.x((TL_stars.TL_starGiftUnique) obj3, ((Boolean) obj).booleanValue() ? uo6.a0(null, null, 2131749404, str, b98.n(j)) : uo6.a0(null, null, 2131749484, str), null);
+                break;
+            case 7:
+                RectF rectF = ProfileActivity.o7;
+                ((ProfileActivity) obj3).R2((Context) obj2, j, (TL_payments.connectedBotStarRef) obj);
+                break;
+            case 8:
+                ndb ndbVar = (ndb) obj3;
+                cq7 cq7Var = (cq7) obj2;
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < cq7Var.r4.m2.f()) {
+                    zj1 I0 = cq7Var.I0();
+                    long j2 = this.b;
+                    I0.b(j2, tL_premium_boostsStatus, new ooc((Object) ndbVar, (Object) tL_premium_boostsStatus, j2, (Object) cq7Var, (byte) 8));
+                    break;
+                } else {
+                    ndbVar.e2.setLoading(false);
+                    ndbVar.E2(true);
+                    break;
+                }
+            default:
+                rqb rqbVar = (rqb) obj3;
+                b1d b1dVar = (b1d) obj2;
+                ArrayList arrayList = (ArrayList) obj;
+                if (!rqbVar.i && rqbVar.q == b1dVar) {
+                    StringBuilder sb = new StringBuilder("Dictation: captions: ");
+                    sb.append(arrayList.size());
+                    sb.append(" chunks kept, read in ");
+                    sb.append(SystemClock.elapsedRealtime() - j);
+                    hd9.r(" ms", sb);
+                    rqbVar.r = arrayList;
+                    rqbVar.s = true;
+                    rqbVar.a();
+                    rqbVar.o();
+                    break;
+                }
+                break;
+        }
+    }
+
+    public /* synthetic */ moc(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

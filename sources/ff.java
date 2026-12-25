@@ -22,7 +22,7 @@ import androidx.core.widget.NestedScrollView;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class ff extends er implements DialogInterface {
     public final fe f;
@@ -33,7 +33,7 @@ public class ff extends er implements DialogInterface {
     }
 
     public static int e(Context context, int i) {
-        if (((i >>> 24) & j38.d4) >= 1) {
+        if (((i >>> 24) & v28.d4) >= 1) {
             return i;
         }
         TypedValue typedValue = new TypedValue();
@@ -41,7 +41,7 @@ public class ff extends er implements DialogInterface {
         return typedValue.resourceId;
     }
 
-    @Override // er, kv2, android.app.Dialog
+    @Override // er, iv2, android.app.Dialog
     public void onCreate(Bundle bundle) {
         char c;
         ListAdapter listAdapter;
@@ -71,7 +71,7 @@ public class ff extends er implements DialogInterface {
                 frameLayout.setPadding(0, 0, 0, 0);
             }
             if (feVar.e != null) {
-                ((LinearLayout.LayoutParams) ((xh6) viewGroup.getLayoutParams())).weight = 0.0f;
+                ((LinearLayout.LayoutParams) ((vh6) viewGroup.getLayoutParams())).weight = 0.0f;
             }
         } else {
             viewGroup.setVisibility(8);
@@ -201,8 +201,8 @@ public class ff extends er implements DialogInterface {
                 int i2 = z3 ? 2 : 0;
                 View findViewById11 = window.findViewById(R.id.scrollIndicatorUp);
                 View findViewById12 = window.findViewById(R.id.scrollIndicatorDown);
-                WeakHashMap weakHashMap = m4d.a;
-                f4d.b(view2, i | i2, 3);
+                WeakHashMap weakHashMap = b3d.a;
+                u2d.b(view2, i | i2, 3);
                 if (findViewById11 != null) {
                     b2.removeView(findViewById11);
                 }

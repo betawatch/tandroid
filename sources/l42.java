@@ -1,64 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class l42 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a52 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-    public /* synthetic */ l42(a52 a52Var, byte b) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l42 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m42 b;
+
+    public /* synthetic */ l42(m42 m42Var, byte b) {
         this.a = b;
-        this.b = a52Var;
+        this.b = m42Var;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        o42 o42Var;
+    public final void a(Canvas canvas, RectF rectF) {
         byte b = this.a;
-        a52 a52Var = this.b;
+        m42 m42Var = this.b;
         switch (b) {
             case 0:
-                o42 o42Var2 = a52Var.K1;
-                if (i != -1) {
-                    o42Var2.J(i);
-                    break;
-                } else if (!o42Var2.s()) {
-                    a52Var.dismiss();
-                    break;
+                m42Var.g(canvas, rectF);
+                break;
+            case 1:
+                un9 un9Var = (un9) m42Var.y;
+                int width = un9Var.getWidth();
+                int height = un9Var.getHeight();
+                if ((un9Var.getParent() instanceof ViewGroup) && ((ViewGroup) un9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
                 }
+                if (un9Var.getClipToPadding()) {
+                    canvas.clipRect(un9Var.getPaddingLeft(), un9Var.getPaddingTop(), width - un9Var.getPaddingRight(), height - un9Var.getPaddingBottom());
+                }
+                un9Var.e(canvas, rectF);
                 break;
             default:
-                v4b v4bVar = a52Var.k2;
-                if (i != -100) {
-                    if (i != -101) {
-                        if (i != -102) {
-                            if (i != -103) {
-                                if (i != -1 && (o42Var = a52Var.m4) != null) {
-                                    o42Var.J(i);
-                                    break;
-                                } else {
-                                    a52Var.j2.getActionBarMenuOnItemClick().b(i);
-                                    break;
-                                }
-                            } else {
-                                v4bVar.T(a52Var.r2, a52Var.z2);
-                                break;
-                            }
-                        } else {
-                            t7 t7Var = a52Var.x2;
-                            if (t7Var != null) {
-                                t7Var.callOnClick();
-                                break;
-                            }
-                        }
-                    } else {
-                        a52Var.v2.callOnClick();
-                        break;
-                    }
-                } else {
-                    v4bVar.T(a52Var.o2, a52Var.t2);
-                    break;
-                }
+                m42Var.f(canvas, rectF);
                 break;
         }
     }

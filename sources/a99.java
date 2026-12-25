@@ -1,22 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class a99 extends View {
-    public final /* synthetic */ int a;
+public final class a99 implements ab5, ja5 {
+    public final jo0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a99(Context context, int i) {
-        super(context);
-        this.a = i;
+    public a99(jo0 jo0Var) {
+        this.a = jo0Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // ja5
+    public final int a() {
+        return ((ja5) b()).a();
+    }
+
+    public final ab5 b() {
+        za5 f = ia5.f();
+        boolean z = f.a;
+        jo0 jo0Var = this.a;
+        return !z ? jo0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? jo0Var.b : jo0Var.a;
+    }
+
+    @Override // ja5
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        ((ja5) b()).d(f, f2, i, canvas, rectF);
+    }
+
+    @Override // ja5
+    public final int e() {
+        return ((ja5) b()).e();
+    }
+
+    @Override // ja5
+    public final int g() {
+        return ((ja5) b()).g();
+    }
+
+    @Override // ab5
+    public final void h(float f, float f2, float f3, float f4, Canvas canvas) {
+        b().h(f, f2, f3, f4, canvas);
+    }
+
+    @Override // ja5
+    public final boolean i() {
+        ab5 b = b();
+        return (b instanceof ja5) && ((ja5) b).i();
     }
 }

@@ -1,23 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class uad {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class uad implements yp {
+    public final byte a;
+
+    public uad(q20 q20Var) {
+        this.a = q20Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof uad) || !lif.a(Integer.valueOf(this.a), Integer.valueOf(((uad) obj).a)) || !lif.a(1, 1) || !lif.a(null, null)) {
+            return false;
+        }
+        Boolean bool = Boolean.TRUE;
+        return lif.a(bool, bool);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
+    }
 }

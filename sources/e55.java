@@ -1,93 +1,98 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Scope;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_messages_importChatInvite;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class e55 extends c4 {
-    public static final Parcelable.Creator<e55> CREATOR = new psf((byte) 1);
-    public static final Scope[] I = new Scope[0];
-    public static final pg4[] J = new pg4[0];
-    public final String H;
-    public final int a;
-    public final int b;
-    public final int c;
-    public String d;
-    public IBinder e;
-    public Scope[] f;
-    public Bundle h;
-    public Account n;
-    public pg4[] r;
-    public pg4[] s;
-    public final boolean w;
-    public final int x;
-    public boolean y;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e55 implements vwc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public e55(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, pg4[] pg4VarArr, pg4[] pg4VarArr2, boolean z, int i4, boolean z2, String str2) {
-        Account account2;
-        Scope[] scopeArr2 = scopeArr == null ? I : scopeArr;
-        Bundle bundle2 = bundle == null ? new Bundle() : bundle;
-        pg4[] pg4VarArr3 = J;
-        pg4[] pg4VarArr4 = pg4VarArr == null ? pg4VarArr3 : pg4VarArr;
-        pg4VarArr3 = pg4VarArr2 != null ? pg4VarArr2 : pg4VarArr3;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        if ("com.google.android.gms".equals(str)) {
-            this.d = "com.google.android.gms";
-        } else {
-            this.d = str;
-        }
-        if (i < 2) {
-            account2 = null;
-            if (iBinder != null) {
-                int i5 = f5.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                IInterface w6gVar = queryLocalInterface instanceof hv5 ? (hv5) queryLocalInterface : new w6g(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                long clearCallingIdentity = Binder.clearCallingIdentity();
-                try {
-                    try {
-                        w6g w6gVar2 = (w6g) w6gVar;
-                        Parcel P = w6gVar2.P(w6gVar2.R(), 2);
-                        Account account3 = (Account) d9e.a(P, Account.CREATOR);
-                        P.recycle();
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                        account2 = account3;
-                    } catch (RemoteException unused) {
-                        Log.w("AccountAccessor", "Remote account accessor probably died");
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                    }
-                } catch (Throwable th) {
-                    Binder.restoreCallingIdentity(clearCallingIdentity);
-                    throw th;
-                }
-            }
-        } else {
-            this.e = iBinder;
-            account2 = account;
-        }
-        this.n = account2;
-        this.f = scopeArr2;
-        this.h = bundle2;
-        this.r = pg4VarArr4;
-        this.s = pg4VarArr3;
-        this.w = z;
-        this.x = i4;
-        this.y = z2;
-        this.H = str2;
+    public /* synthetic */ e55(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        psf.a(this, parcel, i);
+    @Override // vwc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        TLRPC.Updates updates = null;
+        long j = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((ii) obj3).a(((k55) obj4).b(j), (TLRPC.TL_error) obj2);
+                break;
+            case 1:
+                i96 i96Var = (i96) obj4;
+                TLMethod_messages_importChatInvite tLMethod_messages_importChatInvite = (TLMethod_messages_importChatInvite) obj3;
+                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
+                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
+                    cq7.w1(i96Var.a).e4(updates, false);
+                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
+                    cn.g3(new d96(i96Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
+                }
+                cn.g3(new ti5((Object) i96Var, (Object) tL_error, (Object) updates, (Object) tLMethod_messages_importChatInvite, (byte) 7));
+                break;
+            case 2:
+                cq7 cq7Var = (cq7) obj4;
+                tt2 tt2Var = (tt2) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (bool != null) {
+                    cq7Var.j3(0, j, true);
+                }
+                tt2Var.a(bool, tL_error2);
+                break;
+            case 3:
+                cq7 cq7Var2 = (cq7) obj4;
+                tt2 tt2Var2 = (tt2) obj3;
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (bool2 != null) {
+                    cq7Var2.j3(0, j, true);
+                }
+                tt2Var2.a(bool2, tL_error3);
+                break;
+            case 4:
+                uu6 uu6Var = (uu6) obj3;
+                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                ((ef) obj4).dismiss();
+                if (tL_error4 == null) {
+                    uu6Var.a(Long.valueOf(j), auth_authorization, null);
+                    break;
+                } else {
+                    uu6Var.a(Long.valueOf(j), null, tL_error4.text);
+                    break;
+                }
+            case 5:
+                yt9 yt9Var = (yt9) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                qcb qcbVar = (qcb) obj;
+                j31 j31Var = (j31) obj2;
+                j31Var.d();
+                zfb.u(yt9Var.a, qcbVar.a).f(qcbVar.b, tL_starGiftUnique, this.b, null, true, new o((Object) yt9Var, (Object) j31Var, (Object) tL_starGiftUnique, (byte) 27));
+                break;
+            default:
+                ((ohb) obj4).U0((yrc) obj3, this.b, (Boolean) obj, (String) obj2);
+                break;
+        }
+    }
+
+    public /* synthetic */ e55(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

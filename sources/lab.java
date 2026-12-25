@@ -2,16 +2,37 @@
 
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class lab {
-    public final TL_stars.starGiftAttributeBackdrop a;
-    public final TL_stars.starGiftAttributePattern b;
-    public final TL_stars.starGiftAttributeModel c;
+public final /* synthetic */ class lab implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rfb b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    public lab(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributebackdrop;
-        this.b = stargiftattributepattern;
-        this.c = stargiftattributemodel;
+    public /* synthetic */ lab(rfb rfbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = rfbVar;
+        this.c = tL_starGiftUnique;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        rfb rfbVar = this.b;
+        switch (b) {
+            case 0:
+                if (rfbVar instanceof ot9) {
+                    ((ot9) rfbVar).s(tL_starGiftUnique);
+                    break;
+                }
+                break;
+            default:
+                if (rfbVar instanceof ot9) {
+                    ((ot9) rfbVar).s(tL_starGiftUnique);
+                    break;
+                }
+                break;
+        }
     }
 }

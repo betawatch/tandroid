@@ -1,90 +1,97 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class khd implements fyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ thd b;
-    public final /* synthetic */ c c;
-    public final /* synthetic */ long d;
+public final class khd extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public ded c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public /* synthetic */ khd(thd thdVar, c cVar, long j, byte b) {
-        this.a = b;
-        this.b = thdVar;
-        this.c = cVar;
-        this.d = j;
+    public khd(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setSingleLine(true);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(21);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(cn.r1("fonts/rmedium.ttf"));
+        addView(textView);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImportantForAccessibility(2);
+        addView(imageView, eff.c(16.0f, 16));
     }
 
-    @Override // fyc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        byte b = this.a;
-        final thd thdVar = this.b;
-        switch (b) {
-            case 0:
-                final kyc kycVar = (kyc) obj3;
-                final byte b2 = 0;
-                this.c.u0(thdVar.f, thdVar.h, this.d, (String) obj, ((Boolean) obj2).booleanValue() ? thdVar.u0() : null, null, thdVar.n, new kyc() { // from class: mhd
-                    @Override // kyc
-                    public final void a(Object obj4) {
-                        byte b3 = b2;
-                        byte b4 = 4;
-                        kyc kycVar2 = kycVar;
-                        thd thdVar2 = thdVar;
-                        String str = (String) obj4;
-                        thdVar2.getClass();
-                        switch (b3) {
-                            case 0:
-                                kycVar2.a(str);
-                                if (!c.P(str) && str == null) {
-                                    thdVar2.fragmentView.postDelayed(new ghd(thdVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                kycVar2.a(str);
-                                if (!c.P(str) && str == null) {
-                                    thdVar2.fragmentView.postDelayed(new ghd(thdVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new jhd(thdVar, (byte) 2));
-                break;
-            default:
-                String str = (String) obj;
-                final kyc kycVar2 = (kyc) obj3;
-                final byte b3 = 1;
-                this.c.u0(thdVar.f, thdVar.h, this.d, str, ((Boolean) obj2).booleanValue() ? thdVar.u0() : null, null, thdVar.n, new kyc() { // from class: mhd
-                    @Override // kyc
-                    public final void a(Object obj4) {
-                        byte b32 = b3;
-                        byte b4 = 4;
-                        kyc kycVar22 = kycVar2;
-                        thd thdVar2 = thdVar;
-                        String str2 = (String) obj4;
-                        thdVar2.getClass();
-                        switch (b32) {
-                            case 0:
-                                kycVar22.a(str2);
-                                if (!c.P(str2) && str2 == null) {
-                                    thdVar2.fragmentView.postDelayed(new ghd(thdVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                            default:
-                                kycVar22.a(str2);
-                                if (!c.P(str2) && str2 == null) {
-                                    thdVar2.fragmentView.postDelayed(new ghd(thdVar2, b4), 220L);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new jhd(thdVar, (byte) 3));
-                break;
+    public final void a() {
+        float height = (((getHeight() * 0.5f) - cn.M(19.0f)) * this.d) + cn.M(19.0f);
+        float width = getWidth() - (c() * 0.5f);
+        TextView textView = this.a;
+        textView.setPivotX(textView.getWidth());
+        textView.setPivotY(textView.getHeight() * 0.5f);
+        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
+        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
+        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
+        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
+        ImageView imageView = this.b;
+        imageView.setTranslationX(width - cn.M(8.0f));
+        imageView.setTranslationY(height - cn.M(8.0f));
+        imageView.setAlpha(1.0f - this.d);
+        ded dedVar = this.c;
+        if (dedVar != null) {
+            dedVar.setTranslationX(width - cn.M(20.0f));
+            this.c.setTranslationY(height - cn.M(20.0f));
+            this.c.setPivotX(cn.M(20.0f));
+            this.c.setPivotY(cn.M(20.0f));
+            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
+            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
+            this.c.setAlpha(this.f ? 0.0f : this.d);
         }
+    }
+
+    public final float b() {
+        return ((cn.M(7.0f) - cn.M(2.0f)) * this.d) + cn.M(2.0f);
+    }
+
+    public final float c() {
+        return ((cn.M(23.0f) - cn.M(16.0f)) * this.d) + cn.M(16.0f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.a;
+        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
+        this.b.layout(0, 0, cn.M(16.0f), cn.M(16.0f));
+        ded dedVar = this.c;
+        if (dedVar != null) {
+            dedVar.layout(0, 0, cn.M(40.0f), cn.M(40.0f));
+        }
+        a();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30);
+        this.a.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(16.0f), TLObject.FLAG_30));
+        ded dedVar = this.c;
+        if (dedVar != null) {
+            dedVar.measure(View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(40.0f), TLObject.FLAG_30));
+        }
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + bxb.A(this.d, 0.42857146f, 1.0f, r6.getMeasuredWidth())), i), View.resolveSize(cn.M(40.0f), i2));
     }
 }

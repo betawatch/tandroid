@@ -1,119 +1,89 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
+import android.content.ContextWrapper;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.view.LayoutInflater;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class u13 extends View implements e8c {
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public int d;
-    public long e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class u13 extends ContextWrapper {
+    public int a;
+    public Resources.Theme b;
+    public LayoutInflater c;
+    public Resources d;
 
     public u13(Context context, int i) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.d = 0;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(cn.M(2.0f));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(cn.M(2.0f));
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        if (i == 0) {
-            this.f = l8c.v7;
-            this.h = l8c.w7;
-        } else if (i == 1) {
-            this.f = l8c.x7;
-            this.h = l8c.y7;
-        } else if (i == 2) {
-            this.f = l8c.z7;
-            this.h = l8c.A7;
-        } else if (i == 3) {
-            this.f = l8c.B7;
-            this.h = l8c.C7;
+        this.a = i;
+    }
+
+    public final void a() {
+        if (this.b == null) {
+            this.b = getResources().newTheme();
+            Resources.Theme theme = getBaseContext().getTheme();
+            if (theme != null) {
+                this.b.setTo(theme);
+            }
         }
-        updateColors();
+        this.b.applyStyle(this.a, true);
     }
 
-    public final void a(int i, int i2) {
-        this.f = -1;
-        this.h = -1;
-        this.n = i;
-        this.r = i2;
-        updateColors();
+    @Override // android.content.ContextWrapper
+    public final void attachBaseContext(Context context) {
+        super.attachBaseContext(context);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = System.currentTimeMillis();
-        invalidate();
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final AssetManager getAssets() {
+        return getResources().getAssets();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (getVisibility() != 0) {
-            return;
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources getResources() {
+        Resources resources = this.d;
+        if (resources != null) {
+            return resources;
         }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        this.d = (int) (((j * 360) / 1000.0f) + this.d);
-        int measuredWidth = (getMeasuredWidth() / 2) - cn.M(9.0f);
-        int measuredHeight = (getMeasuredHeight() / 2) - cn.M(9.0f);
-        float f = measuredWidth;
-        float f2 = measuredHeight;
-        float M = cn.M(18.0f) + measuredWidth;
-        float M2 = cn.M(18.0f) + measuredHeight;
-        RectF rectF = this.c;
-        rectF.set(f, f2, M, M2);
-        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, cn.M(9.0f), this.a);
-        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
-        invalidate();
+        Resources resources2 = super.getResources();
+        this.d = resources2;
+        return resources2;
     }
 
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.e = System.currentTimeMillis();
-        invalidate();
-    }
-
-    @Override // e8c
-    public final void updateColors() {
-        int i = this.f;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor(l8c.v0(null, i, false));
-        } else {
-            paint.setColor(this.n);
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Object getSystemService(String str) {
+        if (!"layout_inflater".equals(str)) {
+            return getBaseContext().getSystemService(str);
         }
-        int i2 = this.h;
-        Paint paint2 = this.b;
-        if (i2 >= 0) {
-            paint2.setColor(l8c.v0(null, i2, false));
-        } else {
-            paint2.setColor(this.r);
+        LayoutInflater layoutInflater = this.c;
+        if (layoutInflater != null) {
+            return layoutInflater;
         }
-        invalidate();
+        LayoutInflater cloneInContext = LayoutInflater.from(getBaseContext()).cloneInContext(this);
+        this.c = cloneInContext;
+        return cloneInContext;
     }
 
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final Resources.Theme getTheme() {
+        Resources.Theme theme = this.b;
+        if (theme != null) {
+            return theme;
+        }
+        if (this.a == 0) {
+            this.a = R.style.Theme_AppCompat_Light;
+        }
+        a();
+        return this.b;
+    }
+
+    @Override // android.content.ContextWrapper, android.content.Context
+    public final void setTheme(int i) {
+        if (this.a != i) {
+            this.a = i;
+            a();
+        }
     }
 }

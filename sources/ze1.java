@@ -1,37 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ze1 implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jvb b;
+import android.content.Context;
+import org.telegram.messenger.camera.CameraController;
 
-    public /* synthetic */ ze1(jvb jvbVar, byte b) {
-        this.a = b;
-        this.b = jvbVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final class ze1 extends l5a {
+    public final /* synthetic */ bf1 J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ze1(bf1 bf1Var, Context context) {
+        super(context);
+        this.J = bf1Var;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        byte b = this.a;
-        jvb jvbVar = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                jvbVar.setPeriod(num.intValue());
-                kyc kycVar = jvbVar.E1;
-                if (kycVar != null) {
-                    kycVar.a(num);
-                    break;
-                }
-                break;
-            default:
-                kyc kycVar2 = jvbVar.F1;
-                if (kycVar2 != null) {
-                    kycVar2.a(num);
-                    break;
-                }
-                break;
+    @Override // l5a
+    public final void c() {
+        cn.r(this.h);
+        if (this.c <= 0) {
+            a(true);
+        } else {
+            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
+        }
+        bf1 bf1Var = this.J;
+        if (bf1Var.R1) {
+            bf1Var.z(true, false);
         }
     }
 }

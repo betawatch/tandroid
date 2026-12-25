@@ -1,62 +1,72 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class e3a implements w6c {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ j3a d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class e3a implements Iterator {
+    public byte a;
+    public Object b;
+    public int c;
+    public int d;
+    public final /* synthetic */ f3a e;
 
-    public e3a(j3a j3aVar, Layout layout, int i, int i2) {
-        this.d = j3aVar;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    public e3a(f3a f3aVar) {
+        this.e = f3aVar;
+        this.c = f3aVar.d;
+        this.d = f3aVar.c;
     }
 
-    @Override // w6c, nw7
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // w6c
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // w6c
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // w6c
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // w6c
-    public final CharSequence getText() {
-        TL_iv.RichText richText;
-        nn0 nn0Var = this.d.a;
-        if (nn0Var == null) {
-            return "";
+    public final boolean a() {
+        this.a = (byte) 3;
+        int i = this.c;
+        if (i == 0) {
+            this.a = (byte) 2;
+            return false;
         }
-        TL_iv.PageBlock pageBlock = nn0Var.b;
-        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : y3a.r(richText, null, true);
+        f3a f3aVar = this.e;
+        Object[] objArr = f3aVar.a;
+        int i2 = this.d;
+        this.b = objArr[i2];
+        this.a = (byte) 1;
+        this.d = (i2 + 1) % f3aVar.b;
+        this.c = i - 1;
+        return true;
     }
 
-    @Override // w6c
-    public final int getX() {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b = this.a;
+        if (b == 0) {
+            return a();
+        }
+        if (b == 1) {
+            return true;
+        }
+        if (b == 2) {
+            return false;
+        }
+        to6.k("hasNext called when the iterator is in the FAILED state.");
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 1) {
+            this.a = (byte) 0;
+            return this.b;
+        }
+        if (b == 2 || !a()) {
+            bf5.n();
+            return null;
+        }
+        this.a = (byte) 0;
         return this.b;
     }
 
-    @Override // w6c
-    public final int getY() {
-        return this.c;
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

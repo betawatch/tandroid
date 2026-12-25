@@ -1,53 +1,50 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.widget.EditText;
+import android.text.InputFilter;
+import android.text.Spanned;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class p44 extends InputConnectionWrapper {
-    public final EditText a;
-    public final o7g b;
+public final class p44 implements InputFilter {
+    public final TextView a;
+    public o44 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p44(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
-        super(inputConnection, false);
-        o7g o7gVar = new o7g((byte) 19);
-        this.a = editText;
-        this.b = o7gVar;
-        if (k44.j != null) {
-            k44 a = k44.a();
-            if (a.b() != 1 || editorInfo == null) {
-                return;
+    public p44(TextView textView) {
+        this.a = textView;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
+    
+        if (r1 != 3) goto L24;
+     */
+    @Override // android.text.InputFilter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        TextView textView = this.a;
+        if (!textView.isInEditMode()) {
+            int b = i44.a().b();
+            if (b != 0) {
+                if (b == 1) {
+                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
+                        if (i != 0 || i2 != charSequence.length()) {
+                            charSequence = charSequence.subSequence(i, i2);
+                        }
+                        return i44.a().e(0, charSequence.length(), charSequence);
+                    }
+                }
             }
-            if (editorInfo.extras == null) {
-                editorInfo.extras = new Bundle();
+            i44 a = i44.a();
+            o44 o44Var = this.b;
+            if (o44Var == null) {
+                o44Var = new o44(textView, this);
+                this.b = o44Var;
             }
-            ol olVar = a.e;
-            olVar.getClass();
-            Bundle bundle = editorInfo.extras;
-            ut7 ut7Var = (ut7) ((qra) olVar.c).b;
-            int a2 = ut7Var.a(4);
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? ut7Var.b.getInt(a2 + ut7Var.a) : 0);
-            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+            a.f(o44Var);
+            return charSequence;
         }
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingText(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return ab7.s(this, editableText, i, i2, false) || super.deleteSurroundingText(i, i2);
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return ab7.s(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
+        return charSequence;
     }
 }

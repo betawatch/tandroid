@@ -1,33 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a82 implements cl {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h82 b;
-    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
+public final class a82 extends ci6 {
+    public final /* synthetic */ a62 r;
 
-    public /* synthetic */ a82(h82 h82Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
-        this.a = b;
-        this.b = h82Var;
-        this.c = tL_messageMediaVenue;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a82(a62 a62Var, Context context) {
+        super(context);
+        this.r = a62Var;
     }
 
-    @Override // cl
-    public final void B(int i, int i2, boolean z) {
-        byte b = this.a;
-        h82 h82Var = this.b;
-        switch (b) {
-            case 0:
-                h82Var.I0.b(this.c, h82Var.J0, z, i, 0L);
-                h82Var.d.V(true);
-                break;
-            default:
-                h82Var.I0.b(this.c, h82Var.J0, z, i, 0L);
-                h82Var.d.V(true);
-                break;
-        }
+    @Override // ci6
+    public final int k(int i, View view) {
+        int k = super.k(i, view);
+        f82 f82Var = (f82) this.r.V;
+        return k - (f82Var.j0.getPaddingTop() - (f82Var.L0 - f82Var.K0));
+    }
+
+    @Override // ci6
+    public final int m(int i) {
+        return super.m(i) << 2;
     }
 }

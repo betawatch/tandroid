@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class sn {
     public float a;
@@ -64,28 +64,28 @@ public final class sn {
             }
         }
         float height = rect.height() * 0.1f;
-        srd srdVar = Utilities.c;
-        this.b = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, height, rect.height() * 0.45f);
+        jqd jqdVar = Utilities.c;
+        this.b = y50.B(Math.abs(((int) jqdVar.nextLong()) % 100), 100.0f, height, rect.height() * 0.45f);
         if (z) {
-            float B = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            float B = y50.B(Math.abs(((int) jqdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
             this.f = B;
-            this.g = (((Math.abs(((int) srdVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
-            this.d = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.g = (((Math.abs(((int) jqdVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = y50.B(Math.abs(((int) jqdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
             this.e = rect.height() + this.f;
-            j = Math.abs(((int) srdVar.nextLong()) % 600) + 1000;
+            j = Math.abs(((int) jqdVar.nextLong()) % 600) + 1000;
             this.i = j;
         } else {
-            float B2 = y50.B(Math.abs(((int) srdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            float B2 = y50.B(Math.abs(((int) jqdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
             this.f = B2;
-            this.g = (((Math.abs(((int) srdVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.g = (((Math.abs(((int) jqdVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
             this.d = c;
             this.e = c + rect.height();
             j = 1800;
             this.i = 1800L;
         }
         this.i = (long) (j / 1.75f);
-        this.j = srdVar.nextBoolean();
-        this.k = ((((int) srdVar.nextLong()) % 100) / 100.0f) * 20.0f;
+        this.j = jqdVar.nextBoolean();
+        this.k = ((((int) jqdVar.nextLong()) % 100) / 100.0f) * 20.0f;
     }
 
     public final float b() {

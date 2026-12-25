@@ -1,69 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ige extends yb5 {
-    public final f5b F;
-    public final f5b G;
-    public final f5b H;
+public final class ige implements k68 {
+    public static final ige a = new ige();
 
-    public ige(am4 am4Var, ec5 ec5Var, fc5 fc5Var, Context context, Looper looper) {
-        super(23, am4Var, ec5Var, fc5Var, context, looper);
-        this.F = new f5b(0);
-        this.G = new f5b(0);
-        this.H = new f5b(0);
+    static {
+        bxb.w(bxb.o(syd.class, bxb.q(bxb.o(syd.class, bxb.q(bxb.o(syd.class, new rxd(1)), 2)), 3)));
     }
 
-    @Override // dj0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        return queryLocalInterface instanceof mvf ? (mvf) queryLocalInterface : new mvf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
-
-    @Override // dj0
-    public final pg4[] f() {
-        return rde.a;
-    }
-
-    @Override // dj0
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override // dj0
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override // dj0
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override // dj0
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
-        }
-    }
-
-    @Override // dj0
-    public final boolean x() {
-        return true;
+        throw null;
     }
 }

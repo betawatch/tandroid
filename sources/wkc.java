@@ -2,116 +2,47 @@
 
 import android.content.Context;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_account_updateNotifySettings;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class wkc extends e {
-    public ukc a;
-    public uo9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final class wkc extends xrc {
+    public static final /* synthetic */ int b = 0;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new ag0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new v49(this, (byte) 23));
-        this.simpleActionBar.setTitle(xo6.M0(2131747474, null));
-        uo9 uo9Var = new uo9(context, null);
-        this.b = uo9Var;
-        uo9Var.z1();
-        this.b.setSectionsDrawBackground(true);
-        th3 th3Var = new th3();
-        th3Var.C = false;
-        th3Var.m = false;
-        this.b.setItemAnimator(th3Var);
-        this.b.setLayoutManager(new di6());
-        uo9 uo9Var2 = this.b;
-        ukc ukcVar = new ukc(this);
-        this.a = ukcVar;
-        uo9Var2.setAdapter(ukcVar);
-        this.b.setOnItemClickListener(new tkc(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
+    static {
+        xrc.h(new wkc());
     }
 
-    public final void g0(int i) {
-        w58 w58Var = getNotificationsController().k0;
-        w58Var.getClass();
-        String p = h58.p(this.c, i, true);
-        w58Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
-        TLMethod_account_updateNotifySettings tLMethod_account_updateNotifySettings = new TLMethod_account_updateNotifySettings();
-        tLMethod_account_updateNotifySettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().m1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        tLMethod_account_updateNotifySettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(tLMethod_account_updateNotifySettings, new lj2((byte) 0));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final uo9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    public final void h0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (this.isPaused || this.a == null) {
-            arrayList = null;
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        xkc xkcVar = (xkc) view;
+        boolean z2 = false;
+        if (yrcVar.s) {
+            xkcVar.e();
         } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
-        }
-        arrayList2.clear();
-        arrayList2.add(new vkc(1, null));
-        ArrayList m = getMessagesController().m4.m(-this.c);
-        int i = 0;
-        if (m != null) {
-            int i2 = 0;
-            while (i < m.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) m.get(i)).id))) {
-                    arrayList2.add(new vkc(2, (TLRPC.TL_forumTopic) m.get(i)));
-                    i2 = 1;
+            Object obj = yrcVar.H;
+            if (obj == null) {
+                if (yrcVar.C == -2) {
+                    xkcVar.b(yrcVar.r, yrcVar.e);
+                } else {
+                    xkcVar.c((yrcVar.z & 1) != 0, yrcVar.r, yrcVar.e);
                 }
-                i++;
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (yrcVar.J) {
+                    xkcVar.a(yrcVar.y, (TLRPC.TL_forumTopic) obj, yrcVar.e);
+                } else {
+                    xkcVar.f((TLRPC.TL_forumTopic) obj, yrcVar.e);
+                }
             }
-            i = i2;
         }
-        if (i != 0) {
-            arrayList2.add(new vkc(3, null));
-            arrayList2.add(new vkc(4, null));
+        if (ptcVar != null && ptcVar.n3 && xkcVar.I) {
+            z2 = true;
         }
-        arrayList2.add(new vkc(3, null));
-        ukc ukcVar = this.a;
-        if (ukcVar != null) {
-            ukcVar.E(arrayList, arrayList2);
-        }
+        xkcVar.setReorder(z2);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        h0();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new xkc(i, z6cVar, context);
     }
 }

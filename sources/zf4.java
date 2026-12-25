@@ -1,103 +1,75 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.util.HashSet;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class zf4 extends f73 {
-    public final bm2 b;
-    public final d4e c;
-    public final Object d;
-    public boolean e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class zf4 extends r04 {
+    public final gn i2;
+    public int j2;
+    public final jp k2;
+    public final /* synthetic */ int l2;
+    public final /* synthetic */ z6c m2;
 
-    public zf4(d4e d4eVar) {
-        super((byte) 2);
-        this.b = new bm2((byte) 3);
-        this.d = new Object();
-        this.e = true;
-        this.c = d4eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zf4(Activity activity, z6c z6cVar, int i, z6c z6cVar2) {
+        super(activity, z6cVar);
+        this.l2 = i;
+        this.m2 = z6cVar2;
+        this.i2 = new gn(this);
+        jp jpVar = new jp(false, true, true);
+        this.k2 = jpVar;
+        jpVar.n(0.2f, 160L, k93.h);
+        jpVar.w(cn.M(15.33f));
+        jpVar.setCallback(this);
+        jpVar.b = 5;
     }
 
-    @Override // f73
-    public final void d() {
-        super.d();
-        synchronized (this.d) {
-            if (this.e) {
-                this.c.l();
-                this.e = false;
-            }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.i2.a(d7c.u0(this.j2 < 0 ? d7c.j7 : d7c.J5, this.m2), false);
+        jp jpVar = this.k2;
+        jpVar.u(a);
+        jpVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        jpVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
+            return;
+        }
+        menu.removeItem(android.R.id.shareText);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(uo6.M0(2131753626, null));
+        spannableStringBuilder.setSpan(new vrc(cn.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(uo6.M0(2131748729, null));
+        spannableStringBuilder2.setSpan(new vrc(cn.r1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, uo6.M0(2131751667, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, uo6.M0(2131745901, null));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, v04, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        jp jpVar = this.k2;
+        if (jpVar != null) {
+            this.j2 = this.l2 - charSequence.length();
+            jpVar.a();
+            jpVar.t(this.j2 > 4 ? "" : String.valueOf(this.j2), true, true);
         }
     }
 
-    public final void finalize() {
-        try {
-            synchronized (this.d) {
-                if (this.e) {
-                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
-                    d();
-                }
-            }
-        } finally {
-            super.finalize();
-        }
-    }
-
-    public final SparseArray h(b73 b73Var) {
-        ByteBuffer r;
-        xf4[] n;
-        Bitmap bitmap = (Bitmap) b73Var.d;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i = width * height;
-            r = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
-            int i2 = i;
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = i3 % width;
-                int i5 = i3 / width;
-                int pixel = bitmap.getPixel(i4, i5);
-                float red = Color.red(pixel);
-                float green = Color.green(pixel);
-                float blue = Color.blue(pixel);
-                r.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
-                if (i5 % 2 == 0 && i4 % 2 == 0) {
-                    float i6 = ax2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
-                    float i7 = ax2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
-                    int i8 = i2 + 1;
-                    r.put(i2, (byte) i6);
-                    i2 += 2;
-                    r.put(i8, (byte) i7);
-                }
-            }
-        } else {
-            r = b73Var.r();
-        }
-        synchronized (this.d) {
-            if (!this.e) {
-                throw new IllegalStateException("Cannot use detector after release()");
-            }
-            d4e d4eVar = this.c;
-            zkf.h(r);
-            n = d4eVar.n(r, h5g.b(b73Var));
-        }
-        HashSet hashSet = new HashSet();
-        SparseArray sparseArray = new SparseArray(n.length);
-        int i9 = 0;
-        for (xf4 xf4Var : n) {
-            int i10 = xf4Var.a;
-            i9 = Math.max(i9, i10);
-            if (hashSet.contains(Integer.valueOf(i10))) {
-                i10 = i9 + 1;
-                i9 = i10;
-            }
-            hashSet.add(Integer.valueOf(i10));
-            sparseArray.append(this.b.h0(i10), xf4Var);
-        }
-        return sparseArray;
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.k2 || super.verifyDrawable(drawable);
     }
 }

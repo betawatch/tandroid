@@ -1,58 +1,9 @@
 // default package
 
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class iy3 {
-    public final int a;
-    public final fd7 b;
-    public final CopyOnWriteArrayList c;
+public interface iy3 {
+    public static final fv3 t = new fv3(1);
 
-    public iy3(CopyOnWriteArrayList copyOnWriteArrayList, int i, fd7 fd7Var) {
-        this.c = copyOnWriteArrayList;
-        this.a = i;
-        this.b = fd7Var;
-    }
-
-    public final void a(o7g o7gVar) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            hy3 hy3Var = (hy3) it.next();
-            ayc.c0(hy3Var.a, new x33(this, hy3Var.b, o7gVar, (byte) 14));
-        }
-    }
-
-    public final void b() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            hy3 hy3Var = (hy3) it.next();
-            ayc.c0(hy3Var.a, new gy3(this, hy3Var.b, (byte) 1));
-        }
-    }
-
-    public final void c(int i) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            hy3 hy3Var = (hy3) it.next();
-            ayc.c0(hy3Var.a, new jk4((Object) this, (Object) hy3Var.b, i, (byte) 2));
-        }
-    }
-
-    public final void d(Exception exc) {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            hy3 hy3Var = (hy3) it.next();
-            ayc.c0(hy3Var.a, new x33(this, hy3Var.b, exc, (byte) 13));
-        }
-    }
-
-    public final void e() {
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            hy3 hy3Var = (hy3) it.next();
-            ayc.c0(hy3Var.a, new gy3(this, hy3Var.b, (byte) 0));
-        }
-    }
+    void release();
 }

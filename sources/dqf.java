@@ -1,104 +1,40 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.ArrayList;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public abstract class dqf {
-    public static int[] a;
-
-    public static int a(ArrayList arrayList, jy6 jy6Var) {
-        int size = arrayList.size();
-        ArrayList arrayList2 = jy6Var.a;
-        int size2 = arrayList2.size();
-        int i = 0;
-        while (i < size2) {
-            Object obj = arrayList2.get(i);
-            i++;
-            thc thcVar = (thc) obj;
-            thc thcVar2 = new thc();
-            thcVar2.a = thcVar.a;
-            thcVar2.b = thcVar.b;
-            thcVar2.c = thcVar.c;
-            thcVar2.d = new int[thcVar.d.length];
-            int i2 = 0;
-            while (true) {
-                int[] iArr = thcVar.d;
-                if (i2 < iArr.length) {
-                    thcVar2.d[i2] = iArr[i2] + size;
-                    i2++;
-                }
-            }
-            arrayList.add(thcVar2);
+    public static n3d a(View view, p3d p3dVar) {
+        n3d n3dVar = p3dVar.b;
+        if (n3dVar != null) {
+            return n3dVar;
         }
-        return jy6Var.b + size;
-    }
-
-    public static jy6 b(byte[] bArr) {
-        if (c(0, 4, bArr) != -1242653582) {
-            wo6.j("Unsupported BOC");
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            to6.k("Cannot add OnPostDrawListener to root view");
             return null;
         }
-        int i = bArr[4];
-        boolean z = (i & 128) != 0;
-        int i2 = i & 7;
-        int i3 = bArr[5] & j38.d4;
-        int c = c(6, i2, bArr);
-        int i4 = 6 + i2;
-        int c2 = c(i4, i2, bArr);
-        int i5 = i4 + i2 + i2 + i3;
-        if (c2 != 1) {
-            wo6.j("Expected one root cell");
+        if (!(rootView instanceof ViewGroup)) {
             return null;
         }
-        int c3 = c(i5, i2, bArr);
-        int i6 = i5 + i2;
-        if (z) {
-            i6 += i3 * c;
-        }
-        jy6 jy6Var = new jy6();
-        jy6Var.a = new ArrayList();
-        jy6Var.b = c3;
-        for (int i7 = 0; i7 < c; i7++) {
-            thc thcVar = new thc();
-            int i8 = i6 + 1;
-            int i9 = bArr[i6];
-            thcVar.a = i9 & j38.d4;
-            int i10 = i6 + 2;
-            int i11 = bArr[i8] & j38.d4;
-            thcVar.b = i11;
-            if ((i9 & 16) != 0) {
-                wo6.j("Cells with cached hashes are not supported");
-                return null;
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        n3d n3dVar2 = (n3d) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (n3dVar2 == null) {
+            dd ddVar = new dd(viewGroup.getContext());
+            n3d n3dVar3 = new n3d(ddVar);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, n3dVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(ddVar, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(ddVar, new ViewGroup.LayoutParams(1, 1));
             }
-            int i12 = i9 & 7;
-            int i13 = (i11 + 1) / 2;
-            byte[] bArr2 = new byte[i13];
-            thcVar.c = bArr2;
-            System.arraycopy(bArr, i10, bArr2, 0, i13);
-            i6 = i10 + i13;
-            thcVar.d = new int[i12];
-            for (int i14 = 0; i14 < i12; i14++) {
-                thcVar.d[i14] = c(i6, i2, bArr);
-                i6 += i2;
-            }
-            jy6Var.a.add(thcVar);
+            n3dVar2 = n3dVar3;
         }
-        return jy6Var;
-    }
-
-    public static int c(int i, int i2, byte[] bArr) {
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 = (i3 << 8) | (bArr[i + i4] & 255);
-        }
-        return i3;
-    }
-
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, int i, int i2) {
-        for (int i3 = i2 - 1; i3 >= 0; i3--) {
-            byteArrayOutputStream.write((i >>> (i3 << 3)) & j38.d4);
-        }
+        p3dVar.b = n3dVar2;
+        return n3dVar2;
     }
 }

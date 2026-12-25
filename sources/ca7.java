@@ -1,20 +1,29 @@
 // default package
 
-import java.util.Arrays;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ca7 {
-    public final long a;
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof ca7) && this.a == ((ca7) obj).a && tjf.a(null, null);
+public class ca7 extends ba7 {
+    @Override // ba7
+    public final mb7 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        mb7 mb7Var = new mb7();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            pod.j("package shouldn't be null");
+            return null;
         }
-        return true;
+        if (TextUtils.isEmpty(packageName)) {
+            to6.k("packageName should be nonempty");
+            return null;
+        }
+        mb7Var.a = new ob7(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return mb7Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), 0, Boolean.FALSE, null});
+    @Override // ba7
+    public final void d(mb7 mb7Var) {
     }
 }

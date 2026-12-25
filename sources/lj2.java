@@ -1,69 +1,59 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lj2 implements RequestDelegate {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class lj2 implements tz6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public /* synthetic */ lj2(byte b) {
-        this.a = b;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 2:
-                cn.g3(new am1(tL_error, b));
-                break;
-            case 3:
-                cn.g3(new wm7(tLObject, b));
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.o7;
-                break;
-            case 5:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 6:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 7:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 8:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 9:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 10:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 11:
-                cn.g3(new wd((byte) 10));
-                break;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                break;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                break;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((yzb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
         }
     }
 
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // tz6
+    public final void b(ov8 ov8Var) {
+        if (this.c) {
+            a(p());
+        }
+        this.e = ov8Var;
+    }
+
+    public final void c() {
+        if (this.c) {
+            return;
+        }
+        ((yzb) this.d).getClass();
+        this.b = SystemClock.elapsedRealtime();
+        this.c = true;
+    }
+
+    @Override // tz6
+    public final ov8 j() {
+        return (ov8) this.e;
+    }
+
+    @Override // tz6
+    public final long p() {
+        long j = this.a;
+        if (!this.c) {
+            return j;
+        }
+        ((yzb) this.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+        return (((ov8) this.e).a == 1.0f ? swc.X(elapsedRealtime) : elapsedRealtime * r6.c) + j;
+    }
+
+    @Override // tz6
+    public final boolean s() {
+        return false;
     }
 }

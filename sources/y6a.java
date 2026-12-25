@@ -1,27 +1,25 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class y6a {
-    public static final y6a a;
-    public static final y6a b;
-    public static final /* synthetic */ y6a[] c;
+import org.telegram.messenger.voip.NativeInstance;
 
-    static {
-        y6a y6aVar = new y6a("FRONT", 0);
-        a = y6aVar;
-        y6a y6aVar2 = new y6a("BACK", 1);
-        b = y6aVar2;
-        c = new y6a[]{y6aVar, y6aVar2};
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class y6a implements c31, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ e7a a;
+    public final /* synthetic */ NativeInstance b;
+
+    public /* synthetic */ y6a(e7a e7aVar, NativeInstance nativeInstance) {
+        this.a = e7aVar;
+        this.b = nativeInstance;
     }
 
-    public static y6a valueOf(String str) {
-        return (y6a) Enum.valueOf(y6a.class, str);
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        cn.g3(new dd1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
     }
 
-    public static y6a[] values() {
-        return (y6a[]) c.clone();
+    @Override // c31
+    public final void onRejoinRequested() {
+        cn.g3(new qy9(this.a, this.b, (byte) 13));
     }
 }

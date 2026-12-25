@@ -1,293 +1,198 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.SparseArray;
-import java.util.HashMap;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fs7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ et7 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
     public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ fs7(et7 et7Var, boolean z, byte b) {
-        this.a = b;
-        this.b = et7Var;
+    public /* synthetic */ fs7(qs7 qs7Var, int i, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i2, CountDownLatch countDownLatch) {
+        this.e = qs7Var;
+        this.b = i;
+        this.f = arrayList;
+        this.h = arrayList2;
+        this.n = arrayList3;
         this.c = z;
+        this.d = i2;
+        this.r = countDownLatch;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:120:0x01b2 A[Catch: Exception -> 0x023f, all -> 0x0261, TryCatch #2 {Exception -> 0x023f, blocks: (B:82:0x0196, B:84:0x019a, B:86:0x01bb, B:88:0x01c1, B:90:0x01cd, B:92:0x01ef, B:93:0x01f1, B:95:0x01f5, B:96:0x01f7, B:97:0x01fa, B:100:0x0200, B:103:0x020b, B:105:0x0211, B:107:0x0217, B:108:0x021b, B:111:0x023b, B:120:0x01b2), top: B:81:0x0196, outer: #1 }] */
-    /* JADX WARN: Removed duplicated region for block: B:134:0x018d  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x017c  */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x013f A[Catch: all -> 0x0184, TRY_LEAVE, TryCatch #4 {all -> 0x0184, blocks: (B:65:0x012f, B:67:0x013f), top: B:64:0x012f }] */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x019a A[Catch: Exception -> 0x023f, all -> 0x0261, TryCatch #2 {Exception -> 0x023f, blocks: (B:82:0x0196, B:84:0x019a, B:86:0x01bb, B:88:0x01c1, B:90:0x01cd, B:92:0x01ef, B:93:0x01f1, B:95:0x01f5, B:96:0x01f7, B:97:0x01fa, B:100:0x0200, B:103:0x020b, B:105:0x0211, B:107:0x0217, B:108:0x021b, B:111:0x023b, B:120:0x01b2), top: B:81:0x0196, outer: #1 }] */
-    /* JADX WARN: Removed duplicated region for block: B:88:0x01c1 A[Catch: Exception -> 0x023f, all -> 0x0261, TryCatch #2 {Exception -> 0x023f, blocks: (B:82:0x0196, B:84:0x019a, B:86:0x01bb, B:88:0x01c1, B:90:0x01cd, B:92:0x01ef, B:93:0x01f1, B:95:0x01f5, B:96:0x01f7, B:97:0x01fa, B:100:0x0200, B:103:0x020b, B:105:0x0211, B:107:0x0217, B:108:0x021b, B:111:0x023b, B:120:0x01b2), top: B:81:0x0196, outer: #1 }] */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        SQLiteCursor sQLiteCursor;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        HashMap hashMap;
-        SQLiteCursor queryFinalized;
-        SQLiteCursor queryFinalized2;
-        boolean next;
-        switch (this.a) {
+        float[] fArr;
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        int i = this.d;
+        boolean z = this.c;
+        Object obj5 = this.e;
+        switch (b) {
             case 0:
-                et7 et7Var = this.b;
-                boolean z = this.c;
-                int i5 = 6;
+                qs7 qs7Var = (qs7) obj5;
+                int i2 = this.b;
+                ArrayList arrayList = (ArrayList) obj4;
+                ArrayList arrayList2 = (ArrayList) obj3;
+                ArrayList arrayList3 = (ArrayList) obj2;
+                CountDownLatch countDownLatch = (CountDownLatch) obj;
+                SQLiteCursor sQLiteCursor = null;
                 try {
-                    queryFinalized2 = et7Var.b.queryFinalized("SELECT name FROM sqlite_master WHERE type='table' AND name='user_contacts_v6'", new Object[0]);
                     try {
-                        next = queryFinalized2.next();
-                        queryFinalized2.dispose();
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor = queryFinalized2;
-                        try {
-                            et7Var.p(th, true);
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
-                            }
+                        ArrayList arrayList4 = new ArrayList();
+                        ArrayList arrayList5 = new ArrayList();
+                        SQLiteDatabase sQLiteDatabase = qs7Var.b;
+                        Locale locale = Locale.US;
+                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i2 + " ORDER BY ord ASC", new Object[0]);
+                        while (queryFinalized.next()) {
                             try {
-                                sQLiteCursor = et7Var.b.queryFinalized("SELECT COUNT(key) FROM user_contacts_v7 WHERE 1", new Object[0]);
-                                if (sQLiteCursor.next()) {
-                                }
-                                sQLiteCursor.dispose();
-                            } catch (Throwable th2) {
-                                th = th2;
-                                i = 0;
-                                i2 = 0;
-                            }
-                            hashMap = new HashMap(i3);
-                            try {
-                                try {
-                                    SQLiteDatabase sQLiteDatabase = et7Var.b;
-                                    if (i4 == 0) {
+                                long longValue = queryFinalized.longValue(0);
+                                if (longValue != -1) {
+                                    arrayList.add(Long.valueOf(longValue));
+                                    if (arrayList2 != null && arrayList3 != null) {
+                                        if (im3.D(longValue)) {
+                                            arrayList4.add(Long.valueOf(longValue));
+                                        } else {
+                                            arrayList5.add(Long.valueOf(-longValue));
+                                        }
                                     }
-                                    sQLiteCursor = queryFinalized;
-                                    while (sQLiteCursor.next()) {
-                                    }
-                                    sQLiteCursor.dispose();
-                                } catch (Exception e) {
-                                    hashMap.clear();
-                                    et7Var.p(e, true);
                                 }
-                                et7Var.getContactsController().F(hashMap, true, true, false, false, !z, false);
-                                return;
-                            } catch (Throwable th3) {
+                            } catch (Exception e) {
+                                e = e;
+                                sQLiteCursor = queryFinalized;
+                                qs7Var.p(e, true);
                                 if (sQLiteCursor != null) {
                                     sQLiteCursor.dispose();
                                 }
-                                throw th3;
-                            }
-                        } finally {
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
+                                countDownLatch.countDown();
+                                return;
+                            } catch (Throwable th) {
+                                th = th;
+                                sQLiteCursor = queryFinalized;
+                                if (sQLiteCursor != null) {
+                                    sQLiteCursor.dispose();
+                                }
+                                countDownLatch.countDown();
+                                throw th;
                             }
                         }
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    sQLiteCursor = null;
-                }
-                if (next) {
-                    SQLiteCursor queryFinalized3 = et7Var.b.queryFinalized("SELECT COUNT(uid) FROM user_contacts_v6 WHERE 1", new Object[0]);
-                    int min = queryFinalized3.next() ? Math.min(5000, queryFinalized3.intValue(0)) : 16;
-                    queryFinalized3.dispose();
-                    SparseArray sparseArray = new SparseArray(min);
-                    queryFinalized2 = et7Var.b.queryFinalized("SELECT us.uid, us.fname, us.sname, up.phone, up.sphone, up.deleted, us.imported FROM user_contacts_v6 as us LEFT JOIN user_phones_v6 as up ON us.uid = up.uid WHERE 1", new Object[0]);
-                    while (queryFinalized2.next()) {
-                        int intValue = queryFinalized2.intValue(0);
-                        g03 g03Var = (g03) sparseArray.get(intValue);
-                        if (g03Var == null) {
-                            g03Var = new g03();
-                            g03Var.i = queryFinalized2.stringValue(1);
-                            g03Var.j = queryFinalized2.stringValue(2);
-                            g03Var.l = queryFinalized2.intValue(i5);
-                            if (g03Var.i == null) {
-                                g03Var.i = "";
-                            }
-                            if (g03Var.j == null) {
-                                g03Var.j = "";
-                            }
-                            g03Var.a = intValue;
-                            sparseArray.put(intValue, g03Var);
-                        }
-                        String stringValue = queryFinalized2.stringValue(3);
-                        if (stringValue != null) {
-                            g03Var.e.add(stringValue);
-                            String stringValue2 = queryFinalized2.stringValue(4);
-                            if (stringValue2 == null) {
-                                continue;
+                        queryFinalized.dispose();
+                        if (!z && arrayList.isEmpty()) {
+                            if (i == 0) {
+                                SQLiteCursor queryFinalized2 = qs7Var.b.queryFinalized("SELECT did FROM dialogs WHERE folder_id = 0 ORDER BY pinned DESC, date DESC LIMIT 0,10", new Object[0]);
+                                while (queryFinalized2.next()) {
+                                    long longValue2 = queryFinalized2.longValue(0);
+                                    if (!im3.C(longValue2)) {
+                                        arrayList.add(Long.valueOf(longValue2));
+                                        if (arrayList2 != null && arrayList3 != null) {
+                                            if (im3.D(longValue2)) {
+                                                arrayList4.add(Long.valueOf(longValue2));
+                                            } else {
+                                                arrayList5.add(Long.valueOf(-longValue2));
+                                            }
+                                        }
+                                    }
+                                }
+                                queryFinalized2.dispose();
                             } else {
-                                if (stringValue2.length() == 8 && stringValue.length() != 8) {
-                                    stringValue2 = ao8.i(stringValue, false);
+                                SQLiteCursor queryFinalized3 = qs7Var.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
+                                while (queryFinalized3.next()) {
+                                    long longValue3 = queryFinalized3.longValue(0);
+                                    arrayList.add(Long.valueOf(longValue3));
+                                    if (arrayList2 != null && arrayList3 != null) {
+                                        if (im3.D(longValue3)) {
+                                            arrayList4.add(Long.valueOf(longValue3));
+                                        } else {
+                                            arrayList5.add(Long.valueOf(-longValue3));
+                                        }
+                                    }
                                 }
-                                g03Var.g.add(stringValue2);
-                                g03Var.h.add(Integer.valueOf(queryFinalized2.intValue(5)));
-                                g03Var.f.add("");
-                                if (sparseArray.size() == 5000) {
-                                    queryFinalized2.dispose();
-                                    j03 contactsController = et7Var.getContactsController();
-                                    contactsController.getClass();
-                                    Utilities.e.b(new a03(contactsController, sparseArray, (byte) 1));
-                                    return;
-                                }
-                                i5 = 6;
+                                queryFinalized3.dispose();
                             }
                         }
+                        if (arrayList2 != null && arrayList3 != null) {
+                            if (!arrayList5.isEmpty()) {
+                                qs7Var.R(TextUtils.join(",", arrayList5), arrayList3);
+                            }
+                            if (!arrayList4.isEmpty()) {
+                                qs7Var.m0(arrayList4, arrayList2, false);
+                            }
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
                     }
-                    queryFinalized2.dispose();
-                    j03 contactsController2 = et7Var.getContactsController();
-                    contactsController2.getClass();
-                    Utilities.e.b(new a03(contactsController2, sparseArray, (byte) 1));
+                    countDownLatch.countDown();
+                    return;
+                } catch (Throwable th2) {
+                    th = th2;
+                }
+                break;
+            default:
+                rqb rqbVar = (rqb) obj5;
+                z63 z63Var = (z63) obj4;
+                boolean[] zArr = (boolean[]) obj3;
+                kqb kqbVar = (kqb) obj2;
+                String[] strArr = (String[]) obj;
+                if (rqbVar.i) {
                     return;
                 }
-                sQLiteCursor = null;
-                sQLiteCursor = et7Var.b.queryFinalized("SELECT COUNT(key) FROM user_contacts_v7 WHERE 1", new Object[0]);
-                if (sQLiteCursor.next()) {
-                    i4 = 0;
-                    i = 0;
-                    i3 = 16;
-                } else {
-                    i = sQLiteCursor.intValue(0);
-                    try {
-                        int min2 = Math.min(5000, i);
-                        int i6 = i > 5000 ? i - 5000 : 0;
-                        try {
-                            if (g41.a) {
-                                tk4.b(et7Var.currentAccount + " current cached contacts count = " + i);
-                            }
-                            i4 = i6;
-                            i3 = min2;
-                        } catch (Throwable th5) {
-                            th = th5;
-                            i2 = i6;
-                            i3 = min2;
-                            try {
-                                et7Var.p(th, true);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                i4 = i2;
-                                hashMap = new HashMap(i3);
-                                SQLiteDatabase sQLiteDatabase2 = et7Var.b;
-                                if (i4 == 0) {
-                                }
-                                sQLiteCursor = queryFinalized;
-                                while (sQLiteCursor.next()) {
-                                }
-                                sQLiteCursor.dispose();
-                                et7Var.getContactsController().F(hashMap, true, true, false, false, !z, false);
-                                return;
-                            } finally {
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                            }
-                        }
-                    } catch (Throwable th6) {
-                        th = th6;
-                        i2 = 0;
-                        i3 = 16;
-                        et7Var.p(th, true);
-                        if (sQLiteCursor != null) {
-                        }
-                        i4 = i2;
-                        hashMap = new HashMap(i3);
-                        SQLiteDatabase sQLiteDatabase22 = et7Var.b;
-                        if (i4 == 0) {
-                        }
-                        sQLiteCursor = queryFinalized;
-                        while (sQLiteCursor.next()) {
-                        }
-                        sQLiteCursor.dispose();
-                        et7Var.getContactsController().F(hashMap, true, true, false, false, !z, false);
+                int i3 = rqbVar.m;
+                int i4 = this.b;
+                if (i3 == i4 && rqbVar.n) {
+                    rqbVar.m = -1;
+                }
+                if (z) {
+                    rqbVar.f(rqb.b(rqbVar.y.get()), i);
+                    return;
+                }
+                if (z63Var != null && !zArr[0] && i == 0) {
+                    new Thread(new th9((Object) rqbVar, kqbVar.c, (Object) new lr(i4, kqbVar, z63Var), (Object) new qwa((Object) rqbVar, i4, (Object) kqbVar, (Object) z63Var, (byte) 9), (byte) 14), "StoryCaptions").start();
+                    return;
+                }
+                if (z63Var != null || strArr[0] != null) {
+                    rqbVar.k(i4, kqbVar, z63Var, strArr[0]);
+                    return;
+                }
+                if (i >= 2 || kqbVar == null || (fArr = kqbVar.a) == null) {
+                    return;
+                }
+                long length = fArr.length / 16;
+                long j = kqbVar.c;
+                if (length >= (j - kqbVar.b) - 2000) {
+                    if (i == 0) {
+                        new Thread(new th9((Object) rqbVar, j, (Object) null, (Object) new bqb(rqbVar, i4, i, (byte) 0), (byte) 14), "StoryCaptions").start();
+                        return;
+                    } else {
+                        rqbVar.f(i4 + 1, i + 1);
                         return;
                     }
                 }
-                sQLiteCursor.dispose();
-                hashMap = new HashMap(i3);
-                SQLiteDatabase sQLiteDatabase222 = et7Var.b;
-                if (i4 == 0) {
-                    queryFinalized = sQLiteDatabase222.queryFinalized("SELECT us.key, us.uid, us.fname, us.sname, up.phone, up.sphone, up.deleted, us.imported FROM user_contacts_v7 as us LEFT JOIN user_phones_v7 as up ON us.key = up.key WHERE 1 LIMIT 0," + i, new Object[0]);
-                } else {
-                    queryFinalized = sQLiteDatabase222.queryFinalized("SELECT us.key, us.uid, us.fname, us.sname, up.phone, up.sphone, up.deleted, us.imported FROM user_contacts_v7 as us LEFT JOIN user_phones_v7 as up ON us.key = up.key WHERE 1", new Object[0]);
-                }
-                sQLiteCursor = queryFinalized;
-                while (sQLiteCursor.next()) {
-                    String stringValue3 = sQLiteCursor.stringValue(0);
-                    g03 g03Var2 = (g03) hashMap.get(stringValue3);
-                    if (g03Var2 == null) {
-                        g03Var2 = new g03();
-                        g03Var2.a = sQLiteCursor.intValue(1);
-                        g03Var2.i = sQLiteCursor.stringValue(2);
-                        g03Var2.j = sQLiteCursor.stringValue(3);
-                        g03Var2.l = sQLiteCursor.intValue(7);
-                        if (g03Var2.i == null) {
-                            g03Var2.i = "";
-                        }
-                        if (g03Var2.j == null) {
-                            g03Var2.j = "";
-                        }
-                        hashMap.put(stringValue3, g03Var2);
-                    }
-                    String stringValue4 = sQLiteCursor.stringValue(4);
-                    if (stringValue4 != null) {
-                        g03Var2.e.add(stringValue4);
-                        String stringValue5 = sQLiteCursor.stringValue(5);
-                        if (stringValue5 == null) {
-                            continue;
-                        } else {
-                            if (stringValue5.length() == 8 && stringValue4.length() != 8) {
-                                stringValue5 = ao8.i(stringValue4, false);
-                            }
-                            g03Var2.g.add(stringValue5);
-                            g03Var2.h.add(Integer.valueOf(sQLiteCursor.intValue(6)));
-                            g03Var2.f.add("");
-                            if (hashMap.size() == 5000) {
-                                sQLiteCursor.dispose();
-                                et7Var.getContactsController().F(hashMap, true, true, false, false, !z, false);
-                                return;
-                            }
-                        }
-                    }
-                }
-                sQLiteCursor.dispose();
-                et7Var.getContactsController().F(hashMap, true, true, false, false, !z, false);
                 return;
-            case 1:
-                et7 et7Var2 = this.b;
-                boolean z2 = this.c;
-                et7Var2.q(true);
-                et7Var2.Z0(1);
-                if (z2) {
-                    Utilities.d.b(new cr7(et7Var2, (byte) 11));
-                    return;
-                }
-                return;
-            default:
-                et7 et7Var3 = this.b;
-                boolean z3 = this.c;
-                et7Var3.d0 = false;
-                if (!z3) {
-                    et7Var3.I1(60000L);
-                    return;
-                } else {
-                    et7Var3.e0 = SystemClock.elapsedRealtime();
-                    et7Var3.I1(0L);
-                    return;
-                }
         }
+    }
+
+    public /* synthetic */ fs7(rqb rqbVar, int i, boolean z, int i2, z63 z63Var, boolean[] zArr, kqb kqbVar, String[] strArr) {
+        this.e = rqbVar;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.f = z63Var;
+        this.h = zArr;
+        this.n = kqbVar;
+        this.r = strArr;
     }
 }

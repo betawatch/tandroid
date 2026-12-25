@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class el6 {
-    public final Object a;
-    public final String b;
+    public final uq5 a;
+    public volatile cl6 b;
 
-    public el6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+    public el6(Looper looper, Object obj, String str) {
+        this.a = new uq5(looper);
+        rjf.i(obj, "Listener must not be null");
+        rjf.f(str);
+        this.b = new cl6(obj, str);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof el6)) {
-            return false;
-        }
-        el6 el6Var = (el6) obj;
-        return this.a == el6Var.a && this.b.equals(el6Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    public final void a(dl6 dl6Var) {
+        this.a.execute(new dde((Object) this, (Object) dl6Var, (byte) 13));
     }
 }

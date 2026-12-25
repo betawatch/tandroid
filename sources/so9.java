@@ -1,32 +1,35 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final class so9 {
-    public static final so9 a;
-    public static final so9 b;
-    public static final /* synthetic */ so9[] c;
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    so9 EF0;
-
-    static {
-        so9 so9Var = new so9("FULL_BACKGROUND", 0);
-        so9 so9Var2 = new so9("SECTION_COLOR_BACKGROUND", 1);
-        so9 so9Var3 = new so9("OPTIMIZED_BACKGROUND", 2);
-        a = so9Var3;
-        so9 so9Var4 = new so9("DRAW_VERTICES", 3);
-        b = so9Var4;
-        c = new so9[]{so9Var, so9Var2, so9Var3, so9Var4};
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
+        }
+        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
     }
 
-    public static so9 valueOf(String str) {
-        return (so9) Enum.valueOf(so9.class, str);
+    public final int b() {
+        return this.g ? this.b - this.c : this.e;
     }
 
-    public static so9[] values() {
-        return (so9[]) c.clone();
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

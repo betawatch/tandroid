@@ -1,17 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class ge4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final k3b d;
+    public final qc7 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-    public ge4(int i, int i2, int i3, k3b k3bVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = k3bVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ge4(qc7 qc7Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = qc7Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

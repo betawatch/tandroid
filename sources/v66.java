@@ -1,72 +1,28 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v66 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g76 b;
-    public final /* synthetic */ Runnable c;
+public final class v66 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final /* synthetic */ d76 a0;
 
-    public /* synthetic */ v66(g76 g76Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = g76Var;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v66(d76 d76Var, Context context, z6c z6cVar, int i) {
+        super(R.drawable.popup_fixed_alert4, i, z6cVar, context);
+        this.a0 = d76Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        g76 g76Var = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
-                if (g76Var.Q) {
-                    g76Var.v();
-                    break;
-                }
-                break;
-            case 1:
-                g76Var.v();
-                runnable.run();
-                break;
-            case 2:
-                if (runnable != null) {
-                    int i = -g76Var.R;
-                    g76Var.R = i;
-                    cn.E3(i, view, null);
-                    tz0.H.a();
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                runnable.run();
-                if (g76Var.Q) {
-                    g76Var.v();
-                    break;
-                }
-                break;
-            case 4:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g76Var.Q) {
-                    g76Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (runnable != null) {
-                    runnable.run();
-                }
-                if (g76Var.Q) {
-                    g76Var.v();
-                    break;
-                }
-                break;
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        d76 d76Var = this.a0;
+        if (this == d76Var.H && (i3 = d76Var.p0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
+        super.onMeasure(i, i2);
     }
 }

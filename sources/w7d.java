@@ -1,95 +1,31 @@
 // default package
 
-import android.app.Activity;
+import android.media.AudioManager;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.voip.VoipAudioManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w7d implements b96, we {
-    public final /* synthetic */ TLRPC.User a;
-    public final /* synthetic */ TLRPC.Chat b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ Activity h;
-    public final /* synthetic */ e n;
-    public final /* synthetic */ k5 r;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class w7d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AudioManager b;
 
-    public /* synthetic */ w7d(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
-        this.a = user;
-        this.b = chat;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.h = activity;
-        this.n = eVar;
-        this.r = k5Var;
+    public /* synthetic */ w7d(AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = audioManager;
     }
 
-    @Override // b96
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.d;
-        Activity activity = this.h;
-        k5 k5Var = this.r;
-        TLRPC.Chat chat = this.b;
-        String str = this.c;
-        if (z4 && z2) {
-            yl5.O0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.lambda$onDestroy$95(audioManager);
+                break;
+            default:
+                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
+                break;
         }
-        TLRPC.User user = this.a;
-        boolean z5 = this.e;
-        boolean z6 = this.f;
-        e eVar = this.n;
-        if (z || str == null) {
-            d8d.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
-            return;
-        }
-        c8d c8dVar = new c8d(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
-        if (eVar != null) {
-            eVar.showDialog(c8dVar);
-        }
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        final TLRPC.User user = this.a;
-        final TLRPC.Chat chat = this.b;
-        final String str = this.c;
-        final boolean z = this.d;
-        final boolean z2 = this.e;
-        final boolean z3 = this.f;
-        final Activity activity = this.h;
-        final e eVar = this.n;
-        final k5 k5Var = this.r;
-        if (sharedInstance != null) {
-            VoIPService.getSharedInstance().hangUp(new Runnable() { // from class: y7d
-                @Override // java.lang.Runnable
-                public final void run() {
-                    d8d.a = 0L;
-                    d8d.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
-                }
-            });
-        } else {
-            d8d.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
-        }
-    }
-
-    public /* synthetic */ w7d(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
-        this.d = z;
-        this.h = activity;
-        this.r = k5Var;
-        this.b = chat;
-        this.c = str;
-        this.a = user;
-        this.e = z2;
-        this.f = z3;
-        this.n = eVar;
     }
 }

@@ -1,12 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class ja8 extends umd {
-    public final av5 b;
+import android.content.pm.PackageManager;
 
-    public ja8(int i, String str, av5 av5Var) {
-        super(i, str);
-        this.b = av5Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class ja8 {
+    public static boolean a(PackageManager packageManager) {
+        return packageManager.hasSystemFeature("android.hardware.fingerprint");
     }
 }

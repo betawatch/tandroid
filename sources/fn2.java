@@ -1,13 +1,13 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.lang.ref.ReferenceQueue;
-import java.util.HashSet;
-import java.util.Set;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fn2 {
-    public final ReferenceQueue a = new ReferenceQueue();
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
+public final class fn2 extends Exception {
+    public fn2(String str, String str2) {
+        super(str2 != null ? str2.toString() : null);
+    }
+
+    public fn2(String str) {
+        this("android.credentials.ClearCredentialStateException.TYPE_UNKNOWN", str);
+    }
 }

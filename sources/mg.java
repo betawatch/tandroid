@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class mg implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,14 +20,14 @@ public final /* synthetic */ class mg implements Runnable {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
 
-    public /* synthetic */ mg(int i, long j, h8c h8cVar, kyc kycVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+    public /* synthetic */ mg(int i, long j, z6c z6cVar, cxc cxcVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
         this.a = (byte) 0;
         this.c = i;
         this.b = j;
         this.d = activity;
         this.e = arrayList;
-        this.f = h8cVar;
-        this.h = kycVar;
+        this.f = z6cVar;
+        this.h = cxcVar;
         this.n = hashMap;
     }
 
@@ -48,89 +48,89 @@ public final /* synthetic */ class mg implements Runnable {
             case 0:
                 Activity activity = (Activity) obj5;
                 ArrayList arrayList = (ArrayList) obj3;
-                h8c h8cVar = (h8c) obj2;
-                kyc kycVar = (kyc) obj;
+                z6c z6cVar = (z6c) obj2;
+                cxc cxcVar = (cxc) obj;
                 HashMap hashMap = (HashMap) obj4;
-                long j2 = ygb.v(i, false).m().amount;
+                long j2 = zfb.v(i, false).m().amount;
                 long j3 = this.b;
                 if (j2 < j3) {
                     if (activity != null) {
                         long longValue = ((Long) arrayList.get(0)).longValue();
-                        new sib(activity, h8cVar, j3, 13, km3.r(i, longValue), new uh(kycVar, hashMap, (byte) 0), longValue).show();
+                        new thb(activity, z6cVar, j3, 13, im3.r(i, longValue), new uh(cxcVar, hashMap, (byte) 0), longValue).show();
                         break;
                     }
                 } else {
-                    kycVar.a(hashMap);
+                    cxcVar.a(hashMap);
                     break;
                 }
                 break;
             case 1:
-                final fh5 fh5Var = (fh5) obj5;
-                final bh5 bh5Var = (bh5) obj3;
-                final ej2 ej2Var = (ej2) obj2;
+                final bh5 bh5Var = (bh5) obj5;
+                final xg5 xg5Var = (xg5) obj3;
+                final cj2 cj2Var = (cj2) obj2;
                 String str = (String) obj;
-                ye5 ye5Var = (ye5) obj4;
-                fh5Var.h = false;
-                if (bh5Var == null) {
-                    ej2Var.a(null, str);
+                ue5 ue5Var = (ue5) obj4;
+                bh5Var.h = false;
+                if (xg5Var == null) {
+                    cj2Var.a(null, str);
                     break;
                 } else {
-                    String str2 = bh5Var.e;
-                    if (!fh5Var.A(bh5Var) || fh5Var.i(bh5Var)) {
-                        ej2Var.a(null, "Request expired or wallet changed");
+                    String str2 = xg5Var.e;
+                    if (!bh5Var.A(xg5Var) || bh5Var.i(xg5Var)) {
+                        cj2Var.a(null, "Request expired or wallet changed");
                         break;
                     } else {
-                        fh5Var.g = bh5Var;
-                        if (!"sendTransaction".equals(str2) || bh5Var.f == null || !pq7.v1(fh5Var.a).d4.contains(fh5.k(j, i).concat(".transfer"))) {
-                            if (bh5Var.l >= 0 || "disconnect".equals(str2)) {
-                                ye5Var.close();
-                                fh5Var.e(bh5Var, false, new kyc() { // from class: ag5
-                                    @Override // kyc
+                        bh5Var.g = xg5Var;
+                        if (!"sendTransaction".equals(str2) || xg5Var.f == null || !cq7.w1(bh5Var.a).d4.contains(bh5.k(j, i).concat(".transfer"))) {
+                            if (xg5Var.l >= 0 || "disconnect".equals(str2)) {
+                                ue5Var.close();
+                                bh5Var.e(xg5Var, false, new cxc() { // from class: wf5
+                                    @Override // cxc
                                     public final void a(Object obj6) {
                                         byte b4 = b2;
-                                        ej2 ej2Var2 = ej2Var;
+                                        cj2 cj2Var2 = cj2Var;
+                                        xg5 xg5Var2 = xg5Var;
                                         bh5 bh5Var2 = bh5Var;
-                                        fh5 fh5Var2 = fh5Var;
                                         String str3 = (String) obj6;
                                         switch (b4) {
                                             case 0:
-                                                fh5Var2.getClass();
-                                                bh5Var2.m = false;
-                                                fh5Var2.u(bh5Var2);
-                                                ej2Var2.a(null, str3);
+                                                bh5Var2.getClass();
+                                                xg5Var2.m = false;
+                                                bh5Var2.u(xg5Var2);
+                                                cj2Var2.a(null, str3);
                                                 break;
                                             default:
-                                                fh5Var2.u(bh5Var2);
-                                                ej2Var2.a(null, str3);
+                                                bh5Var2.u(xg5Var2);
+                                                cj2Var2.a(null, str3);
                                                 break;
                                         }
                                     }
                                 });
                                 break;
                             } else {
-                                ej2Var.a(bh5Var, null);
+                                cj2Var.a(xg5Var, null);
                                 break;
                             }
                         } else {
-                            bh5Var.m = true;
-                            fh5Var.B(bh5Var, ye5Var, new kyc() { // from class: ag5
-                                @Override // kyc
+                            xg5Var.m = true;
+                            bh5Var.B(xg5Var, ue5Var, new cxc() { // from class: wf5
+                                @Override // cxc
                                 public final void a(Object obj6) {
                                     byte b4 = b3;
-                                    ej2 ej2Var2 = ej2Var;
+                                    cj2 cj2Var2 = cj2Var;
+                                    xg5 xg5Var2 = xg5Var;
                                     bh5 bh5Var2 = bh5Var;
-                                    fh5 fh5Var2 = fh5Var;
                                     String str3 = (String) obj6;
                                     switch (b4) {
                                         case 0:
-                                            fh5Var2.getClass();
-                                            bh5Var2.m = false;
-                                            fh5Var2.u(bh5Var2);
-                                            ej2Var2.a(null, str3);
+                                            bh5Var2.getClass();
+                                            xg5Var2.m = false;
+                                            bh5Var2.u(xg5Var2);
+                                            cj2Var2.a(null, str3);
                                             break;
                                         default:
-                                            fh5Var2.u(bh5Var2);
-                                            ej2Var2.a(null, str3);
+                                            bh5Var2.u(xg5Var2);
+                                            cj2Var2.a(null, str3);
                                             break;
                                     }
                                 }
@@ -141,35 +141,35 @@ public final /* synthetic */ class mg implements Runnable {
                 }
                 break;
             case 2:
-                j38.f(i).k(j38.W1, (String) obj5, (TLRPC.InputFile) obj3, (TLRPC.InputEncryptedFile) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
+                v28.f(i).k(v28.W1, (String) obj5, (TLRPC.InputFile) obj3, (TLRPC.InputEncryptedFile) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
                 break;
             case 3:
-                pq7 pq7Var = (pq7) obj5;
+                cq7 cq7Var = (cq7) obj5;
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 Runnable[] runnableArr = (Runnable[]) obj;
-                eq7 eq7Var = (eq7) obj4;
+                rp7 rp7Var = (rp7) obj4;
                 if (!((boolean[]) obj3)[0]) {
                     if (chat != null) {
-                        pq7Var.getMessagesController().f4(chat, true);
-                        runnableArr[0] = pq7Var.r0(j, i, eq7Var);
+                        cq7Var.getMessagesController().g4(chat, true);
+                        runnableArr[0] = cq7Var.s0(j, i, rp7Var);
                         break;
-                    } else if (eq7Var != null) {
-                        eq7Var.a();
+                    } else if (rp7Var != null) {
+                        rp7Var.a();
                         break;
                     }
                 }
                 break;
             default:
-                pq7 pq7Var2 = (pq7) obj5;
+                cq7 cq7Var2 = (cq7) obj5;
                 TLObject tLObject = (TLObject) obj2;
-                mv6 mv6Var = (mv6) obj;
+                jv6 jv6Var = (jv6) obj;
                 ArrayList arrayList2 = (ArrayList) ((HashMap) obj4).remove((String) obj3);
                 if (arrayList2 != null) {
                     TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
                     if (tLObject instanceof TL_account.webPagePreview) {
                         TL_account.webPagePreview webpagepreview = (TL_account.webPagePreview) tLObject;
-                        pq7Var2.o4(webpagepreview.users, false);
-                        pq7Var2.h4(webpagepreview.chats, false);
+                        cq7Var2.p4(webpagepreview.users, false);
+                        cq7Var2.i4(webpagepreview.chats, false);
                         TLRPC.MessageMedia messageMedia = webpagepreview.media;
                         if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
                             tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
@@ -177,29 +177,29 @@ public final /* synthetic */ class mg implements Runnable {
                     }
                     if (tL_messageMediaWebPage == null) {
                         for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            ((fi7) arrayList2.get(i2)).k.media.webpage = new TLRPC.TL_webPageEmpty();
-                            tL_messages_messages.messages.add(((fi7) arrayList2.get(i2)).k);
+                            ((qh7) arrayList2.get(i2)).k.media.webpage = new TLRPC.TL_webPageEmpty();
+                            tL_messages_messages.messages.add(((qh7) arrayList2.get(i2)).k);
                         }
                     } else {
                         TLRPC.WebPage webPage = tL_messageMediaWebPage.webpage;
                         if ((webPage instanceof TLRPC.TL_webPage) || (webPage instanceof TLRPC.TL_webPageEmpty)) {
                             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                ((fi7) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
+                                ((qh7) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
                                 if (i3 == 0) {
-                                    wz5.S(((fi7) arrayList2.get(i3)).k);
+                                    sz5.S(((qh7) arrayList2.get(i3)).k);
                                 }
-                                tL_messages_messages.messages.add(((fi7) arrayList2.get(i3)).k);
+                                tL_messages_messages.messages.add(((qh7) arrayList2.get(i3)).k);
                             }
                         } else {
-                            mv6Var.k(webPage.id, arrayList2);
+                            jv6Var.k(webPage.id, arrayList2);
                         }
                     }
                     if (!tL_messages_messages.messages.isEmpty()) {
-                        et7 messagesStorage = pq7Var2.getMessagesStorage();
+                        qs7 messagesStorage = cq7Var2.getMessagesStorage();
                         int i4 = this.c;
                         long j4 = this.b;
                         messagesStorage.l1(-2, 0, i4, j4, 0L, tL_messages_messages, false);
-                        pq7Var2.getNotificationCenter().k(52, Long.valueOf(j4), arrayList2);
+                        cq7Var2.getNotificationCenter().k(52, Long.valueOf(j4), arrayList2);
                         break;
                     }
                 }
@@ -218,13 +218,13 @@ public final /* synthetic */ class mg implements Runnable {
         this.b = j;
     }
 
-    public /* synthetic */ mg(pq7 pq7Var, HashMap hashMap, String str, TLObject tLObject, mv6 mv6Var, long j, int i) {
+    public /* synthetic */ mg(cq7 cq7Var, HashMap hashMap, String str, TLObject tLObject, jv6 jv6Var, long j, int i) {
         this.a = (byte) 4;
-        this.d = pq7Var;
+        this.d = cq7Var;
         this.n = hashMap;
         this.e = str;
         this.f = tLObject;
-        this.h = mv6Var;
+        this.h = jv6Var;
         this.b = j;
         this.c = i;
     }

@@ -1,14 +1,48 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class br4 implements lsd {
-    public final Context a;
-
-    @Override // psd
-    public final Object a() {
-        return this.a;
+public class br4 extends p60 {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public br4(int i, String str) {
+        super(str, r0);
+        String str2;
+        switch (i) {
+            case 55501:
+                str2 = "The carrier associated with this SIM is not supported.";
+                break;
+            case 55502:
+                str2 = "Invalid digital credential response.";
+                break;
+            case 55503:
+                str2 = "Integrity check failed in an unexpected place.";
+                break;
+            case 55504:
+                str2 = "Preflight check failed - we could not mint a digital credentials request on the server.";
+                break;
+            case 55505:
+                str2 = "The API is not supported - this API with the specified parameters is not intended to be called at this time.";
+                break;
+            case 55506:
+                str2 = "The Android Credential Manager has failed unexpectedly.";
+                break;
+            case 55507:
+                str2 = "Invalid test number ID(s) - might be empty, expired or duplicated.";
+                break;
+            case 55508:
+                str2 = "Test session already enabled - `enableTestSession` should only be called once.";
+                break;
+            case 55509:
+                str2 = "An Activity context is required to call this API.";
+                break;
+            default:
+                str2 = "An unexpected error has occurred.";
+                break;
+        }
+        Throwable th = new Throwable(str2);
+        rjf.g(str, "Detail message must not be empty");
     }
 }

@@ -1,28 +1,45 @@
 // default package
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class dkc extends okc {
-    public final /* synthetic */ qkc s3;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class dkc extends BroadcastReceiver {
+    public ekc a;
+    public final /* synthetic */ ekc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dkc(qkc qkcVar, Context context) {
-        super(qkcVar, context);
-        this.s3 = qkcVar;
+    public dkc(ekc ekcVar, ekc ekcVar2) {
+        this.b = ekcVar;
+        this.a = ekcVar2;
     }
 
-    @Override // uo9
-    public final boolean Z0() {
-        ArrayList arrayList = this.s3.b;
-        return (getAdapter() == null || this.Z1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((jkc) arrayList.get(0)).c == null || ((jkc) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
+        }
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.s3.H0();
+    @Override // android.content.BroadcastReceiver
+    public final synchronized void onReceive(Context context, Intent intent) {
+        ekc ekcVar = this.a;
+        if (ekcVar == null) {
+            return;
+        }
+        if (ekcVar.d()) {
+            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+            }
+            ekc ekcVar2 = this.a;
+            ekcVar2.d.e.schedule(ekcVar2, 0L, TimeUnit.SECONDS);
+            context.unregisterReceiver(this);
+            this.a = null;
+        }
     }
 }

@@ -20,7 +20,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLMethod_phone_saveCallDebug;
 import org.telegram.tlgen.TLMethod_phone_saveCallLog;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class VoIPDebugToSend {
     private final int currentAccount;
@@ -43,7 +43,7 @@ public class VoIPDebugToSend {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$done$1(File file, TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug) {
-        ok4.I(this.currentAccount).i0(new vh9(this, tLMethod_phone_saveCallDebug, (byte) 29), file.getAbsolutePath());
+        mk4.I(this.currentAccount).i0(new ut9(this, tLMethod_phone_saveCallDebug, (byte) 28), file.getAbsolutePath());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -61,7 +61,7 @@ public class VoIPDebugToSend {
                         if (read == -1) {
                             gZIPOutputStream.close();
                             bufferedInputStream.close();
-                            cn.g3(new d0d(this, file, tLMethod_phone_saveCallDebug, (byte) 7));
+                            cn.g3(new l1d(this, file, tLMethod_phone_saveCallDebug, (byte) 4));
                             return;
                         }
                         gZIPOutputStream.write(bArr, 0, read);
@@ -71,16 +71,16 @@ public class VoIPDebugToSend {
             } finally {
             }
         } catch (FileNotFoundException e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         } catch (IOException e2) {
-            tk4.g(e2, true);
+            rk4.g(e2, true);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$done$3(final Data data, final TLMethod_phone_saveCallDebug tLMethod_phone_saveCallDebug, TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (g41.a) {
-            tk4.b("Sent debug logs, response = " + tLObject);
+        if (e41.a) {
+            rk4.b("Sent debug logs, response = " + tLObject);
         }
         if (!(tLObject instanceof TLRPC.TL_boolFalse) || TextUtils.isEmpty(data.logPath)) {
             return;
@@ -118,7 +118,7 @@ public class VoIPDebugToSend {
     public void push(long j, long j2, Instance.FinalState finalState, String str) {
         if (TextUtils.isEmpty(finalState.debugLog)) {
             try {
-                finalState.debugLog = VoIPService.getStringFromFile(d8d.e(String.valueOf(j)));
+                finalState.debugLog = VoIPService.getStringFromFile(t6d.e(String.valueOf(j)));
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -132,7 +132,7 @@ public class VoIPDebugToSend {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     final class Data {
         long access_hash;
         long callId;

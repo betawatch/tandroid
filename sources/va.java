@@ -25,9 +25,9 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class va implements kyc {
+public final /* synthetic */ class va implements cxc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -41,12 +41,12 @@ public final /* synthetic */ class va implements kyc {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:20:0x006b  */
     /* JADX WARN: Removed duplicated region for block: B:29:0x00b6 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // kyc
+    @Override // cxc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
-        x5d x5dVar;
+        m4d m4dVar;
         ef efVar;
         int[] iArr;
         byte b = 3;
@@ -59,39 +59,39 @@ public final /* synthetic */ class va implements kyc {
         boolean z2 = false;
         switch (this.a) {
             case 0:
-                cn.g3(new xn7((ib) this.c, (String) obj, this.b, b));
+                cn.g3(new jn7((ib) this.c, (String) obj, this.b, b));
                 break;
             case 1:
-                rk1 rk1Var = (rk1) this.c;
+                pk1 pk1Var = (pk1) this.c;
                 boolean z3 = this.b;
                 View view = (View) obj;
-                qk1 qk1Var = (qk1) view;
-                rk1Var.b.getClass();
-                boolean z4 = RecyclerView.U(view) == rk1Var.e;
-                qk1Var.s = z4;
+                ok1 ok1Var = (ok1) view;
+                pk1Var.b.getClass();
+                boolean z4 = RecyclerView.U(view) == pk1Var.e;
+                ok1Var.s = z4;
                 if (!z3) {
-                    qk1Var.w.g(z4, true);
+                    ok1Var.w.g(z4, true);
                 }
-                qk1Var.invalidate();
+                ok1Var.invalidate();
                 break;
             case 2:
-                yx1 yx1Var = (yx1) this.c;
+                wx1 wx1Var = (wx1) this.c;
                 boolean z5 = this.b;
                 View view2 = (View) obj;
-                if (view2 instanceof eg2) {
-                    eg2 eg2Var = (eg2) view2;
-                    if (eg2Var.e7 && eg2Var.g7) {
+                if (view2 instanceof dg2) {
+                    dg2 dg2Var = (dg2) view2;
+                    if (dg2Var.e7 && dg2Var.g7) {
                         z2 = true;
                     }
-                    if (z2 != z5 && yx1Var.k8()) {
-                        eg2Var.e7 = z5;
-                        eg2Var.g7 = yx1Var.k8();
-                        eg2Var.L6 = true;
-                        eg2Var.forceLayout();
+                    if (z2 != z5 && wx1Var.l8()) {
+                        dg2Var.e7 = z5;
+                        dg2Var.g7 = wx1Var.l8();
+                        dg2Var.L6 = true;
+                        dg2Var.forceLayout();
                         break;
                     }
-                } else if (view2 instanceof fo1) {
-                    ((fo1) view2).H = z5;
+                } else if (view2 instanceof do1) {
+                    ((do1) view2).H = z5;
                     break;
                 }
                 break;
@@ -99,52 +99,52 @@ public final /* synthetic */ class va implements kyc {
                 View view3 = (View) this.c;
                 boolean z6 = this.b;
                 if (((Boolean) obj).booleanValue()) {
-                    ((g5c) view3).setChecked(!z6);
+                    ((a4c) view3).setChecked(!z6);
                     break;
                 }
                 break;
             case 4:
-                jn8 jn8Var = (jn8) this.c;
+                jm8 jm8Var = (jm8) this.c;
                 boolean z7 = this.b;
-                qm8 qm8Var = jn8Var.G0;
-                cb3 cb3Var = jn8Var.f0;
-                new d61(qm8Var, cb3Var).o(z7 ? c61.h : c61.e, cb3Var).j();
+                ql8 ql8Var = jm8Var.G0;
+                ab3 ab3Var = jm8Var.f0;
+                new b61(ql8Var, ab3Var).o(z7 ? a61.h : a61.e, ab3Var).j();
                 break;
             case 5:
-                k89 k89Var = (k89) this.c;
+                n79 n79Var = (n79) this.c;
                 boolean z8 = this.b;
-                ProfileActivity profileActivity = k89Var.b;
+                ProfileActivity profileActivity = n79Var.b;
                 if (profileActivity.getParentActivity() != null) {
-                    d61.b0(profileActivity).o(z8 ? c61.h : c61.e, null).j();
+                    b61.b0(profileActivity).o(z8 ? a61.h : a61.e, null).j();
                     break;
                 }
                 break;
             case 6:
-                zu9 zu9Var = (zu9) this.c;
+                zt9 zt9Var = (zt9) this.c;
                 boolean z9 = this.b;
                 HashSet hashSet = (HashSet) obj;
-                pu9 pu9Var = zu9Var.d;
-                if (!hashSet.equals(z9 ? zu9Var.D0() : zu9Var.F0())) {
-                    zu9Var.P = null;
-                    zu9Var.R = null;
+                ot9 ot9Var = zt9Var.d;
+                if (!hashSet.equals(z9 ? zt9Var.B0() : zt9Var.D0())) {
+                    zt9Var.P = null;
+                    zt9Var.R = null;
                     if (z9) {
-                        pu9Var.m.clear();
+                        ot9Var.m.clear();
                         if (!hashSet.isEmpty()) {
-                            ArrayList arrayList = pu9Var.i;
+                            ArrayList arrayList = ot9Var.i;
                             int size = arrayList.size();
                             while (i < size) {
                                 Object obj2 = arrayList.get(i);
                                 i++;
                                 TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj2;
                                 if (!hashSet.contains(Long.valueOf(stargiftattributebackdrop.backdrop_id))) {
-                                    pu9Var.m.add(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
+                                    ot9Var.m.add(Integer.valueOf(stargiftattributebackdrop.backdrop_id));
                                 }
                             }
                         }
                     } else {
-                        pu9Var.n.clear();
+                        ot9Var.n.clear();
                         if (!hashSet.isEmpty()) {
-                            ArrayList arrayList2 = pu9Var.j;
+                            ArrayList arrayList2 = ot9Var.j;
                             int size2 = arrayList2.size();
                             while (i2 < size2) {
                                 Object obj3 = arrayList2.get(i2);
@@ -152,99 +152,99 @@ public final /* synthetic */ class va implements kyc {
                                 TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj3;
                                 TLRPC.Document document = stargiftattributepattern.document;
                                 if (document != null && !hashSet.contains(Long.valueOf(document.id))) {
-                                    pu9Var.n.add(Long.valueOf(stargiftattributepattern.document.id));
+                                    ot9Var.n.add(Long.valueOf(stargiftattributepattern.document.id));
                                 }
                             }
                         }
                     }
-                    pu9Var.r();
-                    zu9Var.L0();
+                    ot9Var.r();
+                    zt9Var.J0();
                     break;
                 }
                 break;
             case 7:
-                g8b g8bVar = (g8b) this.c;
+                h7b h7bVar = (h7b) this.c;
                 Integer num = (Integer) obj;
                 if (this.b) {
-                    d61.b0(g8bVar).Q(R.raw.ic_delete, 36, xo6.G(num.intValue(), "SpeechToTextTranscriptionsDeleted", new Object[0])).j();
+                    b61.b0(h7bVar).Q(R.raw.ic_delete, 36, uo6.G(num.intValue(), "SpeechToTextTranscriptionsDeleted", new Object[0])).j();
                     break;
                 }
                 break;
             case 8:
-                ygb ygbVar = (ygb) this.c;
+                zfb zfbVar = (zfb) this.c;
                 HashSet hashSet2 = (HashSet) obj;
                 if (this.b) {
-                    eqa.B(ygbVar.a).g(new ArrayList(hashSet2));
+                    epa.B(zfbVar.a).g(new ArrayList(hashSet2));
                     break;
                 }
                 break;
             case 9:
-                y5d y5dVar = (y5d) this.c;
+                n4d n4dVar = (n4d) this.c;
                 boolean z10 = this.b;
                 View view4 = (View) obj;
-                y5dVar.w.getClass();
+                n4dVar.w.getClass();
                 int U = RecyclerView.U(view4);
-                if (view4 instanceof w5d) {
-                    w5d w5dVar = (w5d) view4;
-                    if (z10 && (x5dVar = y5dVar.H) != null && x5dVar.j(U)) {
+                if (view4 instanceof l4d) {
+                    l4d l4dVar = (l4d) view4;
+                    if (z10 && (m4dVar = n4dVar.H) != null && m4dVar.j(U)) {
                         z = true;
                     }
-                    w5dVar.setReordering(z);
+                    l4dVar.setReordering(z);
                     break;
                 }
                 break;
             case 10:
-                kyc kycVar = (kyc) this.c;
+                cxc cxcVar = (cxc) this.c;
                 boolean z11 = this.b;
                 Location location = (Location) obj;
                 if (location == null) {
-                    kycVar.a(null);
+                    cxcVar.a(null);
                     break;
                 } else {
-                    Activity activity = LaunchActivity.O1;
+                    Activity activity = LaunchActivity.N1;
                     if (activity == null) {
                         activity = cn.X(a.b);
                     }
                     if (activity == null || activity.isFinishing()) {
-                        kycVar.a(null);
+                        cxcVar.a(null);
                         break;
                     } else {
                         if (z11) {
-                            efVar = new ef(3, new cb3(), activity);
+                            efVar = new ef(3, new ab3(), activity);
                             efVar.r(200L);
                         } else {
                             efVar = null;
                         }
                         double latitude = location.getLatitude();
                         double longitude = location.getLongitude();
-                        t82 t82Var = new t82(z11, (Object) efVar, (Object) kycVar, (byte) 5);
+                        r82 r82Var = new r82(z11, (Object) efVar, (Object) cxcVar, (byte) 5);
                         Date date = new Date();
                         Calendar calendar = Calendar.getInstance(DesugarTimeZone.getTimeZone("UTC"));
                         calendar.setTime(date);
                         String str = Math.round(latitude * 1000.0d) + ":" + Math.round(longitude * 1000.0d) + "at" + (((calendar.getTimeInMillis() / 1000) / 60) / 60);
-                        if (ukd.b == null || !TextUtils.equals(ukd.a, str)) {
+                        if (ljd.b == null || !TextUtils.equals(ljd.a, str)) {
                             int[] iArr2 = new int[1];
-                            pq7 v1 = pq7.v1(hwc.w0);
-                            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(hwc.w0);
-                            String str2 = v1.r4.J2.f;
-                            TLObject f2 = v1.f2(str2);
-                            TLRPC.User[] userArr = {f2 instanceof TLRPC.User ? (TLRPC.User) f2 : null};
-                            rkd rkdVar = new rkd(v1, userArr, latitude, longitude, iArr2, connectionsManager, t82Var, str);
+                            cq7 w1 = cq7.w1(yuc.w0);
+                            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(yuc.w0);
+                            String str2 = w1.r4.J2.f;
+                            TLObject g2 = w1.g2(str2);
+                            TLRPC.User[] userArr = {g2 instanceof TLRPC.User ? (TLRPC.User) g2 : null};
+                            ijd ijdVar = new ijd(w1, userArr, latitude, longitude, iArr2, connectionsManager, r82Var, str);
                             if (userArr[0] == null) {
                                 TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
                                 tLMethod_contacts_resolveUsername.username = str2;
                                 iArr = iArr2;
-                                iArr[0] = connectionsManager.sendRequest(tLMethod_contacts_resolveUsername, new hq0((Object) iArr2, (Object) v1, (Object) userArr, (Object) rkdVar, (Object) t82Var, (byte) 19));
+                                iArr[0] = connectionsManager.sendRequest(tLMethod_contacts_resolveUsername, new gq0((Object) iArr2, (Object) w1, (Object) userArr, (Object) ijdVar, (Object) r82Var, (byte) 19));
                             } else {
                                 iArr = iArr2;
-                                rkdVar.run();
+                                ijdVar.run();
                             }
-                            r3 = new a9d(iArr, connectionsManager, (byte) 29);
+                            r3 = new l9d(iArr, connectionsManager, (byte) 27);
                         } else {
-                            t82Var.a(ukd.b);
+                            r82Var.a(ljd.b);
                         }
                         if (z11 && r3 != null) {
-                            efVar.setOnCancelListener(new zu0(r3, (byte) 15));
+                            efVar.setOnCancelListener(new yu0(r3, (byte) 15));
                             break;
                         }
                     }
@@ -265,29 +265,29 @@ public final /* synthetic */ class va implements kyc {
                         if (location2 != null) {
                             if (location2 == null && z12) {
                                 if (locationManager.isProviderEnabled("gps")) {
-                                    Context context = LaunchActivity.O1;
+                                    Context context = LaunchActivity.N1;
                                     if (context == null) {
                                         context = a.b;
                                     }
                                     if (context != null) {
                                         try {
                                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                                            int i3 = l8c.F5;
-                                            alertDialog$Builder.l(R.raw.permission_request_location, 72, l8c.v0(null, i3, false), null);
+                                            int i3 = d7c.F5;
+                                            alertDialog$Builder.l(R.raw.permission_request_location, 72, d7c.v0(null, i3, false), null);
                                             alertDialog$Builder.m(i3, null);
-                                            alertDialog$Builder.a.X = xo6.M0(2131749186, null);
-                                            alertDialog$Builder.j(xo6.M0(2131751083, null), new li(context, b));
-                                            alertDialog$Builder.g(xo6.M0(2131752532, null), null);
+                                            alertDialog$Builder.a.X = uo6.M0(2131749189, null);
+                                            alertDialog$Builder.j(uo6.M0(2131751083, null), new li(context, b));
+                                            alertDialog$Builder.g(uo6.M0(2131752532, null), null);
                                             alertDialog$Builder.o();
                                         } catch (Exception e) {
-                                            tk4.g(e, true);
+                                            rk4.g(e, true);
                                         }
                                     }
                                 } else {
                                     try {
-                                        final kyc[] kycVarArr = {vaVar};
+                                        final cxc[] cxcVarArr = {vaVar};
                                         final LocationListener[] locationListenerArr = {null};
-                                        LocationListener locationListener = new LocationListener() { // from class: skd
+                                        LocationListener locationListener = new LocationListener() { // from class: jjd
                                             @Override // android.location.LocationListener
                                             public final void onLocationChanged(Location location3) {
                                                 LocationListener[] locationListenerArr2 = locationListenerArr;
@@ -296,11 +296,11 @@ public final /* synthetic */ class va implements kyc {
                                                     locationManager.removeUpdates(locationListener2);
                                                     locationListenerArr2[0] = null;
                                                 }
-                                                kyc[] kycVarArr2 = kycVarArr;
-                                                kyc kycVar2 = kycVarArr2[0];
-                                                if (kycVar2 != null) {
-                                                    kycVar2.a(location3);
-                                                    kycVarArr2[0] = null;
+                                                cxc[] cxcVarArr2 = cxcVarArr;
+                                                cxc cxcVar2 = cxcVarArr2[0];
+                                                if (cxcVar2 != null) {
+                                                    cxcVar2.a(location3);
+                                                    cxcVarArr2[0] = null;
                                                 }
                                             }
                                         };
@@ -308,7 +308,7 @@ public final /* synthetic */ class va implements kyc {
                                         locationManager.requestLocationUpdates("gps", 1L, 0.0f, locationListener);
                                         break;
                                     } catch (Exception e2) {
-                                        tk4.g(e2, true);
+                                        rk4.g(e2, true);
                                         vaVar.a(null);
                                         return;
                                     }
@@ -325,9 +325,9 @@ public final /* synthetic */ class va implements kyc {
                     vaVar.a(location2);
                 }
             default:
-                jld jldVar = (jld) this.c;
-                jldVar.getMessagesController().m((String) obj, this.b);
-                jldVar.a.j3.O(true);
+                akd akdVar = (akd) this.c;
+                akdVar.getMessagesController().m((String) obj, this.b);
+                akdVar.a.j3.O(true);
                 break;
         }
     }

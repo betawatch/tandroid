@@ -1,15 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class udf {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
-        }
-        return null;
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        Logger.getLogger(udf.class.getName());
     }
 }

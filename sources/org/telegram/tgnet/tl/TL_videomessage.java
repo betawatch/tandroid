@@ -6,11 +6,11 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
 public class TL_videomessage {
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_rect extends TLObject {
         public static final int constructor = 767576119;
         public int h;
@@ -40,7 +40,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_videoMessageDisplayMetadata extends TLObject {
         public static final int constructor = -735180565;
         public ArrayList<TL_videoMessageTrackEvent> events = new ArrayList<>();
@@ -51,7 +51,7 @@ public class TL_videomessage {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.events = Vector.deserialize(inputSerializedData, new y1c((byte) 21), z);
+            this.events = Vector.deserialize(inputSerializedData, new s0c((byte) 19), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -61,7 +61,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_videoMessageMappedTrack extends TLObject {
         public static final int constructor = -973837270;
         public TL_rect rect;
@@ -82,7 +82,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes2.dex */
     public static class TL_videoMessageShapeCircle extends VideoMessageShape {
         public static final int constructor = -350921608;
@@ -93,7 +93,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes2.dex */
     public static class TL_videoMessageShapeHeart extends VideoMessageShape {
         public static final int constructor = -613324265;
@@ -104,7 +104,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes2.dex */
     public static class TL_videoMessageShapeHexagon extends VideoMessageShape {
         public static final int constructor = 1065266307;
@@ -115,7 +115,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes2.dex */
     public static class TL_videoMessageShapeSquircle extends VideoMessageShape {
         public static final int constructor = -405400550;
@@ -126,7 +126,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes2.dex */
     public static class TL_videoMessageTrackEvent extends TLObject {
         public static final int constructor = -1083010565;
@@ -159,7 +159,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_videoMessageTrackEventDataLayout extends VideoMessageTrackEventData {
         public static final int constructor = 1444392330;
         public int flags;
@@ -185,7 +185,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_videoMessageTrackEventDataPipCorner extends VideoMessageTrackEventData {
         public static final int constructor = 606318265;
         public boolean bottom;
@@ -211,7 +211,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_videoMessageTrackEventDataPipMove extends VideoMessageTrackEventData {
         public static final int constructor = -789430660;
         public int x;
@@ -231,7 +231,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes2.dex */
     public static class TL_videoMessageTrackEventDataShape extends VideoMessageTrackEventData {
         public static final int constructor = 395493234;
@@ -249,7 +249,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static class TL_videoMessageTrackEventDataTrackMap extends VideoMessageTrackEventData {
         public static final int constructor = -324598041;
         public int flags;
@@ -278,7 +278,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     /* loaded from: classes2.dex */
     public static abstract class VideoMessageShape extends TLObject {
         public static VideoMessageShape TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -301,7 +301,7 @@ public class TL_videomessage {
         }
     }
 
-    /* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+    /* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
     public static abstract class VideoMessageTrackEventData extends TLObject {
         public static VideoMessageTrackEventData TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (VideoMessageTrackEventData) TLObject.TLdeserialize(VideoMessageTrackEventData.class, fromConstructor(i), inputSerializedData, i, z);

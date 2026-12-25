@@ -1,34 +1,7 @@
 // default package
 
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class nqd extends mqd {
-    public static final rqd s;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = rqd.h(null, windowInsets);
-    }
-
-    public nqd(rqd rqdVar, WindowInsets windowInsets) {
-        super(rqdVar, windowInsets);
-    }
-
-    @Override // mqd, iqd, oqd
-    public b36 f(int i) {
-        return b36.c(this.c.getInsets(qqd.a(i)));
-    }
-
-    @Override // mqd, iqd, oqd
-    public b36 g(int i) {
-        return b36.c(this.c.getInsetsIgnoringVisibility(qqd.a(i)));
-    }
-
-    @Override // mqd, iqd, oqd
-    public boolean p(int i) {
-        return this.c.isVisible(qqd.a(i));
-    }
+public final class nqd extends yb5 {
+    public static final hk0 l = new hk0("fpnvsdk", "InternalFpnvClient");
 }

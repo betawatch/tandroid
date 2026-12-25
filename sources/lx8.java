@@ -1,709 +1,369 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Bundle;
-import android.os.Parcelable;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class lx8 {
-    public static final lx8 H;
-    public static final String I;
-    public static final String J;
-    public static final String K;
-    public static final String L;
-    public static final String M;
-    public static final String N;
-    public static final String O;
-    public static final String P;
-    public static final String Q;
-    public static final String R;
-    public static final String S;
-    public static final String T;
-    public static final String U;
-    public static final String V;
-    public static final String W;
-    public static final String X;
-    public static final String Y;
-    public static final String Z;
-    public static final String a0;
-    public static final String b0;
-    public static final String c0;
-    public static final String d0;
-    public static final String e0;
-    public static final String f0;
-    public static final String g0;
-    public static final String h0;
-    public static final String i0;
-    public static final String j0;
-    public static final String k0;
-    public static final String l0;
-    public static final String m0;
-    public static final String n0;
-    public static final String o0;
-    public final int A;
-    public final a77 B;
-    public final long C;
-    public final long D;
-    public final long E;
-    public final cnc F;
-    public final anc G;
-    public final jd4 a;
-    public final int b;
-    public final zsa c;
-    public final dx8 d;
-    public final dx8 e;
-    public final int f;
-    public final ow8 g;
-    public final int h;
-    public final boolean i;
-    public final wcc j;
-    public final int k;
-    public final l3d l;
-    public final a77 m;
-    public final float n;
-    public final float o;
-    public final int p;
-    public final e20 q;
-    public final p93 r;
-    public final ll3 s;
-    public final int t;
-    public final boolean u;
-    public final boolean v;
-    public final int w;
-    public final boolean x;
-    public final boolean y;
-    public final int z;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class lx8 extends Drawable implements ex3 {
+    public final ep0 H;
+    public final RadialProgress2 I;
+    public qh7 J;
+    public final lr K;
+    public String L;
+    public final int M;
+    public boolean N;
+    public int O;
+    public int P;
+    public final jp a;
+    public final ff0 b;
+    public final ImageReceiver c;
+    public final View d;
+    public final int e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public Drawable s;
+    public boolean w;
+    public final Paint x;
+    public final Paint y;
 
-    static {
-        zsa zsaVar = zsa.l;
-        dx8 dx8Var = zsa.k;
-        ow8 ow8Var = ow8.d;
-        l3d l3dVar = l3d.d;
-        scc sccVar = wcc.a;
-        a77 a77Var = a77.M;
-        H = new lx8(null, 0, zsaVar, dx8Var, dx8Var, 0, ow8Var, 0, false, l3dVar, sccVar, 0, a77Var, 1.0f, 1.0f, e20.i, 0, p93.d, ll3.c, 0, false, false, 1, 0, 1, false, false, a77Var, 5000L, 15000L, 3000L, cnc.b, anc.J);
-        String str = ayc.a;
-        I = "1";
-        J = "2";
-        K = "3";
-        L = "4";
-        M = "5";
-        N = "6";
-        O = "7";
-        P = "x";
-        Q = "8";
-        R = "9";
-        S = "a";
-        T = "b";
-        U = "c";
-        V = "d";
-        W = "e";
-        X = "f";
-        Y = "g";
-        Z = "h";
-        a0 = "i";
-        b0 = "j";
-        c0 = "k";
-        d0 = "l";
-        e0 = "m";
-        f0 = "n";
-        g0 = "o";
-        h0 = "p";
-        i0 = "q";
-        j0 = "r";
-        k0 = "s";
-        l0 = "t";
-        m0 = "u";
-        n0 = "v";
-        o0 = "y";
+    public lx8(int i, View view) {
+        Paint paint = new Paint(1);
+        this.x = paint;
+        this.y = new Paint(1);
+        this.K = new lr((byte) 12, false);
+        this.e = i;
+        this.d = view;
+        this.H = new ep0(380L, view, k93.h);
+        jp jpVar = new jp(false, false, false);
+        this.a = jpVar;
+        jpVar.b = 21;
+        jpVar.w(cn.M(11.0f));
+        jpVar.setCallback(view);
+        this.b = new ff0(i, view, cn.M(18.0f), cn.M(8.33f), cn.O(1.0f));
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.c = imageReceiver;
+        imageReceiver.p0(cn.M(5.0f));
+        paint.setColor(TLObject.FLAG_30);
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        this.I = radialProgress2;
+        radialProgress2.setCircleRadius(cn.M(18.0f));
+        radialProgress2.d = -1;
+        this.M = gx3.q(i).k();
     }
 
-    public lx8(jd4 jd4Var, int i, zsa zsaVar, dx8 dx8Var, dx8 dx8Var2, int i2, ow8 ow8Var, int i3, boolean z, l3d l3dVar, wcc wccVar, int i4, a77 a77Var, float f, float f2, e20 e20Var, int i5, p93 p93Var, ll3 ll3Var, int i6, boolean z2, boolean z3, int i7, int i8, int i9, boolean z4, boolean z5, a77 a77Var2, long j, long j2, long j3, cnc cncVar, anc ancVar) {
-        this.a = jd4Var;
-        this.b = i;
-        this.c = zsaVar;
-        this.d = dx8Var;
-        this.e = dx8Var2;
-        this.f = i2;
-        this.g = ow8Var;
-        this.h = i3;
-        this.i = z;
-        this.l = l3dVar;
-        this.j = wccVar;
-        this.k = i4;
-        this.m = a77Var;
-        this.n = f;
-        this.o = f2;
-        this.p = i5;
-        this.q = e20Var;
-        this.r = p93Var;
-        this.s = ll3Var;
-        this.t = i6;
-        this.u = z2;
-        this.v = z3;
-        this.w = i7;
-        this.z = i8;
-        this.A = i9;
-        this.x = z4;
-        this.y = z5;
-        this.B = a77Var2;
-        this.C = j;
-        this.D = j2;
-        this.E = j3;
-        this.F = cncVar;
-        this.G = ancVar;
+    public final void a(TLRPC.Photo photo, qh7 qh7Var) {
+        TLRPC.PhotoSize y = mk4.y(photo.sizes, 40, false, null, false);
+        TLRPC.PhotoSize y2 = mk4.y(photo.sizes, cn.M(36.0f), false, y, true);
+        this.c.Y(tz5.f(y2, photo), "36_36", tz5.f(y, photo), "36_36_b", null, y2 != null ? y2.size : 0L, null, qh7Var, 1);
     }
 
-    public final lx8 a(cnc cncVar) {
-        wcc wccVar = this.j;
-        boolean p = wccVar.p();
-        zsa zsaVar = this.c;
-        alf.q(p || zsaVar.a.b < wccVar.o());
-        return new lx8(this.a, this.b, zsaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, wccVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, cncVar, this.G);
-    }
-
-    public final lx8 b(int i, int i2, boolean z) {
-        int i3 = this.A;
-        boolean z2 = i3 == 3 && z && i2 == 0;
-        wcc wccVar = this.j;
-        boolean p = wccVar.p();
-        zsa zsaVar = this.c;
-        alf.q(p || zsaVar.a.b < wccVar.o());
-        return new lx8(this.a, this.b, zsaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, wccVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, z, i, i2, i3, z2, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
-    }
-
-    public final lx8 c(wcc wccVar, zsa zsaVar, int i) {
-        alf.q(wccVar.p() || zsaVar.a.b < wccVar.o());
-        return new lx8(this.a, this.b, zsaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, wccVar, i, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, this.G);
-    }
-
-    public final lx8 d(anc ancVar) {
-        wcc wccVar = this.j;
-        boolean p = wccVar.p();
-        zsa zsaVar = this.c;
-        alf.q(p || zsaVar.a.b < wccVar.o());
-        return new lx8(this.a, this.b, zsaVar, this.d, this.e, this.f, this.g, this.h, this.i, this.l, wccVar, this.k, this.m, this.n, this.o, this.q, this.p, this.r, this.s, this.t, this.u, this.v, this.w, this.z, this.A, this.x, this.y, this.B, this.C, this.D, this.E, this.F, ancVar);
-    }
-
-    public final lx8 e(ax8 ax8Var, boolean z, boolean z2) {
-        float f;
-        float f2;
-        int i;
-        boolean z3;
-        int i2;
-        boolean a = ax8Var.a(16);
-        boolean a2 = ax8Var.a(17);
-        zsa zsaVar = this.c;
-        zsa a3 = zsaVar.a(a, a2);
-        dx8 b = this.d.b(a, a2);
-        dx8 b2 = this.e.b(a, a2);
-        boolean z4 = true;
-        wcc wccVar = this.j;
-        if (!a2 && a && !wccVar.p()) {
-            int i3 = zsaVar.a.b;
-            if (wccVar.o() != 1) {
-                vcc m = wccVar.m(i3, new vcc(), 0L);
-                z06 p = b16.p();
-                int i4 = m.m;
-                while (true) {
-                    i2 = m.n;
-                    if (i4 > i2) {
-                        break;
-                    }
-                    tcc f3 = wccVar.f(i4, new tcc(), true);
-                    f3.c = 0;
-                    p.c(f3);
-                    i4++;
-                }
-                m.n = i2 - m.m;
-                m.m = 0;
-                wccVar = new ucc(b16.u(m), p.g(), new int[]{0});
-            }
-        } else if (z || !a2) {
-            wccVar = wcc.a;
+    public final void b(boolean z) {
+        if (this.J.z4() || this.J.k3()) {
+            return;
         }
-        wcc wccVar2 = wccVar;
-        a77 a77Var = !ax8Var.a(18) ? a77.M : this.m;
-        if (ax8Var.a(22)) {
-            f = this.n;
-            f2 = this.o;
+        if (TextUtils.isEmpty(this.L) || !mk4.I(this.e).V(this.L)) {
+            f(this.w ? 0 : 4, z);
         } else {
-            f = 1.0f;
-            f2 = 1.0f;
+            f(3, z);
         }
-        e20 e20Var = !ax8Var.a(21) ? e20.i : this.q;
-        p93 p93Var = !ax8Var.a(28) ? p93.d : this.r;
-        if (ax8Var.a(23)) {
-            i = this.t;
-            z3 = this.u;
-        } else {
-            i = 0;
-            z3 = false;
-        }
-        a77 a77Var2 = !ax8Var.a(18) ? a77.M : this.B;
-        cnc cncVar = (z2 || !ax8Var.a(30)) ? cnc.b : this.F;
-        if (!wccVar2.p() && a3.a.b >= wccVar2.o()) {
-            z4 = false;
-        }
-        alf.q(z4);
-        return new lx8(this.a, this.b, a3, b, b2, this.f, this.g, this.h, this.i, this.l, wccVar2, this.k, a77Var, f, f2, e20Var, this.p, p93Var, this.s, i, z3, this.v, this.w, this.z, this.A, this.x, this.y, a77Var2, this.C, this.D, this.E, cncVar, this.G);
     }
 
-    public final Bundle f(int i) {
-        Bundle bundle;
-        int i2;
-        boolean z;
-        Bundle bundle2;
-        ArrayList arrayList;
-        int i3;
-        tcc tccVar;
-        int i4;
-        Bundle bundle3 = new Bundle();
-        jd4 jd4Var = this.a;
-        if (jd4Var != null) {
-            Bundle bundle4 = new Bundle();
-            bundle4.putInt(jd4.w, jd4Var.a);
-            bundle4.putLong(jd4.x, jd4Var.b);
-            bundle4.putString(jd4.y, jd4Var.getMessage());
-            bundle4.putBundle(jd4.J, jd4Var.c);
-            Throwable cause = jd4Var.getCause();
-            if (cause != null) {
-                bundle4.putString(jd4.H, cause.getClass().getName());
-                bundle4.putString(jd4.I, cause.getMessage());
+    public final void c(Canvas canvas) {
+        int v0;
+        Rect bounds = getBounds();
+        int M = cn.M(this.f ? 56.33f : 19.0f);
+        if (this.H.e > 0.0f) {
+            ek6 ek6Var = this.b.c.d;
+            float f = ek6Var.c.a;
+            int i = (int) ek6Var.f.a;
+            int Y1 = (bounds.right - M) - cn.Y1(f, cn.M(2.0f), cn.M(4.0f) + i);
+            if (f > 0.0f) {
+                ff0 ff0Var = this.b;
+                ff0Var.i = (int) (this.H.e * 255.0f);
+                ff0Var.setBounds((bounds.right - M) - i, bounds.bottom - cn.M(31.33f), bounds.right - M, bounds.bottom);
+                this.b.c(canvas);
             }
-            bundle3.putBundle(a0, bundle4);
+            int M2 = bounds.bottom - cn.M(21.33f);
+            jp jpVar = this.a;
+            jpVar.C = (int) (this.H.e * 255.0f);
+            jpVar.setBounds(bounds.left, cn.M(15.0f) + M2, Y1, M2 - cn.M(15.0f));
+            this.a.draw(canvas);
         }
-        int i5 = this.b;
-        if (i5 != 0) {
-            bundle3.putInt(c0, i5);
-        }
-        zsa zsaVar = this.c;
-        if (i < 3 || !zsaVar.equals(zsa.l)) {
-            bundle3.putBundle(b0, zsaVar.b(i));
-        }
-        dx8 dx8Var = this.d;
-        if (i < 3 || !zsa.k.a(dx8Var)) {
-            bundle3.putBundle(d0, dx8Var.c(i));
-        }
-        dx8 dx8Var2 = this.e;
-        if (i < 3 || !zsa.k.a(dx8Var2)) {
-            bundle3.putBundle(e0, dx8Var2.c(i));
-        }
-        int i6 = this.f;
-        if (i6 != 0) {
-            bundle3.putInt(f0, i6);
-        }
-        ow8 ow8Var = ow8.d;
-        ow8 ow8Var2 = this.g;
-        if (!ow8Var2.equals(ow8Var)) {
-            Bundle bundle5 = new Bundle();
-            bundle5.putFloat(ow8.e, ow8Var2.a);
-            bundle5.putFloat(ow8.f, ow8Var2.b);
-            bundle3.putBundle(I, bundle5);
-        }
-        int i7 = this.h;
-        if (i7 != 0) {
-            bundle3.putInt(J, i7);
-        }
-        boolean z2 = this.i;
-        if (z2) {
-            bundle3.putBoolean(K, z2);
-        }
-        scc sccVar = wcc.a;
-        wcc wccVar = this.j;
-        boolean z3 = false;
-        long j = 0;
-        boolean z4 = true;
-        if (wccVar.equals(sccVar)) {
-            bundle = bundle3;
-        } else {
-            ArrayList arrayList2 = new ArrayList();
-            int o = wccVar.o();
-            vcc vccVar = new vcc();
-            int i8 = 0;
-            while (i8 < o) {
-                vcc m = wccVar.m(i8, vccVar, 0L);
-                m.getClass();
-                Bundle bundle6 = new Bundle();
-                if (!s67.g.equals(m.b)) {
-                    bundle6.putBundle(vcc.r, m.b.b(i, z3));
-                }
-                long j2 = m.d;
-                if (j2 != -9223372036854775807L) {
-                    bundle6.putLong(vcc.s, j2);
-                }
-                long j3 = m.e;
-                if (j3 != -9223372036854775807L) {
-                    bundle6.putLong(vcc.t, j3);
-                }
-                long j4 = m.f;
-                if (j4 != -9223372036854775807L) {
-                    bundle6.putLong(vcc.u, j4);
-                }
-                boolean z5 = m.g;
-                if (z5) {
-                    bundle6.putBoolean(vcc.v, z5);
-                }
-                boolean z6 = m.h;
-                if (z6) {
-                    bundle6.putBoolean(vcc.w, z6);
-                }
-                m67 m67Var = m.i;
-                if (m67Var != null) {
-                    bundle6.putBundle(vcc.x, m67Var.b());
-                }
-                boolean z7 = m.j;
-                if (z7) {
-                    bundle6.putBoolean(vcc.y, z7);
-                }
-                long j5 = m.k;
-                if (j5 != 0) {
-                    bundle6.putLong(vcc.z, j5);
-                }
-                long j6 = m.l;
-                if (j6 != -9223372036854775807L) {
-                    bundle6.putLong(vcc.A, j6);
-                }
-                int i9 = m.m;
-                if (i9 != 0) {
-                    bundle6.putInt(vcc.B, i9);
-                }
-                int i10 = m.n;
-                if (i10 != 0) {
-                    bundle6.putInt(vcc.C, i10);
-                }
-                long j7 = m.o;
-                if (j7 != 0) {
-                    bundle6.putLong(vcc.D, j7);
-                }
-                Object obj = m.a;
-                if (obj instanceof String) {
-                    bundle6.putString(vcc.E, (String) obj);
-                }
-                arrayList2.add(bundle6);
-                i8++;
-                z3 = false;
+        if (this.h) {
+            int M3 = cn.M(36.0f);
+            Rect rect = cn.Q;
+            rect.set(jz6.z(9.0f, bounds.right, M3), jz6.z(4.0f, bounds.bottom, M3), bounds.right - cn.M(9.0f), bounds.bottom - cn.M(4.0f));
+            RectF rectF = cn.P;
+            rectF.set(rect);
+            this.I.a.set(rectF.left, rectF.top, rectF.right, rectF.bottom);
+            this.c.i0(rect);
+            if (!this.n || this.r) {
+                this.c.g(canvas);
             }
-            ArrayList arrayList3 = new ArrayList();
-            int h = wccVar.h();
-            tcc tccVar2 = new tcc();
-            int i11 = 0;
-            while (i11 < h) {
-                tcc f = wccVar.f(i11, tccVar2, z4);
-                f.getClass();
-                Bundle bundle7 = new Bundle();
-                int i12 = f.c;
-                if (i12 != 0) {
-                    bundle7.putInt(tcc.g, i12);
-                }
-                long j8 = j;
-                long j9 = f.d;
-                if (j9 != -9223372036854775807L) {
-                    bundle7.putLong(tcc.h, j9);
-                }
-                long j10 = f.e;
-                if (j10 != j8) {
-                    bundle7.putLong(tcc.i, j10);
-                }
-                boolean z8 = f.f;
-                if (z8) {
-                    bundle7.putBoolean(tcc.j, z8);
-                }
-                ha haVar = ha.c;
-                if (haVar.equals(haVar)) {
-                    bundle2 = bundle3;
-                    arrayList = arrayList2;
-                    i3 = h;
-                    tccVar = tccVar2;
-                    i4 = i11;
+            if (this.w || this.n) {
+                if (!this.n || this.r) {
+                    canvas.drawRoundRect(rectF, cn.M(5.0f), cn.M(5.0f), this.x);
                 } else {
-                    String str = tcc.k;
-                    Bundle bundle8 = new Bundle();
-                    ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>();
-                    fa[] faVarArr = haVar.b;
-                    i3 = h;
-                    int length = faVarArr.length;
-                    int i13 = 0;
-                    while (i13 < length) {
-                        int i14 = i13;
-                        fa faVar = faVarArr[i14];
-                        faVar.getClass();
-                        int i15 = length;
-                        Bundle bundle9 = new Bundle();
-                        tcc tccVar3 = tccVar2;
-                        Bundle bundle10 = bundle3;
-                        ArrayList arrayList5 = arrayList2;
-                        bundle9.putLong(fa.h, j8);
-                        bundle9.putInt(fa.i, faVar.a);
-                        bundle9.putInt(fa.o, -1);
-                        bundle9.putParcelableArrayList(fa.j, new ArrayList<>(Arrays.asList(faVar.b)));
-                        String str2 = fa.p;
-                        ArrayList<? extends Parcelable> arrayList6 = new ArrayList<>();
-                        s67[] s67VarArr = faVar.c;
-                        int i16 = i11;
-                        int length2 = s67VarArr.length;
-                        int i17 = 0;
-                        while (i17 < length2) {
-                            s67 s67Var = s67VarArr[i17];
-                            int i18 = i17;
-                            arrayList6.add(s67Var == null ? null : s67Var.b(i, true));
-                            i17 = i18 + 1;
-                        }
-                        bundle9.putParcelableArrayList(str2, arrayList6);
-                        bundle9.putIntArray(fa.k, faVar.d);
-                        bundle9.putLongArray(fa.l, faVar.e);
-                        bundle9.putLong(fa.m, 0L);
-                        bundle9.putBoolean(fa.n, false);
-                        bundle9.putStringArrayList(fa.q, new ArrayList<>(Arrays.asList(faVar.f)));
-                        String str3 = fa.s;
-                        ArrayList<? extends Parcelable> arrayList7 = new ArrayList<>();
-                        for (ga gaVar : faVar.g) {
-                            arrayList7.add(null);
-                        }
-                        bundle9.putParcelableArrayList(str3, arrayList7);
-                        bundle9.putBoolean(fa.r, false);
-                        arrayList4.add(bundle9);
-                        i13 = i14 + 1;
-                        length = i15;
-                        tccVar2 = tccVar3;
-                        bundle3 = bundle10;
-                        arrayList2 = arrayList5;
-                        i11 = i16;
-                        j8 = 0;
-                    }
-                    bundle2 = bundle3;
-                    arrayList = arrayList2;
-                    tccVar = tccVar2;
-                    i4 = i11;
-                    if (!arrayList4.isEmpty()) {
-                        bundle8.putParcelableArrayList(ha.e, arrayList4);
-                    }
-                    bundle7.putBundle(str, bundle8);
+                    this.y.setColor(mr2.p(d7c.v0(null, this.J.a4() ? d7c.Qc : d7c.Pc, false), 16));
+                    canvas.drawRoundRect(rectF, cn.M(5.0f), cn.M(5.0f), this.y);
                 }
-                Object obj2 = f.a;
-                if (obj2 instanceof String) {
-                    bundle7.putString(tcc.l, (String) obj2);
-                }
-                Object obj3 = f.b;
-                if (obj3 instanceof String) {
-                    bundle7.putString(tcc.m, (String) obj3);
-                }
-                arrayList3.add(bundle7);
-                i11 = i4 + 1;
-                h = i3;
-                tccVar2 = tccVar;
-                bundle3 = bundle2;
-                arrayList2 = arrayList;
-                j = 0;
-                z4 = true;
             }
-            Bundle bundle11 = bundle3;
-            ArrayList arrayList8 = arrayList2;
-            int[] iArr = new int[o];
-            if (o > 0) {
-                z = true;
-                i2 = 0;
-                iArr[0] = wccVar.a(true);
+            if (this.n) {
+                Drawable drawable = this.s;
+                if (drawable == null) {
+                    drawable = y50.e(a.b, R.drawable.media_link_24);
+                    this.s = drawable;
+                }
+                lr lrVar = this.K;
+                if (this.r) {
+                    v0 = -1;
+                } else {
+                    v0 = d7c.v0(null, this.J.a4() ? d7c.dc : d7c.Yd, false);
+                }
+                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                lrVar.getClass();
+                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) lrVar.c;
+                if (porterDuffColorFilter == null || lrVar.b != v0 || ((PorterDuff.Mode) lrVar.d) != mode) {
+                    porterDuffColorFilter = new PorterDuffColorFilter(v0, mode);
+                    lrVar.c = porterDuffColorFilter;
+                    lrVar.b = v0;
+                    lrVar.d = mode;
+                }
+                drawable.setColorFilter(porterDuffColorFilter);
+                wx3.e(this.s, rectF.centerX(), rectF.centerY(), cn.M(24.0f), cn.M(24.0f), 17);
+                this.s.draw(canvas);
+            }
+            b(true);
+            if (this.N) {
+                this.I.draw(canvas);
+            }
+        }
+    }
+
+    public final float d(float f) {
+        ff0 ff0Var = this.b;
+        float c = this.a.c() + ff0Var.c.d.f.a;
+        float M = ff0Var.c.d.c.a * cn.M(4.0f);
+        float f2 = this.H.e;
+        return (f * f2) + (M * f2) + c;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        c(canvas);
+    }
+
+    public final float e() {
+        return this.a.d + (this.O > 0 ? cn.M((r2 * 9.34f) + 8.66f) : 0);
+    }
+
+    public final void f(int i, boolean z) {
+        if (this.P != i) {
+            this.P = i;
+            this.I.setIcon(i, true, z);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0142  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0178  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0152  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(qh7 qh7Var, TLRPC.MessageMedia messageMedia, qh7 qh7Var2, String str, boolean z) {
+        ImageReceiver imageReceiver;
+        boolean z2;
+        boolean z3;
+        TLRPC.GeoPoint geoPoint;
+        this.J = qh7Var;
+        String str2 = this.L;
+        this.N = false;
+        this.L = null;
+        ImageReceiver imageReceiver2 = this.c;
+        if (messageMedia != null && !(messageMedia instanceof TLRPC.TL_messageMediaEmpty)) {
+            this.r = false;
+            this.n = false;
+            this.w = false;
+            z2 = true;
+            if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
+                TLRPC.WebPage webPage = ((TLRPC.TL_messageMediaWebPage) messageMedia).webpage;
+                this.n = true;
+                TLRPC.Photo photo = webPage.photo;
+                if (photo != null) {
+                    this.r = true;
+                    a(photo, qh7Var2);
+                } else {
+                    imageReceiver2.f();
+                }
             } else {
-                i2 = 0;
-                z = true;
-            }
-            int i19 = z ? 1 : 0;
-            while (i19 < o) {
-                iArr[i19] = wccVar.e(iArr[i19 - 1], i2, z);
-                i19++;
-                i2 = 0;
-                z = true;
-            }
-            Bundle bundle12 = new Bundle();
-            bundle12.putBinder(wcc.b, new f61(arrayList8));
-            bundle12.putBinder(wcc.c, new f61(arrayList3));
-            bundle12.putIntArray(wcc.d, iArr);
-            bundle = bundle11;
-            bundle.putBundle(L, bundle12);
-        }
-        int i20 = this.k;
-        if (i20 != 0) {
-            bundle.putInt(n0, i20);
-        }
-        l3d l3dVar = l3d.d;
-        l3d l3dVar2 = this.l;
-        if (!l3dVar2.equals(l3dVar)) {
-            Bundle bundle13 = new Bundle();
-            int i21 = l3dVar2.a;
-            if (i21 != 0) {
-                bundle13.putInt(l3d.e, i21);
-            }
-            int i22 = l3dVar2.b;
-            if (i22 != 0) {
-                bundle13.putInt(l3d.f, i22);
-            }
-            float f2 = l3dVar2.c;
-            if (f2 != 1.0f) {
-                bundle13.putFloat(l3d.g, f2);
-            }
-            bundle.putBundle(M, bundle13);
-        }
-        a77 a77Var = a77.M;
-        a77 a77Var2 = this.m;
-        if (!a77Var2.equals(a77Var)) {
-            bundle.putBundle(N, a77Var2.c(i));
-        }
-        float f3 = this.n;
-        if (f3 != 1.0f) {
-            bundle.putFloat(O, f3);
-        }
-        float f4 = this.o;
-        if (f4 != 1.0f) {
-            bundle.putFloat(P, f4);
-        }
-        int i23 = this.p;
-        if (i23 != 0) {
-            bundle.putInt(o0, i23);
-        }
-        e20 e20Var = e20.i;
-        e20 e20Var2 = this.q;
-        if (!e20Var2.equals(e20Var)) {
-            Bundle bundle14 = new Bundle();
-            int i24 = e20Var2.a;
-            if (i24 != 0) {
-                bundle14.putInt(e20.j, i24);
-            }
-            int i25 = e20Var2.b;
-            if (i25 != 0) {
-                bundle14.putInt(e20.k, i25);
-            }
-            int i26 = e20Var2.c;
-            if (i26 != 1) {
-                bundle14.putInt(e20.l, i26);
-            }
-            int i27 = e20Var2.d;
-            if (i27 != 1) {
-                bundle14.putInt(e20.m, i27);
-            }
-            int i28 = e20Var2.e;
-            if (i28 != 0) {
-                bundle14.putInt(e20.n, i28);
-            }
-            boolean z9 = e20Var2.f;
-            if (z9) {
-                bundle14.putBoolean(e20.o, z9);
-            }
-            boolean z10 = e20Var2.g;
-            if (!z10) {
-                bundle14.putBoolean(e20.p, z10);
-            }
-            bundle.putBundle(Q, bundle14);
-        }
-        p93 p93Var = p93.d;
-        p93 p93Var2 = this.r;
-        if (!p93Var2.equals(p93Var)) {
-            Bundle bundle15 = new Bundle();
-            String str4 = p93.e;
-            zq9 zq9Var = p93Var2.a;
-            z06 p = b16.p();
-            for (int i29 = 0; i29 < zq9Var.d; i29++) {
-                if (((o93) zq9Var.get(i29)).d == null) {
-                    p.c((o93) zq9Var.get(i29));
+                if (!(messageMedia instanceof TLRPC.TL_messageMediaPhoto)) {
+                    if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
+                        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) messageMedia;
+                        TLRPC.Document document = tL_messageMediaDocument.document;
+                        if (document != null) {
+                            this.L = !TextUtils.isEmpty(str) ? str : qh7.Y0(messageMedia);
+                            if (qh7.W4(tL_messageMediaDocument.document)) {
+                                TLRPC.PhotoSize y = mk4.y(document.thumbs, 40, false, null, false);
+                                TLRPC.PhotoSize y2 = mk4.y(document.thumbs, cn.M(36.0f), false, y, true);
+                                this.w = true;
+                                this.N = true;
+                                tz5 f = tz5.f(y2, document);
+                                tz5 f2 = tz5.f(y, document);
+                                imageReceiver = imageReceiver2;
+                                imageReceiver.Y(f, "36_36", f2, "36_36_b", null, y2 != null ? y2.size : 0L, null, qh7Var2, 1);
+                            } else {
+                                imageReceiver = imageReceiver2;
+                                boolean z4 = qh7.F4(document) || qh7.Z4(document);
+                                boolean U2 = qh7.U2(document, true);
+                                if (z4 || U2) {
+                                    imageReceiver.b0(tz5.b(document), "36_36", fw3.f(document, d7c.Wc, 1.0f, null), document.size, z4 ? "webp" : null, qh7Var2, 1);
+                                }
+                                z2 = false;
+                            }
+                        }
+                    } else if (((messageMedia instanceof TLRPC.TL_messageMediaGeo) || (messageMedia instanceof TLRPC.TL_messageMediaVenue)) && (geoPoint = messageMedia.geo) != null) {
+                        int min = Math.min(2, (int) Math.ceil(cn.p));
+                        int i = bkd.i;
+                        tz5 p = tz5.p(bkd.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 36, 36, 13, min));
+                        imageReceiver = imageReceiver2;
+                        imageReceiver.Z(p, null, null, null, null, qh7Var2, 0);
+                    } else {
+                        imageReceiver = imageReceiver2;
+                        z2 = false;
+                    }
+                    this.h = z2;
+                    if (!z2) {
+                        imageReceiver.f();
+                    }
+                    z3 = this.w;
+                    RadialProgress2 radialProgress2 = this.I;
+                    if (z3) {
+                        radialProgress2.setColors(0, 0, d7c.v0(null, d7c.Ye, false), d7c.v0(null, d7c.Ze, false));
+                    } else {
+                        int i2 = d7c.We;
+                        int v0 = d7c.v0(null, i2, false);
+                        int i3 = d7c.Xe;
+                        int v02 = d7c.v0(null, i3, false);
+                        int i4 = d7c.Ye;
+                        int v03 = d7c.v0(null, i4, false);
+                        int i5 = d7c.Ze;
+                        radialProgress2.setColors(v0, v02, v03, d7c.v0(null, i5, false));
+                        radialProgress2.f(i2, i3, i4, i5);
+                    }
+                    if (!TextUtils.equals(str2, this.L)) {
+                        boolean isEmpty = TextUtils.isEmpty(str2);
+                        int i6 = this.e;
+                        if (!isEmpty) {
+                            gx3.q(i6).v(this);
+                        }
+                        if (!TextUtils.isEmpty(this.L)) {
+                            gx3.q(i6).a(this.L, null, this);
+                        }
+                    }
+                    b(z);
                 }
+                TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = (TLRPC.TL_messageMediaPhoto) messageMedia;
+                this.N = true;
+                this.L = !TextUtils.isEmpty(str) ? str : qh7.Y0(messageMedia);
+                a(tL_messageMediaPhoto.photo, qh7Var2);
             }
-            zq9 g = p.g();
-            ArrayList<? extends Parcelable> arrayList9 = new ArrayList<>(g.d);
-            bw4 listIterator = g.listIterator(0);
-            while (listIterator.hasNext()) {
-                o93 o93Var = (o93) listIterator.next();
-                Bundle a = o93Var.a();
-                Bitmap bitmap = o93Var.d;
-                if (bitmap != null) {
-                    a.putParcelable(o93.w, bitmap);
-                }
-                arrayList9.add(a);
+            imageReceiver = imageReceiver2;
+            this.h = z2;
+            if (!z2) {
             }
-            bundle15.putParcelableArrayList(str4, arrayList9);
-            bundle15.putLong(p93.f, p93Var2.b);
-            bundle.putBundle(g0, bundle15);
-        }
-        ll3 ll3Var = ll3.c;
-        ll3 ll3Var2 = this.s;
-        if (!ll3Var2.equals(ll3Var)) {
-            Bundle bundle16 = new Bundle();
-            int i30 = ll3Var2.a;
-            if (i30 != 0) {
-                bundle16.putInt(ll3.d, i30);
+            z3 = this.w;
+            RadialProgress2 radialProgress22 = this.I;
+            if (z3) {
             }
-            int i31 = ll3Var2.b;
-            if (i31 != 0) {
-                bundle16.putInt(ll3.e, i31);
+            if (!TextUtils.equals(str2, this.L)) {
             }
-            bundle.putBundle(R, bundle16);
+            b(z);
         }
-        int i32 = this.t;
-        if (i32 != 0) {
-            bundle.putInt(S, i32);
+        imageReceiver = imageReceiver2;
+        z2 = false;
+        this.h = z2;
+        if (!z2) {
         }
-        boolean z11 = this.u;
-        if (z11) {
-            bundle.putBoolean(T, z11);
+        z3 = this.w;
+        RadialProgress2 radialProgress222 = this.I;
+        if (z3) {
         }
-        boolean z12 = this.v;
-        if (z12) {
-            bundle.putBoolean(U, z12);
+        if (!TextUtils.equals(str2, this.L)) {
         }
-        int i33 = this.w;
-        if (i33 != 1) {
-            bundle.putInt(V, i33);
-        }
-        int i34 = this.z;
-        if (i34 != 0) {
-            bundle.putInt(W, i34);
-        }
-        int i35 = this.A;
-        if (i35 != 1) {
-            bundle.putInt(X, i35);
-        }
-        boolean z13 = this.x;
-        if (z13) {
-            bundle.putBoolean(Y, z13);
-        }
-        boolean z14 = this.y;
-        if (z14) {
-            bundle.putBoolean(Z, z14);
-        }
-        a77 a77Var3 = a77.M;
-        a77 a77Var4 = this.B;
-        if (!a77Var4.equals(a77Var3)) {
-            bundle.putBundle(h0, a77Var4.c(i));
-        }
-        long j11 = i < 6 ? 0L : 5000L;
-        long j12 = this.C;
-        if (j12 != j11) {
-            bundle.putLong(i0, j12);
-        }
-        long j13 = i < 6 ? 0L : 15000L;
-        long j14 = this.D;
-        if (j14 != j13) {
-            bundle.putLong(j0, j14);
-        }
-        long j15 = i < 6 ? 0L : 3000L;
-        long j16 = this.E;
-        if (j16 != j15) {
-            bundle.putLong(k0, j16);
-        }
-        cnc cncVar = cnc.b;
-        cnc cncVar2 = this.F;
-        if (!cncVar2.equals(cncVar)) {
-            Bundle bundle17 = new Bundle();
-            bundle17.putParcelableArrayList(cnc.c, e61.c(cncVar2.a, new p61((byte) 20)));
-            bundle.putBundle(m0, bundle17);
-        }
-        anc ancVar = anc.J;
-        anc ancVar2 = this.G;
-        if (!ancVar2.equals(ancVar)) {
-            bundle.putBundle(l0, ancVar2.c());
-        }
-        return bundle;
+        b(z);
+    }
+
+    @Override // ex3
+    public final int getObserverTag() {
+        return this.M;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    public final void h(ArrayList arrayList, boolean z) {
+        this.O = arrayList != null ? arrayList.size() : 0;
+        this.b.d(arrayList, z);
+    }
+
+    @Override // ex3
+    public final void i(long j, long j2) {
+        float min = j2 == 0 ? 0.0f : Math.min(1.0f, j / j2);
+        this.I.n(true, min);
+        f(min < 1.0f ? 3 : this.w ? 0 : 4, true);
+        this.d.invalidate();
+    }
+
+    public final void j(int i, boolean z) {
+        this.a.t(i > 0 ? uo6.S(null, i) : null, z, true);
+    }
+
+    public final void k(int i) {
+        this.a.u(i);
+    }
+
+    @Override // ex3
+    public final void n(long j, long j2) {
+        float min = j2 == 0 ? 0.0f : Math.min(1.0f, j / j2);
+        this.I.n(true, min);
+        f(min < 1.0f ? 3 : this.w ? 0 : 4, true);
+        this.d.invalidate();
+    }
+
+    @Override // ex3
+    public final void G(boolean z) {
+    }
+
+    @Override // ex3
+    public final void S(String str) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

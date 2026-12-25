@@ -1,114 +1,62 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class wm1 extends rha {
-    public final a41 g;
-    public final /* synthetic */ AtomicReferenceArray h;
+public final class wm1 extends ey5 implements vm1 {
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final ey5[] g;
 
-    public wm1(long j, wm1 wm1Var, a41 a41Var, int i) {
-        super(j, wm1Var, i);
-        this.g = a41Var;
-        this.h = new AtomicReferenceArray(c41.b << 1);
-    }
-
-    @Override // rha
-    public final int g() {
-        return c41.b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
-    
-        n(r5, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
-    
-        if (r0 == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
-    
-        r2.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
-    
-        return;
-     */
-    @Override // rha
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(int i, k23 k23Var) {
-        int i2 = c41.b;
-        boolean z = i >= i2;
-        if (z) {
-            i -= i2;
-        }
-        this.h.get(i << 1);
+    public wm1(String str, int i, int i2, long j, long j2, ey5[] ey5VarArr) {
+        super("CHAP");
+        String str2;
+        tjf.f(i <= i2);
+        this.b = str;
+        this.c = i;
+        this.d = i2;
+        int length = ey5VarArr.length;
+        int i3 = 0;
         while (true) {
-            Object l = l(i);
-            boolean z2 = l instanceof zbd;
-            a41 a41Var = this.g;
-            if (z2 || (l instanceof acd)) {
-                if (k(i, l, z ? c41.j : c41.k)) {
-                    n(i, null);
-                    m(i, !z);
-                    if (z) {
-                        a41Var.getClass();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (l == c41.j || l == c41.k) {
+            if (i3 >= length) {
+                str2 = null;
+                break;
+            }
+            ey5 ey5Var = ey5VarArr[i3];
+            if (ey5Var instanceof n4c) {
+                n4c n4cVar = (n4c) ey5Var;
+                x06 x06Var = n4cVar.c;
+                if (n4cVar.a.equals("TIT2") && !x06Var.isEmpty()) {
+                    str2 = (String) x06Var.get(0);
                     break;
                 }
-                if (l != c41.g && l != c41.f) {
-                    if (l == c41.i || l == c41.d || l == c41.l) {
-                        return;
-                    }
-                    ff5.j(l, "unexpected state: ");
-                    return;
-                }
             }
+            i3++;
         }
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            a41 a41Var = this.g;
-            a41Var.getClass();
-            a41Var.F((this.d * c41.b) + i);
+        if (str2 != null) {
+            new xb6(null, str2);
         }
-        i();
+        this.e = j;
+        this.f = j2;
+        this.g = ey5VarArr;
     }
 
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || wm1.class != obj.getClass()) {
+            return false;
+        }
+        wm1 wm1Var = (wm1) obj;
+        return this.c == wm1Var.c && this.d == wm1Var.d && this.e == wm1Var.e && this.f == wm1Var.f && this.b.equals(wm1Var.b) && Arrays.equals(this.g, wm1Var.g);
     }
 
-    public final void o(int i, e36 e36Var) {
-        this.h.set((i << 1) + 1, e36Var);
+    public final int hashCode() {
+        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

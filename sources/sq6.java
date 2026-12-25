@@ -1,623 +1,445 @@
 // default package
 
-import android.content.Intent;
-import android.location.Location;
-import android.location.LocationManager;
-import android.os.SystemClock;
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.messenger.LocationSharingService;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tlgen.TLMethod_channels_readMessageContents;
-import org.telegram.tlgen.TLMethod_messages_editMessage;
-import org.telegram.tlgen.TLMethod_messages_readMessageContents;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class sq6 extends li0 implements f38, yv5, zv5 {
-    public static volatile sq6[] S = new sq6[4];
-    public static final String[] T = {"Unnamed Road", "Вulicya bez nazvi", "Нeizvestnaya doroga", "İsimsiz Yol", "Ceļš bez nosaukuma", "Kelias be pavadinimo", "Droga bez nazwy", "Cesta bez názvu", "Silnice bez názvu", "Drum fără nume", "Route sans nom", "Vía sin nombre", "Estrada sem nome", "Οdos xoris onomasia", "Rrugë pa emër", "Пat bez ime", "Нeimenovani put", "Strada senza nome", "Straße ohne Straßennamen"};
-    public static final HashMap U = new HashMap();
-    public boolean H;
-    public boolean I;
-    public final SparseIntArray J;
-    public final mv6 K;
-    public long L;
-    public final ArrayList M;
-    public final mv6 N;
-    public Boolean O;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public class sq6 extends View {
+    public final float H;
+    public float I;
+    public StaticLayout J;
+    public float K;
+    public float L;
+    public final int M;
+    public final int N;
+    public boolean O;
     public boolean P;
-    public final cw5 Q;
-    public final bw5 R;
-    public final mv6 a;
-    public final ArrayList b;
-    public final mv6 c;
-    public final mv6 d;
-    public final LocationManager e;
-    public final qq6 f;
-    public final qq6 h;
-    public final qq6 n;
-    public final oo4 r;
-    public Location s;
-    public long w;
-    public boolean x;
-    public long y;
+    public float Q;
+    public float R;
+    public final RectF S;
+    private final Path T;
+    public final io U;
+    public int a;
+    public String b;
+    public boolean c;
+    public final RectF d;
+    public final TextPaint e;
+    public final Paint f;
+    public final Drawable h;
+    public boolean n;
+    public final ImageReceiver r;
+    public final ImageReceiver s;
+    public TLRPC.Document w;
+    public TLRPC.Document x;
+    public boolean y;
 
-    public sq6(int i) {
-        super(i);
-        this.a = new mv6();
-        this.b = new ArrayList();
-        this.c = new mv6();
-        this.d = new mv6();
-        byte b = 0;
-        this.f = new qq6(this, b);
-        this.h = new qq6(this, b);
-        this.n = new qq6(this, b);
-        this.r = new oo4((Object) this, (byte) 14);
-        this.x = true;
-        this.J = new SparseIntArray();
-        this.K = new mv6();
-        this.M = new ArrayList();
-        this.N = new mv6();
-        this.e = (LocationManager) a.b.getSystemService("location");
-        this.Q = ((b73) a.i()).onCreateLocationServicesAPI(a.b, this, this);
-        bw5 onCreateLocationRequest = ((b73) a.i()).onCreateLocationRequest();
-        this.R = onCreateLocationRequest;
-        oc5 oc5Var = (oc5) onCreateLocationRequest;
-        oc5Var.c();
-        oc5Var.b();
-        oc5Var.a();
-        cn.g3(new jq6(this, (byte) 4));
-        getMessagesStorage().a.b(new jq6(this, (byte) 0));
+    public sq6(Context context, float f) {
+        super(context);
+        this.b = "";
+        this.d = new RectF(4.0f, 4.33f, 7.66f, 3.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        this.f = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.r = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(this);
+        this.s = imageReceiver2;
+        this.I = 1.0f;
+        this.S = new RectF();
+        this.T = new Path();
+        this.U = new io(350L, this, k93.h);
+        this.H = f;
+        imageReceiver.E0 = true;
+        imageReceiver.N0 = true;
+        imageReceiver2.E0 = true;
+        imageReceiver2.N0 = true;
+        int i = (int) (3.0f * f);
+        this.M = i;
+        int i2 = (int) (1.0f * f);
+        this.N = i2;
+        setPadding(i, i2, i, i2);
+        this.h = y50.e(context, R.drawable.map_pin3);
+        textPaint.setTextSize(f * 24.0f);
+        textPaint.setTypeface(cn.r1("fonts/rcondensedbold.ttf"));
+        v28.i(this);
     }
 
-    public static String b(String str) {
-        if (str == null) {
-            return null;
-        }
-        String upperCase = str.toUpperCase();
-        int codePointCount = upperCase.codePointCount(0, upperCase.length());
-        if (codePointCount > 2) {
-            return null;
-        }
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < codePointCount; i++) {
-            sb.append(Character.toChars(Character.codePointAt(upperCase, i) - (-127397)));
-        }
-        return sb.toString();
-    }
-
-    public static String c(double d, double d2) {
-        if (d2 > 65.0d) {
-            return "Arctic Ocean";
-        }
-        if (d > -88.0d && d < 40.0d && d2 > 0.0d) {
-            return "Atlantic Ocean";
-        }
-        if (d > -60.0d && d < 20.0d && d2 <= 0.0d) {
-            return "Atlantic Ocean";
-        }
-        if (d2 <= 30.0d && d >= 20.0d && d < 150.0d) {
-            return "Indian Ocean";
-        }
-        if ((d > 106.0d || d < -60.0d) && d2 > 0.0d) {
-            return "Pacific Ocean";
-        }
-        if ((d > 150.0d || d < -60.0d) && d2 <= 0.0d) {
-            return "Pacific Ocean";
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
+    
+        continue;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static TLRPC.Document b(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, String str) {
+        if (tL_messages_stickerSet != null && tL_messages_stickerSet.packs != null && tL_messages_stickerSet.documents != null) {
+            for (int i = 0; i < tL_messages_stickerSet.packs.size(); i++) {
+                TLRPC.TL_stickerPack tL_stickerPack = tL_messages_stickerSet.packs.get(i);
+                String str2 = tL_stickerPack.emoticon;
+                if (str2 != null && str != null) {
+                    ArrayList j = s24.j(str2, null);
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= j.size()) {
+                            break;
+                        }
+                        if (!TextUtils.equals(((q24) j.get(i2)).c, str)) {
+                            i2++;
+                        } else if (tL_stickerPack.documents.isEmpty()) {
+                            continue;
+                        } else {
+                            long longValue = tL_stickerPack.documents.get(0).longValue();
+                            for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                                if (tL_messages_stickerSet.documents.get(i3).id == longValue) {
+                                    return tL_messages_stickerSet.documents.get(i3);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
         return null;
     }
 
-    public static void d(Location location, int i, fq6 fq6Var) {
-        Locale locale;
-        HashMap hashMap = U;
-        Runnable runnable = (Runnable) hashMap.get(fq6Var);
-        if (runnable != null) {
-            Utilities.e.a(runnable);
-            hashMap.remove(fq6Var);
+    public static rs5 c(String str) {
+        o24 f = s24.f(str);
+        if (f instanceof r24) {
+            ((r24) f).a = false;
         }
-        if (location == null) {
-            fq6Var.K(null, null, null, null, null);
+        if (f == null) {
+            return null;
+        }
+        return new rs5(f, (byte) 6);
+    }
+
+    public final void a(Canvas canvas) {
+        f();
+        if (this.J == null) {
             return;
         }
-        try {
-            locale = xo6.D0().y;
-        } catch (Exception unused) {
-            locale = xo6.D0().z;
-        }
-        Locale locale2 = locale;
-        Locale locale3 = locale2.getLanguage().contains("en") ? locale2 : Locale.US;
-        pv3 pv3Var = Utilities.e;
-        pq6 pq6Var = new pq6(locale2, location, i, locale3, fq6Var);
-        pv3Var.c(pq6Var, 300L);
-        U.put(fq6Var, pq6Var);
-    }
-
-    public static int e(Location location) {
-        float bearing = location.getBearing();
-        return (bearing <= 0.0f || bearing >= 1.0f) ? (int) bearing : bearing < 0.5f ? 360 : 1;
-    }
-
-    public static sq6 f(int i) {
-        sq6 sq6Var;
-        sq6 sq6Var2 = S[i];
-        if (sq6Var2 != null) {
-            return sq6Var2;
-        }
-        synchronized (sq6.class) {
-            sq6Var = S[i];
-            if (sq6Var == null) {
-                sq6[] sq6VarArr = S;
-                sq6 sq6Var3 = new sq6(i);
-                sq6VarArr[i] = sq6Var3;
-                sq6Var = sq6Var3;
+        int i = this.M;
+        float f = i;
+        int i2 = this.N;
+        float f2 = i2;
+        float f3 = this.Q + f;
+        float f4 = this.R + f2;
+        RectF rectF = this.S;
+        rectF.set(f, f2, f3, f4);
+        float f5 = this.R * 0.2f;
+        canvas.drawRoundRect(rectF, f5, f5, this.f);
+        boolean z = this.n;
+        float f6 = this.H;
+        RectF rectF2 = this.d;
+        if (z) {
+            float e = this.U.e(this.P);
+            if (e > 0.0f) {
+                float f7 = bxb.f(rectF2.left, 2.25f, f6, f);
+                float f8 = f6 * 21.33f;
+                float x = bs1.x(this.R, f8, 2.0f, f2);
+                ImageReceiver imageReceiver = this.s;
+                imageReceiver.h0(f7, x, f8, f8);
+                canvas.save();
+                canvas.scale(1.2f, 1.2f, imageReceiver.q(), imageReceiver.r());
+                imageReceiver.setAlpha(e);
+                imageReceiver.g(canvas);
+                canvas.restore();
             }
-        }
-        return sq6Var;
-    }
-
-    public static int g() {
-        int i = 0;
-        for (int i2 = 0; i2 < 4; i2++) {
-            i += f(i2).M.size();
-        }
-        return i;
-    }
-
-    public static void q() {
-        try {
-            if (hkf.d("android.permission.ACCESS_COARSE_LOCATION") || hkf.d("android.permission.ACCESS_FINE_LOCATION")) {
-                a.b.startService(new Intent(a.b, (Class<?>) LocationSharingService.class));
-            } else {
-                LocationSharingService.b();
+            if (e < 1.0f) {
+                float f9 = bxb.f(rectF2.left, 2.25f, f6, f);
+                float f10 = f6 * 21.33f;
+                float x2 = bs1.x(this.R, f10, 2.0f, f2);
+                ImageReceiver imageReceiver2 = this.r;
+                imageReceiver2.h0(f9, x2, f10, f10);
+                canvas.save();
+                canvas.scale(1.2f, 1.2f, imageReceiver2.q(), imageReceiver2.r());
+                imageReceiver2.setAlpha(1.0f - e);
+                imageReceiver2.g(canvas);
+                canvas.restore();
             }
-        } catch (Throwable th) {
-            tk4.g(th, true);
-            LocationSharingService.b();
+        } else if (!this.y) {
+            float f11 = rectF2.left;
+            float f12 = this.R;
+            float f13 = f6 * 21.33f;
+            Drawable drawable = this.h;
+            drawable.setBounds(((int) (f11 * f6)) + i, ((int) ((f12 - f13) / 2.0f)) + i2, i + ((int) ((f11 + 21.33f) * f6)), i2 + ((int) ((f13 + f12) / 2.0f)));
+            drawable.draw(canvas);
         }
+        canvas.save();
+        canvas.translate(((rectF2.left + ((this.n || this.y) ? 2.25f : 0.0f) + 21.33f + 3.25f) * f6) + f, (this.R / 2.0f) + f2);
+        float f14 = this.I;
+        canvas.scale(f14, f14);
+        canvas.translate(-this.L, (-this.J.getHeight()) / 2.0f);
+        this.J.draw(canvas);
+        canvas.restore();
     }
 
-    public static void s() {
-        if (g() > 0) {
-            return;
-        }
-        int i = LocationSharingService.d;
-        new o48(a.b).b(6, "live_location_paused");
-        a.b.stopService(new Intent(a.b, (Class<?>) LocationSharingService.class));
-    }
+    public final void d(int i, final String str) {
+        boolean z;
+        final byte b = 0;
+        boolean isEmpty = TextUtils.isEmpty(str);
+        ImageReceiver imageReceiver = this.s;
+        ImageReceiver imageReceiver2 = this.r;
+        final byte b2 = 1;
+        if (isEmpty) {
+            this.n = false;
+            this.w = null;
+            this.x = null;
+            imageReceiver2.f();
+            imageReceiver.f();
+            z = true;
+        } else {
+            this.n = true;
+            this.w = null;
+            this.x = null;
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName.short_name = "StaticEmoji";
+            i57.e0(i).n0(tL_inputStickerSetShortName, 0, false, false, new cxc(this) { // from class: rq6
+                public final /* synthetic */ sq6 b;
 
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00e8  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00f3  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(boolean z) {
-        float[] fArr;
-        TLRPC.InputGeoPoint inputGeoPoint;
-        int i;
-        int i2;
-        int i3;
-        TLRPC.GeoPoint geoPoint;
-        if (this.s == null) {
-            return;
-        }
-        SparseIntArray sparseIntArray = this.J;
-        if (sparseIntArray.size() != 0) {
-            if (z) {
-                for (int i4 = 0; i4 < sparseIntArray.size(); i4++) {
-                    getConnectionsManager().cancelRequest(sparseIntArray.keyAt(i4), false);
+                {
+                    this.b = this;
                 }
-            }
-            sparseIntArray.clear();
-        }
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int currentTime = getConnectionsManager().getCurrentTime();
-            float[] fArr2 = new float[1];
-            int i5 = 0;
-            while (i5 < arrayList.size()) {
-                rq6 rq6Var = (rq6) arrayList.get(i5);
-                TLRPC.Message message = rq6Var.h.k;
-                TLRPC.MessageMedia messageMedia = message.media;
-                if (messageMedia != null && (geoPoint = messageMedia.geo) != null && rq6Var.g == rq6Var.f) {
-                    int i6 = message.edit_date;
-                    if (i6 == 0) {
-                        i6 = message.date;
-                    }
-                    if (Math.abs(currentTime - i6) < 10) {
-                        fArr = fArr2;
-                        Location.distanceBetween(geoPoint.lat, geoPoint._long, this.s.getLatitude(), this.s.getLongitude(), fArr);
-                        if (fArr[0] < 1.0f) {
-                            i3 = i5;
-                            i5 = i3 + 1;
-                            fArr2 = fArr;
-                        }
-                        TLMethod_messages_editMessage tLMethod_messages_editMessage = new TLMethod_messages_editMessage();
-                        tLMethod_messages_editMessage.peer = getMessagesController().m1(rq6Var.a);
-                        tLMethod_messages_editMessage.id = rq6Var.b;
-                        TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
-                        tLMethod_messages_editMessage.media = tL_inputMediaGeoLive;
-                        tL_inputMediaGeoLive.stopped = false;
-                        tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPoint();
-                        tLMethod_messages_editMessage.media.geo_point.lat = cn.c0(this.s.getLatitude());
-                        tLMethod_messages_editMessage.media.geo_point._long = cn.c0(this.s.getLongitude());
-                        tLMethod_messages_editMessage.media.geo_point.accuracy_radius = (int) this.s.getAccuracy();
-                        TLRPC.InputMedia inputMedia = tLMethod_messages_editMessage.media;
-                        inputGeoPoint = inputMedia.geo_point;
-                        if (inputGeoPoint.accuracy_radius != 0) {
-                            inputGeoPoint.flags |= 1;
-                        }
-                        i = rq6Var.g;
-                        i2 = rq6Var.f;
-                        if (i != i2) {
-                            inputMedia.proximity_notification_radius = i2;
-                            inputMedia.flags |= 8;
-                        }
-                        inputMedia.heading = e(this.s);
-                        tLMethod_messages_editMessage.media.flags |= 4;
-                        i3 = i5;
-                        int sendRequest = getConnectionsManager().sendRequest(tLMethod_messages_editMessage, new ww0((Object) this, (Object) rq6Var, (Object) r3, (Object) tLMethod_messages_editMessage, (byte) 7));
-                        int[] iArr = {sendRequest};
-                        sparseIntArray.put(sendRequest, 0);
-                        i5 = i3 + 1;
-                        fArr2 = fArr;
-                    }
-                }
-                fArr = fArr2;
-                TLMethod_messages_editMessage tLMethod_messages_editMessage2 = new TLMethod_messages_editMessage();
-                tLMethod_messages_editMessage2.peer = getMessagesController().m1(rq6Var.a);
-                tLMethod_messages_editMessage2.id = rq6Var.b;
-                TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive2 = new TLRPC.TL_inputMediaGeoLive();
-                tLMethod_messages_editMessage2.media = tL_inputMediaGeoLive2;
-                tL_inputMediaGeoLive2.stopped = false;
-                tL_inputMediaGeoLive2.geo_point = new TLRPC.TL_inputGeoPoint();
-                tLMethod_messages_editMessage2.media.geo_point.lat = cn.c0(this.s.getLatitude());
-                tLMethod_messages_editMessage2.media.geo_point._long = cn.c0(this.s.getLongitude());
-                tLMethod_messages_editMessage2.media.geo_point.accuracy_radius = (int) this.s.getAccuracy();
-                TLRPC.InputMedia inputMedia2 = tLMethod_messages_editMessage2.media;
-                inputGeoPoint = inputMedia2.geo_point;
-                if (inputGeoPoint.accuracy_radius != 0) {
-                }
-                i = rq6Var.g;
-                i2 = rq6Var.f;
-                if (i != i2) {
-                }
-                inputMedia2.heading = e(this.s);
-                tLMethod_messages_editMessage2.media.flags |= 4;
-                i3 = i5;
-                int sendRequest2 = getConnectionsManager().sendRequest(tLMethod_messages_editMessage2, new ww0((Object) this, (Object) rq6Var, (Object) iArr, (Object) tLMethod_messages_editMessage2, (byte) 7));
-                int[] iArr2 = {sendRequest2};
-                sparseIntArray.put(sendRequest2, 0);
-                i5 = i3 + 1;
-                fArr2 = fArr;
-            }
-        }
-        getConnectionsManager().resumeNetworkMaybe();
-        if (SystemClock.elapsedRealtime() > this.L) {
-            r(false);
-        }
-    }
 
-    @Override // f38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i3 = j38.O4;
-        mv6 mv6Var = this.c;
-        if (i == 1) {
-            if (((Boolean) objArr[2]).booleanValue()) {
-                return;
-            }
-            Long l = (Long) objArr[0];
-            long longValue = l.longValue();
-            if (!i(longValue) || (arrayList2 = (ArrayList) mv6Var.f(longValue)) == null) {
-                return;
-            }
-            ArrayList arrayList3 = (ArrayList) objArr[1];
-            boolean z = false;
-            for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                fi7 fi7Var = (fi7) arrayList3.get(i4);
-                if (fi7Var.O3()) {
-                    int i5 = 0;
-                    while (true) {
-                        if (i5 >= arrayList2.size()) {
-                            arrayList2.add(fi7Var.k);
+                @Override // cxc
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    String str2 = str;
+                    sq6 sq6Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            sq6Var.getClass();
+                            TLRPC.Document b4 = sq6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            sq6Var.w = b4;
+                            sq6Var.r.c0(tz5.b(b4), "80_80", sq6.c(str2), null, null, 0);
+                            sq6Var.s.X(tz5.b(sq6Var.x), "80_80", tz5.b(sq6Var.w), "80_80", null, null, sq6.c(str2), 0L, null, null, 0);
                             break;
-                        } else {
-                            if (fi7.F1(((TLRPC.Message) arrayList2.get(i5)).from_id) == fi7Var.d1()) {
-                                arrayList2.set(i5, fi7Var.k);
+                        default:
+                            sq6Var.getClass();
+                            TLRPC.Document b5 = sq6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            sq6Var.x = b5;
+                            if (b5 != null) {
+                                sq6Var.s.X(tz5.b(b5), "80_80", tz5.b(sq6Var.w), "80_80", null, null, sq6.c(str2), 0L, null, null, 0);
                                 break;
                             }
-                            i5++;
-                        }
-                    }
-                    z = true;
-                } else {
-                    TLRPC.Message message = fi7Var.k;
-                    if (message.action instanceof TLRPC.TL_messageActionGeoProximityReached) {
-                        long E0 = fi7.E0(message);
-                        if (km3.D(E0)) {
-                            o(0, E0, false);
-                        }
+                            break;
                     }
                 }
+            });
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName2.short_name = "RestrictedEmoji";
+            i57.e0(i).n0(tL_inputStickerSetShortName2, 0, false, false, new cxc(this) { // from class: rq6
+                public final /* synthetic */ sq6 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // cxc
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    String str2 = str;
+                    sq6 sq6Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            sq6Var.getClass();
+                            TLRPC.Document b4 = sq6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            sq6Var.w = b4;
+                            sq6Var.r.c0(tz5.b(b4), "80_80", sq6.c(str2), null, null, 0);
+                            sq6Var.s.X(tz5.b(sq6Var.x), "80_80", tz5.b(sq6Var.w), "80_80", null, null, sq6.c(str2), 0L, null, null, 0);
+                            break;
+                        default:
+                            sq6Var.getClass();
+                            TLRPC.Document b5 = sq6.b((TLRPC.TL_messages_stickerSet) obj, str2);
+                            sq6Var.x = b5;
+                            if (b5 != null) {
+                                sq6Var.s.X(tz5.b(b5), "80_80", tz5.b(sq6Var.w), "80_80", null, null, sq6.c(str2), 0L, null, null, 0);
+                                break;
+                            }
+                            break;
+                    }
+                }
+            });
+            z = true;
+            imageReceiver2.c0(tz5.b(this.w), "80_80", c(str), null, null, 0);
+            imageReceiver.X(tz5.b(this.x), "80_80", tz5.b(this.w), "80_80", null, null, c(str), 0L, null, null, 0);
+        }
+        this.c = z;
+        requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a(canvas);
+    }
+
+    public final void e(int i, int i2) {
+        Paint paint = this.f;
+        Drawable drawable = this.h;
+        TextPaint textPaint = this.e;
+        if (i == 0) {
+            paint.setColor(-16777216);
+            textPaint.setColor(-1);
+            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        } else if (i == 1) {
+            paint.setColor(1275068416);
+            textPaint.setColor(-1);
+            drawable.setColorFilter(null);
+        } else if (i == 2) {
+            paint.setColor(-1);
+            textPaint.setColor(-16777216);
+            drawable.setColorFilter(null);
+        } else {
+            paint.setColor(i2);
+            int i3 = cn.B(i2) < 0.721f ? -1 : -16777216;
+            textPaint.setColor(i3);
+            drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
+    }
+
+    public final void f() {
+        float f;
+        float min;
+        if (this.c) {
+            String str = this.b;
+            TextPaint textPaint = this.e;
+            float measureText = textPaint.measureText(str);
+            int i = this.a;
+            int i2 = this.M;
+            float f2 = (i - i2) - i2;
+            RectF rectF = this.d;
+            float f3 = 2.25f;
+            float f4 = rectF.left + ((this.n || this.y) ? 2.25f : 0.0f) + 21.33f + 3.25f + rectF.right;
+            float f5 = this.H;
+            float f6 = f2 - (f4 * f5);
+            float min2 = Math.min(1.0f, f6 / measureText);
+            this.I = min2;
+            if (min2 < 0.4f) {
+                f = 1.0f;
+                String str2 = this.b;
+                this.J = new StaticLayout(str2, textPaint, ss5.a(str2, textPaint), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            } else {
+                f = 1.0f;
+                this.J = new StaticLayout(this.b, textPaint, (int) Math.ceil(measureText), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             }
+            this.K = 0.0f;
+            this.L = Float.MAX_VALUE;
+            for (int i3 = 0; i3 < this.J.getLineCount(); i3++) {
+                this.K = Math.max(this.K, this.J.getLineWidth(i3));
+                this.L = Math.min(this.L, this.J.getLineLeft(i3));
+            }
+            if (this.J.getLineCount() > 2) {
+                min = 0.3f;
+                this.I = 0.3f;
+            } else {
+                min = Math.min(f, f6 / this.K);
+                this.I = min;
+            }
+            float f7 = rectF.left;
+            if (!this.n && !this.y) {
+                f3 = 0.0f;
+            }
+            this.Q = (this.K * min) + ((f7 + f3 + 21.33f + 3.25f + rectF.right) * f5);
+            this.R = Math.max(f5 * 21.33f, this.J.getHeight() * this.I) + ((rectF.top + rectF.bottom) * f5);
+            this.c = false;
+        }
+    }
+
+    public TLRPC.Document getCodeEmojiDocument() {
+        TLRPC.Document document;
+        return (!this.P || (document = this.x) == null) ? this.w : document;
+    }
+
+    public int getHeightInternal() {
+        int round = Math.round(this.R);
+        int i = this.N;
+        return round + i + i;
+    }
+
+    public float getRadius() {
+        return this.R * 0.2f;
+    }
+
+    public String getText() {
+        return this.b;
+    }
+
+    public int getTypesCount() {
+        return 4;
+    }
+
+    public int getWidthInternal() {
+        int round = Math.round(this.Q);
+        int i = this.M;
+        return round + i + i;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.O = true;
+        if (this.P) {
+            this.s.H();
+        } else {
+            this.r.H();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.O = false;
+        this.r.J();
+        this.s.J();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        f();
+        setMeasuredDimension(getWidthInternal(), getHeightInternal());
+    }
+
+    public void setIsVideo(boolean z) {
+        if (this.P != z && this.O) {
+            ImageReceiver imageReceiver = this.s;
+            ImageReceiver imageReceiver2 = this.r;
             if (z) {
-                j38.e().k(i3, l, Integer.valueOf(this.currentAccount));
-                return;
-            }
-            return;
-        }
-        if (i == j38.v) {
-            if (((Boolean) objArr[2]).booleanValue()) {
-                return;
-            }
-            ArrayList arrayList4 = this.M;
-            if (arrayList4.isEmpty()) {
-                return;
-            }
-            ArrayList arrayList5 = (ArrayList) objArr[0];
-            long longValue2 = ((Long) objArr[1]).longValue();
-            ArrayList arrayList6 = null;
-            for (int i6 = 0; i6 < arrayList4.size(); i6++) {
-                rq6 rq6Var = (rq6) arrayList4.get(i6);
-                fi7 fi7Var2 = rq6Var.h;
-                if (longValue2 == (fi7Var2 != null ? fi7.w0(fi7Var2.k) : 0L) && arrayList5.contains(Integer.valueOf(rq6Var.b))) {
-                    if (arrayList6 == null) {
-                        arrayList6 = new ArrayList();
-                    }
-                    arrayList6.add(Long.valueOf(rq6Var.a));
-                }
-            }
-            if (arrayList6 != null) {
-                for (int i7 = 0; i7 < arrayList6.size(); i7++) {
-                    k(((Long) arrayList6.get(i7)).longValue());
-                }
-                return;
-            }
-            return;
-        }
-        if (i == j38.o0) {
-            Long l2 = (Long) objArr[0];
-            long longValue3 = l2.longValue();
-            if (!i(longValue3) || (arrayList = (ArrayList) mv6Var.f(longValue3)) == null) {
-                return;
-            }
-            ArrayList arrayList7 = (ArrayList) objArr[1];
-            boolean z2 = false;
-            for (int i8 = 0; i8 < arrayList7.size(); i8++) {
-                fi7 fi7Var3 = (fi7) arrayList7.get(i8);
-                int i9 = 0;
-                while (true) {
-                    if (i9 >= arrayList.size()) {
-                        break;
-                    }
-                    if (fi7.F1(((TLRPC.Message) arrayList.get(i9)).from_id) == fi7Var3.d1()) {
-                        if (fi7Var3.O3()) {
-                            arrayList.set(i9, fi7Var3.k);
-                        } else {
-                            arrayList.remove(i9);
-                        }
-                        z2 = true;
-                    } else {
-                        i9++;
-                    }
-                }
-            }
-            if (z2) {
-                j38.e().k(i3, l2, Integer.valueOf(this.currentAccount));
+                imageReceiver2.J();
+                imageReceiver.H();
+            } else {
+                imageReceiver2.H();
+                imageReceiver.J();
             }
         }
+        this.P = z;
+        invalidate();
     }
 
-    public final rq6 h(long j) {
-        return (rq6) this.N.f(j);
+    public void setMaxWidth(int i) {
+        this.a = i;
+        this.c = true;
     }
 
-    public final boolean i(long j) {
-        return this.N.h(j) >= 0;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v3, types: [org.telegram.tlgen.TLMethod_messages_readMessageContents] */
-    /* JADX WARN: Type inference failed for: r1v4, types: [org.telegram.tgnet.TLMethod] */
-    /* JADX WARN: Type inference failed for: r1v7, types: [org.telegram.tlgen.TLMethod_channels_readMessageContents] */
-    /* JADX WARN: Type inference failed for: r8v2, types: [org.telegram.tgnet.ConnectionsManager] */
-    public final void j(long j) {
-        ArrayList arrayList;
-        ?? tLMethod_messages_readMessageContents;
-        if (km3.B(j) || (arrayList = (ArrayList) this.c.f(j)) == null || arrayList.isEmpty()) {
-            return;
-        }
-        mv6 mv6Var = this.d;
-        Integer num = (Integer) mv6Var.f(j);
-        int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        if (num == null || num.intValue() + 60 <= elapsedRealtime) {
-            mv6Var.k(j, Integer.valueOf(elapsedRealtime));
-            int i = 0;
-            if (km3.y(j)) {
-                long j2 = -j;
-                if (hh2.S(this.currentAccount, j2)) {
-                    tLMethod_messages_readMessageContents = new TLMethod_channels_readMessageContents();
-                    int size = arrayList.size();
-                    while (i < size) {
-                        i = yz6.e(((TLRPC.Message) arrayList.get(i)).id, i, 1, tLMethod_messages_readMessageContents.id);
-                    }
-                    tLMethod_messages_readMessageContents.channel = getMessagesController().i1(j2);
-                    getConnectionsManager().sendRequest(tLMethod_messages_readMessageContents, new kq6(this, (byte) 2));
-                }
-            }
-            tLMethod_messages_readMessageContents = new TLMethod_messages_readMessageContents();
-            int size2 = arrayList.size();
-            while (i < size2) {
-                i = yz6.e(((TLRPC.Message) arrayList.get(i)).id, i, 1, tLMethod_messages_readMessageContents.id);
-            }
-            getConnectionsManager().sendRequest(tLMethod_messages_readMessageContents, new kq6(this, (byte) 2));
-        }
-    }
-
-    public final void k(long j) {
-        Utilities.d.b(new jv((Object) this, j, (byte) 20));
-    }
-
-    public final void l(rq6 rq6Var, int i) {
-        getMessagesStorage().a.b(new jk4((Object) this, i, (Object) rq6Var, (byte) 5));
-    }
-
-    public final void m(Location location) {
-        if (location == null || (SystemClock.elapsedRealtimeNanos() - location.getElapsedRealtimeNanos()) / 1000000000 <= 300) {
-            this.s = location;
-            if (location != null) {
-                cn.g3(new xs3((byte) 25));
-            }
-        }
-    }
-
-    public final void n(Location location, boolean z) {
-        Location location2;
-        if (location == null) {
-            return;
-        }
-        this.I = true;
-        if (z || ((location2 = this.s) != null && location2.distanceTo(location) >= 20.0f)) {
-            this.w = SystemClock.elapsedRealtime() - 30000;
-            this.x = false;
-        } else if (this.x) {
-            this.w = SystemClock.elapsedRealtime() - 10000;
-            this.x = false;
-        }
-        m(location);
-    }
-
-    public final void o(int i, long j, boolean z) {
-        rq6 rq6Var = (rq6) this.N.f(j);
-        if (rq6Var != null) {
-            rq6Var.f = i;
-        }
-        getMessagesStorage().a.b(new i12((Object) this, i, j, (byte) 2));
-        if (z) {
-            Utilities.d.b(new jq6(this, (byte) 6));
-        }
-    }
-
-    public final void p() {
-        LocationManager locationManager = this.e;
-        if (this.H) {
-            return;
-        }
-        this.y = SystemClock.elapsedRealtime();
-        this.H = true;
-        Boolean bool = this.O;
-        if (bool == null) {
-            ((b73) a.i()).getClass();
-            bool = Boolean.valueOf(b.b.hasServices());
-            this.O = bool;
-        }
-        if (bool.booleanValue()) {
-            try {
-                ((nc5) this.Q).a.c();
-                return;
-            } catch (Throwable th) {
-                tk4.g(th, true);
-            }
-        }
-        try {
-            this.e.requestLocationUpdates("gps", 1L, 0.0f, this.f);
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-        try {
-            this.e.requestLocationUpdates("network", 1L, 0.0f, this.h);
-        } catch (Exception e2) {
-            tk4.g(e2, true);
-        }
-        try {
-            this.e.requestLocationUpdates("passive", 1L, 0.0f, this.n);
-        } catch (Exception e3) {
-            tk4.g(e3, true);
-        }
-        if (this.s == null) {
-            try {
-                m(locationManager.getLastKnownLocation("gps"));
-                if (this.s == null) {
-                    m(locationManager.getLastKnownLocation("network"));
-                }
-            } catch (Exception e4) {
-                tk4.g(e4, true);
-            }
-        }
-    }
-
-    public final void r(boolean z) {
-        this.H = false;
-        Boolean bool = this.O;
-        if (bool == null) {
-            ((b73) a.i()).getClass();
-            bool = Boolean.valueOf(b.b.hasServices());
-            this.O = bool;
-        }
-        if (bool.booleanValue()) {
-            try {
-                ((b73) a.i()).removeLocationUpdates(this.r);
-                ((nc5) this.Q).a.d();
-            } catch (Throwable th) {
-                tk4.g(th, false);
-            }
-        }
-        qq6 qq6Var = this.f;
-        LocationManager locationManager = this.e;
-        locationManager.removeUpdates(qq6Var);
-        if (z) {
-            locationManager.removeUpdates(this.h);
-            locationManager.removeUpdates(this.n);
-        }
-    }
-
-    public final void t() {
-        Location location;
-        getUserConfig();
-        ArrayList arrayList = this.b;
-        if (!arrayList.isEmpty()) {
-            int i = 0;
-            boolean z = false;
-            while (i < arrayList.size()) {
-                rq6 rq6Var = (rq6) arrayList.get(i);
-                if (rq6Var.c <= getConnectionsManager().getCurrentTime()) {
-                    arrayList.remove(i);
-                    this.a.l(rq6Var.a);
-                    l(rq6Var, 1);
-                    cn.g3(new nq6(this, rq6Var, (byte) 2));
-                    i--;
-                    z = true;
-                }
-                i++;
-            }
-            if (z && arrayList.isEmpty()) {
-                r(true);
-            }
-        }
-        if (!this.H) {
-            if (arrayList.isEmpty() || Math.abs(this.w - SystemClock.elapsedRealtime()) <= 30000) {
-                return;
-            }
-            this.y = SystemClock.elapsedRealtime();
-            p();
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (this.I || Math.abs(this.y - elapsedRealtime) > 10000 || (SystemClock.elapsedRealtime() > this.L && Math.abs(this.w - SystemClock.elapsedRealtime()) >= 2000 && (location = this.s) != null && location.getElapsedRealtimeNanos() / 1000000 >= this.y)) {
-            this.I = false;
-            this.x = true;
-            boolean z2 = SystemClock.elapsedRealtime() - this.w > 2000;
-            this.y = elapsedRealtime;
-            this.w = SystemClock.elapsedRealtime();
-            a(z2);
-        }
+    public void setText(String str) {
+        this.b = str;
+        this.c = true;
+        requestLayout();
     }
 }

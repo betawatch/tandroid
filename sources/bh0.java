@@ -23,9 +23,9 @@ import java.util.TimeZone;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class bh0 implements k2d {
+public final class bh0 implements y0d {
     public int a;
     public boolean b;
     public final Object c;
@@ -33,22 +33,22 @@ public final class bh0 implements k2d {
     public final Object e;
     public Object f;
 
-    /* JADX WARN: Type inference failed for: r0v6, types: [java.io.Serializable, p95[]] */
+    /* JADX WARN: Type inference failed for: r0v6, types: [java.io.Serializable, n95[]] */
     public bh0(String str, String str2) {
         int glCreateProgram = GLES20.glCreateProgram();
         this.a = glCreateProgram;
-        q2e.d();
+        i1e.d();
         a(glCreateProgram, 35633, str);
         a(glCreateProgram, 35632, str2);
         GLES20.glLinkProgram(glCreateProgram);
         int[] iArr = {0};
         GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        q2e.e("Unable to link shader program: \n" + GLES20.glGetProgramInfoLog(glCreateProgram), iArr[0] == 1);
+        i1e.e("Unable to link shader program: \n" + GLES20.glGetProgramInfoLog(glCreateProgram), iArr[0] == 1);
         GLES20.glUseProgram(glCreateProgram);
         this.e = new HashMap();
         int[] iArr2 = new int[1];
         GLES20.glGetProgramiv(glCreateProgram, 35721, iArr2, 0);
-        this.c = new o95[iArr2[0]];
+        this.c = new m95[iArr2[0]];
         for (int i = 0; i < iArr2[0]; i++) {
             int i2 = this.a;
             int[] iArr3 = new int[1];
@@ -68,14 +68,14 @@ public final class bh0 implements k2d {
                 i4++;
             }
             String str3 = new String(bArr, 0, i3);
-            o95 o95Var = new o95(str3, GLES20.glGetAttribLocation(i2, str3));
-            ((o95[]) this.c)[i] = o95Var;
-            ((HashMap) this.e).put(str3, o95Var);
+            m95 m95Var = new m95(str3, GLES20.glGetAttribLocation(i2, str3));
+            ((m95[]) this.c)[i] = m95Var;
+            ((HashMap) this.e).put(str3, m95Var);
         }
         this.f = new HashMap();
         int[] iArr4 = new int[1];
         GLES20.glGetProgramiv(this.a, 35718, iArr4, 0);
-        this.d = new p95[iArr4[0]];
+        this.d = new n95[iArr4[0]];
         for (int i5 = 0; i5 < iArr4[0]; i5++) {
             int i6 = this.a;
             int[] iArr5 = new int[1];
@@ -96,11 +96,11 @@ public final class bh0 implements k2d {
                 i8++;
             }
             String str4 = new String(bArr2, 0, i7);
-            p95 p95Var = new p95(str4, GLES20.glGetUniformLocation(i6, str4), iArr6[0]);
-            ((p95[]) this.d)[i5] = p95Var;
-            ((HashMap) this.f).put(str4, p95Var);
+            n95 n95Var = new n95(str4, GLES20.glGetUniformLocation(i6, str4), iArr6[0]);
+            ((n95[]) this.d)[i5] = n95Var;
+            ((HashMap) this.f).put(str4, n95Var);
         }
-        q2e.d();
+        i1e.d();
     }
 
     public static void a(int i, int i2, String str) {
@@ -109,68 +109,68 @@ public final class bh0 implements k2d {
         GLES20.glCompileShader(glCreateShader);
         int[] iArr = {0};
         GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        q2e.e(GLES20.glGetShaderInfoLog(glCreateShader) + ", source: \n" + str, iArr[0] == 1);
+        i1e.e(GLES20.glGetShaderInfoLog(glCreateShader) + ", source: \n" + str, iArr[0] == 1);
         GLES20.glAttachShader(i, glCreateShader);
         GLES20.glDeleteShader(glCreateShader);
-        q2e.d();
+        i1e.d();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void b() {
         int i;
-        for (o95 o95Var : (o95[]) this.c) {
-            FloatBuffer floatBuffer = o95Var.b;
-            alf.l(floatBuffer, "call setBuffer before bind");
+        for (m95 m95Var : (m95[]) this.c) {
+            FloatBuffer floatBuffer = m95Var.b;
+            tjf.l(floatBuffer, "call setBuffer before bind");
             GLES20.glBindBuffer(34962, 0);
-            GLES20.glVertexAttribPointer(o95Var.a, (int) o95Var.c, 5126, false, 0, (Buffer) floatBuffer);
-            GLES20.glEnableVertexAttribArray(o95Var.a);
-            q2e.d();
+            GLES20.glVertexAttribPointer(m95Var.a, (int) m95Var.c, 5126, false, 0, (Buffer) floatBuffer);
+            GLES20.glEnableVertexAttribArray(m95Var.a);
+            i1e.d();
         }
-        for (p95 p95Var : (p95[]) this.d) {
+        for (n95 n95Var : (n95[]) this.d) {
             boolean z = this.b;
-            int[] iArr = p95Var.d;
-            float[] fArr = p95Var.c;
-            int i2 = p95Var.a;
-            int i3 = p95Var.b;
+            int[] iArr = n95Var.d;
+            float[] fArr = n95Var.c;
+            int i2 = n95Var.a;
+            int i3 = n95Var.b;
             if (i3 == 5124) {
                 GLES20.glUniform1iv(i2, 1, iArr, 0);
-                q2e.d();
+                i1e.d();
             } else if (i3 != 5126) {
                 if (i3 != 35815 && i3 != 36198) {
                     switch (i3) {
                         case 35664:
                             GLES20.glUniform2fv(i2, 1, fArr, 0);
-                            q2e.d();
+                            i1e.d();
                             continue;
                         case 35665:
                             GLES20.glUniform3fv(i2, 1, fArr, 0);
-                            q2e.d();
+                            i1e.d();
                             continue;
                         case 35666:
                             GLES20.glUniform4fv(i2, 1, fArr, 0);
-                            q2e.d();
+                            i1e.d();
                             continue;
                         case 35667:
                             GLES20.glUniform2iv(i2, 1, iArr, 0);
-                            q2e.d();
+                            i1e.d();
                             continue;
                         case 35668:
                             GLES20.glUniform3iv(i2, 1, iArr, 0);
-                            q2e.d();
+                            i1e.d();
                             continue;
                         case 35669:
                             GLES20.glUniform4iv(i2, 1, iArr, 0);
-                            q2e.d();
+                            i1e.d();
                             continue;
                         default:
                             switch (i3) {
                                 case 35675:
                                     GLES20.glUniformMatrix3fv(i2, 1, false, fArr, 0);
-                                    q2e.d();
+                                    i1e.d();
                                     continue;
                                 case 35676:
                                     GLES20.glUniformMatrix4fv(i2, 1, false, fArr, 0);
-                                    q2e.d();
+                                    i1e.d();
                                     continue;
                                 default:
                                     switch (i3) {
@@ -178,18 +178,18 @@ public final class bh0 implements k2d {
                                         case 35679:
                                             break;
                                         default:
-                                            w5c.h(dg9.m(i3, "Unexpected uniform type: "));
+                                            qac.g(bxb.i(i3, "Unexpected uniform type: "));
                                             return;
                                     }
                             }
                     }
                 }
-                if (p95Var.e == 0) {
-                    w5c.h("No call to setSamplerTexId() before bind.");
+                if (n95Var.e == 0) {
+                    qac.g("No call to setSamplerTexId() before bind.");
                     return;
                 }
-                GLES20.glActiveTexture((p95Var.f ? 1 : 0) + 33984);
-                q2e.d();
+                GLES20.glActiveTexture((n95Var.f ? 1 : 0) + 33984);
+                i1e.d();
                 switch (i3) {
                     case 35678:
                         i = 3553;
@@ -203,23 +203,23 @@ public final class bh0 implements k2d {
                         i = 36197;
                         break;
                     default:
-                        w5c.h(dg9.m(i3, "Unexpected sampler type: "));
+                        qac.g(bxb.i(i3, "Unexpected sampler type: "));
                         return;
                 }
-                q2e.b(i, p95Var.e, r7);
+                i1e.b(i, n95Var.e, r7);
                 if (i3 == 35678) {
-                    if (p95Var.g == 9987) {
+                    if (n95Var.g == 9987) {
                         GLES20.glGenerateMipmap(3553);
-                        q2e.d();
+                        i1e.d();
                     }
-                    GLES20.glTexParameteri(3553, 10241, p95Var.g);
-                    q2e.d();
+                    GLES20.glTexParameteri(3553, 10241, n95Var.g);
+                    i1e.d();
                 }
-                GLES20.glUniform1i(i2, p95Var.f ? 1 : 0);
-                q2e.d();
+                GLES20.glUniform1i(i2, n95Var.f ? 1 : 0);
+                i1e.d();
             } else {
                 GLES20.glUniform1fv(i2, 1, fArr, 0);
-                q2e.d();
+                i1e.d();
             }
         }
     }
@@ -229,7 +229,7 @@ public final class bh0 implements k2d {
             return;
         }
         GLES20.glDeleteProgram(this.a);
-        q2e.d();
+        i1e.d();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x0165  */
@@ -244,10 +244,10 @@ public final class bh0 implements k2d {
         long parseLong;
         long parseLong2;
         boolean g;
-        t3f t3fVar;
-        rn2 rn2Var = (rn2) this.f;
+        k2f k2fVar;
+        pn2 pn2Var = (pn2) this.f;
         if (this.b) {
-            w5c.h("do not reuse LogEventBuilder");
+            qac.g("do not reuse LogEventBuilder");
             return;
         }
         boolean z = true;
@@ -255,16 +255,16 @@ public final class bh0 implements k2d {
         z = true;
         z = true;
         this.b = true;
-        r3g r3gVar = new r3g(rn2Var.b, rn2Var.c, this.a, (String) this.c, (vze) this.d);
-        h5f h5fVar = (h5f) this.e;
-        dme dmeVar = new dme(r3gVar, h5fVar);
-        Context context = rn2Var.i.a;
+        i2g i2gVar = new i2g(pn2Var.b, pn2Var.c, this.a, (String) this.c, (mye) this.d);
+        y3f y3fVar = (y3f) this.e;
+        uke ukeVar = new uke(i2gVar, y3fVar);
+        Context context = pn2Var.i.a;
         byte b = 0;
-        int i2 = h5fVar != null ? h5fVar.c : 0;
-        boolean booleanValue = ((Boolean) b0g.i.a()).booleanValue();
-        rud rudVar = null;
-        String str3 = r3gVar.h;
-        int i3 = r3gVar.c;
+        int i2 = y3fVar != null ? y3fVar.c : 0;
+        boolean booleanValue = ((Boolean) syf.i.a()).booleanValue();
+        itd itdVar = null;
+        String str3 = i2gVar.h;
+        int i3 = i2gVar.c;
         if (booleanValue) {
             if (str3 == null || str3.isEmpty()) {
                 str3 = i3 >= 0 ? String.valueOf(i3) : null;
@@ -273,28 +273,28 @@ public final class bh0 implements k2d {
                 if (context == null) {
                     e = Collections.EMPTY_LIST;
                 } else {
-                    ConcurrentHashMap concurrentHashMap = b0g.e;
-                    bzd bzdVar = (bzd) concurrentHashMap.get(str3);
-                    if (bzdVar == null) {
-                        xh8 xh8Var = b0g.c;
-                        u3f f = u3f.f();
-                        xh8Var.getClass();
-                        v0e v0eVar = new v0e(xh8Var, str3, f);
-                        bzdVar = (bzd) concurrentHashMap.putIfAbsent(str3, v0eVar);
-                        if (bzdVar == null) {
-                            bzdVar = v0eVar;
+                    ConcurrentHashMap concurrentHashMap = syf.e;
+                    sxd sxdVar = (sxd) concurrentHashMap.get(str3);
+                    if (sxdVar == null) {
+                        xg8 xg8Var = syf.c;
+                        l2f f = l2f.f();
+                        xg8Var.getClass();
+                        mzd mzdVar = new mzd(xg8Var, str3, f);
+                        sxdVar = (sxd) concurrentHashMap.putIfAbsent(str3, mzdVar);
+                        if (sxdVar == null) {
+                            sxdVar = mzdVar;
                         }
                     }
-                    e = ((u3f) bzdVar.a()).e();
+                    e = ((l2f) sxdVar.a()).e();
                 }
                 Iterator it = e.iterator();
                 while (true) {
                     if (!it.hasNext()) {
                         break;
                     }
-                    t3f t3fVar2 = (t3f) it.next();
-                    if (!t3fVar2.f() || t3fVar2.e() == 0 || t3fVar2.e() == i2) {
-                        if (!b0g.b(b0g.a(b0g.d(context), t3fVar2.g()), t3fVar2.h(), t3fVar2.i())) {
+                    k2f k2fVar2 = (k2f) it.next();
+                    if (!k2fVar2.f() || k2fVar2.e() == 0 || k2fVar2.e() == i2) {
+                        if (!syf.b(syf.a(syf.d(context), k2fVar2.g()), k2fVar2.h(), k2fVar2.i())) {
                             z = false;
                             break;
                         }
@@ -306,19 +306,19 @@ public final class bh0 implements k2d {
                 str3 = i3 >= 0 ? String.valueOf(i3) : null;
             }
             if (str3 != null) {
-                if (context == null || !b0g.c(context)) {
+                if (context == null || !syf.c(context)) {
                     str = null;
                 } else {
-                    HashMap hashMap = b0g.f;
-                    bzd bzdVar2 = (bzd) hashMap.get(str3);
-                    if (bzdVar2 == null) {
-                        xh8 xh8Var2 = b0g.d;
-                        xh8Var2.getClass();
-                        k0e k0eVar = new k0e(xh8Var2, str3, rudVar, z ? (byte) 1 : (byte) 0);
-                        hashMap.put(str3, k0eVar);
-                        bzdVar2 = k0eVar;
+                    HashMap hashMap = syf.f;
+                    sxd sxdVar2 = (sxd) hashMap.get(str3);
+                    if (sxdVar2 == null) {
+                        xg8 xg8Var2 = syf.d;
+                        xg8Var2.getClass();
+                        bzd bzdVar = new bzd(xg8Var2, str3, itdVar, z ? (byte) 1 : (byte) 0);
+                        hashMap.put(str3, bzdVar);
+                        sxdVar2 = bzdVar;
                     }
-                    str = (String) bzdVar2.a();
+                    str = (String) sxdVar2.a();
                 }
                 if (str != null) {
                     int indexOf = str.indexOf(44);
@@ -347,47 +347,47 @@ public final class bh0 implements k2d {
                             sb.append(parseLong2);
                             Log.e("LogSamplerImpl", sb.toString());
                         } else {
-                            s3f j = t3f.j();
+                            j2f j = k2f.j();
                             j.b();
-                            ((t3f) j.b).k(str2);
+                            ((k2f) j.b).k(str2);
                             j.b();
-                            ((t3f) j.b).l(parseLong);
+                            ((k2f) j.b).l(parseLong);
                             j.b();
-                            ((t3f) j.b).m(parseLong2);
-                            mbe c = j.c();
+                            ((k2f) j.b).m(parseLong2);
+                            eae c = j.c();
                             byte byteValue = ((Byte) c.a(1)).byteValue();
                             if (byteValue == 1) {
                                 g = true;
                             } else if (byteValue == 0) {
                                 g = false;
                             } else {
-                                kme kmeVar = kme.c;
-                                kmeVar.getClass();
-                                g = kmeVar.a(c.getClass()).g(c);
+                                ble bleVar = ble.c;
+                                bleVar.getClass();
+                                g = bleVar.a(c.getClass()).g(c);
                                 c.a(2);
                             }
                             if (!g) {
-                                throw new su2();
+                                throw new qu2();
                             }
-                            t3fVar = (t3f) c;
-                            if (t3fVar != null) {
-                                z = b0g.b(b0g.a(b0g.d(context), t3fVar.g()), t3fVar.h(), t3fVar.i());
+                            k2fVar = (k2f) c;
+                            if (k2fVar != null) {
+                                z = syf.b(syf.a(syf.d(context), k2fVar.g()), k2fVar.h(), k2fVar.i());
                             }
                         }
                     }
                 }
-                t3fVar = null;
-                if (t3fVar != null) {
+                k2fVar = null;
+                if (k2fVar != null) {
                 }
             }
         }
         if (!z) {
-            new ulb(rudVar, b).a(Status.e);
+            new vkb(itdVar, b).a(Status.e);
             return;
         }
-        hj4 hj4Var = rn2Var.g;
-        hj4Var.getClass();
-        hj4Var.d(2, new p4f(dmeVar, hj4Var.i));
+        fj4 fj4Var = pn2Var.g;
+        fj4Var.getClass();
+        fj4Var.d(2, new g3f(ukeVar, fj4Var.i));
     }
 
     public final Object e() {
@@ -411,44 +411,44 @@ public final class bh0 implements k2d {
     }
 
     public final void f(String str, float[] fArr) {
-        o95 o95Var = (o95) ((HashMap) this.e).get(str);
-        o95Var.getClass();
-        o95Var.b = (FloatBuffer) ByteBuffer.allocateDirect(fArr.length << 2).order(ByteOrder.nativeOrder()).asFloatBuffer().put(fArr).flip();
-        o95Var.c = (byte) 4;
+        m95 m95Var = (m95) ((HashMap) this.e).get(str);
+        m95Var.getClass();
+        m95Var.b = (FloatBuffer) ByteBuffer.allocateDirect(fArr.length << 2).order(ByteOrder.nativeOrder()).asFloatBuffer().put(fArr).flip();
+        m95Var.c = (byte) 4;
     }
 
     public final void g(String str, float f) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        p95Var.c[0] = f;
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        n95Var.c[0] = f;
     }
 
     public final void h(String str, float[] fArr) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        System.arraycopy(fArr, 0, p95Var.c, 0, fArr.length);
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        System.arraycopy(fArr, 0, n95Var.c, 0, fArr.length);
     }
 
     public final void i(int i, String str) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        p95Var.d[0] = i;
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        n95Var.d[0] = i;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void j(int i, int i2, String str) {
-        p95 p95Var = (p95) ((HashMap) this.f).get(str);
-        p95Var.getClass();
-        p95Var.e = i;
-        p95Var.f = i2;
+        n95 n95Var = (n95) ((HashMap) this.f).get(str);
+        n95Var.getClass();
+        n95Var.e = i;
+        n95Var.f = i2;
     }
 
-    @Override // k2d
-    public final void onError(m2d m2dVar, Exception exc) {
-        tk4.g(exc, true);
+    @Override // y0d
+    public final void onError(a1d a1dVar, Exception exc) {
+        rk4.g(exc, true);
     }
 
-    @Override // k2d
+    @Override // y0d
     public final void onRenderedFirstFrame() {
         MediaController mediaController = (MediaController) this.f;
         ConcurrentHashMap concurrentHashMap = MediaController.N1;
@@ -465,17 +465,17 @@ public final class bh0 implements k2d {
         mediaController.I0.s0(true);
     }
 
-    @Override // k2d
+    @Override // y0d
     public final void onStateChanged(boolean z, int i) {
         int i2 = this.a;
         MediaController mediaController = (MediaController) this.f;
         if (i2 != mediaController.q0) {
             return;
         }
-        mediaController.F0((fi7) this.c, (int[]) this.d, this.b, z, i);
+        mediaController.F0((qh7) this.c, (int[]) this.d, this.b, z, i);
     }
 
-    @Override // k2d
+    @Override // y0d
     public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
         if (((MediaController) this.f).I0 == null || !PhotoViewer.D0() || PhotoViewer.r0().V2 == null) {
             return false;
@@ -484,10 +484,10 @@ public final class bh0 implements k2d {
         return true;
     }
 
-    @Override // k2d
+    @Override // y0d
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
         MediaController mediaController = (MediaController) this.f;
-        float f2 = (((l5a) this.e) != null || i2 == 0) ? 1.0f : (i * f) / i2;
+        float f2 = (((k4a) this.e) != null || i2 == 0) ? 1.0f : (i * f) / i2;
         mediaController.S0 = f2;
         iz izVar = mediaController.P0;
         if (izVar != null) {
@@ -495,19 +495,19 @@ public final class bh0 implements k2d {
         }
     }
 
-    @Override // k2d
+    @Override // y0d
     public final void onSeekFinished(pl plVar) {
     }
 
-    @Override // k2d
+    @Override // y0d
     public final void onSeekStarted(pl plVar) {
     }
 
-    @Override // k2d
+    @Override // y0d
     public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 
-    @Override // k2d
+    @Override // y0d
     public final void onRenderedFirstFrame(pl plVar) {
     }
 
@@ -526,55 +526,55 @@ public final class bh0 implements k2d {
     }
 
     public bh0(Context context, int i, int i2) {
-        this(ayc.U(context, i), ayc.U(context, i2));
+        this(swc.U(context, i), swc.U(context, i2));
     }
 
-    public bh0(rn2 rn2Var, byte[] bArr) {
-        this.f = rn2Var;
-        this.a = rn2Var.e;
-        this.c = rn2Var.d;
-        this.d = rn2Var.f;
-        h5f h5fVar = new h5f();
-        h5fVar.a = 0L;
-        h5fVar.b = 0L;
-        h5fVar.c = 0;
-        if (m5f.a == null) {
-            synchronized (zxe.a) {
-                if (m5f.a == null) {
-                    m5f.a = new m5f[0];
+    public bh0(pn2 pn2Var, byte[] bArr) {
+        this.f = pn2Var;
+        this.a = pn2Var.e;
+        this.c = pn2Var.d;
+        this.d = pn2Var.f;
+        y3f y3fVar = new y3f();
+        y3fVar.a = 0L;
+        y3fVar.b = 0L;
+        y3fVar.c = 0;
+        if (d4f.a == null) {
+            synchronized (qwe.a) {
+                if (d4f.a == null) {
+                    d4f.a = new d4f[0];
                 }
             }
         }
-        h5fVar.d = m5f.a;
-        byte[] bArr2 = qce.b;
-        h5fVar.e = bArr2;
-        h5fVar.f = bArr2;
-        h5fVar.h = "";
-        h5fVar.n = "";
-        h5fVar.r = "";
-        h5fVar.s = 180000L;
-        h5fVar.w = bArr2;
-        h5fVar.x = "";
-        h5fVar.y = qce.a;
-        h5fVar.H = false;
-        this.e = h5fVar;
+        y3fVar.d = d4f.a;
+        byte[] bArr2 = obe.b;
+        y3fVar.e = bArr2;
+        y3fVar.f = bArr2;
+        y3fVar.h = "";
+        y3fVar.n = "";
+        y3fVar.r = "";
+        y3fVar.s = 180000L;
+        y3fVar.w = bArr2;
+        y3fVar.x = "";
+        y3fVar.y = obe.a;
+        y3fVar.H = false;
+        this.e = y3fVar;
         this.b = false;
-        h5fVar.H = eyd.a(rn2Var.a);
-        rn2Var.h.getClass();
-        h5fVar.a = System.currentTimeMillis();
-        rn2Var.h.getClass();
-        h5fVar.b = SystemClock.elapsedRealtime();
-        h5fVar.s = TimeZone.getDefault().getOffset(h5fVar.a) / 1000;
-        h5fVar.f = bArr;
+        y3fVar.H = vwd.a(pn2Var.a);
+        pn2Var.h.getClass();
+        y3fVar.a = System.currentTimeMillis();
+        pn2Var.h.getClass();
+        y3fVar.b = SystemClock.elapsedRealtime();
+        y3fVar.s = TimeZone.getDefault().getOffset(y3fVar.a) / 1000;
+        y3fVar.f = bArr;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public bh0(MediaController mediaController, int i, fi7 fi7Var, int[] iArr, boolean z, l5a l5aVar) {
+    public bh0(MediaController mediaController, int i, qh7 qh7Var, int[] iArr, boolean z, k4a k4aVar) {
         this.f = mediaController;
         this.a = i;
-        this.c = fi7Var;
+        this.c = qh7Var;
         this.d = iArr;
         this.b = z;
-        this.e = l5aVar;
+        this.e = k4aVar;
     }
 }

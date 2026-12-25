@@ -1,32 +1,27 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ka1 implements io9 {
-    public final /* synthetic */ uo9 a;
-    public final /* synthetic */ la1 b;
+public abstract class ka1 extends oa {
+    public final byte d;
+    public final ArrayList e = new ArrayList();
 
-    public ka1(la1 la1Var, uo9 uo9Var) {
-        this.b = la1Var;
-        this.a = uo9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ka1(int i) {
+        this.d = i;
     }
 
-    @Override // io9
-    public final void d(int i, View view) {
-        ab1 ab1Var = this.b.f;
-        uo9 uo9Var = this.a;
-        ma1 ma1Var = (ma1) uo9Var.getAdapter();
-        ta1 ta1Var = (ta1) ma1Var.e.get(i);
-        if (view instanceof d2b) {
-            int i2 = ab1.K;
-            ab1Var.c(ta1Var, (va1) ma1Var, uo9Var);
-        } else {
-            pa1 pa1Var = ab1Var.J;
-            if (pa1Var != null) {
-                pa1Var.h(ta1Var.c, ta1Var.d, false);
-            }
-        }
+    public abstract void F();
+
+    @Override // zn9
+    public final int b() {
+        return this.e.size();
+    }
+
+    @Override // zn9
+    public final int d(int i) {
+        return ((ra1) this.e.get(i)).a;
     }
 }

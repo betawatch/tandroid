@@ -20,14 +20,14 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.SelectionBoundsAdjuster {
+public class ListMenuItemView extends LinearLayout implements xf7, AbsListView.SelectionBoundsAdjuster {
     public final Drawable H;
     public final boolean I;
     public LayoutInflater J;
     public boolean K;
-    public uf7 a;
+    public ff7 a;
     public ImageView b;
     public RadioButton c;
     public TextView d;
@@ -43,7 +43,7 @@ public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.S
 
     public ListMenuItemView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        xh8 R = xh8.R(getContext(), attributeSet, qj9.r, R.attr.listMenuViewStyle);
+        xg8 R = xg8.R(getContext(), attributeSet, qi9.r, R.attr.listMenuViewStyle);
         this.s = R.G(5);
         TypedArray typedArray = (TypedArray) R.c;
         this.w = typedArray.getResourceId(1, -1);
@@ -80,37 +80,37 @@ public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.S
     /* JADX WARN: Removed duplicated region for block: B:13:0x003b  */
     /* JADX WARN: Removed duplicated region for block: B:20:0x0055  */
     /* JADX WARN: Removed duplicated region for block: B:47:0x0115  */
-    @Override // mg7
+    @Override // xf7
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(uf7 uf7Var) {
+    public final void a(ff7 ff7Var) {
         boolean z;
         String sb;
-        this.a = uf7Var;
-        boolean isVisible = uf7Var.isVisible();
-        qf7 qf7Var = uf7Var.n;
+        this.a = ff7Var;
+        boolean isVisible = ff7Var.isVisible();
+        bf7 bf7Var = ff7Var.n;
         int i = 0;
         setVisibility(isVisible ? 0 : 8);
-        setTitle(uf7Var.e);
-        setCheckable(uf7Var.isCheckable());
-        if (qf7Var.o()) {
-            if ((qf7Var.n() ? uf7Var.j : uf7Var.h) != 0) {
+        setTitle(ff7Var.e);
+        setCheckable(ff7Var.isCheckable());
+        if (bf7Var.o()) {
+            if ((bf7Var.n() ? ff7Var.j : ff7Var.h) != 0) {
                 z = true;
-                qf7Var.n();
+                bf7Var.n();
                 if (z) {
-                    uf7 uf7Var2 = this.a;
-                    qf7 qf7Var2 = uf7Var2.n;
-                    if (qf7Var2.o()) {
+                    ff7 ff7Var2 = this.a;
+                    bf7 bf7Var2 = ff7Var2.n;
+                    if (bf7Var2.o()) {
                     }
                 }
                 i = 8;
                 if (i == 0) {
                     TextView textView = this.f;
-                    uf7 uf7Var3 = this.a;
-                    qf7 qf7Var3 = uf7Var3.n;
-                    Context context = qf7Var3.a;
-                    char c = qf7Var3.n() ? uf7Var3.j : uf7Var3.h;
+                    ff7 ff7Var3 = this.a;
+                    bf7 bf7Var3 = ff7Var3.n;
+                    Context context = bf7Var3.a;
+                    char c = bf7Var3.n() ? ff7Var3.j : ff7Var3.h;
                     if (c == 0) {
                         sb = "";
                     } else {
@@ -119,13 +119,13 @@ public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.S
                         if (ViewConfiguration.get(context).hasPermanentMenuKey()) {
                             sb2.append(resources.getString(R.string.abc_prepend_shortcut_label));
                         }
-                        int i2 = qf7Var3.n() ? uf7Var3.k : uf7Var3.i;
-                        uf7.c(i2, 65536, resources.getString(R.string.abc_menu_meta_shortcut_label), sb2);
-                        uf7.c(i2, TLObject.FLAG_12, resources.getString(R.string.abc_menu_ctrl_shortcut_label), sb2);
-                        uf7.c(i2, 2, resources.getString(R.string.abc_menu_alt_shortcut_label), sb2);
-                        uf7.c(i2, 1, resources.getString(R.string.abc_menu_shift_shortcut_label), sb2);
-                        uf7.c(i2, 4, resources.getString(R.string.abc_menu_sym_shortcut_label), sb2);
-                        uf7.c(i2, 8, resources.getString(R.string.abc_menu_function_shortcut_label), sb2);
+                        int i2 = bf7Var3.n() ? ff7Var3.k : ff7Var3.i;
+                        ff7.c(i2, 65536, resources.getString(R.string.abc_menu_meta_shortcut_label), sb2);
+                        ff7.c(i2, TLObject.FLAG_12, resources.getString(R.string.abc_menu_ctrl_shortcut_label), sb2);
+                        ff7.c(i2, 2, resources.getString(R.string.abc_menu_alt_shortcut_label), sb2);
+                        ff7.c(i2, 1, resources.getString(R.string.abc_menu_shift_shortcut_label), sb2);
+                        ff7.c(i2, 4, resources.getString(R.string.abc_menu_sym_shortcut_label), sb2);
+                        ff7.c(i2, 8, resources.getString(R.string.abc_menu_function_shortcut_label), sb2);
                         if (c == '\b') {
                             sb2.append(resources.getString(R.string.abc_menu_delete_shortcut_label));
                         } else if (c == '\n') {
@@ -142,14 +142,14 @@ public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.S
                 if (this.f.getVisibility() != i) {
                     this.f.setVisibility(i);
                 }
-                setIcon(uf7Var.getIcon());
-                setEnabled(uf7Var.isEnabled());
-                setSubMenuArrowVisible(uf7Var.hasSubMenu());
-                setContentDescription(uf7Var.q);
+                setIcon(ff7Var.getIcon());
+                setEnabled(ff7Var.isEnabled());
+                setSubMenuArrowVisible(ff7Var.hasSubMenu());
+                setContentDescription(ff7Var.q);
             }
         }
         z = false;
-        qf7Var.n();
+        bf7Var.n();
         if (z) {
         }
         i = 8;
@@ -157,10 +157,10 @@ public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.S
         }
         if (this.f.getVisibility() != i) {
         }
-        setIcon(uf7Var.getIcon());
-        setEnabled(uf7Var.isEnabled());
-        setSubMenuArrowVisible(uf7Var.hasSubMenu());
-        setContentDescription(uf7Var.q);
+        setIcon(ff7Var.getIcon());
+        setEnabled(ff7Var.isEnabled());
+        setSubMenuArrowVisible(ff7Var.hasSubMenu());
+        setContentDescription(ff7Var.q);
     }
 
     @Override // android.widget.AbsListView.SelectionBoundsAdjuster
@@ -173,15 +173,15 @@ public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.S
         rect.top = this.n.getHeight() + layoutParams.topMargin + layoutParams.bottomMargin + rect.top;
     }
 
-    @Override // mg7
-    public uf7 getItemData() {
+    @Override // xf7
+    public ff7 getItemData() {
         return this.a;
     }
 
     @Override // android.view.View
     public final void onFinishInflate() {
         super.onFinishInflate();
-        WeakHashMap weakHashMap = m4d.a;
+        WeakHashMap weakHashMap = b3d.a;
         setBackground(this.s);
         TextView textView = (TextView) findViewById(R.id.title);
         this.d = textView;
@@ -312,7 +312,7 @@ public class ListMenuItemView extends LinearLayout implements mg7, AbsListView.S
     }
 
     public void setIcon(Drawable drawable) {
-        qf7 qf7Var = this.a.n;
+        bf7 bf7Var = this.a.n;
         boolean z = this.K;
         if (z || this.y) {
             ImageView imageView = this.b;

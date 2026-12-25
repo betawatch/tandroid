@@ -1,22 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class p86 extends l86 {
-    public final /* synthetic */ v86 e;
+public final /* synthetic */ class p86 extends a25 implements q15 {
+    public static final p86 a = new p86(3, s86.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    public p86(v86 v86Var) {
-        this.e = v86Var;
-    }
-
-    @Override // l86
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // l86
-    public final void l(Throwable th) {
-        this.e.v();
+    @Override // q15
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        s86 s86Var = (s86) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
+        }
+        int i = s86.c;
+        do {
+            v = s86Var.v();
+            if (!(v instanceof r16)) {
+                throw null;
+            }
+        } while (s86Var.K(v) < 0);
+        ief.c(s86Var, true, new m86(s86Var));
         throw null;
     }
 }

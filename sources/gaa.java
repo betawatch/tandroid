@@ -1,236 +1,125 @@
 // default package
 
+import android.os.Bundle;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class gaa extends y13 implements jv4 {
-    public final jv4 a;
-    public final k23 b;
-    public final int c;
-    public k23 d;
-    public x13 e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gaa implements jn9, ln9, yp3 {
+    public final /* synthetic */ SaveToGallerySettingsActivity a;
 
-    public gaa(jv4 jv4Var, k23 k23Var) {
-        super(qu2.c, v94.a);
-        this.a = jv4Var;
-        this.b = k23Var;
-        this.c = ((Number) k23Var.fold(0, new qr2((byte) 5))).intValue();
+    public /* synthetic */ gaa(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.a = saveToGallerySettingsActivity;
     }
 
-    @Override // jv4
-    public final Object c(Object obj, x13 x13Var) {
-        try {
-            Object d = d(x13Var, obj);
-            return d == t23.a ? d : nuc.a;
-        } catch (Throwable th) {
-            this.d = new rx3(x13Var.getContext(), th);
-            throw th;
+    @Override // jn9
+    public final boolean G(View view) {
+        return false;
+    }
+
+    @Override // yp3
+    public final boolean J() {
+        return false;
+    }
+
+    @Override // jn9
+    public final void f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (i == saveToGallerySettingsActivity.e) {
+            saveToGallerySettingsActivity.j0().a = !r9.a;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+            return;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:67:0x0190  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0193 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object d(x13 x13Var, Object obj) {
-        List list;
-        Comparable comparable;
-        String str;
-        k23 context = x13Var.getContext();
-        qff.a(context);
-        k23 k23Var = this.d;
-        if (k23Var != context) {
-            int i = 0;
-            if (k23Var instanceof rx3) {
-                String str2 = "\n            Flow exception transparency is violated:\n                Previous 'emit' call has thrown exception " + ((rx3) k23Var).b + ", but then emission attempt of value '" + obj + "' has been detected.\n                Emissions from 'catch' blocks are prohibited in order to avoid unspecified behaviour, 'Flow.catch' operator can be used instead.\n                For a more detailed explanation, please refer to Flow documentation.\n            ";
-                gi6 gi6Var = new gi6(str2);
-                if (gi6Var.hasNext()) {
-                    Object next = gi6Var.next();
-                    if (gi6Var.hasNext()) {
-                        ArrayList arrayList = new ArrayList();
-                        arrayList.add(next);
-                        while (gi6Var.hasNext()) {
-                            arrayList.add(gi6Var.next());
-                        }
-                        list = arrayList;
-                    } else {
-                        list = kq2.a(next);
-                    }
-                } else {
-                    list = y94.a;
-                }
-                List list2 = list;
-                ArrayList arrayList2 = new ArrayList();
-                for (Object obj2 : list2) {
-                    if (!dxb.h((String) obj2)) {
-                        arrayList2.add(obj2);
-                    }
-                }
-                ArrayList arrayList3 = new ArrayList(lq2.c(arrayList2, 10));
-                int size = arrayList2.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj3 = arrayList2.get(i2);
-                    i2++;
-                    String str3 = (String) obj3;
-                    int length = str3.length();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= length) {
-                            i3 = -1;
-                            break;
-                        }
-                        char charAt = str3.charAt(i3);
-                        if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
-                            break;
-                        }
-                        i3++;
-                    }
-                    if (i3 == -1) {
-                        i3 = str3.length();
-                    }
-                    arrayList3.add(Integer.valueOf(i3));
-                }
-                Iterator it = arrayList3.iterator();
-                if (it.hasNext()) {
-                    comparable = (Comparable) it.next();
-                    while (it.hasNext()) {
-                        Comparable comparable2 = (Comparable) it.next();
-                        if (comparable.compareTo(comparable2) > 0) {
-                            comparable = comparable2;
-                        }
-                    }
-                } else {
-                    comparable = null;
-                }
-                Integer num = (Integer) comparable;
-                int intValue = num != null ? num.intValue() : 0;
-                int length2 = str2.length();
-                list.size();
-                int size2 = list.size() - 1;
-                ArrayList arrayList4 = new ArrayList();
-                for (Object obj4 : list2) {
-                    int i4 = i + 1;
-                    if (i < 0) {
-                        throw new ArithmeticException("Index overflow has happened.");
-                    }
-                    String str4 = (String) obj4;
-                    if ((i != 0 && i != size2) || !dxb.h(str4)) {
-                        str4.getClass();
-                        if (intValue >= 0) {
-                            int length3 = str4.length();
-                            if (intValue <= length3) {
-                                length3 = intValue;
-                            }
-                            str = str4.substring(length3);
-                            if (str == null) {
-                                arrayList4.add(str);
-                            }
-                            i = i4;
-                        } else {
-                            vga.n(rl4.p(intValue, "Requested character count ", " is less than zero."));
-                        }
-                    }
-                    str = null;
-                    if (str == null) {
-                    }
-                    i = i4;
-                }
-                StringBuilder sb = new StringBuilder(length2);
-                jq2.e(arrayList4, sb, "\n", "", "", "...", null);
-                throw new IllegalStateException(sb.toString().toString());
+        if (i == saveToGallerySettingsActivity.f) {
+            saveToGallerySettingsActivity.j0().b = !r9.b;
+            saveToGallerySettingsActivity.k0();
+            saveToGallerySettingsActivity.l0();
+            return;
+        }
+        if (((iaa) arrayList.get(i)).a != 1) {
+            if (((iaa) arrayList.get(i)).a == 2) {
+                Bundle bundle = new Bundle();
+                bundle.putLong("dialog_id", ((iaa) arrayList.get(i)).c.d);
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
+                return;
             }
-            if (((Number) context.fold(0, new q15() { // from class: jaa
-                /* JADX WARN: Code restructure failed: missing block: B:26:0x002e, code lost:
-                
-                    if (r4 != null) goto L15;
-                 */
-                @Override // q15
-                /*
-                    Code decompiled incorrectly, please refer to instructions dump.
-                */
-                public final Object invoke(Object obj5, Object obj6) {
-                    int intValue2 = ((Integer) obj5).intValue();
-                    i23 i23Var = (i23) obj6;
-                    j23 key = i23Var.getKey();
-                    i23 i23Var2 = gaa.this.b.get(key);
-                    if (key != nu7.b) {
-                        if (i23Var != i23Var2) {
-                            intValue2 = TLObject.FLAG_31;
-                        }
-                        intValue2++;
-                    } else {
-                        h86 h86Var = (h86) i23Var2;
-                        h86 h86Var2 = (h86) i23Var;
-                        while (true) {
-                            if (h86Var2 != null) {
-                                if (h86Var2 == h86Var || !(h86Var2 instanceof nca)) {
-                                    break;
-                                }
-                                nl2 nl2Var = (nl2) ez.a.getObjectVolatile((nca) h86Var2, v86.a);
-                                h86Var2 = nl2Var != null ? nl2Var.getParent() : null;
-                            } else {
-                                h86Var2 = null;
-                                break;
-                            }
-                        }
-                        if (h86Var2 != h86Var) {
-                            throw new IllegalStateException(("Flow invariant is violated:\n\t\tEmission from another coroutine is detected.\n\t\tChild of " + h86Var2 + ", expected child of " + h86Var + ".\n\t\tFlowCollector is not thread-safe and concurrent emissions are prohibited.\n\t\tTo mitigate this restriction please use 'channelFlow' builder instead of 'flow'").toString());
-                        }
-                    }
-                    return Integer.valueOf(intValue2);
-                }
-            })).intValue() != this.c) {
-                throw new IllegalStateException(("Flow invariant is violated:\n\t\tFlow was collected in " + this.b + ",\n\t\tbut emission happened in " + context + ".\n\t\tPlease refer to 'flow' documentation or use 'flowOn' instead").toString());
+            if (((iaa) arrayList.get(i)).a == 4) {
+                ef efVar = el.L(saveToGallerySettingsActivity.getParentActivity(), uo6.M0(2131747478, null), uo6.M0(2131747479, null), uo6.M0(2131751521, null), new ov9(saveToGallerySettingsActivity, (byte) 18), null).a;
+                efVar.show();
+                efVar.i();
+                return;
             }
-            this.d = context;
+            return;
         }
-        this.e = x13Var;
-        s15 s15Var = iaa.a;
-        jv4 jv4Var = this.a;
-        jv4Var.getClass();
-        Object a = s15Var.a(jv4Var, obj, this);
-        if (!q46.a(a, t23.a)) {
-            this.e = null;
+        Bundle bundle2 = new Bundle();
+        bundle2.putBoolean("onlySelect", true);
+        bundle2.putBoolean("checkCanWrite", false);
+        int i2 = saveToGallerySettingsActivity.a;
+        if (i2 == 2) {
+            bundle2.putInt("dialogsType", 6);
+        } else if (i2 == 4) {
+            bundle2.putInt("dialogsType", 5);
+        } else {
+            bundle2.putInt("dialogsType", 4);
         }
-        return a;
+        bundle2.putBoolean("allowGlobalSearch", false);
+        eq3 eq3Var = new eq3(bundle2);
+        eq3Var.H2 = new gaa(saveToGallerySettingsActivity);
+        saveToGallerySettingsActivity.presentFragment(eq3Var);
     }
 
-    @Override // ki0, u23
-    public final u23 getCallerFrame() {
-        x13 x13Var = this.e;
-        if (x13Var instanceof u23) {
-            return (u23) x13Var;
-        }
-        return null;
+    @Override // yp3
+    public final boolean t(eq3 eq3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, gjc gjcVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ((ps7) arrayList.get(0)).a);
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+        return true;
     }
 
-    @Override // y13, x13
-    public final k23 getContext() {
-        k23 k23Var = this.d;
-        return k23Var == null ? v94.a : k23Var;
+    @Override // yp3
+    public final boolean v(eq3 eq3Var) {
+        return false;
     }
 
-    @Override // ki0
-    public final StackTraceElement getStackTraceElement() {
-        return null;
+    @Override // ln9
+    public final void e() {
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        Throwable a = uv9.a(obj);
-        if (a != null) {
-            this.d = new rx3(getContext(), a);
+    @Override // ln9
+    public final void j(float f) {
+    }
+
+    @Override // jn9
+    public final void x(View view, float f, float f2) {
+    }
+
+    @Override // ln9
+    public final boolean f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((iaa) arrayList.get(i)).a != 2) {
+            return false;
         }
-        x13 x13Var = this.e;
-        if (x13Var != null) {
-            x13Var.resumeWith(obj);
-        }
-        return t23.a;
+        kaa kaaVar = ((iaa) arrayList.get(i)).c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, uo6.M0(2131751203, null), false, null);
+        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, uo6.M0(2131751465, null), false, null);
+        int i2 = d7c.j7;
+        c2.d(d7c.v0(null, i2, false), d7c.v0(null, i2, false));
+        o8 N = el.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
+        c.setOnClickListener(new wf((Object) saveToGallerySettingsActivity, (Object) N, i, (byte) 14));
+        c2.setOnClickListener(new o75(saveToGallerySettingsActivity, N, kaaVar, (byte) 19));
+        return true;
     }
 }

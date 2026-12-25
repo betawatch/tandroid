@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class al implements lsd {
-    private final psd a;
-    private final psd b;
-    private final psd c;
+public final class al implements crd {
+    private final grd a;
+    private final grd b;
+    private final grd c;
 
-    public al(psd psdVar, psd psdVar2, psd psdVar3, psd psdVar4) {
-        this.a = psdVar;
-        this.b = psdVar2;
-        this.c = psdVar3;
+    public al(grd grdVar, grd grdVar2, grd grdVar3, grd grdVar4) {
+        this.a = grdVar;
+        this.b = grdVar2;
+        this.c = grdVar3;
     }
 
-    @Override // psd
+    @Override // grd
     public final /* bridge */ /* synthetic */ Object a() {
-        return new aj((Context) this.a.a(), (ktd) this.b.a(), ((au) this.c).a(), new i());
+        return new aj((Context) this.a.a(), (bsd) this.b.a(), ((au) this.c).a(), new i());
     }
 }

@@ -1,31 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ko6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k56 b;
-    public final /* synthetic */ to6 c;
+    public final /* synthetic */ uo6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ jc6 d;
 
-    public /* synthetic */ ko6(k56 k56Var, to6 to6Var, byte b) {
+    public /* synthetic */ ko6(uo6 uo6Var, String str, jc6 jc6Var, byte b) {
         this.a = b;
-        this.b = k56Var;
-        this.c = to6Var;
+        this.b = uo6Var;
+        this.c = str;
+        this.d = jc6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        to6 to6Var = this.c;
-        k56 k56Var = this.b;
+        byte b2 = 1;
+        jc6 jc6Var = this.d;
+        String str = this.c;
+        uo6 uo6Var = this.b;
         switch (b) {
             case 0:
-                k56Var.run();
-                to6Var.a();
+                cn.g3(new ko6(uo6Var, str, jc6Var, b2));
                 break;
             default:
-                k56Var.run();
-                to6Var.a();
+                cq7.g1().edit().putBoolean("langpack_patched" + str, true).apply();
+                jc6Var.run();
+                uo6Var.Q = false;
                 break;
         }
     }

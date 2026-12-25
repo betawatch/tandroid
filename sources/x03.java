@@ -1,39 +1,15 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class x03 implements y03 {
-    public final ContentInfo a;
+public final class x03 {
+    public final w03 a;
 
-    public x03(ContentInfo contentInfo) {
-        contentInfo.getClass();
-        this.a = contentInfo;
-    }
-
-    @Override // y03
-    public final int a() {
-        return this.a.getFlags();
-    }
-
-    @Override // y03
-    public final ClipData b() {
-        return this.a.getClip();
-    }
-
-    @Override // y03
-    public final ContentInfo e() {
-        return this.a;
-    }
-
-    @Override // y03
-    public final int f() {
-        return this.a.getSource();
+    public x03(w03 w03Var) {
+        this.a = w03Var;
     }
 
     public final String toString() {
-        return "ContentInfoCompat{" + this.a + "}";
+        return this.a.toString();
     }
 }

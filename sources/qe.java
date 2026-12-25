@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class qe extends LinearLayout implements e8c {
+public final class qe extends LinearLayout implements w6c {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -53,8 +53,8 @@ public final class qe extends LinearLayout implements e8c {
         ((View) getParent()).getLocationOnScreen(this.d);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float z = rl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
-        float z2 = rl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
+        float z = pl4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
+        float z2 = pl4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
         if (z == this.f && z2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -87,9 +87,9 @@ public final class qe extends LinearLayout implements e8c {
                 rectF = cn.P;
                 rectF.set((getWidth() - scaleX) / 2.0f, (getHeight() - scaleY) / 2.0f, (getWidth() + scaleX) / 2.0f, (getHeight() + scaleY) / 2.0f);
             }
-            io0 io0Var = efVar.H0;
-            if (io0Var != null) {
-                io0Var.s(M);
+            ho0 ho0Var = efVar.H0;
+            if (ho0Var != null) {
+                ho0Var.s(M);
                 Matrix matrix = efVar.G0;
                 Matrix matrix2 = this.e;
                 matrix2.set(matrix);
@@ -180,7 +180,7 @@ public final class qe extends LinearLayout implements e8c {
         int i3;
         int measuredHeight;
         int i4;
-        th6 th6Var;
+        rh6 rh6Var;
         ViewGroup viewGroup;
         ef efVar = this.w;
         byte b = efVar.j0;
@@ -199,7 +199,7 @@ public final class qe extends LinearLayout implements e8c {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int g = j19.g(48.0f, paddingLeft, TLObject.FLAG_30);
+        int g = k09.g(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = efVar.x0;
         if (viewGroup2 != null) {
@@ -212,7 +212,7 @@ public final class qe extends LinearLayout implements e8c {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(cn.M(j19.E(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(cn.M(k09.E(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -222,9 +222,9 @@ public final class qe extends LinearLayout implements e8c {
         } else {
             i3 = paddingTop;
         }
-        e9b e9bVar = efVar.f;
-        if (e9bVar != null) {
-            e9bVar.measure(g, i2);
+        f8b f8bVar = efVar.f;
+        if (f8bVar != null) {
+            f8bVar.measure(g, i2);
         }
         FrameLayout frameLayout = efVar.s;
         if (frameLayout != null) {
@@ -238,9 +238,9 @@ public final class qe extends LinearLayout implements e8c {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) efVar.h.getLayoutParams();
             i3 -= (efVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        yj9 yj9Var = efVar.o0;
-        if (yj9Var != null) {
-            yj9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(efVar.e0), TLObject.FLAG_30));
+        yi9 yi9Var = efVar.o0;
+        if (yi9Var != null) {
+            yi9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(efVar.e0), TLObject.FLAG_30));
             i3 -= efVar.o0.getMeasuredHeight();
         }
         View view = efVar.Z;
@@ -283,18 +283,18 @@ public final class qe extends LinearLayout implements e8c {
                 measuredHeight = efVar.r.getMeasuredHeight() + layoutParams5.bottomMargin;
                 i4 = layoutParams5.topMargin;
             } else {
-                y14 y14Var = efVar.n;
-                if (y14Var != null) {
-                    y14Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
+                w14 w14Var = efVar.n;
+                if (w14Var != null) {
+                    w14Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
                     if (efVar.n.getVisibility() != 8) {
                         LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) efVar.n.getLayoutParams();
                         measuredHeight = efVar.n.getMeasuredHeight() + layoutParams6.bottomMargin;
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                th6Var = efVar.y0;
-                if (th6Var != null) {
-                    th6Var.measure(g, View.MeasureSpec.makeMeasureSpec(cn.M(4.0f), TLObject.FLAG_30));
+                rh6Var = efVar.y0;
+                if (rh6Var != null) {
+                    rh6Var.measure(g, View.MeasureSpec.makeMeasureSpec(cn.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) efVar.y0.getLayoutParams();
                     int measuredHeight2 = i3 - ((efVar.y0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     efVar.z0.measure(g, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -303,8 +303,8 @@ public final class qe extends LinearLayout implements e8c {
                 }
             }
             i3 -= measuredHeight + i4;
-            th6Var = efVar.y0;
-            if (th6Var != null) {
+            rh6Var = efVar.y0;
+            if (rh6Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (efVar.a0 ? cn.M(8.0f) : 0));
@@ -333,7 +333,7 @@ public final class qe extends LinearLayout implements e8c {
         super.requestLayout();
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void updateColors() {
         int f;
         int f2;
@@ -349,51 +349,51 @@ public final class qe extends LinearLayout implements e8c {
                 }
                 FrameLayout frameLayout = efVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    l8c.B1(efVar.V0, efVar.r.getBackground());
+                    d7c.B1(efVar.V0, efVar.r.getBackground());
                 }
-                io0 io0Var = efVar.H0;
-                if (io0Var != null) {
-                    io0Var.updateColors();
+                ho0 ho0Var = efVar.H0;
+                if (ho0Var != null) {
+                    ho0Var.updateColors();
                 }
                 qe qeVar = efVar.b1;
                 if (qeVar != null) {
                     qeVar.invalidate();
                 }
             }
-            th6 th6Var = efVar.y0;
-            if (th6Var != null) {
-                th6Var.setProgressColor(efVar.f(l8c.z5));
-                efVar.y0.setBackColor(efVar.f(l8c.A5));
+            rh6 rh6Var = efVar.y0;
+            if (rh6Var != null) {
+                rh6Var.setProgressColor(efVar.f(d7c.z5));
+                efVar.y0.setBackColor(efVar.f(d7c.A5));
                 efVar.y0.invalidate();
             }
-            if (efVar.w != null && (f = efVar.f(l8c.u5)) != efVar.e1) {
+            if (efVar.w != null && (f = efVar.f(d7c.u5)) != efVar.e1) {
                 efVar.e1 = f;
                 cn.y3(efVar.w, f);
             }
             if (efVar.h1) {
                 return;
             }
-            e9b e9bVar = efVar.f;
-            if (e9bVar != null && e9bVar.getCurrentTextColor() == efVar.f1) {
-                e9b e9bVar2 = efVar.f;
-                int f3 = efVar.f(l8c.d5);
+            f8b f8bVar = efVar.f;
+            if (f8bVar != null && f8bVar.getCurrentTextColor() == efVar.f1) {
+                f8b f8bVar2 = efVar.f;
+                int f3 = efVar.f(d7c.d5);
                 efVar.f1 = f3;
-                e9bVar2.setTextColor(f3);
+                f8bVar2.setTextColor(f3);
             }
-            y14 y14Var = efVar.n;
-            if (y14Var == null || y14Var.getCurrentTextColor() != efVar.g1) {
+            w14 w14Var = efVar.n;
+            if (w14Var == null || w14Var.getCurrentTextColor() != efVar.g1) {
                 return;
             }
-            y14 y14Var2 = efVar.n;
-            int f4 = efVar.f(efVar.a0 ? l8c.s6 : l8c.d5);
+            w14 w14Var2 = efVar.n;
+            int f4 = efVar.f(efVar.a0 ? d7c.s6 : d7c.d5);
             efVar.g1 = f4;
-            y14Var2.setTextColor(f4);
+            w14Var2.setTextColor(f4);
         } catch (Exception e) {
-            tk4.g(e, true);
+            rk4.g(e, true);
         }
     }
 
-    @Override // e8c
+    @Override // w6c
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,127 +1,33 @@
 // default package
 
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class sif {
-    public static long[] a(RandomAccessFile randomAccessFile, long j, long j2, String str) {
-        long[] c;
-        int b = b(str);
-        int i = 0;
-        while (8 + j <= j2) {
-            int i2 = i + 1;
-            if (i >= 4096 || (c = c(randomAccessFile, j, j2)) == null) {
-                return null;
-            }
-            if (c[2] == b) {
-                return c;
-            }
-            i = i2;
-            j = c[1];
-        }
-        return null;
+    public static ArrayList a(byte[] bArr) {
+        ArrayList arrayList = new ArrayList(3);
+        arrayList.add(bArr);
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
+        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
+        return arrayList;
     }
 
-    public static int b(String str) {
-        return (str.charAt(0) << 24) | (str.charAt(1) << 16) | (str.charAt(2) << '\b') | str.charAt(3);
-    }
-
-    public static long[] c(RandomAccessFile randomAccessFile, long j, long j2) {
-        randomAccessFile.seek(j);
-        long readInt = randomAccessFile.readInt() & 4294967295L;
-        int readInt2 = randomAccessFile.readInt();
-        long j3 = 8 + j;
-        if (readInt == 1) {
-            j3 = j + 16;
-            if (j3 > j2) {
-                return null;
+    public static long b(byte b, byte b2) {
+        int i;
+        int i2 = b & 255;
+        int i3 = b & 3;
+        if (i3 != 0) {
+            i = 2;
+            if (i3 != 1 && i3 != 2) {
+                i = b2 & 63;
             }
-            readInt = randomAccessFile.readLong();
-        } else if (readInt == 0) {
-            readInt = j2 - j;
+        } else {
+            i = 1;
         }
-        if (readInt < j3 - j) {
-            return null;
-        }
-        long j4 = j + readInt;
-        if (j4 <= j2) {
-            return new long[]{j3, j4, readInt2};
-        }
-        return null;
-    }
-
-    public static long[] d(File file) {
-        long[] c;
-        long[] e;
-        if (file != null && file.exists()) {
-            try {
-                RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
-                try {
-                    long[] a = a(randomAccessFile, 0L, randomAccessFile.length(), "moov");
-                    if (a != null) {
-                        long j = a[0];
-                        long j2 = a[1];
-                        int i = 0;
-                        while (8 + j <= j2) {
-                            int i2 = i + 1;
-                            if (i >= 4096 || (c = c(randomAccessFile, j, j2)) == null) {
-                                break;
-                            }
-                            if (c[2] == b("trak") && (e = e(randomAccessFile, c[0], c[1])) != null) {
-                                randomAccessFile.close();
-                                return e;
-                            }
-                            j = c[1];
-                            i = i2;
-                        }
-                    }
-                    randomAccessFile.close();
-                    return null;
-                } finally {
-                }
-            } catch (IOException unused) {
-            }
-        }
-        return null;
-    }
-
-    public static long[] e(RandomAccessFile randomAccessFile, long j, long j2) {
-        long[] a = a(randomAccessFile, j, j2, "mdia");
-        if (a == null) {
-            return null;
-        }
-        long[] a2 = a(randomAccessFile, a[0], a[1], "hdlr");
-        long[] a3 = a(randomAccessFile, a[0], a[1], "mdhd");
-        if (a2 == null || a3 == null) {
-            return null;
-        }
-        long j3 = a2[1];
-        long j4 = a2[0];
-        if (j3 - j4 < 12 || a3[1] - a3[0] < 24) {
-            return null;
-        }
-        randomAccessFile.seek(j4 + 8);
-        if (randomAccessFile.readInt() != b("vide")) {
-            return null;
-        }
-        randomAccessFile.seek(a3[0]);
-        int readInt = randomAccessFile.readInt() >>> 24;
-        if (readInt == 1 && a3[1] - a3[0] < 32) {
-            return null;
-        }
-        randomAccessFile.seek(a3[0] + (readInt == 1 ? 20 : 12));
-        int readInt2 = randomAccessFile.readInt();
-        if (readInt2 <= 0) {
-            return null;
-        }
-        long readLong = readInt == 1 ? randomAccessFile.readLong() : randomAccessFile.readInt() & 4294967295L;
-        long j5 = 0;
-        if (readLong > 0 && readLong < 9223372036854775L) {
-            j5 = (readLong * 1000) / readInt2;
-        }
-        return new long[]{readInt2, j5};
+        int i4 = i2 >> 3;
+        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
     }
 }

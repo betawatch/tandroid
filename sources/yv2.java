@@ -1,141 +1,98 @@
 // default package
 
-import j$.util.Objects;
-import java.io.IOException;
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class yv2 implements jd7, jy3 {
-    public final Integer a;
-    public lr b;
-    public iy3 c;
-    public final /* synthetic */ aw2 d;
+public abstract class yv2 extends nj0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    public yv2(aw2 aw2Var, Integer num) {
-        this.d = aw2Var;
-        this.b = aw2Var.b(null);
-        this.c = new iy3(aw2Var.d.c, 0, null);
-        this.a = num;
-    }
-
-    @Override // jy3
-    public final void J(int i, fd7 fd7Var) {
-        if (b(i, fd7Var)) {
-            this.c.e();
+    @Override // nj0
+    public final void e() {
+        for (xv2 xv2Var : this.i.values()) {
+            xv2Var.a.d(xv2Var.b);
         }
     }
 
-    @Override // jd7
-    public final void O(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, int i2) {
-        if (b(i, fd7Var)) {
-            lr lrVar = this.b;
-            lrVar.i(new cp((Object) lrVar, (Object) rn6Var, (Object) c(w67Var, fd7Var), i2, (byte) 5));
+    @Override // nj0
+    public final void g() {
+        for (xv2 xv2Var : this.i.values()) {
+            xv2Var.a.f(xv2Var.b);
         }
     }
 
-    @Override // jy3
-    public final void a(int i, fd7 fd7Var, Exception exc) {
-        if (b(i, fd7Var)) {
-            this.c.d(exc);
+    @Override // nj0
+    public void k() {
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            ((xv2) it.next()).a.k();
         }
     }
 
-    public final boolean b(int i, fd7 fd7Var) {
-        fd7 fd7Var2;
-        Integer num = this.a;
-        aw2 aw2Var = this.d;
-        if (fd7Var != null) {
-            fd7Var2 = aw2Var.u(num, fd7Var);
-            if (fd7Var2 == null) {
-                return false;
+    @Override // nj0
+    public void q() {
+        HashMap hashMap = this.i;
+        for (xv2 xv2Var : hashMap.values()) {
+            nj0 nj0Var = xv2Var.a;
+            wv2 wv2Var = xv2Var.c;
+            nj0Var.p(xv2Var.b);
+            nj0Var.s(wv2Var);
+            nj0Var.r(wv2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract qc7 u(Integer num, qc7 qc7Var);
+
+    public abstract void x(Integer num, nj0 nj0Var, lbc lbcVar);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [rc7, vv2] */
+    public final void y(final Integer num, nj0 nj0Var) {
+        HashMap hashMap = this.i;
+        tjf.f(!hashMap.containsKey(num));
+        ?? r1 = new rc7() { // from class: vv2
+            @Override // rc7
+            public final void a(nj0 nj0Var2, lbc lbcVar) {
+                yv2.this.x(num, nj0Var2, lbcVar);
             }
-        } else {
-            fd7Var2 = null;
-        }
-        int w = aw2Var.w(i, num);
-        lr lrVar = this.b;
-        if (lrVar.b != w || !Objects.equals((fd7) lrVar.c, fd7Var2)) {
-            this.b = new lr(aw2Var.c.d, w, (Object) fd7Var2, (byte) 10);
-        }
-        iy3 iy3Var = this.c;
-        if (iy3Var.a == w && Objects.equals(iy3Var.b, fd7Var2)) {
-            return true;
-        }
-        this.c = new iy3(aw2Var.d.c, w, fd7Var2);
-        return true;
-    }
-
-    public final w67 c(w67 w67Var, fd7 fd7Var) {
-        long j = w67Var.f;
-        aw2 aw2Var = this.d;
-        Integer num = this.a;
-        long v = aw2Var.v(j, num);
-        long j2 = w67Var.g;
-        long v2 = aw2Var.v(j2, num);
-        return (v == j && v2 == j2) ? w67Var : new w67(w67Var.a, w67Var.b, w67Var.c, w67Var.d, w67Var.e, v, v2);
-    }
-
-    @Override // jd7
-    public final void i(int i, fd7 fd7Var, w67 w67Var) {
-        if (b(i, fd7Var)) {
-            lr lrVar = this.b;
-            lrVar.i(new wu6(lrVar, c(w67Var, fd7Var), (byte) 10));
+        };
+        wv2 wv2Var = new wv2(this, num);
+        hashMap.put(num, new xv2(nj0Var, r1, wv2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        nj0Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) nj0Var.c.d;
+        tc7 tc7Var = new tc7();
+        tc7Var.a = handler;
+        tc7Var.b = wv2Var;
+        copyOnWriteArrayList.add(tc7Var);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList2 = nj0Var.d.c;
+        fy3 fy3Var = new fy3();
+        fy3Var.a = handler2;
+        fy3Var.b = wv2Var;
+        copyOnWriteArrayList2.add(fy3Var);
+        jw8 jw8Var = this.g;
+        jw8Var.getClass();
+        wf3 wf3Var = this.h;
+        wf3Var.getClass();
+        nj0Var.l(r1, jw8Var, wf3Var);
+        if (this.b.isEmpty()) {
+            nj0Var.d(r1);
         }
     }
 
-    @Override // jd7
-    public final void k(int i, fd7 fd7Var, w67 w67Var) {
-        if (b(i, fd7Var)) {
-            lr lrVar = this.b;
-            w67 c = c(w67Var, fd7Var);
-            fd7 fd7Var2 = (fd7) lrVar.c;
-            fd7Var2.getClass();
-            lrVar.i(new ez2((Object) lrVar, (Object) fd7Var2, (Object) c, (byte) 18));
-        }
+    public long v(long j, Integer num) {
+        return j;
     }
 
-    @Override // jy3
-    public final void m(int i, fd7 fd7Var, o7g o7gVar) {
-        if (b(i, fd7Var)) {
-            this.c.a(o7gVar);
-        }
-    }
-
-    @Override // jy3
-    public final void o(int i, fd7 fd7Var, int i2) {
-        if (b(i, fd7Var)) {
-            this.c.c(i2);
-        }
-    }
-
-    @Override // jd7
-    public final void t(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var) {
-        if (b(i, fd7Var)) {
-            lr lrVar = this.b;
-            lrVar.i(new hd7(lrVar, rn6Var, c(w67Var, fd7Var), (byte) 1));
-        }
-    }
-
-    @Override // jd7
-    public final void v(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var) {
-        if (b(i, fd7Var)) {
-            lr lrVar = this.b;
-            lrVar.i(new hd7(lrVar, rn6Var, c(w67Var, fd7Var), (byte) 0));
-        }
-    }
-
-    @Override // jd7
-    public final void x(int i, fd7 fd7Var, rn6 rn6Var, w67 w67Var, IOException iOException, boolean z) {
-        if (b(i, fd7Var)) {
-            lr lrVar = this.b;
-            lrVar.i(new nh(lrVar, rn6Var, c(w67Var, fd7Var), iOException, z));
-        }
-    }
-
-    @Override // jy3
-    public final void z(int i, fd7 fd7Var) {
-        if (b(i, fd7Var)) {
-            this.c.b();
-        }
+    public int w(int i, Integer num) {
+        return i;
     }
 }

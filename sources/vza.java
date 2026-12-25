@@ -1,23 +1,29 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class vza extends FragmentContextView {
-    public final /* synthetic */ a2b a1;
+public abstract class vza extends un9 implements apb {
+    public int i3;
+    public int j3;
+    public int k3;
+    public int l3;
+    public boolean m3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vza(a2b a2bVar, Context context, e eVar, a2b a2bVar2, h8c h8cVar) {
-        super(context, eVar, a2bVar2, false, h8cVar);
-        this.a1 = a2bVar;
+    @Override // apb
+    public final void b(int[] iArr) {
+        if (this.m3) {
+            iArr[0] = getPaddingTop() - cn.M(2.0f);
+            iArr[1] = getMeasuredHeight() - getPaddingBottom();
+        } else {
+            iArr[0] = (getPaddingTop() - cn.M(2.0f)) - this.k3;
+            iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.l3;
+        }
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        a2b a2bVar = this.a1;
-        a2bVar.G0.j(a2bVar.H0, i == 0, true);
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.i3 = i2;
+        this.j3 = i4;
+        super.setPadding(i, i2, i3, i4);
     }
 }

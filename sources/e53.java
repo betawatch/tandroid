@@ -1,133 +1,41 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Optional;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
-import java.util.NavigableSet;
-import java.util.TreeSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class e53 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final byte f = 15;
-    public static final c53 g = new c53();
-    public static final d53 h = new d53((byte) 0);
-    public static final q33 i = new q33((byte) 3);
-    public final AtomicInteger a = new AtomicInteger(0);
-    public final am4 b;
-    public final lf1 c;
-    public final r33 d;
+public final class e53 implements Executor {
+    public final ExecutorService a;
+    public final Object b = new Object();
+    public Task c = Tasks.forResult(null);
 
-    public e53(am4 am4Var, lf1 lf1Var, r33 r33Var) {
-        this.b = am4Var;
-        this.c = lf1Var;
-        this.d = r33Var;
+    public e53(ExecutorService executorService) {
+        this.a = executorService;
     }
 
-    public static void b(List list) {
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            ((File) it.next()).delete();
+    public final Task a(Runnable runnable) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new qf(runnable, (byte) 6));
+            this.c = continueWithTask;
         }
+        return continueWithTask;
     }
 
-    public static String f(File file) {
-        byte[] bArr = new byte[TLObject.FLAG_13];
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        FileInputStream fileInputStream = new FileInputStream(file);
-        while (true) {
-            try {
-                int read = fileInputStream.read(bArr);
-                if (read <= 0) {
-                    String str = new String(byteArrayOutputStream.toByteArray(), e);
-                    fileInputStream.close();
-                    return str;
-                }
-                byteArrayOutputStream.write(bArr, 0, read);
-            } catch (Throwable th) {
-                try {
-                    fileInputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
+    public final Task b(r33 r33Var) {
+        Task continueWithTask;
+        synchronized (this.b) {
+            continueWithTask = this.c.continueWithTask(this.a, new uq2(r33Var, (byte) 6));
+            this.c = continueWithTask;
         }
+        return continueWithTask;
     }
 
-    public static void g(File file, String str) {
-        OutputStreamWriter outputStreamWriter = new OutputStreamWriter(new FileOutputStream(file), e);
-        try {
-            outputStreamWriter.write(str);
-            outputStreamWriter.close();
-        } catch (Throwable th) {
-            try {
-                outputStreamWriter.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
-        }
-    }
-
-    public final w43 a(String str, nb0 nb0Var) {
-        String str2 = nb0Var.b;
-        return (Build.VERSION.SDK_INT < 37 || !(str2.equals("crash") || str2.equals("ndk-crash"))) ? nb0Var : (w43) Optional.of(this.b.b(str, "profiling-manager-info")).filter(new zi((byte) 4)).flatMap(new m20((byte) 5)).map(new hi1(nb0Var, (byte) 1)).orElse(nb0Var);
-    }
-
-    public final ArrayList c() {
-        ArrayList arrayList = new ArrayList();
-        am4 am4Var = this.b;
-        arrayList.addAll(am4.e(((File) am4Var.f).listFiles()));
-        arrayList.addAll(am4.e(((File) am4Var.h).listFiles()));
-        d53 d53Var = h;
-        Collections.sort(arrayList, d53Var);
-        List e2 = am4.e(((File) am4Var.e).listFiles());
-        Collections.sort(e2, d53Var);
-        arrayList.addAll(e2);
-        return arrayList;
-    }
-
-    public final NavigableSet d() {
-        return new TreeSet(am4.e(((File) this.b.d).list())).descendingSet();
-    }
-
-    public final void e(w43 w43Var, String str, boolean z) {
-        am4 am4Var = this.b;
-        int i2 = this.c.c().a.a;
-        g.getClass();
-        try {
-            g(am4Var.b(str, yz6.m("event", String.format(Locale.US, "%010d", Integer.valueOf(this.a.getAndIncrement())), z ? "_" : "")), c53.a.H0(w43Var));
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Could not persist event for session " + str, e2);
-        }
-        q33 q33Var = new q33((byte) 4);
-        File file = new File((File) am4Var.d, str);
-        file.mkdirs();
-        List<File> e3 = am4.e(file.listFiles(q33Var));
-        Collections.sort(e3, new d53((byte) 1));
-        int size = e3.size();
-        for (File file2 : e3) {
-            if (size <= i2) {
-                return;
-            }
-            am4.d(file2);
-            size--;
-        }
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 }

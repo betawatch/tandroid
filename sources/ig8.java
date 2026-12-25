@@ -1,91 +1,127 @@
 // default package
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tlgen.TLMethod_auth_finishPasskeyLogin;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ig8 implements i73 {
-    public final /* synthetic */ xu6 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
+public final class ig8 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wg8 b;
 
-    public ig8(xu6 xu6Var, Context context, int i) {
-        this.a = xu6Var;
-        this.b = context;
-        this.c = i;
+    public /* synthetic */ ig8(wg8 wg8Var, byte b) {
+        this.a = b;
+        this.b = wg8Var;
     }
 
-    @Override // i73
-    public final void b(Object obj) {
-        w45 w45Var = (w45) obj;
-        boolean z = w45Var instanceof m28;
-        xu6 xu6Var = this.a;
-        if (z) {
-            xu6Var.a(0L, null, "EMPTY");
-            return;
-        }
-        if (w45Var instanceof t45) {
-            xu6Var.a(0L, null, "CANCELLED");
-        } else if (w45Var instanceof x45) {
-            xu6Var.a(0L, null, "CANCELLED");
-        } else if (w45Var != null) {
-            xu6Var.a(0L, null, w45Var.getMessage());
-        }
-    }
-
-    @Override // i73
-    public final void onResult(Object obj) {
-        final xu6 xu6Var = this.a;
-        f73 f73Var = ((z45) obj).a;
-        TLMethod_auth_finishPasskeyLogin tLMethod_auth_finishPasskeyLogin = new TLMethod_auth_finishPasskeyLogin();
-        tLMethod_auth_finishPasskeyLogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) f73Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            tLMethod_auth_finishPasskeyLogin.credential.id = jSONObject.getString("id");
-            tLMethod_auth_finishPasskeyLogin.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
-            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-            inputpasskeyresponselogin.client_data = tL_dataJSON;
-            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            inputpasskeyresponselogin.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
-            tLMethod_auth_finishPasskeyLogin.credential.response = inputpasskeyresponselogin;
-            ef efVar = new ef(3, null, this.b);
-            efVar.r(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                tLMethod_auth_finishPasskeyLogin.flags |= 1;
-                tLMethod_auth_finishPasskeyLogin.from_dc_id = currentDatacenterId;
-                tLMethod_auth_finishPasskeyLogin.from_auth_key_id = currentAuthKeyId;
-            }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_auth_finishPasskeyLogin, new oc((byte) 0), new g55(efVar, xu6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            efVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: hg8
-                @Override // android.content.DialogInterface.OnCancelListener
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    xu6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
+        byte b = this.a;
+        wg8 wg8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!wg8Var.d1 && wg8Var.X0 != 0 && wg8Var.c0[0].length() == wg8Var.X0) {
+                    wg8Var.P.callOnClick();
+                    break;
                 }
-            });
-        } catch (Exception e) {
-            tk4.g(e, true);
-            xu6Var.a(0L, null, e.getMessage());
+                break;
+            default:
+                ArrayList arrayList = wg8Var.Y0;
+                HashMap hashMap = wg8Var.a1;
+                if (!wg8Var.d1) {
+                    wg8Var.d1 = true;
+                    String i = an8.i(wg8Var.c0[1].getText().toString(), false);
+                    wg8Var.c0[1].setText(i);
+                    ns5 ns5Var = (ns5) wg8Var.c0[2];
+                    if (i.length() == 0) {
+                        ns5Var.setHintText((String) null);
+                        ns5Var.setHint(uo6.M0(2131746937, null));
+                        wg8Var.c0[0].setText(uo6.M0(2131752057, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str2 = i.substring(i2) + wg8Var.c0[2].getText().toString();
+                                        wg8Var.c0[1].setText(substring);
+                                        str = str2;
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + wg8Var.c0[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = wg8Var.c0[1];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
+                            ns5Var.setHintText((String) null);
+                            ns5Var.setHint(uo6.M0(2131746937, null));
+                            wg8Var.c0[0].setText(uo6.M0(2131742205, null));
+                        } else {
+                            wg8Var.c0[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str4 = (String) wg8Var.b1.get(i);
+                            if (str4 != null) {
+                                ns5Var.setHintText(str4.replace('X', (char) 8211));
+                                ns5Var.setHint((CharSequence) null);
+                            }
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = wg8Var.c0[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            ns5Var.requestFocus();
+                            ns5Var.setText(str);
+                            ns5Var.setSelection(ns5Var.length());
+                        }
+                    }
+                    wg8Var.d1 = false;
+                    break;
+                }
+                break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

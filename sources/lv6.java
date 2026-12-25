@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class lv6 implements ia6 {
-    public static final lv6 a = new lv6();
-    public static final u39 b = new u39("kotlin.Long", t39.e);
+public abstract class lv6 {
+    public static final byte[] a;
 
-    @Override // ia6
-    public final void b(u50 u50Var, Object obj) {
-        u50Var.e(((Number) obj).longValue());
-    }
-
-    @Override // ia6
-    public final Object c(u8g u8gVar) {
-        return Long.valueOf(u8gVar.g());
-    }
-
-    @Override // ia6
-    public final fra d() {
-        return b;
+    static {
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < 10; i++) {
+            bArr[i + 48] = (byte) i;
+        }
+        for (int i2 = 0; i2 < 26; i2++) {
+            byte b = (byte) (i2 + 10);
+            bArr[i2 + 65] = b;
+            bArr[i2 + 97] = b;
+        }
+        a = bArr;
     }
 }

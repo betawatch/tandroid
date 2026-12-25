@@ -7,7 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class pe0 extends FrameLayout {
     public final yg0 a;
@@ -17,15 +17,15 @@ public final class pe0 extends FrameLayout {
     public ValueAnimator e;
     public final int f;
 
-    public pe0(Context context, h8c h8cVar) {
+    public pe0(Context context, z6c z6cVar) {
         super(context);
         this.f = cn.M(64.0f);
         yg0 yg0Var = new yg0(context);
         this.a = yg0Var;
         yg0Var.setAspectFit(true);
         yg0Var.setRoundRadius(cn.M(12.0f));
-        addView(yg0Var, mgf.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, h8cVar);
+        addView(yg0Var, eff.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, z6cVar);
         this.b = radialProgress2;
         radialProgress2.E = 0.0f;
         radialProgress2.setIcon(10, false, false);

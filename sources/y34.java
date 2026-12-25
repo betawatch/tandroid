@@ -1,100 +1,118 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Timer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final class y34 extends x34 {
-    public Drawable i;
-    public Drawable j;
-    public StaticLayout k;
-    public float l;
-    public float m;
-    public Paint n;
-    public final /* synthetic */ b44 o;
+public final class y34 extends v34 {
+    public kk9 i;
+    public kk9 j;
+    public int k;
+    public final io l;
+    public Timer m;
+    public final btb n;
+    public final ArrayList o;
+    public final /* synthetic */ z34 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public y34(b44 b44Var, int i, int i2, String str) {
-        super(b44Var);
-        this.o = b44Var;
-        this.a = i;
-        Drawable mutate = b44Var.getContext().getResources().getDrawable(i2).mutate();
-        this.i = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        String upperCase = str.toUpperCase();
-        TextPaint textPaint = b44Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, cn.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = cn.O(45.6f) + this.l;
-        this.c = cn.O(36.0f);
+    public y34(z34 z34Var) {
+        super(z34Var);
+        ArrayList arrayList;
+        this.p = z34Var;
+        this.i = new kk9(z34Var);
+        this.j = new kk9(z34Var);
+        this.l = new io(z34Var);
+        this.n = new btb(z34Var);
+        this.o = new ArrayList();
+        this.a = (byte) 3;
+        this.b = cn.M(44.0f);
+        this.c = cn.M(36.0f);
+        b44 b44Var = z34Var.f;
+        int i = b44.B1;
+        ArrayList arrayList2 = i57.e0(b44Var.a).h;
+        int i2 = 0;
+        while (true) {
+            int min = Math.min(arrayList2.size(), 8);
+            arrayList = this.o;
+            if (i2 >= min) {
+                break;
+            }
+            arrayList.add(pl9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
+            i2++;
+        }
+        Collections.sort(arrayList, new b53((byte) 15));
+        if (!this.o.isEmpty()) {
+            this.i.e((pl9) this.o.get(this.k));
+        }
+        this.l.f(true, 1.0f);
     }
 
-    @Override // x34
+    @Override // v34
     public final void a(Canvas canvas, float f, float f2) {
-        float f3 = this.b + f;
-        float f4 = this.c + f2;
+        float M = f2 - cn.M(4.0f);
+        float f3 = (int) f;
+        float f4 = (int) M;
+        float f5 = this.b;
+        float f6 = (int) (f + f5);
+        float f7 = (int) (M + f5);
         RectF rectF = this.f;
-        rectF.set(f, f2, f3, f4);
+        rectF.set(f3, f4, f6, f7);
         float a = this.g.a(0.05f);
         canvas.save();
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), this.o.a);
-        if (this.j != null) {
-            canvas.saveLayerAlpha(rectF, j38.d4, 31);
-        }
-        Drawable drawable = this.i;
-        Drawable drawable2 = drawable;
-        if (drawable == null) {
-            q24 f5 = u24.f(null);
-            this.i = f5;
-            boolean B = j19.B(f5);
-            drawable2 = f5;
-            if (B) {
-                f5.a = false;
-                drawable2 = f5;
-            }
-        }
-        if (drawable2 != null) {
-            float M = cn.M(24.0f) / 2;
-            this.i.setBounds((int) ((rectF.left + cn.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + cn.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
-            this.i.draw(canvas);
-        }
-        if (this.j != null) {
-            RectF rectF2 = cn.P;
-            rectF2.set(rectF.left + cn.M(18.55f), ((rectF.top + this.c) - cn.M(5.0f)) - cn.M(12.55f), rectF.left + cn.M(29.45f), rectF.left + cn.M(31.0f));
-            canvas.drawRoundRect(rectF2, cn.M(6.0f), cn.M(6.0f), this.n);
-            this.j.setBounds((int) (rectF.left + cn.M(18.0f)), (int) (((rectF.top + this.c) - cn.M(5.0f)) - cn.M(12.0f)), (int) (rectF.left + cn.M(30.0f)), (int) ((rectF.top + this.c) - cn.M(5.0f)));
-            this.j.draw(canvas);
+        int i = (int) rectF.left;
+        int i2 = (int) rectF.top;
+        int i3 = (int) rectF.right;
+        int i4 = (int) rectF.bottom;
+        btb btbVar = this.n;
+        btbVar.setBounds(i, i2, i3, i4);
+        btbVar.draw(canvas);
+        float M2 = cn.M(30.0f);
+        Rect rect = cn.Q;
+        float f8 = M2 / 2.0f;
+        rect.set((int) (rectF.centerX() - f8), (int) (rectF.centerY() - f8), (int) (rectF.centerX() + f8), (int) (rectF.centerY() + f8));
+        float f9 = this.l.f(false, 1.0f);
+        this.j.c(rect);
+        this.i.c(rect);
+        if (f9 == 1.0f) {
+            this.i.a(canvas);
+        } else {
+            canvas.save();
+            float f10 = 1.0f - f9;
+            canvas.scale(f10, f10, rectF.centerX(), rectF.top);
+            kk9 kk9Var = this.j;
+            kk9Var.h = f10;
+            kk9Var.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(f9, f9, rectF.centerX(), rectF.bottom);
+            kk9 kk9Var2 = this.i;
+            kk9Var2.h = f9;
+            kk9Var2.a(canvas);
             canvas.restore();
         }
-        dg9.n(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + cn.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
-        this.k.draw(canvas);
         canvas.restore();
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y34(b44 b44Var, CharSequence charSequence) {
-        super(b44Var);
-        this.o = b44Var;
-        this.a = (byte) 5;
-        TextPaint textPaint = b44Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, cn.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = cn.O(12.0f) + this.l;
-        this.c = cn.O(36.0f);
+    @Override // v34
+    public final void b(boolean z) {
+        this.i.b(z);
+        this.j.b(z);
+        Timer timer = this.m;
+        if (timer != null) {
+            timer.cancel();
+            this.m = null;
+        }
+        if (z) {
+            Timer timer2 = new Timer();
+            this.m = timer2;
+            timer2.schedule(new x34(this, (byte) 0), 2000L, 2000L);
+        }
     }
 }

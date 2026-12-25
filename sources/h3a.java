@@ -1,84 +1,12 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class h3a extends gtc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        gtc.h(new h3a());
-    }
-
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        j3a j3aVar = (j3a) view;
-        nn0 nn0Var = (nn0) htcVar.H;
-        jz9 jz9Var = (jz9) htcVar.I;
-        l3a l3aVar = j3aVar.w;
-        boolean z2 = true;
-        boolean z3 = j3aVar.a != nn0Var;
-        j3aVar.a = nn0Var;
-        j3aVar.I = jz9Var;
-        j3aVar.H = xo6.a0;
-        j3aVar.c(nn0Var);
-        TL_iv.PageBlock pageBlock = nn0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockTable) {
-            l3c l3cVar = new l3c((TL_iv.pageBlockTable) pageBlock);
-            j3aVar.J = l3cVar;
-            l3aVar.setModel(l3cVar);
-            LinkedHashSet linkedHashSet = j3aVar.L;
-            Objects.requireNonNull(linkedHashSet);
-            l3aVar.setSelectionProvider(new jk9((Object) linkedHashSet, (byte) 14));
-            j3aVar.A();
-            px9 px9Var = j3aVar.r;
-            nn0 nn0Var2 = j3aVar.a;
-            if (nn0Var2 != null) {
-                TL_iv.PageBlock pageBlock2 = nn0Var2.b;
-                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                    TL_iv.RichText richText = pageblocktable.title;
-                    if (richText == null) {
-                        richText = new TL_iv.textEmpty();
-                        pageblocktable.title = richText;
-                    }
-                    String l = y3a.l(richText);
-                    SpannableStringBuilder r = y3a.r(pageblocktable.title, null, true);
-                    nn0 nn0Var3 = j3aVar.a;
-                    if (!nn0Var3.s) {
-                        nn0Var3.s = true;
-                        if (r.length() != 0 && (y3a.q(0, r.length(), r) & 1) == 0) {
-                            z2 = false;
-                        }
-                        nn0Var3.r = z2;
-                    }
-                    px9Var.setAutoBold(j3aVar.a.r);
-                    if (z3 || !String.valueOf(px9Var.getText()).equals(l)) {
-                        px9Var.setTextSilently(u24.m(r, px9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                        px9Var.f();
-                    }
-                }
-            }
-            j3aVar.updateColors();
-            j3aVar.x.requestLayout();
-        }
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        j3a j3aVar = new j3a(context, h8cVar);
-        j3aVar.setBackground(new iy9(l8c.u0(l8c.X5, h8cVar)));
-        return j3aVar;
-    }
-
-    @Override // gtc
-    public final boolean f() {
-        return false;
-    }
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class h3a {
+    public TLRPC.Document a;
+    public String b;
+    public int c;
+    public boolean d;
 }

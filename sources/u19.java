@@ -1,21 +1,42 @@
 // default package
 
 import android.content.Context;
-import android.widget.Scroller;
+import android.view.ViewGroup;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class u19 extends Scroller {
-    public final /* synthetic */ v19 a;
+public final class u19 extends tn9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ v19 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public u19(v19 v19Var, Context context) {
-        super(context);
-        this.a = v19Var;
+        this.d = v19Var;
+        this.c = context;
     }
 
-    @Override // android.widget.Scroller
-    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
-        super.startScroll(i, i2, i3, i4, i5 * (this.a.B0 ? 3 : 1));
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        return !((x19) this.d.n.d.get(vo9Var.b())).a.current;
+    }
+
+    @Override // zn9
+    public final int b() {
+        return this.d.n.d.size();
+    }
+
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        i29 i29Var = (i29) vo9Var.a;
+        PremiumPreviewFragment premiumPreviewFragment = this.d.n;
+        i29Var.a((x19) premiumPreviewFragment.d.get(i), i != b() - 1);
+        i29Var.c(premiumPreviewFragment.e == i, false);
+    }
+
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        t19 t19Var = new t19(this, this.c);
+        t19Var.setCirclePaintProvider(new nk8((Object) this, (Object) t19Var, (byte) 12));
+        return new en9(t19Var);
     }
 }

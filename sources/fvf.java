@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class fvf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+public final class fvf {
+    public final Long a;
+    public final rwf b;
+    public final Boolean c;
+
+    public /* synthetic */ fvf(x3e x3eVar) {
+        this.a = (Long) x3eVar.b;
+        this.b = (rwf) x3eVar.c;
+        this.c = (Boolean) x3eVar.d;
     }
 }

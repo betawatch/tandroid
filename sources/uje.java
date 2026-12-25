@@ -1,16 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class uje {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return e6b.h(new e6b(str, list));
+public final class uje implements k68 {
+    public static final uje a = new uje();
+
+    static {
+        bxb.w(bxb.o(syd.class, new rxd(1)));
+    }
+
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        wo6.j("applicationId cannot be null");
-        return null;
+        throw null;
     }
 }

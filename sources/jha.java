@@ -1,70 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class jha {
-    public static final jha c;
-    public static final jha d;
-    public static final jha e;
-    public static final jha f;
-    public final long a;
-    public final long b;
+import java.util.ArrayList;
 
-    static {
-        jha jhaVar = new jha(0L, 0L);
-        c = jhaVar;
-        d = new jha(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new jha(Long.MAX_VALUE, 0L);
-        new jha(0L, Long.MAX_VALUE);
-        f = jhaVar;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class jha extends zq {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ xia d;
+
+    public /* synthetic */ jha(xia xiaVar, byte b) {
+        this.c = b;
+        this.d = xiaVar;
     }
 
-    public jha(long j, long j2) {
-        alf.f(j >= 0);
-        alf.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final long a(long j, long j2, long j3) {
-        long j4 = this.a;
-        long j5 = this.b;
-        if (j4 == 0 && j5 == 0) {
-            return j;
+    @Override // zq
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        xia xiaVar = this.d;
+        switch (b) {
+            case 0:
+                return (xiaVar.A0.indexOfKey(i) >= 0 || xiaVar.D0.indexOfKey(i) >= 0 || i == xiaVar.f || i == xiaVar.H || i == xiaVar.n || i == xiaVar.h || i == xiaVar.w || i == xiaVar.a || i == xiaVar.y) ? xiaVar.v0.J : ((i < xiaVar.I || i >= xiaVar.J) && !xiaVar.U) ? 5 : 8;
+            default:
+                hia hiaVar = xiaVar.u0;
+                int d = hiaVar.d(i);
+                if (d == 6) {
+                    return xiaVar.v0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                xia xiaVar2 = hiaVar.s;
+                if (xiaVar2.d0 == 14) {
+                    ArrayList arrayList = xiaVar2.G1;
+                    if (arrayList != null && i >= (i2 = hiaVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    if (i > hiaVar.c && (i - r0) - 1 < xiaVar2.H1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
-        String str = ayc.a;
-        long j6 = j - j4;
-        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
-        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
-            j7 = Long.MIN_VALUE;
-        }
-        long a = ayc.a(j, j5);
-        boolean z = j7 <= j2 && j2 <= a;
-        boolean z2 = j7 <= j3 && j3 <= a;
-        if (z) {
-            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
-            }
-        } else if (!z2) {
-            return j7;
-        }
-        return j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jha.class == obj.getClass()) {
-            jha jhaVar = (jha) obj;
-            if (this.a == jhaVar.a && this.b == jhaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

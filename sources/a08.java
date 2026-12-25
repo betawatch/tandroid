@@ -1,29 +1,21 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a08 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c18 b;
+public final /* synthetic */ class a08 implements dxc {
+    public final /* synthetic */ o08 a;
+    public final /* synthetic */ boolean b;
 
-    public /* synthetic */ a08(c18 c18Var, byte b) {
-        this.a = b;
-        this.b = c18Var;
+    public /* synthetic */ a08(o08 o08Var, boolean z) {
+        this.a = o08Var;
+        this.b = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        c18 c18Var = this.b;
-        switch (b) {
-            case 0:
-                c18Var.k1();
-                break;
-            default:
-                c18Var.finishPreviewFragment();
-                break;
-        }
+    @Override // dxc
+    public final Object a(Object obj) {
+        boolean z = this.b;
+        return this.a.p1((Context) obj, z);
     }
 }

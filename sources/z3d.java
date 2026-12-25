@@ -1,10 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class z3d implements q88 {
-    @Override // q88
-    public final z03 a(z03 z03Var) {
-        return z03Var;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class z3d {
+    public final e a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public float g;
+
+    public z3d(e eVar) {
+        this.a = eVar;
     }
 }

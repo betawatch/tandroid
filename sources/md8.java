@@ -1,38 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class md8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xd8 b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class md8 {
+    public final Object a;
+    public final Object b;
 
-    public /* synthetic */ md8(xd8 xd8Var, byte b) {
-        this.a = b;
-        this.b = xd8Var;
+    public md8(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xd8 xd8Var = this.b;
-        switch (b) {
-            case 0:
-                xd8Var.H1 = 0.0f;
-                xd8Var.F1.setAlpha(1.0f);
-                xd8Var.F1.setVisibility(8);
-                xd8Var.F1.k();
-                break;
-            case 1:
-                xd8Var.Z1.setTranslationY(0.0f);
-                break;
-            default:
-                xd8Var.c2 = false;
-                xd8Var.Z1.setTranslationY(0.0f);
-                xd8Var.n0();
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof md8)) {
+            return false;
         }
+        md8 md8Var = (md8) obj;
+        return Objects.equals(md8Var.a, this.a) && Objects.equals(md8Var.b, this.b);
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = obj == null ? 0 : obj.hashCode();
+        Object obj2 = this.b;
+        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

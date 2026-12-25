@@ -1,30 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class zjb extends y13 {
-    public akb a;
-    public jv4 b;
-    public bkb c;
-    public h86 d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ akb h;
-    public int n;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class zjb {
+    public boolean a;
+    public String b;
+    public long c;
+    public sn1 d;
+    public sn1 e;
+    public String f;
+    public String g;
+    public boolean h;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zjb(akb akbVar, x13 x13Var) {
-        super(x13Var);
-        this.h = akbVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zjb(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override // ki0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        this.h.e(null, this);
-        return t23.a;
+    public final void a(int i, int i2, int i3, uwc uwcVar) {
+        if (this.k) {
+            return;
+        }
+        this.k = true;
+        TLMethod_stats_loadAsyncGraph tLMethod_stats_loadAsyncGraph = new TLMethod_stats_loadAsyncGraph();
+        tLMethod_stats_loadAsyncGraph.token = this.f;
+        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tLMethod_stats_loadAsyncGraph, new g3b(this, uwcVar, (byte) 7), null, null, 0, i3, 1, true), i2);
     }
 }

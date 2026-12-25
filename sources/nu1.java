@@ -1,66 +1,21 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class nu1 extends ky1 {
-    public l4a e;
-    public int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ yx1 n;
+public final class nu1 extends dy1 {
+    public final /* synthetic */ wx1 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nu1(yx1 yx1Var, Context context, boolean z) {
-        super(context);
-        this.n = yx1Var;
-        this.h = z;
+    public nu1(wx1 wx1Var, Context context, z6c z6cVar, it1 it1Var, jo0 jo0Var) {
+        super(context, z6cVar, it1Var, jo0Var);
+        this.Q = wx1Var;
     }
 
-    @Override // ky1
-    public final void d() {
-        try {
-            int themedColor = this.n.getThemedColor(l8c.gf);
-            if (this.e != null) {
-                Drawable background = getBackground();
-                Drawable drawable = this.e;
-                if (background == drawable) {
-                    if (themedColor != this.f) {
-                        l8c.G1(drawable, 436207615 & themedColor, true);
-                    }
-                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
-                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-                    }
-                    this.f = themedColor;
-                    if (getTextView() != null || getTextView().getCurrentTextColor() == themedColor) {
-                    }
-                    getTextView().setTextColor(themedColor);
-                    return;
-                }
-            }
-            l4a U = l8c.U(cn.M(19.0f), themedColor & 436207615, this.h ? cn.M(4.0f) : 0, cn.M(3.0f), 0, cn.M(3.0f));
-            this.e = U;
-            setBackground(U);
-            if (getImageView() != null) {
-                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            this.f = themedColor;
-            if (getTextView() != null) {
-            }
-        } catch (Exception e) {
-            tk4.g(e, true);
-        }
-    }
-
-    @Override // ky1
-    public final void setEditButton(boolean z) {
-        super.setEditButton(z);
-        if (this.h) {
-            getTextView().setMaxWidth(z ? cn.M(116.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID);
-        }
+    @Override // dy1, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.Q.Rd.s(3, i == 0, getMeasuredWidth() > 0);
     }
 }

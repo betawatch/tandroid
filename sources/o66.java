@@ -1,31 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class o66 extends c4 {
-    public static final Parcelable.Creator<o66> CREATOR = new psf((byte) 16);
-    public ArrayList a;
-    public String b;
-    public String c;
-    public ArrayList d;
-    public boolean e;
-    public String f;
+public final class o66 {
+    public final ArrayList a;
+    public final int b;
+    public final v78 c;
+    public final q78 d;
+    public final CarText e;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.h(parcel, 2, this.a);
-        umf.l(parcel, 4, this.b);
-        umf.l(parcel, 5, this.c);
-        umf.h(parcel, 6, this.d);
-        boolean z = this.e;
-        umf.q(parcel, 7, 4);
-        parcel.writeInt(z ? 1 : 0);
-        umf.l(parcel, 8, this.f);
-        umf.s(parcel, r);
+    public o66(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

@@ -1,49 +1,52 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Point;
-import android.view.View;
-import android.widget.LinearLayout;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class qe9 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ te9 b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class qe9 extends c4 {
+    public static final Parcelable.Creator<qe9> CREATOR = new jwd((byte) 28);
+    public final te9 a;
+    public final u81 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qe9(te9 te9Var, Activity activity) {
-        super(activity);
-        this.b = te9Var;
-        this.a = false;
+    public qe9(String str, int i) {
+        rjf.h(str);
+        try {
+            this.a = te9.a(str);
+            try {
+                this.b = u81.a(i);
+            } catch (t81 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (se9 e2) {
+            throw new IllegalArgumentException(e2);
+        }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        te9 te9Var = this.b;
-        h68 h68Var = te9Var.L;
-        h68 h68Var2 = te9Var.K;
-        this.a = true;
-        Point point = cn.q;
-        int i3 = point.x > point.y ? 3 : 5;
-        h68Var2.setItemCount(i3);
-        h68Var.setItemCount(i3);
-        h68Var2.getLayoutParams().height = cn.M(54.0f) * i3;
-        h68Var.getLayoutParams().height = cn.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        te9Var.R = size;
-        if (size != 0) {
-            te9Var.c(false);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof qe9)) {
+            return false;
         }
-        super.onMeasure(i, i2);
+        qe9 qe9Var = (qe9) obj;
+        return this.a.equals(qe9Var.a) && this.b.equals(qe9Var.b);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return y50.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        this.a.getClass();
+        nlf.l(parcel, 2, "public-key");
+        nlf.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        nlf.s(parcel, r);
     }
 }

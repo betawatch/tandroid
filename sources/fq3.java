@@ -1,99 +1,74 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class fq3 extends FrameLayout {
-    public static final /* synthetic */ int P = 0;
-    public zn9 H;
-    public boolean I;
-    public wo3 J;
-    public rq3 K;
-    public boolean L;
-    public final go3 M;
-    public final go3 N;
-    public final /* synthetic */ gq3 O;
-    public cq3 a;
-    public lr b;
-    public ho3 c;
-    public lo3 d;
-    public m76 e;
-    public eq3 f;
-    public int h;
-    public ko3 n;
-    public r97 r;
-    public int s;
-    public byte w;
-    public pt4 x;
-    public fo3 y;
+public final class fq3 extends View implements w6c {
+    public final ep0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final hg3 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fq3(gq3 gq3Var, Context context) {
+    public fq3(Context context) {
         super(context);
-        this.O = gq3Var;
-        this.M = new go3(this, (byte) 1);
-        this.N = new go3(this, (byte) 2);
+        this.a = new ep0(380L, this, k93.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new hg3(this, (byte) 15);
+        updateColors();
     }
 
-    public final boolean a() {
-        int i = this.s;
-        return i == 0 || i == 7 || i == 8;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cn.h3(this.f, 3000L);
     }
 
-    public final void b(boolean z) {
-        boolean z2;
-        z2 = ((e) this.O).isPaused;
-        if (z2) {
-            return;
-        }
-        go3 go3Var = this.N;
-        if (z) {
-            cn.r(go3Var);
-            this.a.setItemAnimator(this.y);
-            go3Var.run();
-        } else {
-            if (this.L) {
-                return;
-            }
-            this.L = true;
-            if (!this.y.k()) {
-                this.a.setItemAnimator(null);
-            }
-            cn.h3(go3Var, 36L);
-        }
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cn.r(this.f);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        cn.Z1(f, rectF, rectF2, rectF3);
+        float Y1 = cn.Y1(f, cn.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, Y1, Y1, this.b);
+    }
+
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, TLObject.FLAG_30));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        this.d.set(cn.M(12.0f), ((currentActionBarHeight / 2) + paddingTop) - cn.M(15.0f), cn.M(30.0f) + cn.M(12.0f), cn.M(30.0f) + r6);
     }
 
-    @Override // android.view.View
-    public void setTranslationX(float f) {
-        ka5 ka5Var;
-        fq3 fq3Var;
-        if (getTranslationX() != f) {
-            super.setTranslationX(f);
-            gq3 gq3Var = this.O;
-            if (gq3Var.m3 && (fq3Var = gq3Var.i0[0]) == this) {
-                gq3Var.D0.j(Math.abs(fq3Var.getTranslationX()) / gq3Var.i0[0].getMeasuredWidth(), gq3Var.i0[1].h);
-            }
-            ka5Var = ((e) gq3Var).glassEngine;
-            ka5Var.g();
-        }
+    @Override // w6c
+    public final void updateColors() {
+        this.b.setColor(d7c.v0(null, d7c.Ql, false));
+        invalidate();
     }
 
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        ka5 ka5Var;
-        if (getTranslationY() != f) {
-            ka5Var = ((e) this.O).glassEngine;
-            ka5Var.g();
-        }
-        super.setTranslationY(f);
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

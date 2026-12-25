@@ -1,37 +1,24 @@
 // default package
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ufa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bga b;
-    public final /* synthetic */ TLRPC.EncryptedChat c;
+public final class ufa extends TLObject {
+    public final vfa a;
+    public final TLRPC.TL_secureFile b;
+    public final String c;
+    public TLRPC.TL_inputFile d;
+    public final byte[] e;
+    public final byte[] f;
+    public byte i;
 
-    public /* synthetic */ ufa(bga bgaVar, TLRPC.EncryptedChat encryptedChat, byte b) {
-        this.a = b;
-        this.b = bgaVar;
-        this.c = encryptedChat;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.EncryptedChat encryptedChat = this.c;
-        bga bgaVar = this.b;
-        switch (b) {
-            case 0:
-                bgaVar.getNotificationCenter().k(38, encryptedChat);
-                bgaVar.w(encryptedChat, null);
-                break;
-            case 1:
-                bgaVar.getNotificationCenter().k(38, encryptedChat);
-                bgaVar.w(encryptedChat, null);
-                break;
-            default:
-                bgaVar.getNotificationCenter().k(38, encryptedChat);
-                break;
-        }
+    public ufa(vfa vfaVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
+        this.a = vfaVar;
+        this.b = tL_secureFile;
+        this.c = str;
+        this.f = bArr;
+        this.e = bArr2;
     }
 }

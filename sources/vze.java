@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum vze {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class vze implements k68 {
+    public static final vze a = new vze();
 
-    public final byte a;
+    static {
+        bxb.w(u9e.h(o9e.class, u9e.j(u9e.h(o9e.class, new j7e(1)), 2)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    vze(int i) {
-        this.a = i;
+    @Override // la4
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

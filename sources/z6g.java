@@ -1,29 +1,31 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class z6g implements y6g {
-    public final ArrayList a;
-
-    public z6g(Context context, s6g s6gVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        s6gVar.getClass();
-        arrayList.add(new j7g(context, s6gVar));
+public final class z6g extends b7g {
+    @Override // b7g
+    public final void a(long j, Object obj) {
+        o4g o4gVar = (o4g) ((g6g) j8g.g(obj, j));
+        if (o4gVar.a) {
+            o4gVar.a = false;
+        }
     }
 
-    @Override // y6g
-    public final void a(tz tzVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((y6g) obj).a(tzVar);
+    @Override // b7g
+    public final void b(long j, Object obj, Object obj2) {
+        g6g g6gVar = (g6g) j8g.g(obj, j);
+        g6g g6gVar2 = (g6g) j8g.g(obj2, j);
+        int size = g6gVar.size();
+        int size2 = g6gVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((o4g) g6gVar).a) {
+                g6gVar = g6gVar.zzg(size2 + size);
+            }
+            g6gVar.addAll(g6gVar2);
         }
+        if (size > 0) {
+            g6gVar2 = g6gVar;
+        }
+        j8g.i(obj, j, g6gVar2);
     }
 }

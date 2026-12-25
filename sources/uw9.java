@@ -1,25 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public interface uw9 {
-    m6c E0();
+import android.animation.ValueAnimator;
 
-    void N0(CharSequence charSequence);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uw9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kx9 b;
 
-    l6c W0();
+    public /* synthetic */ uw9(kx9 kx9Var, byte b) {
+        this.a = b;
+        this.b = kx9Var;
+    }
 
-    void a(px9 px9Var);
-
-    nn0 a1();
-
-    boolean b1();
-
-    void c2();
-
-    void k1(int i, int i2);
-
-    void p();
-
-    void z1();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        kx9 kx9Var = this.b;
+        switch (b) {
+            case 0:
+                kx9Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kx9Var.I0();
+                kx9Var.T.setTranslationX(cn.Y1(kx9Var.M, kx9Var.K[0] - kx9Var.L[0], 0));
+                kx9Var.T.setTranslationY(cn.Y1(kx9Var.M, kx9Var.K[1] - kx9Var.L[1], 0));
+                kx9Var.S.invalidate();
+                break;
+            default:
+                kx9Var.U0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kx9Var.j0();
+                break;
+        }
+    }
 }

@@ -1,83 +1,373 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 import android.text.Editable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class m42 implements eq8 {
-    public boolean a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ a52 d;
+public abstract class m42 extends FrameLayout {
+    public boolean H;
+    public int I;
+    public final l42 J;
+    public final l42 K;
+    public final l42 L;
+    public CharSequence a;
+    public int b;
+    public final z6c c;
+    public final y42 d;
+    public un9 e;
+    public int f;
+    public int h;
+    public boolean n;
+    public boolean r;
+    public final ArrayList s;
+    public final ArrayList w;
+    public final RectF x;
+    public View y;
 
-    public m42(a52 a52Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = a52Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public m42(y42 y42Var, z6c z6cVar, Context context) {
+        super(context);
+        this.s = new ArrayList();
+        this.w = new ArrayList();
+        this.x = new RectF();
+        this.J = new l42(this, (byte) 0);
+        this.K = new l42(this, (byte) 1);
+        this.L = new l42(this, (byte) 2);
+        this.c = z6cVar;
+        this.d = y42Var;
     }
 
-    @Override // eq8
-    public final void L(int i, boolean z, boolean z2) {
-        if (z) {
-            return;
-        }
-        HashMap hashMap = this.b;
-        if (hashMap.isEmpty() || this.a) {
-            return;
-        }
-        this.a = true;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.c;
-            if (i2 >= arrayList2.size()) {
-                ((yx1) this.d.n1).B6(i, arrayList, z2);
-                return;
-            }
-            Object obj = hashMap.get(arrayList2.get(i2));
-            dqa dqaVar = new dqa();
-            arrayList.add(dqaVar);
-            e27 e27Var = (e27) obj;
-            String str = e27Var.h;
-            if (str != null) {
-                dqaVar.c = str;
-            } else {
-                dqaVar.l = e27Var;
-            }
-            dqaVar.e = e27Var.c;
-            dqaVar.k = e27Var.s;
-            CharSequence charSequence = e27Var.I;
-            dqaVar.d = charSequence != null ? charSequence.toString() : null;
-            dqaVar.i = e27Var.n;
-            dqaVar.j = e27Var.r;
-            dqaVar.h = e27Var.x;
-            TLRPC.BotInlineResult botInlineResult = e27Var.N;
-            if (botInlineResult != null && e27Var.H) {
-                dqaVar.m = botInlineResult;
-                dqaVar.n = e27Var.O;
-            }
-            System.currentTimeMillis();
-            i2++;
-        }
-    }
-
-    @Override // eq8
-    public final boolean f() {
+    public boolean A() {
         return true;
     }
 
-    @Override // eq8
-    public final void I() {
+    public abstract void M(int i, int i2);
+
+    public boolean P(int i) {
+        return false;
     }
 
-    @Override // eq8
-    public final void n() {
+    public boolean W(boolean z, int i, int i2, long j, boolean z2) {
+        return false;
     }
 
-    @Override // eq8
-    public final void s(Editable editable) {
+    public boolean X() {
+        return !(this instanceof f82);
+    }
+
+    public boolean Y() {
+        return true;
+    }
+
+    public boolean Z() {
+        return !(this instanceof ya2);
+    }
+
+    public final void a(un9 un9Var) {
+        y42 y42Var = this.d;
+        if (y42Var.K4 != null) {
+            y42Var.e.b(un9Var);
+        }
+    }
+
+    public boolean a0() {
+        return !(this instanceof r72);
+    }
+
+    public boolean b() {
+        return getImeMode() == 0;
+    }
+
+    public boolean d() {
+        return true;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void f(Canvas canvas, RectF rectF) {
+        ArrayList arrayList = this.s;
+        arrayList.clear();
+        j(arrayList);
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            h(canvas, rectF, (View) arrayList.get(i), false);
+        }
+        arrayList.clear();
+    }
+
+    public final void g(Canvas canvas, RectF rectF) {
+        int i = this.I;
+        if (i >= 0) {
+            this.I = i - 1;
+            un0.c(canvas, rectF, (View) this.w.get(i), this.J);
+            return;
+        }
+        View view = this.y;
+        float width = view.getWidth();
+        float height = view.getHeight();
+        RectF rectF2 = this.x;
+        rectF2.set(0.0f, 0.0f, width, height);
+        Matrix matrix = view.getMatrix();
+        if (!matrix.isIdentity()) {
+            matrix.mapRect(rectF2);
+        }
+        rectF2.offset(view.getLeft(), view.getTop());
+        if (RectF.intersects(rectF2, rectF)) {
+            if (this.H) {
+                un0.c(canvas, rectF, view, this.K);
+            } else {
+                drawChild(canvas, view, getDrawingTime());
+            }
+        }
+    }
+
+    public int getButtonsHideOffset() {
+        return cn.M(r() != 0 ? 12.0f : 17.0f);
+    }
+
+    public int getCurrentItemTop() {
+        return 0;
+    }
+
+    public int getCustomActionBarBackground() {
+        return 0;
+    }
+
+    public int getCustomBackground() {
+        return 0;
+    }
+
+    public int getFirstOffset() {
+        return 0;
+    }
+
+    public t42 getHeaderSpec() {
+        t42 t42Var = new t42();
+        t42Var.a = this.a;
+        t42Var.f = this.b;
+        t42Var.j = this instanceof ta2;
+        t42Var.k = p();
+        return t42Var;
+    }
+
+    public final CharSequence getHeaderTitle() {
+        return this.a;
+    }
+
+    public int getImeMode() {
+        return 0;
+    }
+
+    public RecyclerView getKeyboardList() {
+        return this.e;
+    }
+
+    public int getListTopPadding() {
+        return 0;
+    }
+
+    public int getOwnEmojiPadding() {
+        return 0;
+    }
+
+    public View getOwnEmojiPanelView() {
+        return null;
+    }
+
+    public int getOwnEmojiSearchPadding() {
+        return 0;
+    }
+
+    public int getSelectedItemsCount() {
+        return 0;
+    }
+
+    public int getSheetTopMoveDelta() {
+        return cn.M(4.0f);
+    }
+
+    public ArrayList<h8c> getThemeDescriptions() {
+        return null;
+    }
+
+    public final void h(Canvas canvas, RectF rectF, View view, boolean z) {
+        if (view == null || view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return;
+        }
+        ArrayList arrayList = this.w;
+        arrayList.clear();
+        ViewParent parent = view.getParent();
+        while ((parent instanceof View) && parent != this) {
+            arrayList.add((View) parent);
+            parent = parent.getParent();
+        }
+        if (parent != this) {
+            arrayList.clear();
+            return;
+        }
+        boolean z2 = e41.a;
+        this.y = view;
+        this.H = z;
+        this.I = arrayList.size() - 1;
+        try {
+            g(canvas, rectF);
+        } finally {
+            this.y = null;
+            arrayList.clear();
+        }
+    }
+
+    public void j(ArrayList arrayList) {
+        un9 un9Var = this.e;
+        if (un9Var != null) {
+            arrayList.add(un9Var);
+        }
+    }
+
+    public boolean k() {
+        return this instanceof r72;
+    }
+
+    public boolean l() {
+        return this instanceof r72;
+    }
+
+    public boolean m() {
+        return false;
+    }
+
+    public final void o() {
+        this.d.e.g();
+    }
+
+    public boolean p() {
+        return false;
+    }
+
+    public boolean q() {
+        return false;
+    }
+
+    public int r() {
+        return 0;
+    }
+
+    public boolean s() {
+        return false;
+    }
+
+    public void setBlur3Capture(un9 un9Var) {
+        y42 y42Var = this.d;
+        if (y42Var.K4 != null) {
+            y42Var.e.b(un9Var);
+        }
+        this.e = un9Var;
+    }
+
+    public final void setHeaderBackIcon(int i) {
+        this.b = i;
+        this.d.E(true);
+    }
+
+    public final void setHeaderTitle(CharSequence charSequence) {
+        this.a = charSequence;
+        this.d.E(true);
+    }
+
+    public boolean v(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean y() {
+        return false;
+    }
+
+    public void C() {
+    }
+
+    public void D() {
+    }
+
+    public void F() {
+    }
+
+    public void H() {
+    }
+
+    public void K() {
+    }
+
+    public void L() {
+    }
+
+    public void N() {
+    }
+
+    public void S() {
+    }
+
+    public void U() {
+    }
+
+    public void V() {
+    }
+
+    public void i() {
+    }
+
+    public void n() {
+    }
+
+    public void t() {
+    }
+
+    public void u() {
+    }
+
+    public void x() {
+    }
+
+    public void B(boolean z) {
+    }
+
+    public void E(float f) {
+    }
+
+    public void I(boolean z) {
+    }
+
+    public void J(int i) {
+    }
+
+    public void O(int i) {
+    }
+
+    public void R(p00 p00Var) {
+    }
+
+    public void T(m42 m42Var) {
+    }
+
+    public void b0(js jsVar) {
+    }
+
+    public void c(Editable editable) {
+    }
+
+    public void z(int i) {
+    }
+
+    public void G(float f, float f2) {
     }
 }

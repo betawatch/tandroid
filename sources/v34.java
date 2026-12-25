@@ -1,53 +1,27 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class v34 extends imb {
-    public final /* synthetic */ boolean K3;
-    public final /* synthetic */ w34 L3;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public abstract class v34 {
+    public byte a;
+    public float b;
+    public float c;
+    public float d = 0.0f;
+    public int e = 0;
+    public final RectF f = new RectF();
+    public final t71 g;
+    public final io h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v34(w34 w34Var, Context context, int i, h8c h8cVar, boolean z) {
-        super(i, h8cVar, context);
-        this.L3 = w34Var;
-        this.K3 = z;
+    public v34(z34 z34Var) {
+        this.g = new t71(z34Var);
+        this.h = new io(350L, z34Var, k93.h);
     }
 
-    @Override // imb
-    public final fmb[] M1(fmb[] fmbVarArr) {
-        if (fmbVarArr != null && this.K3) {
-            int i = 0;
-            while (true) {
-                if (i >= fmbVarArr.length) {
-                    i = -1;
-                    break;
-                }
-                fmb fmbVar = fmbVarArr[i];
-                if (fmbVar != null && fmbVar.b) {
-                    break;
-                }
-                i++;
-            }
-            if (i >= 0) {
-                int length = fmbVarArr.length;
-                fmb[] fmbVarArr2 = new fmb[length];
-                fmbVarArr2[0] = fmbVarArr[i];
-                int i2 = 1;
-                while (i2 < length) {
-                    fmbVarArr2[i2] = fmbVarArr[i2 <= i ? i2 - 1 : i2];
-                    i2++;
-                }
-                return fmbVarArr2;
-            }
-        }
-        return fmbVarArr;
-    }
+    public abstract void a(Canvas canvas, float f, float f2);
 
-    @Override // imb
-    public final void P1(int i) {
-        super.P1(i);
-        this.L3.d(false);
+    public void b(boolean z) {
     }
 }

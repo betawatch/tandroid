@@ -1,82 +1,40 @@
 // default package
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class zt1 extends fp9 {
-    public final /* synthetic */ yx1 a;
+public final class zt1 extends qhc {
+    public final /* synthetic */ wx1 e;
 
-    public zt1(yx1 yx1Var) {
-        this.a = yx1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zt1(wx1 wx1Var, Context context, int i, z6c z6cVar) {
+        super(i, z6cVar, context);
+        this.e = wx1Var;
     }
 
-    @Override // fp9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, sp9 sp9Var) {
-        yx1 yx1Var;
-        gw1 gw1Var;
-        int i;
-        int i2 = 0;
-        rect.bottom = 0;
-        rect.top = 0;
-        if ((view instanceof fo1) && yxa.B0) {
-            int M = cn.M(2.0f);
-            rect.bottom = M;
-            rect.top = M;
-            return;
+    @Override // qhc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
         }
-        if (view instanceof eg2) {
-            eg2 eg2Var = (eg2) view;
-            if (yxa.B0 && (gw1Var = (yx1Var = this.a).H0) != null) {
-                ArrayList G = gw1Var.G();
-                int U = RecyclerView.U(view) - yx1Var.H0.N;
-                fi7 fi7Var = (U < 0 || (i = U + 1) >= G.size()) ? null : (fi7) G.get(i);
-                eg2Var.setCompactAfterOwn((fi7Var == null || fi7Var.l0 || !fi7Var.a4()) ? false : true);
-                eg2Var.setCompactAfterService(fi7Var == null || fi7Var.l0 || (fi7Var.k instanceof TLRPC.TL_messageService));
-                eg2Var.setCompactAfterUnread(fi7Var != null && fi7Var.D == 6);
-            }
-            rect.top = eg2Var.getCompactMessageSpacing();
-            ai7 currentMessagesGroup = eg2Var.getCurrentMessagesGroup();
-            if (currentMessagesGroup != null) {
-                ArrayList arrayList = currentMessagesGroup.e;
-                xh7 currentPosition = eg2Var.getCurrentPosition();
-                if (currentPosition == null || currentPosition.m == null) {
-                    return;
-                }
-                Point point = cn.q;
-                float max = Math.max(point.x, point.y) * 0.5f;
-                int extraInsetHeight = eg2Var.getExtraInsetHeight();
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= currentPosition.m.length) {
-                        break;
-                    }
-                    extraInsetHeight += (int) Math.ceil(r2[i3] * max);
-                    i3++;
-                }
-                int round = (Math.round(cn.p * 7.0f) * (currentPosition.d - currentPosition.c)) + extraInsetHeight;
-                int size = arrayList.size();
-                while (true) {
-                    if (i2 < size) {
-                        xh7 xh7Var = (xh7) arrayList.get(i2);
-                        byte b = xh7Var.c;
-                        byte b2 = currentPosition.c;
-                        if (b == b2 && ((xh7Var.a != currentPosition.a || xh7Var.b != currentPosition.b || b != b2 || xh7Var.d != currentPosition.d) && b == b2)) {
-                            round = dg9.f(4.0f, (int) Math.ceil(max * xh7Var.f), round);
-                            break;
-                        }
-                        i2++;
-                    } else {
-                        break;
-                    }
-                }
-                rect.bottom = -round;
-            }
+        wx1 wx1Var = this.e;
+        aVar = ((e) wx1Var).actionBar;
+        if (aVar.E() || wx1Var.j8()) {
+            return false;
         }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            invalidate();
+        }
+        super.setTranslationY(f);
     }
 }

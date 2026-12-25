@@ -1,50 +1,79 @@
 // default package
 
-import android.opengl.GLES20;
-import java.io.Serializable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class qh6 {
-    public int a;
-    public int b;
-    public int c;
-    public Serializable d;
-    public Comparable e = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
-    public Comparable f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class qh6 extends l23 implements ik3 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(qh6.class, "runningWorkers$volatile");
+    public static final /* synthetic */ long r = ez.a.objectFieldOffset(qh6.class.getDeclaredField("runningWorkers$volatile"));
+    public final /* synthetic */ ik3 c;
+    public final l23 d;
+    public final int e;
+    public final dr6 f;
+    public final Object h;
+    private volatile /* synthetic */ int runningWorkers$volatile;
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v0, types: [int[], java.io.Serializable] */
-    public qh6() {
-        ?? r1 = new int[1];
-        this.d = r1;
-        int m = e6a.m(e6a.n(35633, "attribute vec4 aPosition;\nvarying vec2 vLocal;\nvoid main() {\n    gl_Position = aPosition;\n    vLocal = vec2(aPosition.x, -aPosition.y);\n}\n"), e6a.n(35632, "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vLocal;\nuniform sampler2D uRadii;\nuniform float uEdge;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    float r = shapeRadius(uRadii, vLocal);\n    float outside = smoothstep(r - uEdge, r + uEdge, length(vLocal));\n    if (outside <= 0.0) discard;\n    gl_FragColor = vec4(0.0, 0.0, 0.0, outside);\n}\n"));
-        this.a = m;
-        this.b = GLES20.glGetUniformLocation(m, "uRadii");
-        this.c = GLES20.glGetUniformLocation(m, "uEdge");
-        FloatBuffer m2 = y50.m(ByteBuffer.allocateDirect(32));
-        this.f = m2;
-        m2.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
-        GLES20.glGenTextures(1, r1, 0);
-        GLES20.glBindTexture(3553, r1[0]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 10497);
-        GLES20.glTexParameteri(3553, 10243, 33071);
+    public qh6(l23 l23Var, int i) {
+        ik3 ik3Var = l23Var instanceof ik3 ? (ik3) l23Var : null;
+        this.c = ik3Var == null ? tg3.a : ik3Var;
+        this.d = l23Var;
+        this.e = i;
+        this.f = new dr6();
+        this.h = new Object();
     }
 
-    public final void a(float[] fArr) {
-        ByteBuffer byteBuffer = (ByteBuffer) this.e;
-        byteBuffer.position(0);
-        for (int i = 0; i < 512; i++) {
-            int max = Math.max(0, Math.min(65535, Math.round(fArr[i] * 65535.0f)));
-            byteBuffer.put((byte) (max >> 8)).put((byte) (max & j38.d4)).put((byte) 0).put((byte) -1);
+    @Override // ik3
+    public final yv3 a(long j, dcc dccVar, i23 i23Var) {
+        return this.c.a(j, dccVar, i23Var);
+    }
+
+    @Override // ik3
+    public final void b(long j, xd1 xd1Var) {
+        this.c.b(j, xd1Var);
+    }
+
+    @Override // l23
+    public final void d(i23 i23Var, Runnable runnable) {
+        this.f.a(runnable);
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
+        Unsafe unsafe = ez.a;
+        long j = r;
+        if (unsafe.getIntVolatile(this, j) < this.e) {
+            synchronized (this.h) {
+                if (unsafe.getIntVolatile(this, j) >= this.e) {
+                    return;
+                }
+                atomicIntegerFieldUpdater.incrementAndGet(this);
+                Runnable i = i();
+                if (i != null) {
+                    this.d.d(this, new dde(this, i, false, (byte) 6));
+                }
+            }
         }
-        byteBuffer.position(0);
-        GLES20.glBindTexture(3553, ((int[]) this.d)[0]);
-        GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.e);
+    }
+
+    public final Runnable i() {
+        while (true) {
+            Runnable runnable = (Runnable) this.f.d();
+            if (runnable != null) {
+                return runnable;
+            }
+            synchronized (this.h) {
+                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
+                atomicIntegerFieldUpdater.decrementAndGet(this);
+                if (this.f.c() == 0) {
+                    return null;
+                }
+                atomicIntegerFieldUpdater.incrementAndGet(this);
+            }
+        }
+    }
+
+    @Override // l23
+    public final String toString() {
+        return this.d + ".limitedParallelism(" + this.e + ')';
     }
 }

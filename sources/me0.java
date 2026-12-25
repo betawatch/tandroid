@@ -15,9 +15,9 @@ import android.view.View;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public abstract class me0 extends View implements la9 {
+public abstract class me0 extends View implements m99 {
     public final GradientDrawable[] H;
     public final boolean[] I;
     public final float[] J;
@@ -30,7 +30,7 @@ public abstract class me0 extends View implements la9 {
     public int Q;
     public float R;
     public int S;
-    public pa9 T;
+    public q99 T;
     public final TextPaint U;
     public float V;
     public int W;
@@ -91,7 +91,7 @@ public abstract class me0 extends View implements la9 {
         paint3.setAlpha(66);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(m93.j);
+        ofFloat.setInterpolator(k93.j);
         ofFloat.addUpdateListener(new f0(this, (byte) 13));
         ofFloat.addListener(new g0(this, (byte) 20));
         TextPaint textPaint = new TextPaint(1);
@@ -110,24 +110,24 @@ public abstract class me0 extends View implements la9 {
         return this.a0;
     }
 
-    @Override // la9
+    @Override // m99
     public final void a() {
         Arrays.fill(this.I, false);
         postInvalidateOnAnimation();
     }
 
-    @Override // la9
+    @Override // m99
     public final void b(boolean z) {
         this.I[!z ? 1 : 0] = true;
         postInvalidateOnAnimation();
     }
 
-    @Override // la9
+    @Override // m99
     public final void d() {
         invalidate();
     }
 
-    public pa9 getProfileGalleryView() {
+    public q99 getProfileGalleryView() {
         return this.T;
     }
 
@@ -210,7 +210,7 @@ public abstract class me0 extends View implements la9 {
                 paint5.setAlpha((int) (this.K * 255.0f));
             }
             z = true;
-            int E = j19.E((realCount - 1) << 1, getMeasuredWidth() - cn.M(10.0f), realCount);
+            int E = k09.E((realCount - 1) << 1, getMeasuredWidth() - cn.M(10.0f), realCount);
             int M = cn.M(8.0f);
             int i4 = 0;
             z2 = false;
@@ -280,7 +280,7 @@ public abstract class me0 extends View implements la9 {
                 if (i4 == this.Q) {
                     this.L[i4] = 0.75f;
                 } else if (this.b == 3) {
-                    paint6.setAlpha((int) (cn.Y1(m93.j.getInterpolation(this.L[i4]), i2, j38.d4) * this.K));
+                    paint6.setAlpha((int) (cn.Y1(k93.j.getInterpolation(this.L[i4]), i2, v28.d4) * this.K));
                 }
                 canvas.drawRoundRect(rectF, cn.M(1.0f), cn.M(1.0f), i4 == this.Q ? paint3 : paint6);
                 i4++;
@@ -426,11 +426,11 @@ public abstract class me0 extends View implements la9 {
         gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 
-    public void setProfileGalleryView(pa9 pa9Var) {
-        this.T = pa9Var;
+    public void setProfileGalleryView(q99 q99Var) {
+        this.T = q99Var;
     }
 
-    @Override // la9
+    @Override // m99
     public void c() {
     }
 }

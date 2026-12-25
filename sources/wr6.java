@@ -1,45 +1,92 @@
 // default package
 
 import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wr6 implements OnSuccessListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ev6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TLRPC.auth_SentCode d;
-    public final /* synthetic */ Bundle e;
-    public final /* synthetic */ boolean f;
+public final /* synthetic */ class wr6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bv6 b;
+    public final /* synthetic */ TLRPC.auth_SentCode c;
+    public final /* synthetic */ Bundle d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ wr6(ev6 ev6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = ev6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public /* synthetic */ wr6(byte b, bv6 bv6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, boolean z) {
+        this.a = b;
+        this.b = bv6Var;
+        this.c = auth_sentcode;
+        this.d = bundle;
+        this.e = z;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         switch (this.a) {
             case 0:
-                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                break;
+                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+                final bv6 bv6Var = this.b;
+                final TLRPC.auth_SentCode auth_sentcode = this.c;
+                final Bundle bundle = this.d;
+                if (!z) {
+                    bv6Var.getClass();
+                    rk4.b("{SAFETYNET_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    bv6Var.Y1(bundle, auth_sentcode, "SAFETYNET_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    bv6Var.O1(false, true);
+                    bv6Var.x0 = false;
+                    auth_sentcode.type.verifiedFirebase = true;
+                    final byte b = 0;
+                    final boolean z2 = this.e;
+                    cn.g3(new Runnable() { // from class: xr6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b) {
+                                case 0:
+                                    bv6Var.F1(bundle, auth_sentcode, z2);
+                                    break;
+                                default:
+                                    bv6Var.F1(bundle, auth_sentcode, z2);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
             default:
-                this.b.K1(this.c, this.d, this.e, this.f, (taa) obj);
-                break;
+                boolean z3 = tLObject instanceof TLRPC.TL_boolTrue;
+                final bv6 bv6Var2 = this.b;
+                final TLRPC.auth_SentCode auth_sentcode2 = this.c;
+                final Bundle bundle2 = this.d;
+                if (!z3) {
+                    bv6Var2.getClass();
+                    rk4.b("{PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE} Resend firebase sms because auth.requestFirebaseSms = false");
+                    bv6Var2.Y1(bundle2, auth_sentcode2, "PLAYINTEGRITY_REQUESTFIREBASESMS_FALSE");
+                    break;
+                } else {
+                    bv6Var2.O1(false, true);
+                    bv6Var2.x0 = false;
+                    auth_sentcode2.type.verifiedFirebase = true;
+                    final byte b2 = 1;
+                    final boolean z4 = this.e;
+                    cn.g3(new Runnable() { // from class: xr6
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            switch (b2) {
+                                case 0:
+                                    bv6Var2.F1(bundle2, auth_sentcode2, z4);
+                                    break;
+                                default:
+                                    bv6Var2.F1(bundle2, auth_sentcode2, z4);
+                                    break;
+                            }
+                        }
+                    });
+                    break;
+                }
         }
-    }
-
-    public /* synthetic */ wr6(ev6 ev6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = ev6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
     }
 }

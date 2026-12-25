@@ -1,35 +1,60 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class n36 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s b;
+public final class n36 extends s36 {
+    public ImageReceiver a;
+    public float b;
+    public final /* synthetic */ s c;
 
-    public /* synthetic */ n36(s sVar, byte b) {
-        this.a = b;
-        this.b = sVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n36(s sVar, Context context) {
+        super(context);
+        this.c = sVar;
+        setWillNotDraw(false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
-            case 0:
-                sVar.postDelayed(new i36(sVar, (byte) 2), 1500L);
-                break;
-            default:
-                if (animator == sVar.h0) {
-                    sVar.v();
-                    sVar.setVisibility(4);
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        s sVar = this.c;
+        me meVar = sVar.H;
+        h5a h5aVar = sVar.y;
+        l36 l36Var = sVar.I;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
         }
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
+        }
+        canvas.save();
+        canvas.translate(l36Var.getLeft() + meVar.getLeft() + h5aVar.getLeft(), l36Var.getTop() + meVar.getTop() + h5aVar.getTop());
+        if (this.a.Q0 != l36Var.getWidth()) {
+            float width = l36Var.getWidth() / this.a.Q0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.O0, -imageReceiver.P0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.g(canvas);
+        this.a.setAlpha(alpha);
+        canvas.restore();
+    }
+
+    @Override // s36
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
+        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

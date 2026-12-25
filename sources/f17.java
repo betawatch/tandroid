@@ -1,80 +1,63 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class f17 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ ef c;
+    public final /* synthetic */ h17 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ f17(ef efVar, boolean[] zArr, byte b) {
+    public /* synthetic */ f17(h17 h17Var, int i, byte b) {
         this.a = b;
-        this.c = efVar;
-        this.b = zArr;
+        this.b = h17Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ef efVar = this.c;
-        boolean[] zArr = this.b;
+        int i = this.c;
+        h17 h17Var = this.b;
         switch (b) {
             case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                if (!zArr[0]) {
-                    efVar.show();
-                    break;
-                }
-                break;
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.N1;
-                if (!zArr[0]) {
-                    efVar.show();
-                    break;
-                }
-                break;
-            case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.N1;
                 try {
-                    if (efVar.isShowing()) {
-                        efVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
+                    h17Var.b.o(i);
                     break;
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    h17Var.b.o(i);
+                    break;
+                } catch (Exception e2) {
+                    rk4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    h17Var.b.o(i);
+                    break;
+                } catch (Exception e3) {
+                    rk4.g(e3, true);
                     return;
                 }
             case 3:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.N1;
                 try {
-                    if (efVar.isShowing()) {
-                        efVar.dismiss();
-                    } else {
-                        zArr[0] = true;
-                    }
+                    h17Var.b.o(i);
                     break;
-                } catch (Exception e2) {
-                    tk4.g(e2, true);
+                } catch (Exception e4) {
+                    rk4.g(e4, true);
                     return;
                 }
             default:
-                ConcurrentHashMap concurrentHashMap5 = MediaController.N1;
-                if (!zArr[0]) {
-                    efVar.show();
+                try {
+                    h17Var.b.o(i);
                     break;
+                } catch (Exception e5) {
+                    rk4.g(e5, true);
                 }
-                break;
         }
-    }
-
-    public /* synthetic */ f17(boolean[] zArr, ef efVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = efVar;
     }
 }

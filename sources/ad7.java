@@ -1,92 +1,133 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.Surface;
-import android.view.SurfaceHolder;
+import android.util.Pair;
+import java.io.IOException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class ad7 implements SurfaceHolder {
-    public final Surface a;
-    public final Rect b;
-    public SurfaceHolder.Callback c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class ad7 implements uc7, hy3 {
+    public final cd7 a;
+    public final /* synthetic */ dd7 b;
 
-    public ad7(Surface surface, int i, int i2) {
-        Rect rect = new Rect();
-        this.b = rect;
-        this.a = surface;
-        rect.set(0, 0, i, i2);
+    public ad7(dd7 dd7Var, cd7 cd7Var) {
+        this.b = dd7Var;
+        this.a = cd7Var;
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void addCallback(SurfaceHolder.Callback callback) {
-        this.c = callback;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final Surface getSurface() {
-        return this.a;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final Rect getSurfaceFrame() {
-        return this.b;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final boolean isCreating() {
-        return false;
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final Canvas lockCanvas() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // android.view.SurfaceHolder
-    public final void removeCallback(SurfaceHolder.Callback callback) {
-        if (this.c == callback) {
-            this.c = null;
+    @Override // hy3
+    public final void J(int i, qc7 qc7Var) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new zc7(this, b, (byte) 0));
         }
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void setFixedSize(int i, int i2) {
-        this.b.set(0, 0, i, i2);
-        SurfaceHolder.Callback callback = this.c;
-        if (callback != null) {
-            callback.surfaceChanged(this, 1, i, i2);
+    @Override // uc7
+    public final void O(int i, qc7 qc7Var, on6 on6Var, h67 h67Var, int i2) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new pk7((Object) this, (Object) b, (Object) on6Var, (Object) h67Var, i2, (byte) 22));
         }
     }
 
-    @Override // android.view.SurfaceHolder
-    public final Canvas lockCanvas(Rect rect) {
-        throw new UnsupportedOperationException();
+    @Override // hy3
+    public final void a(int i, qc7 qc7Var, Exception exc) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new vt6((Object) this, (Object) b, (Object) exc, (byte) 19));
+        }
     }
 
-    public ad7(Surface surface) {
-        this.b = new Rect();
-        this.a = surface;
+    public final Pair b(int i, qc7 qc7Var) {
+        qc7 qc7Var2;
+        cd7 cd7Var = this.a;
+        qc7 qc7Var3 = null;
+        if (qc7Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= cd7Var.c.size()) {
+                    qc7Var2 = null;
+                    break;
+                }
+                if (((qc7) cd7Var.c.get(i2)).d == qc7Var.d) {
+                    Object obj = qc7Var.a;
+                    Object obj2 = cd7Var.b;
+                    int i3 = sw8.n;
+                    qc7Var2 = qc7Var.a(Pair.create(obj2, obj));
+                    break;
+                }
+                i2++;
+            }
+            if (qc7Var2 == null) {
+                return null;
+            }
+            qc7Var3 = qc7Var2;
+        }
+        return Pair.create(Integer.valueOf(i + cd7Var.d), qc7Var3);
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void setSizeFromLayout() {
+    @Override // uc7
+    public final void i(int i, qc7 qc7Var, h67 h67Var) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new xc7(this, b, h67Var, (byte) 1));
+        }
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void setFormat(int i) {
+    @Override // uc7
+    public final void k(int i, qc7 qc7Var, h67 h67Var) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new xc7(this, b, h67Var, (byte) 0));
+        }
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void setKeepScreenOn(boolean z) {
+    @Override // hy3
+    public final void m(int i, qc7 qc7Var, f6g f6gVar) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new vt6((Object) this, (Object) b, (Object) f6gVar, (byte) 18));
+        }
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void setType(int i) {
+    @Override // hy3
+    public final void o(int i, qc7 qc7Var, int i2) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new hk4((Object) this, (Object) b, i2, (byte) 9));
+        }
     }
 
-    @Override // android.view.SurfaceHolder
-    public final void unlockCanvasAndPost(Canvas canvas) {
+    @Override // uc7
+    public final void t(int i, qc7 qc7Var, on6 on6Var, h67 h67Var) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new yc7(this, b, on6Var, h67Var, (byte) 0));
+        }
+    }
+
+    @Override // uc7
+    public final void v(int i, qc7 qc7Var, on6 on6Var, h67 h67Var) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new yc7(this, b, on6Var, h67Var, (byte) 1));
+        }
+    }
+
+    @Override // uc7
+    public final void x(int i, qc7 qc7Var, on6 on6Var, h67 h67Var, IOException iOException, boolean z) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new zna((Object) this, (Object) b, (Object) on6Var, (Object) h67Var, (Serializable) iOException, z, (byte) 10));
+        }
+    }
+
+    @Override // hy3
+    public final void z(int i, qc7 qc7Var) {
+        Pair b = b(i, qc7Var);
+        if (b != null) {
+            this.b.j.f(new zc7(this, b, (byte) 1));
+        }
     }
 }

@@ -1,65 +1,75 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class np4 extends View implements e8c {
-    public final jp a;
-    public io0 b;
-    public String c;
+public final class np4 extends tn9 {
+    public final /* synthetic */ vp4 c;
 
-    public np4(Activity activity) {
-        super(activity);
-        jp jpVar = new jp(true, false, false);
-        this.a = jpVar;
-        jpVar.u(-1);
-        jpVar.b = 17;
-        jpVar.x(cn.o());
-        jpVar.w(cn.M(14.0f));
-        jpVar.setCallback(this);
+    public np4(vp4 vp4Var) {
+        this.c = vp4Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        jp jpVar = this.a;
-        int O = (int) (cn.O(30.0f) + jpVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        io0 io0Var = this.b;
-        if (io0Var != null) {
-            io0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    @Override // tn9
+    public final boolean D(vo9 vo9Var) {
+        return true;
+    }
+
+    @Override // zn9
+    public final int b() {
+        vp4 vp4Var = this.c;
+        ArrayList arrayList = vp4Var.f;
+        if (arrayList.isEmpty()) {
+            return 0;
         }
-        jpVar.draw(canvas);
+        return arrayList.size() + (!vp4Var.R ? 1 : 0);
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
+    @Override // zn9
+    public final int d(int i) {
+        return i >= this.c.f.size() ? 3 : 0;
     }
 
-    @Override // e8c
-    public final void updateColors() {
-        io0 io0Var = this.b;
-        if (io0Var != null) {
-            io0Var.updateColors();
-            invalidate();
+    @Override // zn9
+    public final void t(vo9 vo9Var, int i) {
+        if (vo9Var.f == 0) {
+            am3 am3Var = (am3) vo9Var.a;
+            vp4 vp4Var = this.c;
+            qh7 qh7Var = (qh7) vp4Var.f.get(i);
+            am3Var.R = vp4Var.t0;
+            am3Var.b0(qh7.E0(qh7Var.k), qh7Var, qh7Var.k.date, false, false);
+            am3Var.v2 = i != b() - 1;
+            am3Var.getViewTreeObserver().addOnPreDrawListener(new c72(this, am3Var, qh7Var, am3Var.getMessage() != null && am3Var.getMessage().i1() == qh7Var.i1(), (byte) 1));
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // e8c
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v2 */
+    /* JADX WARN: Type inference failed for: r2v3, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r2v5, types: [rh5] */
+    /* JADX WARN: Type inference failed for: r4v4, types: [nt4] */
+    @Override // zn9
+    public final vo9 x(ViewGroup viewGroup, int i) {
+        wr3 wr3Var;
+        ?? r2;
+        byte b = 1;
+        boolean z = true;
+        if (i == 0) {
+            wr3Var = new wr3(b, viewGroup.getContext(), z ? 1 : 0);
+        } else {
+            if (i != 3) {
+                r2 = new rh5(viewGroup.getContext(), null);
+                r2.setText(uo6.M0(2131745318, null));
+                return jz6.h(r2, r2, -1, -2);
+            }
+            ?? nt4Var = new nt4(viewGroup.getContext(), null);
+            nt4Var.setIsSingleCell(true);
+            nt4Var.setViewType(1);
+            wr3Var = nt4Var;
+        }
+        r2 = wr3Var;
+        return jz6.h(r2, r2, -1, -2);
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class bb0 extends b43 {
+public final class bb0 extends z33 {
     public final String a;
     public final String b;
 
@@ -15,10 +15,10 @@ public final class bb0 extends b43 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof b43)) {
+        if (!(obj instanceof z33)) {
             return false;
         }
-        bb0 bb0Var = (bb0) ((b43) obj);
+        bb0 bb0Var = (bb0) ((z33) obj);
         return this.a.equals(bb0Var.a) && this.b.equals(bb0Var.b);
     }
 

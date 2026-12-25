@@ -1,7 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.net.Uri;
+import java.util.Map;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface kc3 {
-    mc3 createDataSource();
+public interface kc3 extends cc3 {
+    void addTransferListener(kmc kmcVar);
+
+    void close();
+
+    Map getResponseHeaders();
+
+    Uri getUri();
+
+    long open(qc3 qc3Var);
 }

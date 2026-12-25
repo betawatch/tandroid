@@ -1,28 +1,31 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.NavigableMap;
 import java.util.Set;
+import java.util.SortedMap;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class mw7 {
-    public final HashMap a = new HashMap();
+public final class mw7 extends z2 {
+    public transient lw7 h;
 
-    public mw7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            lw7 lw7Var = (lw7) it.next();
-            lw7Var.getClass();
-            if (this.a.containsKey(zy5.class)) {
-                Integer num = (Integer) hashMap.get(zy5.class);
-                zkf.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(zy5.class, lw7Var.a);
-            hashMap.put(zy5.class, 0);
-        }
+    @Override // z2, r3
+    public final Map d() {
+        Map map = this.e;
+        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
+    }
+
+    @Override // z2, r3
+    public final Set f() {
+        Map map = this.e;
+        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
+    }
+
+    @Override // z2
+    public final Collection m() {
+        return (List) this.h.get();
     }
 }

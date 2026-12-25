@@ -1,50 +1,43 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class ja2 implements w62 {
-    public final /* synthetic */ kyc a;
-    public final /* synthetic */ f71 b;
-    public final /* synthetic */ e c;
+public final class ja2 extends ci6 {
+    public final /* synthetic */ a62 r;
 
-    public ja2(f71 f71Var, kyc kycVar, e eVar) {
-        this.a = kycVar;
-        this.b = f71Var;
-        this.c = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ja2(a62 a62Var, Context context) {
+        super(context);
+        this.r = a62Var;
     }
 
-    @Override // w62
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            tk4.g(e, true);
+    @Override // ci6
+    public final int k(int i, View view) {
+        int i2;
+        ta2 ta2Var = (ta2) this.r.V;
+        if (ta2Var.k1) {
+            i = -1;
         }
-    }
-
-    @Override // w62
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new dy8((String) arrayList.get(0)));
+        int k = super.k(i, view);
+        if (ta2Var.k1) {
+            k += cn.M(160.0f);
         }
-        this.b.V(true);
-    }
-
-    @Override // w62
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new ey8((dqa) arrayList.get(0)));
+        if (!ta2Var.k1) {
+            k = hd9.f(7.0f, ta2Var.g1 - ta2Var.d.W.c, k);
         }
-        this.b.V(true);
+        if (ta2Var.k1 && k == 0 && (i2 = ta2Var.l1) >= 0) {
+            ta2Var.z0(i2);
+            ta2Var.l1 = -1;
+        }
+        ta2Var.k1 = false;
+        return k;
     }
 
-    @Override // w62
-    public final void Y() {
+    @Override // ci6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

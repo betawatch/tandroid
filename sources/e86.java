@@ -1,30 +1,27 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.webrtc.JniCommon;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class e86 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ByteBuffer b;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public interface e86 extends g23 {
+    ll2 attachChild(ol2 ol2Var);
 
-    public /* synthetic */ e86(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-            default:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-        }
-    }
+    CancellationException getCancellationException();
+
+    tpa getChildren();
+
+    yv3 invokeOnCompletion(a15 a15Var);
+
+    yv3 invokeOnCompletion(boolean z, boolean z2, a15 a15Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(v13 v13Var);
+
+    boolean start();
 }

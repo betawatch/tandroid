@@ -3,23 +3,23 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.Action;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class ProviderSignInMethod implements x3b {
+public final class ProviderSignInMethod implements x2b {
     private final Action mAction;
 
     public ProviderSignInMethod(Action action) {
         Objects.requireNonNull(action);
         if (action.getType() != 1) {
-            wo6.j("The action must not be a standard action");
+            to6.k("The action must not be a standard action");
             throw null;
         }
-        i88 onClickDelegate = action.getOnClickDelegate();
+        l78 onClickDelegate = action.getOnClickDelegate();
         Objects.requireNonNull(onClickDelegate);
         if (onClickDelegate.isParkedOnly()) {
             this.mAction = action;
         } else {
-            wo6.j("The action must use a ParkedOnlyOnClickListener");
+            to6.k("The action must use a ParkedOnlyOnClickListener");
             throw null;
         }
     }

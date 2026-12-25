@@ -14,9 +14,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class lw extends FrameLayout implements l6c {
+public final class lw extends FrameLayout implements e5c {
     public final ew a;
     public final iw b;
     public ay c;
@@ -46,11 +46,11 @@ public final class lw extends FrameLayout implements l6c {
         iw iwVar = new iw(this);
         this.b = iwVar;
         ewVar.setAdapter(iwVar);
-        addView(ewVar, mgf.c(-2.0f, -1));
+        addView(ewVar, eff.c(-2.0f, -1));
         setWillNotDraw(false);
     }
 
-    @Override // l6c
+    @Override // e5c
     public final void g(ArrayList arrayList) {
         ay ayVar = this.c;
         if (ayVar != null) {
@@ -116,7 +116,7 @@ public final class lw extends FrameLayout implements l6c {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(xo6.M0(2131754891, null));
+        StringBuilder sb = new StringBuilder(uo6.M0(2131754891, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -151,7 +151,7 @@ public final class lw extends FrameLayout implements l6c {
                 int M2 = cn.M(18.0f) + cn.M(r15 * 14);
                 this.e = M2;
                 this.f = M2;
-                i3 = j19.C(18.0f, M2, size);
+                i3 = k09.C(18.0f, M2, size);
                 M = i3;
             } else {
                 this.e = 0;
@@ -176,7 +176,7 @@ public final class lw extends FrameLayout implements l6c {
             if (n != null) {
                 int height = lwVar.c.d.getHeight() + cn.M(4.0f);
                 lwVar.n = height;
-                measuredHeight = dg9.w(4.0f, height, measuredHeight);
+                measuredHeight = hd9.v(4.0f, height, measuredHeight);
                 ay ayVar = lwVar.c;
                 ayVar.s = lwVar.f;
                 ayVar.w = lwVar.h;
@@ -186,7 +186,7 @@ public final class lw extends FrameLayout implements l6c {
             TL_iv.pageBlockCollage pageblockcollage3 = lwVar.s;
             TL_iv.RichText richText2 = pageblockcollage3.caption.credit;
             if (lwVar.x.K) {
-                alignment = ekb.a();
+                alignment = fjb.a();
             }
             ay n2 = o.n(oVar, lwVar, null, richText2, M, 0, pageblockcollage3, alignment, 0, lwVar.x);
             lwVar.d = n2;

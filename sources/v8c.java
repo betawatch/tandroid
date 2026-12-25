@@ -1,109 +1,100 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.widget.TextView;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ThemeActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class v8c extends d6 {
-    public final /* synthetic */ ThemeActivity a;
+public final class v8c extends FrameLayout {
+    public LinearGradient a;
+    public int b;
+    public final Paint c;
+    public final Paint d;
+    public final oqa e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ y9c h;
 
-    public v8c(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v8c(y9c y9cVar, Context context, boolean z) {
+        super(context);
+        this.h = y9cVar;
+        this.f = z;
+        Paint paint = new Paint(3);
+        this.c = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        Paint paint2 = new Paint(3);
+        this.d = paint2;
+        ColorMatrix colorMatrix = new ColorMatrix();
+        cn.i(colorMatrix, 0.4f);
+        cn.p2(colorMatrix, 0.65f);
+        paint2.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        this.e = new oqa(y9cVar.a);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x014a  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x014f  */
-    @Override // d6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            this.a.D0();
-            return;
-        }
-        if (i == 2) {
-            j8c i2 = l8c.B0().i(false);
-            TLRPC.TL_theme tL_theme = i2.r;
-            ThemeActivity themeActivity = this.a;
-            if (tL_theme == null) {
-                themeActivity.getMessagesController().O4(i2.b, i2);
-                j38.e().k(j38.B4, i2.b, i2);
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.f) {
+            RectF rectF = cn.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v28.d4, 31);
+            y9c y9cVar = this.h;
+            o9c o9cVar = y9cVar.C0;
+            oqa oqaVar = this.e;
+            d7c.H1(this, o9cVar, oqaVar);
+            o9c o9cVar2 = y9cVar.C0;
+            float f = 1.0f;
+            if (o9cVar2 != null && (o9cVar2.getBackground() instanceof pu7) && y9cVar.q1 < 0.0f) {
+                f = 0.33f;
             }
-            String str = "https://" + themeActivity.getMessagesController().S2 + "/addtheme/" + i2.r.slug;
-            this.a.showDialog(new jxa(this.a.getParentActivity(), null, str, false, str, false, null));
-            return;
-        }
-        if (i == 3) {
-            this.a.E0();
-            return;
-        }
-        if (i == 4) {
-            if (this.a.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.V = xo6.M0(2131743592, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.X = xo6.M0(2131743593, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(xo6.M0(2131745676, "Reset"), new jzb(this, (byte) 4));
-                alertDialog$Builder.g(xo6.M0(2131752532, "Cancel"), null);
-                ef efVar = alertDialog$Builder.a;
-                this.a.showDialog(efVar);
-                TextView textView = (TextView) efVar.d(-1);
-                if (textView != null) {
-                    n9c.X(textView, l8c.k7, null);
-                    return;
+            Paint paint = this.d;
+            oqaVar.a(paint, f);
+            canvas2.drawRect(rectF, paint);
+            if (y9cVar.R1) {
+                float f2 = y9cVar.s1;
+                if (f2 > 0.0f) {
+                    canvas2.drawColor(mr2.p(-16777216, (int) (f2 * 255.0f * y9cVar.t1)));
                 }
-                return;
             }
-            return;
+            canvas2.save();
+            LinearGradient linearGradient = this.a;
+            Paint paint2 = this.c;
+            if (linearGradient == null || this.b != getHeight()) {
+                int height = getHeight();
+                this.b = height;
+                LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, height, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                this.a = linearGradient2;
+                paint2.setShader(linearGradient2);
+            }
+            canvas2.drawRect(rectF, paint2);
+            canvas2.restore();
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
         }
-        if (i == 5) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-            String str2 = "Blue";
-            String string = sharedPreferences.getString("lastDayTheme", "Blue");
-            if (l8c.Q0(string) == null || l8c.Q0(string).o()) {
-                string = "Blue";
+        super.dispatchDraw(canvas2);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt.getMeasuredWidth() > cn.M(420.0f)) {
+                childAt.measure(View.MeasureSpec.makeMeasureSpec(cn.M(420.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), TLObject.FLAG_30));
             }
-            String str3 = "Dark Blue";
-            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-            if (l8c.Q0(string2) == null || !l8c.Q0(string2).o()) {
-                string2 = "Dark Blue";
-            }
-            k8c k8cVar = l8c.I;
-            if (!string.equals(string2)) {
-                str3 = string2;
-            } else if (k8cVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                str3 = string2;
-                boolean equals = str2.equals(k8cVar.k());
-                k8c Q0 = !equals ? l8c.Q0(str3) : l8c.Q0(str2);
-                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
-                this.a.s.getIconView().getLocationInWindow(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                j38.e().k(j38.C4, Q0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
-                this.a.O0(true);
-                l8c.M1(this.a);
-            }
-            str2 = string;
-            boolean equals2 = str2.equals(k8cVar.k());
-            if (!equals2) {
-            }
-            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
-            this.a.s.getIconView().getLocationInWindow(iArr2);
-            int i32 = iArr2[0];
-            int i42 = iArr2[1];
-            j38.e().k(j38.C4, Q0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
-            this.a.O0(true);
-            l8c.M1(this.a);
         }
     }
 }

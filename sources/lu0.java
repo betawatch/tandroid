@@ -1,146 +1,249 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.utils.twidget.z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class lu0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final long b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class lu0 extends View {
+    public final ho0 a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final RectF d;
+    public final RectF e;
+    public StaticLayout f;
+    public StaticLayout h;
+    public float n;
+    public float r;
+    public float s;
+    public final /* synthetic */ mu0 w;
 
-    public lu0(FirebaseMessaging firebaseMessaging, long j) {
-        this.a = (byte) 1;
-        this.e = new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new k68("firebase-iid-executor"));
-        this.d = firebaseMessaging;
-        this.b = j;
-        PowerManager.WakeLock newWakeLock = ((PowerManager) firebaseMessaging.b.getSystemService("power")).newWakeLock(1, "fiid-sync");
-        this.c = newWakeLock;
-        newWakeLock.setReferenceCounted(false);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lu0(mu0 mu0Var, Context context, zi0 zi0Var) {
+        super(context);
+        this.w = mu0Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c = textPaint2;
+        this.d = new RectF();
+        this.e = new RectF();
+        this.s = 1.0f;
+        ho0 c = zi0Var.c.c(this, null, false);
+        this.a = c;
+        c.s(cn.M(23.0f));
+        textPaint.setTypeface(cn.o());
+        textPaint.setTextSize(cn.M(16.0f));
+        textPaint2.setTextSize(cn.M(13.0f));
+        setOnClickListener(new j1(this, (byte) 23));
     }
 
-    public final boolean a() {
-        ConnectivityManager connectivityManager = (ConnectivityManager) ((FirebaseMessaging) this.d).b.getSystemService("connectivity");
-        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
-        return activeNetworkInfo != null && activeNetworkInfo.isConnected();
+    public static void a(Canvas canvas, View view, RectF rectF, float f, float f2, float f3) {
+        if (view == null || rectF.isEmpty() || f2 <= 0.0f) {
+            return;
+        }
+        canvas.saveLayerAlpha((rectF.left + f) - rectF.width(), (rectF.top + 0.0f) - rectF.height(), rectF.width() + rectF.right + f, rectF.height() + rectF.bottom + 0.0f, (int) (f2 * 255.0f));
+        canvas.translate(rectF.left + f, rectF.top + 0.0f);
+        canvas.scale(f3, f3, rectF.width() / 2.0f, rectF.height() / 2.0f);
+        view.draw(canvas);
+        canvas.restore();
     }
 
-    public final boolean b() {
-        try {
-            if (((FirebaseMessaging) this.d).a() == null) {
-                Log.e("FirebaseMessaging", "Token retrieval failed: null");
-                return false;
-            }
-            if (!Log.isLoggable("FirebaseMessaging", 3)) {
-                return true;
-            }
-            Log.d("FirebaseMessaging", "Token successfully retrieved");
-            return true;
-        } catch (IOException e) {
-            String message = e.getMessage();
-            if (!"SERVICE_NOT_AVAILABLE".equals(message) && !"INTERNAL_SERVER_ERROR".equals(message) && !"InternalServerError".equals(message)) {
-                if (e.getMessage() != null) {
-                    throw e;
-                }
-                Log.w("FirebaseMessaging", "Token retrieval failed without exception message. Will retry token retrieval");
-                return false;
-            }
-            Log.w("FirebaseMessaging", "Token retrieval failed: " + e.getMessage() + ". Will retry token retrieval");
-            return false;
-        } catch (SecurityException unused) {
-            Log.w("FirebaseMessaging", "Token retrieval failed with SecurityException. Will retry token retrieval");
-            return false;
+    public final void b() {
+        v3b v3bVar;
+        v3b v3bVar2;
+        v3b v3bVar3;
+        mu0 mu0Var = this.w;
+        v3bVar = ((e) mu0Var).simpleActionBar;
+        View backButton = v3bVar.getBackButton();
+        if (backButton == null || this.f == null) {
+            return;
+        }
+        v3bVar2 = ((e) mu0Var).simpleActionBar;
+        if (v3bVar2.getHeight() != 0) {
+            v3bVar3 = ((e) mu0Var).simpleActionBar;
+            float height = (backButton.getHeight() / 2.0f) + backButton.getY() + v3bVar3.getTop();
+            float height2 = backButton.getHeight();
+            float max = (Math.max(this.n, this.r) + cn.M(36.0f)) / 2.0f;
+            float f = height2 / 2.0f;
+            this.d.set((getWidth() / 2.0f) - max, height - f, (getWidth() / 2.0f) + max, height + f);
+            invalidate();
         }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                nu0 nu0Var = (nu0) this.e;
-                if (nu0Var.y == ((AnimatorSet) this.c)) {
-                    ou0 ou0Var = nu0Var.d;
-                    wod wodVar = ou0Var.w;
-                    if (wodVar != null && !wodVar.e()) {
-                        z zVar = ou0Var.w.e;
-                        if ((zVar == null ? null : zVar.U) == null && System.currentTimeMillis() - this.b < 250) {
-                            cn.h3(this, 16L);
-                            return;
-                        }
-                    }
-                    ((o57) this.d).run();
-                    return;
-                }
+    public final void c() {
+        String r;
+        String p;
+        mu0 mu0Var = this.w;
+        TLRPC.User b2 = mu0Var.getMessagesController().b2(Long.valueOf(mu0Var.a));
+        int themedColor = mu0Var.getThemedColor(d7c.A6);
+        TextPaint textPaint = this.b;
+        textPaint.setColor(themedColor);
+        int themedColor2 = mu0Var.getThemedColor(d7c.s6);
+        TextPaint textPaint2 = this.c;
+        textPaint2.setColor(themedColor2);
+        if (b2 == null) {
+            r = "";
+            p = null;
+        } else {
+            r = lvc.r(b2);
+            p = lvc.p(b2);
+        }
+        String M0 = TextUtils.isEmpty(p) ? uo6.M0(2131753111, null) : y50.i("@", p);
+        float d = y50.d(156.0f, getWidth(), cn.M(40.0f));
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
+        CharSequence ellipsize2 = TextUtils.ellipsize(M0, textPaint2, d, truncateAt);
+        this.n = textPaint.measureText(ellipsize, 0, ellipsize.length());
+        this.r = textPaint2.measureText(ellipsize2, 0, ellipsize2.length());
+        int ceil = ((int) Math.ceil(this.n)) + 1;
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+        this.f = new StaticLayout(ellipsize, textPaint, ceil, alignment, 1.0f, 0.0f, false);
+        this.h = new StaticLayout(ellipsize2, textPaint2, ((int) Math.ceil(this.r)) + 1, alignment, 1.0f, 0.0f, false);
+        b();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        TextPaint textPaint;
+        float f4;
+        RectF rectF;
+        float f5;
+        float f6;
+        float f7;
+        Canvas canvas2 = canvas;
+        if (this.f != null) {
+            RectF rectF2 = this.d;
+            if (rectF2.isEmpty()) {
                 return;
-            default:
-                PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
-                qra B = qra.B();
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.d;
-                if (B.I(firebaseMessaging.b)) {
-                    wakeLock.acquire();
-                }
-                try {
-                    try {
-                        synchronized (firebaseMessaging) {
-                            firebaseMessaging.k = true;
-                        }
-                        if (!firebaseMessaging.i.e()) {
-                            firebaseMessaging.f(false);
-                            if (!qra.B().I(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else if (!qra.B().E(firebaseMessaging.b) || a()) {
-                            if (b()) {
-                                firebaseMessaging.f(false);
-                            } else {
-                                firebaseMessaging.i(this.b);
-                            }
-                            if (!qra.B().I(firebaseMessaging.b)) {
-                                return;
-                            }
-                        } else {
-                            a1c a1cVar = new a1c();
-                            a1cVar.c = this;
-                            a1cVar.a();
-                            if (!qra.B().I(firebaseMessaging.b)) {
-                                return;
-                            }
-                        }
-                    } catch (IOException e) {
-                        Log.e("FirebaseMessaging", "Topic sync or token retrieval failed on hard failure exceptions: " + e.getMessage() + ". Won't retry the operation.");
-                        firebaseMessaging.f(false);
-                        if (!qra.B().I(firebaseMessaging.b)) {
-                            return;
-                        }
-                    }
-                    wakeLock.release();
+            }
+            mu0 mu0Var = this.w;
+            fr frVar = mu0Var.s;
+            RectF rectF3 = this.e;
+            if (frVar == null) {
+                rectF3.set(rectF2);
+                f = 1.0f;
+                f2 = 1.0f;
+            } else {
+                if (!mu0Var.w) {
                     return;
-                } catch (Throwable th) {
-                    if (qra.B().I(firebaseMessaging.b)) {
-                        wakeLock.release();
-                    }
-                    throw th;
                 }
+                float f8 = mu0Var.x;
+                float interpolation = k93.g.getInterpolation(Math.min(1.0f, 1.15f * f8));
+                RectF rectF4 = (RectF) frVar.a;
+                rectF3.set(cn.V1(rectF4.left, rectF2.left, interpolation), cn.V1(rectF4.top, rectF2.top, interpolation), cn.V1(rectF4.right, rectF2.right, interpolation), cn.V1(rectF4.bottom, rectF2.bottom, interpolation));
+                f = f8;
+                f2 = interpolation;
+            }
+            int M = cn.M(6.0f);
+            float height = rectF3.height() / 2.0f;
+            ho0 ho0Var = this.a;
+            ho0Var.s(height);
+            ho0Var.setBounds(((int) rectF3.left) - M, ((int) rectF3.top) - M, ((int) rectF3.right) + M, ((int) rectF3.bottom) + M);
+            ho0Var.draw(canvas2);
+            float centerY = rectF3.centerY() - ((this.h.getHeight() + this.f.getHeight()) / 2.0f);
+            float centerX = rectF3.centerX() - (this.n / 2.0f);
+            float centerX2 = rectF3.centerX() - (this.r / 2.0f);
+            canvas2.save();
+            canvas2.clipRect(rectF3);
+            TextPaint textPaint2 = this.c;
+            TextPaint textPaint3 = this.b;
+            if (frVar != null) {
+                RectF rectF5 = (RectF) frVar.c;
+                float min = 1.0f - Math.min(1.0f, 1.6f * f);
+                float f9 = rectF3.left - ((RectF) frVar.a).left;
+                if (min > 0.0f) {
+                    f3 = 2.0f;
+                    textPaint = textPaint3;
+                    rectF = rectF5;
+                    f4 = 0.0f;
+                    a(canvas, ((ot1) frVar.f).e, (RectF) frVar.b, f9, min, cn.V1(1.0f, 0.6f, 1.0f - min));
+                    a(canvas, ((ot1) frVar.f).getSubtitleTextView(), (RectF) frVar.d, f9, min, 1.0f);
+                } else {
+                    textPaint = textPaint3;
+                    f4 = 0.0f;
+                    f3 = 2.0f;
+                    rectF = rectF5;
+                }
+                q4b titleTextView = ((ot1) frVar.f).getTitleTextView();
+                float textSize = titleTextView.getTextPaint().getTextSize();
+                float textSize2 = textSize > f4 ? textPaint.getTextSize() / textSize : 1.0f;
+                float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
+                float centerY2 = rectF.centerY();
+                float height2 = (this.f.getHeight() / f3) + centerY;
+                float V1 = cn.V1(textWidth, rectF3.centerX(), f2);
+                float V12 = cn.V1(centerY2, height2, f2);
+                float f10 = 1.0f;
+                float min2 = Math.min(1.0f, 2.4f * f);
+                if (min2 < 1.0f) {
+                    f6 = V12;
+                    f7 = f;
+                    f5 = textSize2;
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, (int) ((1.0f - min2) * 255.0f));
+                    float V13 = cn.V1(1.0f, f5, f2);
+                    canvas2.translate(V1, f6);
+                    canvas2.scale(V13, V13);
+                    canvas2.translate(-((titleTextView.getTextWidth() / f3) + titleTextView.getPaddingLeft()), (-rectF.height()) / f3);
+                    titleTextView.draw(canvas2);
+                    canvas2.restore();
+                    f10 = 1.0f;
+                } else {
+                    f5 = textSize2;
+                    f6 = V12;
+                    f7 = f;
+                    canvas2 = canvas;
+                }
+                this.s = cn.V1(f10 / f5, f10, f2);
+                centerX = V1 - (this.n / f3);
+                centerY = f6 - (this.f.getHeight() / f3);
+                textPaint.setAlpha((int) (min2 * 255.0f));
+                textPaint2.setAlpha((int) (Math.max(0.0f, (f7 - 0.25f) / 0.75f) * 255.0f));
+            } else {
+                f3 = 2.0f;
+                textPaint3.setAlpha(v28.d4);
+                textPaint2.setAlpha(v28.d4);
+            }
+            canvas2.save();
+            canvas2.translate(centerX, centerY);
+            float f11 = this.s;
+            canvas2.scale(f11, f11, this.n / f3, this.f.getHeight() / f3);
+            this.f.draw(canvas2);
+            canvas2.restore();
+            this.s = 1.0f;
+            canvas2.save();
+            canvas2.translate(centerX2, centerY + this.f.getHeight());
+            this.h.draw(canvas2);
+            canvas2.restore();
+            canvas2.restore();
         }
     }
 
-    public lu0(nu0 nu0Var, AnimatorSet animatorSet, long j, o57 o57Var) {
-        this.a = (byte) 0;
-        this.e = nu0Var;
-        this.c = animatorSet;
-        this.b = j;
-        this.d = o57Var;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i != i3) {
+            c();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.e.contains(motionEvent.getX(), motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return false;
     }
 }

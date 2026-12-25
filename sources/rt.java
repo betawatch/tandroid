@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class rt implements ot7 {
+public final class rt implements at7 {
     public final int a;
     public final String b;
 
@@ -11,12 +11,12 @@ public final class rt implements ot7 {
         this.b = str;
     }
 
-    @Override // ot7
-    public final ix4 a() {
+    @Override // at7
+    public final gx4 a() {
         return null;
     }
 
-    @Override // ot7
+    @Override // at7
     public final byte[] c() {
         return null;
     }
@@ -28,7 +28,7 @@ public final class rt implements ot7 {
         return y50.k(sb, this.b, ")");
     }
 
-    @Override // ot7
-    public final void b(y67 y67Var) {
+    @Override // at7
+    public final void b(j67 j67Var) {
     }
 }

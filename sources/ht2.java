@@ -1,45 +1,57 @@
 // default package
 
-import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ht2 implements Runnable {
+public final class ht2 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qt2 b;
+    public final /* synthetic */ ot2 b;
 
-    public /* synthetic */ ht2(qt2 qt2Var, byte b) {
+    public /* synthetic */ ht2(ot2 ot2Var, byte b) {
         this.a = b;
-        this.b = qt2Var;
+        this.b = ot2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        qt2 qt2Var = this.b;
+        ot2 ot2Var = this.b;
         switch (b) {
             case 0:
-                qt2Var.t1.d.i3.g1(1, qt2Var.N1.b);
-                qt2Var.k1.a(false, true);
-                qt2Var.s0 = true;
-                oz4 oz4Var = qt2Var.w1;
-                cn.x1(oz4Var.r);
-                oz4Var.r.clearFocus();
-                break;
-            case 1:
-                qt2Var.v1.d.i3.g1(1, qt2Var.N1.b);
-                qt2Var.l1.a(false, true);
-                qt2Var.s0 = true;
-                oz4 oz4Var2 = qt2Var.x1;
-                cn.x1(oz4Var2.r);
-                oz4Var2.r.clearFocus();
+                String obj = editable.toString();
+                boolean isEmpty = TextUtils.isEmpty(ot2Var.K1);
+                ot2Var.K1 = obj;
+                ot2Var.y1.h(0L, ot2Var.n1, 0L, 0L, null, false, obj, isEmpty);
                 break;
             default:
-                Bundle bundle = new Bundle();
-                bundle.putLong("community_id", qt2Var.n1);
-                qt2Var.s1.presentFragment(new qs2(bundle));
-                qt2Var.dismiss();
+                ot2Var.L1 = editable.toString();
+                ot2Var.z1.j3.O(true);
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

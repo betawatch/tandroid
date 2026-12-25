@@ -1,22 +1,13 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public abstract class f1f {
-    public static final Comparator a;
-
-    static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(f1f.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = a1f.a;
+    public static final ym2 a(fqa fqaVar) {
+        fqaVar.getClass();
+        if (fqaVar instanceof gqa) {
+            return a(((gqa) fqaVar).a);
         }
-        a = comparator;
+        return null;
     }
 }

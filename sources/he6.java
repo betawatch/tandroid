@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class he6 implements we {
     public final /* synthetic */ byte a;
@@ -24,17 +24,17 @@ public final /* synthetic */ class he6 implements we {
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.J1;
+                String str = LaunchActivity.I1;
                 ArrayList arrayList = launchActivity.h0;
                 if (!arrayList.isEmpty()) {
-                    pq7.v1(i2).M3("spambot", (e) y50.g(1, arrayList), 1, null);
+                    cq7.w1(i2).N3("spambot", (e) y50.g(1, arrayList), 1, null);
                     break;
                 }
                 break;
             default:
-                String str2 = LaunchActivity.J1;
+                String str2 = LaunchActivity.I1;
                 launchActivity.q1 = i2;
-                launchActivity.requestPermissions(new String[]{p4b.c()}, 240);
+                launchActivity.requestPermissions(new String[]{p3b.c()}, v28.P3);
                 break;
         }
     }

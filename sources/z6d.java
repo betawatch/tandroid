@@ -1,448 +1,359 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.provider.Settings;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
-import android.view.ViewPropertyAnimator;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class z6d extends FrameLayout {
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
+public final class z6d implements VoIPService.StateListener, r28 {
+    public static boolean W = false;
+    public static z6d X;
+    public static z6d Y;
+    public static int Z;
+    public final int I;
+    public final int J;
+    public boolean K;
+    public boolean L;
     public float M;
     public float N;
-    public float O;
-    public boolean P;
-    public boolean Q;
-    public boolean R;
-    public boolean S;
-    public boolean T;
-    public float U;
-    public boolean V;
-    public boolean W;
-    public float a;
-    public int a0;
-    public float b;
-    public float b0;
-    public float c;
-    public float c0;
-    public float d;
-    public float d0;
+    public boolean O;
+    public long P;
+    public int Q;
+    public AnimatorSet S;
+    public final b9c a;
+    public final y6d b;
+    public WindowManager c;
+    public WindowManager.LayoutParams d;
     public boolean e;
-    public float e0;
-    public int f;
-    public boolean f0;
-    public boolean g0;
-    public int h;
-    public ValueAnimator h0;
-    public final xg0 i0;
-    public ValueAnimator j0;
-    public final usb k0;
-    public View.OnClickListener l0;
-    public y6d m0;
-    public WindowInsets n;
-    public long n0;
-    public final float r;
-    final Path s;
-    public final RectF w;
-    public final Paint x;
-    public final Drawable y;
+    public final int f;
+    public final int h;
+    public final View n;
+    public final f8d r;
+    public final f8d s;
+    public float w;
+    public ValueAnimator x;
+    public final grb y = new grb(this, 25);
+    public final float[] H = new float[2];
+    public final rx R = new rx(13);
+    public final w6d T = new w6d(this, 0);
+    public final w6d U = new w6d(this, 1);
+    public final x6d V = new x6d();
 
-    public z6d(Activity activity) {
-        super(activity);
-        this.s = new Path();
-        this.w = new RectF();
-        new Paint(1);
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.H = -1.0f;
-        this.I = -1.0f;
-        this.N = 0.0f;
-        this.O = 0.0f;
-        this.U = -1.0f;
-        this.V = true;
-        this.i0 = new xg0(this, (byte) 16);
-        this.k0 = new usb(this, (byte) 22);
-        this.r = ViewConfiguration.get(activity).getScaledTouchSlop();
-        setOutlineProvider(new co0(this, (byte) 9));
-        setClipToOutline(true);
-        paint.setColor(or2.p(-16777216, j38.m1));
-        this.y = activity.getDrawable(R.drawable.calls_mute_mini);
-    }
-
-    public final void a() {
-        f();
-        float f = this.b0;
-        if (f < 0.0f || this.S) {
-            return;
-        }
-        e(f, this.c0, getMeasuredWidth(), getMeasuredHeight(), true);
-        this.b0 = -1.0f;
-        this.c0 = -1.0f;
-    }
-
-    public final void b() {
-        if (getMeasuredWidth() <= 0 || this.H >= 0.0f) {
-            this.b0 = -1.0f;
-            this.c0 = -1.0f;
-            return;
-        }
-        Object parent = getParent();
-        if (parent == null) {
-            return;
-        }
-        float systemWindowInsetTop = this.n == null ? 0.0f : r2.getSystemWindowInsetTop() + this.L;
-        float systemWindowInsetBottom = this.n == null ? 0.0f : r3.getSystemWindowInsetBottom() + this.M;
-        View view = (View) parent;
-        this.b0 = (getTranslationX() - this.J) / (((view.getMeasuredWidth() - this.J) - this.K) - getMeasuredWidth());
-        this.c0 = (getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop) - getMeasuredHeight());
-        this.b0 = Math.max(0.0f, Math.min(1.0f, this.b0));
-        this.c0 = Math.max(0.0f, Math.min(1.0f, this.c0));
-    }
-
-    public final void c(boolean z, boolean z2) {
-        z6d z6dVar;
-        z6d z6dVar2;
-        if (getMeasuredWidth() <= 0 || getVisibility() != 0) {
-            z2 = false;
-        }
-        if (!z2) {
-            if (this.Q != z) {
-                this.Q = z;
-                this.R = z;
-                this.N = z ? 1.0f : 0.0f;
-                requestLayout();
-                invalidateOutline();
-                return;
-            }
-            return;
-        }
-        if (this.S) {
-            this.R = z;
-            return;
-        }
-        boolean z3 = this.Q;
-        if (!z) {
-            z6dVar = this;
-            if (z3) {
-                z6dVar.R = z;
-                float translationX = z6dVar.getTranslationX();
-                float translationY = z6dVar.getTranslationY();
-                z6dVar.f();
-                z6dVar.Q = false;
-                z6dVar.S = true;
-                z6dVar.requestLayout();
-                z6dVar.animate().setListener(null).cancel();
-                z6dVar.getViewTreeObserver().addOnPreDrawListener(new x6d(z6dVar, translationX, translationY));
-                return;
-            }
-            r0 = 0.0f;
-        } else {
-            if (!z3) {
-                this.Q = true;
-                this.R = z;
-                f();
-                float f = this.H;
-                if (f >= 0.0f) {
-                    z6dVar2 = this;
-                    z6dVar2.e(f, this.I, (int) (getMeasuredWidth() * 0.23f), (int) (getMeasuredHeight() * 0.23f), false);
-                } else {
-                    z6dVar2 = this;
-                }
-                z6dVar2.Q = false;
-                z6dVar2.S = true;
-                float translationX2 = z6dVar2.getTranslationX();
-                float translationY2 = z6dVar2.getTranslationY();
-                z6dVar2.setTranslationX(0.0f);
-                z6dVar2.setTranslationY(0.0f);
-                z6dVar2.invalidate();
-                ValueAnimator valueAnimator = z6dVar2.h0;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(z6dVar2.N, 1.0f);
-                z6dVar2.h0 = ofFloat;
-                ofFloat.addUpdateListener(z6dVar2.i0);
-                z6dVar2.h0.setDuration(300L);
-                z6dVar2.h0.start();
-                z6dVar2.animate().setListener(null).cancel();
-                ViewPropertyAnimator duration = z6dVar2.animate().scaleX(0.23f).scaleY(0.23f).translationX(translationX2 - ((z6dVar2.getMeasuredWidth() - (z6dVar2.getMeasuredWidth() * 0.23f)) / 2.0f)).translationY(translationY2 - ((z6dVar2.getMeasuredHeight() - (z6dVar2.getMeasuredHeight() * 0.23f)) / 2.0f)).alpha(1.0f).setStartDelay(0L).setDuration(300L);
-                m93 m93Var = m93.f;
-                duration.setInterpolator(m93Var).setListener(new gg4(z6dVar2, translationX2, translationY2, (byte) 1)).setInterpolator(m93Var).start();
-                return;
-            }
-            z6dVar = this;
-        }
-        z6dVar.N = r0;
-        z6dVar.Q = z;
-        z6dVar.R = z;
-        z6dVar.requestLayout();
-    }
-
-    public final void d(float f, float f2) {
-        Object parent = getParent();
-        if (this.Q && parent != null && ((View) parent).getMeasuredWidth() <= 0 && getMeasuredWidth() != 0 && getMeasuredHeight() != 0) {
-            e(f, f2, getMeasuredWidth(), getMeasuredHeight(), true);
-        } else {
-            this.H = f;
-            this.I = f2;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        z6d z6dVar;
-        if (this.d0 >= 0.0f) {
-            if (!this.g0) {
-                animate().setListener(null).cancel();
-            }
-            setTranslationX(this.d0);
-            setTranslationY(this.e0);
-            if (!this.g0) {
-                setScaleX(1.0f);
-                setScaleY(1.0f);
-                setAlpha(1.0f);
-            }
-            this.d0 = -1.0f;
-            this.e0 = -1.0f;
-        }
-        if (this.H < 0.0f || !this.Q || getMeasuredWidth() <= 0) {
-            z6dVar = this;
-        } else {
-            z6dVar = this;
-            z6dVar.e(this.H, this.I, getMeasuredWidth(), getMeasuredHeight(), false);
-            z6dVar.H = -1.0f;
-            z6dVar.I = -1.0f;
-        }
-        super.dispatchDraw(canvas);
-        if (!z6dVar.S) {
-            boolean z = z6dVar.Q;
-            boolean z2 = z6dVar.R;
-            if (z != z2) {
-                z6dVar.c(z2, true);
-            }
-        }
-        int measuredWidth = z6dVar.getMeasuredWidth() >> 1;
-        int measuredHeight = z6dVar.getMeasuredHeight() - ((int) ((cn.M(18.0f) * 1.0f) / z6dVar.getScaleY()));
-        canvas.save();
-        float f = measuredWidth;
-        float f2 = measuredHeight;
-        canvas.scale((1.0f / z6dVar.getScaleX()) * z6dVar.N * z6dVar.O, (1.0f / z6dVar.getScaleY()) * z6dVar.N * z6dVar.O, f, f2);
-        canvas.drawCircle(f, f2, cn.M(14.0f), z6dVar.x);
-        Drawable drawable = z6dVar.y;
-        drawable.setBounds(ds1.z(2, measuredWidth, drawable), ds1.y(2, measuredHeight, drawable), ds1.w(2, measuredWidth, drawable), ds1.j(2, measuredHeight, drawable));
-        drawable.draw(canvas);
-        canvas.restore();
-        if (z6dVar.S) {
-            z6dVar.invalidate();
-        }
-    }
-
-    public final void e(float f, float f2, int i, int i2, boolean z) {
-        Object parent = getParent();
-        if (parent == null || !this.Q || this.S || !this.V) {
-            return;
-        }
-        float systemWindowInsetTop = this.n == null ? 0.0f : r1.getSystemWindowInsetTop() + this.L;
-        float systemWindowInsetBottom = this.n != null ? r3.getSystemWindowInsetBottom() + this.M : 0.0f;
-        View view = (View) parent;
-        float z2 = rl4.z((view.getMeasuredWidth() - this.J) - this.K, i, f, this.J);
-        float z3 = rl4.z((view.getMeasuredHeight() - systemWindowInsetBottom) - systemWindowInsetTop, i2, f2, systemWindowInsetTop);
+    public z6d(Context context, int i, int i2, boolean z) {
+        this.f = i;
+        this.h = i2;
+        float f = i2 * 0.4f;
+        int i3 = ((int) ((f * 1.05f) - f)) / 2;
+        this.J = i3;
+        float f2 = i * 0.4f;
+        int i4 = ((int) ((1.05f * f2) - f2)) / 2;
+        this.I = i4;
+        b9c b9cVar = new b9c(this, context, context.getDrawable(R.drawable.calls_pip_outershadow));
+        this.a = b9cVar;
+        b9cVar.setWillNotDraw(false);
+        b9cVar.setPadding(i4, i3, i4, i3);
+        y6d y6dVar = new y6d(this, context);
+        this.b = y6dVar;
+        f8d f8dVar = new f8d(context, false, true);
+        this.s = f8dVar;
+        f8dVar.e0 = (byte) 3;
+        f8d f8dVar2 = new f8d(context, false, true);
+        this.r = f8dVar2;
+        f8dVar2.d.setMirror(true);
+        y6dVar.addView(f8dVar);
+        y6dVar.addView(f8dVar2);
+        y6dVar.setBackgroundColor(-7829368);
+        b9cVar.addView(y6dVar);
+        b9cVar.setClipChildren(false);
+        b9cVar.setClipToPadding(false);
         if (z) {
-            animate().setListener(null).cancel();
-            animate().scaleX(1.0f).scaleY(1.0f).translationX(z2).translationY(z3).alpha(1.0f).setStartDelay(this.P ? 0L : 150L).setDuration(150L).setInterpolator(m93.f).start();
+            View view = new View(context);
+            this.n = view;
+            view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{mr2.p(-16777216, 76), 0}));
+            y6dVar.addView(view, -1, cn.M(60.0f));
+            ImageView imageView = new ImageView(context);
+            imageView.setImageResource(R.drawable.pip_close);
+            imageView.setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
+            imageView.setContentDescription(uo6.M0(2131751964, null));
+            y6dVar.addView(imageView, eff.d(40, 40.0f, 53, 4.0f, 4.0f, 4.0f, 0.0f));
+            ImageView imageView2 = new ImageView(context);
+            imageView2.setImageResource(R.drawable.pip_enlarge);
+            imageView2.setPadding(cn.M(8.0f), cn.M(8.0f), cn.M(8.0f), cn.M(8.0f));
+            imageView2.setContentDescription(uo6.M0(2131747382, null));
+            y6dVar.addView(imageView2, eff.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
+            imageView.setOnClickListener(new q30((byte) 17));
+            imageView2.setOnClickListener(new i1c(this, context, (byte) 18));
+        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.registerStateListener(this);
+        }
+        g();
+    }
+
+    public static void a(LaunchActivity launchActivity) {
+        z6d z6dVar = X;
+        if (z6dVar == null || Y != null || W || z6dVar.a.getParent() == null || Settings.canDrawOverlays(launchActivity) == z6dVar.e) {
             return;
         }
-        if (!this.W) {
-            animate().setListener(null).cancel();
-            setScaleX(1.0f);
-            setScaleY(1.0f);
-            animate().alpha(1.0f).setDuration(150L).start();
-        }
-        setTranslationX(z2);
-        setTranslationY(z3);
+        int i = z6dVar.Q;
+        int i2 = z6dVar.f;
+        int i3 = z6dVar.h;
+        b();
+        f(launchActivity, i, i2, i3, 0);
     }
 
-    public final void f() {
-        this.J = cn.M(16.0f);
-        this.K = cn.M(16.0f);
-        this.L = this.P ? cn.M(60.0f) : cn.M(16.0f);
-        this.M = cn.M(this.P ? 100.0f : 16.0f) + this.a0;
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        this.T = false;
-        if (this.Q) {
-            size = (int) (size * 0.23f);
-            size2 = (int) (size2 * 0.23f);
-            this.T = true;
-        } else if (!this.f0) {
-            setTranslationX(0.0f);
-            setTranslationY(0.0f);
-        }
-        y6d y6dVar = this.m0;
-        if (y6dVar != null) {
-            ((b7d) y6dVar).b.h0.d(this.T, this.N);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        if (getMeasuredHeight() != this.f && getMeasuredWidth() != this.h) {
-            this.s.reset();
-            float measuredWidth = getMeasuredWidth();
-            float measuredHeight = getMeasuredHeight();
-            RectF rectF = this.w;
-            rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-            this.s.addRoundRect(rectF, cn.M(4.0f), cn.M(4.0f), Path.Direction.CW);
-            this.s.toggleInverseFillType();
-        }
-        this.f = getMeasuredHeight();
-        this.h = getMeasuredWidth();
-        f();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0023, code lost:
-    
-        if (r1 != 3) goto L62;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ViewParent parent = getParent();
-        if (!this.Q || this.S || !this.V) {
-            return false;
-        }
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action != 1) {
-                if (action == 2) {
-                    float x = (getX() + motionEvent.getX()) - this.a;
-                    float y = (getY() + motionEvent.getY()) - this.b;
-                    if (!this.e) {
-                        float f = (y * y) + (x * x);
-                        float f2 = this.r;
-                        if (f > f2 * f2) {
-                            if (parent != null) {
-                                parent.requestDisallowInterceptTouchEvent(true);
-                            }
-                            this.e = true;
-                            this.a = getX() + motionEvent.getX();
-                            this.b = getY() + motionEvent.getY();
-                            this.c = getTranslationX();
-                            this.d = getTranslationY();
-                            x = 0.0f;
-                            y = 0.0f;
-                        }
-                    }
-                    if (this.e) {
-                        setTranslationX(this.c + x);
-                        setTranslationY(this.d + y);
-                        return true;
-                    }
-                }
-            }
-            if (parent != null && this.Q && !this.S) {
-                parent.requestDisallowInterceptTouchEvent(false);
-                animate().setListener(null).cancel();
-                ViewPropertyAnimator startDelay = animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setStartDelay(0L);
-                if (this.l0 != null && !this.e && System.currentTimeMillis() - this.n0 < 200) {
-                    this.l0.onClick(this);
-                }
-                int measuredWidth = ((View) getParent()).getMeasuredWidth();
-                int measuredHeight = ((View) getParent()).getMeasuredHeight();
-                float f3 = this.L;
-                float f4 = this.M;
-                if (this.n != null) {
-                    f3 += r5.getSystemWindowInsetTop();
-                    f4 += this.n.getSystemWindowInsetBottom();
-                }
-                float x2 = getX();
-                float f5 = this.J;
-                if (x2 < f5) {
-                    startDelay.translationX(f5);
-                } else if (getX() + getMeasuredWidth() > measuredWidth - this.K) {
-                    startDelay.translationX((measuredWidth - getMeasuredWidth()) - this.K);
-                }
-                if (getY() < f3) {
-                    startDelay.translationY(f3);
-                } else if (getY() + getMeasuredHeight() > measuredHeight - f4) {
-                    startDelay.translationY((measuredHeight - getMeasuredHeight()) - f4);
-                }
-                startDelay.setDuration(150L).setInterpolator(m93.f).start();
-            }
-            this.e = false;
-            return true;
-        }
-        if (this.Q && !this.S) {
-            this.n0 = System.currentTimeMillis();
-            this.a = getX() + motionEvent.getX();
-            this.b = getY() + motionEvent.getY();
-            animate().setListener(null).cancel();
-            animate().scaleY(1.05f).scaleX(1.05f).alpha(1.0f).setStartDelay(0L).start();
-        }
-        return true;
-    }
-
-    public void setCornerRadius(float f) {
-        this.U = f;
-        invalidateOutline();
-    }
-
-    public void setDelegate(y6d y6dVar) {
-        this.m0 = y6dVar;
-    }
-
-    public void setInsets(WindowInsets windowInsets) {
-        this.n = windowInsets;
-    }
-
-    public void setIsActive(boolean z) {
-        this.V = z;
-    }
-
-    public void setOnTapListener(View.OnClickListener onClickListener) {
-        this.l0 = onClickListener;
-    }
-
-    public void setRelativePosition(z6d z6dVar) {
-        Object parent = getParent();
-        if (parent == null) {
+    public static void b() {
+        if (W) {
             return;
         }
-        float systemWindowInsetTop = this.n == null ? 0.0f : r1.getSystemWindowInsetTop() + this.L;
-        View view = (View) parent;
-        d(Math.min(1.0f, Math.max(0.0f, (z6dVar.getTranslationX() - this.J) / (((view.getMeasuredWidth() - this.J) - this.K) - z6dVar.getMeasuredWidth()))), Math.min(1.0f, Math.max(0.0f, (z6dVar.getTranslationY() - systemWindowInsetTop) / (((view.getMeasuredHeight() - (this.n == null ? 0.0f : r3.getSystemWindowInsetBottom() + this.M)) - systemWindowInsetTop) - z6dVar.getMeasuredHeight()))));
+        z6d z6dVar = Y;
+        if (z6dVar != null) {
+            z6dVar.c();
+        }
+        z6d z6dVar2 = X;
+        if (z6dVar2 != null) {
+            z6dVar2.c();
+        }
+        Y = null;
+        X = null;
+        a7d.d();
     }
 
-    public void setUiVisible(boolean z) {
-        if (getParent() == null) {
-            this.P = z;
+    public static z6d d() {
+        z6d z6dVar = Y;
+        return z6dVar != null ? z6dVar : X;
+    }
+
+    public static void f(Activity activity, int i, int i2, int i3, int i4) {
+        if (X != null || VideoCapturerDevice.eglBase == null) {
+            return;
+        }
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        float f = i3;
+        float f2 = f * 0.4f;
+        float f3 = i2;
+        float f4 = 0.4f * f3;
+        layoutParams.height = (int) ((f * 0.25f) + ((((int) ((f2 * 1.05f) - f2)) / 2) << 1));
+        layoutParams.width = (int) ((f3 * 0.25f) + ((((int) ((1.05f * f4) - f4)) / 2) << 1));
+        layoutParams.gravity = 51;
+        layoutParams.format = -3;
+        if (!Settings.canDrawOverlays(activity)) {
+            layoutParams.type = 2;
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            layoutParams.type = 2038;
         } else {
-            this.P = z;
+            layoutParams.type = 2003;
         }
+        layoutParams.flags = 16778120;
+        z6d z6dVar = new z6d(activity, i2, i3, false);
+        X = z6dVar;
+        z6dVar.e = Settings.canDrawOverlays(activity);
+        WindowManager windowManager = X.e ? (WindowManager) a.b.getSystemService("window") : (WindowManager) activity.getSystemService("window");
+        z6d z6dVar2 = X;
+        z6dVar2.Q = i;
+        z6dVar2.c = windowManager;
+        z6dVar2.d = layoutParams;
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("voippipconfig", 0);
+        float f5 = sharedPreferences.getFloat("relativeX", 1.0f);
+        float f6 = sharedPreferences.getFloat("relativeY", 0.0f);
+        z6d z6dVar3 = X;
+        z6dVar3.getClass();
+        Point point = cn.q;
+        float f7 = point.x;
+        float f8 = point.y;
+        float M = cn.M(16.0f);
+        float M2 = cn.M(16.0f);
+        float M3 = cn.M(60.0f);
+        float M4 = cn.M(16.0f);
+        float f9 = z6dVar3.f * 0.25f;
+        float f10 = z6dVar3.h * 0.25f;
+        y6d y6dVar = z6dVar3.b;
+        if (y6dVar.getMeasuredWidth() != 0) {
+            f9 = y6dVar.getMeasuredWidth();
+        }
+        if (y6dVar.getMeasuredWidth() != 0) {
+            f10 = y6dVar.getMeasuredHeight();
+        }
+        WindowManager.LayoutParams layoutParams2 = z6dVar3.d;
+        layoutParams2.x = (int) (((((f7 - M) - M2) - f9) * f5) - (z6dVar3.I - M));
+        layoutParams2.y = (int) (((((f8 - M3) - M4) - f10) * f6) - (z6dVar3.J - M3));
+        cn.R3(z6dVar3.c, z6dVar3.a, layoutParams2);
+        v28.e().a(X, v28.E2);
+        windowManager.addView(X.a, layoutParams);
+        X.r.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), null);
+        X.s.d.b(VideoCapturerDevice.eglBase.getEglBaseContext(), X.V);
+        if (i4 == 0) {
+            X.a.setScaleX(0.5f);
+            X.a.setScaleY(0.5f);
+            X.a.setAlpha(0.0f);
+            X.a.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).start();
+            if (VoIPService.getSharedInstance() != null) {
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                z6d z6dVar4 = X;
+                sharedInstance.setSinks(z6dVar4.r.d, z6dVar4.s.d);
+            }
+        } else if (i4 == 1) {
+            X.a.setAlpha(0.0f);
+            if (VoIPService.getSharedInstance() != null) {
+                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                z6d z6dVar5 = X;
+                sharedInstance2.setBackgroundSinks(z6dVar5.r.d, z6dVar5.s.d);
+            }
+        }
+        a7d.d();
+    }
+
+    public final void c() {
+        this.r.d.e();
+        this.s.d.e();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.unregisterStateListener(this);
+        }
+        this.a.setVisibility(8);
+        if (this.a.getParent() != null) {
+            y6d y6dVar = this.b;
+            float[] fArr = this.H;
+            int i = y6d.h;
+            y6dVar.getClass();
+            Point point = cn.q;
+            float f = point.x;
+            float f2 = point.y;
+            z6d z6dVar = y6dVar.f;
+            int i2 = z6dVar.d.x;
+            y6d y6dVar2 = z6dVar.b;
+            float left = y6dVar2.getLeft() + i2;
+            float f3 = y6dVar.b;
+            fArr[0] = (left - f3) / (((f - f3) - y6dVar.c) - y6dVar2.getMeasuredWidth());
+            float top = y6dVar2.getTop() + z6dVar.d.y;
+            float f4 = y6dVar.d;
+            fArr[1] = (top - f4) / (((f2 - f4) - y6dVar.e) - y6dVar2.getMeasuredHeight());
+            fArr[0] = Math.min(1.0f, Math.max(0.0f, fArr[0]));
+            fArr[1] = Math.min(1.0f, Math.max(0.0f, fArr[1]));
+            a.b.getSharedPreferences("voippipconfig", 0).edit().putFloat("relativeX", Math.min(1.0f, Math.max(0.0f, this.H[0]))).putFloat("relativeY", Math.min(1.0f, Math.max(0.0f, this.H[1]))).apply();
+            try {
+                this.c.removeView(this.a);
+            } catch (Throwable th) {
+                rk4.g(th, true);
+            }
+        }
+        v28.e().n(this, v28.E2);
+    }
+
+    @Override // r28
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == v28.E2) {
+            b();
+        }
+    }
+
+    public final void e() {
+        VoIPService sharedInstance;
+        if (this.e || mjf.a(a.b) || (sharedInstance = VoIPService.getSharedInstance()) == null || !this.K) {
+            return;
+        }
+        sharedInstance.setVideoState(false, 1);
+    }
+
+    public final void g() {
+        boolean z = this.b.getMeasuredWidth() != 0;
+        boolean z2 = this.L;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            this.L = sharedInstance.getRemoteVideoState() == 2;
+            this.K = sharedInstance.getVideoState(false) == 2 || sharedInstance.getVideoState(false) == 1;
+            f8d f8dVar = this.r;
+            f8dVar.d.setMirror(sharedInstance.isFrontFaceCamera());
+            f8dVar.setIsScreencast(sharedInstance.isScreencast());
+            f8dVar.d(false, 1.0f);
+        }
+        boolean z3 = this.L;
+        if (!z) {
+            this.w = z3 ? 1.0f : 0.0f;
+            return;
+        }
+        if (z2 != z3) {
+            ValueAnimator valueAnimator = this.x;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, this.L ? 1.0f : 0.0f);
+            this.x = ofFloat;
+            ofFloat.addUpdateListener(this.y);
+            this.x.setDuration(300L).setInterpolator(k93.f);
+            this.x.start();
+        }
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraSwitch(boolean z) {
+        g();
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onMediaStateUpdated(int i, int i2) {
+        a7d.d();
+        g();
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onScreenOnChange(boolean z) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            if (z) {
+                if (sharedInstance.getVideoState(false) == 1) {
+                    sharedInstance.setVideoState(false, 2);
+                }
+            } else if (this.K) {
+                sharedInstance.setVideoState(false, 1);
+            }
+        }
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onStateChanged(int i) {
+        if (i == 11 || i == 17 || i == 4 || i == 10) {
+            cn.h3(new ebb((byte) 12), 200L);
+        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            b();
+        } else if (i != 3 || sharedInstance.isVideoAvailable()) {
+            g();
+        } else {
+            b();
+        }
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onAudioSettingsChanged() {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onCameraFirstFrameAvailable() {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onSignalBarsCountChanged(int i) {
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.StateListener
+    public final void onVideoAvailableChange(boolean z) {
     }
 }

@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class xa3 {
-    public final ei9 a;
-    public final boolean b;
+public final class xa3 implements Closeable {
+    public nd9 a;
+    public v9 b;
+    public nd9 c;
+    public ap8 d;
+    public nd9 e;
+    public nd9 f;
 
-    public xa3(ei9 ei9Var, boolean z) {
-        this.a = ei9Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof xa3) {
-            xa3 xa3Var = (xa3) obj;
-            if (xa3Var.a.equals(this.a) && xa3Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((d9a) this.e.get()).close();
     }
 }

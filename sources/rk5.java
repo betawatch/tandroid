@@ -1,42 +1,170 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class rk5 extends a {
-    public final /* synthetic */ xl2 L1;
-    public final /* synthetic */ yl5 M1;
+public final class rk5 extends qn5 {
+    public final /* synthetic */ wk5 q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rk5(yl5 yl5Var, LaunchActivity launchActivity, xl2 xl2Var) {
-        super(launchActivity, null);
-        this.M1 = yl5Var;
-        this.L1 = xl2Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.a, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (getAdditionalSubtitleTextView().getVisibility() == 0) {
-            canvas.save();
-            canvas.translate(getSubtitleTextView().getLeft(), getSubtitleTextView().getY() - cn.M(1.0f));
-            int alpha = (int) (getAdditionalSubtitleTextView().getAlpha() * 255.0f);
-            xl2 xl2Var = this.L1;
-            xl2Var.f = alpha;
-            xl2Var.draw(canvas);
-            canvas.restore();
-            invalidate();
+    public rk5(wk5 wk5Var, Context context, TLRPC.Chat chat, boolean z) {
+        super(context, false);
+        this.q1 = wk5Var;
+        byte b = 0;
+        int i = d7c.Og;
+        int v0 = d7c.v0(null, i, false);
+        f8c.x(this.b, this.t0, i, null, PorterDuff.Mode.MULTIPLY);
+        mn5 mn5Var = new mn5(this, context);
+        this.b = mn5Var;
+        mn5Var.setWillNotDraw(false);
+        this.b.setClipChildren(false);
+        this.b.setBackgroundDrawable(this.t0);
+        ViewGroup viewGroup = this.b;
+        int i2 = this.v0;
+        viewGroup.setPadding(i2, 0, i2, 0);
+        TextView textView = new TextView(getContext());
+        if (fh2.W(chat)) {
+            textView.setText(uo6.M0(2131742911, null));
+        } else {
+            textView.setText(uo6.M0(2131742693, null));
+        }
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(cn.o());
+        textView.setGravity((uo6.a0 ? 5 : 3) | 48);
+        this.b.addView(textView, eff.d(-2, -2.0f, (uo6.a0 ? 5 : 3) | 48, 24.0f, 29.0f, 24.0f, 0.0f));
+        TextView textView2 = new TextView(getContext());
+        textView2.setText(uo6.M0(2131742692, null));
+        textView2.setTextColor(-1);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity((uo6.a0 ? 5 : 3) | 48);
+        this.b.addView(textView2, eff.d(-2, -2.0f, (uo6.a0 ? 5 : 3) | 48, 24.0f, 62.0f, 24.0f, 0.0f));
+        this.n1 = new TextView[3];
+        y3d y3dVar = new y3d(context);
+        this.k1 = y3dVar;
+        y3dVar.setClipChildren(false);
+        y3dVar.setOffscreenPageLimit(4);
+        y3dVar.setClipToPadding(false);
+        cn.A3(y3dVar, 2130706432);
+        y3dVar.setAdapter(new pn5(this, b));
+        y3dVar.setPageMargin(0);
+        this.b.addView(y3dVar, eff.d(-1, -1.0f, 1, 0.0f, 100.0f, 0.0f, 130.0f));
+        y3dVar.b(new nn5(this));
+        View view = new View(getContext());
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.LEFT_RIGHT;
+        view.setBackground(new GradientDrawable(orientation, new int[]{v0, 0}));
+        this.b.addView(view, eff.d(v28.E1, -1.0f, 51, 0.0f, 100.0f, 0.0f, 130.0f));
+        View view2 = new View(getContext());
+        view2.setBackground(new GradientDrawable(orientation, new int[]{0, v0}));
+        this.b.addView(view2, eff.d(v28.E1, -1.0f, 53, 0.0f, 100.0f, 0.0f, 130.0f));
+        on5 on5Var = new on5(this, getContext());
+        this.l1 = on5Var;
+        on5Var.setMinWidth(cn.M(64.0f));
+        on5Var.setTag(-1);
+        on5Var.setTextSize(1, 14.0f);
+        int i3 = d7c.Wg;
+        f8c.X(on5Var, i3, null);
+        on5Var.setGravity(17);
+        on5Var.setTypeface(cn.o());
+        on5Var.setText(uo6.M0(2131742694, null));
+        int M = cn.M(6.0f);
+        int p = mr2.p(d7c.v0(null, i3, false), 76);
+        on5Var.setForeground(d7c.h0(M, M, M, M, 0, p, p));
+        on5Var.setPadding(0, cn.M(12.0f), 0, cn.M(12.0f));
+        on5Var.setOnClickListener(new w75(this, (byte) 6));
+        this.b.addView(on5Var, eff.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.m1 = linearLayout;
+        this.b.addView(linearLayout, eff.e(-2, 64, 80));
+        int i4 = 0;
+        while (true) {
+            TextView[] textViewArr = this.n1;
+            if (i4 >= textViewArr.length) {
+                break;
+            }
+            textViewArr[i4] = new TextView(context);
+            this.n1[i4].setTextSize(1, 12.0f);
+            this.n1[i4].setTextColor(-1);
+            this.n1[i4].setTypeface(cn.o());
+            this.n1[i4].setPadding(cn.M(10.0f), 0, cn.M(10.0f), 0);
+            this.n1[i4].setGravity(16);
+            this.n1[i4].setSingleLine(true);
+            this.m1.addView(this.n1[i4], eff.o(-2, -1));
+            TextView[] textViewArr2 = this.n1;
+            if (i4 == 0) {
+                textViewArr2[i4].setText(uo6.M0(2131742697, null));
+            } else if (i4 == 1) {
+                textViewArr2[i4].setText(uo6.M0(2131742695, null));
+            } else {
+                textViewArr2[i4].setText(uo6.M0(2131742696, null));
+            }
+            this.n1[i4].setOnClickListener(new v0(this, i4, (byte) 9));
+            i4++;
+        }
+        if (z) {
+            this.k1.setCurrentItem(1);
         }
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.M1.b.invalidate();
+    public final void A0(int i) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        int i2 = d7c.Yg;
+        ef efVar = alertDialog$Builder.a;
+        efVar.M = i2;
+        ul5 ul5Var = this.q1.b;
+        ul5Var.p2 = false;
+        efVar.V = uo6.M0(2131742771, null);
+        if (i == 0) {
+            efVar.X = uo6.M0(ul5Var.S2.b.rtmp_stream ? 2131742774 : 2131742772, null);
+        } else {
+            if (fh2.W(ul5Var.R2)) {
+                efVar.X = uo6.M0(ul5Var.S2.b.rtmp_stream ? 2131742773 : 2131742902, null);
+            } else {
+                efVar.X = uo6.M0(ul5Var.S2.b.rtmp_stream ? 2131742773 : 2131742770, null);
+            }
         }
+        efVar.B0 = false;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        editTextBoldCursor.setBackgroundDrawable(d7c.S(getContext(), d7c.v0(null, d7c.Wh, false), d7c.v0(null, d7c.Xh, false)));
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        alertDialog$Builder.n(linearLayout);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        int i3 = d7c.Wg;
+        f8c.X(editTextBoldCursor, i3, null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setInputType(16385);
+        editTextBoldCursor.setGravity(51);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setHint(uo6.M0(2131742788, null));
+        editTextBoldCursor.setImeOptions(6);
+        f8c.D(editTextBoldCursor, d7c.Xg, null);
+        f8c.l(editTextBoldCursor, 30, i3, null);
+        editTextBoldCursor.setCursorSize(cn.M(20.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setPadding(0, cn.M(4.0f), 0, 0);
+        linearLayout.addView(editTextBoldCursor, eff.t(-1, 36, 51, 24, 0, 24, 12));
+        byte b = 2;
+        editTextBoldCursor.setOnEditorActionListener(new vm4(alertDialog$Builder, b));
+        efVar.k(d7c.v0(null, d7c.Og, false));
+        efVar.setOnShowListener(new pk5(this, efVar, editTextBoldCursor, (byte) 1));
+        efVar.setOnDismissListener(new xm4(editTextBoldCursor, b));
+        alertDialog$Builder.j(uo6.M0(2131744368, null), new xg((Object) this, (Object) editTextBoldCursor, i, (byte) 6));
+        alertDialog$Builder.g(uo6.M0(2131752532, null), new um4(editTextBoldCursor, b));
+        efVar.k(d7c.v0(null, d7c.dh, false));
+        efVar.show();
+        efVar.p(d7c.v0(null, i3, false));
+        editTextBoldCursor.requestFocus();
     }
 }

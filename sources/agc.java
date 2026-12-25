@@ -1,20 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public enum agc extends rhc {
+public enum agc extends hgc {
     public agc() {
-        super("ScriptDataDoubleEscapedLessthanSign", 31);
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
-    @Override // rhc
-    public final void c(bfc bfcVar, on1 on1Var) {
-        if (!on1Var.m('/')) {
-            bfcVar.c = rhc.V;
+    @Override // hgc
+    public final void c(rdc rdcVar, mn1 mn1Var) {
+        char d = mn1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
             return;
         }
-        bfcVar.f('/');
-        bfcVar.e();
-        bfcVar.a(rhc.Z);
+        cec cecVar = hgc.a;
+        if (d == '>') {
+            rdcVar.j();
+            rdcVar.c = cecVar;
+        } else if (d != 65535) {
+            rdcVar.m(this);
+            rdcVar.c = hgc.G0;
+        } else {
+            rdcVar.l(this);
+            rdcVar.j();
+            rdcVar.c = cecVar;
+        }
     }
 }

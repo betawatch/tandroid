@@ -1,143 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class wva {
-    public static final qv3 m = new qv3("ShapeDetector", true);
-    public static final double n = 176.7766952966369d;
-    public int a;
-    public ArrayList b;
-    public ArrayList c;
-    public boolean d;
-    public lq3 e;
-    public Context f;
-    public SharedPreferences g;
-    public boolean h;
-    public ArrayList i;
-    public AtomicBoolean j;
-    public AtomicBoolean k;
-    public tva l;
+public final class wva extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final /* synthetic */ jwa c;
 
-    public static tc6 a(ArrayList arrayList) {
-        if (arrayList.size() <= 0) {
-            return null;
-        }
-        double d = ((uva) arrayList.get(0)).a;
-        double d2 = ((uva) arrayList.get(0)).b;
-        tc6 tc6Var = new tc6((byte) 2);
-        tc6Var.b = d;
-        tc6Var.c = d2;
-        tc6Var.d = d;
-        tc6Var.e = d2;
-        for (int i = 1; i < arrayList.size(); i++) {
-            uva uvaVar = (uva) arrayList.get(i);
-            double d3 = uvaVar.a;
-            double d4 = uvaVar.b;
-            if (tc6Var.b >= d3) {
-                tc6Var.b = d3;
-            }
-            if (tc6Var.c >= d4) {
-                tc6Var.c = d4;
-            }
-            if (tc6Var.d <= d3) {
-                tc6Var.d = d3;
-            }
-            if (tc6Var.e <= d4) {
-                tc6Var.e = d4;
-            }
-        }
-        return tc6Var;
+    public wva(jwa jwaVar) {
+        this.c = jwaVar;
     }
 
-    public static uva b(ArrayList arrayList) {
-        uva uvaVar = new uva(0.0d, 0.0d);
-        for (int i = 0; i < arrayList.size(); i++) {
-            uva uvaVar2 = (uva) arrayList.get(i);
-            uvaVar.a += uvaVar2.a;
-            uvaVar.b += uvaVar2.b;
-        }
-        uvaVar.a /= arrayList.size();
-        uvaVar.b /= arrayList.size();
-        return uvaVar;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = cn.M(25.0f);
+        float f = bounds.top;
+        jwa jwaVar = this.c;
+        float min = Math.min(f, jwaVar.q1 - jwaVar.k1.getY());
+        int u0 = d7c.u0(d7c.b5, jwaVar.K0);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
     }
 
-    public static double d(ArrayList arrayList, uva uvaVar, ArrayList arrayList2, double d) {
-        uva uvaVar2 = uvaVar;
-        double cos = Math.cos(d);
-        double sin = Math.sin(d);
-        int min = Math.min(arrayList.size(), arrayList2.size());
-        double d2 = 0.0d;
-        int i = 0;
-        while (i < min) {
-            uva uvaVar3 = (uva) arrayList.get(i);
-            uva uvaVar4 = (uva) arrayList2.get(i);
-            double d3 = uvaVar3.a;
-            double d4 = cos;
-            double d5 = uvaVar2.a;
-            double d6 = d3 - d5;
-            double d7 = uvaVar3.b;
-            double d8 = uvaVar2.b;
-            double d9 = d7 - d8;
-            d2 += uvaVar4.a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
-            i++;
-            uvaVar2 = uvaVar;
-            cos = d4;
-        }
-        return d2 / arrayList.size();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public static int e(int i, ArrayList arrayList) {
-        int max = Math.max(1, arrayList.size() / 4);
-        while (max < arrayList.size() - 1) {
-            uva uvaVar = (uva) arrayList.get(max - 1);
-            uva uvaVar2 = (uva) arrayList.get(max);
-            int i2 = max + 1;
-            uva uvaVar3 = (uva) arrayList.get(i2);
-            uvaVar.getClass();
-            double a = uvaVar.a(uvaVar2.a, uvaVar2.b);
-            double a2 = uvaVar.a(uvaVar3.a, uvaVar3.b);
-            double a3 = uvaVar2.a(uvaVar3.a, uvaVar3.b);
-            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
-                if (i <= 0) {
-                    return max;
-                }
-                i--;
-            }
-            max = i2;
-        }
-        return -1;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    public static ArrayList f(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            uva uvaVar = (uva) arrayList.get(i);
-            arrayList2.add(new uva(uvaVar.a, uvaVar.b));
-        }
-        return arrayList2;
-    }
-
-    public final void c() {
-        ArrayList arrayList;
-        synchronized (this) {
-            this.b.clear();
-        }
-        m.cancelRunnable(this.l);
-        this.k.set(false);
-        this.d = false;
-        if (!this.h || (arrayList = this.i) == null) {
-            return;
-        }
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
-        alertDialog$Builder.a.V = "Shape?";
-        alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new jj((Object) this, arrayList, (byte) 12));
-        alertDialog$Builder.o();
-        this.i = null;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

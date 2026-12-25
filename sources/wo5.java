@@ -1,104 +1,126 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class wo5 implements View.OnKeyListener {
+public final /* synthetic */ class wo5 implements Runnable {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ e c;
+    public final /* synthetic */ yo5 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ wo5(e eVar, byte b) {
+    public /* synthetic */ wo5(yo5 yo5Var, String str, byte b) {
         this.a = b;
-        this.c = eVar;
+        this.b = yo5Var;
+        this.c = str;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        e eVar = this.c;
-        switch (b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v1, types: [uo6] */
+    /* JADX WARN: Type inference failed for: r3v0 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r9v1 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v5 */
+    /* JADX WARN: Type inference failed for: r9v7 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String K;
+        String str;
+        ?? r3 = 0;
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                ep5 ep5Var = (ep5) eVar;
-                if (i == 67) {
-                    if (keyEvent.getAction() != 0) {
-                        if (keyEvent.getAction() == 1 && this.b && !ep5Var.e0.isEmpty()) {
-                            ep5Var.h.c((lp5) y50.g(1, ep5Var.e0));
-                            ep5Var.F0();
-                            ep5Var.t0();
-                            break;
-                        }
-                    } else {
-                        this.b = ep5Var.f.r.length() == 0;
-                    }
-                }
+                yo5 yo5Var = this.b;
+                String str2 = this.c;
+                yo5Var.getClass();
+                cn.g3(new wo5(yo5Var, str2, b));
+                break;
+            case 1:
+                yo5 yo5Var2 = this.b;
+                String str3 = this.c;
+                wca wcaVar = yo5Var2.f;
+                ap5 ap5Var = yo5Var2.M;
+                wcaVar.g(str3, true, ap5Var.S || ap5Var.T, true, false, 0L, false, 0, 0);
+                nv3 nv3Var = Utilities.g;
+                wo5 wo5Var = new wo5(yo5Var2, str3, (byte) 2);
+                yo5Var2.h = wo5Var;
+                nv3Var.b(wo5Var);
                 break;
             default:
-                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                ArrayList arrayList = usersSelectActivity.T;
-                if (i == 67) {
-                    if (keyEvent.getAction() != 0) {
-                        if (keyEvent.getAction() == 1 && this.b && !arrayList.isEmpty()) {
-                            lp5 lp5Var = (lp5) y50.g(1, arrayList);
-                            usersSelectActivity.b.b(lp5Var);
-                            if (usersSelectActivity.y == 2) {
-                                if (lp5Var.getUid() == -9223372036854775800L) {
-                                    usersSelectActivity.O &= -2;
-                                } else if (lp5Var.getUid() == -9223372036854775799L) {
-                                    usersSelectActivity.O &= -3;
-                                } else if (lp5Var.getUid() == Long.MIN_VALUE) {
-                                    usersSelectActivity.O &= -5;
-                                } else if (lp5Var.getUid() == -9223372036854775807L) {
-                                    usersSelectActivity.O &= -9;
-                                }
-                            } else if (lp5Var.getUid() == Long.MIN_VALUE) {
-                                int i2 = usersSelectActivity.O;
-                                int i3 = pq7.A5;
-                                usersSelectActivity.O = i2 & (-2);
-                            } else if (lp5Var.getUid() == -9223372036854775807L) {
-                                int i4 = usersSelectActivity.O;
-                                int i5 = pq7.A5;
-                                usersSelectActivity.O = i4 & (-3);
-                            } else if (lp5Var.getUid() == -9223372036854775806L) {
-                                int i6 = usersSelectActivity.O;
-                                int i7 = pq7.A5;
-                                usersSelectActivity.O = i6 & (-5);
-                            } else if (lp5Var.getUid() == -9223372036854775805L) {
-                                int i8 = usersSelectActivity.O;
-                                int i9 = pq7.A5;
-                                usersSelectActivity.O = i8 & (-9);
-                            } else if (lp5Var.getUid() == -9223372036854775804L) {
-                                int i10 = usersSelectActivity.O;
-                                int i11 = pq7.A5;
-                                usersSelectActivity.O = i10 & (-17);
-                            } else if (lp5Var.getUid() == -9223372036854775803L) {
-                                int i12 = usersSelectActivity.O;
-                                int i13 = pq7.A5;
-                                usersSelectActivity.O = i12 & (-33);
-                            } else if (lp5Var.getUid() == -9223372036854775802L) {
-                                int i14 = usersSelectActivity.O;
-                                int i15 = pq7.A5;
-                                usersSelectActivity.O = i14 & (-65);
-                            } else if (lp5Var.getUid() == -9223372036854775801L) {
-                                int i16 = usersSelectActivity.O;
-                                int i17 = pq7.A5;
-                                usersSelectActivity.O = i16 & (-129);
-                            }
-                            usersSelectActivity.k0();
-                            usersSelectActivity.h0();
-                            break;
-                        }
-                    } else {
-                        this.b = usersSelectActivity.c.length() == 0;
+                yo5 yo5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = yo5Var3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    String S0 = uo6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
+                        S0 = null;
                     }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = h03.m(r3, user.first_name, user.last_name).toLowerCase();
+                            K = lvc.p(user);
+                        } else if (tLObject instanceof TLRPC.Chat) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            String str5 = chat.title;
+                            K = fh2.K(chat, r3);
+                            str = str5;
+                        } else {
+                            i2++;
+                            r3 = 0;
+                        }
+                        String S02 = uo6.D0().S0(str, true, r3);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r3;
+                        int i3 = r3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str6 = strArr[i3];
+                                ?? r9 = (str.startsWith(str6) || hd9.s(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || hd9.s(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
+                                if (r9 != 0) {
+                                    if (r9 != 1) {
+                                        arrayList3.add(cn.s0(y50.i("@", K), null, "@" + str6));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(cn.s0(user2.first_name, user2.last_name, str6));
+                                    } else if (tLObject instanceof TLRPC.Chat) {
+                                        arrayList3.add(cn.s0(((TLRPC.Chat) tLObject).title, null, str6));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r9;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r3 = 0;
+                    }
+                    cn.g3(new on4(yo5Var3, arrayList2, arrayList3, (byte) 23));
+                    break;
+                } else {
+                    cn.g3(new on4(yo5Var3, new ArrayList(), new ArrayList(), (byte) 23));
+                    break;
                 }
-                break;
         }
-        return true;
     }
 }

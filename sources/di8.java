@@ -1,22 +1,36 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class di8 extends TwoStepVerificationActivity {
-    public final /* synthetic */ da4 g0;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class di8 implements ui8 {
+    public final /* synthetic */ p a;
 
-    public di8(da4 da4Var) {
-        this.g0 = da4Var;
+    public di8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // org.telegram.ui.TwoStepVerificationActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        da4 da4Var = this.g0;
-        if ((((rb5) da4Var.d) != null || ((be5) da4Var.e) != null) && !da4Var.c) {
-            da4Var.f();
-        }
-        super.onFragmentDestroy();
+    @Override // ui8
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
+    }
+
+    @Override // ui8
+    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.M0 = tLMethod_payments_validateRequestedInfo;
+        pVar.P0(tLMethod_payments_validateRequestedInfo.info);
+    }
+
+    @Override // ui8
+    public final void b() {
+    }
+
+    @Override // ui8
+    public final void a(TL_account.Password password) {
     }
 }

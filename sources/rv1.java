@@ -1,28 +1,66 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class rv1 extends wt8 {
-    public final /* synthetic */ Bitmap a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ yx1 c;
+public final class rv1 extends ws8 {
+    public final /* synthetic */ qh7 a;
+    public final /* synthetic */ l17 b;
+    public final /* synthetic */ wx1 c;
 
-    public rv1(yx1 yx1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = yx1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public rv1(wx1 wx1Var, qh7 qh7Var, l17 l17Var) {
+        this.c = wx1Var;
+        this.a = qh7Var;
+        this.b = l17Var;
     }
 
-    @Override // wt8, cu8
-    public final void L(int i, n0d n0dVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.L((a27) this.b.get(0), n0dVar, z, i2, z2, 0L);
+    @Override // ws8, ct8
+    public final void L(int i, bzc bzcVar, boolean z, int i2, int i3, boolean z2) {
+        wx1 wx1Var = this.c;
+        if (wx1Var.L5 != this.a) {
+            return;
+        }
+        l17 l17Var = this.b;
+        if (l17Var.w || l17Var.v || l17Var.u || bzcVar != null) {
+            wx1Var.L(l17Var, bzcVar, z, i2, z2, 0L);
+        } else {
+            wx1Var.e0.x0();
+        }
     }
 
-    @Override // wt8, cu8
-    public final zz5 k(int i) {
-        return new zz5(this.a, null, 0);
+    @Override // ws8, ct8
+    public final dt8 M(qh7 qh7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.j7(this.a, null, i, z, true);
+    }
+
+    @Override // ws8, ct8
+    public final boolean P() {
+        wx1 wx1Var = this.c;
+        if (wx1Var.e0 == null || !wx1Var.d8()) {
+            return false;
+        }
+        wx1Var.e0.W();
+        return true;
+    }
+
+    @Override // ws8, ct8
+    public final qh7 V() {
+        qh7 qh7Var = this.c.L5;
+        qh7 qh7Var2 = this.a;
+        if (qh7Var == qh7Var2) {
+            return qh7Var2;
+        }
+        return null;
+    }
+
+    @Override // ws8, ct8
+    public final void f(CharSequence charSequence) {
+        this.c.e0.W1(charSequence, false);
+    }
+
+    @Override // ws8, ct8
+    public final boolean h() {
+        return false;
     }
 }

@@ -6,7 +6,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zu implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,8 +27,8 @@ public final /* synthetic */ class zu implements Runnable {
                 float currentProgress = 0.7f - oVar.l0.h0.getCurrentProgress();
                 if (currentProgress > 0.0f) {
                     float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    th6 th6Var = oVar.l0.h0;
-                    th6Var.a(true, th6Var.getCurrentProgress() + f);
+                    rh6 rh6Var = oVar.l0.h0;
+                    rh6Var.a(true, rh6Var.getCurrentProgress() + f);
                     cn.h3(oVar.n0, 100L);
                     break;
                 }
@@ -65,7 +65,7 @@ public final /* synthetic */ class zu implements Runnable {
                 if (T != null) {
                     wi0 wi0Var = new wi0();
                     wi0Var.a = true;
-                    T.showAsSheet(new jld(new wu(oVar, (byte) 3)), wi0Var);
+                    T.showAsSheet(new akd(new wu(oVar, (byte) 3)), wi0Var);
                     break;
                 }
                 break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class zu implements Runnable {
                         break;
                     }
                 } catch (Exception e) {
-                    tk4.g(e, true);
+                    rk4.g(e, true);
                     return;
                 }
                 break;

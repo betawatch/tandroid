@@ -1,101 +1,14 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
+import android.view.KeyboardShortcutGroup;
+import android.view.Menu;
+import android.view.Window;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class hod implements apd {
-    public final t13 a;
-    public final String b;
-    public final wod c;
-    public final h8c d;
-    public final Paint e = new Paint(1);
-    private final Path f = new Path();
-    public bpd h;
-    public int n;
-    public boolean r;
-
-    public hod(t13 t13Var, int i, TLRPC.BotInlineResult botInlineResult, h8c h8cVar) {
-        this.a = t13Var;
-        this.d = h8cVar;
-        String w = ood.w(i, botInlineResult);
-        this.b = w;
-        this.c = ood.h(w);
-    }
-
-    public final void a(Canvas canvas, float f, float f2) {
-        int i;
-        wod wodVar = this.c;
-        if (wodVar == null || (i = this.n) <= 0) {
-            return;
-        }
-        int min = Math.min(ood.c(this.b, wodVar, i), cn.M(320.0f));
-        float M = cn.M(yxa.U0);
-        canvas.save();
-        canvas.translate(f, f2);
-        this.f.rewind();
-        RectF rectF = cn.P;
-        rectF.set(0.0f, 0.0f, this.n, min);
-        this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.clipPath(this.f);
-        int u0 = l8c.u0(l8c.lb, this.d) | (-16777216);
-        Paint paint = this.e;
-        paint.setColor(u0);
-        canvas.drawRect(rectF, paint);
-        bpd bpdVar = this.h;
-        if (bpdVar != null && bpdVar.c(canvas, this.n)) {
-            this.a.postInvalidateOnAnimation();
-        }
-        canvas.restore();
-    }
-
-    public final void c(int i) {
-        wod wodVar = this.c;
-        if (wodVar == null || i <= 0) {
-            return;
-        }
-        this.n = i;
-        wodVar.m(i);
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        wodVar.k(hpd.a(this.d, true));
-        bpd bpdVar = this.h;
-        if (bpdVar == null) {
-            bpdVar = new bpd(this, cn.p);
-            this.h = bpdVar;
-        }
-        bpdVar.b(wodVar);
-        this.h.q(true);
-        ood.u(wodVar);
-    }
-
-    @Override // apd
-    public final void h() {
-        this.a.invalidate();
-    }
-
-    @Override // apd
-    public final void k() {
-        t13 t13Var = this.a;
-        t13Var.requestLayout();
-        t13Var.invalidate();
-    }
-
-    @Override // apd
-    public final void d() {
-    }
-
-    @Override // apd
-    public final void b(boolean z) {
-    }
-
-    @Override // apd
-    public final void setCursor(String str) {
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public abstract class hod {
+    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
+        callback.onProvideKeyboardShortcuts(list, menu, i);
     }
 }

@@ -1,32 +1,34 @@
 // default package
 
-import org.telegram.ui.SessionsActivity;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lta implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
-    public final /* synthetic */ boolean c;
+public final class lta extends xrc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ lta(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    static {
+        xrc.h(new lta());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.x0(z);
-                break;
-            default:
-                sessionsActivity.x0(z);
-                break;
-        }
+    @Override // xrc
+    public final void b(View view, yrc yrcVar, boolean z, jtc jtcVar, ptc ptcVar) {
+        ((mta) view).set(yrcVar.A);
+    }
+
+    @Override // xrc
+    public final boolean c(yrc yrcVar, yrc yrcVar2) {
+        return yrcVar.A == yrcVar2.A;
+    }
+
+    @Override // xrc
+    public final View d(Context context, un9 un9Var, int i, z6c z6cVar) {
+        return new mta(context, z6cVar);
+    }
+
+    @Override // xrc
+    public final boolean e(yrc yrcVar, yrc yrcVar2) {
+        return yrcVar.d == yrcVar2.d;
     }
 }

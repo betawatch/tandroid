@@ -1,20 +1,15 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tuc implements iyc, jyc {
-    public final /* synthetic */ uuc a;
-
-    @Override // jyc
-    public final Boolean e(htc htcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(htcVar, view));
-    }
-
-    @Override // iyc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((htc) obj, (View) obj2);
+public final class tuc extends qn {
+    @Override // qn, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, cn.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

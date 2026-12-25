@@ -1,11 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class hr6 {
-    public final int a;
+public enum hr6 implements v58 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    b(3);
 
-    public hr6(int i) {
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    hr6(int i) {
         this.a = i;
+    }
+
+    @Override // v58
+    public final int a() {
+        return this.a;
     }
 }

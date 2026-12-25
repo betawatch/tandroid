@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class l3d {
-    public static final l3d d = new l3d(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+    public final LinkedHashMap a = new LinkedHashMap();
 
-    static {
-        String str = ayc.a;
-        e = "0";
-        f = "1";
-        g = "3";
-    }
-
-    public l3d(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        LinkedHashMap linkedHashMap = this.a;
+        Iterator it = linkedHashMap.values().iterator();
+        while (it.hasNext()) {
+            ((g3d) it.next()).a();
         }
-        if (obj instanceof l3d) {
-            l3d l3dVar = (l3d) obj;
-            if (this.a == l3dVar.a && this.b == l3dVar.b && this.c == l3dVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((j38.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public l3d(int i, int i2) {
-        this(1.0f, i, i2);
+        linkedHashMap.clear();
     }
 }

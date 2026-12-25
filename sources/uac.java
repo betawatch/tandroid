@@ -1,29 +1,55 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class uac extends jxa {
-    public final /* synthetic */ wac T2;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class uac extends nj9 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uac(wac wacVar, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.T2 = wacVar;
+    static {
+        String str = swc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override // jxa
-    public final void H0(mv6 mv6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = mv6Var.m();
-            hbc hbcVar = this.T2.a;
-            if (m == 1) {
-                hbcVar.q0.m(((TLRPC.Dialog) mv6Var.n(0)).id, Integer.valueOf(i), 61);
-            } else {
-                hbcVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(mv6Var.m()), null, null);
-            }
+    public uac() {
+        this.b = false;
+        this.c = false;
+    }
+
+    @Override // nj9
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override // nj9
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(nj9.a, 3);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof uac)) {
+            return false;
         }
+        uac uacVar = (uac) obj;
+        return this.c == uacVar.c && this.b == uacVar.b;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public uac(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

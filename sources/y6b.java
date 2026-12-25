@@ -1,63 +1,115 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class y6b implements ot7 {
-    public final ArrayList a;
+public final class y6b {
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final x6b d;
 
-    public y6b(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((x6b) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((x6b) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((x6b) arrayList.get(i)).b;
-                    i++;
-                }
-            }
+    public y6b(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e = context == null ? null : b30.e(context);
+        if (e == null || (bool != null && bool.booleanValue())) {
+            this.a = null;
+            this.b = false;
+            this.c = null;
+            this.d = null;
+            return;
         }
-        alf.f(!z);
+        Spatializer spatializer = e.getSpatializer();
+        this.a = spatializer;
+        this.b = spatializer.getImmersiveAudioLevel() != 0;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        Handler handler = new Handler(myLooper);
+        this.c = handler;
+        x6b x6bVar = new x6b(runnable);
+        this.d = x6bVar;
+        spatializer.addOnSpatializerStateChangedListener(new b70(handler, (byte) 0), x6bVar);
     }
 
-    @Override // ot7
-    public final ix4 a() {
-        return null;
-    }
-
-    @Override // ot7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || y6b.class != obj.getClass()) {
+    public final boolean a(e20 e20Var, gx4 gx4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
             return false;
         }
-        return this.a.equals(((y6b) obj).a);
+        String str = gx4Var.t;
+        int i2 = gx4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
+            }
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
+            }
+            i = i2;
+        } else {
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
+            }
+            i = i2;
+        }
+        int i3 = gx4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = swc.v(i);
+        }
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = gx4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(e20Var.b(), channelMask.build());
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final List b() {
+        if (this.a == null || !this.b || !c() || !d()) {
+            zv4 zv4Var = x06.b;
+            return zp9.e;
+        }
+        if (Build.VERSION.SDK_INT < 36) {
+            return x06.u(Integer.valueOf(v28.a4));
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.getSpatializedChannelMasks();
     }
 
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isAvailable();
     }
 
-    @Override // ot7
-    public final void b(y67 y67Var) {
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isEnabled();
+    }
+
+    public final void e() {
+        x6b x6bVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer == null || (x6bVar = this.d) == null || (handler = this.c) == null) {
+            return;
+        }
+        spatializer.removeOnSpatializerStateChangedListener(x6bVar);
+        handler.removeCallbacksAndMessages(null);
     }
 }

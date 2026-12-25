@@ -1,38 +1,32 @@
 // default package
 
-import java.io.FileInputStream;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class lsa implements jra {
-    public final vsa a;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lsa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
+    public final /* synthetic */ boolean c;
 
-    public lsa(vsa vsaVar) {
-        vsaVar.getClass();
-        this.a = vsaVar;
+    public /* synthetic */ lsa(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
-    @Override // jra
-    public final Object c() {
-        return new ksa(this.a.a(null), null, null);
-    }
-
-    @Override // jra
-    public final void e(Object obj, utc utcVar) {
-        byte[] bytes = r96.d.b(ksa.Companion.serializer(), (ksa) obj).getBytes(qn1.a);
-        bytes.getClass();
-        utcVar.a.write(bytes);
-    }
-
-    @Override // jra
-    public final Object l(FileInputStream fileInputStream) {
-        try {
-            r96 r96Var = r96.d;
-            String str = new String(mje.b(fileInputStream), qn1.a);
-            q6g q6gVar = r96Var.b;
-            return (ksa) r96Var.a(ksa.Companion.serializer(), str);
-        } catch (Exception e) {
-            throw new x23("Cannot parse session data", e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.x0(z);
+                break;
+            default:
+                sessionsActivity.x0(z);
+                break;
         }
     }
 }

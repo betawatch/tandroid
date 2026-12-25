@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class a7e extends u2e {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class a7e extends c4 {
+    public static final Parcelable.Creator<a7e> CREATOR = new u0e((byte) 27);
+    public final int a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public a7e(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public a7e(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        wwf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.s(parcel, r);
     }
 }

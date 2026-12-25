@@ -1,162 +1,168 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.View;
-import android.view.ViewParent;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class b9c extends uo9 {
-    public final /* synthetic */ byte i3;
+public final class b9c extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r28 b;
+    public final Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b9c(Context context) {
+    public b9c(y9c y9cVar, Context context, byte b) {
         super(context);
-        this.i3 = (byte) 12;
-    }
-
-    @Override // uo9
-    public final Integer d1(int i) {
-        switch (this.i3) {
+        this.a = b;
+        switch (b) {
             case 1:
-                return 0;
-            case 2:
-                return 0;
-            case 5:
-                return 0;
-            case 8:
-                return 0;
-            case 13:
-                return 0;
-            default:
-                return super.d1(i);
-        }
-    }
-
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 0:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-            case 6:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent = getParent().getParent();
-                    boolean z = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    parent.requestDisallowInterceptTouchEvent(z);
-                }
-                break;
-            case 11:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent2 = getParent().getParent();
-                    boolean z2 = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z2 = false;
-                    }
-                    parent2.requestDisallowInterceptTouchEvent(z2);
-                }
-                break;
-            case 14:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.i3) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * cn.M(50.0f)) + cn.M(4.0f);
-                if (b <= size) {
-                    size = b;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-            case 9:
-                int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * cn.M(50.0f)) + cn.M(4.0f);
-                if (b2 <= size2) {
-                    size2 = b2;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                this.b = y9cVar;
+                super(context);
+                this.c = new int[2];
                 break;
             default:
-                super.onMeasure(i, i2);
+                this.b = y9cVar;
+                this.c = new Paint();
                 break;
         }
-    }
-
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 12:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.i3) {
-            case 3:
-                rect.bottom = cn.M(60.0f) + rect.bottom;
-                break;
-            case 10:
-                rect.bottom = cn.M(60.0f) + rect.bottom;
-                break;
-        }
-        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final boolean requestFocus(int i, Rect rect) {
-        switch (this.i3) {
-            case 7:
-                return false;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.dispatchDraw(canvas);
+                break;
             default:
-                return super.requestFocus(i, rect);
+                super.dispatchDraw(canvas);
+                break;
         }
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void x0(View view, View view2) {
-        switch (this.i3) {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
             case 3:
-                if (view instanceof az8) {
-                    super.x0(view, view2);
-                    break;
+                ycd ycdVar = (ycd) this.b;
+                if (view != ycdVar.D0 || !ycdVar.J) {
+                    return super.drawChild(canvas, view, j);
                 }
-                break;
-            case 10:
-                if (view instanceof az8) {
-                    super.x0(view, view2);
+                int save = canvas.save();
+                canvas.concat(ycdVar.M);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restoreToCount(save);
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.a) {
+            case 1:
+                super.invalidate();
+                m7 m7Var = ((y9c) this.b).y0;
+                if (m7Var != null) {
+                    m7Var.invalidate();
                     break;
                 }
                 break;
             default:
-                super.x0(view, view2);
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 3:
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnPreDrawListener((gc) this.c);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 3:
+                getViewTreeObserver().removeOnPreDrawListener((gc) this.c);
+                super.onDetachedFromWindow();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        Object obj = this.c;
+        r28 r28Var = this.b;
+        switch (b) {
+            case 0:
+                int intrinsicHeight = d7c.c3.getIntrinsicHeight();
+                d7c.c3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                d7c.c3.draw(canvas);
+                Paint paint = (Paint) obj;
+                paint.setColor(((y9c) r28Var).getThemedColor(d7c.De));
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+                break;
+            case 1:
+                int[] iArr = (int[]) obj;
+                y9c y9cVar = (y9c) r28Var;
+                if (!cn.D) {
+                    getLocationInWindow(iArr);
+                    if (y9cVar.x0.getTranslationY() != iArr[1]) {
+                        y9cVar.x0.setTranslationY(-r0);
+                        y9cVar.y0.invalidate();
+                    }
+                    if (SystemClock.elapsedRealtime() < y9cVar.U) {
+                        invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                canvas.save();
+                y6d y6dVar = ((z6d) r28Var).b;
+                canvas.scale(y6dVar.getScaleX(), y6dVar.getScaleY(), y6dVar.getPivotX() + y6dVar.getLeft(), y6dVar.getPivotY() + y6dVar.getTop());
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(y6dVar.getLeft() - cn.M(2.0f), y6dVar.getTop() - cn.M(2.0f), cn.M(2.0f) + y6dVar.getRight(), cn.M(2.0f) + y6dVar.getBottom());
+                drawable.draw(canvas);
+                canvas.restore();
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b9c(Context context, h8c h8cVar, byte b) {
-        super(context, h8cVar);
-        this.i3 = b;
+    public b9c(ycd ycdVar, Context context) {
+        super(context);
+        this.a = (byte) 3;
+        this.b = ycdVar;
+        this.c = new gc(this, (byte) 12);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b9c(z6d z6dVar, Context context, Drawable drawable) {
+        super(context);
+        this.a = (byte) 2;
+        this.b = z6dVar;
+        this.c = drawable;
     }
 }

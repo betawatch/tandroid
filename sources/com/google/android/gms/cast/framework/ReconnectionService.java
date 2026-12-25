@@ -6,26 +6,26 @@ import android.os.IBinder;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class ReconnectionService extends Service {
-    public static final sr6 b = new sr6("ReconnectionService", null);
-    public h2e a;
+    public static final pr6 b = new pr6("ReconnectionService", null);
+    public y0e a;
 
     @Override // android.app.Service
     public final IBinder onBind(Intent intent) {
-        h2e h2eVar = this.a;
-        if (h2eVar != null) {
+        y0e y0eVar = this.a;
+        if (y0eVar != null) {
             try {
-                w1e w1eVar = (w1e) h2eVar;
-                Parcel R = w1eVar.R();
-                a9e.c(R, intent);
-                Parcel T = w1eVar.T(R, 3);
+                n0e n0eVar = (n0e) y0eVar;
+                Parcel R = n0eVar.R();
+                r7e.c(R, intent);
+                Parcel T = n0eVar.T(R, 3);
                 IBinder readStrongBinder = T.readStrongBinder();
                 T.recycle();
                 return readStrongBinder;
             } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "onBind", h2e.class.getSimpleName());
+                b.a(e, "Unable to call %s on %s.", "onBind", y0e.class.getSimpleName());
             }
         }
         return null;
@@ -33,48 +33,48 @@ public class ReconnectionService extends Service {
 
     @Override // android.app.Service
     public final void onCreate() {
-        lx5 lx5Var;
-        lx5 lx5Var2;
-        ng1 c = ng1.c(this);
-        xsa b2 = c.b();
+        hx5 hx5Var;
+        hx5 hx5Var2;
+        lg1 c = lg1.c(this);
+        xra b2 = c.b();
         b2.getClass();
-        h2e h2eVar = null;
+        y0e y0eVar = null;
         try {
-            h3e h3eVar = b2.a;
-            Parcel T = h3eVar.T(h3eVar.R(), 7);
-            lx5Var = a78.T(T.readStrongBinder());
+            y1e y1eVar = b2.a;
+            Parcel T = y1eVar.T(y1eVar.R(), 7);
+            hx5Var = m68.T(T.readStrongBinder());
             T.recycle();
         } catch (RemoteException e) {
-            xsa.c.a(e, "Unable to call %s on %s.", "getWrappedThis", h3e.class.getSimpleName());
-            lx5Var = null;
+            xra.c.a(e, "Unable to call %s on %s.", "getWrappedThis", y1e.class.getSimpleName());
+            hx5Var = null;
         }
-        zkf.e("Must be called from the main thread.");
-        uyd uydVar = c.d;
-        uydVar.getClass();
+        rjf.e("Must be called from the main thread.");
+        lxd lxdVar = c.d;
+        lxdVar.getClass();
         try {
-            l1e l1eVar = uydVar.a;
-            Parcel T2 = l1eVar.T(l1eVar.R(), 5);
-            lx5Var2 = a78.T(T2.readStrongBinder());
+            c0e c0eVar = lxdVar.a;
+            Parcel T2 = c0eVar.T(c0eVar.R(), 5);
+            hx5Var2 = m68.T(T2.readStrongBinder());
             T2.recycle();
         } catch (RemoteException e2) {
-            uyd.b.a(e2, "Unable to call %s on %s.", "getWrappedThis", l1e.class.getSimpleName());
-            lx5Var2 = null;
+            lxd.b.a(e2, "Unable to call %s on %s.", "getWrappedThis", c0e.class.getSimpleName());
+            hx5Var2 = null;
         }
-        sr6 sr6Var = ozd.a;
-        if (lx5Var != null && lx5Var2 != null) {
+        pr6 pr6Var = fyd.a;
+        if (hx5Var != null && hx5Var2 != null) {
             try {
-                h2eVar = ozd.b(getApplicationContext()).a0(new a78(this), lx5Var, lx5Var2);
-            } catch (RemoteException | uu7 e3) {
-                ozd.a.a(e3, "Unable to call %s on %s.", "newReconnectionServiceImpl", j0e.class.getSimpleName());
+                y0eVar = fyd.b(getApplicationContext()).a0(new m68(this), hx5Var, hx5Var2);
+            } catch (RemoteException | gu7 e3) {
+                fyd.a.a(e3, "Unable to call %s on %s.", "newReconnectionServiceImpl", azd.class.getSimpleName());
             }
         }
-        this.a = h2eVar;
-        if (h2eVar != null) {
+        this.a = y0eVar;
+        if (y0eVar != null) {
             try {
-                w1e w1eVar = (w1e) h2eVar;
-                w1eVar.V(w1eVar.R(), 1);
+                n0e n0eVar = (n0e) y0eVar;
+                n0eVar.V(n0eVar.R(), 1);
             } catch (RemoteException e4) {
-                b.a(e4, "Unable to call %s on %s.", "onCreate", h2e.class.getSimpleName());
+                b.a(e4, "Unable to call %s on %s.", "onCreate", y0e.class.getSimpleName());
             }
             super.onCreate();
         }
@@ -82,13 +82,13 @@ public class ReconnectionService extends Service {
 
     @Override // android.app.Service
     public final void onDestroy() {
-        h2e h2eVar = this.a;
-        if (h2eVar != null) {
+        y0e y0eVar = this.a;
+        if (y0eVar != null) {
             try {
-                w1e w1eVar = (w1e) h2eVar;
-                w1eVar.V(w1eVar.R(), 4);
+                n0e n0eVar = (n0e) y0eVar;
+                n0eVar.V(n0eVar.R(), 4);
             } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "onDestroy", h2e.class.getSimpleName());
+                b.a(e, "Unable to call %s on %s.", "onDestroy", y0e.class.getSimpleName());
             }
             super.onDestroy();
         }
@@ -96,20 +96,20 @@ public class ReconnectionService extends Service {
 
     @Override // android.app.Service
     public final int onStartCommand(Intent intent, int i, int i2) {
-        h2e h2eVar = this.a;
-        if (h2eVar != null) {
+        y0e y0eVar = this.a;
+        if (y0eVar != null) {
             try {
-                w1e w1eVar = (w1e) h2eVar;
-                Parcel R = w1eVar.R();
-                a9e.c(R, intent);
+                n0e n0eVar = (n0e) y0eVar;
+                Parcel R = n0eVar.R();
+                r7e.c(R, intent);
                 R.writeInt(i);
                 R.writeInt(i2);
-                Parcel T = w1eVar.T(R, 2);
+                Parcel T = n0eVar.T(R, 2);
                 int readInt = T.readInt();
                 T.recycle();
                 return readInt;
             } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "onStartCommand", h2e.class.getSimpleName());
+                b.a(e, "Unable to call %s on %s.", "onStartCommand", y0e.class.getSimpleName());
             }
         }
         return 2;

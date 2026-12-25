@@ -1,42 +1,48 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vbb implements View.OnLayoutChangeListener {
+public final class vbb extends LinearLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TextView b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ ndb b;
 
-    public /* synthetic */ vbb(TextView textView, Object obj, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vbb(ndb ndbVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = textView;
-        this.c = obj;
+        this.b = ndbVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         byte b = this.a;
-        Object obj = this.c;
-        TextView textView = this.b;
+        ndb ndbVar = this.b;
         switch (b) {
             case 0:
-                CharSequence charSequence = (CharSequence) obj;
-                if (i3 - i != i7 - i5) {
-                    cn.g3(new abb((Object) textView, (Object) charSequence, (byte) 4));
+                if (ndbVar.c3.c(0)) {
+                    break;
+                }
+                break;
+            case 1:
+                if (ndbVar.c3.c(1)) {
+                    break;
+                }
+                break;
+            case 2:
+                if (ndbVar.c3.c(2)) {
                     break;
                 }
                 break;
             default:
-                vj6 vj6Var = (vj6) textView;
-                b81 b81Var = (b81) obj;
-                if (vj6Var.getLayout() != null && vj6Var.getLayout().getLineCount() > 0) {
-                    b81Var.setTranslationX(Math.min(0.0f, ((vj6Var.getLayout().getLineRight(0) + (vj6Var.getPaddingLeft() + vj6Var.getLeft())) + cn.M(6.0f)) - b81Var.getLeft()));
+                if (ndbVar.c3.c(3)) {
                     break;
                 }
                 break;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

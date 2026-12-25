@@ -1,23 +1,61 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.animation.ValueAnimator;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class db4 extends k26 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class db4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hb4 b;
 
-    @Override // k26
-    public final lw6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(ou5.a(a));
-        }
-        return null;
+    public /* synthetic */ db4(hb4 hb4Var, byte b) {
+        this.a = b;
+        this.b = hb4Var;
     }
 
-    @Override // k26
-    public final char c() {
-        return '&';
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hb4 hb4Var = this.b;
+        switch (b) {
+            case 0:
+                hb4Var.g(cn.d2(hb4Var.Q, hb4Var.n0, hb4Var.V.getAnimatedFraction()));
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hb4Var.s0 = floatValue;
+                hb4Var.setAlpha(floatValue);
+                gb4 gb4Var = hb4Var.M;
+                if (gb4Var != null) {
+                    gb4Var.setScaleX(Utilities.i(hb4Var.s0 * 1.25f, 1.0f, 0.0f) * cn.V1(0.9f, 1.0f, hb4Var.o0));
+                    hb4Var.M.setScaleY(Utilities.i(hb4Var.s0 * 1.25f, 1.0f, 0.0f) * cn.V1(0.9f, 1.0f, hb4Var.o0));
+                    hb4Var.M.setAlpha(Math.max(0.0f, hb4Var.s0 - 0.8f) * hb4Var.o0 * 5.0f);
+                }
+                hb4Var.invalidate();
+                break;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hb4Var.o0 = floatValue2;
+                gb4 gb4Var2 = hb4Var.M;
+                if (gb4Var2 != null) {
+                    gb4Var2.setScaleX(Utilities.i(hb4Var.s0 * 1.25f, 1.0f, 0.0f) * cn.V1(0.9f, 1.0f, floatValue2));
+                    hb4Var.M.setScaleY(Utilities.i(hb4Var.s0 * 1.25f, 1.0f, 0.0f) * cn.V1(0.9f, 1.0f, hb4Var.o0));
+                    hb4Var.M.setAlpha(Math.max(0.0f, hb4Var.s0 - 0.8f) * hb4Var.o0 * 5.0f);
+                    break;
+                }
+                break;
+            case 3:
+                hb4Var.k();
+                break;
+            case 4:
+                hb4Var.k();
+                break;
+            default:
+                float d2 = cn.d2(hb4Var.n0, hb4Var.Q, valueAnimator.getAnimatedFraction());
+                hb4Var.T = d2;
+                hb4Var.g(d2);
+                break;
+        }
     }
 }

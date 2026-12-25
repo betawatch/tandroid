@@ -1,35 +1,29 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class fwd extends c4 {
-    public static final Parcelable.Creator<fwd> CREATOR = new vtd((byte) 14);
-    public final int a;
-    public final Account b;
-    public final int c;
-    public final GoogleSignInAccount d;
-
-    public fwd(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
-        this.a = i;
-        this.b = account;
-        this.c = i2;
-        this.d = googleSignInAccount;
+public final class fwd implements z3e, nz3, kv2, c6g {
+    @Override // nz3
+    public final int a(Context context, String str, boolean z) {
+        return pz3.d(context, str, z);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = umf.r(parcel, 20293);
-        umf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        umf.k(parcel, 2, this.b, i);
-        umf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        umf.k(parcel, 4, this.d, i);
-        umf.s(parcel, r);
+    @Override // nz3
+    public final int b(Context context, String str) {
+        return pz3.a(context, str);
+    }
+
+    @Override // z3e
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override // kv2
+    public final Object w(pq2 pq2Var) {
+        return new nq9(pq2Var.c(jxe.class));
     }
 }

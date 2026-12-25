@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class cc0 extends u43 {
+public final class cc0 extends s43 {
     public final dc0 a;
     public final String b;
     public final String c;
@@ -19,10 +19,10 @@ public final class cc0 extends u43 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof u43)) {
+        if (!(obj instanceof s43)) {
             return false;
         }
-        cc0 cc0Var = (cc0) ((u43) obj);
+        cc0 cc0Var = (cc0) ((s43) obj);
         return this.a.equals(cc0Var.a) && this.b.equals(cc0Var.b) && this.c.equals(cc0Var.c) && this.d == cc0Var.d;
     }
 
@@ -40,6 +40,6 @@ public final class cc0 extends u43 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return yz6.p(sb, this.d, "}");
+        return jz6.q(sb, this.d, "}");
     }
 }

@@ -1,44 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class bc4 extends n23 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public lu e;
+public final class bc4 extends cc4 {
+    public final dcc c;
 
-    public final void i(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+    public bc4(long j, dcc dccVar) {
+        super(j);
+        this.c = dccVar;
     }
 
-    public final void j(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
-        }
-        this.d = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.c.run();
     }
 
-    public abstract long l();
-
-    public final boolean m() {
-        lu luVar = this.e;
-        if (luVar == null) {
-            return false;
-        }
-        wv3 wv3Var = (wv3) (luVar.isEmpty() ? null : luVar.removeFirst());
-        if (wv3Var == null) {
-            return false;
-        }
-        wv3Var.run();
-        return true;
+    @Override // cc4
+    public final String toString() {
+        return super.toString() + this.c;
     }
-
-    public abstract void shutdown();
 }

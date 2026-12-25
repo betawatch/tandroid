@@ -1,41 +1,85 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class bv0 implements f38 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ f38[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ yu0 d;
-
-    public bv0(long j, f38[] f38VarArr, int i, yu0 yu0Var) {
-        this.a = j;
-        this.b = f38VarArr;
-        this.c = i;
-        this.d = yu0Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class bv0 implements ao1 {
+    @Override // ao1
+    public final boolean X0(do1 do1Var, float f, float f2) {
+        return false;
     }
 
-    @Override // f38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        mv6 mv6Var;
-        int i3 = j38.y0;
-        if (i != i3 || (mv6Var = (mv6) objArr[0]) == null) {
-            return;
-        }
-        long j = this.a;
-        if (mv6Var.d(j)) {
-            TLRPC.WebPage webPage = (TLRPC.WebPage) mv6Var.f(j);
-            f38[] f38VarArr = this.b;
-            if (f38VarArr[0] != null) {
-                j38.f(this.c).n(f38VarArr[0], i3);
-                f38VarArr[0] = null;
-            }
-            if (!(webPage instanceof TLRPC.TL_webPage)) {
-                webPage = null;
-            }
-            this.d.a(webPage);
-        }
+    @Override // ao1
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // ao1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // ao1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // ao1
+    public final e x() {
+        return null;
+    }
+
+    @Override // ao1
+    public final void A0(do1 do1Var) {
+    }
+
+    @Override // ao1
+    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // ao1
+    public final void l(do1 do1Var) {
+    }
+
+    @Override // ao1
+    public final void p0(long j) {
+    }
+
+    @Override // ao1
+    public final void r(do1 do1Var) {
+    }
+
+    @Override // ao1
+    public final void t0(do1 do1Var) {
+    }
+
+    @Override // ao1
+    public final void y0(do1 do1Var) {
+    }
+
+    @Override // ao1
+    public final void L(do1 do1Var, int i) {
+    }
+
+    @Override // ao1
+    public final void n(do1 do1Var, String str) {
+    }
+
+    @Override // ao1
+    public final void C0(yd2 yd2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // ao1
+    public final void M0(do1 do1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // ao1
+    public final void p(do1 do1Var, int i, int i2) {
+    }
+
+    @Override // ao1
+    public final void K(do1 do1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

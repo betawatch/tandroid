@@ -1,32 +1,50 @@
 // default package
 
-import android.content.DialogInterface;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h96 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l96 b;
-    public final /* synthetic */ boolean c;
+public final class h96 extends wx1 {
+    public boolean ie;
+    public final /* synthetic */ boolean je;
+    public final /* synthetic */ long ke;
+    public final /* synthetic */ i96 le;
 
-    public /* synthetic */ h96(l96 l96Var, boolean z, byte b) {
-        this.a = b;
-        this.b = l96Var;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h96(i96 i96Var, Bundle bundle, boolean z, long j) {
+        super(bundle);
+        this.le = i96Var;
+        this.je = z;
+        this.ke = j;
+        this.ie = false;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = this.c;
-        l96 l96Var = this.b;
-        switch (b) {
-            case 0:
-                l96.A0(l96Var.getContext(), l96Var.m1, l96Var.r1, z);
-                break;
-            default:
-                l96.A0(l96Var.getContext(), l96Var.m1, l96Var.r1, z);
-                break;
+    public final void Wd(long j, TLRPC.Chat chat) {
+        if (cn.G1(getParentActivity())) {
+            v2c.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, chat.admin_rights != null, chat.creator, this.le.K0);
+        }
+    }
+
+    @Override // wx1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.ie || !this.je) {
+            return;
+        }
+        this.ie = true;
+        cq7 messagesController = getMessagesController();
+        long j = this.ke;
+        TLRPC.Chat O0 = messagesController.O0(Long.valueOf(j));
+        if (fh2.h(O0)) {
+            u51 K = b61.b0(this).K(R.raw.contact_check, uo6.M0(2131748713, null), uo6.M0(2131748712, null), new gj2(this, j, O0, (byte) 27));
+            K.s = false;
+            K.k(true);
+        } else {
+            u51 Q = b61.b0(this).Q(R.raw.contact_check, 36, uo6.M0(2131748713, null));
+            Q.s = false;
+            Q.k(true);
         }
     }
 }

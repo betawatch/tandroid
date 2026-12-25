@@ -1,89 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g57 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
+public final class g57 {
+    public final boolean a;
+    public final String b;
+    public final String c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ g57(jea jeaVar, int i, boolean z) {
-        this.a = (byte) 2;
-        this.d = jeaVar;
-        this.c = i;
-        this.b = z;
+    public g57(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        NativeByteBuffer byteBufferValue;
-        byte b = this.a;
-        boolean z = this.b;
-        byte b2 = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                x57 x57Var = (x57) obj;
-                if (z) {
-                    i = 2;
-                } else {
-                    i = 3;
-                    if (b2 != 0) {
-                        if (b2 == 1) {
-                            i = 4;
-                        } else if (b2 == 3) {
-                            i = 6;
-                        } else {
-                            i = 7;
-                            if (b2 != 5) {
-                                i = b2 == 7 ? 8 : 5;
-                            }
-                        }
-                    }
-                }
-                try {
-                    SQLiteCursor queryFinalized = x57Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    while (queryFinalized.next()) {
-                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
-                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                arrayList.add(TLdeserialize);
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                    cn.g3(new n57(x57Var, z, arrayList, b2));
-                    break;
-                } catch (Throwable th) {
-                    x57Var.getMessagesStorage().p(th, true);
-                    return;
-                }
-            case 1:
-                ((nu8) obj).a.b.N2(b2, z);
-                break;
-            default:
-                jea jeaVar = (jea) obj;
-                jeaVar.o = null;
-                jeaVar.c(b2, z, true);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || g57.class != obj.getClass()) {
+            return false;
+        }
+        g57 g57Var = (g57) obj;
+        return this.a == g57Var.a && Objects.equals(this.b, g57Var.b) && Objects.equals(this.c, g57Var.c);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ g57(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

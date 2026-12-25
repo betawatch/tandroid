@@ -1,51 +1,23 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class sae extends o8e {
-    public final transient a0e c;
-    public final transient Object[] d;
-    public final transient int e;
+public final class sae implements Runnable {
+    public final age a;
+    public final hee b;
 
-    public sae(a0e a0eVar, Object[] objArr, int i) {
-        this.c = a0eVar;
-        this.d = objArr;
-        this.e = i;
+    public sae(age ageVar, hee heeVar) {
+        this.a = ageVar;
+        this.b = heeVar;
     }
 
-    @Override // e7e
-    public final int c(Object[] objArr) {
-        return k().c(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            hee heeVar = this.b;
+            if (jbe.h.f(this.a, this, age.h(heeVar))) {
+                age.j(this.a);
             }
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override // o8e
-    public final v7e n() {
-        return new lae(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.e;
     }
 }

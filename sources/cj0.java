@@ -1,25 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class cj0 implements bj0 {
-    public final /* synthetic */ t3b a;
+    public final /* synthetic */ t2b a;
 
-    public cj0(t3b t3bVar) {
-        this.a = t3bVar;
+    public cj0(t2b t2bVar) {
+        this.a = t2bVar;
     }
 
     @Override // bj0
-    public final void a(vx2 vx2Var) {
-        boolean d = vx2Var.d();
-        t3b t3bVar = this.a;
+    public final void a(tx2 tx2Var) {
+        boolean d = tx2Var.d();
+        t2b t2bVar = this.a;
         if (d) {
-            t3bVar.j(null, t3bVar.E);
+            t2bVar.j(null, t2bVar.E);
             return;
         }
-        eg9 eg9Var = t3bVar.u;
-        if (eg9Var != null) {
-            ((fc5) eg9Var.b).onConnectionFailed(vx2Var);
+        ef9 ef9Var = t2bVar.u;
+        if (ef9Var != null) {
+            ((cc5) ef9Var.b).onConnectionFailed(tx2Var);
         }
     }
 }

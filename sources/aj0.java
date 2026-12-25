@@ -3,101 +3,101 @@
 import java.util.ArrayDeque;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class aj0 implements t95 {
-    public final k7c a;
-    public r95 b;
-    public s95 c;
-    public q95 d = new a00(12);
-    public Executor e = iv3.a;
+public abstract class aj0 implements r95 {
+    public final d6c a;
+    public p95 b;
+    public q95 c;
+    public o95 d = new a00(12);
+    public Executor e = gv3.a;
     public int f = -1;
     public int g = -1;
 
     public aj0(int i, boolean z) {
-        this.a = new k7c(i, z);
+        this.a = new d6c(i, z);
         byte b = 14;
-        this.b = new wuf(b);
-        this.c = new cyf(b);
+        this.b = new ntf(b);
+        this.c = new twf(b);
     }
 
-    public d6b a(int i, int i2) {
-        return new d6b(i, i2);
+    public e5b a(int i, int i2) {
+        return new e5b(i, i2);
     }
 
-    @Override // t95
+    @Override // r95
     public final void b() {
         this.c.m();
     }
 
-    @Override // t95
-    public void c(n95 n95Var, u95 u95Var, long j) {
+    @Override // r95
+    public void c(l95 l95Var, s95 s95Var, long j) {
         try {
             int i = this.f;
-            int i2 = u95Var.c;
-            int i3 = u95Var.d;
-            k7c k7cVar = this.a;
-            if (i != i2 || this.g != i3 || !((r76) k7cVar.e()).hasNext()) {
-                int i4 = u95Var.c;
+            int i2 = s95Var.c;
+            int i3 = s95Var.d;
+            d6c d6cVar = this.a;
+            if (i != i2 || this.g != i3 || !((o76) d6cVar.e()).hasNext()) {
+                int i4 = s95Var.c;
                 this.f = i4;
                 this.g = i3;
-                d6b a = a(i4, i3);
-                k7cVar.c(n95Var, a.a, a.b);
+                e5b a = a(i4, i3);
+                d6cVar.c(l95Var, a.a, a.b);
             }
-            u95 f = k7cVar.f();
-            q2e.n(f.b, f.c, f.d);
+            s95 f = d6cVar.f();
+            i1e.n(f.b, f.c, f.d);
             if (i()) {
-                q2e.f();
+                i1e.f();
             }
-            h(u95Var.a, j);
-            this.b.Z(u95Var);
-            this.c.H0(f, j);
-        } catch (v0d | w95 e) {
+            h(s95Var.a, j);
+            this.b.Y(s95Var);
+            this.c.G0(f, j);
+        } catch (jzc | u95 e) {
             this.e.execute(new a30(this, e, (byte) 8));
         }
     }
 
-    @Override // t95
-    public void d(u95 u95Var) {
-        k7c k7cVar = this.a;
-        ArrayDeque arrayDeque = k7cVar.b;
-        if (arrayDeque.contains(u95Var)) {
-            alf.q(arrayDeque.contains(u95Var));
-            arrayDeque.remove(u95Var);
-            k7cVar.a.add(u95Var);
+    @Override // r95
+    public void d(s95 s95Var) {
+        d6c d6cVar = this.a;
+        ArrayDeque arrayDeque = d6cVar.b;
+        if (arrayDeque.contains(s95Var)) {
+            tjf.q(arrayDeque.contains(s95Var));
+            arrayDeque.remove(s95Var);
+            d6cVar.a.add(s95Var);
             this.b.J();
         }
     }
 
-    @Override // t95
-    public final void e(Executor executor, sj3 sj3Var) {
+    @Override // r95
+    public final void e(Executor executor, qj3 qj3Var) {
         this.e = executor;
-        this.d = sj3Var;
+        this.d = qj3Var;
     }
 
-    @Override // t95
-    public final void f(bb7 bb7Var) {
-        this.c = bb7Var;
+    @Override // r95
+    public final void f(ma7 ma7Var) {
+        this.c = ma7Var;
     }
 
-    @Override // t95
+    @Override // r95
     public void flush() {
-        k7c k7cVar = this.a;
-        ArrayDeque arrayDeque = k7cVar.a;
-        ArrayDeque arrayDeque2 = k7cVar.b;
+        d6c d6cVar = this.a;
+        ArrayDeque arrayDeque = d6cVar.a;
+        ArrayDeque arrayDeque2 = d6cVar.b;
         arrayDeque.addAll(arrayDeque2);
         arrayDeque2.clear();
-        this.b.U0();
-        for (int i = 0; i < k7cVar.c; i++) {
+        this.b.T0();
+        for (int i = 0; i < d6cVar.c; i++) {
             this.b.J();
         }
     }
 
-    @Override // t95
-    public final void g(r95 r95Var) {
-        this.b = r95Var;
+    @Override // r95
+    public final void g(p95 p95Var) {
+        this.b = p95Var;
         for (int i = 0; i < this.a.d(); i++) {
-            r95Var.J();
+            p95Var.J();
         }
     }
 

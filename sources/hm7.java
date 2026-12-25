@@ -1,48 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import android.content.SharedPreferences;
+import org.telegram.messenger.BackupAgent;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hm7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pq7 b;
-    public final /* synthetic */ ob4 c;
+    public final /* synthetic */ TLObject b;
 
-    public /* synthetic */ hm7(pq7 pq7Var, ob4 ob4Var, byte b) {
+    public /* synthetic */ hm7(TLObject tLObject, byte b) {
         this.a = b;
-        this.b = pq7Var;
-        this.c = ob4Var;
+        this.b = tLObject;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ob4 ob4Var = this.c;
-        pq7 pq7Var = this.b;
+        TLObject tLObject = this.b;
         switch (b) {
             case 0:
-                mv6 mv6Var = ob4Var.c;
-                int m = mv6Var.m();
-                for (int i = 0; i < m; i++) {
-                    pq7Var.getNotificationCenter().k(52, Long.valueOf(mv6Var.j(i)), mv6Var.n(i), Boolean.FALSE);
-                }
-                break;
-            case 1:
-                mv6 mv6Var2 = ob4Var.c;
-                int m2 = mv6Var2.m();
-                for (int i2 = 0; i2 < m2; i2++) {
-                    pq7Var.getNotificationCenter().k(52, Long.valueOf(mv6Var2.j(i2)), mv6Var2.n(i2), Boolean.FALSE);
+                if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
+                    TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
+                    if (tL_auth_loggedOut.future_auth_token != null) {
+                        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
+                        int i = sharedPreferences.getInt("count", 0);
+                        SerializedData serializedData = new SerializedData(tL_auth_loggedOut.getObjectSize());
+                        tL_auth_loggedOut.serializeToStream(serializedData);
+                        sharedPreferences.edit().putString(bxb.i(i, "log_out_token_"), Utilities.f(serializedData.toByteArray())).putInt("count", i + 1).apply();
+                        BackupAgent.a();
+                        break;
+                    }
                 }
                 break;
             default:
-                mv6 mv6Var3 = ob4Var.c;
-                if (!mv6Var3.i()) {
-                    int m3 = mv6Var3.m();
-                    for (int i3 = 0; i3 < m3; i3++) {
-                        pq7Var.getNotificationCenter().k(1, Long.valueOf(mv6Var3.j(i3)), mv6Var3.n(i3), Boolean.FALSE, 0);
-                    }
+                if (!(tLObject instanceof TLRPC.TL_help_passportConfig)) {
+                    xwa.n();
+                    break;
+                } else {
+                    TLRPC.TL_help_passportConfig tL_help_passportConfig = (TLRPC.TL_help_passportConfig) tLObject;
+                    String str = tL_help_passportConfig.countries_langs.data;
+                    int i2 = tL_help_passportConfig.hash;
+                    xwa.e0 = null;
+                    xwa.d0 = str;
+                    xwa.f0 = i2;
+                    xwa.z();
+                    xwa.n();
                     break;
                 }
-                break;
         }
     }
 }

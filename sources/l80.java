@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class l80 implements y68 {
+public final class l80 implements k68 {
     public static final l80 a = new l80();
-    public static final jj4 b = jj4.c("pid");
-    public static final jj4 c = jj4.c("processName");
-    public static final jj4 d = jj4.c("reasonCode");
-    public static final jj4 e = jj4.c("importance");
-    public static final jj4 f = jj4.c("pss");
-    public static final jj4 g = jj4.c("rss");
-    public static final jj4 h = jj4.c("timestamp");
-    public static final jj4 i = jj4.c("traceFile");
-    public static final jj4 j = jj4.c("buildIdMappingForArch");
+    public static final hj4 b = hj4.c("pid");
+    public static final hj4 c = hj4.c("processName");
+    public static final hj4 d = hj4.c("reasonCode");
+    public static final hj4 e = hj4.c("importance");
+    public static final hj4 f = hj4.c("pss");
+    public static final hj4 g = hj4.c("rss");
+    public static final hj4 h = hj4.c("timestamp");
+    public static final hj4 i = hj4.c("traceFile");
+    public static final hj4 j = hj4.c("buildIdMappingForArch");
 
-    @Override // na4
+    @Override // la4
     public final void a(Object obj, Object obj2) {
-        a43 a43Var = (a43) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.e(b, ((za0) a43Var).a);
-        za0 za0Var = (za0) a43Var;
-        z68Var.a(c, za0Var.b);
-        z68Var.e(d, za0Var.c);
-        z68Var.e(e, za0Var.d);
-        z68Var.g(f, za0Var.e);
-        z68Var.g(g, za0Var.f);
-        z68Var.g(h, za0Var.g);
-        z68Var.a(i, za0Var.h);
-        z68Var.a(j, za0Var.i);
+        y33 y33Var = (y33) obj;
+        l68 l68Var = (l68) obj2;
+        l68Var.e(b, ((za0) y33Var).a);
+        za0 za0Var = (za0) y33Var;
+        l68Var.a(c, za0Var.b);
+        l68Var.e(d, za0Var.c);
+        l68Var.e(e, za0Var.d);
+        l68Var.g(f, za0Var.e);
+        l68Var.g(g, za0Var.f);
+        l68Var.g(h, za0Var.g);
+        l68Var.a(i, za0Var.h);
+        l68Var.a(j, za0Var.i);
     }
 }

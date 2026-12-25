@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public abstract class kj0 extends oa {
     public final boolean d;
@@ -37,10 +37,10 @@ public abstract class kj0 extends oa {
             f();
         } else {
             this.w = true;
-            pv3 pv3Var = Utilities.g;
-            ij0 ij0Var = new ij0((gq6) this, str, (byte) 0);
+            nv3 nv3Var = Utilities.g;
+            ij0 ij0Var = new ij0((dq6) this, str, (byte) 0);
             this.r = ij0Var;
-            pv3Var.c(ij0Var, 400L);
+            nv3Var.c(ij0Var, 400L);
         }
     }
 }

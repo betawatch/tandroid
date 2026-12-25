@@ -1,50 +1,47 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class g82 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final /* synthetic */ h82 b;
+public final /* synthetic */ class g82 implements my2 {
+    public final /* synthetic */ byte a;
 
-    public g82(h82 h82Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = h82Var;
-        this.a = surfaceTextureListener;
+    public /* synthetic */ g82(byte b) {
+        this.a = b;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        h82 h82Var = this.b;
-        if (h82Var.V && ka5.f().a) {
-            h82Var.o();
+    @Override // my2
+    public final void accept(Object obj) {
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                boolean z = ChatAttachAlertPhotoLayout.T1;
+                if (view instanceof yn8) {
+                    yn8 yn8Var = (yn8) view;
+                    yn8Var.g(yn8Var.getPhotoEntry() != null && yn8Var.getPhotoEntry().M, Float.valueOf(250.0f));
+                    yn8Var.setHighQuality(yn8Var.getPhotoEntry() != null && yn8Var.getPhotoEntry().c());
+                    yn8Var.j(yn8Var.getPhotoEntry() != null ? yn8Var.getPhotoEntry().N : 0L, ChatAttachAlertPhotoLayout.V1.size() > 1);
+                    break;
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                View view2 = (View) obj;
+                if (view2 instanceof tda) {
+                    ((tda) view2).a(false, true);
+                    break;
+                }
+                break;
+            default:
+                View view3 = (View) obj;
+                if (view3 instanceof tda) {
+                    ((tda) view3).a(false, true);
+                    break;
+                }
+                break;
         }
     }
 }

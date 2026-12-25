@@ -1,41 +1,55 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qgd implements kyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wgd b;
+public final /* synthetic */ class qgd implements as3, we {
+    public final /* synthetic */ tgd a;
 
-    public /* synthetic */ qgd(wgd wgdVar, byte b) {
-        this.a = b;
-        this.b = wgdVar;
+    public /* synthetic */ qgd(tgd tgdVar) {
+        this.a = tgdVar;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        byte b = this.a;
-        wgd wgdVar = this.b;
-        switch (b) {
-            case 0:
-                wgdVar.o0((kyc) obj);
-                break;
-            case 1:
-                String str = (String) obj;
-                if (str == null) {
-                    w51 I = d61.b0(wgdVar).I(R.raw.contact_check, xo6.M0(2131742629, null), xo6.M0(2131742627, null));
-                    I.j = 5000;
-                    I.j();
-                    wgdVar.a.j3.O(true);
-                    break;
-                } else {
-                    d61.b0(wgdVar).f0(str, false);
-                    break;
-                }
-            default:
-                wgdVar.l0((Boolean) obj);
-                break;
+    @Override // as3
+    public final void a(jv6 jv6Var, ArrayList arrayList) {
+        tgd tgdVar = this.a;
+        ArrayList arrayList2 = tgdVar.s;
+        if (tgdVar.r) {
+            return;
+        }
+        arrayList2.clear();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            bs3 bs3Var = (bs3) obj;
+            TLObject tLObject = bs3Var.a;
+            if ((tLObject instanceof TLRPC.User) && tgd.l0((TLRPC.User) tLObject)) {
+                arrayList2.add((TLRPC.User) bs3Var.a);
+            }
+        }
+        za zaVar = tgdVar.a;
+        if (zaVar != null) {
+            zaVar.j3.O(true);
+        }
+    }
+
+    @Override // we
+    public final void y(ef efVar, int i) {
+        tgd tgdVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            tgdVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            rk4.g(e, true);
         }
     }
 }

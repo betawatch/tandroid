@@ -1,16 +1,23 @@
 // default package
 
-import android.media.MediaRouter;
+import android.media.metrics.LogSessionId;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final class iw8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public o87 c;
+    public LogSessionId a;
 
-    public iw8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+    public iw8() {
+        LogSessionId logSessionId;
+        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+        this.a = logSessionId;
+    }
+
+    public final void a(LogSessionId logSessionId) {
+        LogSessionId logSessionId2;
+        LogSessionId logSessionId3 = this.a;
+        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
+        tjf.q(logSessionId3.equals(logSessionId2));
+        this.a = logSessionId;
     }
 }

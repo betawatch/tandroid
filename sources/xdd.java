@@ -1,40 +1,145 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.Choreographer;
+import android.view.MotionEvent;
+import android.view.Surface;
+import android.view.TextureView;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class xdd extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final gc d;
-    public final /* synthetic */ ied e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public abstract class xdd extends TextureView implements TextureView.SurfaceTextureListener, Choreographer.FrameCallback {
+    public static final udd[] y = new udd[3];
+    public final udd a;
+    public final Rect b;
+    public final Runnable c;
+    public final short d;
+    public wdd e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
+    public boolean x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xdd(ied iedVar, Context context) {
+    public xdd(Context context, Runnable runnable, int i) {
         super(context);
-        this.e = iedVar;
-        this.d = new gc(this, (byte) 13);
+        this.b = new Rect();
+        this.h = true;
+        this.c = runnable;
+        udd[] uddVarArr = y;
+        if (uddVarArr[i] == null) {
+            uddVarArr[i] = new udd(context.getApplicationContext(), i);
+        }
+        udd uddVar = uddVarArr[i];
+        this.a = uddVar;
+        uddVar.getClass();
+        this.d = (short) 378;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    public abstract void a();
+
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        if (!this.f || this.h) {
+            return;
+        }
+        this.c.run();
+        if (this.e != null) {
+            boolean z = isShown() && getWindowVisibility() == 0 && getGlobalVisibleRect(this.b);
+            this.e.e = z ? new vdd(this.r, this.s, this.w, this.x) : null;
+            this.a.c();
+        }
+        Choreographer.getInstance().postFrameCallback(this);
+    }
+
+    @Override // android.view.TextureView, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
+        this.f = true;
+        setPaused(this.h);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // android.view.View
     public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        this.n = false;
+        this.f = false;
+        Choreographer.getInstance().removeFrameCallback(this);
         super.onDetachedFromWindow();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.j1();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.n = false;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        wdd wddVar = new wdd(this, new Surface(surfaceTexture), this.d);
+        this.e = wddVar;
+        udd uddVar = this.a;
+        uddVar.e.add(wddVar);
+        uddVar.f = (wdd[]) uddVar.e.toArray(new wdd[0]);
+        uddVar.c();
+        setPaused(this.h);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        this.n = false;
+        wdd wddVar = this.e;
+        this.e = null;
+        if (wddVar == null) {
+            return true;
+        }
+        udd uddVar = this.a;
+        uddVar.getClass();
+        wddVar.c = false;
+        uddVar.e.remove(wddVar);
+        uddVar.f = (wdd[]) uddVar.e.toArray(new wdd[0]);
+        uddVar.b.post(new l9d(uddVar, wddVar, (byte) 16));
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+    }
+
+    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        wdd wddVar;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        if (this.n || (wddVar = this.e) == null || !wddVar.d) {
+            return;
+        }
+        this.n = true;
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public void setPaused(boolean z) {
+        this.h = z;
+        Choreographer.getInstance().removeFrameCallback(this);
+        if (this.f && !z) {
+            Choreographer.getInstance().postFrameCallback(this);
+            return;
+        }
+        wdd wddVar = this.e;
+        if (wddVar != null) {
+            wddVar.e = null;
+            this.a.c();
+        }
     }
 }

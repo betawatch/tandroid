@@ -1,44 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class cr9 extends n16 {
-    public final transient f16 d;
-    public final transient dr9 e;
+import android.os.Looper;
 
-    public cr9(f16 f16Var, dr9 dr9Var) {
-        this.d = f16Var;
-        this.e = dr9Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cr9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dr9 b;
+
+    public /* synthetic */ cr9(dr9 dr9Var, byte b) {
+        this.a = b;
+        this.b = dr9Var;
     }
 
-    @Override // n16, w06
-    public final b16 c() {
-        return this.e;
-    }
-
-    @Override // w06, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
-    }
-
-    @Override // w06
-    public final int g(int i, Object[] objArr) {
-        return this.e.g(i, objArr);
-    }
-
-    @Override // w06
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final fvc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.d.size();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dr9 dr9Var = this.b;
+        switch (b) {
+            case 0:
+                vj7 vj7Var = dr9Var.x;
+                cr9 cr9Var = dr9Var.s;
+                if (cr9Var != null) {
+                    dr9Var.cancelRunnable(cr9Var);
+                    dr9Var.s = null;
+                }
+                dr9Var.cancelRunnable(vj7Var);
+                dr9Var.postRunnable(vj7Var);
+                break;
+            case 1:
+                dr9Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    break;
+                }
+                break;
+            default:
+                dr9Var.s = null;
+                dr9Var.x.run();
+                break;
+        }
     }
 }

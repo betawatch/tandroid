@@ -1,15 +1,42 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class acf extends IOException {
-    public acf(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super(str.length() != 0 ? "CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str) : new String("CodedOutputStream was writing to a flat byte array and ran out of space.: "), indexOutOfBoundsException);
+public final class acf extends jte {
+    private static final acf zzb;
+    private int zzd;
+    private int zzf;
+    private kaf zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private due zzg = ote.e;
+    private hue zzh = u1f.e;
+
+    static {
+        acf acfVar = new acf();
+        zzb = acfVar;
+        jte.k(acf.class, acfVar);
     }
 
-    public acf(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
+    @Override // jte
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new a2f(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", fie.f, "zzg", fie.e, "zzh", ogf.class, "zzi", "zzj", "zzk"});
+        }
+        if (i2 == 3) {
+            return new acf();
+        }
+        if (i2 == 4) {
+            return new lge(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

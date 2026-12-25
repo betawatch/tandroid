@@ -1,26 +1,37 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class po5 extends rh6 {
-    public final /* synthetic */ qo5 R2;
+public final /* synthetic */ class po5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ap5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public po5(qo5 qo5Var, qo5 qo5Var2, Activity activity, int i, int i2, h8c h8cVar) {
-        super(i, i2, h8cVar, activity, qo5Var2);
-        this.R2 = qo5Var;
+    public /* synthetic */ po5(ap5 ap5Var, byte b) {
+        this.a = b;
+        this.b = ap5Var;
     }
 
-    @Override // i01, android.app.Dialog, android.content.DialogInterface, vi0
-    public final void dismiss() {
-        super.dismiss();
-        this.R2.F0 = false;
-    }
-
-    @Override // i01
-    public final void i0() {
-        this.R2.F0 = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ap5 ap5Var = this.b;
+        switch (b) {
+            case 0:
+                ap5Var.finishFragment();
+                break;
+            case 1:
+                ap5Var.r0();
+                ap5Var.n0();
+                break;
+            case 2:
+                ap5Var.getClass();
+                ap5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                ap5Var.n.postOnAnimation(new po5(ap5Var, (byte) 1));
+                break;
+        }
     }
 }

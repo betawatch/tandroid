@@ -1,33 +1,41 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class yk5 implements f38 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ k5 c;
+public final class yk5 extends o8 {
+    public final /* synthetic */ ul5 p;
 
-    public yk5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yk5(ul5 ul5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = ul5Var;
     }
 
-    @Override // f38
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        fh2 fh2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            j38.e().n(this, j38.w2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance == null || (fh2Var = sharedInstance.groupCall) == null || (groupCall = fh2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
-                return;
-            }
-            yl5.O0(this.b, this.c, null, null, false, null);
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ul5 ul5Var = this.p;
+        if (ul5Var.T4 != this) {
+            return;
         }
+        ul5Var.T4 = null;
+        AnimatorSet animatorSet = ul5Var.S4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            ul5Var.S4 = null;
+        }
+        ul5Var.Q1.X = true;
+        ul5Var.S4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(ul5Var.K4, up.b, 0));
+        ul5Var.S4.playTogether(arrayList);
+        ul5Var.S4.setDuration(220L);
+        ul5Var.S4.addListener(new qo4(this, (byte) 8));
+        ul5Var.S4.start();
     }
 }

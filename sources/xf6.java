@@ -1,152 +1,120 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class xf6 extends Drawable {
-    public static final Paint k = new Paint();
-    public static TextPaint l;
-    public static TextPaint m;
-    public static TextPaint n;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public final boolean g;
-    public final TextPaint h;
-    public final h8c j;
-    public final RectF a = new RectF();
-    public final StringBuilder f = new StringBuilder(5);
-    public float i = 1.0f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class xf6 {
+    public static final j5 b = new j5("LibraryVersion", "");
+    public static final xf6 c = new xf6();
+    public final ConcurrentHashMap a = new ConcurrentHashMap();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xf6(int i, h8c h8cVar) {
-        this.g = i;
-        this.j = h8cVar;
-        if (i == 0) {
-            TextPaint textPaint = l;
-            if (textPaint == null) {
-                textPaint = new TextPaint(1);
-                l = textPaint;
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String a(String str) {
+        IOException e;
+        String str2;
+        InputStream inputStream;
+        j5 j5Var = b;
+        rjf.g(str, "Please provide a valid libraryName");
+        ConcurrentHashMap concurrentHashMap = this.a;
+        if (concurrentHashMap.containsKey(str)) {
+            return (String) concurrentHashMap.get(str);
+        }
+        Properties properties = new Properties();
+        InputStream inputStream2 = null;
+        r6 = null;
+        String str3 = null;
+        inputStream2 = null;
+        try {
+            try {
+                inputStream = xf6.class.getResourceAsStream("/" + str + ".properties");
+            } catch (IOException e2) {
+                e = e2;
+                str2 = null;
             }
-            textPaint.setTextSize(cn.M(28.0f));
-            k.setColor(l8c.u0(l8c.si, h8cVar));
-            l.setColor(l8c.u0(l8c.ti, h8cVar));
-            this.h = l;
-            return;
-        }
-        if (i == 1) {
-            TextPaint textPaint2 = m;
-            if (textPaint2 == null) {
-                textPaint2 = new TextPaint(1);
-                m = textPaint2;
-            }
-            textPaint2.setColor(-1);
-            m.setTextSize(cn.M(13.0f));
-            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = m;
-            return;
-        }
-        TextPaint textPaint3 = n;
-        if (textPaint3 == null) {
-            textPaint3 = new TextPaint(1);
-            n = textPaint3;
-        }
-        textPaint3.setColor(-1);
-        n.setTextSize(l8c.X2.getTextSize() * 0.75f);
-        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-        this.h = n;
-    }
-
-    public final void a(String str) {
-        StringBuilder sb = this.f;
-        sb.setLength(0);
-        if (str != null && str.length() > 0) {
-            sb.append(str.substring(0, 1));
-        }
-        if (sb.length() <= 0) {
-            this.b = null;
-            return;
+        } catch (Throwable th) {
+            th = th;
         }
         try {
-            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, cn.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.b = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                this.e = this.b.getLineLeft(0);
-                this.c = this.b.getLineWidth(0);
-                this.d = this.b.getLineBottom(0);
+            if (inputStream != null) {
+                properties.load(inputStream);
+                str3 = properties.getProperty("version", null);
+                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
+                sb.append(str);
+                sb.append(" version is ");
+                sb.append(str3);
+                String sb2 = sb.toString();
+                if (Log.isLoggable(j5Var.a, 2)) {
+                    String str4 = j5Var.b;
+                    if (str4 != null) {
+                        sb2 = str4.concat(sb2);
+                    }
+                    Log.v("LibraryVersion", sb2);
+                }
+            } else {
+                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
+                sb3.append("Failed to get app version for libraryName: ");
+                sb3.append(str);
+                String sb4 = sb3.toString();
+                if (Log.isLoggable(j5Var.a, 5)) {
+                    String str5 = j5Var.b;
+                    if (str5 != null) {
+                        sb4 = str5.concat(sb4);
+                    }
+                    Log.w("LibraryVersion", sb4);
+                }
             }
-        } catch (Exception e) {
-            tk4.g(e, true);
+        } catch (IOException e3) {
+            e = e3;
+            inputStream2 = inputStream;
+            str2 = null;
+            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
+            sb5.append("Failed to get app version for libraryName: ");
+            sb5.append(str);
+            String sb6 = sb5.toString();
+            if (Log.isLoggable(j5Var.a, 6)) {
+                String str6 = j5Var.b;
+                if (str6 != null) {
+                    sb6 = str6.concat(sb6);
+                }
+                Log.e("LibraryVersion", sb6, e);
+            }
+            InputStream inputStream3 = inputStream2;
+            str3 = str2;
+            inputStream = inputStream3;
+            if (inputStream != null) {
+            }
+            if (str3 == null) {
+            }
+            concurrentHashMap.put(str, str3);
+            return str3;
+        } catch (Throwable th2) {
+            th = th2;
+            inputStream2 = inputStream;
+            if (inputStream2 != null) {
+                ncf.a(inputStream2);
+            }
+            throw th;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds == null) {
-            return;
+        if (inputStream != null) {
+            ncf.a(inputStream);
         }
-        if (!this.g) {
-            int i = l8c.si;
-            h8c h8cVar = this.j;
-            int u0 = l8c.u0(i, h8cVar);
-            Paint paint = k;
-            paint.setColor(u0);
-            this.h.setColor(l8c.u0(l8c.ti, h8cVar));
-            float f = bounds.left;
-            float f2 = bounds.top;
-            float f3 = bounds.right;
-            float f4 = bounds.bottom;
-            RectF rectF = this.a;
-            rectF.set(f, f2, f3, f4);
-            canvas.drawRoundRect(rectF, cn.M(8.0f), cn.M(8.0f), paint);
+        if (str3 == null) {
+            if (Log.isLoggable(j5Var.a, 3)) {
+                String str7 = j5Var.b;
+                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
+            }
+            str3 = "UNKNOWN";
         }
-        canvas.save();
-        float f5 = this.i;
-        if (f5 != 1.0f) {
-            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
-        }
-        if (this.b != null) {
-            float width = bounds.width();
-            canvas.translate(ds1.x(width, this.c, 2.0f, bounds.left) - this.e, ds1.x(width, this.d, 2.0f, bounds.top));
-            this.b.draw(canvas);
-        }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h.setAlpha(i);
-        k.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        concurrentHashMap.put(str, str3);
+        return str3;
     }
 }

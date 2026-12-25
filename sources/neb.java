@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class neb {
-    public final float a;
-    public final z4c b;
-    public final z4c c;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class neb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e55 b;
 
-    public neb(float f, String str, CharSequence charSequence) {
-        this.b = new z4c(str, 12.0f, null);
-        this.c = new z4c(charSequence, 12.0f, cn.o());
-        this.a = (a() / 2.0f) + f;
+    public /* synthetic */ neb(e55 e55Var, byte b) {
+        this.a = b;
+        this.b = e55Var;
     }
 
-    public final float a() {
-        return Math.max(this.b.h(), this.c.h());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e55 e55Var = this.b;
+        switch (b) {
+            case 0:
+                e55Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
+                break;
+            case 1:
+                e55Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
+                break;
+            case 2:
+                cn.g3(new neb(e55Var, (byte) 3));
+                break;
+            default:
+                e55Var.a(Boolean.FALSE, null);
+                break;
+        }
     }
 }

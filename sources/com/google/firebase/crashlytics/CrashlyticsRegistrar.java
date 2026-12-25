@@ -8,39 +8,39 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class CrashlyticsRegistrar implements ComponentRegistrar {
     public static final /* synthetic */ int d = 0;
-    public final ei9 a = new ei9(ig0.class, ExecutorService.class);
-    public final ei9 b = new ei9(pn0.class, ExecutorService.class);
-    public final ei9 c = new ei9(rg6.class, ExecutorService.class);
+    public final eh9 a = new eh9(ig0.class, ExecutorService.class);
+    public final eh9 b = new eh9(on0.class, ExecutorService.class);
+    public final eh9 c = new eh9(og6.class, ExecutorService.class);
 
     static {
-        Map map = ks4.b;
-        eta etaVar = eta.a;
-        if (map.containsKey(etaVar)) {
-            Log.d("FirebaseSessions", "Dependency " + etaVar + " already added.");
+        Map map = is4.b;
+        esa esaVar = esa.a;
+        if (map.containsKey(esaVar)) {
+            Log.d("FirebaseSessions", "Dependency " + esaVar + " already added.");
             return;
         }
-        map.put(etaVar, new is4(new CountDownLatch(1)));
-        Log.d("FirebaseSessions", "Dependency to " + etaVar + " added.");
+        map.put(esaVar, new gs4(new CountDownLatch(1)));
+        Log.d("FirebaseSessions", "Dependency to " + esaVar + " added.");
     }
 
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        xu2 b = yu2.b(kr4.class);
+        vu2 b = wu2.b(ir4.class);
         b.a = "fire-cls";
-        b.a(fl3.b(hr4.class));
-        b.a(fl3.b(qr4.class));
-        b.a(new fl3(this.a, 1, 0));
-        b.a(new fl3(this.b, 1, 0));
-        b.a(new fl3(this.c, 1, 0));
-        b.a(new fl3(0, 2, y33.class));
-        b.a(new fl3(0, 2, ml.class));
-        b.a(new fl3(0, 2, cs4.class));
-        b.f = new wq2(this, (byte) 5);
+        b.a(dl3.b(fr4.class));
+        b.a(dl3.b(or4.class));
+        b.a(new dl3(this.a, 1, 0));
+        b.a(new dl3(this.b, 1, 0));
+        b.a(new dl3(this.c, 1, 0));
+        b.a(new dl3(0, 2, w33.class));
+        b.a(new dl3(0, 2, ml.class));
+        b.a(new dl3(0, 2, as4.class));
+        b.f = new uq2(this, (byte) 5);
         b.c(2);
-        return Arrays.asList(b.b(), xgf.a("fire-cls", "20.1.1"));
+        return Arrays.asList(b.b(), rff.a("fire-cls", "20.1.1"));
     }
 }

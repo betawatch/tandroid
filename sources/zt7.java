@@ -1,354 +1,186 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.webrtc.MediaStreamTrack;
+import android.net.Uri;
+import java.io.BufferedReader;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.ShortBuffer;
+import java.nio.channels.FileLock;
+import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class zt7 {
-    public static final ArrayList a = new ArrayList();
-    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
+public final class zt7 implements h23, kv2, yqe, pmc, v50, n81, ce8, ut5, nd9, j3d, sk4, c73, b60 {
+    public static zt7 H;
+    public static final /* synthetic */ zt7 a = new zt7();
+    public static final /* synthetic */ zt7 b = new zt7();
+    public static final zt7 c = new zt7();
+    public static final /* synthetic */ zt7 d = new zt7();
+    public static final /* synthetic */ zt7 e = new zt7();
+    public static final zt7 f = new zt7();
+    public static final zt7 h = new zt7();
+    public static final zt7 n = new zt7();
+    public static final zt7 r = new zt7();
+    public static final zt7 s = new zt7();
+    public static final zt7 w = new zt7();
+    public static final zt7 x = new zt7();
+    public static final /* synthetic */ zt7 y = new zt7();
 
-    public static boolean a(String str, String str2) {
-        gi9 f;
-        int a2;
-        if (str == null) {
-            return false;
-        }
-        switch (str) {
-            case "audio/mp4a-latm":
-                if (str2 != null && (f = f(str2)) != null && (a2 = f.a()) != 0 && a2 != 16) {
-                }
-                break;
-        }
-        return false;
+    @Override // ce8
+    public final Object a1(Uri uri, oc3 oc3Var) {
+        return Long.valueOf(swc.a0(new BufferedReader(new InputStreamReader(oc3Var)).readLine()));
     }
 
-    public static String b(String str, String str2) {
-        if (str != null && str2 != null) {
-            String[] j0 = ayc.j0(str);
-            StringBuilder sb = new StringBuilder();
-            for (String str3 : j0) {
-                if (str2.equals(d(str3))) {
-                    if (sb.length() > 0) {
-                        sb.append(",");
-                    }
-                    sb.append(str3);
-                }
-            }
-            if (sb.length() > 0) {
-                return sb.toString();
-            }
-        }
+    @Override // pmc
+    public final Object apply(Object obj) {
+        return (byte[]) obj;
+    }
+
+    @Override // sk4
+    public final String c() {
         return null;
     }
 
-    public static int c(String str, String str2) {
-        gi9 f;
-        str.getClass();
-        switch (str) {
-            case "audio/eac3-joc":
-                return 18;
-            case "audio/vnd.dts.hd;profile=lbr":
-                return 8;
-            case "audio/vnd.dts":
-                return 7;
-            case "audio/mp4a-latm":
-                if (str2 == null || (f = f(str2)) == null) {
-                    return 0;
-                }
-                return f.a();
-            case "audio/ac3":
-                return 5;
-            case "audio/ac4":
-                return 17;
-            case "audio/dsd":
-                return 31;
-            case "audio/vnd.dts.uhd;profile=p2":
-                return 30;
-            case "audio/eac3":
-                return 6;
-            case "audio/mpeg":
-                return 9;
-            case "audio/opus":
-                return 20;
-            case "audio/vnd.dts.hd":
-                return 8;
-            case "audio/true-hd":
-                return 14;
-            default:
-                return 0;
-        }
+    @Override // ut5
+    public final ce8 d(qt5 qt5Var, mt5 mt5Var) {
+        return new tt5(qt5Var, mt5Var);
     }
 
-    public static String d(String str) {
-        gi9 f;
-        String str2 = null;
-        if (str != null) {
-            String c = mge.c(str.trim());
-            if (c.startsWith("avc1") || c.startsWith("avc3")) {
-                return "video/avc";
-            }
-            if (c.startsWith("hev1") || c.startsWith("hvc1")) {
-                return "video/hevc";
-            }
-            if (c.startsWith("vvc1") || c.startsWith("vvi1")) {
-                return "video/vvc";
-            }
-            if (c.startsWith("dvav") || c.startsWith("dva1") || c.startsWith("dvhe") || c.startsWith("dvh1") || c.startsWith("dav1")) {
-                return "video/dolby-vision";
-            }
-            if (c.startsWith("av01")) {
-                return "video/av01";
-            }
-            if (c.startsWith("vp9") || c.startsWith("vp09")) {
-                return "video/x-vnd.on2.vp9";
-            }
-            if (c.startsWith("vp8") || c.startsWith("vp08")) {
-                return "video/x-vnd.on2.vp8";
-            }
-            if (c.startsWith("mp4a")) {
-                if (c.startsWith("mp4a.") && (f = f(c)) != null) {
-                    str2 = e(f.b);
-                }
-                return str2 == null ? "audio/mp4a-latm" : str2;
-            }
-            if (c.startsWith("mha1")) {
-                return "audio/mha1";
-            }
-            if (c.startsWith("mhm1")) {
-                return "audio/mhm1";
-            }
-            if (c.startsWith("ac-3") || c.startsWith("dac3")) {
-                return "audio/ac3";
-            }
-            if (c.startsWith("ec-3") || c.startsWith("dec3")) {
-                return "audio/eac3";
-            }
-            if (c.startsWith("ec+3")) {
-                return "audio/eac3-joc";
-            }
-            if (c.startsWith("ac-4") || c.startsWith("dac4")) {
-                return "audio/ac4";
-            }
-            if (c.startsWith("dtsc")) {
-                return "audio/vnd.dts";
-            }
-            if (c.startsWith("dtse")) {
-                return "audio/vnd.dts.hd;profile=lbr";
-            }
-            if (c.startsWith("dtsh") || c.startsWith("dtsl")) {
-                return "audio/vnd.dts.hd";
-            }
-            if (c.startsWith("dtsx")) {
-                return "audio/vnd.dts.uhd;profile=p2";
-            }
-            if (c.startsWith("opus")) {
-                return "audio/opus";
-            }
-            if (c.startsWith("vorbis")) {
-                return "audio/vorbis";
-            }
-            if (c.startsWith("flac")) {
-                return "audio/flac";
-            }
-            if (c.startsWith("stpp")) {
-                return "application/ttml+xml";
-            }
-            if (c.startsWith("wvtt")) {
-                return "text/vtt";
-            }
-            if (c.contains("cea708")) {
-                return "application/cea-708";
-            }
-            if (c.contains("eia608") || c.contains("cea608")) {
-                return "application/cea-608";
-            }
-            ArrayList arrayList = a;
-            if (arrayList.size() > 0) {
-                arrayList.get(0).getClass();
-                w5c.o();
-                return null;
-            }
-        }
-        return null;
+    @Override // n81
+    public final byte[] e(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
     }
 
-    public static String e(int i) {
-        if (i == 32) {
-            return "video/mp4v-es";
-        }
-        if (i == 33) {
-            return "video/avc";
-        }
-        if (i == 35) {
-            return "video/hevc";
-        }
-        if (i == 64) {
-            return "audio/mp4a-latm";
-        }
-        if (i == 163) {
-            return "video/wvc1";
-        }
-        if (i == 177) {
-            return "video/x-vnd.on2.vp9";
-        }
-        if (i == 221) {
-            return "audio/vorbis";
-        }
-        if (i == 165) {
-            return "audio/ac3";
-        }
-        if (i == 166) {
-            return "audio/eac3";
-        }
-        switch (i) {
-            case 96:
-            case j38.h1 /* 97 */:
-            case j38.i1 /* 98 */:
-            case j38.j1 /* 99 */:
-            case j38.k1 /* 100 */:
-            case 101:
-                return "video/mpeg2";
-            case j38.m1 /* 102 */:
-            case j38.n1 /* 103 */:
-            case j38.o1 /* 104 */:
-                return "audio/mp4a-latm";
-            case j38.p1 /* 105 */:
-            case j38.r1 /* 107 */:
-                return "audio/mpeg";
-            case j38.q1 /* 106 */:
-                return "video/mpeg";
-            case j38.s1 /* 108 */:
-                return "image/jpeg";
-            default:
-                switch (i) {
-                    case j38.y2 /* 169 */:
-                    case j38.B2 /* 172 */:
-                        return "audio/vnd.dts";
-                    case j38.z2 /* 170 */:
-                    case j38.A2 /* 171 */:
-                        return "audio/vnd.dts.hd";
-                    case j38.C2 /* 173 */:
-                        return "audio/opus";
-                    case j38.D2 /* 174 */:
-                        return "audio/ac4";
-                    default:
+    @Override // ut5
+    public final ce8 g() {
+        return new tt5(qt5.o, null);
+    }
+
+    @Override // nd9
+    public final Object get() {
+        return new uq5(Executors.newSingleThreadExecutor(), (byte) 1);
+    }
+
+    @Override // j3d
+    public final g3d h(Class cls, d73 d73Var) {
+        d73Var.getClass();
+        return new iz4(true);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0041 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:26:0x0072 -> B:10:0x0075). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object i(FileOutputStream fileOutputStream, v13 v13Var) {
+        cw7 cw7Var;
+        int i;
+        FileOutputStream fileOutputStream2;
+        long j;
+        cw7 cw7Var2;
+        if (v13Var instanceof cw7) {
+            cw7Var = (cw7) v13Var;
+            int i2 = cw7Var.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                cw7Var.e = i2 - TLObject.FLAG_31;
+                Object obj = cw7Var.c;
+                i = cw7Var.e;
+                if (i == 0) {
+                    if (i != 1) {
+                        qac.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
+                    }
+                    j = cw7Var.b;
+                    FileOutputStream fileOutputStream3 = cw7Var.a;
+                    blf.b(obj);
+                    fileOutputStream2 = fileOutputStream3;
+                    cw7Var2 = cw7Var;
+                    j <<= 1;
+                    if (j <= 60000) {
+                        FileLock lock = fileOutputStream2.getChannel().lock(0L, Long.MAX_VALUE, false);
+                        lock.getClass();
+                        return lock;
+                    }
+                    try {
+                    } catch (IOException e2) {
+                        String message = e2.getMessage();
+                        if (message == null || fwb.f(0, 2, message, "Resource deadlock would occur") < 0) {
+                            throw e2;
+                        }
+                        cw7Var2.a = fileOutputStream2;
+                        cw7Var2.b = j;
+                        cw7Var2.e = 1;
+                        Object a2 = p5f.a(j, cw7Var2);
+                        r23 r23Var = r23.a;
+                        if (a2 == r23Var) {
+                            return r23Var;
+                        }
+                    }
+                    FileLock lock2 = fileOutputStream2.getChannel().lock(0L, Long.MAX_VALUE, false);
+                    lock2.getClass();
+                    return lock2;
                 }
+                blf.b(obj);
+                fileOutputStream2 = fileOutputStream;
+                j = 10;
+                cw7Var2 = cw7Var;
+                if (j <= 60000) {
+                }
+            }
+        }
+        cw7Var = new cw7(this, v13Var);
+        Object obj2 = cw7Var.c;
+        i = cw7Var.e;
+        if (i == 0) {
         }
     }
 
-    public static gi9 f(String str) {
-        Matcher matcher = b.matcher(str);
-        if (!matcher.matches()) {
-            return null;
-        }
-        String group = matcher.group(1);
-        group.getClass();
-        String group2 = matcher.group(2);
-        try {
-            return new gi9(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
-        } catch (NumberFormatException unused) {
-            return null;
+    @Override // b60
+    public final void m(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
+        int min = Math.min(shortBuffer.remaining(), shortBuffer2.remaining() / 2);
+        for (int i3 = 0; i3 < min; i3++) {
+            short s2 = shortBuffer.get();
+            shortBuffer2.put(s2);
+            shortBuffer2.put(s2);
         }
     }
 
-    public static String g(String str) {
-        int indexOf;
-        if (str == null || (indexOf = str.indexOf(47)) == -1) {
-            return null;
-        }
-        return str.substring(0, indexOf);
+    @Override // b60
+    public final int n(int i, int i2, int i3) {
+        return i << 1;
     }
 
-    public static int h(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return -1;
-        }
-        if (i(str)) {
-            return 1;
-        }
-        if (m(str)) {
-            return 2;
-        }
-        if (l(str)) {
-            return 3;
-        }
-        if (k(str)) {
-            return 4;
-        }
-        if ("application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str) || "application/meta".equals(str) || "application/x-itut-t35".equals(str)) {
-            return 5;
-        }
-        if ("application/x-camera-motion".equals(str)) {
-            return 6;
-        }
-        ArrayList arrayList = a;
-        if (arrayList.size() <= 0) {
-            return -1;
-        }
-        arrayList.get(0).getClass();
-        w5c.o();
-        return 0;
+    @Override // j3d
+    public final /* synthetic */ g3d t(ym2 ym2Var, d73 d73Var) {
+        return bxb.a(this, ym2Var, d73Var);
     }
 
-    public static boolean i(String str) {
-        return MediaStreamTrack.AUDIO_TRACK_KIND.equals(g(str));
+    @Override // kv2
+    public final Object w(pq2 pq2Var) {
+        return new o8e((tke) pq2Var.a(tke.class), (qc4) pq2Var.a(qc4.class));
     }
 
-    public static boolean j(String str, String str2) {
-        if (str == null) {
-            return false;
-        }
-        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
-            return true;
-        }
-        if (str2 == null) {
-            return false;
-        }
-        return (str2.startsWith("dvhe") && str.startsWith("hev1")) || (str2.startsWith("dvh1") && str.startsWith("hvc1")) || ((str2.startsWith("dvav") && str.startsWith("avc3")) || ((str2.startsWith("dva1") && str.startsWith("avc1")) || (str2.startsWith("dav1") && str.startsWith("av01"))));
+    @Override // yqe
+    public final Object zza() {
+        throw new IllegalStateException();
     }
 
-    public static boolean k(String str) {
-        return "image".equals(g(str)) || "application/x-image-uri".equals(str);
+    @Override // sk4
+    public final void b() {
     }
 
-    public static boolean l(String str) {
-        return "text".equals(g(str)) || "application/x-media3-cues".equals(str) || "application/cea-608".equals(str) || "application/cea-708".equals(str) || "application/x-mp4-cea-608".equals(str) || "application/x-subrip".equals(str) || "application/ttml+xml".equals(str) || "application/x-quicktime-tx3g".equals(str) || "application/x-mp4-vtt".equals(str) || "application/x-rawcc".equals(str) || "application/vobsub".equals(str) || "application/pgs".equals(str) || "application/dvbsubs".equals(str);
+    @Override // v50
+    public final void a(String str) {
     }
 
-    public static boolean m(String str) {
-        return MediaStreamTrack.VIDEO_TRACK_KIND.equals(g(str));
-    }
-
-    public static String n(String str) {
-        String c;
-        if (str == null) {
-            return null;
-        }
-        c = mge.c(str);
-        c.getClass();
-        switch (c) {
-            case "video/x-mvhevc":
-                return "video/mv-hevc";
-            case "audio/x-flac":
-                return "audio/flac";
-            case "application/x-mpegurl":
-                return "application/x-mpegURL";
-            case "audio/x-wav":
-                return "audio/wav";
-            case "audio/mpeg-l1":
-                return "audio/mpeg-L1";
-            case "audio/mpeg-l2":
-                return "audio/mpeg-L2";
-            case "audio/mp3":
-                return "audio/mpeg";
-            default:
-                return c;
-        }
+    @Override // v50
+    public final void f(String str, Throwable th) {
     }
 }

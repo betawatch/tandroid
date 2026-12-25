@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gi1 implements yn9, ga5 {
-    public final /* synthetic */ aj1 a;
+import android.view.View;
+import java.util.ArrayList;
 
-    @Override // yn9
-    public final void e() {
-        this.a.p1();
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gi1 implements Runnable {
+    public final /* synthetic */ yi1 a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ View e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+
+    public /* synthetic */ gi1(yi1 yi1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+        this.a = yi1Var;
+        this.b = arrayList;
+        this.c = arrayList2;
+        this.d = arrayList3;
+        this.e = view;
+        this.f = f;
+        this.h = f2;
     }
 
-    @Override // ga5
-    public final void l(int i) {
-        this.a.Z0(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.a.b1(this.b, this.c, this.d, this.e, this.f, this.h);
     }
 }

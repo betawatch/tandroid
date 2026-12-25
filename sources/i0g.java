@@ -1,38 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class i0g extends h7g {
-    private static final i0g zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private rzf zzg;
+public final class i0g extends oqd {
+    public final /* synthetic */ xre b;
 
-    static {
-        i0g i0gVar = new i0g();
-        zzb = i0gVar;
-        h7g.e(i0g.class, i0gVar);
-    }
-
-    @Override // h7g
-    public final Object h(int i, h7g h7gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new e9g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new i0g();
-        }
-        if (i2 == 4) {
-            return new j1f(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i0g(xre xreVar) {
+        super((byte) 11, false);
+        this.b = xreVar;
+        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
     }
 }

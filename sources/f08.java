@@ -1,30 +1,71 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f08 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c18 b;
+public final class f08 extends lo9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ j08 b;
+    public final /* synthetic */ k08 c;
+    public final /* synthetic */ o08 d;
 
-    public /* synthetic */ f08(c18 c18Var, byte b) {
-        this.a = b;
-        this.b = c18Var;
+    public f08(o08 o08Var, int i, j08 j08Var, k08 k08Var) {
+        this.d = o08Var;
+        this.a = i;
+        this.b = j08Var;
+        this.c = k08Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        c18 c18Var = this.b;
-        switch (b) {
-            case 0:
-                c18Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c18Var.m2();
-                break;
-            default:
-                c18Var.v1();
-                break;
+    @Override // lo9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            o08 o08Var = this.d;
+            g08[] g08VarArr = o08Var.b0;
+            int i2 = this.a;
+            g08VarArr[i2] = null;
+            if (i2 == 2) {
+                if (o08Var.getParentActivity() != null) {
+                    cn.x1(o08Var.getParentActivity().getCurrentFocus());
+                }
+            } else if (o08Var.Q && TextUtils.isEmpty(o08Var.U)) {
+                o08Var.E0();
+            }
         }
+    }
+
+    @Override // lo9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        o08 o08Var = this.d;
+        ss5 ss5Var = o08Var.E0;
+        if (ss5Var != null) {
+            ss5Var.invalidate();
+        }
+        int i3 = this.a;
+        if (i3 == 0) {
+            o08Var.B1();
+        }
+        if (i3 != 2) {
+            o08Var.m2();
+            o08Var.d2(i3);
+            o08Var.j2(i3, true);
+        }
+        k08 k08Var = this.c;
+        if (i2 >= 0) {
+            if (this.b.i3.M0() >= r2.j3.H.size() - 5 && !k08Var.w) {
+                o08Var.y1(i3, false);
+            }
+        }
+        if (i3 == 1) {
+            o08Var.z1(k08Var);
+        }
+        if (o08Var.c1()) {
+            return;
+        }
+        o08Var.e2(i3);
+        o08Var.l2(i3);
+        o08Var.J1(i3);
+        o08Var.H1(i3);
     }
 }

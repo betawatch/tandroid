@@ -1,147 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class wzc {
-    public final ru a;
-    public final ru b;
-    public final ru c;
-
-    public wzc(ru ruVar, ru ruVar2, ru ruVar3) {
-        this.a = ruVar;
-        this.b = ruVar2;
-        this.c = ruVar3;
-    }
-
-    public abstract xzc a();
-
-    public final Class b(Class cls) {
-        String name = cls.getName();
-        ru ruVar = this.c;
-        Class cls2 = (Class) ruVar.get(name);
-        if (cls2 != null) {
-            return cls2;
+public final class wzc extends vzc implements Choreographer.FrameCallback {
+    @Override // vzc
+    public final void a() {
+        long j;
+        this.b.registerDisplayListener(this, swc.r(null));
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallback(this);
+        if (this.b.getDisplay(0) != null) {
+            j = (long) (1.0E9d / r0.getRefreshRate());
+        } else {
+            b2e.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            j = -9223372036854775807L;
         }
-        Class<?> cls3 = Class.forName(cls.getPackage().getName() + "." + cls.getSimpleName() + "Parcelizer", false, cls.getClassLoader());
-        ruVar.put(cls.getName(), cls3);
-        return cls3;
+        this.d = j;
     }
 
-    public final Method c(String str) {
-        ru ruVar = this.a;
-        Method method = (Method) ruVar.get(str);
-        if (method != null) {
-            return method;
-        }
-        System.currentTimeMillis();
-        Method declaredMethod = Class.forName(str, true, wzc.class.getClassLoader()).getDeclaredMethod("read", wzc.class);
-        ruVar.put(str, declaredMethod);
-        return declaredMethod;
+    @Override // vzc
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.a.removeFrameCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Method d(Class cls) {
-        String name = cls.getName();
-        ru ruVar = this.b;
-        Method method = (Method) ruVar.get(name);
-        if (method != null) {
-            return method;
-        }
-        Class b = b(cls);
-        System.currentTimeMillis();
-        Method declaredMethod = b.getDeclaredMethod("write", cls, wzc.class);
-        ruVar.put(cls.getName(), declaredMethod);
-        return declaredMethod;
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        this.c = j;
+        this.a.removeFrameCallback(this);
+        this.a.postFrameCallbackDelayed(this, 500L);
     }
 
-    public abstract boolean e(int i);
-
-    public final int f(int i, int i2) {
-        return !e(i2) ? i : ((xzc) this).e.readInt();
-    }
-
-    public final Parcelable g(Parcelable parcelable, int i) {
-        if (!e(i)) {
-            return parcelable;
-        }
-        return ((xzc) this).e.readParcelable(xzc.class.getClassLoader());
-    }
-
-    public final yzc h() {
-        String readString = ((xzc) this).e.readString();
-        if (readString == null) {
-            return null;
-        }
-        try {
-            return (yzc) c(readString).invoke(null, a());
-        } catch (ClassNotFoundException e) {
-            w5c.i("VersionedParcel encountered ClassNotFoundException", e);
-            return null;
-        } catch (IllegalAccessException e2) {
-            w5c.i("VersionedParcel encountered IllegalAccessException", e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            w5c.i("VersionedParcel encountered NoSuchMethodException", e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            if (e4.getCause() instanceof RuntimeException) {
-                throw ((RuntimeException) e4.getCause());
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        long j;
+        if (i == 0) {
+            this.a.removeFrameCallback(this);
+            this.a.postFrameCallback(this);
+            if (this.b.getDisplay(0) != null) {
+                j = (long) (1.0E9d / r5.getRefreshRate());
+            } else {
+                b2e.g("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+                j = -9223372036854775807L;
             }
-            w5c.i("VersionedParcel encountered InvocationTargetException", e4);
-            return null;
-        }
-    }
-
-    public abstract void i(int i);
-
-    public final void j(int i, int i2) {
-        i(i2);
-        ((xzc) this).e.writeInt(i);
-    }
-
-    public final void k(Parcelable parcelable, int i) {
-        i(i);
-        ((xzc) this).e.writeParcelable(parcelable, 0);
-    }
-
-    public final void l(yzc yzcVar) {
-        if (yzcVar == null) {
-            ((xzc) this).e.writeString(null);
-            return;
-        }
-        try {
-            ((xzc) this).e.writeString(b(yzcVar.getClass()).getName());
-            xzc a = a();
-            try {
-                d(yzcVar.getClass()).invoke(null, yzcVar, a);
-                Parcel parcel = a.e;
-                int i = a.i;
-                if (i >= 0) {
-                    int i2 = a.d.get(i);
-                    int dataPosition = parcel.dataPosition();
-                    parcel.setDataPosition(i2);
-                    parcel.writeInt(dataPosition - i2);
-                    parcel.setDataPosition(dataPosition);
-                }
-            } catch (ClassNotFoundException e) {
-                w5c.i("VersionedParcel encountered ClassNotFoundException", e);
-            } catch (IllegalAccessException e2) {
-                w5c.i("VersionedParcel encountered IllegalAccessException", e2);
-            } catch (NoSuchMethodException e3) {
-                w5c.i("VersionedParcel encountered NoSuchMethodException", e3);
-            } catch (InvocationTargetException e4) {
-                if (e4.getCause() instanceof RuntimeException) {
-                    throw ((RuntimeException) e4.getCause());
-                }
-                w5c.i("VersionedParcel encountered InvocationTargetException", e4);
-            }
-        } catch (ClassNotFoundException e5) {
-            w5c.i(yzcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
+            this.d = j;
         }
     }
 }

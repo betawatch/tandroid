@@ -1,13 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import java.util.Arrays;
+import java.util.List;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface vf4 {
-    public static final sye v = new sye();
+public final class vf4 {
+    public final int a;
+    public final List b;
+    public final List c;
 
-    void A1(iha ihaVar);
-
-    void a0();
-
-    vmc n1(int i, int i2);
+    public vf4(int i, bc6[] bc6VarArr, zt7[] zt7VarArr) {
+        this.a = i;
+        this.b = Arrays.asList(bc6VarArr);
+        this.c = Arrays.asList(zt7VarArr);
+    }
 }

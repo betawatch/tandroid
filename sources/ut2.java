@@ -1,86 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tlgen.TLMethod_communities_togglePeerLinkRequestApproval;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class ut2 extends gtc {
-    static {
-        gtc.h(new ut2());
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ut2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ ut2(r28 r28Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = r28Var;
+        this.c = z;
+        this.b = j;
     }
 
-    public static htc i(up7 up7Var, yl3 yl3Var) {
-        TLRPC.User user = up7Var.c;
-        if (user != null) {
-            htc M = htc.M(ut2.class);
-            long j = user.id;
-            M.C = j;
-            M.d = (int) (j ^ (j >>> 32));
-            M.H = user;
-            M.I = yl3Var;
-            return M;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        byte b3 = 0;
+        boolean z = this.c;
+        long j = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                wt2 wt2Var = (wt2) obj;
+                wt2Var.i = null;
+                wt2Var.g.l(j);
+                for (int size = wt2Var.j.size() - 1; size >= 0; size--) {
+                    if (im3.n(((TL_communities.CommunityPeerRequest) wt2Var.j.get(size)).peer) == j) {
+                        wt2Var.j.remove(size);
+                    }
+                }
+                wt2Var.a();
+                vt2 vt2Var = wt2Var.h;
+                if (vt2Var != null) {
+                    vt2Var.y();
+                }
+                cq7 w1 = cq7.w1(wt2Var.d);
+                long j2 = wt2Var.e;
+                tt2 tt2Var = new tt2(wt2Var, b2);
+                TLMethod_communities_togglePeerLinkRequestApproval tLMethod_communities_togglePeerLinkRequestApproval = new TLMethod_communities_togglePeerLinkRequestApproval();
+                tLMethod_communities_togglePeerLinkRequestApproval.community = w1.j1(j2);
+                tLMethod_communities_togglePeerLinkRequestApproval.peer = w1.n1(j);
+                tLMethod_communities_togglePeerLinkRequestApproval.reject = !z;
+                w1.getConnectionsManager().sendRequestTyped(tLMethod_communities_togglePeerLinkRequestApproval, new oc(b3), new e55((Object) w1, j2, (Object) tt2Var, (byte) 3));
+                break;
+            case 1:
+                ((rw7) ((jo4) obj).b).d.i(j, z);
+                break;
+            case 2:
+                HashSet hashSet = ((t48) obj).y;
+                if (z) {
+                    hashSet.add(Long.valueOf(j));
+                    break;
+                } else {
+                    hashSet.remove(Long.valueOf(j));
+                    break;
+                }
+            case 3:
+                ((s4b) ((nl2) obj).c).d.i(j, z);
+                break;
+            case 4:
+                vib vibVar = (vib) obj;
+                vibVar.y1 = j;
+                vibVar.x1 = j;
+                if (z) {
+                    sm6 sm6Var = vibVar.z1;
+                    sm6Var.c = j;
+                    vibVar.A1.set(sm6Var);
+                }
+                vibVar.D0();
+                vibVar.C1.a(true, true);
+                uib uibVar = vibVar.w1;
+                if (uibVar != null) {
+                    uibVar.setMyPrivacy(vibVar.x1);
+                    break;
+                }
+                break;
+            case 5:
+                ssb ssbVar = (ssb) obj;
+                ysb ysbVar = ssbVar.d0;
+                if (z) {
+                    int i = ysb.W1;
+                    cq7.w1(ysbVar.a).g3(Long.valueOf(j), new d64(ssbVar, j, b2), v28.d3);
+                    break;
+                } else {
+                    int i2 = ysb.W1;
+                    cq7.w1(ysbVar.a).j3(0, j, true);
+                    break;
+                }
+            default:
+                gic gicVar = (gic) obj;
+                gicVar.getUserConfig().j().edit().remove("topics_end_reached_" + j).apply();
+                gicVar.a.l(j);
+                gicVar.b.l(j);
+                gicVar.d.delete(j);
+                gicVar.b(j);
+                TLRPC.Chat O0 = gicVar.getMessagesController().O0(Long.valueOf(j));
+                if (O0 != null && (O0.forum || O0.monoforum)) {
+                    gicVar.o(0, j, z);
+                }
+                gicVar.z(j, true);
+                break;
         }
-        TLRPC.Chat chat = up7Var.b;
-        htc M2 = htc.M(ut2.class);
-        long j2 = chat != null ? -chat.id : 0L;
-        M2.C = j2;
-        M2.d = (int) (j2 ^ (j2 >>> 32));
-        M2.H = chat;
-        M2.I = yl3Var;
-        return M2;
     }
 
-    @Override // gtc
-    public final void b(View view, htc htcVar, boolean z, suc sucVar, yuc yucVar) {
-        cm3 cm3Var = (cm3) view;
-        cm3Var.setDialogCellDelegate((yl3) htcVar.I);
-        Object obj = htcVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            cm3Var.T0 = hh2.e0(hwc.w0, chat);
-            TLRPC.Dialog T0 = pq7.v1(hwc.w0).T0(-chat.id);
-            cm3Var.S0 = T0 == null;
-            if (T0 != null) {
-                cm3Var.setCustomMessageWithoutRebuild(null);
-                cm3Var.c0(T0, 0, 0);
-                return;
-            } else {
-                cm3Var.setCustomMessageWithoutRebuild(xo6.G(chat.participants_count, "Members", new Object[0]));
-                cm3Var.b0(-chat.id, null, 0, false, false);
-                return;
-            }
-        }
-        if (obj instanceof TLRPC.User) {
-            TLRPC.User user = (TLRPC.User) obj;
-            cm3Var.T0 = hh2.f0(hwc.w0, user);
-            TLRPC.Dialog T02 = pq7.v1(hwc.w0).T0(user.id);
-            cm3Var.S0 = T02 == null;
-            if (T02 != null) {
-                cm3Var.setCustomMessageWithoutRebuild(null);
-                cm3Var.c0(T02, 0, 0);
-            } else {
-                cm3Var.setCustomMessageWithoutRebuild(xo6.M0(2131753111, null));
-                cm3Var.b0(user.id, null, 0, false, false);
-            }
-        }
-    }
-
-    @Override // gtc
-    public final boolean c(htc htcVar, htc htcVar2) {
-        return htcVar.d == htcVar2.d;
-    }
-
-    @Override // gtc
-    public final View d(Context context, uo9 uo9Var, int i, h8c h8cVar) {
-        cm3 cm3Var = new cm3(null, context, false, i, h8cVar);
-        cm3Var.R0 = true;
-        return cm3Var;
-    }
-
-    @Override // gtc
-    public final boolean e(htc htcVar, htc htcVar2) {
-        return htcVar.d == htcVar2.d;
+    public /* synthetic */ ut2(Object obj, long j, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = j;
+        this.c = z;
     }
 }

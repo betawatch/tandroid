@@ -1,59 +1,35 @@
 // default package
 
+import java.util.Comparator;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qs3 implements Runnable {
+public final /* synthetic */ class qs3 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ pnc c;
+    public final /* synthetic */ float[] b;
 
-    public /* synthetic */ qs3(boolean[] zArr, pnc pncVar, byte b) {
+    public /* synthetic */ qs3(float[] fArr, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = pncVar;
+        this.b = fArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
             case 0:
-                boolean[] zArr = this.b;
-                pnc pncVar = this.c;
-                ft3[] ft3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    pncVar.a(null, null, true);
-                    break;
-                }
+                dt3[] dt3VarArr = DictationAsr.a;
                 break;
-            case 1:
-                boolean[] zArr2 = this.b;
-                pnc pncVar2 = this.c;
-                ft3[] ft3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    pncVar2.a(null, null, true);
-                    break;
-                }
-                break;
-            case 2:
-                boolean[] zArr3 = this.b;
-                pnc pncVar3 = this.c;
-                ft3[] ft3VarArr3 = DictationAsr.a;
-                if (!zArr3[0]) {
-                    pncVar3.a(null, null, true);
-                    break;
-                }
-                break;
-            default:
-                boolean[] zArr4 = this.b;
-                pnc pncVar4 = this.c;
-                ft3[] ft3VarArr4 = DictationAsr.a;
-                if (!zArr4[0]) {
-                    pncVar4.a(null, null, true);
-                    break;
-                }
+            case 3:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
                 break;
         }
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

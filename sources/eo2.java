@@ -1,175 +1,167 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class eo2 extends mrd {
-    public final boolean l;
-    public final ArrayList m;
-    public final vcc n;
-    public h67 o;
-    public co2 p;
-    public do2 q;
-    public long r;
-    public long s;
+public final class eo2 extends g26 {
+    public static final Pattern e = qy6.n;
 
-    public eo2(da4 da4Var) {
-        super((nj0) da4Var.d);
-        this.o = new h67((g67) da4Var.e);
-        this.l = da4Var.b;
-        this.m = new ArrayList();
-        this.n = new vcc();
-    }
-
-    @Override // mrd
-    public final void A(wcc wccVar) {
-        if (this.q != null) {
-            return;
-        }
-        C(wccVar);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:31:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x0058 A[LOOP:1: B:33:0x0056->B:34:0x0058, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
+    @Override // g26
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void C(wcc wccVar) {
-        long j;
-        long j2;
-        long j3;
-        int size;
-        int i;
-        vcc vccVar = this.n;
-        wccVar.n(0, vccVar);
-        long j4 = vccVar.o;
-        ArrayList arrayList = this.m;
-        long j5 = Long.MIN_VALUE;
-        if (arrayList.isEmpty() || this.p == null || this.o.e) {
-            h67 h67Var = this.o;
-            j = h67Var.b;
-            long j6 = h67Var.d;
-            if (h67Var.f) {
-                long j7 = vccVar.k;
-                j += j7;
-                if (j6 != Long.MIN_VALUE) {
-                    j3 = j7 + j6;
-                    j2 = Long.MIN_VALUE;
-                    this.r = j4 + j;
-                    this.s = j6 != j2 ? j2 : j4 + j3;
-                    size = arrayList.size();
-                    for (i = 0; i < size; i++) {
-                        ((bo2) arrayList.get(i)).c(this.r, this.s);
+    public final iw6 b() {
+        boolean z;
+        String str;
+        String str2;
+        int i = this.d + 1;
+        this.d = i;
+        qy6 qy6Var = this.a;
+        x11 x11Var = qy6Var.i;
+        if (x11Var == null) {
+            return e("]");
+        }
+        u3c u3cVar = (u3c) x11Var.e;
+        boolean z2 = x11Var.a;
+        if (!x11Var.c) {
+            qy6Var.i = (x11) x11Var.f;
+            return e("]");
+        }
+        qy6Var.g = i;
+        if (qy6Var.d() == '(') {
+            this.d++;
+            d();
+            qy6 qy6Var2 = this.a;
+            int i2 = this.d;
+            qy6Var2.g = i2;
+            int a = tff.a(i2, qy6Var2.f);
+            if (a == -1) {
+                str = null;
+            } else {
+                char d = qy6Var2.d();
+                String str3 = qy6Var2.f;
+                int i3 = qy6Var2.g;
+                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
+                qy6Var2.g = a;
+                str = ub4.a(substring);
+            }
+            this.d = this.a.g;
+            if (str != null) {
+                d();
+                String str4 = this.c;
+                int i4 = this.d;
+                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
+                    qy6 qy6Var3 = this.a;
+                    int i5 = this.d;
+                    qy6Var3.g = i5;
+                    int c = tff.c(i5, qy6Var3.f);
+                    if (c == -1) {
+                        str2 = null;
+                    } else {
+                        String substring2 = qy6Var3.f.substring(qy6Var3.g + 1, c - 1);
+                        qy6Var3.g = c;
+                        str2 = ub4.a(substring2);
                     }
-                    j5 = j3;
+                    this.d = this.a.g;
+                    d();
+                } else {
+                    str2 = null;
                 }
+                qy6 qy6Var4 = this.a;
+                qy6Var4.g = this.d;
+                if (qy6Var4.d() == ')') {
+                    this.d++;
+                    z = true;
+                } else {
+                    this.d = i;
+                    z = false;
+                }
+                if (!z) {
+                    int i6 = this.d;
+                    qy6 qy6Var5 = this.a;
+                    qy6Var5.g = i6;
+                    if (i6 < qy6Var5.f.length() && qy6Var5.f.charAt(qy6Var5.g) == '[') {
+                        int i7 = qy6Var5.g + 1;
+                        int b = tff.b(i7, qy6Var5.f);
+                        int i8 = b - i7;
+                        if (b != -1 && i8 <= 999 && b < qy6Var5.f.length() && qy6Var5.f.charAt(b) == ']') {
+                            qy6Var5.g = b + 1;
+                        }
+                    }
+                    int i9 = this.a.g;
+                    this.d = i9;
+                    int i10 = i9 - i6;
+                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !x11Var.d ? this.c.substring(x11Var.b, i) : null;
+                    if (substring3 != null) {
+                        Pattern pattern = ub4.a;
+                        String replaceAll = ub4.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        qy6 qy6Var6 = this.a;
+                        qy6Var6.getClass();
+                        mj6 mj6Var = (mj6) ((Map) qy6Var6.a.c).get(replaceAll);
+                        if (mj6Var != null) {
+                            str = mj6Var.h;
+                            str2 = mj6Var.i;
+                            z = true;
+                        }
+                    }
+                }
+                if (z) {
+                    this.d = i;
+                    qy6 qy6Var7 = this.a;
+                    qy6Var7.i = (x11) qy6Var7.i.f;
+                    return e("]");
+                }
+                ly5 ly5Var = z2 ? new ly5(str, str2, (byte) 0) : new ly5(str, str2, (byte) 1);
+                iw6 iw6Var = (iw6) u3cVar.f;
+                while (iw6Var != null) {
+                    iw6 iw6Var2 = (iw6) iw6Var.f;
+                    ly5Var.b(iw6Var);
+                    iw6Var = iw6Var2;
+                }
+                bl3 bl3Var = (bl3) x11Var.g;
+                qy6 qy6Var8 = this.a;
+                qy6Var8.g = this.d;
+                qy6Var8.e(bl3Var);
+                this.d = this.a.g;
+                iw6 iw6Var3 = (iw6) ly5Var.c;
+                iw6 iw6Var4 = (iw6) ly5Var.d;
+                if (iw6Var3 != iw6Var4) {
+                    vcf.b(iw6Var3, iw6Var4);
+                }
+                u3cVar.g();
+                qy6 qy6Var9 = this.a;
+                x11 x11Var2 = (x11) qy6Var9.i.f;
+                qy6Var9.i = x11Var2;
+                if (!z2) {
+                    while (x11Var2 != null) {
+                        if (!x11Var2.a) {
+                            x11Var2.c = false;
+                        }
+                        x11Var2 = (x11) x11Var2.f;
+                    }
+                }
+                return ly5Var;
             }
-            j2 = Long.MIN_VALUE;
-            j3 = j6;
-            this.r = j4 + j;
-            this.s = j6 != j2 ? j2 : j4 + j3;
-            size = arrayList.size();
-            while (i < size) {
-            }
-            j5 = j3;
+            z = false;
         } else {
-            j = this.r - j4;
-            long j8 = this.s;
-            if (j8 != Long.MIN_VALUE) {
-                j5 = j8 - j4;
-            }
+            z = false;
+            str = null;
         }
-        try {
-            co2 co2Var = new co2(wccVar, j, j5, this.o.h);
-            this.p = co2Var;
-            n(co2Var);
-        } catch (do2 e) {
-            this.q = e;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                ((bo2) arrayList.get(i2)).w = this.q;
-            }
+        str2 = null;
+        if (!z) {
         }
-    }
-
-    @Override // mrd, nj0
-    public final boolean a(s67 s67Var) {
-        nj0 nj0Var = this.k;
-        if (nj0Var.a(s67Var)) {
-            return this.l || nj0Var.i().e.equals(s67Var.e);
-        }
-        return false;
-    }
-
-    @Override // nj0
-    public final j77 c(fd7 fd7Var, b73 b73Var, long j) {
-        bo2 bo2Var = new bo2(this.k.c(fd7Var, b73Var, j), !this.o.g, this.r, this.s, this.l);
-        this.m.add(bo2Var);
-        return bo2Var;
-    }
-
-    @Override // aw2, nj0
-    public final void k() {
-        do2 do2Var = this.q;
-        if (do2Var != null) {
-            throw do2Var;
-        }
-        super.k();
-    }
-
-    @Override // nj0
-    public final void o(j77 j77Var) {
-        ArrayList arrayList = this.m;
-        alf.q(arrayList.remove(j77Var));
-        this.k.o(((bo2) j77Var).a);
-        if (!arrayList.isEmpty() || this.o.e) {
-            return;
-        }
-        co2 co2Var = this.p;
-        co2Var.getClass();
-        C(co2Var.e);
-    }
-
-    @Override // aw2, nj0
-    public final void q() {
-        super.q();
-        this.q = null;
-        this.p = null;
-    }
-
-    @Override // mrd, nj0
-    public final void t(s67 s67Var) {
-        co2 co2Var;
-        co2 co2Var2;
-        boolean z = this.l;
         if (z) {
-            h67 h67Var = this.o;
-            this.o = s67Var.e;
-            if (this.p != null) {
-                ArrayList arrayList = this.m;
-                if (!arrayList.isEmpty() && (co2Var2 = this.p) != null && !this.o.e) {
-                    long j = co2Var2.e.m(0, this.n, 0L).k;
-                    long j2 = h67Var.f ? -j : 0L;
-                    h67 h67Var2 = this.o;
-                    long j3 = h67Var2.f ? j : 0L;
-                    long j4 = this.r;
-                    long j5 = h67Var2.b;
-                    long j6 = (((j2 + j3) + j5) - h67Var.b) + j4;
-                    this.r = j6;
-                    long j7 = h67Var2.d;
-                    this.s = j7 != Long.MIN_VALUE ? (j6 + j7) - j5 : Long.MIN_VALUE;
-                    int size = arrayList.size();
-                    for (int i = 0; i < size; i++) {
-                        ((bo2) arrayList.get(i)).c(this.r, this.s);
-                    }
-                }
-            }
         }
-        co2 co2Var3 = this.p;
-        super.t(s67Var);
-        if (z && (co2Var = this.p) != null && co2Var == co2Var3) {
-            C(co2Var.e);
-        }
+    }
+
+    @Override // g26
+    public final char c() {
+        return ']';
     }
 }

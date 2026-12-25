@@ -1,57 +1,35 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class g1e extends m0e {
-    public final transient a0e r;
-    public final transient Object[] s;
-    public final transient int w;
+public final /* synthetic */ class g1e implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c2e b;
 
-    public g1e(a0e a0eVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = a0eVar;
-        this.s = objArr;
-        this.w = i;
+    public /* synthetic */ g1e(c2e c2eVar, byte b) {
+        this.a = b;
+        this.b = c2eVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c2e c2eVar = this.b;
+        switch (b) {
+            case 0:
+                f5b f5bVar = c2eVar.e;
+                g97 g97Var = (g97) f5bVar.c;
+                if (g97Var == null) {
+                    g97Var = g97.d((Context) f5bVar.b);
+                    f5bVar.c = g97Var;
+                }
+                g97Var.h(c2eVar);
+                break;
+            default:
+                c2eVar.n();
+                break;
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        mzd mzdVar = this.n;
-        if (mzdVar == null) {
-            mzdVar = new c1e(this);
-            this.n = mzdVar;
-        }
-        return mzdVar.listIterator(0);
-    }
-
-    @Override // esd
-    public final int p(Object[] objArr) {
-        mzd mzdVar = this.n;
-        if (mzdVar == null) {
-            mzdVar = new c1e(this);
-            this.n = mzdVar;
-        }
-        return mzdVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
     }
 }

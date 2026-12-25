@@ -1,110 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class g7a extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class g7a implements Runnable {
     public final /* synthetic */ byte a;
-    public uo9 b;
-    public to9 c;
+    public final /* synthetic */ l7a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ g7a(Bundle bundle, byte b) {
-        super(bundle);
+    public /* synthetic */ g7a(l7a l7aVar, byte b) {
         this.a = b;
+        this.b = l7aVar;
     }
 
-    public static String g0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
-        }
-        if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
-        }
-        return (i / 1000) + " kbps";
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l7a l7aVar = this.b;
+        switch (b) {
             case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(xo6.M0(2131745543, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new v49(this, (byte) 11));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                uo9 uo9Var = new uo9(context, null);
-                this.b = uo9Var;
-                uo9Var.z1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new di6());
-                this.b.setVerticalScrollBarEnabled(false);
-                uo9 uo9Var2 = this.b;
-                k50 k50Var = new k50(context, (byte) 1);
-                this.c = k50Var;
-                uo9Var2.setAdapter(k50Var);
-                this.b.setOnItemClickListener(new ng9(this, (byte) 5));
-                frameLayout.addView(this.b, mgf.c(-1.0f, -1));
+                l7aVar.T = null;
+                l7aVar.J();
                 break;
             default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(xo6.M0(2131753872, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                uo9 uo9Var3 = new uo9(context, null);
-                this.b = uo9Var3;
-                uo9Var3.setSectionsDrawBackground(true);
-                this.b.z1();
-                this.b.setLayoutManager(new di6());
-                this.b.setVerticalScrollBarEnabled(false);
-                uo9 uo9Var4 = this.b;
-                k50 k50Var2 = new k50(context, (byte) 0);
-                this.c = k50Var2;
-                uo9Var4.setAdapter(k50Var2);
-                this.b.setOnItemClickListener(new t(this, (byte) 6));
-                frameLayout2.addView(this.b, mgf.c(-1.0f, -1));
+                boolean z = l7aVar.w;
+                if (!z) {
+                    s8a s8aVar = l7aVar.R;
+                    if (s8aVar == null) {
+                        l7aVar.S = false;
+                        if (!z && s8aVar == null) {
+                            byte b2 = 3;
+                            if (!l7aVar.J) {
+                                l7aVar.J = true;
+                                cn.g3(new an6(l7aVar, b2));
+                            }
+                            s8a s8aVar2 = new s8a(l7aVar.e, l7aVar.f, l7aVar.k(), new j7a(l7aVar));
+                            l7aVar.R = s8aVar2;
+                            r8a r8aVar = l7aVar.X;
+                            k7a k7aVar = r8aVar != null ? new k7a(l7aVar, r8aVar) : null;
+                            l7aVar.Y = k7aVar;
+                            s8aVar2.l(k7aVar, null);
+                            s8a s8aVar3 = l7aVar.R;
+                            float f = l7aVar.K;
+                            s8aVar3.getClass();
+                            s8aVar3.b.post(new iv(s8aVar3, f, (byte) 6));
+                            l7aVar.R.k(a.o());
+                            s8a s8aVar4 = l7aVar.R;
+                            s8aVar4.getClass();
+                            s8aVar4.b.post(new i7a(s8aVar4, b2));
+                            break;
+                        }
+                    } else if (l7aVar.S) {
+                        l7aVar.S = false;
+                        u21 u21Var = s8aVar.e;
+                        Objects.requireNonNull(u21Var);
+                        s8aVar.b.post(new d21(u21Var, (byte) 7));
+                        break;
+                    }
+                }
                 break;
         }
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final uo9 getListViewForSimpleGlass() {
-        switch (this.a) {
-        }
-        return this.b;
-    }
-
-    public final void h0(int i, CharSequence[] charSequenceArr, ov9 ov9Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = xo6.M0(i, null);
-        ef efVar = alertDialog$Builder.a;
-        efVar.V = M0;
-        alertDialog$Builder.e(charSequenceArr, new jj((Object) this, (Object) ov9Var, (byte) 10));
-        showDialog(efVar);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
     }
 }

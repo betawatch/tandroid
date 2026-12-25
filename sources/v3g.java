@@ -1,19 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class v3g {
-    public final owf a;
-    public final dwf b;
-    public final a5g c;
-    public final l6e d;
-    public final l6e e;
+import java.util.ListIterator;
 
-    public /* synthetic */ v3g(rq2 rq2Var) {
-        this.a = (owf) rq2Var.b;
-        this.b = (dwf) rq2Var.c;
-        this.c = (a5g) rq2Var.d;
-        this.d = (l6e) rq2Var.e;
-        this.e = (l6e) rq2Var.f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class v3g extends wtc implements ListIterator {
+    public final int b;
+    public int c;
+    public final m6g d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v3g(m6g m6gVar, int i) {
+        super((byte) 4);
+        int size = m6gVar.size();
+        if (i < 0 || i > size) {
+            fv3.g(yvf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = m6gVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            bf5.n();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            bf5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

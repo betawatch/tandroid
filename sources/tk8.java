@@ -1,19 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
-public final class tk8 extends oja {
-    public final /* synthetic */ wk8 e;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tk8(wk8 wk8Var, sk8 sk8Var) {
-        super(sk8Var);
-        this.e = wk8Var;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tk8 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jm8 b;
+
+    public /* synthetic */ tk8(jm8 jm8Var, byte b) {
+        this.a = b;
+        this.b = jm8Var;
     }
 
-    @Override // oja, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.s0 = null;
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        byte b = this.a;
+        jm8 jm8Var = this.b;
+        switch (b) {
+            case 0:
+                if (!jm8Var.p0(true)) {
+                    d76 I = d76.I(jm8Var.n0.w, jm8Var.f0, view);
+                    I.b(R.drawable.msg_edit, uo6.M0(2131748449, null), new qk8(jm8Var, (byte) 6), false);
+                    I.l(R.drawable.menu_delete_paid, uo6.M0(2131748448, null), new qk8(jm8Var, (byte) 7), jm8Var.o3 > 0);
+                    I.Y(5);
+                    I.l0 = true;
+                    I.c0();
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                jm8Var.p0.j(jm8Var.p0(false));
+                break;
+        }
+        return true;
     }
 }

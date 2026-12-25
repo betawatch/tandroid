@@ -1,74 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wab implements kyc {
+public final /* synthetic */ class wab implements View.OnLayoutChangeListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ meb b;
+    public final /* synthetic */ TextView b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ wab(meb mebVar, byte b) {
+    public /* synthetic */ wab(TextView textView, Object obj, byte b) {
         this.a = b;
-        this.b = mebVar;
+        this.b = textView;
+        this.c = obj;
     }
 
-    @Override // kyc
-    public final void a(Object obj) {
-        TLRPC.Message message;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         byte b = this.a;
-        meb mebVar = this.b;
+        Object obj = this.c;
+        TextView textView = this.b;
         switch (b) {
             case 0:
-                ((Boolean) obj).booleanValue();
-                mebVar.dismiss();
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue()) {
-                    mebVar.P0 = true;
-                }
-                mebVar.dismiss();
-                break;
-            case 2:
-                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
-                if (stargiftupgradepreview != null) {
-                    mebVar.s3 = stargiftupgradepreview.sample_attributes;
-                    mebVar.t3 = stargiftupgradepreview.prices;
-                    mebVar.u3 = stargiftupgradepreview.next_prices;
-                    mebVar.e2();
-                    break;
-                } else {
-                    mebVar.getClass();
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    cn.g3(new xab((Object) textView, (Object) charSequence, (byte) 1));
                     break;
                 }
+                break;
             default:
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                mebVar.K2 = false;
-                mebVar.L2 = true;
-                if (savedStarGift != null) {
-                    mebVar.q3 = Boolean.valueOf(savedStarGift.unsaved);
-                    fi7 fi7Var = mebVar.E2;
-                    if (fi7Var != null && (message = fi7Var.k) != null) {
-                        TLRPC.MessageAction messageAction = message.action;
-                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
-                            boolean z = tL_messageActionStarGiftUnique.saved;
-                            boolean z2 = !savedStarGift.unsaved;
-                            if (z != z2) {
-                                tL_messageActionStarGiftUnique.saved = z2;
-                            }
-                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
-                            boolean z3 = tL_messageActionStarGift.saved;
-                            boolean z4 = !savedStarGift.unsaved;
-                            if (z3 != z4) {
-                                tL_messageActionStarGift.saved = z4;
-                            }
-                        }
-                        mebVar.l2(fi7Var, null);
-                        break;
-                    }
+                tj6 tj6Var = (tj6) textView;
+                z71 z71Var = (z71) obj;
+                if (tj6Var.getLayout() != null && tj6Var.getLayout().getLineCount() > 0) {
+                    z71Var.setTranslationX(Math.min(0.0f, ((tj6Var.getLayout().getLineRight(0) + (tj6Var.getPaddingLeft() + tj6Var.getLeft())) + cn.M(6.0f)) - z71Var.getLeft()));
+                    break;
                 }
                 break;
         }

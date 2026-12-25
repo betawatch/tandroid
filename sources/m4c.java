@@ -1,417 +1,224 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Region;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import java.util.HashMap;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.style.AbsoluteSizeSpan;
+import android.util.Property;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class m4c {
-    public int a;
-    public int b;
-    public float[] c;
-    public int d;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public class m4c extends FrameLayout implements w6c {
+    public final wh1 a;
+    public final qj6 b;
+    public int c;
+    public Integer d;
     public int e;
-    public Object f;
-    public Object g;
+    public int f;
+    public int h;
+    public boolean n;
+    public CharSequence r;
+    public final z6c s;
+    public int w;
 
-    public m4c(byte b) {
-        switch (b) {
-            case 1:
-                this.a = -1;
-                this.b = 1;
-                this.f = new float[j38.J1];
-                this.g = new byte[TLObject.FLAG_12];
-                break;
-            default:
-                this.c = new float[8];
-                break;
-        }
+    public m4c(int i, z6c z6cVar, Context context) {
+        super(context);
+        this.c = d7c.D6;
+        this.e = 10;
+        this.f = 17;
+        this.s = z6cVar;
+        qj6 qj6Var = new qj6(this);
+        this.b = qj6Var;
+        wh1 wh1Var = new wh1(this, context, qj6Var, z6cVar);
+        this.a = wh1Var;
+        wh1Var.setTextSize(1, 14.0f);
+        wh1Var.setGravity(uo6.a0 ? 5 : 3);
+        wh1Var.setPadding(0, cn.M(10.0f), 0, cn.M(17.0f));
+        wh1Var.setMovementMethod(LinkMovementMethod.getInstance());
+        int i2 = d7c.v6;
+        f8c.X(wh1Var, i2, z6cVar);
+        int u0 = d7c.u0(i2, z6cVar);
+        this.w = u0;
+        wh1Var.setEmojiColor(u0);
+        f8c.G(wh1Var, this.c, z6cVar);
+        wh1Var.setImportantForAccessibility(2);
+        float f = i;
+        addView(wh1Var, eff.d(-1, -2.0f, (uo6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
+        this.n = uo6.a0;
+        setWillNotDraw(false);
     }
 
-    public final Bitmap a(String str, int i, int i2, HashMap hashMap, Bitmap bitmap, float f, int i3, int i4) {
-        char c;
-        Bitmap bitmap2;
-        char c2;
-        boolean z;
-        boolean z2;
-        int i5;
-        boolean z3;
-        int i6;
-        float f2;
-        int i7;
-        float f3;
-        int i8;
-        float f4;
-        Bitmap bitmap3;
-        Paint paint;
-        int i9 = i4;
-        float[] fArr = this.c;
-        if (str.isEmpty()) {
-            wo6.j("Found empty contents");
-            return null;
-        }
-        if (i < 0 || i2 < 0) {
-            throw new IllegalArgumentException("Requested dimensions are too small: " + i + 'x' + i2);
-        }
-        ja4 ja4Var = ja4.a;
-        tb4 valueOf = hashMap.containsKey(ja4Var) ? tb4.valueOf(hashMap.get(ja4Var).toString()) : tb4.b;
-        ja4 ja4Var2 = ja4.c;
-        int parseInt = hashMap.containsKey(ja4Var2) ? Integer.parseInt(hashMap.get(ja4Var2).toString()) : 4;
-        t11 t11Var = (t11) ma4.b(str, valueOf, hashMap).f;
-        this.f = t11Var;
-        if (t11Var == null) {
-            w5c.e();
-            return null;
-        }
-        int i10 = t11Var.b;
-        int i11 = t11Var.c;
-        for (int i12 = 0; i12 < i10 && b(i12, 0); i12++) {
-            this.d++;
-        }
-        int i13 = parseInt << 1;
-        int i14 = i10 + i13;
-        int i15 = i13 + i11;
-        int min = Math.min(Math.max(i, i14) / i14, Math.max(i2, i15) / i15);
-        int i16 = min * i10;
-        int i17 = i16 + 32;
-        Bitmap createBitmap = (bitmap == null || bitmap.getWidth() != i17) ? Bitmap.createBitmap(i17, i17, Bitmap.Config.ARGB_8888) : bitmap;
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(i3);
-        Paint paint2 = new Paint(1);
-        paint2.setColor(i9);
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setShape(0);
-        gradientDrawable.setCornerRadii(fArr);
-        float f5 = min;
-        int round = Math.round((i16 / 4.65f) / f5);
-        this.a = round;
-        if (round % 2 != i10 % 2) {
-            round++;
-            this.a = round;
-        }
-        this.b = (i10 - round) / 2;
-        int i18 = (round * min) - 24;
-        this.e = i18;
-        int i19 = (i17 - i18) / 2;
-        paint2.setColor(i9);
-        float f6 = this.d;
-        float f7 = i17;
-        boolean z4 = Color.alpha(i3) == 0;
-        gradientDrawable.setShape(0);
-        gradientDrawable.setCornerRadii(fArr);
-        Path path = new Path();
-        RectF rectF = new RectF();
-        int i20 = 0;
-        while (true) {
-            float f8 = f7;
-            c = 3;
-            if (i20 >= 3) {
-                break;
-            }
-            if (i20 == 0) {
-                i7 = i20;
-                f3 = 16.0f;
-                f2 = 16.0f;
-            } else if (i20 == 1) {
-                f2 = (f8 - (f6 * f5)) - 16.0f;
-                int i21 = i20;
-                f3 = 16.0f;
-                i7 = i21;
-            } else {
-                f2 = 16.0f;
-                i7 = i20;
-                f3 = (f8 - (f6 * f5)) - 16.0f;
-            }
-            if (z4) {
-                f4 = f6;
-                bitmap3 = createBitmap;
-                float f9 = (f4 - 1.0f) * f5;
-                paint = paint2;
-                i8 = i19;
-                rectF.set(f2 + f5, f3 + f5, f2 + f9, f3 + f9);
-                float f10 = ((f4 * f5) / 4.0f) * f;
-                path.reset();
-                path.addRoundRect(rectF, f10, f10, Path.Direction.CW);
-                path.close();
-                canvas.save();
-                canvas.clipPath(path, Region.Op.DIFFERENCE);
-            } else {
-                i8 = i19;
-                f4 = f6;
-                bitmap3 = createBitmap;
-                paint = paint2;
-            }
-            float f11 = f4 * f5;
-            Arrays.fill(fArr, (f11 / 3.0f) * f);
-            gradientDrawable.setColor(i9);
-            RectF rectF2 = rectF;
-            gradientDrawable.setBounds((int) f2, (int) f3, (int) (f2 + f11), (int) (f3 + f11));
-            gradientDrawable.draw(canvas);
-            float f12 = f2 + f5;
-            float f13 = f3 + f5;
-            float f14 = (f4 - 1.0f) * f5;
-            float f15 = f2 + f14;
-            float f16 = f3 + f14;
-            canvas.drawRect(f12, f13, f15, f16, paint);
-            if (z4) {
-                canvas.restore();
-            } else {
-                Arrays.fill(fArr, (f11 / 4.0f) * f);
-                gradientDrawable.setColor(i3);
-                gradientDrawable.setBounds((int) f12, (int) f13, (int) f15, (int) f16);
-                gradientDrawable.draw(canvas);
-            }
-            float f17 = (f4 - 2.0f) * f5;
-            Arrays.fill(fArr, (f17 / 4.0f) * f);
-            gradientDrawable.setColor(i9);
-            float f18 = f5 * 2.0f;
-            gradientDrawable.setBounds((int) (f2 + f18), (int) (f18 + f3), (int) (f2 + f17), (int) (f3 + f17));
-            gradientDrawable.draw(canvas);
-            i20 = i7 + 1;
-            f7 = f8;
-            f6 = f4;
-            rectF = rectF2;
-            paint2 = paint;
-            createBitmap = bitmap3;
-            i19 = i8;
-        }
-        int i22 = i19;
-        Bitmap bitmap4 = createBitmap;
-        Paint paint3 = paint2;
-        boolean z5 = Color.alpha(i3) == 0;
-        float f19 = (f5 / 2.0f) * f;
-        int i23 = 0;
-        int i24 = 16;
-        while (i23 < i11) {
-            int i25 = 0;
-            int i26 = 16;
-            while (i25 < i10) {
-                if (b(i25, i23)) {
-                    Arrays.fill(fArr, f19);
-                    c2 = c;
-                    if (b(i25, i23 - 1)) {
-                        fArr[1] = 0.0f;
-                        fArr[0] = 0.0f;
-                        fArr[c2] = 0.0f;
-                        fArr[2] = 0.0f;
-                    }
-                    if (b(i25, i23 + 1)) {
-                        fArr[7] = 0.0f;
-                        fArr[6] = 0.0f;
-                        fArr[5] = 0.0f;
-                        fArr[4] = 0.0f;
-                    }
-                    if (b(i25 - 1, i23)) {
-                        fArr[1] = 0.0f;
-                        fArr[0] = 0.0f;
-                        fArr[7] = 0.0f;
-                        fArr[6] = 0.0f;
-                    }
-                    if (b(i25 + 1, i23)) {
-                        fArr[c2] = 0.0f;
-                        fArr[2] = 0.0f;
-                        fArr[5] = 0.0f;
-                        fArr[4] = 0.0f;
-                    }
-                    gradientDrawable.setColor(i9);
-                    gradientDrawable.setBounds(i26, i24, i26 + min, i24 + min);
-                    gradientDrawable.draw(canvas);
-                    i6 = i23;
-                    i5 = i11;
-                } else {
-                    c2 = c;
-                    Arrays.fill(fArr, 0.0f);
-                    int i27 = i25 - 1;
-                    int i28 = i23 - 1;
-                    if (b(i27, i28) && b(i27, i23) && b(i25, i28)) {
-                        z = true;
-                        fArr[1] = f19;
-                        fArr[0] = f19;
-                        z2 = true;
-                    } else {
-                        z = true;
-                        z2 = false;
-                    }
-                    i5 = i11;
-                    int i29 = i25 + 1;
-                    if (b(i29, i28) && b(i29, i23) && b(i25, i28)) {
-                        fArr[c2] = f19;
-                        fArr[2] = f19;
-                        z3 = z;
-                    } else {
-                        z3 = z2;
-                    }
-                    int i30 = i23 + 1;
-                    if (b(i27, i30) && b(i27, i23) && b(i25, i30)) {
-                        fArr[7] = f19;
-                        fArr[6] = f19;
-                        z3 = z;
-                    }
-                    if (b(i29, i30) && b(i29, i23) && b(i25, i30)) {
-                        fArr[5] = f19;
-                        fArr[4] = f19;
-                        z3 = z;
-                    }
-                    if (!z3 || z5) {
-                        i6 = i23;
-                    } else {
-                        int i31 = i26 + min;
-                        int i32 = i24 + min;
-                        i6 = i23;
-                        canvas.drawRect(i26, i24, i31, i32, paint3);
-                        gradientDrawable.setColor(i3);
-                        gradientDrawable.setBounds(i26, i24, i31, i32);
-                        gradientDrawable.draw(canvas);
-                    }
-                }
-                i25++;
-                i26 += min;
-                i9 = i4;
-                c = c2;
-                i23 = i6;
-                i11 = i5;
-            }
-            i23++;
-            i24 += min;
-            i9 = i4;
-        }
-        ColorDrawable colorDrawable = (ColorDrawable) this.g;
-        if (colorDrawable != null) {
-            int i33 = i22 + this.e;
-            colorDrawable.setBounds(i22, i22, i33, i33);
-            ((ColorDrawable) this.g).draw(canvas);
-            bitmap2 = null;
+    public final void c(ArrayList arrayList, boolean z) {
+        wh1 wh1Var = this.a;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(wh1Var, (Property<wh1, Float>) View.ALPHA, z ? 1.0f : 0.5f));
         } else {
-            bitmap2 = null;
-            String z22 = cn.z2(null, R.raw.qr_logo);
-            int i34 = this.e;
-            Bitmap e = r0c.e(i34, i34, z22);
-            float f20 = i22;
-            canvas.drawBitmap(e, f20, f20, (Paint) null);
-            e.recycle();
+            wh1Var.setAlpha(z ? 1.0f : 0.5f);
         }
-        canvas.setBitmap(bitmap2);
-        return bitmap4;
     }
 
-    public final boolean b(int i, int i2) {
-        int i3 = this.b;
-        if (i >= i3) {
-            int i4 = this.a;
-            if (i < i3 + i4 && i2 >= i3 && i2 < i3 + i4) {
-                return false;
-            }
-        }
-        int i5 = this.d;
-        if ((i < i5 || i >= ((t11) this.f).b - i5) && i2 < i5) {
-            return false;
-        }
-        if ((i >= i5 || i2 < ((t11) this.f).c - i5) && i >= 0 && i2 >= 0) {
-            t11 t11Var = (t11) this.f;
-            if (i < t11Var.b && i2 < t11Var.c && t11Var.d(i, i2) == 1) {
-                return true;
-            }
-        }
-        return false;
+    public int getFixedSize() {
+        return this.h;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0112, code lost:
-    
-        if (r5 < (-32768)) goto L39;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int c(int i, ByteBuffer byteBuffer) {
-        float[] fArr = (float[]) this.f;
-        double d = 0.0d;
-        if (48000 != this.a) {
-            this.a = 48000;
-            this.b = 3;
-            this.d = 0;
-            this.e = 0;
-            Arrays.fill(fArr, 0.0f);
-            if (this.b != 1) {
-                this.c = new float[63];
-                double d2 = 0.0d;
-                for (int i2 = 0; i2 < 63; i2++) {
-                    double d3 = i2;
-                    double d4 = d3 - 31.0d;
-                    float sin = (float) ((d4 == 0.0d ? 0.3d : Math.sin(0.9424777960769379d * d4) / (d4 * 3.141592653589793d)) * ((Math.cos((d3 * 12.566370614359172d) / 62.0d) * 0.08d) + (0.42d - (Math.cos((6.283185307179586d * d3) / 62.0d) * 0.5d))));
-                    this.c[i2] = sin;
-                    d2 += sin;
-                }
-                for (int i3 = 0; i3 < 63; i3++) {
-                    float[] fArr2 = this.c;
-                    fArr2[i3] = fArr2[i3] / ((float) d2);
-                }
+    public CharSequence getText() {
+        return this.a.getText();
+    }
+
+    public tj6 getTextView() {
+        return this.a;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        qj6 qj6Var = this.b;
+        if (qj6Var != null) {
+            canvas.save();
+            wh1 wh1Var = this.a;
+            canvas.translate(wh1Var.getLeft(), wh1Var.getTop());
+            if (qj6Var.g(canvas)) {
+                invalidate();
             }
+            canvas.restore();
         }
-        int i4 = this.b;
-        if (i4 <= 0) {
-            return 0;
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(TextView.class.getName());
+        accessibilityNodeInfo.setText(this.r);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        int i3 = this.h;
+        if (i3 == -1) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), TLObject.FLAG_30);
+        } else if (i3 != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(this.h), TLObject.FLAG_30));
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
         }
-        int i5 = i / 2;
-        int i6 = ((i5 / i4) + 2) << 1;
-        if (((byte[]) this.g).length < i6) {
-            this.g = new byte[i6];
+    }
+
+    public void setBottomPadding(int i) {
+        this.f = i;
+    }
+
+    public void setFixedSize(int i) {
+        this.h = i;
+    }
+
+    public void setLinkTextColorKey(int i) {
+        this.c = i;
+    }
+
+    public void setLinkTextRippleColor(Integer num) {
+        this.d = num;
+    }
+
+    public void setText(CharSequence charSequence) {
+        if (TextUtils.equals(charSequence, this.r)) {
+            return;
         }
-        int i7 = 0;
-        int i8 = 0;
-        while (i7 < i5) {
-            int i9 = i7 << 1;
-            short s = (short) ((byteBuffer.get(i9) & 255) | (byteBuffer.get(i9 + 1) << 8));
-            int i10 = this.b;
-            if (i10 == 1) {
-                byte[] bArr = (byte[]) this.g;
-                int i11 = i8 + 1;
-                bArr[i8] = (byte) s;
-                i8 += 2;
-                bArr[i11] = (byte) (s >> 8);
-            } else {
-                float f = s;
-                int i12 = this.d;
-                fArr[i12] = f;
-                fArr[i12 + 63] = f;
-                int i13 = i12 + 1;
-                this.d = i13;
-                if (i13 == 63) {
-                    this.d = 0;
-                }
-                int i14 = this.e + 1;
-                this.e = i14;
-                if (i14 >= i10) {
-                    this.e = 0;
-                    float[] fArr3 = this.c;
-                    double d5 = d;
-                    for (int i15 = 0; i15 < 63; i15++) {
-                        d5 += fArr3[i15] * fArr[this.d + i15];
+        this.r = charSequence;
+        wh1 wh1Var = this.a;
+        if (charSequence == null) {
+            wh1Var.setPadding(0, cn.M(2.0f), 0, 0);
+        } else {
+            wh1Var.setPadding(0, cn.M(this.e), 0, cn.M(this.f));
+        }
+        SpannableString spannableString = null;
+        if (charSequence != null) {
+            int length = charSequence.length();
+            for (int i = 0; i < length - 1; i++) {
+                if (charSequence.charAt(i) == '\n') {
+                    int i2 = i + 1;
+                    if (charSequence.charAt(i2) == '\n') {
+                        if (spannableString == null) {
+                            spannableString = new SpannableString(charSequence);
+                        }
+                        spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
                     }
-                    int round = (int) Math.round(d5);
-                    int i16 = round <= 32767 ? -32768 : 32767;
-                    round = i16;
-                    byte[] bArr2 = (byte[]) this.g;
-                    int i17 = i8 + 1;
-                    bArr2[i8] = (byte) round;
-                    i8 += 2;
-                    bArr2[i17] = (byte) (round >> 8);
                 }
             }
-            i7++;
-            d = 0.0d;
         }
-        return i8;
+        if (spannableString != null) {
+            charSequence = spannableString;
+        }
+        wh1Var.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        wh1 wh1Var = this.a;
+        ColorStateList linkTextColors = wh1Var.getLinkTextColors();
+        e8c e8cVar = f8c.a;
+        wh1Var.setTag(R.id.theme_bind, null);
+        f8c.G(wh1Var, this.c, this.s);
+        if (linkTextColors != null) {
+            wh1Var.setLinkTextColor(linkTextColors);
+        }
+        wh1Var.setTextColor(i);
+    }
+
+    public void setTextColorByKey(int i) {
+        z6c z6cVar = this.s;
+        wh1 wh1Var = this.a;
+        f8c.X(wh1Var, i, z6cVar);
+        wh1Var.setTag(Integer.valueOf(i));
+    }
+
+    public void setTextGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setTopPadding(int i) {
+        this.e = i;
+    }
+
+    public void updateColors() {
+        try {
+            int u0 = d7c.u0(d7c.v6, this.s);
+            wh1 wh1Var = this.a;
+            if (wh1Var == null || u0 == this.w) {
+                return;
+            }
+            this.w = u0;
+            wh1Var.setEmojiColor(u0);
+        } catch (Exception e) {
+            rk4.g(e, true);
+        }
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    @Override // w6c
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public m4c(Context context, z6c z6cVar) {
+        this(24, z6cVar, context);
+    }
+
+    public m4c(Context context) {
+        this(24, null, context);
     }
 }

@@ -1,24 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class m86 extends zd1 {
-    public final v86 r;
+public final class m86 extends i86 {
+    public final /* synthetic */ s86 e;
 
-    public m86(x13 x13Var, v86 v86Var) {
-        super(1, x13Var);
-        this.r = v86Var;
+    public m86(s86 s86Var) {
+        this.e = s86Var;
     }
 
-    @Override // zd1
-    public final Throwable p(v86 v86Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof o86) || (c = ((o86) v).c()) == null) ? v instanceof ru2 ? ((ru2) v).a : v86Var.getCancellationException() : c;
+    @Override // i86
+    public final boolean k() {
+        return false;
     }
 
-    @Override // zd1
-    public final String y() {
-        return "AwaitContinuation";
+    @Override // i86
+    public final void l(Throwable th) {
+        this.e.v();
+        throw null;
     }
 }

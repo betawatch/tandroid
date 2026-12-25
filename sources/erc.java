@@ -1,46 +1,75 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class erc implements gob {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ jrc b;
+public final /* synthetic */ class erc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lrc b;
 
-    public erc(jrc jrcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = jrcVar;
-        this.a = inputStickerSet;
+    public /* synthetic */ erc(lrc lrcVar, byte b) {
+        this.a = b;
+        this.b = lrcVar;
     }
 
-    @Override // gob
-    public final void a() {
-        jrc jrcVar = this.b;
-        zo9 adapter = jrcVar.n.getAdapter();
-        irc ircVar = jrcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == ircVar) {
-            while (i < ircVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) ircVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    ircVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        pob pobVar = jrcVar.w;
-        ArrayList arrayList = pobVar.I;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                pobVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        final lrc lrcVar = this.b;
+        switch (b) {
+            case 0:
+                cn.g3(new Runnable() { // from class: hrc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        lrc lrcVar2 = lrcVar;
+                        switch (b4) {
+                            case 0:
+                                lrcVar2.q0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                lrcVar2.r0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                cn.g3(new grc(lrcVar, tL_error, b3));
+                break;
+            case 2:
+                cn.g3(new grc(lrcVar, tL_error, b2));
+                break;
+            case 3:
+                cn.g3(new grc(lrcVar, tL_error, (byte) 3));
+                break;
+            default:
+                lrcVar.getClass();
+                cn.g3(new Runnable() { // from class: hrc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        lrc lrcVar2 = lrcVar;
+                        switch (b4) {
+                            case 0:
+                                lrcVar2.q0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                lrcVar2.r0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

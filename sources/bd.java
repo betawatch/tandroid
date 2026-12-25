@@ -16,11 +16,11 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_agent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final class bd extends LinearLayout {
     public final ad a;
-    public final uo9 b;
+    public final un9 b;
     public final zc c;
     public final View d;
     public final View e;
@@ -38,21 +38,21 @@ public final class bd extends LinearLayout {
         this.r = -1;
         byte b = 1;
         setOrientation(1);
-        int i = l8c.y8;
-        h8c h8cVar = fdVar.d;
-        int u0 = l8c.u0(i, h8cVar);
-        int q1 = l8c.q1(0.5f, u0);
+        int i = d7c.y8;
+        z6c z6cVar = fdVar.d;
+        int u0 = d7c.u0(i, z6cVar);
+        int q1 = d7c.q1(0.5f, u0);
         FrameLayout frameLayout = new FrameLayout(context);
-        ImageView l = rl4.l(context, R.drawable.smiles_inputsearch);
+        ImageView l = pl4.l(context, R.drawable.smiles_inputsearch);
         l.setScaleType(ImageView.ScaleType.CENTER);
         l.setColorFilter(new PorterDuffColorFilter(q1, PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(l, mgf.d(24, 24.0f, (xo6.a0 ? 5 : 3) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        frameLayout.addView(l, eff.d(24, 24.0f, (uo6.a0 ? 5 : 3) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
         ad adVar = new ad(context, (byte) 0);
         this.a = adVar;
         adVar.setTextSize(1, 16.0f);
         adVar.setTextColor(u0);
         adVar.setHintTextColor(q1);
-        adVar.setCursorColor(l8c.u0(l8c.xi, h8cVar));
+        adVar.setCursorColor(d7c.u0(d7c.xi, z6cVar));
         adVar.setCursorSize(cn.M(18.0f));
         adVar.setCursorWidth(1.5f);
         adVar.setBackground(null);
@@ -60,35 +60,35 @@ public final class bd extends LinearLayout {
         adVar.setSingleLine();
         adVar.setInputType(524289);
         adVar.setImeOptions(268435459);
-        adVar.setHint(xo6.M0(2131754272, null));
-        adVar.setGravity((xo6.a0 ? 5 : 3) | 16);
+        adVar.setHint(uo6.M0(2131754272, null));
+        adVar.setGravity((uo6.a0 ? 5 : 3) | 16);
         adVar.setOnEditorActionListener(new t6(this, b));
         adVar.addTextChangedListener(new d7(this, b));
-        frameLayout.addView(adVar, mgf.d(-1, -1.0f, j38.D1, 52.0f, 0.0f, 16.0f, 0.0f));
-        addView(frameLayout, mgf.o(-1, 48));
+        frameLayout.addView(adVar, eff.d(-1, -1.0f, v28.D1, 52.0f, 0.0f, 16.0f, 0.0f));
+        addView(frameLayout, eff.o(-1, 48));
         View view = new View(context);
         this.d = view;
-        view.setBackgroundColor(l8c.q1(0.1f, u0));
+        view.setBackgroundColor(d7c.q1(0.1f, u0));
         addView(view, new LinearLayout.LayoutParams(-1, Math.max(1, cn.M(0.5f))));
-        uo9 uo9Var = new uo9(context, h8cVar);
-        this.b = uo9Var;
-        uo9Var.setLayoutManager(new di6());
+        un9 un9Var = new un9(context, z6cVar);
+        this.b = un9Var;
+        un9Var.setLayoutManager(new bi6());
         zc zcVar = new zc(fdVar);
         this.c = zcVar;
-        uo9Var.setAdapter(zcVar);
-        uo9Var.setVerticalScrollBarEnabled(false);
-        uo9Var.setOverScrollMode(2);
-        uo9Var.setItemAnimator(null);
-        uo9Var.setClipToPadding(false);
-        uo9Var.setPadding(0, cn.M(2.0f), 0, cn.M(2.0f));
-        uo9Var.setSelectorDrawableColor(l8c.q1(0.06f, u0));
-        uo9Var.setOnItemClickListener(new t(this, r12));
-        uo9Var.l(new x(this, (byte) 2));
-        addView(uo9Var, mgf.o(-1, 0));
+        un9Var.setAdapter(zcVar);
+        un9Var.setVerticalScrollBarEnabled(false);
+        un9Var.setOverScrollMode(2);
+        un9Var.setItemAnimator(null);
+        un9Var.setClipToPadding(false);
+        un9Var.setPadding(0, cn.M(2.0f), 0, cn.M(2.0f));
+        un9Var.setSelectorDrawableColor(d7c.q1(0.06f, u0));
+        un9Var.setOnItemClickListener(new t(this, r12));
+        un9Var.l(new x(this, (byte) 2));
+        addView(un9Var, eff.o(-1, 0));
         View view2 = new View(context);
         this.e = view2;
-        view2.setBackgroundColor(h8cVar != null ? h8cVar.a() : l8c.I.o() ? 1023410176 : 251658240);
-        addView(view2, mgf.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 8));
+        view2.setBackgroundColor(z6cVar != null ? z6cVar.a() : d7c.I.o() ? 1023410176 : 251658240);
+        addView(view2, eff.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 8));
         LinearLayout linearLayout = new LinearLayout(context);
         this.f = linearLayout;
         linearLayout.setOrientation(1);
@@ -97,32 +97,32 @@ public final class bd extends LinearLayout {
         TextView textView = new TextView(context);
         textView.setTextSize(1, 15.0f);
         textView.setTextColor(u0);
-        textView.setText(xo6.M0(2131754280, null));
-        frameLayout2.addView(textView, mgf.e(-2, -2, (xo6.a0 ? 5 : 3) | 16));
+        textView.setText(uo6.M0(2131754280, null));
+        frameLayout2.addView(textView, eff.e(-2, -2, (uo6.a0 ? 5 : 3) | 16));
         kp kpVar = new kp(context, false, true, true);
         this.h = kpVar;
         kpVar.setTextSize(cn.M(15.0f));
         kpVar.setTextColor(u0);
-        kpVar.setGravity(xo6.a0 ? 3 : 5);
-        kpVar.b(0.6f, 240L, m93.h);
-        frameLayout2.addView(kpVar, mgf.e(j38.E1, 20, (xo6.a0 ? (byte) 3 : (byte) 5) | 16));
-        linearLayout.addView(frameLayout2, mgf.o(-1, 20));
-        wc wcVar = new wc(context, h8cVar);
+        kpVar.setGravity(uo6.a0 ? 3 : 5);
+        kpVar.b(0.6f, 240L, k93.h);
+        frameLayout2.addView(kpVar, eff.e(v28.E1, 20, (uo6.a0 ? (byte) 3 : (byte) 5) | 16));
+        linearLayout.addView(frameLayout2, eff.o(-1, 20));
+        wc wcVar = new wc(context, z6cVar);
         this.n = wcVar;
         wcVar.setListener(new l0(this, (byte) 9));
-        linearLayout.addView(wcVar, mgf.k(-14.0f, -4.0f, -14.0f, -14.0f, -1, 56));
+        linearLayout.addView(wcVar, eff.k(-14.0f, -4.0f, -14.0f, -14.0f, -1, 56));
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
-        addView(linearLayout, mgf.o(-1, 84));
+        addView(linearLayout, eff.o(-1, 84));
     }
 
     public final void a() {
-        di6 di6Var;
+        bi6 bi6Var;
         fd fdVar = this.w;
-        if (fdVar.N || fdVar.M || (di6Var = (di6) this.b.getLayoutManager()) == null || di6Var.M0() < this.c.b() - 4) {
+        if (fdVar.N || fdVar.M || (bi6Var = (bi6) this.b.getLayoutManager()) == null || bi6Var.M0() < this.c.b() - 4) {
             return;
         }
-        fdVar.n(false);
+        fdVar.o(false);
     }
 
     public final void b(int i, boolean z) {
@@ -138,16 +138,16 @@ public final class bd extends LinearLayout {
         str.getClass();
         switch (str) {
             case "expert":
-                M0 = xo6.M0(2131754279, null);
+                M0 = uo6.M0(2131754279, null);
                 break;
             case "fast":
-                M0 = xo6.M0(2131754278, null);
+                M0 = uo6.M0(2131754278, null);
                 break;
             case "ultra":
-                M0 = xo6.M0(2131754275, null);
+                M0 = uo6.M0(2131754275, null);
                 break;
             default:
-                M0 = xo6.M0(2131754277, null);
+                M0 = uo6.M0(2131754277, null);
                 break;
         }
         if (z && isAttachedToWindow()) {
@@ -163,7 +163,7 @@ public final class bd extends LinearLayout {
         arrayList2.clear();
         boolean z = TextUtils.isEmpty(fdVar.K) && !arrayList.isEmpty();
         if (z) {
-            arrayList2.add(new cd(3, null, xo6.M0(2131754269, null)));
+            arrayList2.add(new cd(3, null, uo6.M0(2131754269, null)));
             int size = arrayList.size();
             int i = 0;
             while (i < size) {
@@ -176,7 +176,7 @@ public final class bd extends LinearLayout {
                 }
                 arrayList2.add(new cd(0, agentmodel, null));
             }
-            arrayList2.add(new cd(3, null, xo6.M0(2131754271, null)));
+            arrayList2.add(new cd(3, null, uo6.M0(2131754271, null)));
         }
         ArrayList arrayList3 = fdVar.J;
         int size2 = arrayList3.size();

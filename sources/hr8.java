@@ -1,32 +1,19 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hr8 implements i0d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c27 b;
+public final class hr8 extends o5c {
+    public final /* synthetic */ byte q0;
 
-    public /* synthetic */ hr8(c27 c27Var, byte b) {
-        this.a = b;
-        this.b = c27Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ hr8(xpb xpbVar, ab3 ab3Var, byte b) {
+        super(xpbVar, ab3Var);
+        this.q0 = b;
     }
 
-    @Override // i0d
-    public final void a(ko4 ko4Var) {
-        byte b = this.a;
-        c27 c27Var = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                ko4Var.c(new lo4(c27Var, (byte) 0));
-                break;
-            default:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                ko4Var.c(new lo4(c27Var, (byte) 0));
-                break;
-        }
+    @Override // r5c
+    public final int n() {
+        byte b = this.q0;
+        return 0;
     }
 }

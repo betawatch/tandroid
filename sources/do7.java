@@ -1,41 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class do7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pq7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Runnable d;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ do7(pq7 pq7Var, long j, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = pq7Var;
-        this.c = j;
-        this.d = runnable;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final /* synthetic */ class do7 implements js7 {
+    public final /* synthetic */ cq7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ TLRPC.InputPeer e;
+    public final /* synthetic */ long f;
+
+    public /* synthetic */ do7(cq7 cq7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = cq7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.d;
-        long j = this.c;
-        pq7 pq7Var = this.b;
-        switch (b) {
-            case 0:
-                pq7Var.i3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                pq7Var.i3(0, j, true);
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    @Override // js7
+    public final void a(int i) {
+        cq7 cq7Var = this.a;
+        long e = cq7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            cq7Var.J1().b();
         }
+        cq7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        cq7Var.H(1);
     }
 }

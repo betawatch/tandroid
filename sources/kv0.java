@@ -1,61 +1,34 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.Serializable;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kv0 implements hg4, o3b, q3b, we, iyc {
-    public final /* synthetic */ wv0 a;
+public final /* synthetic */ class kv0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vv0 b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    public /* synthetic */ kv0(wv0 wv0Var) {
-        this.a = wv0Var;
+    public /* synthetic */ kv0(vv0 vv0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = vv0Var;
+        this.c = twoStepVerificationActivity;
     }
 
-    @Override // o3b
-    public final int b() {
-        return this.a.n;
-    }
-
-    @Override // q3b
-    public final float g(RecyclerView recyclerView) {
-        return s3b.j(recyclerView);
-    }
-
-    @Override // q3b
-    public final RecyclerView h(View view) {
-        wv0 wv0Var = this.a;
-        if (wv0Var.a) {
-            return ((vv0) view).c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        vv0 vv0Var = this.b;
+        switch (b) {
+            case 0:
+                vv0Var.l0.setLoading(false);
+                vv0Var.presentFragment(twoStepVerificationActivity);
+                break;
+            default:
+                vv0Var.e0.setLoading(false);
+                vv0Var.presentFragment(twoStepVerificationActivity);
+                break;
         }
-        wv0Var.O.getClass();
-        return ((ajb) view).a;
-    }
-
-    @Override // iyc
-    public final void m(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.D0((htc) obj);
-    }
-
-    @Override // q3b
-    public final /* synthetic */ void p(RecyclerView recyclerView) {
-        dg9.a(recyclerView);
-    }
-
-    @Override // hg4
-    public final void w(int i, float f, float f2, ig4 ig4Var) {
-        this.a.G0();
-    }
-
-    @Override // we
-    public final void y(ef efVar, int i) {
-        wv0 wv0Var = this.a;
-        wv0Var.getClass();
-        wv0Var.presentFragment(new usc(6, null));
-    }
-
-    @Override // hg4
-    public final void v0(float f, int i) {
     }
 }

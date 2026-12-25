@@ -1,19 +1,49 @@
 // default package
 
-import java.util.Set;
+import android.util.Log;
+import com.google.firebase.components.ComponentRegistrar;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public interface jv2 {
-    Object a(Class cls);
+public final /* synthetic */ class jv2 implements od9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    Set b(ei9 ei9Var);
+    public /* synthetic */ jv2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    ne9 c(Class cls);
-
-    qa8 e(ei9 ei9Var);
-
-    ne9 f(ei9 ei9Var);
-
-    Object g(ei9 ei9Var);
+    @Override // od9
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                try {
+                    Class<?> cls = Class.forName(str);
+                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
+                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
+                    }
+                    throw new x46("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
+                } catch (ClassNotFoundException unused) {
+                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
+                    return null;
+                } catch (IllegalAccessException e) {
+                    throw new x46(jz6.n("Could not instantiate ", str, "."), e);
+                } catch (InstantiationException e2) {
+                    throw new x46(jz6.n("Could not instantiate ", str, "."), e2);
+                } catch (NoSuchMethodException e3) {
+                    throw new x46(y50.i("Could not instantiate ", str), e3);
+                } catch (InvocationTargetException e4) {
+                    throw new x46(y50.i("Could not instantiate ", str), e4);
+                }
+            case 1:
+                return (ComponentRegistrar) obj;
+            default:
+                return new ky5((fr4) obj);
+        }
+    }
 }

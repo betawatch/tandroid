@@ -7,9 +7,9 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public final class e50 implements c7g {
+public final class e50 implements t5g {
     public long a;
     public Object b;
     public Object c;
@@ -52,30 +52,30 @@ public final class e50 implements c7g {
 
     public final f50 a() {
         Object obj;
-        if (!((wcc) this.b).p() && (obj = this.c) != null) {
-            alf.f(((wcc) this.b).b(obj) != -1);
+        if (!((lbc) this.b).p() && (obj = this.c) != null) {
+            tjf.f(((lbc) this.b).b(obj) != -1);
         }
         return new f50(this);
     }
 
-    @Override // c7g
+    @Override // t5g
     public final tz zza() {
-        jff jffVar = (jff) this.b;
-        ayf ayfVar = (ayf) this.c;
+        aef aefVar = (aef) this.b;
+        rwf rwfVar = (rwf) this.c;
         long j = this.a;
-        oic oicVar = new oic((byte) 4);
-        oicVar.d = jxf.b;
-        g5e g5eVar = new g5e((byte) 17);
-        g5eVar.d = jffVar.e.a();
-        g5eVar.b = ayfVar;
-        g5eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        oicVar.f = new y3g(g5eVar);
-        return new tz(oicVar, 0);
+        ehc ehcVar = new ehc((byte) 4);
+        ehcVar.d = awf.b;
+        x3e x3eVar = new x3e((byte) 17);
+        x3eVar.d = aefVar.e.a();
+        x3eVar.b = rwfVar;
+        x3eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        ehcVar.f = new p2g(x3eVar);
+        return new tz(ehcVar, 0);
     }
 
     public e50() {
         this.a = 0L;
-        this.b = wcc.a;
+        this.b = lbc.a;
         this.c = null;
     }
 

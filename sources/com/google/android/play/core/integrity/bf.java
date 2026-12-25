@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 final class bf extends bm {
     final /* synthetic */ long a;
@@ -20,9 +20,9 @@ final class bf extends bm {
         this.c = bnVar;
     }
 
-    @Override // mtd
+    @Override // dsd
     public final void b() {
-        ktd ktdVar;
+        bsd bsdVar;
         if (bn.l(this.c)) {
             a(new StandardIntegrityException(-2, null));
             return;
@@ -33,23 +33,23 @@ final class bf extends bm {
         }
         try {
             bn bnVar = this.c;
-            ysd ysdVar = (ysd) bnVar.a.n;
+            prd prdVar = (prd) bnVar.a.n;
             Bundle b = bn.b(bnVar, this.a, 0);
             bl blVar = new bl(this.c, this.b);
-            wsd wsdVar = (wsd) ysdVar;
-            wsdVar.getClass();
+            nrd nrdVar = (nrd) prdVar;
+            nrdVar.getClass();
             Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken(wsdVar.c);
-            int i = ssd.a;
+            obtain.writeInterfaceToken(nrdVar.c);
+            int i = jrd.a;
             obtain.writeInt(1);
             b.writeToParcel(obtain, 0);
             obtain.writeStrongBinder(blVar);
-            wsdVar.b(obtain, 2);
+            nrdVar.b(obtain, 2);
         } catch (RemoteException e) {
             bn bnVar2 = this.c;
             long j = this.a;
-            ktdVar = bnVar2.b;
-            ktdVar.a(e, "warmUpIntegrityToken(%s)", Long.valueOf(j));
+            bsdVar = bnVar2.b;
+            bsdVar.a(e, "warmUpIntegrityToken(%s)", Long.valueOf(j));
             this.b.trySetException(new StandardIntegrityException(-100, e));
         }
     }

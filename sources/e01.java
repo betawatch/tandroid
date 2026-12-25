@@ -1,56 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e01 implements ValueAnimator.AnimatorUpdateListener {
+public final class e01 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g01 b;
+    public final /* synthetic */ f01 b;
 
-    public /* synthetic */ e01(g01 g01Var, byte b) {
+    public /* synthetic */ e01(f01 f01Var, byte b) {
         this.a = b;
-        this.b = g01Var;
+        this.b = f01Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        g01 g01Var = this.b;
+        f01 f01Var = this.b;
         switch (b) {
             case 0:
-                i01 i01Var = g01Var.K;
-                i01Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                i01Var.b0();
-                i01Var.j0(i01Var.b.getTranslationY());
-                g01Var.invalidate();
+                AnimatorSet animatorSet = f01Var.h;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    f01Var.h = null;
+                }
+                v28.e().k(v28.m1, 512);
                 break;
             case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g01Var.H = floatValue;
-                i01 i01Var2 = g01Var.K;
-                i01Var2.b.setTranslationX(floatValue);
-                i01Var2.c.invalidate();
+                f01Var.H = 0.0f;
+                h01 h01Var = f01Var.K;
+                h01Var.b.setTranslationX(0.0f);
+                h01Var.c.invalidate();
                 break;
             case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g01Var.H = floatValue2;
-                i01 i01Var3 = g01Var.K;
-                i01Var3.b.setTranslationX(floatValue2);
-                i01Var3.c.invalidate();
-                break;
-            case 3:
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i01 i01Var4 = g01Var.K;
-                i01Var4.b0.setAlpha(i01Var4.q0 ? (int) (i01Var4.r0 * floatValue3) : 0);
+                h01 h01Var2 = f01Var.K;
+                h01Var2.P0 = true;
+                h01Var2.b.setTranslationX(f01Var.getMeasuredWidth());
+                h01Var2.dismiss();
+                h01Var2.c.invalidate();
                 break;
             default:
-                i01 i01Var5 = g01Var.K;
-                zz0 zz0Var = i01Var5.c;
-                if (zz0Var != null) {
-                    zz0Var.invalidate();
-                }
-                i01Var5.b0();
+                h01 h01Var3 = f01Var.K;
+                h01Var3.b.setTranslationY(0.0f);
+                h01Var3.b0();
+                h01Var3.j0(h01Var3.b.getTranslationY());
+                f01Var.invalidate();
                 break;
         }
     }

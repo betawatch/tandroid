@@ -1,55 +1,99 @@
 // default package
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class c02 extends o22 {
-    public final Rect J;
-    public final /* synthetic */ ChatActivityEnterView K;
+public final class c02 extends e22 {
+    public final /* synthetic */ byte C0 = 0;
+    public final /* synthetic */ ChatActivityEnterView D0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c02(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity, 24);
-        this.K = chatActivityEnterView;
-        this.J = new Rect();
+    public c02(ChatActivityEnterView chatActivityEnterView, Context context, z6c z6cVar) {
+        super(R.drawable.input_done, z6cVar, context, true);
+        this.D0 = chatActivityEnterView;
+    }
+
+    @Override // e22
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+                return this.D0.d();
+            default:
+                return super.b();
+        }
+    }
+
+    @Override // e22
+    public final boolean c() {
+        byte b = this.C0;
+        ChatActivityEnterView chatActivityEnterView = this.D0;
+        switch (b) {
+            case 0:
+                return !chatActivityEnterView.d() && chatActivityEnterView.K0 == Integer.MAX_VALUE;
+            default:
+                return !chatActivityEnterView.i4;
+        }
+    }
+
+    @Override // e22, android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.C0) {
+            case 0:
+                if (!this.D0.G7) {
+                    super.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
+        }
+    }
+
+    @Override // e22
+    public final boolean f() {
+        switch (this.C0) {
+            case 0:
+                qj7 qj7Var = this.D0.P0;
+                if ((qj7Var == null || qj7Var.x0) && this.w <= 0) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // e22
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+                return this.D0.l6;
+            default:
+                return super.j();
+        }
     }
 
     @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        float f = ChatActivityEnterView.s9;
-        ChatActivityEnterView chatActivityEnterView = this.K;
-        if (chatActivityEnterView.l0()) {
-            if (chatActivityEnterView.s1 == null) {
-                Drawable mutate = getResources().getDrawable(R.drawable.input_dictation).mutate();
-                chatActivityEnterView.s1 = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            }
-            int measuredWidth = getMeasuredWidth() / 2;
-            int measuredHeight = getMeasuredHeight() / 2;
-            int M = cn.M(12.0f);
-            chatActivityEnterView.s1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
-            chatActivityEnterView.s1.draw(canvas);
-            return;
+    public final void setAlpha(float f) {
+        switch (this.C0) {
+            case 0:
+                super.setAlpha(f);
+                float f2 = ChatActivityEnterView.s9;
+                this.D0.y2();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
         }
-        if (!chatActivityEnterView.e1) {
-            super.draw(canvas);
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Rect rect = this.J;
-        rect.set(0, 0, measuredWidth2, measuredHeight2);
-        rect.inset(cn.M(7.5f), cn.M(7.5f));
-        Drawable drawable = getCurrentState() == m22.b ? chatActivityEnterView.F4 : chatActivityEnterView.E4;
-        drawable.setBounds(rect);
-        drawable.draw(canvas);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c02(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, z6c z6cVar) {
+        super(i, z6cVar, activity, true);
+        this.D0 = chatActivityEnterView;
     }
 }

@@ -1,41 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class wbf implements y68 {
-    public static final wbf a = new wbf();
-    public static final jj4 b = new jj4("appId", y50.o(ide.h(bde.class, new tbe(1))));
-    public static final jj4 c = new jj4("appVersion", y50.o(ide.h(bde.class, new tbe(2))));
-    public static final jj4 d = new jj4("firebaseProjectId", y50.o(ide.h(bde.class, new tbe(3))));
-    public static final jj4 e = new jj4("mlSdkVersion", y50.o(ide.h(bde.class, new tbe(4))));
-    public static final jj4 f = new jj4("tfliteSchemaVersion", y50.o(ide.h(bde.class, new tbe(5))));
-    public static final jj4 g = new jj4("gcmSenderId", y50.o(ide.h(bde.class, new tbe(6))));
-    public static final jj4 h = new jj4("apiKey", y50.o(ide.h(bde.class, new tbe(7))));
-    public static final jj4 i = new jj4("languages", y50.o(ide.h(bde.class, new tbe(8))));
-    public static final jj4 j = new jj4("mlSdkInstanceId", y50.o(ide.h(bde.class, new tbe(9))));
-    public static final jj4 k = new jj4("isClearcutClient", y50.o(ide.h(bde.class, new tbe(10))));
-    public static final jj4 l = new jj4("isStandaloneMlkit", y50.o(ide.h(bde.class, new tbe(11))));
-    public static final jj4 m = new jj4("isJsonLogging", y50.o(ide.h(bde.class, new tbe(12))));
-    public static final jj4 n = new jj4("buildLevel", y50.o(ide.h(bde.class, new tbe(13))));
-    public static final jj4 o = new jj4("optionalModuleVersion", y50.o(ide.h(bde.class, new tbe(14))));
+import java.util.Collections;
+import java.util.Map;
 
-    @Override // na4
-    public final void a(Object obj, Object obj2) {
-        rtf rtfVar = (rtf) obj;
-        z68 z68Var = (z68) obj2;
-        z68Var.a(b, rtfVar.a);
-        z68Var.a(c, rtfVar.b);
-        z68Var.a(d, null);
-        z68Var.a(e, rtfVar.c);
-        z68Var.a(f, rtfVar.d);
-        z68Var.a(g, null);
-        z68Var.a(h, null);
-        z68Var.a(i, rtfVar.e);
-        z68Var.a(j, rtfVar.f);
-        z68Var.a(k, rtfVar.g);
-        z68Var.a(l, rtfVar.h);
-        z68Var.a(m, rtfVar.i);
-        z68Var.a(n, rtfVar.j);
-        z68Var.a(o, rtfVar.k);
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
+public final class wbf {
+    public static volatile wbf a;
+    public static volatile wbf b;
+    public static final wbf c;
+
+    static {
+        wbf wbfVar = new wbf();
+        Map map = Collections.EMPTY_MAP;
+        c = wbfVar;
+    }
+
+    public static void a() {
+        if (a == null) {
+            synchronized (wbf.class) {
+                if (a == null) {
+                    a = c;
+                }
+            }
+        }
     }
 }

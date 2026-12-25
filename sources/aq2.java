@@ -1,153 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes3.dex */
-public final class aq2 {
-    public int a;
-    public final io b;
-    public final ImageReceiver c;
-    public zp2 d;
-    public TextureView e;
-    public boolean f;
-    public qp2 h;
-    public boolean m;
-    public bsb n;
-    public ValueAnimator o;
-    public final /* synthetic */ bq2 p;
-    public volatile long g = -1;
-    public boolean i = false;
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public float l = 1.0f;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final class aq2 extends FrameLayout {
+    public final kp a;
+    public final View b;
+    public final z6c c;
 
-    public aq2(bq2 bq2Var) {
-        this.p = bq2Var;
-        this.b = new io(bq2Var, 0L, 1200L, m93.g);
-        this.c = new ImageReceiver(bq2Var);
+    public aq2(Context context, z6c z6cVar) {
+        super(context);
+        this.c = z6cVar;
+        kp kpVar = new kp(context, false, false, false);
+        this.a = kpVar;
+        int i = d7c.A6;
+        f8c.U(kpVar, i, z6cVar);
+        kpVar.setTextSize(cn.M(14.0f));
+        kpVar.setGravity(uo6.a0 ? 5 : 3);
+        kpVar.setImportantForAccessibility(2);
+        kpVar.setOnWidthUpdatedListener(new dd2(this, (byte) 11));
+        addView(kpVar, eff.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
+        f8c.x(this, mutate, i, z6cVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, eff.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
-    public final void a(bsb bsbVar) {
-        float f;
-        zp2 zp2Var = this.d;
-        if (zp2Var != null) {
-            zp2Var.pause();
-            this.d.release(null);
-            this.d = null;
-        }
-        TextureView textureView = this.e;
-        if (textureView != null) {
-            cn.F2(textureView);
-            this.e = null;
-        }
-        byte b = 0;
-        this.f = false;
-        this.n = bsbVar;
-        StringBuilder sb = new StringBuilder();
-        Point point = cn.q;
-        sb.append((int) Math.ceil(point.x / cn.p));
-        sb.append("_");
-        sb.append((int) Math.ceil(point.y / cn.p));
-        String k = y50.k(sb, (bsbVar == null || !bsbVar.K) ? "" : "_g", "_exif");
-        bsb bsbVar2 = this.n;
-        bq2 bq2Var = this.p;
-        ImageReceiver imageReceiver = this.c;
-        if (bsbVar2 == null) {
-            imageReceiver.f();
-        } else if (bsbVar2.K) {
-            Bitmap bitmap = bsbVar2.M0;
-            if (bitmap != null) {
-                imageReceiver.e0(bitmap);
-            } else {
-                Bitmap bitmap2 = bsbVar2.b1;
-                if (bitmap2 != null) {
-                    imageReceiver.e0(bitmap2);
-                } else {
-                    String str = bsbVar2.N;
-                    if (str != null) {
-                        imageReceiver.d0(str, k, null, null, 0L);
-                    } else {
-                        imageReceiver.f();
-                    }
-                }
-            }
-            TextureView textureView2 = new TextureView(bq2Var.getContext());
-            this.e = textureView2;
-            bq2Var.addView(textureView2);
-            zp2 zp2Var2 = new zp2(this, b);
-            this.d = zp2Var2;
-            zp2Var2.allowMultipleInstances(true);
-            this.d.with(this.e);
-            this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
-            zp2 zp2Var3 = this.d;
-            if (!bq2Var.z0) {
-                bsb bsbVar3 = this.n;
-                if (!bsbVar3.Y && bq2Var.r0) {
-                    f = bsbVar3.P;
-                    zp2Var3.setVolume(f);
-                    if (bq2Var.r0 || bq2Var.u0) {
-                        this.d.play();
-                    } else {
-                        this.d.pause();
-                    }
-                }
-            }
-            f = 0.0f;
-            zp2Var3.setVolume(f);
-            if (bq2Var.r0) {
-            }
-            this.d.play();
-        } else {
-            imageReceiver.d0(bsbVar2.L.getAbsolutePath(), k, null, null, 0L);
-        }
-        bq2Var.invalidate();
-    }
-
-    public final void b(qp2 qp2Var, boolean z) {
-        qp2 qp2Var2 = this.h;
-        if (qp2Var != null) {
-            this.h = qp2Var;
-        }
-        ValueAnimator valueAnimator = this.o;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o = null;
-        }
-        RectF rectF = this.k;
-        bq2 bq2Var = this.p;
+    public final void a() {
+        float c = this.a.getDrawable().c() + cn.M(1.0f);
+        boolean z = uo6.a0;
+        View view = this.b;
         if (z) {
-            boolean z2 = this.i;
-            RectF rectF2 = this.j;
-            if (z2) {
-                cn.Z1(this.l, rectF2, rectF, rectF2);
-            } else {
-                bq2Var.k(rectF2, qp2Var);
-            }
-            if (qp2Var == null) {
-                bq2Var.k(rectF, qp2Var2);
-            } else {
-                bq2Var.j(rectF, qp2Var);
-            }
-            this.l = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.o = ofFloat;
-            ofFloat.addUpdateListener(new xg0(this, (byte) 2));
-            this.o.addListener(new zi2((Object) this, (byte) 4));
-            this.o.setInterpolator(m93.h);
-            this.o.setDuration(360L);
-            this.o.start();
+            view.setTranslationX(-c);
         } else {
-            bq2Var.j(rectF, qp2Var);
-            this.l = 1.0f;
+            view.setTranslationX(c);
         }
-        bq2Var.invalidate();
-        this.i = true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(46.0f), TLObject.FLAG_30));
+        a();
+    }
+
+    public void setColor(int i) {
+        z6c z6cVar = this.c;
+        int u0 = d7c.u0(i, z6cVar);
+        f8c.U(this.a, i, z6cVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
     }
 }

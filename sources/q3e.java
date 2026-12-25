@@ -1,8 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class q3e {
-    public static final tu7 a = new tu7(null, null, null);
-    public static tu7 b;
+public abstract class q3e {
+    public static Task a(BasePendingResult basePendingResult, nm8 nm8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new sud(basePendingResult, taskCompletionSource, nm8Var));
+        return taskCompletionSource.getTask();
+    }
 }

@@ -1,45 +1,53 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uj1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xj1 b;
+public final class uj1 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public /* synthetic */ uj1(xj1 xj1Var, byte b) {
-        this.a = b;
-        this.b = xj1Var;
+    public uj1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xj1 xj1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                xj1Var.a(countDownLatch, null);
-                xj1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                cn.g3(new uj1(xj1Var, (byte) 3));
-                break;
-            case 1:
-                xj1Var.K = false;
-                xj1Var.d(true);
-                break;
-            case 2:
-                xj1Var.K = false;
-                xj1Var.d(true);
-                break;
-            default:
-                xj1Var.K = false;
-                xj1Var.d(true);
-                break;
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || uj1.class != obj.getClass()) {
+            return false;
+        }
+        uj1 uj1Var = (uj1) obj;
+        TL_stories.Boost boost = uj1Var.d;
+        boolean z2 = uj1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = uj1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == uj1Var.g;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public uj1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

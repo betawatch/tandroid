@@ -17,7 +17,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public class js {
     public int a;
@@ -26,7 +26,7 @@ public class js {
     public Object d;
 
     public js(int[] iArr) {
-        SecureRandom secureRandom = du7.a;
+        SecureRandom secureRandom = pt7.a;
         int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
         for (int i2 : iArr) {
             if (i2 < i) {
@@ -132,12 +132,12 @@ public class js {
         a(z ? 1.0f : 0.0f);
     }
 
-    public final unc e() {
-        return new unc(this.a, this.b, (String) this.c, (String) this.d);
+    public final mmc e() {
+        return new mmc(this.a, this.b, (String) this.c, (String) this.d);
     }
 
     public final void f() {
-        new Handler(Looper.getMainLooper()).post(new hz6((Object) this, (byte) 19));
+        new Handler(Looper.getMainLooper()).post(new sy6((Object) this, (byte) 19));
     }
 
     public final synchronized void g() {
@@ -170,7 +170,7 @@ public class js {
 
     public final Object j(String str) {
         if (str == null) {
-            uod.j("key == null");
+            pod.j("key == null");
             return null;
         }
         synchronized (this) {
@@ -202,7 +202,7 @@ public class js {
             qsVar.l = typeface;
             TextView textView = (TextView) weakReference.get();
             if (textView != null) {
-                WeakHashMap weakHashMap = m4d.a;
+                WeakHashMap weakHashMap = b3d.a;
                 boolean isAttachedToWindow = textView.isAttachedToWindow();
                 int i2 = qsVar.j;
                 if (isAttachedToWindow) {
@@ -228,7 +228,7 @@ public class js {
     }
 
     public final Object o() {
-        alf.q(this.b > 0);
+        tjf.q(this.b > 0);
         Object[] objArr = (Object[]) this.d;
         int i = this.a;
         Object obj = objArr[i];
@@ -241,7 +241,7 @@ public class js {
     public Object p(String str, Object obj) {
         Object put;
         if (str == null || obj == null) {
-            uod.j("key == null || value == null");
+            pod.j("key == null || value == null");
             return null;
         }
         synchronized (this) {
@@ -302,7 +302,7 @@ public class js {
         Object remove;
         ArrayList arrayList;
         if (str == null) {
-            uod.j("key == null");
+            pod.j("key == null");
             return;
         }
         synchronized (this) {
@@ -332,8 +332,8 @@ public class js {
     }
 
     public final void t(String str) {
-        String n = zt7.n(str);
-        alf.h(n == null || zt7.m(n), "Not a video MIME type: %s", n);
+        String n = lt7.n(str);
+        tjf.h(n == null || lt7.m(n), "Not a video MIME type: %s", n);
         this.d = n;
     }
 
@@ -379,7 +379,7 @@ public class js {
             this.d = new LinkedHashMap();
             return;
         }
-        wo6.j("maxSize <= 0");
+        to6.k("maxSize <= 0");
         throw null;
     }
 

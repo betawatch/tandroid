@@ -1,23 +1,37 @@
 // default package
 
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import java.util.ArrayList;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes.dex */
-public final class r66 {
-    public final ArrayList a;
-    public final int b;
-    public final s88 c;
-    public final n88 d;
-    public final CarText e;
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r66 implements m8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d76 b;
 
-    public r66(ItemList itemList) {
-        this.b = itemList.getSelectedIndex();
-        this.c = itemList.getOnSelectedDelegate();
-        this.d = itemList.getOnItemVisibilityChangedDelegate();
-        this.e = itemList.getNoItemsMessage();
-        this.a = new ArrayList(itemList.getItems());
+    public /* synthetic */ r66(d76 d76Var, byte b) {
+        this.a = b;
+        this.b = d76Var;
+    }
+
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        w66 w66Var;
+        w66 w66Var2;
+        byte b = this.a;
+        d76 d76Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (w66Var = d76Var.m) != null && w66Var.isShowing()) {
+                    d76Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (w66Var2 = d76Var.m) != null && w66Var2.isShowing()) {
+                    d76Var.v();
+                    break;
+                }
+                break;
+        }
     }
 }

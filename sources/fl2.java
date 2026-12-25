@@ -2,164 +2,158 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.ui.Components.CheckBoxBase;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public class fl2 extends View {
-    public final CheckBoxBase a;
-    public Drawable b;
-    public int c;
+public final class fl2 extends kp {
+    public final /* synthetic */ byte s;
+    public Object w;
 
-    public fl2(int i, h8c h8cVar, Context context) {
-        super(context);
-        this.a = new CheckBoxBase(i, h8cVar, this);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.a.f(-1, z, z2);
-    }
-
-    public final void b(int i, int i2, int i3) {
-        this.a.h(i, i2, i3);
-    }
-
-    public CheckBoxBase getCheckBoxBase() {
-        return this.a;
-    }
-
-    public boolean getDrawUnchecked() {
-        return this.a.z;
-    }
-
-    public float getProgress() {
-        return this.a.getProgress();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fl2(FrameLayout frameLayout, Context context, byte b) {
+        super(context, false, false, false);
+        this.s = b;
+        this.w = frameLayout;
     }
 
     @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.l = true;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - cn.M(20.0f));
+                Drawable drawable = (Drawable) this.w;
+                drawable.setBounds(measuredWidth, k09.E(17.0f, getMeasuredHeight(), 2), cn.M(17.0f) + measuredWidth, (cn.M(17.0f) + getMeasuredHeight()) / 2);
+                drawable.draw(canvas);
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
     @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.l = false;
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                super.invalidate();
+                vy8 vy8Var = (vy8) this.w;
+                xy8 xy8Var = vy8Var.d;
+                if (vy8Var == xy8Var.k1.getPinnedHeader()) {
+                    xy8Var.k1.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
     }
 
-    @Override // android.view.View
+    @Override // kp, android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.b == null) {
-            this.a.a(canvas);
-            return;
+        int q1;
+        switch (this.s) {
+            case 0:
+                super.onDraw(canvas);
+                ((hl2) this.w).f();
+                break;
+            case 1:
+                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
+                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (q1 = d7c.q1(0.15f, d7c.v0(null, d7c.F6, false)))) {
+                    shapeDrawable.getPaint().setColor(q1);
+                }
+                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
+                shapeDrawable.draw(canvas);
+                super.onDraw(canvas);
+                break;
+            case 5:
+                canvas.save();
+                canvas.translate(cn.M(15.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - cn.M(30.0f), cn.M(11.0f));
+                ((luc) this.w).b.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        int measuredWidth = getMeasuredWidth() >> 1;
-        int measuredHeight = getMeasuredHeight() >> 1;
-        Drawable drawable = this.b;
-        drawable.setBounds(ds1.z(2, measuredWidth, drawable), ds1.y(2, measuredHeight, this.b), ds1.w(2, measuredWidth, this.b), ds1.j(2, measuredHeight, this.b));
-        this.b.draw(canvas);
-        Paint paint = new Paint();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cn.M(1.2f));
-        paint.setColor(l8c.v0(null, l8c.O6, false));
-        canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - cn.M(1.5f), paint);
+    }
+
+    @Override // kp, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 2:
+                sl6 sl6Var = (sl6) this.w;
+                TextView textView = sl6Var.f;
+                TextView textView2 = sl6Var.d;
+                int size = View.MeasureSpec.getSize(i);
+                if (size <= 0) {
+                    size = cn.q.x - cn.M(20.0f);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - k09.e(textView2, textView2.getPaint())) - k09.e(textView, textView.getPaint())), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cn.M(24.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
     @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.a.q);
+    public final boolean post(Runnable runnable) {
+        switch (this.s) {
+            case 3:
+                xy8 xy8Var = ((vy8) this.w).d;
+                ro roVar = xy8.K1;
+                return xy8Var.b.post(runnable);
+            default:
+                return super.post(runnable);
+        }
     }
 
     @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.e(0, 0, i3 - i, i4 - i2);
-    }
-
-    public void setCirclePaintProvider(l45 l45Var) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.I == l45Var) {
-            return;
-        }
-        checkBoxBase.I = l45Var;
-        checkBoxBase.b();
-    }
-
-    public void setDrawBackgroundAsArc(int i) {
-        this.a.d(i);
-    }
-
-    public void setDrawUnchecked(boolean z) {
-        this.a.k(z);
-    }
-
-    public void setDuration(long j) {
-        this.a.J = j;
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.k != z) {
-            checkBoxBase.k = z;
-            checkBoxBase.b();
-        }
-        super.setEnabled(z);
-    }
-
-    public void setForbidden(boolean z) {
-        CheckBoxBase checkBoxBase = this.a;
-        if (checkBoxBase.n == z) {
-            return;
-        }
-        checkBoxBase.n = z;
-        checkBoxBase.b();
-    }
-
-    public void setIcon(int i) {
-        if (i != this.c) {
-            this.c = i;
-            if (i == 0) {
-                this.b = null;
-                return;
-            }
-            Drawable mutate = getContext().getDrawable(i).mutate();
-            this.b = mutate;
-            n9c.x(this, mutate, l8c.O6, null, PorterDuff.Mode.MULTIPLY);
+    public final boolean postDelayed(Runnable runnable, long j) {
+        switch (this.s) {
+            case 3:
+                xy8 xy8Var = ((vy8) this.w).d;
+                ro roVar = xy8.K1;
+                return xy8Var.b.postDelayed(runnable, j);
+            default:
+                return super.postDelayed(runnable, j);
         }
     }
 
-    public void setNum(int i) {
-        String str;
-        CheckBoxBase checkBoxBase = this.a;
-        if (i >= 0) {
-            checkBoxBase.getClass();
-            str = String.valueOf(i + 1);
-        } else {
-            str = checkBoxBase.p != null ? checkBoxBase.E : null;
-        }
-        String str2 = checkBoxBase.E;
-        if (str2 == null) {
-            if (str == null) {
-                return;
-            }
-        } else if (str2.equals(str)) {
-            return;
-        }
-        checkBoxBase.E = str;
-        checkBoxBase.b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fl2(Context context, boolean z, boolean z2, boolean z3) {
+        super(context, z, z2, z3);
+        this.s = (byte) 1;
     }
 
-    public void setProgressDelegate(gl2 gl2Var) {
-        this.a.F = gl2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl2(luc lucVar, Context context) {
+        super(context, true, true, true);
+        this.s = (byte) 5;
+        this.w = lucVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl2(sl6 sl6Var, Context context) {
+        super(context, false, true, true);
+        this.s = (byte) 2;
+        this.w = sl6Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fl2(shb shbVar, Context context, Drawable drawable) {
+        super(context, false, false, false);
+        this.s = (byte) 4;
+        this.w = drawable;
     }
 }

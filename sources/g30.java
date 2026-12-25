@@ -4,8 +4,8 @@ import android.view.TextureView;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
+/* loaded from: classes.dex */
 public final class g30 {
     public Object a;
     public Object b;
@@ -27,9 +27,9 @@ public final class g30 {
             }
             this.d = false;
             this.a = textureView;
-            lq3 lq3Var = (lq3) this.b;
-            if (lq3Var != null) {
-                lq3Var.a(textureView);
+            jq3 jq3Var = (jq3) this.b;
+            if (jq3Var != null) {
+                jq3Var.a(textureView);
             }
         }
     }

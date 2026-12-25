@@ -1,80 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
-public abstract class b5f {
-    public static f73 a(String str, Bundle bundle) {
-        bundle.getClass();
-        try {
-            switch (str.hashCode()) {
-                case -1678407252:
-                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
-                            string.getClass();
-                            z93 z93Var = new z93("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
-                            if (string.length() != 0) {
-                                try {
-                                    new JSONObject(string);
-                                    return z93Var;
-                                } catch (Exception unused) {
-                                }
-                            }
-                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
-                        } catch (Exception unused2) {
-                            throw new u05();
-                        }
-                    }
-                    throw new u05();
-                case -1072734346:
-                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
-                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
-                        if (string2 == null) {
-                            throw new m28("The device does not contain a restore credential.");
-                        }
-                        z93 z93Var2 = new z93("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
-                        if (string2.length() != 0) {
-                            try {
-                                new JSONObject(string2);
-                                return z93Var2;
-                            } catch (Exception unused3) {
-                            }
-                        }
-                        throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
-                    }
-                    throw new u05();
-                case -543568185:
-                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                        try {
-                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
-                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
-                            string3.getClass();
-                            string4.getClass();
-                            return new z93(string4, bundle, (byte) 2);
-                        } catch (Exception unused4) {
-                            throw new u05();
-                        }
-                    }
-                    throw new u05();
-                case -95037569:
-                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
-                            string5.getClass();
-                            return new z93(string5, bundle, (byte) 3);
-                        } catch (Exception unused5) {
-                            throw new u05();
-                        }
-                    }
-                    throw new u05();
-                default:
-                    throw new u05();
-            }
-        } catch (u05 unused6) {
-            return new z93(str, bundle, (byte) 0);
-        }
+public final class b5f extends c4 {
+    public static final Parcelable.Creator<b5f> CREATOR = new xpe((byte) 28);
+    public final int a;
+    public final long b;
+    public final ArrayList c;
+
+    public b5f(int i, long j, ArrayList arrayList) {
+        this.a = i;
+        this.b = j;
+        this.c = arrayList;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = nlf.r(parcel, 20293);
+        nlf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        nlf.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        nlf.p(parcel, 4, this.c);
+        nlf.s(parcel, r);
     }
 }

@@ -1,30 +1,20 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fk1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ al1 b;
+public final class fk1 extends ph6 {
+    public final /* synthetic */ int R2;
 
-    public /* synthetic */ fk1(al1 al1Var, byte b) {
-        this.a = b;
-        this.b = al1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fk1(yk1 yk1Var, Activity activity, int i, int i2, z6c z6cVar, int i3) {
+        super(i, i2, z6cVar, activity, yk1Var);
+        this.R2 = i3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        al1 al1Var = this.b;
-        switch (b) {
-            case 0:
-                al1Var.getClass();
-                ax2.v(null, 2131752184, d61.b0(al1Var), R.raw.done, 36);
-                break;
-            default:
-                al1Var.g1();
-                break;
-        }
+    @Override // ph6
+    public final int W0() {
+        return this.R2;
     }
 }

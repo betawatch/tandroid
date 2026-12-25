@@ -1,51 +1,29 @@
 // default package
 
-import android.util.SparseIntArray;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dm4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hm4 b;
+    public final /* synthetic */ fm4 b;
+    public final /* synthetic */ int[] c;
 
-    public /* synthetic */ dm4(hm4 hm4Var, byte b) {
+    public /* synthetic */ dm4(fm4 fm4Var, int[] iArr, byte b) {
         this.a = b;
-        this.b = hm4Var;
+        this.b = fm4Var;
+        this.c = iArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = 0;
-        hm4 hm4Var = this.b;
+        int[] iArr = this.c;
+        fm4 fm4Var = this.b;
         switch (b) {
             case 0:
-                hm4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
-                hm4Var.i = a.p();
-                if (g41.a) {
-                    tk4.b("start upload on slow network = " + hm4Var.i);
-                }
-                int i2 = hm4Var.i ? 1 : 8;
-                while (i < i2) {
-                    hm4Var.d();
-                    i++;
-                }
-                hm4Var.e();
-                break;
-            case 1:
-                SparseIntArray sparseIntArray = hm4Var.p;
-                while (i < sparseIntArray.size()) {
-                    ConnectionsManager.getInstance(hm4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
-                    i++;
-                }
-                break;
-            case 2:
-                hm4Var.q.clear();
+                fm4Var.q.add(Integer.valueOf(iArr[0]));
                 break;
             default:
-                hm4Var.e();
+                fm4Var.q.remove(Integer.valueOf(iArr[0]));
                 break;
         }
     }

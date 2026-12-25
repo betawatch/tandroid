@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class we0 implements oy2 {
+public final /* synthetic */ class we0 implements my2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class we0 implements oy2 {
         this.c = obj2;
     }
 
-    @Override // oy2
+    @Override // my2
     public final void accept(Object obj) {
         boolean z;
         byte b = this.a;
@@ -41,33 +41,33 @@ public final /* synthetic */ class we0 implements oy2 {
                 }
                 break;
             case 1:
-                kyc kycVar = (kyc) obj2;
+                cxc cxcVar = (cxc) obj2;
                 if (((bl0) obj3).a == 0) {
-                    cn.g3(new iq0(kycVar, b2));
+                    cn.g3(new hq0(cxcVar, b2));
                     break;
                 }
                 break;
             case 2:
-                sq0 sq0Var = (sq0) obj2;
+                rq0 rq0Var = (rq0) obj2;
                 if (((bl0) obj3).a == 0) {
-                    cn.g3(new h00(sq0Var, (byte) 19));
+                    cn.g3(new h00(rq0Var, (byte) 19));
                     break;
                 }
                 break;
             case 3:
-                ((xub) obj3).p0((vn8) obj2, (Integer) obj);
+                ((ytb) obj3).p0((vm8) obj2, (Integer) obj);
                 break;
             case 4:
-                g55 g55Var = (g55) obj2;
+                e55 e55Var = (e55) obj2;
                 int i = ((bl0) obj3).a;
                 z = i == 0;
-                cn.g3(new f57((Object) g55Var, z, (Object) (z ? null : yk0.i(i)), (byte) 28));
+                cn.g3(new r47((Object) e55Var, z, (Object) (z ? null : yk0.i(i)), (byte) 28));
                 break;
             default:
-                ej2 ej2Var = (ej2) obj2;
+                cj2 cj2Var = (cj2) obj2;
                 int i2 = ((bl0) obj3).a;
                 z = i2 == 0;
-                cn.g3(new f57((Object) ej2Var, z, (Object) (z ? null : yk0.i(i2)), (byte) 29));
+                cn.g3(new r47((Object) cj2Var, z, (Object) (z ? null : yk0.i(i2)), (byte) 29));
                 break;
         }
     }

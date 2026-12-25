@@ -1,50 +1,55 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
-public final class n56 extends uo9 {
-    public int i3;
-    public final /* synthetic */ a66 j3;
+public final /* synthetic */ class n56 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ tn9 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n56(a66 a66Var, Context context) {
-        super(context, null);
-        this.j3 = a66Var;
+    public /* synthetic */ n56(tn9 tn9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = tn9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        a66 a66Var = this.j3;
-        n56 n56Var = a66Var.O1;
-        if (this.i3 != View.MeasureSpec.getSize(i2)) {
-            this.i3 = View.MeasureSpec.getSize(i2);
-            a66Var.T1 = true;
-            n56Var.setPadding(0, 0, 0, 0);
-            a66Var.T1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.i3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < cn.M(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.i3 - measuredHeight;
-            }
-            a66Var.T1 = true;
-            n56Var.setPadding(0, i4, 0, 0);
-            a66Var.T1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        z6c z6cVar;
+        byte b = this.a;
+        tn9 tn9Var = this.h;
+        switch (b) {
+            case 0:
+                x56 x56Var = ((s56) tn9Var).c;
+                v2c.b(x56Var.getContext(), x56Var.a, -x56Var.Z1, this.b, this.c, this.d, this.e, this.f, x56Var.K0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((h89) tn9Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                z6cVar = ((e) profileActivity).resourceProvider;
+                v2c.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, z6cVar);
+                break;
+            default:
+                a1b a1bVar = ((oza) tn9Var).f;
+                v2c.b(a1bVar.getContext(), a1bVar.k1.getCurrentAccount(), a1bVar.c1, this.b, this.c, this.d, this.e, this.f, a1bVar.u1);
+                break;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // uo9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.j3.T1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

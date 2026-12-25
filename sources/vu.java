@@ -4,12 +4,12 @@ import android.view.View;
 import android.view.WindowInsets;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-4cb0c18fe6334732d7a28c07233e4b13a3273b5fccfe02c50d361e0664a6c507 */
+/* compiled from: r8-map-id-91fc5936baae86a6e7268a75c25593473f6f95633d1974227af35a8af3c87efe */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vu implements View.OnApplyWindowInsetsListener {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ vu(nia niaVar) {
+    public /* synthetic */ vu(mha mhaVar) {
         this.a = (byte) 3;
     }
 
@@ -19,12 +19,12 @@ public final /* synthetic */ class vu implements View.OnApplyWindowInsetsListene
             case 0:
                 return o.J(windowInsets);
             case 1:
-                return o01.c(view, windowInsets);
+                return n01.c(view, windowInsets);
             case 2:
                 view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
                 return windowInsets;
             default:
-                return tja.e(view, windowInsets);
+                return tia.e(view, windowInsets);
         }
     }
 
